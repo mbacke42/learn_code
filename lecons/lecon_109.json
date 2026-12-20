@@ -1,0 +1,329 @@
+{
+  "id": 109,
+  "module": "Fondements Python pour la data",
+  "etape": 2,
+  "numero": 4,
+  "plante": true,
+  "titre": "Que me dit cette erreur ?",
+  "intro": "Une erreur n'est pas une punition : Python t'indique où il s'est arrêté et pourquoi. Encore faut-il savoir la lire.",
+  "deja": "Les types, les boucles et les fonctions.",
+  "nouveau": "Lire un message d'erreur de bas en haut, trouver la vraie cause, et convertir un texte en nombre.",
+  "code": "retards = [12, \"25\", 7]\ntotal = 0\nfor retard in retards:\n    total = total + retard\nprint(total)",
+  "explications": {
+    "1": {
+      "fr": "Crée une liste… avec un intrus.",
+      "morceaux": [
+        [
+          "\"25\"",
+          "entre guillemets : c'est un texte, pas un nombre"
+        ],
+        [
+          "à savoir",
+          "Python accepte : le problème n'apparaîtra que plus tard"
+        ]
+      ],
+      "sans": "retards n'existe pas, et la boucle plante."
+    },
+    "2": {
+      "fr": "Prépare un total à zéro.",
+      "morceaux": [
+        [
+          "0",
+          "un nombre"
+        ]
+      ],
+      "sans": "total n'existe pas, et l'addition plante."
+    },
+    "3": {
+      "fr": "Prend les éléments un par un.",
+      "morceaux": [
+        [
+          "premier tour",
+          "12, tout va bien"
+        ],
+        [
+          "deuxième tour",
+          "\"25\", l'intrus"
+        ]
+      ],
+      "sans": "la ligne décalée n'a plus de boucle, et Python refuse le code."
+    },
+    "4": {
+      "fr": "Additionne, jusqu'à tomber sur le texte.",
+      "morceaux": [
+        [
+          "1. la dernière ligne du message",
+          "le type d'erreur et la raison : on commence toujours par là"
+        ],
+        [
+          "2. « line 4 »",
+          "l'endroit où Python s'est arrêté"
+        ],
+        [
+          "3. les variables",
+          "ce qu'elles valaient à cet instant"
+        ],
+        [
+          "4. la cause",
+          "souvent plus haut : ici, la ligne 1"
+        ]
+      ],
+      "sans": "il n'y a plus d'addition, et la boucle est vide."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Python affiche ce message.",
+      "ligne": "Traceback (most recent call last):\n  File \"mon_code.py\", line 8, in <module>\n    print(moyene)\nNameError: name 'moyene' is not defined",
+      "question": "Quelle est la cause ?",
+      "choix": [
+        [
+          "Une faute de frappe dans un nom",
+          "Oui : NameError veut dire « nom inconnu ». Il manque un n à moyenne."
+        ],
+        [
+          "Une division par zéro",
+          "Non : ce serait ZeroDivisionError."
+        ],
+        [
+          "La ligne 8 a un mauvais décalage",
+          "Non : ce serait IndentationError."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Python affiche ce message.",
+      "ligne": "Traceback (most recent call last):\n  File \"mon_code.py\", line 3, in <module>\n    dernier = retards[4]\nIndexError: list index out of range",
+      "question": "Que faut-il vérifier ?",
+      "choix": [
+        [
+          "L'orthographe de retards",
+          "Non : le nom est reconnu, c'est la position qui pose problème."
+        ],
+        [
+          "Le nombre d'éléments de la liste",
+          "Oui : « out of range » veut dire hors limites. La position 4 demande au moins cinq éléments."
+        ],
+        [
+          "Les guillemets",
+          "Non : il n'y a pas de texte ici."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "L'erreur est annoncée à la ligne 4, mais la ligne 4 est correcte.",
+      "ligne": "TypeError: unsupported operand type(s) for +: 'int' and 'str'",
+      "question": "Où chercher ?",
+      "choix": [
+        [
+          "Nulle part, Python se trompe",
+          "Non : il s'est bien arrêté là, mais la cause vient d'avant."
+        ],
+        [
+          "Plus haut, là où les variables ont été créées",
+          "Oui : la ligne annoncée montre où ça casse, pas toujours où est la faute."
+        ],
+        [
+          "Après la ligne 4",
+          "Non : Python n'est pas allé plus loin."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dans le message, il y a 'int' et 'str'.",
+      "ligne": "'int' and 'str'",
+      "question": "Que veulent dire ces deux mots ?",
+      "choix": [
+        [
+          "nombre entier et texte",
+          "Oui : int pour « integer », str pour « string ». Tu verras aussi float, list et dict."
+        ],
+        [
+          "interne et structure",
+          "Non : ce sont des types de valeurs."
+        ],
+        [
+          "deux variables de ton code",
+          "Non : ce sont les types des deux valeurs, pas leurs noms."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On convertit les textes en nombres avant d'additionner.",
+    "code": "textes = [\"12\", \"25\", \"7\"]\ntotal = 0\nfor t in textes:\n    nombre = ___(t)\n    total = total + ___\nprint(___)",
+    "trous": [
+      {
+        "ok": [
+          "int",
+          "float"
+        ],
+        "indice": "Premier trou : le mot qui transforme en nombre entier, en trois lettres. Tu l'as vu dans les messages d'erreur."
+      },
+      {
+        "ok": [
+          "nombre"
+        ],
+        "indice": "Deuxième trou : on additionne la valeur convertie, pas le texte."
+      },
+      {
+        "ok": [
+          "total"
+        ],
+        "indice": "Troisième trou : que veux-tu voir à l'écran ?"
+      }
+    ],
+    "bravo": "C'est juste : 12 + 25 + 7 font 44."
+  },
+  "reparer": [
+    {
+      "consigne": "Lis le message, trouve la cause, répare. Il n'y a qu'un mot à changer.",
+      "code": "retards = [12, 0, 25, 7]\ntotal = sum(retards)\nmoyenne = totale / len(retards)\nprint(moyenne)",
+      "exercice": {
+        "entrees": {
+          "retards": [
+            12,
+            0,
+            25,
+            7
+          ]
+        },
+        "attendus": {
+          "moyenne": 11.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retards": [
+                10,
+                20
+              ]
+            },
+            "attendus": {
+              "moyenne": 15.0
+            }
+          }
+        ],
+        "affiche": [
+          "moyenne"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : totale n'existait pas, la variable s'appelle total."
+      }
+    },
+    {
+      "consigne": "L'erreur est annoncée à la ligne 3. La cause est-elle vraiment là ?",
+      "code": "distance = 150\nduree = \"2\"\nvitesse = distance / duree\nprint(vitesse)",
+      "exercice": {
+        "entrees": {
+          "distance": 150,
+          "duree": 2
+        },
+        "attendus": {
+          "vitesse": 75.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "distance": 90,
+              "duree": 1
+            },
+            "attendus": {
+              "vitesse": 90.0
+            }
+          }
+        ],
+        "affiche": [
+          "vitesse"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : la faute était à la ligne 2, une ligne avant l'endroit où Python s'est arrêté."
+      }
+    },
+    {
+      "consigne": "Une liste vide fait planter cette fonction. Elle doit renvoyer 0 dans ce cas.",
+      "code": "def moyenne(valeurs):\n    return sum(valeurs) / len(valeurs)\n\nprint(moyenne([]))",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "affiche": [
+          "0"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : un if protège la division. Prévoir les cas limites, c'est ce qui rend un code solide.",
+        "appels": [
+          {
+            "appel": "moyenne([])",
+            "attendu": 0
+          },
+          {
+            "appel": "moyenne([10, 20])",
+            "attendu": 15.0
+          }
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Un fichier a mal été exporté : tous les poids sont des textes. Crée la liste textes avec \"40\", \"100\" et \"70\" (avec les guillemets). Fabrique la liste poids, qui contient les mêmes valeurs en nombres, puis range leur moyenne dans moyenne et affiche-la.",
+    "indices": [
+      "Prépare poids = [] avant la boucle.",
+      "Dans la boucle : poids.append(int(t))",
+      "La moyenne, après la boucle : sum(poids) / len(poids)"
+    ],
+    "exercice": {
+      "entrees": {
+        "textes": [
+          "40",
+          "100",
+          "70"
+        ]
+      },
+      "attendus": {
+        "poids": [
+          40,
+          100,
+          70
+        ],
+        "moyenne": 70.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "textes": [
+              "5",
+              "15"
+            ]
+          },
+          "attendus": {
+            "poids": [
+              5,
+              15
+            ],
+            "moyenne": 10.0
+          }
+        }
+      ],
+      "affiche": [
+        "moyenne"
+      ],
+      "erreurs": [
+        {
+          "nom": "poids",
+          "valeur": [
+            "40",
+            "100",
+            "70"
+          ],
+          "message": "poids contient encore des textes. Convertis chaque valeur avec int."
+        }
+      ],
+      "bravo": "C'est juste. Ce problème arrive tout le temps avec de vrais fichiers : tu sais maintenant le reconnaître et le corriger."
+    }
+  }
+}

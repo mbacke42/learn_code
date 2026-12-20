@@ -1,0 +1,640 @@
+{
+  "id": 304,
+  "module": "PySpark",
+  "etape": 1,
+  "numero": 4,
+  "titre": "Comment créer une colonne ?",
+  "intro": "En Pandas, tu écris df[\"heures\"] = …, et le tableau change. Un DataFrame Spark ne change jamais : tu en décris un nouveau, avec une colonne de plus.",
+  "deja": "Filtrer, choisir et ranger avec F.col.",
+  "nouveau": "Ajouter une colonne avec withColumn, choisir une valeur avec when, et convertir un type.",
+  "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis = colis.withColumn(\"heures\", F.col(\"retard\") / 60)\ncolis = colis.withColumn(\"niveau\", F.when(F.col(\"retard\") > 10, \"grave\").otherwise(\"ok\"))\ngraves = colis.filter(F.col(\"niveau\") == \"grave\")\ngraves.show()",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ],
+        [
+          "functions as F",
+          "les fonctions sur les colonnes ; F est leur surnom habituel"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Décrit un nouveau tableau, avec une colonne heures.",
+      "morceaux": [
+        [
+          "withColumn",
+          "« avec la colonne » : d'abord son nom, ensuite son calcul"
+        ],
+        [
+          "colis =",
+          "on garde le même nom pour le nouveau tableau"
+        ],
+        [
+          "avec Pandas",
+          "colis[\"heures\"] = colis[\"retard\"] / 60"
+        ]
+      ],
+      "sans": "la colonne heures n'existe pas, mais le reste marche."
+    },
+    "6": {
+      "fr": "Ajoute une étiquette choisie ligne par ligne.",
+      "morceaux": [
+        [
+          "F.when(question, valeur)",
+          "la valeur quand c'est vrai"
+        ],
+        [
+          ".otherwise(valeur)",
+          "la valeur dans les autres cas"
+        ],
+        [
+          "avec Pandas",
+          "np.where(question, valeur, autre valeur)"
+        ]
+      ],
+      "sans": "la colonne niveau n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Filtre sur la colonne que tu viens de créer.",
+      "morceaux": [
+        [
+          "niveau",
+          "elle est dans le plan, donc Spark la connaît"
+        ]
+      ],
+      "sans": "graves n'existe pas, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Lance le calcul et affiche le résultat.",
+      "morceaux": [
+        [
+          "show()",
+          "l'action"
+        ]
+      ],
+      "sans": "rien n'est calculé, et tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "On écrit cette ligne seule, sans colis = devant.",
+      "ligne": "colis.withColumn(\"heures\", F.col(\"retard\") / 60)",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "colis a une colonne de plus",
+          "Non : un DataFrame Spark ne change jamais."
+        ],
+        [
+          "Rien n'est gardé",
+          "Oui : tu as décrit un nouveau tableau, sans lui donner de nom."
+        ],
+        [
+          "Spark plante",
+          "Non, et c'est un piège : aucun message."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On oublie otherwise.",
+      "ligne": "F.when(F.col(\"retard\") > 10, \"grave\")",
+      "question": "Que contiennent les autres lignes ?",
+      "choix": [
+        [
+          "\"grave\" aussi",
+          "Non : seulement si la condition est vraie."
+        ],
+        [
+          "null",
+          "Oui : une case vide. Parfois c'est voulu, souvent c'est un oubli."
+        ],
+        [
+          "\"ok\"",
+          "Non : Spark ne peut pas deviner ce mot."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La colonne poids contient du texte : \"12,5\".",
+      "ligne": "F.col(\"poids\").cast(\"double\")",
+      "question": "Que donne cette conversion ?",
+      "choix": [
+        [
+          "12.5",
+          "Non : Spark attend un point, pas une virgule."
+        ],
+        [
+          "Une erreur",
+          "Non : par défaut, Spark 3 ne plante pas."
+        ],
+        [
+          "null",
+          "Oui : la valeur disparaît sans message. Remplace d'abord la virgule, puis compte les null."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "withColumn utilise le nom d'une colonne qui existe déjà.",
+      "ligne": "withColumn(\"poids\", …)",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "La colonne est remplacée dans le nouveau tableau",
+          "Oui : pratique pour convertir un type."
+        ],
+        [
+          "Il y a deux colonnes poids",
+          "Non : withColumn remplace."
+        ],
+        [
+          "Spark refuse",
+          "Non : c'est permis."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Dans le dossier donnees/brut, les poids sont du texte, avec une virgule. On les transforme en nombres.",
+    "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nbrut = spark.read.csv(\"donnees/brut\", header=True, inferSchema=True)\nbrut = brut.___(\"poids\", F.regexp_replace(\"poids\", \",\", ___))\nbrut = brut.withColumn(\"poids\", F.col(\"poids\").___(\"double\"))\nbrut.printSchema()\nbrut.show()",
+    "trous": [
+      {
+        "ok": [
+          "withColumn"
+        ],
+        "indice": "Premier trou : le mot qui ajoute ou remplace une colonne."
+      },
+      {
+        "ok": [
+          "\".\"",
+          "'.'"
+        ],
+        "indice": "Deuxième trou : un point, entre guillemets."
+      },
+      {
+        "ok": [
+          "cast"
+        ],
+        "indice": "Troisième trou : « convertir » dans le langage des bases de données, en quatre lettres."
+      }
+    ],
+    "bravo": "C'est juste : le schéma affiche maintenant poids: double. Tu en auras besoin pour le mini-projet."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code écrit comme en Pandas, et il plante. Trouve la façon de faire de Spark.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis[\"heures\"] = colis[\"retard\"] / 60\ncolis.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "colis": {
+            "$tableau": {
+              "colis": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "C08",
+                "C09",
+                "C10"
+              ],
+              "heures": [
+                0.2,
+                0.0,
+                0.5,
+                0.75,
+                0.05,
+                0.3,
+                0.18333333333333332,
+                0.13333333333333333,
+                0.0,
+                0.36666666666666664
+              ],
+              "poids": [
+                40,
+                100,
+                70,
+                12,
+                5,
+                20,
+                15,
+                65,
+                30,
+                80
+              ],
+              "retard": [
+                12,
+                0,
+                30,
+                45,
+                3,
+                18,
+                11,
+                8,
+                0,
+                22
+              ],
+              "ville": [
+                "Reims",
+                "Lille",
+                "Reims",
+                "Lyon",
+                "Reims",
+                "Lille",
+                "Reims",
+                "Lille",
+                "Paris",
+                "Lyon"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "colis": {
+                "$tableau": {
+                  "colis": [
+                    "K01",
+                    "K02",
+                    "K03",
+                    "K04",
+                    "K05"
+                  ],
+                  "heures": [
+                    0.4166666666666667,
+                    0.23333333333333334,
+                    0.0,
+                    0.1,
+                    0.5166666666666667
+                  ],
+                  "poids": [
+                    60,
+                    10,
+                    35,
+                    90,
+                    8
+                  ],
+                  "retard": [
+                    25,
+                    14,
+                    0,
+                    6,
+                    31
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Reims",
+                    "Lyon",
+                    "Reims",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "heures"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : en Spark, on ne modifie pas, on décrit un nouveau tableau.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais les colis à l'heure n'ont pas d'étiquette. Ils devraient avoir « ok ».",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis = colis.withColumn(\"niveau\", F.when(F.col(\"retard\") > 10, \"grave\"))\ncolis.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "colis": {
+            "$tableau": {
+              "colis": [
+                "C01",
+                "C02",
+                "C03",
+                "C04",
+                "C05",
+                "C06",
+                "C07",
+                "C08",
+                "C09",
+                "C10"
+              ],
+              "niveau": [
+                "grave",
+                "ok",
+                "grave",
+                "grave",
+                "ok",
+                "grave",
+                "grave",
+                "ok",
+                "ok",
+                "grave"
+              ],
+              "poids": [
+                40,
+                100,
+                70,
+                12,
+                5,
+                20,
+                15,
+                65,
+                30,
+                80
+              ],
+              "retard": [
+                12,
+                0,
+                30,
+                45,
+                3,
+                18,
+                11,
+                8,
+                0,
+                22
+              ],
+              "ville": [
+                "Reims",
+                "Lille",
+                "Reims",
+                "Lyon",
+                "Reims",
+                "Lille",
+                "Reims",
+                "Lille",
+                "Paris",
+                "Lyon"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "colis": {
+                "$tableau": {
+                  "colis": [
+                    "K01",
+                    "K02",
+                    "K03",
+                    "K04",
+                    "K05"
+                  ],
+                  "niveau": [
+                    "grave",
+                    "grave",
+                    "ok",
+                    "ok",
+                    "grave"
+                  ],
+                  "poids": [
+                    60,
+                    10,
+                    35,
+                    90,
+                    8
+                  ],
+                  "retard": [
+                    25,
+                    14,
+                    0,
+                    6,
+                    31
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Reims",
+                    "Lyon",
+                    "Reims",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "ok"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : otherwise remplit les autres lignes.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark et lis donnees/colis dans colis. Ajoute une colonne cout : 0.5 euro par kilo, plus 3 euros. Ajoute une colonne type : « lourd » au-dessus de 50 kg, sinon « leger », sans accent. Range le nombre de colis lourds dans nb_lourds. Affiche colis avec show, puis nb_lourds.",
+    "indices": [
+      "colis = colis.withColumn(\"cout\", F.col(\"poids\") * 0.5 + 3)",
+      "F.when(F.col(\"poids\") > 50, \"lourd\").otherwise(\"leger\")",
+      "nb_lourds = colis.filter(F.col(\"type\") == \"lourd\").count()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "colis": {
+          "$tableau": {
+            "colis": [
+              "C01",
+              "C02",
+              "C03",
+              "C04",
+              "C05",
+              "C06",
+              "C07",
+              "C08",
+              "C09",
+              "C10"
+            ],
+            "cout": [
+              23.0,
+              53.0,
+              38.0,
+              9.0,
+              5.5,
+              13.0,
+              10.5,
+              35.5,
+              18.0,
+              43.0
+            ],
+            "poids": [
+              40,
+              100,
+              70,
+              12,
+              5,
+              20,
+              15,
+              65,
+              30,
+              80
+            ],
+            "retard": [
+              12,
+              0,
+              30,
+              45,
+              3,
+              18,
+              11,
+              8,
+              0,
+              22
+            ],
+            "type": [
+              "leger",
+              "lourd",
+              "lourd",
+              "leger",
+              "leger",
+              "leger",
+              "leger",
+              "lourd",
+              "leger",
+              "lourd"
+            ],
+            "ville": [
+              "Reims",
+              "Lille",
+              "Reims",
+              "Lyon",
+              "Reims",
+              "Lille",
+              "Reims",
+              "Lille",
+              "Paris",
+              "Lyon"
+            ]
+          }
+        },
+        "nb_lourds": 4
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "colis": {
+              "$tableau": {
+                "colis": [
+                  "K01",
+                  "K02",
+                  "K03",
+                  "K04",
+                  "K05"
+                ],
+                "cout": [
+                  33.0,
+                  8.0,
+                  20.5,
+                  48.0,
+                  7.0
+                ],
+                "poids": [
+                  60,
+                  10,
+                  35,
+                  90,
+                  8
+                ],
+                "retard": [
+                  25,
+                  14,
+                  0,
+                  6,
+                  31
+                ],
+                "type": [
+                  "lourd",
+                  "leger",
+                  "leger",
+                  "lourd",
+                  "leger"
+                ],
+                "ville": [
+                  "Metz",
+                  "Reims",
+                  "Lyon",
+                  "Reims",
+                  "Lille"
+                ]
+              }
+            },
+            "nb_lourds": 2
+          }
+        }
+      ],
+      "affiche": [
+        "nb_lourds"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : deux colonnes décrites, et un seul vrai calcul à la fin.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "id": 282,
+  "module": "Machine learning",
+  "etape": 8,
+  "numero": 2,
+  "titre": "Et si le calcul était impossible ?",
+  "intro": "Dans beaucoup de vrais modèles, l'étape E n'a pas de formule. MCEM la remplace par des tirages au hasard, puis en fait la moyenne.",
+  "deja": "L'algorithme EM et ses deux étapes.",
+  "nouveau": "Remplacer un calcul exact par une simulation : c'est le « MC », pour Monte Carlo.",
+  "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 1\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=0)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+  "curseurs": [
+    {
+      "nom": "n_tirages",
+      "avant": "n_tirages = ",
+      "valeurs": [
+        1,
+        2,
+        5,
+        10,
+        50,
+        200,
+        1000
+      ],
+      "ligne": 13,
+      "aide": "Nombre de tirages pour chaque durée"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "calcule sur toute une liste d'un coup, sans boucle"
+        ]
+      ],
+      "sans": "np n'existe pas, et le calcul plante."
+    },
+    "2": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "4": {
+      "fr": "Lit 200 durées de livraison, en minutes.",
+      "morceaux": [
+        [
+          ".values",
+          "garde seulement les nombres"
+        ],
+        [
+          "ce qui manque",
+          "on sait qu'il y a des livraisons en ville et à la campagne, mais pas lesquelles"
+        ]
+      ],
+      "sans": "x n'existe pas, et le calcul plante."
+    },
+    "5": {
+      "fr": "Devine deux moyennes de départ, volontairement mauvaises.",
+      "morceaux": [
+        [
+          "m1",
+          "la durée moyenne du groupe 1, sans doute la ville"
+        ],
+        [
+          "m2",
+          "celle du groupe 2"
+        ],
+        [
+          "deux noms, deux valeurs",
+          "Python les range dans l'ordre"
+        ]
+      ],
+      "sans": "m1 et m2 n'existent pas, et le calcul plante."
+    },
+    "6": {
+      "fr": "Fixe l'étalement des durées, supposé connu.",
+      "morceaux": [
+        [
+          "s",
+          "l'écart type : le même pour les deux groupes, pour simplifier"
+        ]
+      ],
+      "sans": "s n'existe pas, et le calcul plante."
+    },
+    "7": {
+      "fr": "Suppose, au départ, autant de livraisons dans chaque groupe.",
+      "morceaux": [
+        [
+          "p",
+          "la part du groupe 1"
+        ]
+      ],
+      "sans": "p n'existe pas, et le calcul plante."
+    },
+    "8": {
+      "fr": "Choisit le nombre de tirages par tour.",
+      "morceaux": [
+        [
+          "1",
+          "très peu : le résultat tremble"
+        ],
+        [
+          "plus",
+          "plus stable, mais plus long"
+        ]
+      ],
+      "sans": "n_tirages n'existe pas, et le tirage plante."
+    },
+    "9": {
+      "fr": "Prépare le hasard.",
+      "morceaux": [
+        [
+          "default_rng(0)",
+          "toujours la même suite de tirages, pour pouvoir comparer"
+        ]
+      ],
+      "sans": "hasard n'existe pas, et le tirage plante."
+    },
+    "10": {
+      "fr": "Répète : simuler, puis recalculer.",
+      "morceaux": [
+        [
+          "E remplacée",
+          "on tire au sort au lieu de calculer"
+        ],
+        [
+          "M inchangée",
+          "exactement comme avant"
+        ]
+      ],
+      "sans": "les lignes décalées n'ont plus de boucle, et Python refuse le code."
+    },
+    "11": {
+      "fr": "À quel point chaque durée colle au groupe 1.",
+      "morceaux": [
+        [
+          "comme dans EM",
+          "la même courbe en cloche"
+        ]
+      ],
+      "sans": "a n'existe pas, et le tirage plante."
+    },
+    "12": {
+      "fr": "Même question pour le groupe 2.",
+      "morceaux": [
+        [
+          "1 - p",
+          "la part du groupe 2"
+        ]
+      ],
+      "sans": "b n'existe pas, et la ligne suivante plante."
+    },
+    "13": {
+      "fr": "Tire au sort le groupe de chaque durée.",
+      "morceaux": [
+        [
+          "hasard.random(…)",
+          "un nombre entre 0 et 1 pour chaque tirage et chaque durée"
+        ],
+        [
+          "< a / (a + b)",
+          "vrai plus souvent quand le groupe 1 est probable"
+        ],
+        [
+          "z",
+          "vrai : groupe 1 ; faux : groupe 2"
+        ]
+      ],
+      "sans": "z n'existe pas, et la ligne suivante plante."
+    },
+    "14": {
+      "fr": "Fait la moyenne des tirages.",
+      "morceaux": [
+        [
+          "mean(axis=0)",
+          "la part de tirages « groupe 1 », durée par durée"
+        ],
+        [
+          "avec 1 tirage",
+          "seulement 0 ou 1, donc les couleurs sont tranchées"
+        ],
+        [
+          "avec 1000 tirages",
+          "presque la probabilité exacte d'EM"
+        ]
+      ],
+      "sans": "poids n'existe pas, et la ligne suivante plante."
+    },
+    "15": {
+      "fr": "Recalcule la moyenne du groupe 1.",
+      "morceaux": [
+        [
+          "poids",
+          "remplace le r d'EM"
+        ]
+      ],
+      "sans": "m1 ne bouge jamais : le groupe 1 reste à sa valeur de départ."
+    },
+    "16": {
+      "fr": "Recalcule la moyenne du groupe 2.",
+      "morceaux": [
+        [
+          "1 - poids",
+          "la part restante"
+        ]
+      ],
+      "sans": "m2 ne bouge jamais : le groupe 2 reste à sa valeur de départ."
+    },
+    "17": {
+      "fr": "Recalcule la part du groupe 1.",
+      "morceaux": [
+        [
+          "poids.mean()",
+          "la part moyenne"
+        ]
+      ],
+      "sans": "p reste à 0.5, et les moyennes sont un peu fausses."
+    },
+    "18": {
+      "fr": "Affiche les trois résultats.",
+      "morceaux": [
+        [
+          "à comparer",
+          "EM trouvait environ 24.4, 46.4 et 0.65"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Pour une durée, la probabilité du groupe 1 est 0.7. Tu fais 1 seul tirage.",
+      "ligne": "z = hasard.random(…) < 0.7",
+      "question": "Que peut valoir poids ?",
+      "choix": [
+        [
+          "0.7",
+          "Non : avec un seul tirage, la moyenne vaut 0 ou 1."
+        ],
+        [
+          "0 ou 1",
+          "Oui : il faudrait beaucoup de tirages pour s'approcher de 0.7."
+        ],
+        [
+          "N'importe quelle valeur",
+          "Non : c'est la moyenne d'un seul vrai ou faux."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tu multiplies le nombre de tirages par 100.",
+      "ligne": "n_tirages",
+      "question": "De combien le tremblement diminue-t-il, environ ?",
+      "choix": [
+        [
+          "100 fois",
+          "Non : le hasard se calme plus lentement que ça."
+        ],
+        [
+          "10 fois",
+          "Oui : l'erreur diminue comme la racine carrée du nombre de tirages. La précision coûte cher."
+        ],
+        [
+          "Il ne change pas",
+          "Non : plus de tirages donnent une moyenne plus stable."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Ici, EM calculait l'étape E exactement.",
+      "ligne": "MCEM",
+      "question": "Pourquoi apprendre MCEM alors ?",
+      "choix": [
+        [
+          "Il est toujours plus précis",
+          "Non : quand la formule existe, EM est préférable."
+        ],
+        [
+          "Pour les modèles où aucune formule n'existe",
+          "Oui : par exemple certains modèles à effets aléatoires. Cet exemple simple permet de comparer avec la bonne réponse."
+        ],
+        [
+          "Il est toujours plus rapide",
+          "Non : les tirages prennent du temps."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Les premiers tours sont loin du but, les derniers en sont proches.",
+      "ligne": "n_tirages",
+      "question": "Comment dépenser les tirages au mieux ?",
+      "choix": [
+        [
+          "Beaucoup au début, peu à la fin",
+          "Non : au début, une estimation grossière suffit."
+        ],
+        [
+          "Peu au début, beaucoup à la fin",
+          "Oui : c'est la stratégie classique. On avance vite, puis on précise."
+        ],
+        [
+          "Toujours le même nombre",
+          "Ça marche, mais on gaspille des tirages au début."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la simulation, avec 100 tirages.",
+    "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 100\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.___((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=___)\n    m1 = (___ * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+    "trous": [
+      {
+        "ok": [
+          "random"
+        ],
+        "indice": "Premier trou : « au hasard » en anglais."
+      },
+      {
+        "ok": [
+          "0"
+        ],
+        "indice": "Deuxième trou : on fait la moyenne sur les tirages, qui sont la première dimension."
+      },
+      {
+        "ok": [
+          "poids"
+        ],
+        "indice": "Troisième trou : ce qui remplace le r d'EM."
+      }
+    ],
+    "bravo": "C'est juste. Avec 100 tirages, les courbes sont presque aussi lisses que celles d'EM."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 50\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=1)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+      "exercice": {
+        "calcul": true,
+        "solution": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 50\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=0)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+        "resultats": [
+          "m1",
+          "m2",
+          "p"
+        ],
+        "aides": {},
+        "bravo": "Réparé : il faut une valeur par durée, donc la moyenne se fait sur les tirages, axis=0.",
+        "marge": 1.5,
+        "contient": [
+          [
+            "random",
+            "Il manque les tirages au hasard : c'est toute l'idée de MCEM. Utilise hasard.random(…)."
+          ]
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais les deux groupes finissent au même endroit : les tirages ignorent les probabilités.",
+      "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 1\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < 0.5\n    poids = z.mean(axis=0)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+      "exercice": {
+        "calcul": true,
+        "solution": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 1\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=0)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+        "resultats": [
+          "m1",
+          "m2",
+          "p"
+        ],
+        "aides": {
+          "m1": "À quoi compares-tu les nombres tirés au hasard ?"
+        },
+        "bravo": "Réparé : chaque durée est maintenant tirée selon sa propre probabilité.",
+        "marge": 1.5,
+        "contient": [
+          [
+            "random",
+            "Il manque les tirages au hasard : c'est toute l'idée de MCEM. Utilise hasard.random(…)."
+          ]
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Reprends donnees/attentes.csv (colonne attente), et écris MCEM avec 50 tirages : m1 = 2.0, m2 = 10.0, s = 3, p = 0.5 au départ, pendant 20 tours, avec np.random.default_rng(1). Affiche m1, m2 et p à la fin. Un petit écart avec la correction est normal : c'est du hasard.",
+    "indices": [
+      "hasard = np.random.default_rng(1), avant la boucle.",
+      "z = hasard.random((50, len(x))) < a / (a + b)",
+      "poids = z.mean(axis=0), puis m1, m2 et p comme dans EM."
+    ],
+    "exercice": {
+      "calcul": true,
+      "solution": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/attentes.csv\")[\"attente\"].values\nm1, m2 = 2.0, 10.0\ns = 3\np = 0.5\nn_tirages = 50\nhasard = np.random.default_rng(1)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=0)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
+      "resultats": [
+        "m1",
+        "m2",
+        "p"
+      ],
+      "aides": {
+        "m1": "Vérifie le fichier, les valeurs de départ et les 20 tours."
+      },
+      "bravo": "Bravo, tu as terminé le module de machine learning. Tu as écrit MCEM à la main, et tu retrouves presque exactement le résultat d'EM.",
+      "marge": 0.4,
+      "contient": [
+        [
+          "random",
+          "Il manque les tirages au hasard : c'est toute l'idée de MCEM. Utilise hasard.random(…)."
+        ]
+      ]
+    }
+  }
+}

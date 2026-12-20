@@ -1,0 +1,357 @@
+{
+  "id": 103,
+  "module": "Fondements Python pour la data",
+  "etape": 1,
+  "numero": 3,
+  "titre": "Comment tout ranger au même endroit ?",
+  "intro": "Un dictionnaire garde plusieurs informations, chacune avec une étiquette.",
+  "deja": "Les variables et les listes, où on retrouve un élément par sa position.",
+  "nouveau": "Retrouver une information par son nom, la changer et en ajouter une.",
+  "code": "livraison = {\"ville\": \"Reims\", \"distance\": 150, \"retard\": 12}\nville = livraison[\"ville\"]\nlivraison[\"retard\"] = 30\nlivraison[\"livree\"] = True\nheures = livraison[\"retard\"] / 60\nprint(f\"{ville} : {heures} h de retard\")",
+  "explications": {
+    "1": {
+      "fr": "Crée une livraison avec trois informations.",
+      "morceaux": [
+        [
+          "{ }",
+          "les accolades fabriquent le dictionnaire"
+        ],
+        [
+          "\"ville\"",
+          "la clé : l'étiquette de l'information"
+        ],
+        [
+          ":",
+          "sépare la clé de sa valeur"
+        ],
+        [
+          "\"Reims\"",
+          "la valeur rangée sous cette clé"
+        ]
+      ],
+      "sans": "livraison n'existe pas, et la ligne 2 plante."
+    },
+    "2": {
+      "fr": "Retrouve la ville par son étiquette.",
+      "morceaux": [
+        [
+          "livraison[\"ville\"]",
+          "donne la valeur rangée sous la clé ville"
+        ],
+        [
+          "à comparer",
+          "dans une liste, on utilise une position ; ici, un nom"
+        ]
+      ],
+      "sans": "ville n'existe pas, et print plante."
+    },
+    "3": {
+      "fr": "Change le retard : 30 remplace 12.",
+      "morceaux": [
+        [
+          "livraison[\"retard\"] =",
+          "la clé existe déjà, donc sa valeur est remplacée"
+        ]
+      ],
+      "sans": "le retard reste à 12, et heures vaut 0.2."
+    },
+    "4": {
+      "fr": "Ajoute une information.",
+      "morceaux": [
+        [
+          "\"livree\"",
+          "la clé n'existe pas encore, donc Python la crée"
+        ],
+        [
+          "True",
+          "vrai, sans guillemets et avec une majuscule"
+        ]
+      ],
+      "sans": "la livraison garde trois informations, et le reste marche quand même."
+    },
+    "5": {
+      "fr": "Convertit le retard en heures.",
+      "morceaux": [
+        [
+          "livraison[\"retard\"]",
+          "30, la nouvelle valeur"
+        ],
+        [
+          "/ 60",
+          "60 minutes dans une heure"
+        ]
+      ],
+      "sans": "heures n'existe pas, et print plante."
+    },
+    "6": {
+      "fr": "Affiche le résumé à l'écran.",
+      "morceaux": [
+        [
+          "f\"{ville}\"",
+          "glisse la valeur des variables dans le texte"
+        ]
+      ],
+      "sans": "tout est prêt, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "livraison = {\"ville\": \"Lille\", \"retard\": 5}",
+      "ligne": "x = livraison[\"retard\"]",
+      "question": "Que vaut x ?",
+      "choix": [
+        [
+          "\"retard\"",
+          "Non : ça, c'est la clé. Python te donne sa valeur."
+        ],
+        [
+          "5",
+          "Oui : 5 est la valeur rangée sous la clé retard."
+        ],
+        [
+          "1",
+          "Non : dans un dictionnaire, on ne raisonne pas en position."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "livraison = {\"ville\": \"Lille\", \"retard\": 5}",
+      "ligne": "x = livraison[\"poids\"]",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "x vaut 0",
+          "Non : Python n'invente pas de valeur."
+        ],
+        [
+          "Python ajoute la clé poids",
+          "Non : il l'ajoute seulement si tu écris livraison[\"poids\"] = quelque chose."
+        ],
+        [
+          "Python plante",
+          "Oui : on ne peut pas lire une clé qui n'existe pas. L'erreur s'appelle KeyError."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "livraison = {\"ville\": \"Lille\", \"retard\": 5}",
+      "ligne": "livraison[\"retard\"] = 8",
+      "question": "Combien d'informations contient livraison ensuite ?",
+      "choix": [
+        [
+          "2",
+          "Oui : la clé retard existait déjà, sa valeur est juste remplacée."
+        ],
+        [
+          "3",
+          "Non : une clé n'apparaît qu'une seule fois dans un dictionnaire."
+        ],
+        [
+          "1",
+          "Non : la ville n'a pas été effacée."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "livraisons = [{\"ville\": \"Reims\"}, {\"ville\": \"Lyon\"}]",
+      "ligne": "x = livraisons[1][\"ville\"]",
+      "question": "Que vaut x ?",
+      "choix": [
+        [
+          "\"Reims\"",
+          "Non : Reims est dans la livraison à la position 0."
+        ],
+        [
+          "\"Lyon\"",
+          "Oui : la position 1 donne la deuxième livraison, puis la clé donne sa ville. Un tableau Pandas ressemble beaucoup à ça."
+        ],
+        [
+          "Python plante",
+          "Non : on peut mettre des dictionnaires dans une liste, et enchaîner les crochets."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On calcule la place qui reste dans un camion, puis on la range dans le dictionnaire.",
+    "code": "camion = {\"charge\": 800, \"maximum\": 1200}\nreste = camion[\"maximum\"] - camion[___]\ncamion[\"reste\"] = ___\nprint(camion[___])",
+    "trous": [
+      {
+        "ok": [
+          "\"charge\"",
+          "'charge'"
+        ],
+        "indice": "Premier trou : quelle clé contient le poids déjà chargé ? N'oublie pas les guillemets."
+      },
+      {
+        "ok": [
+          "reste"
+        ],
+        "indice": "Deuxième trou : quelle variable contient le résultat du calcul ? Ici, sans guillemets."
+      },
+      {
+        "ok": [
+          "\"reste\"",
+          "'reste'"
+        ],
+        "indice": "Troisième trou : quelle clé viens-tu d'ajouter ? Avec des guillemets."
+      }
+    ],
+    "bravo": "C'est juste : il reste 400 kg de place."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "livraison = {\"ville\": \"Reims\", \"retard\": 12}\nville = livraison[\"Ville\"]\nprint(ville)",
+      "exercice": {
+        "entrees": {
+          "livraison": {
+            "ville": "Reims",
+            "retard": 12
+          }
+        },
+        "attendus": {
+          "ville": "Reims"
+        },
+        "autres": [
+          {
+            "entrees": {
+              "livraison": {
+                "ville": "Lyon",
+                "retard": 3
+              }
+            },
+            "attendus": {
+              "ville": "Lyon"
+            }
+          }
+        ],
+        "affiche": [
+          "ville"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : pour Python, Ville et ville sont deux clés différentes."
+      }
+    },
+    {
+      "consigne": "On veut passer le retard à 20. Le code ne plante pas, mais le dictionnaire est faux. Trouve pourquoi.",
+      "code": "livraison = {\"ville\": \"Reims\", \"retard\": 12}\nlivraison[\"retards\"] = 20\nprint(livraison)",
+      "exercice": {
+        "entrees": {
+          "livraison": {
+            "ville": "Reims",
+            "retard": 12
+          }
+        },
+        "attendus": {
+          "livraison": {
+            "ville": "Reims",
+            "retard": 20
+          }
+        },
+        "autres": [
+          {
+            "entrees": {
+              "livraison": {
+                "ville": "Lyon",
+                "retard": 3
+              }
+            },
+            "attendus": {
+              "livraison": {
+                "ville": "Lyon",
+                "retard": 20
+              }
+            }
+          }
+        ],
+        "affiche": [],
+        "erreurs": [
+          {
+            "nom": "livraison",
+            "valeur": {
+              "ville": "Reims",
+              "retard": 12,
+              "retards": 20
+            },
+            "message": "livraison contient maintenant retard et retards. Compare le nom des deux clés, lettre par lettre."
+          }
+        ],
+        "bravo": "Réparé : avec un s en trop, Python créait une nouvelle clé au lieu de changer l'ancienne."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Crée le dictionnaire livraison avec trois clés : ville (Lyon), distance (240) et litres (60). Ajoute ensuite une clé consommation : les litres divisés par la distance, fois 100. Puis affiche la consommation.",
+    "indices": [
+      "Le dictionnaire s'écrit avec des accolades, et chaque clé est entre guillemets, suivie de deux-points.",
+      "Pour lire une valeur : livraison[\"litres\"]",
+      "Pour ajouter une clé : livraison[\"consommation\"] = ton calcul"
+    ],
+    "exercice": {
+      "entrees": {
+        "livraison": {
+          "ville": "Lyon",
+          "distance": 240,
+          "litres": 60
+        }
+      },
+      "attendus": {
+        "livraison": {
+          "ville": "Lyon",
+          "distance": 240,
+          "litres": 60,
+          "consommation": 25.0
+        }
+      },
+      "autres": [
+        {
+          "entrees": {
+            "livraison": {
+              "ville": "Paris",
+              "distance": 500,
+              "litres": 100
+            }
+          },
+          "attendus": {
+            "livraison": {
+              "ville": "Paris",
+              "distance": 500,
+              "litres": 100,
+              "consommation": 20.0
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "25"
+      ],
+      "erreurs": [
+        {
+          "nom": "livraison",
+          "valeur": {
+            "ville": "Lyon",
+            "distance": 240,
+            "litres": 60,
+            "consommation": 0.25
+          },
+          "message": "0.25, c'est la consommation pour 1 km. Multiplie par 100."
+        },
+        {
+          "nom": "livraison",
+          "valeur": {
+            "ville": "Lyon",
+            "distance": 240,
+            "litres": 60
+          },
+          "message": "Le dictionnaire de départ est bon. Il manque la clé consommation."
+        }
+      ],
+      "bravo": "C'est juste, et ton code marche aussi avec une autre livraison : je l'ai essayé."
+    }
+  }
+}

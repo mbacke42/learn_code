@@ -1,0 +1,319 @@
+{
+  "id": 213,
+  "module": "Machine learning",
+  "etape": 1,
+  "numero": 4,
+  "titre": "Et si on comparait deux nuages de points ?",
+  "intro": "LDA résume chaque classe par un centre et une forme, puis trace la frontière entre les deux.",
+  "deja": "Classer avec une frontière droite et mesurer un score.",
+  "nouveau": "Comprendre ce que LDA retient des données : un centre par classe, une forme commune.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\ny_pred = lda.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge le modèle LDA.",
+      "morceaux": [
+        [
+          "LinearDiscriminantAnalysis",
+          "LDA, pour analyse discriminante linéaire"
+        ],
+        [
+          "sklearn.discriminant_analysis",
+          "il n'est pas rangé avec les modèles linéaires"
+        ]
+      ],
+      "sans": "Python ne connaît pas LinearDiscriminantAnalysis."
+    },
+    "4": {
+      "fr": "Charge la mesure des bonnes réponses.",
+      "morceaux": [
+        [
+          "accuracy_score",
+          "la part de prédictions justes"
+        ]
+      ],
+      "sans": "Python ne connaît pas accuracy_score."
+    },
+    "6": {
+      "fr": "Lit les mêmes 200 livraisons que la leçon précédente.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Garde les deux mêmes informations.",
+      "morceaux": [
+        [
+          "X",
+          "distance et trafic"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Choisit la réponse : en retard ou non.",
+      "morceaux": [
+        [
+          "y",
+          "1 pour un retard, 0 sinon"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "9": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "10": {
+      "fr": "Crée un modèle LDA vide.",
+      "morceaux": [
+        [
+          "lda",
+          "le nom que tu choisis"
+        ]
+      ],
+      "sans": "lda n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Mesure chaque nuage, puis trace la frontière.",
+      "morceaux": [
+        [
+          "les ronds blancs",
+          "le centre de chaque classe, sa moyenne"
+        ],
+        [
+          "les ellipses",
+          "la forme du nuage : LDA suppose la même pour les deux classes"
+        ],
+        [
+          "la frontière",
+          "deux formes identiques donnent une ligne droite"
+        ]
+      ],
+      "sans": "le modèle reste vide, et predict plante."
+    },
+    "12": {
+      "fr": "Classe les livraisons cachées.",
+      "morceaux": [
+        [
+          "predict",
+          "chaque point prend la classe de son côté de la frontière"
+        ],
+        [
+          "les croix",
+          "les livraisons mal classées"
+        ]
+      ],
+      "sans": "y_pred n'existe pas, et la mesure plante."
+    },
+    "13": {
+      "fr": "Calcule la part de bonnes réponses.",
+      "morceaux": [
+        [
+          "y_test, y_pred",
+          "les vraies réponses, puis celles du modèle"
+        ]
+      ],
+      "sans": "score n'existe pas, et print plante."
+    },
+    "14": {
+      "fr": "Affiche le score à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre le résultat"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "LDA résume chaque classe avec très peu d'informations.",
+      "ligne": "lda.fit(X_train, y_train)",
+      "question": "Que retient-il surtout de chaque classe ?",
+      "choix": [
+        [
+          "Tous ses points",
+          "Non : il les utilise pour calculer, mais ne garde qu'un résumé."
+        ],
+        [
+          "Son centre, plus une forme commune",
+          "Oui : la moyenne de chaque classe, et une même forme pour toutes."
+        ],
+        [
+          "Son point le plus éloigné",
+          "Non : il se sert de la moyenne et de la dispersion."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Les deux ellipses ont la même taille et la même orientation.",
+      "ligne": "LinearDiscriminantAnalysis()",
+      "question": "Quelle est la forme de la frontière ?",
+      "choix": [
+        [
+          "Droite",
+          "Oui : c'est le « linéaire » de LDA. Deux formes identiques donnent une ligne droite."
+        ],
+        [
+          "Courbe",
+          "Non : il faudrait des formes différentes. C'est l'idée de QDA, juste après."
+        ],
+        [
+          "Un cercle",
+          "Non : pas avec deux formes identiques."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Régression logistique et LDA donnent ici des résultats proches.",
+      "ligne": "lda.predict(X_test)",
+      "question": "Pourquoi ?",
+      "choix": [
+        [
+          "C'est le même calcul",
+          "Non : la logistique cherche directement la frontière, LDA décrit d'abord les nuages."
+        ],
+        [
+          "Les deux tracent une frontière droite",
+          "Oui : elles y arrivent autrement, mais la forme finale est la même."
+        ],
+        [
+          "Par hasard",
+          "Non : quand les nuages ont des formes proches, c'est attendu."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dans une classe, trois points sont très loin des autres.",
+      "ligne": "lda.fit(X_train, y_train)",
+      "question": "Quel est le risque ?",
+      "choix": [
+        [
+          "Aucun, LDA les ignore",
+          "Non : il utilise tous les points d'entraînement."
+        ],
+        [
+          "Ils déplacent le centre et déforment l'ellipse",
+          "Oui : la moyenne est sensible aux points extrêmes, donc la frontière bouge."
+        ],
+        [
+          "Python plante",
+          "Non : le calcul se fait, et c'est pour ça qu'il faut regarder ses données."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète l'import, puis l'entraînement.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.___ import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.___(X_train, y_train)\ny_pred = lda.predict(___)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+    "trous": [
+      {
+        "ok": [
+          "discriminant_analysis"
+        ],
+        "indice": "Premier trou : la partie de scikit-learn qui contient LDA. C'est « analyse discriminante » en anglais, avec un tiret bas."
+      },
+      {
+        "ok": [
+          "fit"
+        ],
+        "indice": "Deuxième trou : quel mot dit au modèle d'apprendre ?"
+      },
+      {
+        "ok": [
+          "X_test"
+        ],
+        "indice": "Troisième trou : on prédit sur les livraisons cachées."
+      }
+    ],
+    "bravo": "C'est juste. Regarde les deux ellipses en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante dès l'import. Répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\ny_pred = lda.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\ny_pred = lda.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : LDA est rangé dans sklearn.discriminant_analysis.",
+        "aides": {}
+      }
+    },
+    {
+      "consigne": "Celui-ci a un score presque parfait. C'est suspect : trouve pourquoi.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"retard\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\ny_pred = lda.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\ny_pred = lda.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : la réponse était dans X. On appelle ça une fuite de données. Un score trop beau doit toujours t'alerter.",
+        "aides": {}
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/retards.csv, prédis retard à partir de distance et trafic, avec LDA. Cette fois, utilise test_size=0.25 et random_state=1. Range la part de bonnes réponses dans score, puis affiche-la.",
+    "indices": [
+      "L'import vient de sklearn.discriminant_analysis.",
+      "Le déroulé est le même que pour la régression logistique : seul le modèle change.",
+      "score = accuracy_score(y_test, y_pred)"
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\ny_pred = lda.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+      "resultats": [
+        "score"
+      ],
+      "split": "test_size=0.25 et random_state=1",
+      "bravo": "C'est juste. Tu vois que le déroulé ne change pas d'un modèle à l'autre : séparer, créer, fit, predict, mesurer.",
+      "aides": {}
+    }
+  }
+}

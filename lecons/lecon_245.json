@@ -1,0 +1,60 @@
+{
+  "id": 245,
+  "module": "Machine learning",
+  "etape": 4,
+  "numero": 5,
+  "type": "projet",
+  "titre": "Mini-projet : segmenter des clients",
+  "intro": "Ton équipe veut savoir combien de types de clients elle a, et lequel dépense le plus.",
+  "deja": "K-means, K-medoids, DBSCAN et Affinity Propagation.",
+  "nouveau": "Choisir le nombre de groupes avec des chiffres, puis décrire un groupe à quelqu'un.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "Avec donnees/segments.csv, mets visites et montant dans X. Utilise K-means avec n_init=10 et random_state=0. Essaie 2, 3, 4, 5 puis 6 groupes, garde le meilleur nombre, puis décris le groupe qui dépense le plus.",
+    "objectifs": [
+      [
+        "scores",
+        "La liste des cinq notes de silhouette, dans l'ordre de 2 à 6 groupes"
+      ],
+      [
+        "meilleur_k",
+        "Le nombre de groupes qui a la meilleure note"
+      ],
+      [
+        "meilleur_montant",
+        "Le montant moyen du groupe qui dépense le plus"
+      ],
+      [
+        "taille",
+        "Le nombre de clients dans ce groupe"
+      ]
+    ],
+    "indices": [
+      "Une boucle : for k in [2, 3, 4, 5, 6], avec scores.append(…) dedans.",
+      "scores.index(max(scores)) donne une position. La position 0 correspond à 2 groupes.",
+      "df.groupby(\"groupe\")[\"montant\"].mean() donne le montant moyen de chaque groupe."
+    ],
+    "exercice": {
+      "groupes": true,
+      "solution": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/segments.csv\")\nX = df[[\"visites\", \"montant\"]]\nscores = []\nfor k in [2, 3, 4, 5, 6]:\n    essai = KMeans(n_clusters=k, n_init=10, random_state=0)\n    essai.fit(X)\n    scores.append(silhouette_score(X, essai.labels_))\nmeilleur_k = scores.index(max(scores)) + 2\nmodel = KMeans(n_clusters=meilleur_k, n_init=10, random_state=0)\nmodel.fit(X)\ndf[\"groupe\"] = model.labels_\nmoyennes = df.groupby(\"groupe\")[\"montant\"].mean()\nmeilleur_montant = moyennes.max()\ntaille = (df[\"groupe\"] == moyennes.idxmax()).sum()\nprint(meilleur_k, meilleur_montant, taille)",
+      "resultats": [
+        "scores",
+        "meilleur_k",
+        "meilleur_montant",
+        "taille"
+      ],
+      "bravo": "Bravo, l'étape 4 est terminée : tu as trouvé des groupes sans aucune réponse connue, et tu sais décrire le plus intéressant.",
+      "aides": {
+        "scores": "Vérifie n_init=10, random_state=0 et l'ordre de 2 à 6.",
+        "meilleur_k": "C'est le nombre de groupes, pas sa position dans la liste.",
+        "meilleur_montant": "Regroupe par le groupe trouvé avec le meilleur nombre, puis prends la plus grande moyenne.",
+        "taille": "Compte les clients du groupe qui a la plus grande moyenne."
+      },
+      "affiche": [
+        "meilleur_k",
+        "meilleur_montant",
+        "taille"
+      ]
+    }
+  }
+}

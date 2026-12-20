@@ -1,0 +1,358 @@
+{
+  "id": 273,
+  "module": "Machine learning",
+  "etape": 7,
+  "numero": 3,
+  "titre": "À quelle vitesse faut-il apprendre ?",
+  "intro": "Le taux d'apprentissage est le réglage le plus important d'un réseau. Trop petit, il n'avance pas. Trop grand, il rate sa cible.",
+  "deja": "Les couches de neurones et les epochs.",
+  "nouveau": "Lire une courbe de loss, et régler le taux d'apprentissage et le nombre d'epochs.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.01, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.loss_\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+  "curseurs": [
+    {
+      "nom": "learning_rate_init",
+      "valeurs": [
+        0.0001,
+        0.001,
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1
+      ],
+      "ligne": 10,
+      "aide": "Taux d'apprentissage"
+    },
+    {
+      "nom": "max_iter",
+      "min": 20,
+      "max": 400,
+      "pas": 20,
+      "decimales": 0,
+      "ligne": 10,
+      "aide": "Nombre maximum d'epochs"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge le réseau de neurones.",
+      "morceaux": [
+        [
+          "MLPClassifier",
+          "MLP : « perceptron multicouche », plusieurs couches de neurones"
+        ]
+      ],
+      "sans": "Python ne connaît pas MLPClassifier."
+    },
+    "5": {
+      "fr": "Lit 280 adresses autour du dépôt.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Choisit la position, en kilomètres depuis le dépôt.",
+      "morceaux": [
+        [
+          "est, nord",
+          "0 et 0 : le dépôt ; négatif : à l'ouest ou au sud"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "7": {
+      "fr": "Choisit la réponse : livraison en moins d'une heure, ou non.",
+      "morceaux": [
+        [
+          "à regarder",
+          "les adresses rapides forment une zone ronde"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "9": {
+      "fr": "Choisit deux réglages de l'entraînement.",
+      "morceaux": [
+        [
+          "learning_rate_init=0.01",
+          "la taille des corrections"
+        ],
+        [
+          "max_iter=300",
+          "le nombre maximum d'epochs ; il s'arrête avant si la loss ne baisse plus"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "10": {
+      "fr": "Apprend, en corrigeant les poids à chaque passage.",
+      "morceaux": [
+        [
+          "la courbe",
+          "la loss à chaque epoch : elle doit descendre, puis se calmer"
+        ],
+        [
+          "trop lent",
+          "elle descend encore à la fin"
+        ],
+        [
+          "trop rapide",
+          "elle saute, ou se bloque"
+        ]
+      ],
+      "sans": "le réseau reste vide, et la ligne suivante plante."
+    },
+    "11": {
+      "fr": "Garde la dernière loss.",
+      "morceaux": [
+        [
+          "loss_",
+          "la mesure d'erreur que le réseau cherche à réduire"
+        ],
+        [
+          "plus bas",
+          "il se trompe moins sur l'entraînement"
+        ]
+      ],
+      "sans": "loss n'existe pas, et print plante."
+    },
+    "12": {
+      "fr": "Note le réseau sur des adresses jamais vues.",
+      "morceaux": [
+        [
+          "score_test",
+          "la vraie note"
+        ]
+      ],
+      "sans": "score_test n'existe pas, et print plante."
+    },
+    "13": {
+      "fr": "Affiche la loss et la note de test.",
+      "morceaux": [
+        [
+          "à savoir",
+          "une loss très basse ne garantit pas un bon test"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Après 300 epochs, la loss descend encore nettement.",
+      "ligne": "learning_rate_init=0.0001",
+      "question": "Que fais-tu ?",
+      "choix": [
+        [
+          "J'arrête, c'est fini",
+          "Non : le réseau n'a pas terminé d'apprendre."
+        ],
+        [
+          "J'augmente le taux, ou le nombre d'epochs",
+          "Oui : les corrections sont trop petites pour le temps donné."
+        ],
+        [
+          "Je retire des neurones",
+          "Non : le problème est la vitesse, pas la taille."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La loss monte et descend brutalement.",
+      "ligne": "learning_rate_init=1",
+      "question": "Quelle est la cause la plus probable ?",
+      "choix": [
+        [
+          "Un taux trop grand",
+          "Oui : les corrections dépassent la cible à chaque fois."
+        ],
+        [
+          "Un taux trop petit",
+          "Non : la courbe serait lisse et lente."
+        ],
+        [
+          "Trop de données",
+          "Non : ça n'a pas cet effet."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Il y a 196 adresses d'entraînement.",
+      "ligne": "une epoch",
+      "question": "Combien d'adresses le réseau voit-il en une epoch ?",
+      "choix": [
+        [
+          "1",
+          "Non : ce serait une seule petite correction."
+        ],
+        [
+          "196",
+          "Oui : une epoch, c'est un passage complet sur l'entraînement."
+        ],
+        [
+          "Cela dépend du taux",
+          "Non : le taux règle la taille des corrections, pas le nombre d'adresses."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "max_iter vaut 300, mais le réseau s'arrête à l'epoch 171.",
+      "ligne": "model.n_iter_",
+      "question": "Pourquoi ?",
+      "choix": [
+        [
+          "Il a planté",
+          "Non : tout va bien."
+        ],
+        [
+          "La loss ne baissait presque plus",
+          "Oui : scikit-learn s'arrête quand il ne progresse plus pendant 10 epochs."
+        ],
+        [
+          "Il manque des données",
+          "Non : la quantité de données ne décide pas de l'arrêt."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète l'entraînement, avec un taux de 0.1 et 200 epochs.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), ___=0.1, max_iter=___, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.___\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+    "trous": [
+      {
+        "ok": [
+          "learning_rate_init"
+        ],
+        "indice": "Premier trou : « learning rate », puis « init », reliés par des tirets bas."
+      },
+      {
+        "ok": [
+          "200"
+        ],
+        "indice": "Deuxième trou : le nombre d'epochs demandé."
+      },
+      {
+        "ok": [
+          "loss_"
+        ],
+        "indice": "Troisième trou : la dernière loss, avec un tiret bas à la fin."
+      }
+    ],
+    "bravo": "C'est juste. Regarde la courbe de loss en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le : le taux devait valoir 0.01.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=-0.01, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.loss_\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.01, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.loss_\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+        "resultats": [
+          "loss",
+          "score_test"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : un taux négatif corrigerait dans le mauvais sens.",
+        "aides": {
+          "loss": "Vérifie learning_rate_init, max_iter et random_state=0.",
+          "score_test": "Vérifie learning_rate_init, max_iter et random_state=0."
+        },
+        "affiche": [
+          "loss",
+          "score_test"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais le réseau n'a presque rien appris. Il devait avoir le temps de faire 300 epochs.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.01, max_iter=3, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.loss_\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.01, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.loss_\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+        "resultats": [
+          "loss",
+          "score_test"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : en 3 epochs, les poids avaient à peine bougé.",
+        "aides": {
+          "loss": "Vérifie learning_rate_init, max_iter et random_state=0.",
+          "score_test": "Vérifie learning_rate_init, max_iter et random_state=0."
+        },
+        "affiche": [
+          "loss",
+          "score_test"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/quartiers.csv, prédis rapide à partir de est et nord, avec une couche de 8 neurones, learning_rate_init=0.1, max_iter=150 et random_state=0. Sépare avec test_size=0.3 et random_state=1. Range la dernière loss dans loss et la note de test dans score_test, puis affiche-les.",
+    "indices": [
+      "Les quatre réglages vont dans MLPClassifier(…).",
+      "loss = model.loss_",
+      "score_test = model.score(X_test, y_test)"
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.1, max_iter=150, random_state=0)\nmodel.fit(X_train, y_train)\nloss = model.loss_\nscore_test = model.score(X_test, y_test)\nprint(loss, score_test)",
+      "resultats": [
+        "loss",
+        "score_test"
+      ],
+      "split": "test_size=0.3 et random_state=1",
+      "bravo": "C'est juste : avec un taux plus grand, le réseau a besoin de moins d'epochs.",
+      "aides": {
+        "loss": "Vérifie learning_rate_init, max_iter et random_state=0.",
+        "score_test": "Vérifie learning_rate_init, max_iter et random_state=0."
+      },
+      "affiche": [
+        "loss",
+        "score_test"
+      ]
+    }
+  }
+}

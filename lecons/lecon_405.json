@@ -1,0 +1,268 @@
+{
+  "id": 405,
+  "module": "Ingénierie de données",
+  "etape": 1,
+  "langage": "sql",
+  "attente": "La base répond…",
+  "numero": 5,
+  "titre": "Comment comparer une ligne à ses voisines ?",
+  "intro": "GROUP BY écrase les lignes : il reste un total, mais plus le détail. Une fenêtre garde toutes les lignes, et permet à chacune de regarder les autres : son rang, le total jusqu'ici, la valeur d'avant.",
+  "deja": "Regrouper, joindre et découper avec WITH.",
+  "nouveau": "Classer dans chaque groupe, cumuler, et lire la ligne précédente avec OVER.",
+  "code": "SELECT chauffeur_id, jour, prix,\n    ROW_NUMBER() OVER (PARTITION BY chauffeur_id ORDER BY prix DESC) AS rang,\n    SUM(prix) OVER (PARTITION BY chauffeur_id ORDER BY jour) AS cumul,\n    LAG(prix) OVER (PARTITION BY chauffeur_id ORDER BY jour) AS avant\nFROM livraisons\nWHERE chauffeur_id IN (1, 4)\nORDER BY chauffeur_id, jour",
+  "explications": {
+    "5": {
+      "fr": "Prend toutes les livraisons.",
+      "morceaux": [
+        [
+          "FROM",
+          "comme d'habitude"
+        ]
+      ],
+      "sans": "la base ne sait pas où chercher."
+    },
+    "6": {
+      "fr": "Garde deux chauffeurs.",
+      "morceaux": [
+        [
+          "IN (1, 4)",
+          "plus court que deux conditions avec OR"
+        ],
+        [
+          "à savoir",
+          "WHERE passe avant les fenêtres : elles ne voient que ces lignes"
+        ]
+      ],
+      "sans": "tu obtiens tous les chauffeurs."
+    },
+    "1": {
+      "fr": "Calcule toutes les colonnes. Il y a toujours neuf lignes.",
+      "morceaux": [
+        [
+          "à comparer",
+          "avec GROUP BY, il en resterait deux"
+        ]
+      ],
+      "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
+    },
+    "f1": {
+      "fr": "Donne un rang à chaque livraison, chauffeur par chauffeur.",
+      "morceaux": [
+        [
+          "ROW_NUMBER()",
+          "numérote 1, 2, 3…"
+        ],
+        [
+          "PARTITION BY chauffeur_id",
+          "recommence à 1 pour chaque chauffeur"
+        ],
+        [
+          "ORDER BY prix DESC",
+          "le plus cher reçoit le numéro 1"
+        ],
+        [
+          "en cas d'égalité",
+          "RANK donne 1, 1, 3 et DENSE_RANK donne 1, 1, 2"
+        ]
+      ],
+      "sans": "la colonne rang disparaît, le reste marche."
+    },
+    "f2": {
+      "fr": "Additionne les prix, du premier jour jusqu'à cette ligne.",
+      "morceaux": [
+        [
+          "SUM(prix) OVER",
+          "la même somme que d'habitude, sans écraser les lignes"
+        ],
+        [
+          "ORDER BY jour",
+          "c'est lui qui transforme le total en cumul"
+        ],
+        [
+          "déplace le curseur",
+          "la fenêtre s'agrandit à chaque ligne"
+        ]
+      ],
+      "sans": "la colonne cumul disparaît, le reste marche."
+    },
+    "f3": {
+      "fr": "Va chercher le prix de la livraison précédente.",
+      "morceaux": [
+        [
+          "LAG(prix)",
+          "la ligne d'avant ; LEAD donne celle d'après"
+        ],
+        [
+          "NULL",
+          "la première livraison de chaque chauffeur n'a rien avant elle"
+        ]
+      ],
+      "sans": "la colonne avant disparaît, le reste marche."
+    },
+    "7": {
+      "fr": "Range le résultat final.",
+      "morceaux": [
+        [
+          "attention",
+          "cet ORDER BY range l'affichage ; ceux dans OVER rangent chaque fenêtre"
+        ]
+      ],
+      "sans": "les calculs sont justes, mais l'ordre n'est plus garanti."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Une table a 18 lignes.",
+      "ligne": "SELECT id, SUM(prix) OVER () AS total\nFROM livraisons",
+      "question": "Combien de lignes dans le résultat ?",
+      "choix": [
+        [
+          "1",
+          "Non : ça, c'est SELECT SUM(prix) sans OVER."
+        ],
+        [
+          "18",
+          "Oui : chaque ligne reçoit le total à côté de ses informations. Pratique pour calculer une part."
+        ],
+        [
+          "Une par client",
+          "Non : il n'y a ni GROUP BY ni PARTITION BY."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Trois livraisons coûtent 50, 50 et 40 euros.",
+      "ligne": "RANK() OVER (ORDER BY prix DESC)",
+      "question": "Quels sont les rangs ?",
+      "choix": [
+        [
+          "1, 2, 3",
+          "Non : ça, c'est ROW_NUMBER, qui ne connaît pas les égalités."
+        ],
+        [
+          "1, 1, 3",
+          "Oui : deux premiers ex aequo, donc personne en deuxième. DENSE_RANK donnerait 1, 1, 2."
+        ],
+        [
+          "1, 1, 2",
+          "Non : ça, c'est DENSE_RANK."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut la livraison la plus chère de chaque client.",
+      "ligne": "WHERE ROW_NUMBER() OVER (…) = 1",
+      "question": "Pourquoi la base refuse-t-elle ?",
+      "choix": [
+        [
+          "ROW_NUMBER n'existe pas",
+          "Si : c'est l'endroit qui ne va pas."
+        ],
+        [
+          "WHERE passe avant les fenêtres",
+          "Oui : le rang n'existe pas encore. Calcule-le dans un WITH, puis filtre dans la requête suivante."
+        ],
+        [
+          "Il faut GROUP BY",
+          "Non : on veut garder le détail de la livraison."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut une moyenne sur la livraison en cours et les deux d'avant.",
+      "ligne": "AVG(prix) OVER (ORDER BY jour ROWS BETWEEN ___ AND CURRENT ROW)",
+      "question": "Que faut-il écrire ?",
+      "choix": [
+        [
+          "3 PRECEDING",
+          "Non : avec la ligne en cours, ça ferait quatre lignes."
+        ],
+        [
+          "2 PRECEDING",
+          "Oui : deux lignes d'avant, plus celle-ci. On appelle ça une moyenne mobile."
+        ],
+        [
+          "UNBOUNDED PRECEDING",
+          "Non : ce serait depuis le début."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On numérote les livraisons de chaque client, de la plus récente à la plus ancienne, puis on garde la dernière de chacun.",
+    "code": "WITH rangees AS (\n    SELECT client_id, id, jour,\n        ROW_NUMBER() ___ (___ BY client_id ORDER BY jour ___) AS rang\n    FROM livraisons\n)\nSELECT client_id, id, jour\nFROM rangees\nWHERE rang = ___\nORDER BY client_id",
+    "trous": [
+      {
+        "ok": [
+          "OVER",
+          "over"
+        ],
+        "indice": "Premier trou : le mot qui ouvre une fenêtre, en quatre lettres."
+      },
+      {
+        "ok": [
+          "PARTITION",
+          "partition"
+        ],
+        "indice": "Deuxième trou : séparer par client, sans écraser les lignes."
+      },
+      {
+        "ok": [
+          "DESC",
+          "desc"
+        ],
+        "indice": "Troisième trou : la plus récente d'abord."
+      },
+      {
+        "ok": [
+          "1"
+        ],
+        "indice": "Quatrième trou : le rang de la plus récente."
+      }
+    ],
+    "bravo": "C'est juste. « La dernière ligne de chaque groupe » est l'usage numéro un des fenêtres."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut la livraison la plus chère de chaque client : client_id, id et prix. À prix égal, celle qui a le plus petit id. La base refuse : il faut deux étages.",
+      "code": "SELECT client_id, id, prix\nFROM livraisons\nWHERE ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY prix DESC, id) = 1",
+      "exercice": {
+        "sql": true,
+        "solution": "WITH rangees AS (\n    SELECT client_id, id, prix, ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY prix DESC, id) AS rang\n    FROM livraisons\n)\nSELECT client_id, id, prix\nFROM rangees\nWHERE rang = 1",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : on calcule le rang, puis on filtre dessus."
+      }
+    },
+    {
+      "consigne": "On veut le cumul des prix pour chaque chauffeur connu : chauffeur_id, id, prix et cumul, par jour puis par id. Celle-ci mélange tous les chauffeurs.",
+      "code": "SELECT chauffeur_id, id, prix,\n    SUM(prix) OVER (ORDER BY jour, id) AS cumul\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT chauffeur_id, id, prix,\n    SUM(prix) OVER (PARTITION BY chauffeur_id ORDER BY jour, id) AS cumul\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : PARTITION BY fait repartir le cumul de zéro pour chaque chauffeur."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Suis l'évolution des prix de chaque client.\nPour chaque livraison, affiche client_id, id, prix, avant (le prix de la livraison précédente du même client) et evolution, la différence entre les deux.\nLa livraison précédente se trouve en rangeant par jour, puis par id.\nRange le résultat par client_id, puis par id.",
+    "indices": [
+      "LAG(prix) OVER (PARTITION BY client_id ORDER BY jour, id) AS avant",
+      "evolution : prix moins la même expression LAG.",
+      "La première livraison de chaque client aura deux cases vides, et c'est normal."
+    ],
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT client_id, id, prix,\n    LAG(prix) OVER (PARTITION BY client_id ORDER BY jour, id) AS avant,\n    prix - LAG(prix) OVER (PARTITION BY client_id ORDER BY jour, id) AS evolution\nFROM livraisons\nORDER BY client_id, id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "C'est juste : chaque ligne s'est comparée à sa voisine."
+    }
+  }
+}

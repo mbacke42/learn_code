@@ -1,0 +1,264 @@
+{
+  "id": 310,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 7,
+  "type": "projet",
+  "titre": "Mini-projet : une chaîne de traitement",
+  "intro": "Lire des fichiers bruts, les nettoyer, les enrichir, les résumer, puis enregistrer le résultat pour les autres. On appelle ça un pipeline, et c'est le cœur du métier de data engineer.",
+  "deja": "Nettoyer, joindre, regrouper, et choisir ses partitions.",
+  "nouveau": "Enregistrer un résultat au format Parquet, et le relire pour le vérifier.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "1 : nettoie brut, comme à l'étape 1 (lignes répétées, poids en nombres, puis lignes avec un trou). 2 : ajoute l'agence de chaque ville, sans perdre de colis et sans shuffle. 3 : calcule le retard moyen et le nombre de colis de chaque agence. 4 : enregistre ce résultat dans resultats/par_agence, au format Parquet, qui garde les types et se lit vite. 5 : relis-le pour vérifier. L'écriture est nouvelle : par_agence.write.mode(\"overwrite\").parquet(\"resultats/par_agence\"). Le mot overwrite remplace l'ancien résultat.",
+    "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nbrut = spark.read.csv(\"donnees/brut\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nbrut.show()\n",
+    "objectifs": [
+      [
+        "propre",
+        "Les colis nettoyés : colis, ville, poids et retard"
+      ],
+      [
+        "ensemble",
+        "propre, avec l'agence et les camions de chaque ville"
+      ],
+      [
+        "par_agence",
+        "Une ligne par agence, avec les colonnes moyenne et nombre ; les colis sans agence forment aussi un groupe"
+      ],
+      [
+        "relu",
+        "Le résultat enregistré, relu depuis resultats/par_agence"
+      ],
+      [
+        "lignes",
+        "Le nombre de lignes de relu, affiché"
+      ]
+    ],
+    "indices": [
+      "propre : dropDuplicates(), puis withColumn avec F.regexp_replace(\"poids\", \",\", \".\").cast(\"double\"), puis dropna().",
+      "ensemble = propre.join(F.broadcast(villes), on=\"ville\", how=\"left\"), puis groupBy(\"agence\").agg(…) avec F.avg et F.count(\"*\").",
+      "relu = spark.read.parquet(\"resultats/par_agence\"), puis lignes = relu.count()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "propre": {
+          "$tableau": {
+            "colis": [
+              "B1",
+              "B3",
+              "B5",
+              "B6"
+            ],
+            "poids": [
+              12.5,
+              20.5,
+              6.0,
+              3.0
+            ],
+            "retard": [
+              10,
+              35,
+              20,
+              16
+            ],
+            "ville": [
+              "Reims",
+              "Lyon",
+              "Paris",
+              "Lille"
+            ]
+          }
+        },
+        "ensemble": {
+          "$tableau": {
+            "agence": [
+              "Est",
+              "Nord",
+              "Sud",
+              null
+            ],
+            "camions": [
+              3,
+              2,
+              4,
+              null
+            ],
+            "colis": [
+              "B1",
+              "B6",
+              "B3",
+              "B5"
+            ],
+            "poids": [
+              12.5,
+              3.0,
+              20.5,
+              6.0
+            ],
+            "retard": [
+              10,
+              16,
+              35,
+              20
+            ],
+            "ville": [
+              "Reims",
+              "Lille",
+              "Lyon",
+              "Paris"
+            ]
+          }
+        },
+        "par_agence": {
+          "$tableau": {
+            "agence": [
+              "Est",
+              "Nord",
+              "Sud",
+              null
+            ],
+            "moyenne": [
+              10.0,
+              16.0,
+              35.0,
+              20.0
+            ],
+            "nombre": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "relu": {
+          "$tableau": {
+            "agence": [
+              "Est",
+              "Nord",
+              "Sud",
+              null
+            ],
+            "moyenne": [
+              10.0,
+              16.0,
+              35.0,
+              20.0
+            ],
+            "nombre": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "lignes": 4
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/brut": "donnees/brut_b",
+            "donnees/villes.csv": "donnees/villes_b.csv",
+            "resultats/par_agence": "resultats/essai"
+          },
+          "attendus": {
+            "propre": {
+              "$tableau": {
+                "colis": [
+                  "H1",
+                  "H4"
+                ],
+                "poids": [
+                  4.5,
+                  2.5
+                ],
+                "retard": [
+                  40,
+                  18
+                ],
+                "ville": [
+                  "Metz",
+                  "Dijon"
+                ]
+              }
+            },
+            "ensemble": {
+              "$tableau": {
+                "agence": [
+                  "Est",
+                  null
+                ],
+                "camions": [
+                  1,
+                  null
+                ],
+                "colis": [
+                  "H1",
+                  "H4"
+                ],
+                "poids": [
+                  4.5,
+                  2.5
+                ],
+                "retard": [
+                  40,
+                  18
+                ],
+                "ville": [
+                  "Metz",
+                  "Dijon"
+                ]
+              }
+            },
+            "par_agence": {
+              "$tableau": {
+                "agence": [
+                  "Est",
+                  null
+                ],
+                "moyenne": [
+                  40.0,
+                  18.0
+                ],
+                "nombre": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "relu": {
+              "$tableau": {
+                "agence": [
+                  "Est",
+                  null
+                ],
+                "moyenne": [
+                  40.0,
+                  18.0
+                ],
+                "nombre": [
+                  1,
+                  1
+                ]
+              }
+            },
+            "lignes": 2
+          }
+        }
+      ],
+      "affiche": [
+        "lignes"
+      ],
+      "erreurs": [],
+      "bravo": "Bravo, tu as terminé le module PySpark. Ta chaîne marche aussi avec d'autres fichiers : je l'ai essayée.",
+      "fichiers": [
+        "donnees/brut",
+        "donnees/villes.csv",
+        "resultats/par_agence"
+      ]
+    }
+  }
+}

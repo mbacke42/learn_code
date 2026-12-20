@@ -1,0 +1,1129 @@
+[
+  {
+    "titre": "Le classement de chaque chauffeur",
+    "consigne": "Pour chaque livraison qui a un chauffeur, calcule rang (son rang chez ce chauffeur, de la plus chère à la moins chère, puis par id) et meilleur : le prix le plus élevé de ce chauffeur.\nFabrique classement, avec exactement les colonnes id, chauffeur_id, prix, rang et meilleur. Affiche-le.",
+    "indice": "Deux fenêtres différentes : l'une rangée, l'autre non.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull()).select(\"id\", \"chauffeur_id\", \"prix\")\nclassement = connues.withColumn(\"rang\", F.row_number().over(Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"prix\").desc(), \"id\")))\nclassement = classement.withColumn(\"meilleur\", F.max(\"prix\").over(Window.partitionBy(\"chauffeur_id\")))\nclassement.show()",
+    "pourquoi": "La fenêtre de max n'a pas d'orderBy : elle regarde tout le groupe.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "classement": {
+          "$tableau": {
+            "chauffeur_id": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "id": [
+              101,
+              105,
+              109,
+              113,
+              117,
+              102,
+              103,
+              108,
+              111,
+              118,
+              106,
+              110,
+              114,
+              104,
+              107,
+              112,
+              116
+            ],
+            "meilleur": [
+              610,
+              610,
+              610,
+              610,
+              610,
+              190,
+              190,
+              190,
+              190,
+              190,
+              40,
+              40,
+              40,
+              480,
+              480,
+              480,
+              480
+            ],
+            "prix": [
+              120,
+              115,
+              610,
+              125,
+              470,
+              90,
+              45,
+              85,
+              190,
+              45,
+              30,
+              40,
+              28,
+              150,
+              480,
+              60,
+              145
+            ],
+            "rang": [
+              4,
+              5,
+              1,
+              3,
+              2,
+              2,
+              4,
+              3,
+              1,
+              5,
+              2,
+              1,
+              3,
+              2,
+              1,
+              4,
+              3
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "classement": {
+              "$tableau": {
+                "chauffeur_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3
+                ],
+                "id": [
+                  201,
+                  203,
+                  206,
+                  210,
+                  214,
+                  202,
+                  204,
+                  207,
+                  211,
+                  213,
+                  205,
+                  209,
+                  212
+                ],
+                "meilleur": [
+                  400,
+                  400,
+                  400,
+                  400,
+                  400,
+                  330,
+                  330,
+                  330,
+                  330,
+                  330,
+                  150,
+                  150,
+                  150
+                ],
+                "prix": [
+                  40,
+                  110,
+                  112,
+                  400,
+                  36,
+                  160,
+                  320,
+                  155,
+                  52,
+                  330,
+                  38,
+                  42,
+                  150
+                ],
+                "rang": [
+                  4,
+                  3,
+                  2,
+                  1,
+                  5,
+                  3,
+                  2,
+                  4,
+                  5,
+                  1,
+                  3,
+                  2,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "meilleur"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : deux fenêtres, aucune ligne perdue.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 1,
+    "niveau": "Échauffement"
+  },
+  {
+    "titre": "La part de chaque livraison",
+    "consigne": "Fabrique parts, avec exactement id, client_id, prix et part : le pourcentage du total de son client, arrondi à une décimale. Affiche-le.\nUn outil en plus : F.round(colonne, 1) arrondit.",
+    "indice": "Le total du client : F.sum(\"prix\").over(Window.partitionBy(\"client_id\"))",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nparts = livraisons.select(\"id\", \"client_id\", \"prix\")\nparts = parts.withColumn(\"part\", F.round(100 * F.col(\"prix\") / F.sum(\"prix\").over(Window.partitionBy(\"client_id\")), 1))\nparts.show()",
+    "pourquoi": "Avec groupBy, il aurait fallu un total par client, puis une jointure pour le recoller. La fenêtre fait les deux d'un coup.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "parts": {
+          "$tableau": {
+            "client_id": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              5,
+              5,
+              6,
+              6,
+              6
+            ],
+            "id": [
+              101,
+              105,
+              110,
+              113,
+              102,
+              108,
+              115,
+              103,
+              111,
+              118,
+              104,
+              109,
+              116,
+              106,
+              114,
+              107,
+              112,
+              117
+            ],
+            "part": [
+              30.0,
+              28.8,
+              10.0,
+              31.3,
+              20.7,
+              19.5,
+              59.8,
+              16.1,
+              67.9,
+              16.1,
+              16.6,
+              67.4,
+              16.0,
+              51.7,
+              48.3,
+              47.5,
+              5.9,
+              46.5
+            ],
+            "prix": [
+              120,
+              115,
+              40,
+              125,
+              90,
+              85,
+              260,
+              45,
+              190,
+              45,
+              150,
+              610,
+              145,
+              30,
+              28,
+              480,
+              60,
+              470
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "parts": {
+              "$tableau": {
+                "client_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3,
+                  4,
+                  4,
+                  4,
+                  5
+                ],
+                "id": [
+                  201,
+                  205,
+                  209,
+                  214,
+                  202,
+                  207,
+                  212,
+                  203,
+                  206,
+                  210,
+                  204,
+                  208,
+                  213,
+                  211
+                ],
+                "part": [
+                  25.6,
+                  24.4,
+                  26.9,
+                  23.1,
+                  34.4,
+                  33.3,
+                  32.3,
+                  17.7,
+                  18.0,
+                  64.3,
+                  32.0,
+                  35.0,
+                  33.0,
+                  100.0
+                ],
+                "prix": [
+                  40,
+                  38,
+                  42,
+                  36,
+                  160,
+                  155,
+                  150,
+                  110,
+                  112,
+                  400,
+                  320,
+                  350,
+                  330,
+                  52
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "part"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : sans groupBy ni jointure.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 2,
+    "niveau": "Échauffement"
+  },
+  {
+    "titre": "Les deux pires retards de chacun",
+    "consigne": "Pour chaque client, garde ses deux plus grands retards connus. À égalité, le plus petit id passe en premier.\nFabrique top, avec exactement client_id, id, retard et rang. Affiche-le.",
+    "indice": "Enlève d'abord les retards inconnus.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nw = Window.partitionBy(\"client_id\").orderBy(F.col(\"retard\").desc(), \"id\")\ntop = livraisons.filter(F.col(\"retard\").isNotNull()).withColumn(\"rang\", F.row_number().over(w))\ntop = top.filter(F.col(\"rang\") <= 2).select(\"client_id\", \"id\", \"retard\", \"rang\")\ntop.show()",
+    "pourquoi": "Le filtre sur les cases vides doit passer avant le rang : en Spark, un null est rangé en dernier avec desc, mais en premier avec asc. Mieux vaut ne pas dépendre de ce détail.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "top": {
+          "$tableau": {
+            "client_id": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4,
+              4,
+              5,
+              5,
+              6,
+              6
+            ],
+            "id": [
+              101,
+              105,
+              102,
+              108,
+              103,
+              111,
+              104,
+              109,
+              106,
+              114,
+              107,
+              117
+            ],
+            "rang": [
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              2,
+              1,
+              1,
+              2,
+              2,
+              1
+            ],
+            "retard": [
+              12,
+              30,
+              0,
+              8,
+              0,
+              18,
+              45,
+              60,
+              0,
+              0,
+              22,
+              35
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "top": {
+              "$tableau": {
+                "client_id": [
+                  1,
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  4,
+                  4,
+                  5
+                ],
+                "id": [
+                  201,
+                  209,
+                  202,
+                  207,
+                  203,
+                  206,
+                  204,
+                  213,
+                  211
+                ],
+                "rang": [
+                  1,
+                  2,
+                  2,
+                  1,
+                  2,
+                  1,
+                  1,
+                  2,
+                  1
+                ],
+                "retard": [
+                  20,
+                  4,
+                  0,
+                  17,
+                  35,
+                  41,
+                  50,
+                  19,
+                  0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "rang"
+      ],
+      "erreurs": [],
+      "bravo": "Juste.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 3,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Les trois plus courtes distances",
+    "consigne": "Trouve toutes les livraisons dont la distance fait partie des trois plus petites distances différentes.\nFabrique courtes, avec exactement id, distance et rang : 1 pour la plus courte, les ex aequo ont le même rang, sans trou ensuite. Affiche-le.",
+    "indice": "Lequel des trois rangs ne laisse pas de trou après une égalité ?",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\ncourtes = livraisons.withColumn(\"rang\", F.dense_rank().over(Window.orderBy(\"distance\")))\ncourtes = courtes.filter(F.col(\"rang\") <= 3).select(\"id\", \"distance\", \"rang\")\ncourtes.show()",
+    "pourquoi": "Une fenêtre sans partitionBy envoie toutes les lignes dans une seule partition. Spark l'écrit dans le terminal : sur des milliards de lignes, ce serait très lent.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "courtes": {
+          "$tableau": {
+            "distance": [
+              10,
+              12,
+              12,
+              25,
+              25
+            ],
+            "id": [
+              110,
+              106,
+              114,
+              103,
+              118
+            ],
+            "rang": [
+              1,
+              2,
+              2,
+              3,
+              3
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "courtes": {
+              "$tableau": {
+                "distance": [
+                  15,
+                  20,
+                  20,
+                  20,
+                  22
+                ],
+                "id": [
+                  211,
+                  201,
+                  205,
+                  214,
+                  209
+                ],
+                "rang": [
+                  1,
+                  2,
+                  2,
+                  2,
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "rang"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : dense_rank était le bon choix.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 4,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "La dernière livraison, avec le nom",
+    "consigne": "Pour chaque client livré, garde sa dernière livraison : le jour le plus récent, puis le plus grand id.\nFabrique dernieres, avec exactement nom (celui du client), id et prix. Affiche-le.\nUn outil en plus : clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\") renomme la colonne id, pour joindre sans confusion.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\nw = Window.partitionBy(\"client_id\").orderBy(F.col(\"jour\").desc(), F.col(\"id\").desc())\ndernieres = livraisons.withColumn(\"rang\", F.row_number().over(w)).filter(F.col(\"rang\") == 1)\nnoms = clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\")\ndernieres = dernieres.join(noms, on=\"client_id\").select(\"nom\", \"id\", \"prix\")\ndernieres.show()",
+    "pourquoi": "On classe d'abord, on joint ensuite : la jointure porte sur 6 lignes au lieu de 18.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "dernieres": {
+          "$tableau": {
+            "id": [
+              113,
+              114,
+              115,
+              116,
+              117,
+              118
+            ],
+            "nom": [
+              "Boulangerie Martin",
+              "Fleurs Rose",
+              "Garage Petit",
+              "Meubles Duval",
+              "Clinique Sud",
+              "Pharmacie Nord"
+            ],
+            "prix": [
+              125,
+              28,
+              260,
+              145,
+              470,
+              45
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv",
+            "donnees/sql/clients.csv": "donnees/sql_b/clients.csv"
+          },
+          "attendus": {
+            "dernieres": {
+              "$tableau": {
+                "id": [
+                  210,
+                  211,
+                  212,
+                  213,
+                  214
+                ],
+                "nom": [
+                  "Clinique Est",
+                  "Jardin Vert",
+                  "Garage Vite",
+                  "Meubles Bois",
+                  "Librairie Plume"
+                ],
+                "prix": [
+                  400,
+                  52,
+                  150,
+                  330,
+                  36
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "nom"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : fenêtre, filtre, puis jointure.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv",
+        "donnees/sql/clients.csv"
+      ]
+    },
+    "n": 5,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Plus cher que d'habitude",
+    "consigne": "Trouve les livraisons qui ont coûté plus cher que la moyenne de leur propre client.\nFabrique au_dessus, avec exactement id, client_id, prix et moyenne, arrondie à deux décimales. Affiche-le.",
+    "indice": "F.avg(\"prix\").over(…) sans orderBy.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\navec = livraisons.withColumn(\"moyenne\", F.avg(\"prix\").over(Window.partitionBy(\"client_id\")))\nau_dessus = avec.filter(F.col(\"prix\") > F.col(\"moyenne\"))\nau_dessus = au_dessus.select(\"id\", \"client_id\", \"prix\", F.round(\"moyenne\", 2).alias(\"moyenne\"))\nau_dessus.show()",
+    "pourquoi": "Compare avec la moyenne exacte, et arrondis seulement pour l'affichage : un arrondi trop tôt peut faire basculer une ligne juste à la limite.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "au_dessus": {
+          "$tableau": {
+            "client_id": [
+              1,
+              1,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              6
+            ],
+            "id": [
+              101,
+              105,
+              113,
+              115,
+              111,
+              109,
+              106,
+              107,
+              117
+            ],
+            "moyenne": [
+              100.0,
+              100.0,
+              100.0,
+              145.0,
+              93.33,
+              301.67,
+              29.0,
+              336.67,
+              336.67
+            ],
+            "prix": [
+              120,
+              115,
+              125,
+              260,
+              190,
+              610,
+              30,
+              480,
+              470
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "au_dessus": {
+              "$tableau": {
+                "client_id": [
+                  1,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "id": [
+                  201,
+                  209,
+                  202,
+                  210,
+                  208
+                ],
+                "moyenne": [
+                  39.0,
+                  39.0,
+                  155.0,
+                  207.33,
+                  333.33
+                ],
+                "prix": [
+                  40,
+                  42,
+                  160,
+                  400,
+                  350
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "moyenne"
+      ],
+      "erreurs": [],
+      "bravo": "Juste.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 6,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Le classement des clients",
+    "consigne": "Classe les clients par chiffre d'affaires. Les ex aequo ont le même rang, sans trou ensuite.\nFabrique classement, avec exactement nom, ca et rang. Affiche-le.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\nca = livraisons.groupBy(\"client_id\").agg(F.sum(\"prix\").alias(\"ca\"))\nnoms = clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\")\nclassement = ca.join(noms, on=\"client_id\")\nclassement = classement.withColumn(\"rang\", F.dense_rank().over(Window.orderBy(F.col(\"ca\").desc()))).select(\"nom\", \"ca\", \"rang\")\nclassement.show()",
+    "pourquoi": "groupBy et fenêtre ne s'opposent pas : on résume d'abord, puis on classe les résumés.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "classement": {
+          "$tableau": {
+            "ca": [
+              1010,
+              280,
+              400,
+              435,
+              58,
+              905
+            ],
+            "nom": [
+              "Clinique Sud",
+              "Pharmacie Nord",
+              "Boulangerie Martin",
+              "Garage Petit",
+              "Fleurs Rose",
+              "Meubles Duval"
+            ],
+            "rang": [
+              1,
+              5,
+              4,
+              3,
+              6,
+              2
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv",
+            "donnees/sql/clients.csv": "donnees/sql_b/clients.csv"
+          },
+          "attendus": {
+            "classement": {
+              "$tableau": {
+                "ca": [
+                  1000,
+                  156,
+                  465,
+                  52,
+                  622
+                ],
+                "nom": [
+                  "Meubles Bois",
+                  "Librairie Plume",
+                  "Garage Vite",
+                  "Jardin Vert",
+                  "Clinique Est"
+                ],
+                "rang": [
+                  1,
+                  4,
+                  3,
+                  5,
+                  2
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "rang"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : un groupBy, puis une fenêtre sur le résultat.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv",
+        "donnees/sql/clients.csv"
+      ]
+    },
+    "n": 7,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "De qui dépend-on ?",
+    "consigne": "Calcule le chiffre d'affaires de chaque client, puis cumul : le pourcentage du total fait par ce client et tous ceux qui sont plus gros que lui, arrondi à une décimale. À ca égal, le plus petit client_id passe en premier.\nFabrique pareto, avec exactement client_id, ca et cumul. Affiche-le.\nUn outil en plus : Window.partitionBy() sans rien dedans regarde toutes les lignes.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nca = livraisons.groupBy(\"client_id\").agg(F.sum(\"prix\").alias(\"ca\"))\nw = Window.orderBy(F.col(\"ca\").desc(), \"client_id\").rowsBetween(Window.unboundedPreceding, Window.currentRow)\npareto = ca.withColumn(\"cumul\", F.round(100 * F.sum(\"ca\").over(w) / F.sum(\"ca\").over(Window.partitionBy()), 1))\npareto = pareto.select(\"client_id\", \"ca\", \"cumul\")\npareto.show()",
+    "pourquoi": "rowsBetween(unboundedPreceding, currentRow) veut dire : du premier jusqu'à moi. Vérifie toujours que la dernière ligne vaut 100.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "pareto": {
+          "$tableau": {
+            "ca": [
+              1010,
+              280,
+              400,
+              435,
+              58,
+              905
+            ],
+            "client_id": [
+              6,
+              3,
+              1,
+              2,
+              5,
+              4
+            ],
+            "cumul": [
+              32.7,
+              98.1,
+              89.1,
+              76.1,
+              100.0,
+              62.0
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "pareto": {
+              "$tableau": {
+                "ca": [
+                  1000,
+                  156,
+                  465,
+                  52,
+                  622
+                ],
+                "client_id": [
+                  4,
+                  1,
+                  2,
+                  5,
+                  3
+                ],
+                "cumul": [
+                  43.6,
+                  97.7,
+                  90.9,
+                  100.0,
+                  70.7
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "cumul"
+      ],
+      "erreurs": [],
+      "bravo": "Juste. Le dernier client arrive à 100 %.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 8,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Le deuxième meilleur client",
+    "consigne": "Question d'entretien : trouve le ou les clients qui ont le deuxième plus gros chiffre d'affaires. En cas d'égalité, il faut tous les garder.\nFabrique deuxieme, avec exactement client_id et ca. Affiche-le.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nca = livraisons.groupBy(\"client_id\").agg(F.sum(\"prix\").alias(\"ca\"))\ndeuxieme = ca.withColumn(\"rang\", F.dense_rank().over(Window.orderBy(F.col(\"ca\").desc())))\ndeuxieme = deuxieme.filter(F.col(\"rang\") == 2).select(\"client_id\", \"ca\")\ndeuxieme.show()",
+    "pourquoi": "Avec row_number, une égalité cacherait un client. Avec rank, après deux premiers ex aequo, il n'y aurait pas de deuxième.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "deuxieme": {
+          "$tableau": {
+            "ca": [
+              905
+            ],
+            "client_id": [
+              4
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "deuxieme": {
+              "$tableau": {
+                "ca": [
+                  622
+                ],
+                "client_id": [
+                  3
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "ca"
+      ],
+      "erreurs": [],
+      "bravo": "Juste. Le recruteur demande ensuite le cinquième : il suffit de changer un chiffre.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 9,
+    "niveau": "Entretien"
+  },
+  {
+    "titre": "La vedette de chaque agence",
+    "consigne": "Pour chaque agence, trouve le chauffeur qui a le plus gros chiffre d'affaires. À égalité, le premier par ordre alphabétique.\nFabrique vedettes, avec exactement agence, nom (celui du chauffeur), ca et part : le pourcentage du ca de l'agence fait par la vedette, arrondi à une décimale. Affiche-le.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\nequipe = chauffeurs.select(F.col(\"id\").alias(\"chauffeur_id\"), \"nom\", \"agence\")\npar_chauffeur = livraisons.join(equipe, on=\"chauffeur_id\").groupBy(\"agence\", \"nom\").agg(F.sum(\"prix\").alias(\"ca\"))\nw = Window.partitionBy(\"agence\")\nvedettes = par_chauffeur.withColumn(\"rang\", F.row_number().over(w.orderBy(F.col(\"ca\").desc(), \"nom\")))\nvedettes = vedettes.withColumn(\"part\", F.round(100 * F.col(\"ca\") / F.sum(\"ca\").over(w), 1))\nvedettes = vedettes.filter(F.col(\"rang\") == 1).select(\"agence\", \"nom\", \"ca\", \"part\")\nvedettes.show()",
+    "pourquoi": "La part doit être calculée avant de filtrer : après le filtre, la vedette serait seule dans son agence, et sa part vaudrait toujours 100.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "vedettes": {
+          "$tableau": {
+            "agence": [
+              "Lille",
+              "Lyon",
+              "Reims"
+            ],
+            "ca": [
+              455,
+              835,
+              1440
+            ],
+            "nom": [
+              "Karim",
+              "Hugo",
+              "Awa"
+            ],
+            "part": [
+              100.0,
+              100.0,
+              93.6
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv",
+            "donnees/sql/chauffeurs.csv": "donnees/sql_b/chauffeurs.csv"
+          },
+          "attendus": {
+            "vedettes": {
+              "$tableau": {
+                "agence": [
+                  "Metz",
+                  "Nancy"
+                ],
+                "ca": [
+                  698,
+                  1017
+                ],
+                "nom": [
+                  "Paul",
+                  "Nora"
+                ],
+                "part": [
+                  75.2,
+                  100.0
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "part"
+      ],
+      "erreurs": [],
+      "bravo": "Défi réussi : jointure, groupBy, deux fenêtres, dans le bon ordre.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv",
+        "donnees/sql/chauffeurs.csv"
+      ]
+    },
+    "n": 10,
+    "niveau": "Défi"
+  }
+]

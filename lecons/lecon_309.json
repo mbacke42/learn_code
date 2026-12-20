@@ -1,0 +1,368 @@
+{
+  "id": 309,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 4,
+  "titre": "Combien de partitions faut-il ?",
+  "intro": "Trop peu de partitions, et des ouvriers n'ont rien à faire. Trop, et Spark passe son temps à les gérer. Déplace le curseur pour voir les lignes se répartir. Ensuite, regarde ce que change cache() quand on utilise deux fois le même tableau.",
+  "deja": "Les partitions, le shuffle et les actions.",
+  "nouveau": "Changer le nombre de partitions, et garder un tableau en mémoire.",
+  "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nn = 4\nreparti = colis.repartition(n)\nreparti.cache()\nnombre = reparti.count()\ngraves = reparti.filter(F.col(\"retard\") > 10).count()\nprint(nombre, graves)",
+  "curseurs": [
+    {
+      "nom": "n",
+      "avant": "\nn = ",
+      "valeurs": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        10
+      ],
+      "ligne": 6,
+      "aide": "Nombre de partitions"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ],
+        [
+          "functions as F",
+          "les fonctions sur les colonnes ; F est leur surnom habituel"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Choisit le nombre de partitions.",
+      "morceaux": [
+        [
+          "4",
+          "c'est la valeur du curseur ; tu as 3 ouvriers sur cet ordinateur"
+        ]
+      ],
+      "sans": "n n'existe pas, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Redistribue les lignes dans n partitions.",
+      "morceaux": [
+        [
+          "repartition",
+          "un shuffle complet : utile pour équilibrer, mais coûteux"
+        ],
+        [
+          "pour en avoir moins",
+          "coalesce réunit des partitions sans tout déplacer"
+        ]
+      ],
+      "sans": "reparti n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Demande de garder ce tableau en mémoire.",
+      "morceaux": [
+        [
+          "cache()",
+          "une demande : rien n'est encore gardé, il faut une action"
+        ],
+        [
+          "quand l'utiliser",
+          "si le même tableau sert plusieurs fois, et s'il tient en mémoire"
+        ]
+      ],
+      "sans": "tout marche encore, mais Spark refait la lecture et le shuffle à chaque action."
+    },
+    "8": {
+      "fr": "Première action : Spark calcule, et garde le résultat.",
+      "morceaux": [
+        [
+          "count()",
+          "parcourt toutes les partitions, donc tout est mis en mémoire"
+        ]
+      ],
+      "sans": "nombre n'existe pas, et print plante."
+    },
+    "9": {
+      "fr": "Deuxième action : Spark repart de la mémoire.",
+      "morceaux": [
+        [
+          "les lignes grises du plan",
+          "elles ne sont pas refaites"
+        ],
+        [
+          "ensuite",
+          "reparti.unpersist() libère la mémoire quand tu as fini"
+        ]
+      ],
+      "sans": "graves n'existe pas, et print plante."
+    },
+    "10": {
+      "fr": "Affiche les deux nombres.",
+      "morceaux": [
+        [
+          "10 6",
+          "ils ne dépendent pas du nombre de partitions"
+        ]
+      ],
+      "sans": "tout est calculé, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un tableau de 100 Go est dans une seule partition. Tu as 50 ouvriers.",
+      "ligne": "1 partition",
+      "question": "Combien travaillent ?",
+      "choix": [
+        [
+          "50",
+          "Non : une partition est traitée par un seul ouvrier."
+        ],
+        [
+          "1",
+          "Oui : les 49 autres attendent. Il faut plus de partitions."
+        ],
+        [
+          "Cela dépend du code",
+          "Non : une partition, un ouvrier à la fois."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dix lignes sont réparties dans 200 partitions.",
+      "ligne": "200 partitions",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Il manque des ouvriers",
+          "Non : ils sont trop occupés pour rien."
+        ],
+        [
+          "La plupart sont vides, et Spark perd du temps à les gérer",
+          "Oui : 200 est la valeur de départ de Spark après un shuffle. Elle est faite pour de gros volumes ; Spark 3 sait souvent la réduire tout seul."
+        ],
+        [
+          "Les lignes sont perdues",
+          "Non : le résultat est juste."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On passe de 100 partitions à 10, juste avant d'enregistrer.",
+      "ligne": "coalesce(10) ou repartition(10)",
+      "question": "Lequel déplace le moins de données ?",
+      "choix": [
+        [
+          "coalesce",
+          "Oui : il réunit des partitions existantes. Mais elles peuvent être inégales."
+        ],
+        [
+          "repartition",
+          "Non : il redistribue toutes les lignes."
+        ],
+        [
+          "C'est pareil",
+          "Non : repartition fait toujours un shuffle complet."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Un tableau sert une seule fois dans ton programme.",
+      "ligne": "tableau.cache()",
+      "question": "Est-ce utile ?",
+      "choix": [
+        [
+          "Oui, toujours",
+          "Non : garder en mémoire a un coût."
+        ],
+        [
+          "Non",
+          "Oui : cache aide seulement si tu réutilises le tableau."
+        ],
+        [
+          "Oui, s'il est très gros",
+          "Non : il risque au contraire de remplir la mémoire."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On garde un tableau en mémoire, on l'utilise, puis on réunit tout dans une seule partition.",
+    "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ngraves = colis.filter(F.col(\"retard\") > 10)\ngraves.___()\nprint(graves.count())\nun_seul = graves.___(1)\nprint(un_seul.rdd.___())",
+    "trous": [
+      {
+        "ok": [
+          "cache",
+          "persist"
+        ],
+        "indice": "Premier trou : le mot qui garde en mémoire, en cinq lettres."
+      },
+      {
+        "ok": [
+          "coalesce"
+        ],
+        "indice": "Deuxième trou : réunir des partitions sans tout déplacer."
+      },
+      {
+        "ok": [
+          "getNumPartitions"
+        ],
+        "indice": "Troisième trou : « obtenir le nombre de partitions », avec deux majuscules."
+      }
+    ],
+    "bravo": "C'est juste : 6 colis, dans une seule partition."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut 4 partitions. Ce code plante : Spark cherche une colonne appelée 4. Pourquoi ?",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreparti = colis.repartition(\"4\")\nmorceaux = reparti.rdd.getNumPartitions()\nprint(morceaux)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "morceaux": 4
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "morceaux": 4
+            }
+          }
+        ],
+        "affiche": [
+          "morceaux"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : avec des guillemets, Spark croit à un nom de colonne.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "On veut 6 partitions, mais il en reste 3. Aucun message d'erreur.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreparti = colis.coalesce(6)\nmorceaux = reparti.rdd.getNumPartitions()\nprint(morceaux)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "morceaux": 6
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "morceaux": 6
+            }
+          }
+        ],
+        "affiche": [
+          "morceaux"
+        ],
+        "erreurs": [
+          {
+            "nom": "morceaux",
+            "valeur": 3,
+            "message": "coalesce réunit des partitions, il ne peut pas en créer. Quel autre mot redistribue tout ?"
+          }
+        ],
+        "bravo": "Réparé : coalesce sait seulement réduire. Pour augmenter, il faut repartition.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark et lis donnees/colis dans colis. Redistribue-le en 4 partitions dans reparti, et range le nombre de partitions dans morceaux. Demande à Spark de garder reparti en mémoire. Range son nombre de lignes dans nombre, et le nombre de colis de plus de 10 minutes de retard dans graves. Range reparti.is_cached dans garde, pour vérifier. Affiche morceaux, nombre et graves.",
+    "indices": [
+      "reparti = colis.repartition(4), puis reparti.rdd.getNumPartitions()",
+      "reparti.cache(), avant les deux count.",
+      "graves = reparti.filter(F.col(\"retard\") > 10).count()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "morceaux": 4,
+        "garde": true,
+        "nombre": 10,
+        "graves": 6
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "morceaux": 4,
+            "garde": true,
+            "nombre": 5,
+            "graves": 3
+          }
+        }
+      ],
+      "affiche": [
+        "morceaux",
+        "nombre",
+        "graves"
+      ],
+      "erreurs": [
+        {
+          "nom": "garde",
+          "valeur": false,
+          "message": "reparti n'est pas gardé en mémoire. Il manque une ligne avant les deux count."
+        }
+      ],
+      "bravo": "C'est juste : lu et redistribué une fois, utilisé deux fois.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

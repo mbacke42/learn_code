@@ -1,0 +1,1510 @@
+[
+  {
+    "titre": "L'évolution des prix",
+    "consigne": "Pour chaque livraison, calcule avant (le prix de la livraison précédente du même client, par jour puis par id) et evolution, la différence entre les deux.\nFabrique suivi, avec exactement client_id, id, prix, avant et evolution. Affiche-le.",
+    "indice": "Le select doit venir après les calculs, car la fenêtre a besoin de jour.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nsuivi = livraisons.withColumn(\"avant\", F.lag(\"prix\").over(o))\nsuivi = suivi.withColumn(\"evolution\", F.col(\"prix\") - F.col(\"avant\"))\nsuivi = suivi.select(\"client_id\", \"id\", \"prix\", \"avant\", \"evolution\")\nsuivi.show()",
+    "pourquoi": "Choisis les colonnes à la fin : si tu enlèves jour trop tôt, la fenêtre ne peut plus ranger.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "suivi": {
+          "$tableau": {
+            "avant": [
+              115,
+              120,
+              150,
+              190,
+              30,
+              40,
+              45,
+              480,
+              60,
+              610,
+              85,
+              90,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "client_id": [
+              1,
+              1,
+              4,
+              3,
+              5,
+              1,
+              3,
+              6,
+              6,
+              4,
+              2,
+              2,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "evolution": [
+              -75,
+              -5,
+              460,
+              -145,
+              -2,
+              85,
+              145,
+              -420,
+              410,
+              -465,
+              175,
+              -5,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "id": [
+              110,
+              105,
+              109,
+              118,
+              114,
+              113,
+              111,
+              112,
+              117,
+              116,
+              115,
+              108,
+              101,
+              102,
+              103,
+              104,
+              106,
+              107
+            ],
+            "prix": [
+              40,
+              115,
+              610,
+              45,
+              28,
+              125,
+              190,
+              60,
+              470,
+              145,
+              260,
+              85,
+              120,
+              90,
+              45,
+              150,
+              30,
+              480
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "suivi": {
+              "$tableau": {
+                "avant": [
+                  110,
+                  112,
+                  155,
+                  160,
+                  320,
+                  350,
+                  38,
+                  40,
+                  42,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "client_id": [
+                  3,
+                  3,
+                  2,
+                  2,
+                  4,
+                  4,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "evolution": [
+                  2,
+                  288,
+                  -5,
+                  -5,
+                  30,
+                  -20,
+                  4,
+                  -2,
+                  -6,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "id": [
+                  206,
+                  210,
+                  212,
+                  207,
+                  208,
+                  213,
+                  209,
+                  205,
+                  214,
+                  201,
+                  202,
+                  203,
+                  204,
+                  211
+                ],
+                "prix": [
+                  112,
+                  400,
+                  150,
+                  155,
+                  350,
+                  330,
+                  42,
+                  38,
+                  36,
+                  40,
+                  160,
+                  110,
+                  320,
+                  52
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "evolution"
+      ],
+      "erreurs": [],
+      "bravo": "Juste.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 1,
+    "niveau": "Échauffement"
+  },
+  {
+    "titre": "Le chiffre d'affaires cumulé de chaque chauffeur",
+    "consigne": "Pour chaque livraison qui a un chauffeur, calcule cumul : la somme de ses prix depuis le début, celle-ci comprise, par jour puis par id.\nFabrique cumuls, avec exactement chauffeur_id, id, prix et cumul. Affiche-le.",
+    "indice": "F.sum avec une fenêtre rangée.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\ncumuls = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\ncumuls = cumuls.withColumn(\"cumul\", F.sum(\"prix\").over(o)).select(\"chauffeur_id\", \"id\", \"prix\", \"cumul\")\ncumuls.show()",
+    "pourquoi": "La dernière ligne de chaque chauffeur donne son total : un bon contrôle.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "cumuls": {
+          "$tableau": {
+            "chauffeur_id": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "cumul": [
+              120,
+              1440,
+              235,
+              845,
+              970,
+              135,
+              220,
+              410,
+              455,
+              90,
+              30,
+              70,
+              98,
+              150,
+              630,
+              690,
+              835
+            ],
+            "id": [
+              101,
+              117,
+              105,
+              109,
+              113,
+              103,
+              108,
+              111,
+              118,
+              102,
+              106,
+              110,
+              114,
+              104,
+              107,
+              112,
+              116
+            ],
+            "prix": [
+              120,
+              470,
+              115,
+              610,
+              125,
+              45,
+              85,
+              190,
+              45,
+              90,
+              30,
+              40,
+              28,
+              150,
+              480,
+              60,
+              145
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "cumuls": {
+              "$tableau": {
+                "chauffeur_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3
+                ],
+                "cumul": [
+                  150,
+                  262,
+                  40,
+                  662,
+                  698,
+                  1017,
+                  160,
+                  480,
+                  635,
+                  687,
+                  230,
+                  38,
+                  80
+                ],
+                "id": [
+                  203,
+                  206,
+                  201,
+                  210,
+                  214,
+                  213,
+                  202,
+                  204,
+                  207,
+                  211,
+                  212,
+                  205,
+                  209
+                ],
+                "prix": [
+                  110,
+                  112,
+                  40,
+                  400,
+                  36,
+                  330,
+                  160,
+                  320,
+                  155,
+                  52,
+                  150,
+                  38,
+                  42
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "cumul"
+      ],
+      "erreurs": [],
+      "bravo": "Juste.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 2,
+    "niveau": "Échauffement"
+  },
+  {
+    "titre": "Le rythme des commandes",
+    "consigne": "Pour chaque livraison, calcule attente : le nombre de jours depuis la livraison précédente du même client. Puis alerte : « oui » si l'attente dépasse 10 jours, « non » sinon, y compris pour la première livraison.\nFabrique attentes, avec exactement client_id, id, attente et alerte. Affiche-le.\nUn outil en plus : F.datediff(fin, debut) compte les jours.",
+    "indice": "La date d'avant : F.lag(\"jour\").over(o)",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nattentes = livraisons.withColumn(\"attente\", F.datediff(\"jour\", F.lag(\"jour\").over(o)))\nattentes = attentes.withColumn(\"alerte\", F.when(F.col(\"attente\") > 10, \"oui\").otherwise(\"non\"))\nattentes = attentes.select(\"client_id\", \"id\", \"attente\", \"alerte\")\nattentes.show()",
+    "pourquoi": "Pour la première livraison, attente est null : null > 10 n'est pas vrai, donc otherwise donne « non ». C'est voulu ici, mais vérifie toujours ce cas.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "attentes": {
+          "$tableau": {
+            "alerte": [
+              "non",
+              "non",
+              "non",
+              "non",
+              "non",
+              "non",
+              "non",
+              "non",
+              "non",
+              "oui",
+              "oui",
+              "oui",
+              "oui",
+              "oui",
+              "oui",
+              "oui",
+              "oui",
+              "oui"
+            ],
+            "attente": [
+              3,
+              8,
+              8,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              11,
+              11,
+              15,
+              16,
+              17,
+              20,
+              22,
+              23,
+              26
+            ],
+            "client_id": [
+              1,
+              2,
+              4,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              1,
+              6,
+              1,
+              3,
+              6,
+              3,
+              4,
+              2,
+              5
+            ],
+            "id": [
+              105,
+              108,
+              109,
+              101,
+              102,
+              103,
+              104,
+              106,
+              107,
+              110,
+              112,
+              113,
+              111,
+              117,
+              118,
+              116,
+              115,
+              114
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "attentes": {
+              "$tableau": {
+                "alerte": [
+                  "non",
+                  "non",
+                  "non",
+                  "non",
+                  "non",
+                  "non",
+                  "non",
+                  "oui",
+                  "oui",
+                  "oui",
+                  "oui",
+                  "oui",
+                  "oui",
+                  "oui"
+                ],
+                "attente": [
+                  9,
+                  9,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  13,
+                  14,
+                  15,
+                  15,
+                  16,
+                  19,
+                  21
+                ],
+                "client_id": [
+                  1,
+                  1,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  3,
+                  4,
+                  2,
+                  3,
+                  2,
+                  1,
+                  4
+                ],
+                "id": [
+                  205,
+                  214,
+                  201,
+                  202,
+                  203,
+                  204,
+                  211,
+                  206,
+                  213,
+                  212,
+                  210,
+                  207,
+                  209,
+                  208
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "alerte"
+      ],
+      "erreurs": [],
+      "bravo": "Juste.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 3,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "La livraison suivante",
+    "consigne": "Pour chaque livraison qui a un chauffeur, trouve suivant : l'id de la livraison suivante de ce chauffeur, par jour puis par id, et ecart : le nombre de jours jusqu'à elle.\nFabrique suite, avec exactement chauffeur_id, id, suivant et ecart. Affiche-le.",
+    "indice": "F.lead est le contraire de F.lag.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nsuite = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nsuite = suite.withColumn(\"suivant\", F.lead(\"id\").over(o))\nsuite = suite.withColumn(\"ecart\", F.datediff(F.lead(\"jour\").over(o), \"jour\")).select(\"chauffeur_id\", \"id\", \"suivant\", \"ecart\")\nsuite.show()",
+    "pourquoi": "Un ecart de 0 veut dire deux livraisons le même jour : utile pour repérer les tournées chargées.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "suite": {
+          "$tableau": {
+            "chauffeur_id": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "ecart": [
+              19,
+              3,
+              6,
+              7,
+              null,
+              0,
+              20,
+              8,
+              8,
+              null,
+              10,
+              16,
+              null,
+              11,
+              14,
+              5,
+              null
+            ],
+            "id": [
+              109,
+              101,
+              113,
+              105,
+              117,
+              102,
+              111,
+              103,
+              108,
+              118,
+              106,
+              110,
+              114,
+              107,
+              112,
+              104,
+              116
+            ],
+            "suivant": [
+              113,
+              105,
+              117,
+              109,
+              null,
+              103,
+              118,
+              108,
+              111,
+              null,
+              110,
+              114,
+              null,
+              112,
+              116,
+              107,
+              null
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "suite": {
+              "$tableau": {
+                "chauffeur_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3
+                ],
+                "ecart": [
+                  1,
+                  13,
+                  15,
+                  8,
+                  null,
+                  0,
+                  13,
+                  16,
+                  6,
+                  null,
+                  19,
+                  4,
+                  null
+                ],
+                "id": [
+                  201,
+                  203,
+                  206,
+                  210,
+                  214,
+                  202,
+                  207,
+                  204,
+                  211,
+                  213,
+                  205,
+                  209,
+                  212
+                ],
+                "suivant": [
+                  203,
+                  206,
+                  210,
+                  214,
+                  null,
+                  204,
+                  211,
+                  207,
+                  213,
+                  null,
+                  209,
+                  212,
+                  null
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "suivant"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : lead regarde vers l'avant.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 4,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "La tendance des retards",
+    "consigne": "Pour chaque chauffeur, parmi ses livraisons au retard connu, calcule mobile : la moyenne de cette livraison et des deux précédentes, par jour puis par id, arrondie à une décimale. Calcule aussi vues : le nombre de livraisons utilisées dans cette moyenne.\nFabrique tendance, avec exactement chauffeur_id, id, retard, mobile et vues. Ne garde que les livraisons qui ont un chauffeur. Affiche-le.",
+    "indice": "rowsBetween(-2, 0) sur la fenêtre, puis la même fenêtre pour F.count(\"*\").",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\").rowsBetween(-2, 0)\ntendance = livraisons.filter(F.col(\"retard\").isNotNull() & F.col(\"chauffeur_id\").isNotNull())\ntendance = tendance.withColumn(\"mobile\", F.round(F.avg(\"retard\").over(o), 1)).withColumn(\"vues\", F.count(\"*\").over(o))\ntendance = tendance.select(\"chauffeur_id\", \"id\", \"retard\", \"mobile\", \"vues\")\ntendance.show()",
+    "pourquoi": "Une moyenne mobile sur une seule valeur n'est pas une tendance. Afficher vues évite de mal l'interpréter.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "tendance": {
+          "$tableau": {
+            "chauffeur_id": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "id": [
+              101,
+              105,
+              109,
+              113,
+              117,
+              102,
+              103,
+              108,
+              111,
+              106,
+              110,
+              114,
+              104,
+              107,
+              112,
+              116
+            ],
+            "mobile": [
+              12.0,
+              21.0,
+              34.0,
+              31.7,
+              33.3,
+              0.0,
+              0.0,
+              2.7,
+              8.7,
+              0.0,
+              0.0,
+              0.0,
+              45.0,
+              33.5,
+              23.3,
+              13.3
+            ],
+            "retard": [
+              12,
+              30,
+              60,
+              5,
+              35,
+              0,
+              0,
+              8,
+              18,
+              0,
+              0,
+              0,
+              45,
+              22,
+              3,
+              15
+            ],
+            "vues": [
+              1,
+              2,
+              3,
+              3,
+              3,
+              1,
+              2,
+              3,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "tendance": {
+              "$tableau": {
+                "chauffeur_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3
+                ],
+                "id": [
+                  201,
+                  203,
+                  206,
+                  210,
+                  214,
+                  202,
+                  204,
+                  207,
+                  211,
+                  213,
+                  205,
+                  209
+                ],
+                "mobile": [
+                  20.0,
+                  27.5,
+                  32.0,
+                  34.7,
+                  23.0,
+                  0.0,
+                  25.0,
+                  22.3,
+                  22.3,
+                  12.0,
+                  0.0,
+                  2.0
+                ],
+                "retard": [
+                  20,
+                  35,
+                  41,
+                  28,
+                  0,
+                  0,
+                  50,
+                  17,
+                  0,
+                  19,
+                  0,
+                  4
+                ],
+                "vues": [
+                  1,
+                  2,
+                  3,
+                  3,
+                  3,
+                  1,
+                  2,
+                  3,
+                  3,
+                  3,
+                  1,
+                  2
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "vues"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : vues montre que les premières moyennes sont moins fiables.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 5,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "La courbe de novembre",
+    "consigne": "Calcule le chiffre d'affaires de chaque jour de novembre 2026, puis cumul (depuis le début du mois) et avancement : le pourcentage du total de novembre déjà atteint, arrondi à une décimale.\nFabrique courbe, avec exactement jour, ca, cumul et avancement. Affiche-le.",
+    "indice": "D'abord un groupBy par jour, ensuite les fenêtres.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nnovembre = livraisons.filter((F.col(\"jour\") >= \"2026-11-01\") & (F.col(\"jour\") <= \"2026-11-30\"))\npar_jour = novembre.groupBy(\"jour\").agg(F.sum(\"prix\").alias(\"ca\"))\ncourbe = par_jour.withColumn(\"cumul\", F.sum(\"ca\").over(Window.orderBy(\"jour\")))\ncourbe = courbe.withColumn(\"avancement\", F.round(100 * F.col(\"cumul\") / F.sum(\"ca\").over(Window.partitionBy()), 1))\ncourbe.show()",
+    "pourquoi": "On résume par jour, puis on cumule. Cumuler sur les livraisons donnerait plusieurs lignes pour un même jour.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "courbe": {
+          "$tableau": {
+            "avancement": [
+              100.0,
+              12.7,
+              20.1,
+              25.8,
+              27.3,
+              51.1,
+              55.3,
+              85.6,
+              87.6,
+              97.0
+            ],
+            "ca": [
+              60,
+              255,
+              150,
+              115,
+              30,
+              480,
+              85,
+              610,
+              40,
+              190
+            ],
+            "cumul": [
+              2015,
+              255,
+              405,
+              520,
+              550,
+              1030,
+              1115,
+              1725,
+              1765,
+              1955
+            ],
+            "jour": [
+              "date 2026-11-20",
+              "date 2026-11-02",
+              "date 2026-11-04",
+              "date 2026-11-05",
+              "date 2026-11-06",
+              "date 2026-11-09",
+              "date 2026-11-10",
+              "date 2026-11-12",
+              "date 2026-11-16",
+              "date 2026-11-18"
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "courbe": {
+              "$tableau": {
+                "avancement": [
+                  100.0,
+                  3.1,
+                  49.0,
+                  52.0,
+                  60.7,
+                  72.8
+                ],
+                "ca": [
+                  350,
+                  40,
+                  590,
+                  38,
+                  112,
+                  155
+                ],
+                "cumul": [
+                  1285,
+                  40,
+                  630,
+                  668,
+                  780,
+                  935
+                ],
+                "jour": [
+                  "date 2026-11-25",
+                  "date 2026-11-03",
+                  "date 2026-11-04",
+                  "date 2026-11-12",
+                  "date 2026-11-17",
+                  "date 2026-11-20"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "avancement"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : la dernière ligne arrive à 100 %.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 6,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Trois retards qui montent",
+    "consigne": "Trouve les livraisons où le retard augmente pour la deuxième fois de suite chez le même chauffeur, parmi les retards connus et les livraisons qui ont un chauffeur, rangées par jour puis par id.\nFabrique montees, avec exactement chauffeur_id, id, avant2, avant1 et retard. Affiche-le.\nUn outil en plus : F.lag(\"retard\", 2) remonte de deux lignes.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nconnus = livraisons.filter(F.col(\"retard\").isNotNull() & F.col(\"chauffeur_id\").isNotNull())\nmontees = connus.withColumn(\"avant2\", F.lag(\"retard\", 2).over(o)).withColumn(\"avant1\", F.lag(\"retard\", 1).over(o))\nmontees = montees.filter((F.col(\"retard\") > F.col(\"avant1\")) & (F.col(\"avant1\") > F.col(\"avant2\")))\nmontees = montees.select(\"chauffeur_id\", \"id\", \"avant2\", \"avant1\", \"retard\")\nmontees.show()",
+    "pourquoi": "Les deux premières livraisons de chaque chauffeur ont des null avant elles : la condition n'est pas vraie, et elles disparaissent toutes seules.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "montees": {
+          "$tableau": {
+            "avant1": [
+              30,
+              8
+            ],
+            "avant2": [
+              12,
+              0
+            ],
+            "chauffeur_id": [
+              1,
+              2
+            ],
+            "id": [
+              109,
+              111
+            ],
+            "retard": [
+              60,
+              18
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "montees": {
+              "$tableau": {
+                "avant1": [
+                  35
+                ],
+                "avant2": [
+                  20
+                ],
+                "chauffeur_id": [
+                  1
+                ],
+                "id": [
+                  206
+                ],
+                "retard": [
+                  41
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "avant1"
+      ],
+      "erreurs": [],
+      "bravo": "Juste.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 7,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Les vagues de commandes",
+    "consigne": "Une nouvelle « vague » commence quand un client n'a rien commandé depuis plus de 7 jours. Numérote les vagues de chaque client : 1 pour la première, puis 2, 3…\nFabrique vagues, avec exactement client_id, id et vague. Affiche-le.\nPiste : marque d'abord chaque livraison qui ouvre une vague avec 1, les autres avec 0, puis fais un cumul de ces marques.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nmarques = livraisons.withColumn(\"nouvelle\", F.when(F.datediff(\"jour\", F.lag(\"jour\").over(o)) > 7, 1).otherwise(0))\nvagues = marques.withColumn(\"vague\", 1 + F.sum(\"nouvelle\").over(o.rowsBetween(Window.unboundedPreceding, Window.currentRow)))\nvagues = vagues.select(\"client_id\", \"id\", \"vague\")\nvagues.show()",
+    "pourquoi": "Deux fenêtres à la suite : lag repère les coupures, puis un cumul les transforme en numéros. On s'en sert pour les sessions d'un site web ou les périodes d'activité d'un camion.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "vagues": {
+          "$tableau": {
+            "client_id": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              5,
+              5,
+              6,
+              6,
+              6
+            ],
+            "id": [
+              101,
+              105,
+              110,
+              113,
+              102,
+              108,
+              115,
+              103,
+              111,
+              118,
+              104,
+              109,
+              116,
+              106,
+              114,
+              107,
+              112,
+              117
+            ],
+            "vague": [
+              1,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              3,
+              1,
+              2,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "vagues": {
+              "$tableau": {
+                "client_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3,
+                  4,
+                  4,
+                  4,
+                  5
+                ],
+                "id": [
+                  201,
+                  205,
+                  209,
+                  214,
+                  202,
+                  207,
+                  212,
+                  203,
+                  206,
+                  210,
+                  204,
+                  208,
+                  213,
+                  211
+                ],
+                "vague": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1,
+                  2,
+                  3,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "vague"
+      ],
+      "erreurs": [],
+      "bravo": "Juste. Cette technique s'appelle « gaps and islands », et elle revient souvent en entretien avancé.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 8,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "La plus forte hausse",
+    "consigne": "Question d'entretien : pour chaque chauffeur, trouve la livraison où son retard a le plus augmenté par rapport à sa livraison précédente. Ne regarde que les retards connus et les livraisons qui ont un chauffeur, rangées par jour puis par id. À égalité, le plus petit id.\nFabrique pires, avec exactement chauffeur_id, id et hausse. Affiche-le.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nconnus = livraisons.filter(F.col(\"retard\").isNotNull() & F.col(\"chauffeur_id\").isNotNull())\nhausses = connus.withColumn(\"hausse\", F.col(\"retard\") - F.lag(\"retard\").over(o)).filter(F.col(\"hausse\").isNotNull())\npires = hausses.withColumn(\"rang\", F.row_number().over(Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"hausse\").desc(), \"id\")))\npires = pires.filter(F.col(\"rang\") == 1).select(\"chauffeur_id\", \"id\", \"hausse\")\npires.show()",
+    "pourquoi": "On ne peut pas classer une colonne qui n'existe pas encore : d'abord la hausse, ensuite le rang. Une hausse négative est une baisse : elle peut gagner si le chauffeur n'a fait que s'améliorer.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "pires": {
+          "$tableau": {
+            "chauffeur_id": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "hausse": [
+              30,
+              10,
+              0,
+              12
+            ],
+            "id": [
+              109,
+              111,
+              110,
+              116
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "pires": {
+              "$tableau": {
+                "chauffeur_id": [
+                  1,
+                  2,
+                  3
+                ],
+                "hausse": [
+                  15,
+                  50,
+                  4
+                ],
+                "id": [
+                  203,
+                  204,
+                  209
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "hausse"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : deux fenêtres, l'une sur le résultat de l'autre.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    },
+    "n": 9,
+    "niveau": "Entretien"
+  },
+  {
+    "titre": "Le tableau de bord des agences",
+    "consigne": "Pour chaque mois et chaque agence qui a livré ce mois-là, calcule ca, rang (celui de l'agence dans le mois, 1 pour le plus gros ca, avec des ex aequo), avant (son ca du mois précédent dans ce tableau) et evolution, en pourcentage arrondi à une décimale.\nFabrique tableau, avec exactement mois (au format 2026-11), agence, ca, rang, avant et evolution. Affiche-le.\nUn outil en plus : F.date_format(\"jour\", \"yyyy-MM\") donne le mois.",
+    "indice": null,
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\n",
+    "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\nequipe = chauffeurs.select(F.col(\"id\").alias(\"chauffeur_id\"), \"agence\")\navec = livraisons.join(equipe, on=\"chauffeur_id\").withColumn(\"mois\", F.date_format(\"jour\", \"yyyy-MM\"))\npar_mois = avec.groupBy(\"mois\", \"agence\").agg(F.sum(\"prix\").alias(\"ca\"))\ntableau = par_mois.withColumn(\"rang\", F.rank().over(Window.partitionBy(\"mois\").orderBy(F.col(\"ca\").desc())))\ntableau = tableau.withColumn(\"avant\", F.lag(\"ca\").over(Window.partitionBy(\"agence\").orderBy(\"mois\")))\ntableau = tableau.withColumn(\"evolution\", F.round(100 * (F.col(\"ca\") - F.col(\"avant\")) / F.col(\"avant\"), 1))\ntableau = tableau.select(\"mois\", \"agence\", \"ca\", \"rang\", \"avant\", \"evolution\")\ntableau.show()",
+    "pourquoi": "Deux fenêtres, deux découpages : par mois pour comparer les agences, par agence pour comparer les mois. Tu sais maintenant écrire cette analyse dans les deux langages.",
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "tableau": {
+          "$tableau": {
+            "agence": [
+              "Lille",
+              "Lille",
+              "Lyon",
+              "Lyon",
+              "Reims",
+              "Reims"
+            ],
+            "avant": [
+              410,
+              null,
+              690,
+              null,
+              915,
+              null
+            ],
+            "ca": [
+              45,
+              410,
+              145,
+              690,
+              623,
+              915
+            ],
+            "evolution": [
+              -89.0,
+              null,
+              -79.0,
+              null,
+              -31.9,
+              null
+            ],
+            "mois": [
+              "2026-12",
+              "2026-11",
+              "2026-12",
+              "2026-11",
+              "2026-12",
+              "2026-11"
+            ],
+            "rang": [
+              3,
+              3,
+              2,
+              2,
+              1,
+              1
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv",
+            "donnees/sql/chauffeurs.csv": "donnees/sql_b/chauffeurs.csv"
+          },
+          "attendus": {
+            "tableau": {
+              "$tableau": {
+                "agence": [
+                  "Metz",
+                  "Metz",
+                  "Nancy",
+                  "Nancy"
+                ],
+                "avant": [
+                  300,
+                  null,
+                  635,
+                  null
+                ],
+                "ca": [
+                  628,
+                  300,
+                  382,
+                  635
+                ],
+                "evolution": [
+                  109.3,
+                  null,
+                  -39.8,
+                  null
+                ],
+                "mois": [
+                  "2026-12",
+                  "2026-11",
+                  "2026-12",
+                  "2026-11"
+                ],
+                "rang": [
+                  1,
+                  2,
+                  2,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "evolution"
+      ],
+      "erreurs": [],
+      "bravo": "Défi réussi : c'est la même requête que le dernier défi SQL, en PySpark.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv",
+        "donnees/sql/chauffeurs.csv"
+      ]
+    },
+    "n": 10,
+    "niveau": "Défi"
+  }
+]

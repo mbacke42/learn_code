@@ -1,0 +1,365 @@
+{
+  "id": 107,
+  "module": "Fondements Python pour la data",
+  "etape": 2,
+  "numero": 2,
+  "titre": "Quelles livraisons sont en retard ?",
+  "intro": "Une boucle regarde chaque élément. Un if décide quoi en faire. Ensemble, ils trient des données.",
+  "deja": "La boucle for et la condition if, séparément.",
+  "nouveau": "Mettre un if dans une boucle, pour compter et pour garder certains éléments.",
+  "code": "retards = [12, 0, 25, 7, 45]\nnombre = 0\ngraves = []\nfor retard in retards:\n    if retard > 10:\n        nombre = nombre + 1\n        graves.append(retard)\nprint(nombre, graves)",
+  "explications": {
+    "1": {
+      "fr": "Crée une liste de cinq retards.",
+      "morceaux": [
+        [
+          "[ ]",
+          "les crochets fabriquent la liste"
+        ]
+      ],
+      "sans": "retards n'existe pas, et la boucle plante."
+    },
+    "2": {
+      "fr": "Prépare un compteur à zéro.",
+      "morceaux": [
+        [
+          "nombre",
+          "on n'a encore rien compté"
+        ]
+      ],
+      "sans": "nombre n'existe pas, et l'addition plante."
+    },
+    "3": {
+      "fr": "Prépare une liste vide.",
+      "morceaux": [
+        [
+          "[ ]",
+          "vide pour l'instant : la boucle va la remplir"
+        ]
+      ],
+      "sans": "graves n'existe pas, et append plante."
+    },
+    "4": {
+      "fr": "Prend les retards un par un.",
+      "morceaux": [
+        [
+          "for",
+          "« pour chaque »"
+        ],
+        [
+          "retard",
+          "l'élément en cours"
+        ]
+      ],
+      "sans": "les lignes décalées n'ont plus de boucle, et Python refuse le code."
+    },
+    "5": {
+      "fr": "Pose la question pour chaque retard.",
+      "morceaux": [
+        [
+          "un premier décalage",
+          "le if appartient à la boucle, donc il est posé à chaque tour"
+        ],
+        [
+          "retard > 10",
+          "vrai ou faux"
+        ]
+      ],
+      "sans": "plus rien n'est trié : nombre vaut 5 et graves contient tous les retards."
+    },
+    "6": {
+      "fr": "Ajoute 1 au compteur, seulement si c'est vrai.",
+      "morceaux": [
+        [
+          "un deuxième décalage",
+          "cette ligne appartient au if"
+        ],
+        [
+          "nombre + 1",
+          "l'ancien compteur, plus un"
+        ]
+      ],
+      "sans": "nombre reste à 0."
+    },
+    "7": {
+      "fr": "Garde ce retard dans la nouvelle liste.",
+      "morceaux": [
+        [
+          "append",
+          "ajoute à la fin"
+        ],
+        [
+          "la liste de départ",
+          "elle ne change pas"
+        ]
+      ],
+      "sans": "graves reste vide."
+    },
+    "8": {
+      "fr": "Affiche le compteur et la liste.",
+      "morceaux": [
+        [
+          "pas de décalage",
+          "une seule fois, quand la boucle est finie"
+        ]
+      ],
+      "sans": "le tri est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La liste contient cinq retards : [12, 0, 25, 7, 45].",
+      "ligne": "    if retard > 10:",
+      "question": "Combien de fois Python pose-t-il cette question ?",
+      "choix": [
+        [
+          "1 fois",
+          "Non : le if est décalé sous la boucle, donc il revient à chaque tour."
+        ],
+        [
+          "3 fois",
+          "Non : 3, c'est le nombre de fois où la réponse est vraie."
+        ],
+        [
+          "5 fois",
+          "Oui : une fois par élément, que la réponse soit vraie ou fausse."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "Au deuxième tour, retard vaut 0.",
+      "ligne": "        nombre = nombre + 1",
+      "question": "Que se passe-t-il pour cette ligne ?",
+      "choix": [
+        [
+          "Elle est sautée",
+          "Oui : 0 > 10 est faux, donc Python passe à l'élément suivant."
+        ],
+        [
+          "Elle ajoute 0",
+          "Non : elle n'est pas exécutée du tout."
+        ],
+        [
+          "Elle plante",
+          "Non : une réponse fausse est tout à fait normale."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On écrit graves = [] à l'intérieur de la boucle, juste après le for.",
+      "ligne": "    graves = []",
+      "question": "Que contient graves à la fin ?",
+      "choix": [
+        [
+          "Tous les retards graves",
+          "Non : la liste est vidée au début de chaque tour."
+        ],
+        [
+          "Seulement le dernier, 45",
+          "Oui : elle repart de zéro à chaque tour. C'est pour ça qu'on la prépare avant la boucle."
+        ],
+        [
+          "Rien, Python plante",
+          "Non : le code marche, mais le résultat est faux."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut les retards entre 10 et 30.",
+      "ligne": "    if ___:",
+      "question": "Quelle condition convient ?",
+      "choix": [
+        [
+          "retard > 10 and retard < 30",
+          "Oui : les deux doivent être vraies en même temps."
+        ],
+        [
+          "retard > 10 or retard < 30",
+          "Non : avec or, presque tous les nombres passent, même 0 et 45."
+        ],
+        [
+          "10 and 30",
+          "Non : il faut comparer retard avec chaque limite."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On garde les colis de plus de 50 kg.",
+    "code": "poids = [40, 100, 70, 12]\nlourds = ___\nfor p in poids:\n    if ___ > 50:\n        lourds.___(p)\nprint(lourds)",
+    "trous": [
+      {
+        "ok": [
+          "[]",
+          "[ ]"
+        ],
+        "indice": "Premier trou : une liste vide s'écrit avec deux crochets."
+      },
+      {
+        "ok": [
+          "p"
+        ],
+        "indice": "Deuxième trou : on teste l'élément en cours, pas toute la liste."
+      },
+      {
+        "ok": [
+          "append"
+        ],
+        "indice": "Troisième trou : quel mot ajoute à la fin d'une liste ?"
+      }
+    ],
+    "bravo": "C'est juste : deux colis lourds, 100 et 70."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "retards = [12, 0, 25, 7, 45]\nnombre = 0\nfor retard in retards:\n    if retard > 10:\n    nombre = nombre + 1\nprint(nombre)",
+      "exercice": {
+        "entrees": {
+          "retards": [
+            12,
+            0,
+            25,
+            7,
+            45
+          ]
+        },
+        "attendus": {
+          "nombre": 3
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retards": [
+                5,
+                11
+              ]
+            },
+            "attendus": {
+              "nombre": 1
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : la ligne qui dépend du if a un décalage de plus que lui."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il répond 5 au lieu de 3.",
+      "code": "retards = [12, 0, 25, 7, 45]\nnombre = 0\nfor retard in retards:\n    if retard > 10:\n        grave = True\n    nombre = nombre + 1\nprint(nombre)",
+      "exercice": {
+        "entrees": {
+          "retards": [
+            12,
+            0,
+            25,
+            7,
+            45
+          ]
+        },
+        "attendus": {
+          "nombre": 3
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retards": [
+                5,
+                11
+              ]
+            },
+            "attendus": {
+              "nombre": 1
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [
+          {
+            "nom": "nombre",
+            "valeur": 5,
+            "message": "Tu comptes tous les retards. La ligne du compteur est-elle dans le if ?"
+          }
+        ],
+        "bravo": "Réparé : le compteur doit être dans le if, sinon il compte tout le monde."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Crée la liste distances avec 150, 45, 230, 95 et 310. Range dans longues les distances de plus de 100 km, et dans total_longues leur somme. Puis affiche longues et total_longues.",
+    "indices": [
+      "Avant la boucle : longues = [] et total_longues = 0",
+      "Dans la boucle, un if, puis deux lignes décalées en dessous.",
+      "total_longues = total_longues + distance"
+    ],
+    "exercice": {
+      "entrees": {
+        "distances": [
+          150,
+          45,
+          230,
+          95,
+          310
+        ]
+      },
+      "attendus": {
+        "longues": [
+          150,
+          230,
+          310
+        ],
+        "total_longues": 690
+      },
+      "autres": [
+        {
+          "entrees": {
+            "distances": [
+              10,
+              100,
+              101
+            ]
+          },
+          "attendus": {
+            "longues": [
+              101
+            ],
+            "total_longues": 101
+          }
+        },
+        {
+          "entrees": {
+            "distances": [
+              20,
+              30
+            ]
+          },
+          "attendus": {
+            "longues": [],
+            "total_longues": 0
+          }
+        }
+      ],
+      "affiche": [
+        "longues",
+        "total_longues"
+      ],
+      "erreurs": [
+        {
+          "nom": "total_longues",
+          "valeur": 830,
+          "message": "830, c'est la somme de toutes les distances. Additionne seulement dans le if."
+        }
+      ],
+      "bravo": "C'est juste, même quand aucune distance ne dépasse 100 : je l'ai essayé."
+    }
+  }
+}

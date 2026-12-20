@@ -1,0 +1,348 @@
+{
+  "id": 274,
+  "module": "Machine learning",
+  "etape": 7,
+  "numero": 4,
+  "attente": "Le grand réseau s'entraîne plusieurs fois pour le dessin : compte quelques secondes…",
+  "titre": "Quand le réseau apprend-il par cœur ?",
+  "intro": "Un grand réseau peut retenir chaque adresse une par une, même les erreurs. On lui apprend à rester simple.",
+  "deja": "Les couches, le taux d'apprentissage et la loss.",
+  "nouveau": "Reconnaître le surapprentissage et le freiner avec la régularisation alpha.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(100, 100), learning_rate_init=0.01, max_iter=500, alpha=0.0001, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+  "curseurs": [
+    {
+      "nom": "alpha",
+      "valeurs": [
+        0.0001,
+        0.01,
+        0.1,
+        1,
+        3,
+        10
+      ],
+      "ligne": 10,
+      "aide": "Force du frein : plus il est grand, plus le réseau reste simple"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge le réseau de neurones.",
+      "morceaux": [
+        [
+          "MLPClassifier",
+          "MLP : « perceptron multicouche », plusieurs couches de neurones"
+        ]
+      ],
+      "sans": "Python ne connaît pas MLPClassifier."
+    },
+    "5": {
+      "fr": "Lit 280 adresses autour du dépôt.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Choisit la position, en kilomètres depuis le dépôt.",
+      "morceaux": [
+        [
+          "est, nord",
+          "0 et 0 : le dépôt ; négatif : à l'ouest ou au sud"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "7": {
+      "fr": "Choisit la réponse : livraison en moins d'une heure, ou non.",
+      "morceaux": [
+        [
+          "à regarder",
+          "les adresses rapides forment une zone ronde"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "9": {
+      "fr": "Crée un très grand réseau, presque sans frein.",
+      "morceaux": [
+        [
+          "(100, 100)",
+          "deux couches de 100 neurones"
+        ],
+        [
+          "alpha=0.0001",
+          "la régularisation : elle pénalise les poids trop grands"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "10": {
+      "fr": "Apprend, avec plus de 10 000 réglages pour 196 adresses.",
+      "morceaux": [
+        [
+          "la frontière",
+          "elle se tord pour attraper quelques adresses mal notées"
+        ],
+        [
+          "les erreurs",
+          "l'entraînement continue de descendre, mais le test finit par remonter"
+        ],
+        [
+          "à essayer",
+          "mets alpha à 1 : la frontière redevient lisse"
+        ]
+      ],
+      "sans": "le réseau reste vide, et la ligne suivante plante."
+    },
+    "11": {
+      "fr": "Note le réseau sur l'entraînement.",
+      "morceaux": [
+        [
+          "score_train",
+          "sert à comparer, jamais à juger"
+        ]
+      ],
+      "sans": "score_train n'existe pas, et print plante."
+    },
+    "12": {
+      "fr": "Note le réseau sur des adresses jamais vues.",
+      "morceaux": [
+        [
+          "score_test",
+          "la vraie note"
+        ]
+      ],
+      "sans": "score_test n'existe pas, et print plante."
+    },
+    "13": {
+      "fr": "Affiche les deux notes.",
+      "morceaux": [
+        [
+          "print(a, b)",
+          "deux valeurs"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Entraînement : 0.99. Test : 0.88.",
+      "ligne": "score_train, score_test",
+      "question": "Quel est le diagnostic ?",
+      "choix": [
+        [
+          "Surapprentissage",
+          "Oui : le réseau connaît trop bien ses exemples, et généralise moins bien."
+        ],
+        [
+          "Pas assez d'apprentissage",
+          "Non : dans ce cas, l'entraînement serait faible aussi."
+        ],
+        [
+          "Tout va bien",
+          "Non : l'écart entre les deux notes est le signal."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Entraînement : 0.60. Test : 0.62.",
+      "ligne": "score_train, score_test",
+      "question": "Et ici ?",
+      "choix": [
+        [
+          "Surapprentissage",
+          "Non : il n'y a pas d'écart."
+        ],
+        [
+          "Le modèle est trop simple, ou pas assez entraîné",
+          "Oui : il est mauvais partout. Il faut plus de neurones, plus d'epochs ou moins de frein."
+        ],
+        [
+          "Tout va bien",
+          "Non : 60 % est faible."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tu mets alpha à 10.",
+      "ligne": "MLPClassifier(alpha=10)",
+      "question": "Que risque-t-on ?",
+      "choix": [
+        [
+          "Un réseau trop simple",
+          "Oui : un frein trop fort l'empêche d'apprendre la vraie forme."
+        ],
+        [
+          "Un apprentissage par cœur",
+          "Non : c'est l'inverse, alpha l'empêche."
+        ],
+        [
+          "Rien, plus c'est grand mieux c'est",
+          "Non : comme tous les réglages, il a une bonne zone."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tu peux choisir une seule chose contre le surapprentissage.",
+      "ligne": "…",
+      "question": "Laquelle aide presque toujours ?",
+      "choix": [
+        [
+          "Avoir plus de données",
+          "Oui : c'est souvent le meilleur remède, quand c'est possible."
+        ],
+        [
+          "Ajouter des couches",
+          "Non : le réseau pourrait retenir encore plus."
+        ],
+        [
+          "Enlever le test",
+          "Non : tu ne verrais plus le problème, mais il serait toujours là."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète un grand réseau bien freiné.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(100, ___), learning_rate_init=0.01, max_iter=500, ___=1, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(___, y_test)\nprint(score_train, score_test)",
+    "trous": [
+      {
+        "ok": [
+          "100"
+        ],
+        "indice": "Premier trou : la deuxième couche a aussi 100 neurones."
+      },
+      {
+        "ok": [
+          "alpha"
+        ],
+        "indice": "Deuxième trou : le frein porte le nom d'une lettre grecque, la première."
+      },
+      {
+        "ok": [
+          "X_test"
+        ],
+        "indice": "Troisième trou : les adresses jamais vues."
+      }
+    ],
+    "bravo": "C'est juste : les deux notes sont maintenant très proches."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le : alpha devait valoir 1.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(100, 100), learning_rate_init=0.01, max_iter=500, alpha=-1, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(100, 100), learning_rate_init=0.01, max_iter=500, alpha=1, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+        "resultats": [
+          "score_train",
+          "score_test"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : un frein négatif n'a pas de sens.",
+        "aides": {
+          "score": "On veut alpha=1.",
+          "score_train": "On veut alpha=1.",
+          "score_test": "On veut alpha=1."
+        },
+        "affiche": [
+          "score_train",
+          "score_test"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais le réseau apprend par cœur. On voulait alpha=1.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(100, 100), learning_rate_init=0.01, max_iter=500, alpha=0.0001, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(100, 100), learning_rate_init=0.01, max_iter=500, alpha=1, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+        "resultats": [
+          "score_train",
+          "score_test"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : la note de test monte, et l'écart avec l'entraînement disparaît.",
+        "aides": {
+          "score": "Regarde la valeur d'alpha.",
+          "score_train": "Regarde la valeur d'alpha.",
+          "score_test": "Regarde la valeur d'alpha."
+        },
+        "affiche": [
+          "score_train",
+          "score_test"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/quartiers.csv, prédis rapide à partir de est et nord, avec deux couches de 100 neurones, learning_rate_init=0.01, max_iter=500, alpha=1 et random_state=0. Sépare avec test_size=0.3 et random_state=2. Range les notes dans score_train et score_test, puis affiche-les.",
+    "indices": [
+      "Deux couches : hidden_layer_sizes=(100, 100)",
+      "Cinq réglages dans MLPClassifier, séparés par des virgules.",
+      "model.score sur l'entraînement, puis sur le test."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = MLPClassifier(hidden_layer_sizes=(100, 100), learning_rate_init=0.01, max_iter=500, alpha=1, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+      "resultats": [
+        "score_train",
+        "score_test"
+      ],
+      "split": "test_size=0.3 et random_state=2",
+      "bravo": "C'est juste : même avec un très grand réseau, le frein garde les deux notes proches.",
+      "aides": {
+        "score": "Vérifie tous les réglages du réseau, dont random_state=0.",
+        "score_train": "Vérifie tous les réglages du réseau, dont random_state=0.",
+        "score_test": "Vérifie tous les réglages du réseau, dont random_state=0."
+      },
+      "affiche": [
+        "score_train",
+        "score_test"
+      ]
+    }
+  }
+}

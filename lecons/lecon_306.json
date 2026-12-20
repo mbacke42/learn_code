@@ -1,0 +1,406 @@
+{
+  "id": 306,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 1,
+  "titre": "Quel est le retard moyen par ville ?",
+  "intro": "Les livraisons de Reims sont dispersées dans plusieurs partitions. Pour faire une moyenne par ville, Spark doit d'abord les réunir au même endroit. Ce voyage s'appelle un shuffle, et c'est souvent l'étape la plus lente d'un programme Spark.",
+  "deja": "Le groupby de Pandas, et le tri avec Spark.",
+  "nouveau": "Regrouper avec groupBy et agg, et voir les lignes voyager.",
+  "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\npar_ville = colis.groupBy(\"ville\").agg(F.avg(\"retard\").alias(\"moyenne\"), F.count(\"*\").alias(\"nombre\"))\nclassement = par_ville.orderBy(F.col(\"moyenne\").desc())\nclassement.show()",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ],
+        [
+          "functions as F",
+          "les fonctions sur les colonnes ; F est leur surnom habituel"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Calcule deux résultats par ville.",
+      "morceaux": [
+        [
+          "groupBy(\"ville\")",
+          "range les lignes par ville ; attention au B majuscule"
+        ],
+        [
+          ".agg( )",
+          "la liste des calculs à faire pour chaque groupe"
+        ],
+        [
+          ".alias(\"moyenne\")",
+          "le nom de la colonne ; sans lui, elle s'appelle avg(retard)"
+        ],
+        [
+          "le shuffle",
+          "Spark résume d'abord chaque partition, puis envoie ces résumés : c'est moins lourd que d'envoyer toutes les lignes"
+        ]
+      ],
+      "sans": "par_ville n'existe pas, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Range les villes, de la plus en retard à la plus ponctuelle.",
+      "morceaux": [
+        [
+          "F.col(\"moyenne\")",
+          "la colonne que tu viens de nommer"
+        ]
+      ],
+      "sans": "classement n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Lance le calcul et affiche le résultat.",
+      "morceaux": [
+        [
+          "Paris",
+          "une seule livraison : regarde toujours le nombre à côté de la moyenne"
+        ]
+      ],
+      "sans": "rien n'est calculé, et tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un programme fait un filtre, puis un groupBy.",
+      "ligne": "filter, puis groupBy",
+      "question": "Laquelle des deux étapes fait voyager des données ?",
+      "choix": [
+        [
+          "Le filtre",
+          "Non : chaque partition filtre ses lignes sur place."
+        ],
+        [
+          "Le groupBy",
+          "Oui : les lignes d'une même ville peuvent être dans des partitions différentes."
+        ],
+        [
+          "Les deux",
+          "Non : seulement celle qui a besoin de réunir des lignes."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "90 % des livraisons partent de Paris.",
+      "ligne": "groupBy(\"ville\")",
+      "question": "Que risque-t-il de se passer quand des lignes entières doivent voyager ?",
+      "choix": [
+        [
+          "Une partition reçoit presque tout, et les autres attendent",
+          "Oui : on appelle ça un déséquilibre, « data skew ». C'est une cause classique de lenteur."
+        ],
+        [
+          "Spark refuse",
+          "Non : il fait le calcul, mais lentement."
+        ],
+        [
+          "Paris est coupée en plusieurs résultats",
+          "Non : un groupe donne toujours une seule ligne."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On peut filtrer avant ou après le groupBy.",
+      "ligne": "garder seulement 2026, puis regrouper",
+      "question": "Pourquoi filtrer avant ?",
+      "choix": [
+        [
+          "C'est obligatoire",
+          "Non : mais c'est mieux."
+        ],
+        [
+          "Il y a moins de lignes à traiter et à envoyer",
+          "Oui : réduire avant un shuffle est le premier réflexe pour aller vite."
+        ],
+        [
+          "Le résultat est plus précis",
+          "Non : le but ici est la vitesse. Attention, filtrer peut aussi changer le résultat."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On écrit groupBy sans agg.",
+      "ligne": "colis.groupBy(\"ville\")",
+      "question": "Qu'obtient-on ?",
+      "choix": [
+        [
+          "Un tableau rangé par ville",
+          "Non : Spark ne sait pas encore quoi calculer."
+        ],
+        [
+          "Un objet qui attend un calcul",
+          "Oui : il faut ajouter agg, ou count."
+        ],
+        [
+          "Une erreur",
+          "Non : mais show() ne marcherait pas dessus."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On cherche le plus grand retard de chaque ville.",
+    "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\npires = colis.___(\"ville\").___(F.max(\"retard\").___(\"pire\"))\npires.show()",
+    "trous": [
+      {
+        "ok": [
+          "groupBy",
+          "groupby"
+        ],
+        "indice": "Premier trou : comme en Pandas, avec un B majuscule."
+      },
+      {
+        "ok": [
+          "agg"
+        ],
+        "indice": "Deuxième trou : le début d'« agréger », en trois lettres."
+      },
+      {
+        "ok": [
+          "alias"
+        ],
+        "indice": "Troisième trou : un autre nom, en latin et en informatique."
+      }
+    ],
+    "bravo": "C'est juste : 45 minutes pour Lyon."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code regroupe comme en Pandas, et il plante. Range le retard moyen dans une colonne appelée moyenne, à la façon de Spark.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nmoyennes = colis.groupBy(\"ville\")[\"retard\"].mean()\nmoyennes.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyennes": {
+            "$tableau": {
+              "moyenne": [
+                0.0,
+                14.0,
+                33.5,
+                8.666666666666666
+              ],
+              "ville": [
+                "Paris",
+                "Reims",
+                "Lyon",
+                "Lille"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "moyennes": {
+                "$tableau": {
+                  "moyenne": [
+                    0.0,
+                    10.0,
+                    25.0,
+                    31.0
+                  ],
+                  "ville": [
+                    "Lyon",
+                    "Reims",
+                    "Metz",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "moyenne"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : en Spark, on dit quoi calculer dans agg.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "On veut le poids total par ville. Celui-ci ne plante pas, mais il trouve 4 pour Reims au lieu de 130.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ntotaux = colis.groupBy(\"ville\").agg(F.count(\"poids\").alias(\"total\"))\ntotaux.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "totaux": {
+            "$tableau": {
+              "total": [
+                130,
+                185,
+                30,
+                92
+              ],
+              "ville": [
+                "Reims",
+                "Lille",
+                "Paris",
+                "Lyon"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "totaux": {
+                "$tableau": {
+                  "total": [
+                    100,
+                    35,
+                    60,
+                    8
+                  ],
+                  "ville": [
+                    "Reims",
+                    "Lyon",
+                    "Metz",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "total"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : count compte les lignes, sum additionne les valeurs.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark et lis donnees/colis dans colis. Fabrique totaux : pour chaque ville, la somme des poids dans une colonne total, et le nombre de colis dans une colonne nombre. Range dans lourde le nom de la ville qui a le plus grand total. Affiche totaux avec show, puis lourde.",
+    "indices": [
+      "colis.groupBy(\"ville\").agg( … , … ) avec deux calculs séparés par une virgule.",
+      "F.sum(\"poids\").alias(\"total\") et F.count(\"*\").alias(\"nombre\")",
+      "lourde = totaux.orderBy(F.col(\"total\").desc()).first()[\"ville\"]"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "totaux": {
+          "$tableau": {
+            "nombre": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "total": [
+              30,
+              92,
+              185,
+              130
+            ],
+            "ville": [
+              "Paris",
+              "Lyon",
+              "Lille",
+              "Reims"
+            ]
+          }
+        },
+        "lourde": "Lille"
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "totaux": {
+              "$tableau": {
+                "nombre": [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                "total": [
+                  35,
+                  60,
+                  8,
+                  100
+                ],
+                "ville": [
+                  "Lyon",
+                  "Metz",
+                  "Lille",
+                  "Reims"
+                ]
+              }
+            },
+            "lourde": "Reims"
+          }
+        }
+      ],
+      "affiche": [
+        "lourde"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : deux calculs, un seul shuffle.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

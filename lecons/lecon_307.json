@@ -1,0 +1,738 @@
+{
+  "id": 307,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 2,
+  "titre": "Comment réunir deux gros tableaux ?",
+  "intro": "Pour joindre deux tableaux, Spark doit mettre côte à côte les lignes qui ont la même clé. Soit il fait voyager les deux tableaux, soit il copie le plus petit partout. Le résultat est le même, pas le temps d'attente.",
+  "deja": "Le merge de Pandas, et le shuffle.",
+  "nouveau": "Joindre deux tableaux, éviter un shuffle avec broadcast, et vérifier le résultat.",
+  "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nlent = colis.join(villes, on=\"ville\", how=\"left\")\nrapide = colis.join(F.broadcast(villes), on=\"ville\", how=\"left\")\nmanque = rapide.filter(F.col(\"agence\").isNull()).count()\nprint(rapide.count(), manque)",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ],
+        [
+          "functions as F",
+          "les fonctions sur les colonnes ; F est leur surnom habituel"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Lit le petit tableau des villes.",
+      "morceaux": [
+        [
+          "villes",
+          "une ligne par ville, avec son agence"
+        ]
+      ],
+      "sans": "villes n'existe pas, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Réunit les deux tableaux, en faisant voyager les lignes.",
+      "morceaux": [
+        [
+          "join",
+          "Pandas dit merge"
+        ],
+        [
+          "on=\"ville\"",
+          "la clé, présente dans les deux tableaux"
+        ],
+        [
+          "how=\"left\"",
+          "garde toutes les livraisons, même sans agence"
+        ],
+        [
+          "le coût",
+          "les lignes des deux tableaux se déplacent pour se retrouver par ville"
+        ]
+      ],
+      "sans": "lent n'existe pas, mais le reste marche."
+    },
+    "7": {
+      "fr": "La même jointure, sans déplacer les livraisons.",
+      "morceaux": [
+        [
+          "F.broadcast(villes)",
+          "« diffuse » : chaque partition reçoit une copie entière de villes"
+        ],
+        [
+          "la condition",
+          "le tableau copié doit être petit, car il doit tenir en mémoire partout"
+        ],
+        [
+          "à savoir",
+          "d'habitude, Spark choisit seul le broadcast pour un tableau de moins de 10 Mo ; ici, je l'ai désactivé pour te montrer la différence"
+        ]
+      ],
+      "sans": "rapide n'existe pas, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Compte les livraisons sans agence.",
+      "morceaux": [
+        [
+          "isNull()",
+          "vrai si la case est vide ; Pandas dit isna()"
+        ],
+        [
+          "1",
+          "le colis de Paris, qui n'est pas dans villes"
+        ]
+      ],
+      "sans": "manque n'existe pas, et print plante."
+    },
+    "9": {
+      "fr": "Vérifie la taille du résultat.",
+      "morceaux": [
+        [
+          "10",
+          "autant qu'au départ : rien n'est perdu ni doublé"
+        ]
+      ],
+      "sans": "tu ne vérifies pas ta jointure : c'est le meilleur moyen de rater une erreur."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Les livraisons font 500 Go, et la liste des villes 1 Mo.",
+      "ligne": "join",
+      "question": "Que vaut-il mieux faire ?",
+      "choix": [
+        [
+          "Copier les villes partout",
+          "Oui : 1 Mo se copie facilement, et les 500 Go ne bougent pas."
+        ],
+        [
+          "Copier les livraisons partout",
+          "Non : elles ne tiennent dans la mémoire d'aucune machine."
+        ],
+        [
+          "Faire voyager les deux",
+          "Non : 500 Go sur le réseau, c'est très long et inutile ici."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Les deux tableaux font 300 Go chacun.",
+      "ligne": "F.broadcast(…)",
+      "question": "Est-ce une bonne idée ?",
+      "choix": [
+        [
+          "Oui, broadcast est toujours plus rapide",
+          "Non : il faudrait 300 Go de mémoire sur chaque machine."
+        ],
+        [
+          "Non, la copie ne tiendrait pas en mémoire",
+          "Oui : dans ce cas, on accepte le shuffle, en filtrant le plus possible avant."
+        ],
+        [
+          "Oui, si on met how=\"left\"",
+          "Non : how ne change pas la taille."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dans villes, Reims apparaît deux fois.",
+      "ligne": "colis.join(villes, on=\"ville\", how=\"left\")",
+      "question": "Que deviennent les livraisons de Reims ?",
+      "choix": [
+        [
+          "Elles sont doublées",
+          "Oui : comme avec Pandas. Vérifie que la clé est unique, ou utilise dropDuplicates([\"ville\"]) avant."
+        ],
+        [
+          "Spark garde la première",
+          "Non : il garde toutes les correspondances."
+        ],
+        [
+          "Elles disparaissent",
+          "Non : c'est l'inverse."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On regroupe par agence, alors qu'un colis n'en a pas.",
+      "ligne": "groupBy(\"agence\")",
+      "question": "Que fait Spark des agences vides ?",
+      "choix": [
+        [
+          "Il les oublie",
+          "Non : ça, c'est ce que fait Pandas par défaut."
+        ],
+        [
+          "Il en fait un groupe null",
+          "Oui : c'est une différence avec Pandas. Le total reste complet."
+        ],
+        [
+          "Il plante",
+          "Non : null est une valeur de groupe comme une autre."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On ajoute l'agence aux colis lourds, sans déplacer les colis.",
+    "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nlourds = colis.filter(F.col(\"poids\") > 50)\ncomplet = lourds.___(F.___(villes), on=\"ville\", how=___)\ncomplet.show()",
+    "trous": [
+      {
+        "ok": [
+          "join"
+        ],
+        "indice": "Premier trou : « joindre » en anglais."
+      },
+      {
+        "ok": [
+          "broadcast"
+        ],
+        "indice": "Deuxième trou : « diffuser » en anglais, comme à la radio."
+      },
+      {
+        "ok": [
+          "\"left\"",
+          "'left'"
+        ],
+        "indice": "Troisième trou : on garde tout ce qui est à gauche."
+      }
+    ],
+    "bravo": "C'est juste : filtrer d'abord, copier le petit tableau ensuite. Deux bons réflexes en une ligne."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code utilise le mot de Pandas, et il plante.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nensemble = colis.merge(villes, on=\"ville\", how=\"left\")\nensemble.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "ensemble": {
+            "$tableau": {
+              "agence": [
+                "Est",
+                "Est",
+                "Est",
+                "Est",
+                "Nord",
+                "Nord",
+                "Nord",
+                "Sud",
+                "Sud",
+                null
+              ],
+              "camions": [
+                3,
+                3,
+                3,
+                3,
+                2,
+                2,
+                2,
+                4,
+                4,
+                null
+              ],
+              "colis": [
+                "C01",
+                "C03",
+                "C05",
+                "C07",
+                "C02",
+                "C06",
+                "C08",
+                "C04",
+                "C10",
+                "C09"
+              ],
+              "poids": [
+                40,
+                70,
+                5,
+                15,
+                100,
+                20,
+                65,
+                12,
+                80,
+                30
+              ],
+              "retard": [
+                12,
+                30,
+                3,
+                11,
+                0,
+                18,
+                8,
+                45,
+                22,
+                0
+              ],
+              "ville": [
+                "Reims",
+                "Reims",
+                "Reims",
+                "Reims",
+                "Lille",
+                "Lille",
+                "Lille",
+                "Lyon",
+                "Lyon",
+                "Paris"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b",
+              "donnees/villes.csv": "donnees/villes_b.csv"
+            },
+            "attendus": {
+              "ensemble": {
+                "$tableau": {
+                  "agence": [
+                    "Est",
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "camions": [
+                    1,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "colis": [
+                    "K01",
+                    "K02",
+                    "K03",
+                    "K04",
+                    "K05"
+                  ],
+                  "poids": [
+                    60,
+                    10,
+                    35,
+                    90,
+                    8
+                  ],
+                  "retard": [
+                    25,
+                    14,
+                    0,
+                    6,
+                    31
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Reims",
+                    "Lyon",
+                    "Reims",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "agence"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : Spark dit join. Avec ou sans broadcast, le résultat est le même.",
+        "fichiers": [
+          "donnees/colis",
+          "donnees/villes.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "Il y a 10 colis, mais il n'en reste que 9 après la jointure. Lequel a disparu, et pourquoi ?",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nensemble = colis.join(F.broadcast(villes), on=\"ville\")\nnombre = ensemble.count()\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "ensemble": {
+            "$tableau": {
+              "agence": [
+                "Est",
+                "Est",
+                "Est",
+                "Est",
+                "Nord",
+                "Nord",
+                "Nord",
+                "Sud",
+                "Sud",
+                null
+              ],
+              "camions": [
+                3,
+                3,
+                3,
+                3,
+                2,
+                2,
+                2,
+                4,
+                4,
+                null
+              ],
+              "colis": [
+                "C01",
+                "C03",
+                "C05",
+                "C07",
+                "C02",
+                "C06",
+                "C08",
+                "C04",
+                "C10",
+                "C09"
+              ],
+              "poids": [
+                40,
+                70,
+                5,
+                15,
+                100,
+                20,
+                65,
+                12,
+                80,
+                30
+              ],
+              "retard": [
+                12,
+                30,
+                3,
+                11,
+                0,
+                18,
+                8,
+                45,
+                22,
+                0
+              ],
+              "ville": [
+                "Reims",
+                "Reims",
+                "Reims",
+                "Reims",
+                "Lille",
+                "Lille",
+                "Lille",
+                "Lyon",
+                "Lyon",
+                "Paris"
+              ]
+            }
+          },
+          "nombre": 10
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b",
+              "donnees/villes.csv": "donnees/villes_b.csv"
+            },
+            "attendus": {
+              "ensemble": {
+                "$tableau": {
+                  "agence": [
+                    "Est",
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "camions": [
+                    1,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "colis": [
+                    "K01",
+                    "K02",
+                    "K03",
+                    "K04",
+                    "K05"
+                  ],
+                  "poids": [
+                    60,
+                    10,
+                    35,
+                    90,
+                    8
+                  ],
+                  "retard": [
+                    25,
+                    14,
+                    0,
+                    6,
+                    31
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Reims",
+                    "Lyon",
+                    "Reims",
+                    "Lille"
+                  ]
+                }
+              },
+              "nombre": 5
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : sans how, Spark garde seulement les lignes communes. Le colis de Paris disparaissait.",
+        "fichiers": [
+          "donnees/colis",
+          "donnees/villes.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark. Lis donnees/colis dans colis et donnees/villes.csv dans villes. Réunis-les dans ensemble, en gardant tous les colis et en copiant le petit tableau partout. Range le nombre de colis sans agence dans sans_agence. Fabrique par_agence : le retard moyen de chaque agence, dans une colonne moyenne. Affiche par_agence avec show, puis sans_agence.",
+    "indices": [
+      "colis.join(F.broadcast(villes), on=\"ville\", how=\"left\")",
+      "sans_agence = ensemble.filter(F.col(\"agence\").isNull()).count()",
+      "par_agence = ensemble.groupBy(\"agence\").agg(F.avg(\"retard\").alias(\"moyenne\"))"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "ensemble": {
+          "$tableau": {
+            "agence": [
+              "Est",
+              "Est",
+              "Est",
+              "Est",
+              "Nord",
+              "Nord",
+              "Nord",
+              "Sud",
+              "Sud",
+              null
+            ],
+            "camions": [
+              3,
+              3,
+              3,
+              3,
+              2,
+              2,
+              2,
+              4,
+              4,
+              null
+            ],
+            "colis": [
+              "C01",
+              "C03",
+              "C05",
+              "C07",
+              "C02",
+              "C06",
+              "C08",
+              "C04",
+              "C10",
+              "C09"
+            ],
+            "poids": [
+              40,
+              70,
+              5,
+              15,
+              100,
+              20,
+              65,
+              12,
+              80,
+              30
+            ],
+            "retard": [
+              12,
+              30,
+              3,
+              11,
+              0,
+              18,
+              8,
+              45,
+              22,
+              0
+            ],
+            "ville": [
+              "Reims",
+              "Reims",
+              "Reims",
+              "Reims",
+              "Lille",
+              "Lille",
+              "Lille",
+              "Lyon",
+              "Lyon",
+              "Paris"
+            ]
+          }
+        },
+        "sans_agence": 1,
+        "par_agence": {
+          "$tableau": {
+            "agence": [
+              "Est",
+              "Nord",
+              "Sud",
+              null
+            ],
+            "moyenne": [
+              14.0,
+              8.666666666666666,
+              33.5,
+              0.0
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b",
+            "donnees/villes.csv": "donnees/villes_b.csv"
+          },
+          "attendus": {
+            "ensemble": {
+              "$tableau": {
+                "agence": [
+                  "Est",
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "camions": [
+                  1,
+                  null,
+                  null,
+                  null,
+                  null
+                ],
+                "colis": [
+                  "K01",
+                  "K02",
+                  "K03",
+                  "K04",
+                  "K05"
+                ],
+                "poids": [
+                  60,
+                  10,
+                  35,
+                  90,
+                  8
+                ],
+                "retard": [
+                  25,
+                  14,
+                  0,
+                  6,
+                  31
+                ],
+                "ville": [
+                  "Metz",
+                  "Reims",
+                  "Lyon",
+                  "Reims",
+                  "Lille"
+                ]
+              }
+            },
+            "sans_agence": 4,
+            "par_agence": {
+              "$tableau": {
+                "agence": [
+                  "Est",
+                  null
+                ],
+                "moyenne": [
+                  25.0,
+                  12.75
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "sans_agence"
+      ],
+      "erreurs": [
+        {
+          "nom": "sans_agence",
+          "valeur": 0,
+          "message": "0 : le colis sans agence a disparu pendant la jointure. Il manque how=\"left\"."
+        }
+      ],
+      "bravo": "C'est juste : tous les colis sont là, et tu sais combien n'ont pas d'agence.",
+      "fichiers": [
+        "donnees/colis",
+        "donnees/villes.csv"
+      ]
+    }
+  }
+}

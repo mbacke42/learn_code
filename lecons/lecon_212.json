@@ -1,0 +1,329 @@
+{
+  "id": 212,
+  "module": "Machine learning",
+  "etape": 1,
+  "numero": 3,
+  "titre": "La livraison sera-t-elle en retard ?",
+  "intro": "La régression logistique ne prédit pas un nombre : elle répond oui ou non, avec une probabilité.",
+  "deja": "Séparer les données, puis fit, predict et une mesure.",
+  "nouveau": "Prédire une catégorie, lire une probabilité et une frontière.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = model.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge la régression logistique.",
+      "morceaux": [
+        [
+          "LogisticRegression",
+          "malgré son nom, elle sert à classer"
+        ]
+      ],
+      "sans": "Python ne connaît pas LogisticRegression."
+    },
+    "4": {
+      "fr": "Charge la mesure des bonnes réponses.",
+      "morceaux": [
+        [
+          "accuracy_score",
+          "la part de prédictions justes, entre 0 et 1"
+        ]
+      ],
+      "sans": "Python ne connaît pas accuracy_score."
+    },
+    "6": {
+      "fr": "Lit les 200 livraisons, en retard ou non.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Choisit deux informations : la distance et le trafic.",
+      "morceaux": [
+        [
+          "deux colonnes",
+          "le dessin a maintenant deux axes, un par colonne"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Choisit la réponse : 1 si la livraison est en retard, 0 sinon.",
+      "morceaux": [
+        [
+          "la couleur",
+          "c'est y qui colore les points"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "9": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "10": {
+      "fr": "Crée un modèle vide.",
+      "morceaux": [
+        [
+          "( )",
+          "les parenthèses créent le modèle"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Trouve la frontière entre les deux couleurs.",
+      "morceaux": [
+        [
+          "fit",
+          "cherche la ligne droite qui sépare le mieux"
+        ],
+        [
+          "le dégradé",
+          "pâle près de la frontière : le modèle hésite"
+        ]
+      ],
+      "sans": "le modèle reste vide, et la ligne suivante plante."
+    },
+    "12": {
+      "fr": "Donne la probabilité de retard de chaque livraison de test.",
+      "morceaux": [
+        [
+          "predict_proba",
+          "deux colonnes : probabilité de 0, probabilité de 1"
+        ],
+        [
+          "[:, 1]",
+          "garde toutes les lignes, mais seulement la colonne 1"
+        ]
+      ],
+      "sans": "proba n'existe pas, mais le reste marche : rien d'autre ne l'utilise."
+    },
+    "13": {
+      "fr": "Tranche : 0 ou 1.",
+      "morceaux": [
+        [
+          "predict",
+          "répond 1 si la probabilité dépasse 0.5"
+        ],
+        [
+          "les croix",
+          "les livraisons mal classées"
+        ]
+      ],
+      "sans": "y_pred n'existe pas, et la mesure plante."
+    },
+    "14": {
+      "fr": "Calcule la part de bonnes réponses.",
+      "morceaux": [
+        [
+          "y_test",
+          "les vraies réponses"
+        ],
+        [
+          "y_pred",
+          "celles du modèle"
+        ]
+      ],
+      "sans": "score n'existe pas, et print plante."
+    },
+    "15": {
+      "fr": "Affiche le score à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre le résultat"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Trois questions possibles sur une livraison.",
+      "ligne": "LogisticRegression()",
+      "question": "Pour laquelle faut-il une régression logistique ?",
+      "choix": [
+        [
+          "Combien de minutes durera-t-elle ?",
+          "Non : c'est un nombre, donc un modèle linéaire."
+        ],
+        [
+          "Sera-t-elle en retard, oui ou non ?",
+          "Oui : la réponse est une catégorie."
+        ],
+        [
+          "Combien de litres va-t-elle consommer ?",
+          "Non : c'est encore un nombre."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Pour une livraison, predict_proba donne [0.2, 0.8].",
+      "ligne": "model.predict(…)",
+      "question": "Que répond predict ?",
+      "choix": [
+        [
+          "0",
+          "Non : la classe 0 n'a que 20 % de chances."
+        ],
+        [
+          "1",
+          "Oui : la probabilité de retard, 0.8, dépasse 0.5."
+        ],
+        [
+          "0.8",
+          "Non : predict tranche, il donne seulement 0 ou 1."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Une livraison tombe exactement sur la frontière.",
+      "ligne": "model.predict_proba(…)",
+      "question": "Quelle est sa probabilité de retard ?",
+      "choix": [
+        [
+          "0",
+          "Non : 0 voudrait dire que le modèle est sûr qu'elle sera à l'heure."
+        ],
+        [
+          "0.5",
+          "Oui : sur la frontière, le modèle hésite complètement."
+        ],
+        [
+          "1",
+          "Non : 1 voudrait dire que le retard est certain."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dans le test, 54 réponses sur 60 sont justes.",
+      "ligne": "accuracy_score(y_test, y_pred)",
+      "question": "Que vaut le score ?",
+      "choix": [
+        [
+          "0.9",
+          "Oui : 54 divisé par 60."
+        ],
+        [
+          "6",
+          "Non : 6, c'est le nombre d'erreurs."
+        ],
+        [
+          "54",
+          "Non : le score est une proportion, entre 0 et 1."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le modèle, de sa création à sa mesure.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = ___()\nmodel.fit(X_train, ___)\ny_pred = model.predict(X_test)\nscore = accuracy_score(___, y_pred)\nprint(score)",
+    "trous": [
+      {
+        "ok": [
+          "LogisticRegression"
+        ],
+        "indice": "Premier trou : le nom du modèle, importé à la ligne 3."
+      },
+      {
+        "ok": [
+          "y_train"
+        ],
+        "indice": "Deuxième trou : les réponses qui vont avec X_train."
+      },
+      {
+        "ok": [
+          "y_test"
+        ],
+        "indice": "Troisième trou : on compare aux vraies réponses du test."
+      }
+    ],
+    "bravo": "C'est juste. Regarde la frontière apparaître en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\ny_pred = model.predict(X_test)\nmodel.fit(X_train, y_train)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : un modèle doit apprendre avant de prédire.",
+        "aides": {}
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais son score ne prouve rien. Trouve pourquoi.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_train)\nscore = accuracy_score(y_train, y_pred)\nprint(score)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : le score est maintenant mesuré sur des livraisons jamais vues.",
+        "aides": {}
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le fichier donnees/pannes.csv décrit des camions. Prédis panne (0 ou 1) à partir de temperature et vibration, avec une régression logistique. Utilise test_size=0.3 et random_state=0. Range la part de bonnes réponses dans score, puis affiche-la.",
+    "indices": [
+      "Quatre imports : pandas, train_test_split, LogisticRegression et accuracy_score.",
+      "X = df[[\"temperature\", \"vibration\"]] et y = df[\"panne\"]",
+      "Ensuite : séparer, créer, fit, predict, accuracy_score."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nscore = accuracy_score(y_test, y_pred)\nprint(score)",
+      "resultats": [
+        "score"
+      ],
+      "split": "test_size=0.3 et random_state=0",
+      "bravo": "C'est juste, mais regarde le score : environ 6 sur 10, c'est faible. Une droite sépare mal ces camions. La leçon QDA te montrera pourquoi.",
+      "aides": {}
+    }
+  }
+}

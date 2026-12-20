@@ -1,0 +1,554 @@
+{
+  "id": 302,
+  "module": "PySpark",
+  "etape": 1,
+  "numero": 2,
+  "titre": "Pourquoi rien ne se passe ?",
+  "intro": "Tu écris un filtre, et Spark répond immédiatement, même sur des milliards de lignes. C'est normal : il n'a rien calculé. Il note ce que tu demandes, et attend que tu veuilles vraiment un résultat.",
+  "deja": "Démarrer Spark et lire un dossier.",
+  "nouveau": "Faire la différence entre une transformation, qui est notée, et une action, qui lance le calcul.",
+  "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nretards = colis.filter(colis[\"retard\"] > 10)\nfiche = retards.select(\"colis\", \"ville\")\nnombre = fiche.count()\nfiche.show()\nprint(nombre)",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ],
+        [
+          "une exception",
+          "pour deviner les types, inferSchema fait lire les fichiers une première fois"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Note un filtre dans le plan.",
+      "morceaux": [
+        [
+          "colis[\"retard\"] > 10",
+          "la condition, comme en Pandas"
+        ],
+        [
+          "filter",
+          "une transformation : elle décrit un nouveau tableau, sans le calculer"
+        ]
+      ],
+      "sans": "retards n'existe pas, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Note un choix de colonnes.",
+      "morceaux": [
+        [
+          "select",
+          "une deuxième transformation ; le plan a maintenant trois lignes"
+        ],
+        [
+          "toujours rien",
+          "aucune ligne de données n'a été filtrée pour l'instant"
+        ]
+      ],
+      "sans": "fiche n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Demande un nombre : Spark exécute tout le plan.",
+      "morceaux": [
+        [
+          "count()",
+          "une action : il faut un vrai résultat"
+        ],
+        [
+          "l'intérêt",
+          "Spark connaît tout le plan avant de commencer, et peut donc éviter du travail inutile"
+        ]
+      ],
+      "sans": "nombre n'existe pas, et print plante."
+    },
+    "8": {
+      "fr": "Affiche les lignes : Spark refait tout le plan.",
+      "morceaux": [
+        [
+          "show()",
+          "une autre action"
+        ],
+        [
+          "à savoir",
+          "Spark n'a rien gardé de la première fois : il relit et refiltre"
+        ]
+      ],
+      "sans": "tu ne vois pas les lignes."
+    },
+    "9": {
+      "fr": "Affiche le nombre.",
+      "morceaux": [
+        [
+          "nombre",
+          "un nombre Python ordinaire, déjà calculé"
+        ]
+      ],
+      "sans": "le nombre est calculé, mais tu ne le vois pas."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Ton programme contient une lecture et trois filtres, puis s'arrête.",
+      "ligne": "colis.filter(…).filter(…).filter(…)",
+      "question": "Combien de filtres Spark a-t-il exécutés ?",
+      "choix": [
+        [
+          "3",
+          "Non : aucune action ne lui a demandé de résultat."
+        ],
+        [
+          "0",
+          "Oui : il a seulement un plan. Sans action, il ne se passe rien."
+        ],
+        [
+          "1",
+          "Non : il ne commence pas du tout."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Parmi ces trois mots, un seul lance le calcul.",
+      "ligne": "select, filter, show",
+      "question": "Lequel ?",
+      "choix": [
+        [
+          "select",
+          "Non : c'est une transformation."
+        ],
+        [
+          "filter",
+          "Non : c'est une transformation."
+        ],
+        [
+          "show",
+          "Oui : pour afficher des lignes, il faut bien les calculer."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "Le tableau a un milliard de lignes.",
+      "ligne": "colis.collect()",
+      "question": "Quel est le danger ?",
+      "choix": [
+        [
+          "Aucun, Spark est fait pour ça",
+          "Non : collect ramène toutes les lignes dans ton seul programme Python."
+        ],
+        [
+          "La mémoire de ton ordinateur est pleine",
+          "Oui : utilise show(20) ou limit, et garde collect pour les petits résultats."
+        ],
+        [
+          "Les lignes sont effacées",
+          "Non : les données ne changent jamais."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On appelle count() deux fois sur le même tableau filtré.",
+      "ligne": "retards.count()\nretards.count()",
+      "question": "Que fait Spark la deuxième fois ?",
+      "choix": [
+        [
+          "Il se souvient du résultat",
+          "Non : par défaut, il ne garde rien."
+        ],
+        [
+          "Il recommence le plan depuis la lecture",
+          "Oui : pour éviter ça, on peut garder le tableau en mémoire avec cache(). Tu le verras à l'étape 2."
+        ],
+        [
+          "Il refuse",
+          "Non : il recalcule sans rien dire."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On note deux transformations, puis une action.",
+    "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreims = colis.___(colis[\"ville\"] == \"Reims\")\nfiche = reims.___(\"colis\", \"poids\")\nfiche.___()",
+    "trous": [
+      {
+        "ok": [
+          "filter",
+          "where"
+        ],
+        "indice": "Premier trou : « filtrer » en anglais."
+      },
+      {
+        "ok": [
+          "select"
+        ],
+        "indice": "Deuxième trou : « choisir » en anglais."
+      },
+      {
+        "ok": [
+          "show"
+        ],
+        "indice": "Troisième trou : l'action qui montre les lignes."
+      }
+    ],
+    "bravo": "C'est juste : deux lignes notées, une action, et le résultat apparaît."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante dès le filtre, alors que Spark ne calcule encore rien. Lis le message : que vérifie-t-il quand même ?",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nretards = colis.filter(colis[\"retart\"] > 10)\nretards.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "retards": {
+            "$tableau": {
+              "colis": [
+                "C01",
+                "C03",
+                "C04",
+                "C06",
+                "C07",
+                "C10"
+              ],
+              "poids": [
+                40,
+                70,
+                12,
+                20,
+                15,
+                80
+              ],
+              "retard": [
+                12,
+                30,
+                45,
+                18,
+                11,
+                22
+              ],
+              "ville": [
+                "Reims",
+                "Reims",
+                "Lyon",
+                "Lille",
+                "Reims",
+                "Lyon"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "retards": {
+                "$tableau": {
+                  "colis": [
+                    "K01",
+                    "K02",
+                    "K05"
+                  ],
+                  "poids": [
+                    60,
+                    10,
+                    8
+                  ],
+                  "retard": [
+                    25,
+                    14,
+                    31
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Reims",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "C03"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : Spark vérifie tout de suite que les colonnes existent.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas. Six colis ont plus de 10 minutes de retard, mais il répond 10.",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.filter(colis[\"retard\"] > 10)\nnombre = colis.count()\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "nombre": 6
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "nombre": 3
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [
+          {
+            "nom": "nombre",
+            "valeur": 10,
+            "message": "Tu comptes tous les colis. Où est passé le résultat du filtre ?"
+          }
+        ],
+        "bravo": "Réparé : un DataFrame Spark ne change jamais. Le filtre en décrit un nouveau, à ranger sous un nom.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "On voulait voir les lignes en retard. Ce code affiche seulement DataFrame[colis: string, …].",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nretards = colis.filter(colis[\"retard\"] > 10)\nprint(retards)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "retards": {
+            "$tableau": {
+              "colis": [
+                "C01",
+                "C03",
+                "C04",
+                "C06",
+                "C07",
+                "C10"
+              ],
+              "poids": [
+                40,
+                70,
+                12,
+                20,
+                15,
+                80
+              ],
+              "retard": [
+                12,
+                30,
+                45,
+                18,
+                11,
+                22
+              ],
+              "ville": [
+                "Reims",
+                "Reims",
+                "Lyon",
+                "Lille",
+                "Reims",
+                "Lyon"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "retards": {
+                "$tableau": {
+                  "colis": [
+                    "K01",
+                    "K02",
+                    "K05"
+                  ],
+                  "poids": [
+                    60,
+                    10,
+                    8
+                  ],
+                  "retard": [
+                    25,
+                    14,
+                    31
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Reims",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "C03"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : print montre la description du tableau. show lance le calcul et montre les lignes.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark et lis donnees/colis dans colis. Garde dans lourds les colis de plus de 50 kg. Garde dans fiche seulement les colonnes colis et poids. Range leur nombre dans nombre. Affiche les lignes de fiche avec show, puis nombre.",
+    "indices": [
+      "lourds = colis.filter(colis[\"poids\"] > 50)",
+      "fiche = lourds.select(\"colis\", \"poids\")",
+      "nombre = fiche.count(), puis fiche.show()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "lourds": {
+          "$tableau": {
+            "colis": [
+              "C02",
+              "C03",
+              "C08",
+              "C10"
+            ],
+            "poids": [
+              100,
+              70,
+              65,
+              80
+            ],
+            "retard": [
+              0,
+              30,
+              8,
+              22
+            ],
+            "ville": [
+              "Lille",
+              "Reims",
+              "Lille",
+              "Lyon"
+            ]
+          }
+        },
+        "fiche": {
+          "$tableau": {
+            "colis": [
+              "C02",
+              "C03",
+              "C08",
+              "C10"
+            ],
+            "poids": [
+              100,
+              70,
+              65,
+              80
+            ]
+          }
+        },
+        "nombre": 4
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "lourds": {
+              "$tableau": {
+                "colis": [
+                  "K01",
+                  "K04"
+                ],
+                "poids": [
+                  60,
+                  90
+                ],
+                "retard": [
+                  25,
+                  6
+                ],
+                "ville": [
+                  "Metz",
+                  "Reims"
+                ]
+              }
+            },
+            "fiche": {
+              "$tableau": {
+                "colis": [
+                  "K01",
+                  "K04"
+                ],
+                "poids": [
+                  60,
+                  90
+                ]
+              }
+            },
+            "nombre": 2
+          }
+        }
+      ],
+      "affiche": [
+        "C03",
+        "nombre"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : deux transformations, deux actions. Tu sais maintenant à quel moment Spark travaille.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

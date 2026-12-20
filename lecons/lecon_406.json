@@ -1,0 +1,24 @@
+{
+  "id": 406,
+  "module": "Ingénierie de données",
+  "etape": 1,
+  "langage": "sql",
+  "attente": "La base répond…",
+  "numero": 6,
+  "type": "projet",
+  "titre": "Mini-projet : cinq questions du directeur",
+  "intro": "Le directeur d'une société de transport a cinq questions avant sa réunion. Il n'écrit pas de SQL : il pose ses questions comme il les pense. À toi de les traduire.",
+  "deja": "Filtrer, regrouper, joindre, découper et comparer.",
+  "nouveau": "Traduire une demande métier en requête, du début à la fin.",
+  "ecrire": {
+    "titre": "",
+    "consigne": "",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT 1",
+      "ordre": false,
+      "pieges": [],
+      "bravo": ""
+    }
+  }
+}

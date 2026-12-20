@@ -1,0 +1,428 @@
+{
+  "id": 301,
+  "module": "PySpark",
+  "etape": 1,
+  "numero": 1,
+  "titre": "Pourquoi Spark ?",
+  "intro": "Un fichier de 500 Go ne tient pas dans la mémoire d'un ordinateur. Spark coupe les données en morceaux, les partitions, et plusieurs ouvriers y travaillent en même temps. Ici, tout tourne sur ton Mac, avec dix lignes : le code serait le même avec dix milliards.",
+  "deja": "Lire un fichier avec Pandas, filtrer et créer une colonne.",
+  "nouveau": "Démarrer Spark, lire un dossier entier, et voir comment les lignes sont réparties.",
+  "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.printSchema()\ncolis.show()\nnombre = colis.count()\nmorceaux = colis.rdd.getNumPartitions()\nprint(nombre, morceaux)",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ],
+        [
+          "avec Pandas",
+          "pd.read_csv lit un fichier à la fois"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Affiche les colonnes et leur type.",
+      "morceaux": [
+        [
+          "integer",
+          "nombre entier"
+        ],
+        [
+          "string",
+          "texte"
+        ],
+        [
+          "nullable = true",
+          "la case peut être vide ; Spark dit null, Pandas dit NaN"
+        ]
+      ],
+      "sans": "tu travailles sans avoir vérifié les types."
+    },
+    "6": {
+      "fr": "Affiche les premières lignes.",
+      "morceaux": [
+        [
+          "show()",
+          "20 lignes au maximum, sauf si tu demandes un autre nombre"
+        ],
+        [
+          "avec Pandas",
+          "head()"
+        ]
+      ],
+      "sans": "tu ne vois pas les données."
+    },
+    "7": {
+      "fr": "Compte les lignes.",
+      "morceaux": [
+        [
+          "count()",
+          "chaque ouvrier compte sa partition, puis Spark additionne : 4 + 3 + 3"
+        ],
+        [
+          "avec Pandas",
+          "len(colis)"
+        ]
+      ],
+      "sans": "nombre n'existe pas, et print plante."
+    },
+    "8": {
+      "fr": "Demande le nombre de partitions.",
+      "morceaux": [
+        [
+          "rdd",
+          "la couche du dessous, où vivent les partitions"
+        ],
+        [
+          "3",
+          "ici, une par fichier ; un gros fichier serait coupé en plusieurs"
+        ]
+      ],
+      "sans": "morceaux n'existe pas, et print plante."
+    },
+    "9": {
+      "fr": "Affiche les deux nombres.",
+      "morceaux": [
+        [
+          "10 3",
+          "10 lignes, réparties dans 3 partitions"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un fichier de 2 Mo, sur ton ordinateur.",
+      "ligne": "2 Mo",
+      "question": "Quel outil est le plus adapté ?",
+      "choix": [
+        [
+          "Pandas",
+          "Oui : il tient largement en mémoire, et Pandas répond tout de suite. Spark perdrait du temps à démarrer."
+        ],
+        [
+          "Spark",
+          "Non : il est fait pour ce qui ne tient pas sur une machine, ou pour un serveur qui l'utilise déjà."
+        ],
+        [
+          "Aucun des deux",
+          "Non : Pandas fait ça très bien."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Trois ouvriers et trois partitions de même taille.",
+      "ligne": "count()",
+      "question": "Que fait chaque ouvrier ?",
+      "choix": [
+        [
+          "Il compte toutes les lignes",
+          "Non : ce serait trois fois le même travail."
+        ],
+        [
+          "Il compte sa partition",
+          "Oui : ensuite, Spark additionne les trois résultats."
+        ],
+        [
+          "Il attend son tour",
+          "Non : ils travaillent en même temps."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On lit le fichier sans inferSchema.",
+      "ligne": "spark.read.csv(\"donnees/colis\", header=True)",
+      "question": "De quel type est la colonne retard ?",
+      "choix": [
+        [
+          "Nombre",
+          "Non : sans indication, Spark ne devine rien."
+        ],
+        [
+          "Texte",
+          "Oui : tout est du texte. Une comparaison ou un tri peut alors donner un résultat surprenant."
+        ],
+        [
+          "Elle n'existe pas",
+          "Non : header=True lui a donné son nom."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "En Pandas, on écrit len(df).",
+      "ligne": "en Spark : ___",
+      "question": "Quel est l'équivalent ?",
+      "choix": [
+        [
+          "colis.count()",
+          "Oui : un DataFrame Spark n'a pas de longueur toute prête, il faut la calculer."
+        ],
+        [
+          "len(colis)",
+          "Non : Python répond que cet objet n'a pas de longueur."
+        ],
+        [
+          "colis.size",
+          "Non : ce mot existe en Pandas, pas en Spark."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On démarre Spark et on regarde les trois premières lignes.",
+    "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.___()\ncolis = spark.___.csv(\"donnees/colis\", header=___, inferSchema=True)\ncolis.___(3)",
+    "trous": [
+      {
+        "ok": [
+          "getOrCreate"
+        ],
+        "indice": "Premier trou : « obtenir ou créer », en un seul mot, avec deux majuscules au milieu."
+      },
+      {
+        "ok": [
+          "read"
+        ],
+        "indice": "Deuxième trou : « lire » en anglais."
+      },
+      {
+        "ok": [
+          "True"
+        ],
+        "indice": "Troisième trou : oui, la première ligne contient les noms."
+      },
+      {
+        "ok": [
+          "show"
+        ],
+        "indice": "Quatrième trou : « montrer » en anglais."
+      }
+    ],
+    "bravo": "C'est juste. Ces lignes ouvrent presque tous les programmes PySpark."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code compte les lignes comme en Pandas, et il plante. Trouve le mot de Spark.",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nnombre = len(colis)\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "nombre": 10
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "nombre": 5
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : en Spark, compter est un calcul, donc une méthode.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "Il y a 10 colis, mais ce code en trouve 13. Trois lignes de trop, trois fichiers… regarde la ligne qui lit.",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=False, inferSchema=True)\nnombre = colis.count()\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "nombre": 10
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "nombre": 5
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [
+          {
+            "nom": "nombre",
+            "valeur": 13,
+            "message": "13 = 10 colis + 3 lignes de titres. Quelle option dit que la première ligne contient les noms ?"
+          }
+        ],
+        "bravo": "Réparé : sans header=True, la ligne des noms de chaque fichier comptait comme un colis.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark dans spark. Lis le dossier donnees/colis dans colis, avec les noms et les types. Range le nombre de lignes dans nombre et le nombre de partitions dans morceaux. Affiche les deux.",
+    "indices": [
+      "spark = SparkSession.builder.getOrCreate(), après l'import.",
+      "spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)",
+      "morceaux = colis.rdd.getNumPartitions()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "colis": {
+          "$tableau": {
+            "colis": [
+              "C01",
+              "C02",
+              "C03",
+              "C04",
+              "C05",
+              "C06",
+              "C07",
+              "C08",
+              "C09",
+              "C10"
+            ],
+            "poids": [
+              40,
+              100,
+              70,
+              12,
+              5,
+              20,
+              15,
+              65,
+              30,
+              80
+            ],
+            "retard": [
+              12,
+              0,
+              30,
+              45,
+              3,
+              18,
+              11,
+              8,
+              0,
+              22
+            ],
+            "ville": [
+              "Reims",
+              "Lille",
+              "Reims",
+              "Lyon",
+              "Reims",
+              "Lille",
+              "Reims",
+              "Lille",
+              "Paris",
+              "Lyon"
+            ]
+          }
+        },
+        "nombre": 10,
+        "morceaux": 3
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "colis": {
+              "$tableau": {
+                "colis": [
+                  "K01",
+                  "K02",
+                  "K03",
+                  "K04",
+                  "K05"
+                ],
+                "poids": [
+                  60,
+                  10,
+                  35,
+                  90,
+                  8
+                ],
+                "retard": [
+                  25,
+                  14,
+                  0,
+                  6,
+                  31
+                ],
+                "ville": [
+                  "Metz",
+                  "Reims",
+                  "Lyon",
+                  "Reims",
+                  "Lille"
+                ]
+              }
+            },
+            "nombre": 5,
+            "morceaux": 2
+          }
+        }
+      ],
+      "affiche": [
+        "nombre",
+        "morceaux"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : ton premier programme Spark marche, même avec un autre dossier.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

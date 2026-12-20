@@ -1,0 +1,333 @@
+{
+  "id": 2,
+  "titre": "Quel est le retard moyen ?",
+  "intro": "Quatre livraisons, quatre retards en minutes, et une boucle pour les additionner.",
+  "code": "retards = [12, 0, 25, 7]\ntotal = 0\nfor retard in retards:\n    total = total + retard\nmoyenne = total / len(retards)\nprint(moyenne)",
+  "dessin": {
+    "liste": "retards",
+    "etiquettes": [
+      "Reims",
+      "Lille",
+      "Paris",
+      "Lyon"
+    ],
+    "total": "total",
+    "moyenne": "moyenne"
+  },
+  "explications": {
+    "1": {
+      "fr": "Crée une liste de quatre retards.",
+      "morceaux": [
+        [
+          "retards",
+          "le nom que tu choisis"
+        ],
+        [
+          "=",
+          "range ce qui est à droite dans ce nom"
+        ],
+        [
+          "[ ]",
+          "les crochets fabriquent une liste"
+        ]
+      ],
+      "sans": "Python ne connaît pas retards, et la boucle plante."
+    },
+    "2": {
+      "fr": "Prépare un total qui part de zéro.",
+      "morceaux": [
+        [
+          "total",
+          "le nom du compteur"
+        ],
+        [
+          "0",
+          "rien n'a encore été additionné"
+        ]
+      ],
+      "sans": "à la première addition, total n'existe pas encore et Python s'arrête."
+    },
+    "3": {
+      "fr": "Prend les retards un par un.",
+      "morceaux": [
+        [
+          "for",
+          "« pour chaque »"
+        ],
+        [
+          "retard",
+          "l'élément en cours"
+        ],
+        [
+          "in retards",
+          "la liste à parcourir"
+        ],
+        [
+          ":",
+          "annonce les lignes décalées à répéter"
+        ]
+      ],
+      "sans": "la ligne décalée en dessous n'a plus de boucle, et Python refuse le code."
+    },
+    "4": {
+      "fr": "Ajoute le retard en cours au total.",
+      "morceaux": [
+        [
+          "total + retard",
+          "l'ancien total, plus le nouveau retard"
+        ],
+        [
+          "total =",
+          "le résultat remplace l'ancien total"
+        ]
+      ],
+      "sans": "la boucle est vide, et Python refuse le code."
+    },
+    "5": {
+      "fr": "Divise le total par le nombre de livraisons.",
+      "morceaux": [
+        [
+          "len(retards)",
+          "compte les éléments : 4"
+        ],
+        [
+          "/",
+          "divise"
+        ],
+        [
+          "moyenne =",
+          "garde le résultat"
+        ]
+      ],
+      "sans": "moyenne n'existe pas, et print plante."
+    },
+    "6": {
+      "fr": "Affiche la moyenne à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre ce qu'on met entre les parenthèses"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La ligne 2 vient de s'exécuter. La boucle commence.",
+      "ligne": "for retard in retards:",
+      "question": "Au premier tour, que vaut retard ?",
+      "choix": [
+        [
+          "0",
+          "Pas encore : 0, c'est la valeur de total. La boucle commence par le premier élément de la liste."
+        ],
+        [
+          "12",
+          "Oui : for prend les éléments dans l'ordre, et le premier est 12."
+        ],
+        [
+          "[12, 0, 25, 7]",
+          "Non : ça, c'est la liste entière. for prend un seul élément à la fois."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Avant la ligne, total vaut 12 et retard vaut 25.",
+      "ligne": "total = total + retard",
+      "question": "Que vaut total après cette ligne ?",
+      "choix": [
+        [
+          "25",
+          "Pas tout à fait : 25, c'est seulement le nouveau retard. On l'ajoute à l'ancien total."
+        ],
+        [
+          "37",
+          "Oui : 12 + 25 = 37, et 37 remplace 12."
+        ],
+        [
+          "12",
+          "Pas tout à fait : 12, c'est l'ancien total. La ligne le remplace."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La liste contient quatre retards, et l'un d'eux vaut 0.",
+      "ligne": "    total = total + retard",
+      "question": "Combien de fois cette ligne s'exécute-t-elle ?",
+      "choix": [
+        [
+          "1 fois",
+          "Non : elle est décalée sous for, donc elle est répétée."
+        ],
+        [
+          "3 fois",
+          "Non : le retard de 0 compte aussi. Python fait un tour par élément, quelle que soit sa valeur."
+        ],
+        [
+          "4 fois",
+          "Oui : un tour par élément de la liste, même pour le 0."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "La boucle est finie et total vaut 44.",
+      "ligne": "moyenne = total / len(retards)",
+      "question": "Que vaut moyenne ?",
+      "choix": [
+        [
+          "11.0",
+          "Oui : 44 divisé par 4. Le .0 apparaît parce que « / » donne toujours un nombre à virgule."
+        ],
+        [
+          "44",
+          "Non : 44, c'est le total. La ligne le divise par le nombre de livraisons."
+        ],
+        [
+          "4",
+          "Non : 4, c'est len(retards), le nombre de livraisons."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Même calcul, avec des poids en kilos.",
+    "code": "poids = [40, 100, 70]\ntotal = ___\nfor p in ___:\n    total = total + ___\nmoyenne = total / len(poids)",
+    "trous": [
+      {
+        "ok": [
+          "0",
+          "0.0"
+        ],
+        "indice": "Premier trou : avant d'additionner, le total vaut combien ?"
+      },
+      {
+        "ok": [
+          "poids"
+        ],
+        "indice": "Deuxième trou : quelle liste veux-tu parcourir ?"
+      },
+      {
+        "ok": [
+          "p"
+        ],
+        "indice": "Troisième trou : comment s'appelle l'élément en cours ?"
+      }
+    ],
+    "bravo": "C'est juste : le total vaut 210 et la moyenne 70.0. Regarde ton code tourner en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "retards = [12, 0, 25, 7]\ntotal = 0\nfor retard in retards\n    total = total + retard\nprint(total)",
+      "exercice": {
+        "entree": {
+          "nom": "retards",
+          "valeur": [
+            12,
+            0,
+            25,
+            7
+          ]
+        },
+        "resultat": "total",
+        "attendu": 44,
+        "autre": {
+          "valeur": [
+            1,
+            2,
+            3
+          ],
+          "attendu": 6
+        },
+        "affiche": true,
+        "bravo": "Réparé : les deux-points annoncent le bloc à répéter."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais le résultat est faux. On attend 44.",
+      "code": "retards = [12, 0, 25, 7]\nfor retard in retards:\n    total = 0\n    total = total + retard\nprint(total)",
+      "exercice": {
+        "entree": {
+          "nom": "retards",
+          "valeur": [
+            12,
+            0,
+            25,
+            7
+          ]
+        },
+        "resultat": "total",
+        "attendu": 44,
+        "autre": {
+          "valeur": [
+            1,
+            2,
+            3
+          ],
+          "attendu": 6
+        },
+        "affiche": true,
+        "erreurs": [
+          {
+            "valeur": 7,
+            "message": "total vaut 7 : seul le dernier retard est compté. Avance ligne par ligne et regarde ce qui arrive à total à chaque tour."
+          }
+        ],
+        "bravo": "Réparé : total = 0 doit être avant la boucle, sinon le total repart de zéro à chaque tour."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Voici des distances en kilomètres : 150, 45, 230 et 95. Range-les dans une liste appelée distances, calcule la distance moyenne dans moyenne, puis affiche-la.",
+    "indices": [
+      "Commence par créer la liste distances, avec des crochets.",
+      "Il te faut un total qui part de zéro, puis une boucle for qui ajoute chaque distance.",
+      "Après la boucle, sans décalage, divise le total par len(distances)."
+    ],
+    "exercice": {
+      "entree": {
+        "nom": "distances",
+        "valeur": [
+          150,
+          45,
+          230,
+          95
+        ]
+      },
+      "resultat": "moyenne",
+      "attendu": 130,
+      "autre": {
+        "valeur": [
+          10,
+          20,
+          60,
+          30,
+          5
+        ],
+        "attendu": 25
+      },
+      "affiche": true,
+      "erreurs": [
+        {
+          "valeur": 520,
+          "message": "520, c'est le total. Il reste à le diviser par le nombre de distances."
+        },
+        {
+          "valeur": 23.75,
+          "message": "Tu n'as compté que la dernière distance. Dans la boucle, garde l'ancien total et ajoute la distance."
+        }
+      ],
+      "bravo": "C'est juste, et ton code marche aussi avec une autre liste : je l'ai essayé avec cinq distances."
+    }
+  },
+  "module": "Fondements Python pour la data",
+  "etape": 2,
+  "numero": 1,
+  "deja": "Les listes, les calculs et les conditions.",
+  "nouveau": "Répéter une action pour chaque élément d'une liste, sans réécrire le code."
+}

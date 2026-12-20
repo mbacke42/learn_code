@@ -1,0 +1,63 @@
+{
+  "id": 225,
+  "module": "Machine learning",
+  "etape": 2,
+  "numero": 5,
+  "type": "projet",
+  "titre": "Mini-projet : battre le modèle de base",
+  "intro": "Avant de dire qu'un modèle est bon, on le compare à un modèle simple. C'est ce que font les professionnels.",
+  "deja": "L'arbre, la forêt, XGBoost et leurs réglages.",
+  "nouveau": "Prouver, avec des chiffres, que la complexité en vaut la peine.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration. Sépare une seule fois, avec test_size=0.3 et random_state=3. Mets random_state=0 dans l'arbre, la forêt et XGBoost.",
+    "objectifs": [
+      [
+        "score_base",
+        "Le score de test de la régression logistique, ton modèle de base"
+      ],
+      [
+        "score_arbre",
+        "Celui d'un arbre de profondeur 3"
+      ],
+      [
+        "score_foret",
+        "Celui d'une forêt de 100 arbres"
+      ],
+      [
+        "score_xgb",
+        "Celui de XGBoost : 50 arbres, taux 0.1, profondeur 3"
+      ],
+      [
+        "gain",
+        "Ce que XGBoost gagne par rapport au modèle de base, affiché à l'écran"
+      ]
+    ],
+    "indices": [
+      "Quatre modèles, quatre noms : base, arbre, foret et xgb.",
+      "Le déroulé est toujours le même : créer, fit sur l'entraînement, score sur le test.",
+      "gain = score_xgb - score_base"
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.ensemble import RandomForestClassifier\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=3)\nbase = LogisticRegression()\nbase.fit(X_train, y_train)\nscore_base = base.score(X_test, y_test)\narbre = DecisionTreeClassifier(max_depth=3, random_state=0)\narbre.fit(X_train, y_train)\nscore_arbre = arbre.score(X_test, y_test)\nforet = RandomForestClassifier(n_estimators=100, random_state=0)\nforet.fit(X_train, y_train)\nscore_foret = foret.score(X_test, y_test)\nxgb = XGBClassifier(n_estimators=50, learning_rate=0.1, max_depth=3, random_state=0)\nxgb.fit(X_train, y_train)\nscore_xgb = xgb.score(X_test, y_test)\ngain = score_xgb - score_base\nprint(gain)",
+      "resultats": [
+        "score_base",
+        "score_arbre",
+        "score_foret",
+        "score_xgb",
+        "gain"
+      ],
+      "split": "test_size=0.3 et random_state=3",
+      "bravo": "Bravo, l'étape 2 est terminée : tu as montré, chiffres à l'appui, ce que XGBoost apporte vraiment sur ces données.",
+      "aides": {
+        "score_arbre": "Vérifie max_depth=3 et random_state=0.",
+        "score_foret": "Vérifie n_estimators=100 et random_state=0.",
+        "score_xgb": "Vérifie n_estimators=50, learning_rate=0.1, max_depth=3 et random_state=0.",
+        "gain": "C'est score_xgb moins score_base."
+      },
+      "affiche": [
+        "gain"
+      ]
+    }
+  }
+}

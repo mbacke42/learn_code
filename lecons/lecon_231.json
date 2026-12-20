@@ -1,0 +1,362 @@
+{
+  "id": 231,
+  "module": "Machine learning",
+  "etape": 3,
+  "numero": 1,
+  "titre": "Quelles informations comptent le plus ?",
+  "intro": "Pour savoir si une information est utile, on la brouille, puis on regarde si le modèle se trompe davantage.",
+  "deja": "Entraîner XGBoost et le noter sur des données jamais vues.",
+  "nouveau": "Mesurer l'importance de chaque colonne en la mélangeant.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.inspection import permutation_importance\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nmelange = X_test.copy()\nmelange[\"trafic\"] = melange[\"trafic\"].sample(frac=1, random_state=0).values\nchute = score - model.score(melange, y_test)\nresultat = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=0)\nimportances = pd.Series(resultat.importances_mean, index=X.columns)\nprint(importances.idxmax())",
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "6": {
+      "fr": "Lit 400 livraisons, avec cinq informations chacune.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Garde toutes les colonnes, sauf la réponse.",
+      "morceaux": [
+        [
+          "drop(columns=\"retard\")",
+          "enlève la colonne retard"
+        ],
+        [
+          "il reste",
+          "distance, trafic, pluie, poids et heure"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Choisit la réponse : en retard ou non.",
+      "morceaux": [
+        [
+          "y",
+          "1 pour un retard, 0 sinon"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "9": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "10": {
+      "fr": "Crée un modèle XGBoost vide.",
+      "morceaux": [
+        [
+          "les réglages",
+          "ceux de l'étape 2 : nombre d'arbres, taux, profondeur"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Entraîne le modèle sur cinq informations à la fois.",
+      "morceaux": [
+        [
+          "à savoir",
+          "avec cinq colonnes, on ne peut plus dessiner la frontière. Il faut donc d'autres outils pour comprendre le modèle"
+        ]
+      ],
+      "sans": "le modèle reste vide, et la ligne suivante plante."
+    },
+    "3": {
+      "fr": "Charge l'outil qui mesure l'importance.",
+      "morceaux": [
+        [
+          "sklearn.inspection",
+          "les outils pour examiner un modèle déjà entraîné"
+        ]
+      ],
+      "sans": "Python ne connaît pas permutation_importance."
+    },
+    "4": {
+      "fr": "Charge XGBoost.",
+      "morceaux": [
+        [
+          "XGBClassifier",
+          "le modèle à expliquer"
+        ]
+      ],
+      "sans": "Python ne connaît pas XGBClassifier."
+    },
+    "12": {
+      "fr": "Note le modèle, avec les vraies données.",
+      "morceaux": [
+        [
+          "score",
+          "la note de départ, avant de toucher à quoi que ce soit"
+        ]
+      ],
+      "sans": "score n'existe pas, et le calcul de la chute plante."
+    },
+    "13": {
+      "fr": "Fait une copie des données de test.",
+      "morceaux": [
+        [
+          ".copy()",
+          "on modifie la copie, l'original reste intact"
+        ]
+      ],
+      "sans": "melange n'existe pas, et la ligne suivante plante."
+    },
+    "14": {
+      "fr": "Mélange la colonne trafic, et seulement elle.",
+      "morceaux": [
+        [
+          "sample(frac=1)",
+          "reprend toutes les valeurs, dans un ordre au hasard"
+        ],
+        [
+          "l'idée",
+          "le trafic ne correspond plus à la bonne livraison : le modèle est privé de cette information"
+        ]
+      ],
+      "sans": "rien n'est mélangé, et la chute vaut 0."
+    },
+    "15": {
+      "fr": "Mesure ce que le modèle a perdu.",
+      "morceaux": [
+        [
+          "chute",
+          "grande : le modèle avait besoin du trafic ; proche de 0 : il s'en passait"
+        ]
+      ],
+      "sans": "chute n'existe pas, mais le reste marche : rien d'autre ne l'utilise."
+    },
+    "16": {
+      "fr": "Fait la même chose pour chaque colonne, 20 fois.",
+      "morceaux": [
+        [
+          "permutation_importance",
+          "mélange, note, recommence, puis fait la moyenne"
+        ],
+        [
+          "les barres",
+          "la baisse du score, colonne par colonne"
+        ]
+      ],
+      "sans": "resultat n'existe pas, et la ligne suivante plante."
+    },
+    "17": {
+      "fr": "Range les résultats avec le nom des colonnes.",
+      "morceaux": [
+        [
+          "importances_mean",
+          "la baisse moyenne"
+        ],
+        [
+          "index=X.columns",
+          "remet les noms en face des nombres"
+        ]
+      ],
+      "sans": "importances n'existe pas, et print plante."
+    },
+    "18": {
+      "fr": "Affiche la colonne la plus importante.",
+      "morceaux": [
+        [
+          "idxmax()",
+          "le nom de la plus grande valeur, pas la valeur elle-même"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Le score passe de 0.87 à 0.87 quand on mélange la colonne poids.",
+      "ligne": "chute = score - score_melange",
+      "question": "Qu'en conclus-tu ?",
+      "choix": [
+        [
+          "Le poids est très important",
+          "Non : sans lui, le modèle est aussi bon."
+        ],
+        [
+          "Le modèle se sert très peu du poids",
+          "Oui : brouiller cette information ne change rien à ses réponses."
+        ],
+        [
+          "Le modèle est mauvais",
+          "Non : sa note reste bonne."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tu veux mesurer l'importance honnêtement.",
+      "ligne": "permutation_importance(model, ___, ___)",
+      "question": "Sur quelles données ?",
+      "choix": [
+        [
+          "X_test, y_test",
+          "Oui : on veut savoir ce qui aide sur des livraisons jamais vues."
+        ],
+        [
+          "X_train, y_train",
+          "Non : le modèle peut s'appuyer sur des détails appris par cœur."
+        ],
+        [
+          "X, y",
+          "Non : elles contiennent l'entraînement."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Deux colonnes disent presque la même chose : distance en km et distance en miles.",
+      "ligne": "permutation_importance(…)",
+      "question": "Que risque-t-on de voir ?",
+      "choix": [
+        [
+          "Deux importances très élevées",
+          "Non : c'est plutôt l'inverse."
+        ],
+        [
+          "Deux importances trop faibles",
+          "Oui : quand on mélange l'une, le modèle se sert de l'autre. C'est un piège classique."
+        ],
+        [
+          "Une erreur",
+          "Non : le calcul se fait, mais il trompe."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La distance a la plus grande importance.",
+      "ligne": "importances.idxmax()",
+      "question": "Peut-on dire que la distance cause les retards ?",
+      "choix": [
+        [
+          "Oui",
+          "Non : l'importance dit que le modèle s'en sert, pas que c'est une cause."
+        ],
+        [
+          "Non, pas avec ça seul",
+          "Oui : le modèle repère des liens. Prouver une cause demande une autre méthode."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On mesure l'importance de la pluie, à la main.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nmelange = X_test.___()\nmelange[\"pluie\"] = melange[___].sample(frac=1, random_state=0).values\nchute = ___ - model.score(melange, y_test)\nprint(chute)",
+    "trous": [
+      {
+        "ok": [
+          "copy"
+        ],
+        "indice": "Premier trou : quel mot fait une copie, pour garder l'original intact ?"
+      },
+      {
+        "ok": [
+          "\"pluie\"",
+          "'pluie'"
+        ],
+        "indice": "Deuxième trou : le nom de la colonne à mélanger, entre guillemets."
+      },
+      {
+        "ok": [
+          "score"
+        ],
+        "indice": "Troisième trou : la note de départ."
+      }
+    ],
+    "bravo": "C'est juste : tu as mesuré ce que le modèle perd sans la pluie."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nmelange = X_test.copy()\nmelange[\"traffic\"] = melange[\"traffic\"].sample(frac=1, random_state=0).values\nchute = score - model.score(melange, y_test)\nprint(chute)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nmelange = X_test.copy()\nmelange[\"trafic\"] = melange[\"trafic\"].sample(frac=1, random_state=0).values\nchute = score - model.score(melange, y_test)\nprint(chute)",
+        "resultats": [
+          "chute"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : en français, trafic prend un seul f. Le nom doit être exactement celui de la colonne.",
+        "aides": {
+          "chute": "Vérifie les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0."
+        }
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais la chute vaut toujours 0. Trouve pourquoi.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nmelange = X_test.copy()\nmelange[\"trafic\"] = melange[\"trafic\"].sample(frac=1, random_state=0).values\nchute = score - model.score(X_test, y_test)\nprint(chute)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nmelange = X_test.copy()\nmelange[\"trafic\"] = melange[\"trafic\"].sample(frac=1, random_state=0).values\nchute = score - model.score(melange, y_test)\nprint(chute)",
+        "resultats": [
+          "chute"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : il fallait noter le modèle sur les données mélangées.",
+        "aides": {
+          "chute": "Regarde sur quelles données le deuxième score est calculé."
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/risques.csv, prédis retard avec toutes les autres colonnes et XGBoost : 60 arbres, un taux de 0.1, une profondeur de 3 et random_state=0. Sépare avec test_size=0.3 et random_state=1. Calcule les importances par permutation sur le test, avec n_repeats=20 et random_state=0. Range le nom de la colonne la plus importante dans principale, puis affiche-le.",
+    "indices": [
+      "X = df.drop(columns=\"retard\")",
+      "permutation_importance(model, X_test, y_test, n_repeats=20, random_state=0)",
+      "Range resultat.importances_mean dans pd.Series(..., index=X.columns), puis utilise idxmax()."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.inspection import permutation_importance\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nresultat = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=0)\nimportances = pd.Series(resultat.importances_mean, index=X.columns)\nprincipale = importances.idxmax()\nprint(principale)",
+      "resultats": [
+        "principale"
+      ],
+      "split": "test_size=0.3 et random_state=1",
+      "bravo": "C'est juste : avec un autre tirage, la même information arrive en tête. C'est plutôt rassurant.",
+      "aides": {
+        "principale": "Vérifie les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0."
+      }
+    }
+  }
+}

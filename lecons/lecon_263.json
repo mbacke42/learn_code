@@ -1,0 +1,61 @@
+{
+  "id": 263,
+  "module": "Machine learning",
+  "etape": 6,
+  "numero": 3,
+  "type": "projet",
+  "attente": "UMAP se prépare : compte 10 à 20 secondes à chaque exécution…",
+  "titre": "Mini-projet : la carte des véhicules",
+  "intro": "Neuf capteurs, 300 trajets, et une question : combien de familles de véhicules se cachent dans ces chiffres ?",
+  "deja": "L'ACP, UMAP et DBSCAN.",
+  "nouveau": "Comparer deux cartes avec des chiffres, puis compter les familles.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "Avec donnees/capteurs.csv, garde tout sauf gamme et mets à la même échelle. Fais une ACP avec 2 axes, puis une carte UMAP avec n_neighbors=15, min_dist=0.1 et random_state=0. UMAP demande 10 à 20 secondes à chaque exécution.",
+    "objectifs": [
+      [
+        "part",
+        "La part d'information gardée par l'ACP"
+      ],
+      [
+        "confiance_acp",
+        "La fiabilité de la carte de l'ACP (trustworthiness, n_neighbors=10)"
+      ],
+      [
+        "confiance_umap",
+        "Celle de la carte UMAP"
+      ],
+      [
+        "nb_groupes",
+        "Le nombre de familles trouvées par DBSCAN sur la carte UMAP, avec eps=1 et min_samples=5"
+      ]
+    ],
+    "indices": [
+      "Utilise deux noms différents : carte_acp et carte_umap.",
+      "trustworthiness prend Z, puis la carte, puis n_neighbors=10.",
+      "DBSCAN se lance en dernier, avec model.fit(carte_umap). Le plus grand numéro, plus 1, donne le nombre de groupes."
+    ],
+    "exercice": {
+      "groupes": true,
+      "solution": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\nfrom sklearn.cluster import DBSCAN\nimport umap\nfrom sklearn.manifold import trustworthiness\n\ndf = pd.read_csv(\"donnees/capteurs.csv\")\nX = df.drop(columns=\"gamme\")\nZ = StandardScaler().fit_transform(X)\nacp = PCA(n_components=2)\ncarte_acp = acp.fit_transform(Z)\npart = acp.explained_variance_ratio_.sum()\nconfiance_acp = trustworthiness(Z, carte_acp, n_neighbors=10)\ncarte_umap = umap.UMAP(n_neighbors=15, min_dist=0.1, random_state=0).fit_transform(Z)\nconfiance_umap = trustworthiness(Z, carte_umap, n_neighbors=10)\nmodel = DBSCAN(eps=1, min_samples=5)\nmodel.fit(carte_umap)\nnb_groupes = model.labels_.max() + 1\nprint(confiance_acp, confiance_umap, nb_groupes)",
+      "resultats": [
+        "part",
+        "confiance_acp",
+        "confiance_umap",
+        "nb_groupes"
+      ],
+      "bravo": "Bravo, l'étape 6 est terminée : sans connaître les gammes, tu as retrouvé le bon nombre de familles. Garde un réflexe : des groupes trouvés sur une carte UMAP se vérifient toujours sur les données d'origine.",
+      "aides": {
+        "part": "L'ACP se fait sur Z, avec 2 axes.",
+        "confiance_acp": "Compare Z et la carte de l'ACP.",
+        "confiance_umap": "Vérifie les trois réglages d'UMAP.",
+        "nb_groupes": "DBSCAN doit recevoir la carte UMAP, avec eps=1 et min_samples=5."
+      },
+      "affiche": [
+        "confiance_acp",
+        "confiance_umap",
+        "nb_groupes"
+      ]
+    }
+  }
+}

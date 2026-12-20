@@ -1,0 +1,317 @@
+{
+  "id": 104,
+  "module": "Fondements Python pour la data",
+  "etape": 1,
+  "numero": 4,
+  "titre": "Comment décider s'il y a un retard ?",
+  "intro": "Avec if, ton code choisit quoi faire selon la situation.",
+  "deja": "Les variables, les listes et les dictionnaires.",
+  "nouveau": "Poser une question à Python, et exécuter certaines lignes seulement si c'est vrai.",
+  "code": "retard = 25\nif retard > 30:\n    statut = \"gros retard\"\nelif retard > 0:\n    statut = \"petit retard\"\nelse:\n    statut = \"à l'heure\"\nprint(statut)",
+  "explications": {
+    "1": {
+      "fr": "Range le retard, en minutes.",
+      "morceaux": [
+        [
+          "retard",
+          "le nom"
+        ],
+        [
+          "25",
+          "la valeur"
+        ]
+      ],
+      "sans": "retard n'existe pas, et la question plante."
+    },
+    "2": {
+      "fr": "Première question : est-ce un gros retard ?",
+      "morceaux": [
+        [
+          "if",
+          "« si »"
+        ],
+        [
+          "retard > 30",
+          "une question : la réponse est vrai ou faux"
+        ],
+        [
+          ":",
+          "annonce les lignes décalées, à faire si c'est vrai"
+        ]
+      ],
+      "sans": "la ligne décalée n'a plus de question, et Python refuse le code."
+    },
+    "3": {
+      "fr": "S'exécute seulement si le retard dépasse 30.",
+      "morceaux": [
+        [
+          "le décalage",
+          "4 espaces : cette ligne appartient au if"
+        ]
+      ],
+      "sans": "le if est vide, et Python refuse le code."
+    },
+    "4": {
+      "fr": "Deuxième question, posée seulement si la première est fausse.",
+      "morceaux": [
+        [
+          "elif",
+          "« sinon, si »"
+        ],
+        [
+          "retard > 0",
+          "y a-t-il au moins une minute de retard ?"
+        ]
+      ],
+      "sans": "la ligne décalée en dessous rejoint le premier if : avec 25 minutes, Python passe à else et dit « à l'heure »."
+    },
+    "5": {
+      "fr": "S'exécute seulement si cette deuxième question est vraie.",
+      "morceaux": [
+        [
+          "à savoir",
+          "Python ne choisit qu'une seule branche, puis saute les autres"
+        ]
+      ],
+      "sans": "le elif est vide, et Python refuse le code."
+    },
+    "7": {
+      "fr": "S'exécute si toutes les questions sont fausses.",
+      "morceaux": [
+        [
+          "else",
+          "« sinon » : il n'a pas de question"
+        ]
+      ],
+      "sans": "le else est vide, et Python refuse le code."
+    },
+    "8": {
+      "fr": "Affiche le statut à l'écran.",
+      "morceaux": [
+        [
+          "pas de décalage",
+          "cette ligne s'exécute dans tous les cas"
+        ]
+      ],
+      "sans": "le choix est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Même code que la leçon, mais avec retard = 0.",
+      "ligne": "if retard > 30:  …  elif retard > 0:  …  else:",
+      "question": "Que vaut statut ?",
+      "choix": [
+        [
+          "\"petit retard\"",
+          "Non : 0 > 0 est faux, zéro n'est pas plus grand que lui-même."
+        ],
+        [
+          "\"à l'heure\"",
+          "Oui : les deux questions sont fausses, donc Python va dans else."
+        ],
+        [
+          "Rien du tout",
+          "Non : else s'occupe de tous les cas restants."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Cette fois, retard = 30, exactement la limite.",
+      "ligne": "if retard > 30:",
+      "question": "La réponse est-elle vraie ou fausse ?",
+      "choix": [
+        [
+          "Vraie",
+          "Non : « > » veut dire strictement plus grand. Pour inclure 30, écris >= 30."
+        ],
+        [
+          "Fausse",
+          "Oui : 30 n'est pas strictement plus grand que 30."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut savoir si la ville est Reims.",
+      "ligne": "if ville ___ \"Reims\":",
+      "question": "Quel signe faut-il ?",
+      "choix": [
+        [
+          "=",
+          "Non : un seul « = » range une valeur. Ici, Python refuserait le code."
+        ],
+        [
+          "==",
+          "Oui : deux signes pour poser la question « est-ce égal ? »."
+        ],
+        [
+          "!=",
+          "Non : celui-ci veut dire « est différent de »."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "retard vaut 10 et distance vaut 150.",
+      "ligne": "if retard > 0 and distance < 100:",
+      "question": "La réponse est-elle vraie ou fausse ?",
+      "choix": [
+        [
+          "Vraie",
+          "Non : le retard est bon, mais 150 < 100 est faux. Avec and, il faut que les deux soient vrais."
+        ],
+        [
+          "Fausse",
+          "Oui : and demande que les deux soient vrais. Avec or, un seul suffirait."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On refuse un chargement s'il dépasse le maximum, sinon on l'accepte.",
+    "code": "poids = 1300\nmaximum = 1200\nif poids ___ maximum:\n    decision = \"refuser\"\n___:\n    decision = \"accepter\"\nprint(decision)",
+    "trous": [
+      {
+        "ok": [
+          ">"
+        ],
+        "indice": "Premier trou : le poids doit être strictement plus grand que le maximum."
+      },
+      {
+        "ok": [
+          "else"
+        ],
+        "indice": "Deuxième trou : quel mot veut dire « sinon » ?"
+      }
+    ],
+    "bravo": "C'est juste : 1300 dépasse 1200, donc on refuse."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "retard = 0\nif retard = 0:\n    statut = \"à l'heure\"\nelse:\n    statut = \"en retard\"\nprint(statut)",
+      "exercice": {
+        "entrees": {
+          "retard": 0
+        },
+        "attendus": {
+          "statut": "à l'heure"
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retard": 12
+            },
+            "attendus": {
+              "statut": "en retard"
+            }
+          }
+        ],
+        "affiche": [
+          "statut"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : « == » pose une question, « = » range une valeur."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais un retard de 45 minutes devrait être un « gros retard ».",
+      "code": "retard = 45\nif retard > 0:\n    statut = \"petit retard\"\nelif retard > 30:\n    statut = \"gros retard\"\nelse:\n    statut = \"à l'heure\"\nprint(statut)",
+      "exercice": {
+        "entrees": {
+          "retard": 45
+        },
+        "attendus": {
+          "statut": "gros retard"
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retard": 10
+            },
+            "attendus": {
+              "statut": "petit retard"
+            }
+          },
+          {
+            "entrees": {
+              "retard": 0
+            },
+            "attendus": {
+              "statut": "à l'heure"
+            }
+          }
+        ],
+        "affiche": [
+          "statut"
+        ],
+        "erreurs": [
+          {
+            "nom": "statut",
+            "valeur": "petit retard",
+            "message": "45 > 0 est vrai, donc Python s'arrête là et ne pose jamais la deuxième question. Regarde l'ordre."
+          }
+        ],
+        "bravo": "Réparé : Python s'arrête à la première question vraie, donc la plus exigeante passe en premier."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Crée charge avec la valeur 950. Range dans statut : « trop lourd » si la charge dépasse 1000, « presque plein » si elle dépasse 800, et « ok » sinon. Puis affiche statut.",
+    "indices": [
+      "Il te faut trois branches : if, elif, else. Chacune finit par deux-points.",
+      "Commence par la question la plus exigeante : charge > 1000",
+      "Dans chaque branche, une ligne décalée de 4 espaces : statut = \"...\""
+    ],
+    "exercice": {
+      "entrees": {
+        "charge": 950
+      },
+      "attendus": {
+        "statut": "presque plein"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "charge": 1200
+          },
+          "attendus": {
+            "statut": "trop lourd"
+          }
+        },
+        {
+          "entrees": {
+            "charge": 500
+          },
+          "attendus": {
+            "statut": "ok"
+          }
+        },
+        {
+          "entrees": {
+            "charge": 1000
+          },
+          "attendus": {
+            "statut": "presque plein"
+          }
+        },
+        {
+          "entrees": {
+            "charge": 800
+          },
+          "attendus": {
+            "statut": "ok"
+          }
+        }
+      ],
+      "affiche": [
+        "statut"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : j'ai essayé ton code avec quatre autres charges, y compris les valeurs limites."
+    }
+  }
+}

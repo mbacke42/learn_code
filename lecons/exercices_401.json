@@ -1,0 +1,187 @@
+[
+  {
+    "titre": "Les longs trajets de novembre",
+    "consigne": "Affiche id, jour, distance, prix et prix_km, le prix par kilomètre arrondi à deux décimales.\nGarde les livraisons de novembre 2026 qui font plus de 100 km.\nRange du prix_km le plus élevé au plus bas, puis par id.",
+    "indice": "jour BETWEEN '2026-11-01' AND '2026-11-30' garde les deux dates comprises.",
+    "code": null,
+    "solution": "SELECT id, jour, distance, prix, ROUND(prix / distance, 2) AS prix_km\nFROM livraisons\nWHERE distance > 100 AND jour BETWEEN '2026-11-01' AND '2026-11-30'\nORDER BY prix_km DESC, id",
+    "pourquoi": "BETWEEN garde les deux bornes. Pour un mois, jour >= '2026-11-01' AND jour < '2026-12-01' est encore plus sûr : ça marche aussi quand la colonne contient des heures.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, jour, distance, prix, ROUND(prix / distance, 2) AS prix_km\nFROM livraisons\nWHERE distance > 100 AND jour BETWEEN '2026-11-01' AND '2026-11-30'\nORDER BY prix_km DESC, id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Juste : un calcul, deux filtres et deux critères de tri."
+    },
+    "n": 1,
+    "niveau": "Échauffement"
+  },
+  {
+    "titre": "Les retards sérieux",
+    "consigne": "Affiche id, client_id, retard et heures, le retard en heures arrondi à deux décimales.\nGarde les retards entre 15 et 60 minutes, 15 et 60 compris, sauf ceux du client 4.\nRange du plus grand retard au plus petit, puis par id.",
+    "indice": "« Différent de » s'écrit <> en SQL.",
+    "code": null,
+    "solution": "SELECT id, client_id, retard, ROUND(retard / 60, 2) AS heures\nFROM livraisons\nWHERE retard BETWEEN 15 AND 60 AND client_id <> 4\nORDER BY retard DESC, id",
+    "pourquoi": "<> veut dire « différent de ». Attention ailleurs : dans PostgreSQL, 30 / 60 entre deux entiers donne 0. On écrit alors 30 / 60.0.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, client_id, retard, ROUND(retard / 60, 2) AS heures\nFROM livraisons\nWHERE retard BETWEEN 15 AND 60 AND client_id <> 4\nORDER BY retard DESC, id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Juste."
+    },
+    "n": 2,
+    "niveau": "Échauffement"
+  },
+  {
+    "titre": "Les dossiers incomplets",
+    "consigne": "Trouve les livraisons où il manque une information : le chauffeur, ou le retard.\nAffiche id, jour et probleme : « sans chauffeur » si le chauffeur manque, sinon « retard inconnu ».\nRange par jour, puis par id.\nUn outil en plus : CASE WHEN condition THEN valeur ELSE autre_valeur END choisit une valeur, ligne par ligne.",
+    "indice": "IS NULL deux fois, reliés par OR.",
+    "code": null,
+    "solution": "SELECT id, jour,\n    CASE WHEN chauffeur_id IS NULL THEN 'sans chauffeur' ELSE 'retard inconnu' END AS probleme\nFROM livraisons\nWHERE chauffeur_id IS NULL OR retard IS NULL\nORDER BY jour, id",
+    "pourquoi": "CASE est le if de SQL. Il s'arrête à la première condition vraie, comme if et elif.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, jour,\n    CASE WHEN chauffeur_id IS NULL THEN 'sans chauffeur' ELSE 'retard inconnu' END AS probleme\nFROM livraisons\nWHERE chauffeur_id IS NULL OR retard IS NULL\nORDER BY jour, id",
+      "ordre": true,
+      "pieges": [
+        [
+          "SELECT id, jour, CASE WHEN chauffeur_id IS NULL THEN 'sans chauffeur' ELSE 'retard inconnu' END AS probleme FROM livraisons WHERE chauffeur_id IS NULL AND retard IS NULL",
+          "Avec AND, tu demandes que les deux manquent en même temps. Une seule information absente suffit."
+        ]
+      ],
+      "bravo": "Juste : c'est le premier contrôle à faire sur une table."
+    },
+    "n": 3,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Tranches de poids",
+    "consigne": "Affiche id, poids, tranche et prix_kg, le prix par kilo arrondi à deux décimales.\nLa tranche vaut « leger » jusqu'à 20 kg compris, « moyen » jusqu'à 100 kg compris, « lourd » au-delà.\nGarde les livraisons à plus de 3 euros le kilo, et aussi toutes celles de plus de 150 kg.\nRange du plus lourd au plus léger, puis par id.",
+    "indice": "CASE accepte plusieurs WHEN à la suite. Les textes sont sans accent.",
+    "code": null,
+    "solution": "SELECT id, poids,\n    CASE WHEN poids <= 20 THEN 'leger' WHEN poids <= 100 THEN 'moyen' ELSE 'lourd' END AS tranche,\n    ROUND(prix / poids, 2) AS prix_kg\nFROM livraisons\nWHERE prix / poids > 3 OR poids > 150\nORDER BY poids DESC, id",
+    "pourquoi": "Le filtre utilise prix / poids, et non prix_kg : le résultat arrondi pourrait faire basculer une valeur juste à la limite.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, poids,\n    CASE WHEN poids <= 20 THEN 'leger' WHEN poids <= 100 THEN 'moyen' ELSE 'lourd' END AS tranche,\n    ROUND(prix / poids, 2) AS prix_kg\nFROM livraisons\nWHERE prix / poids > 3 OR poids > 150\nORDER BY poids DESC, id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Juste."
+    },
+    "n": 4,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Un carnet d'adresses",
+    "consigne": "Le commercial appelle les cliniques, et tous les clients du secteur Automobile. Il ne s'occupe pas de Paris.\nAffiche fiche, qui vaut exactement « Clinique Sud (Lyon) », puis secteur.\nRange par ville, puis par nom.\nDeux outils en plus : nom LIKE 'Clinique%' trouve les noms qui commencent par Clinique ; || colle deux textes.",
+    "indice": "Le « ou » doit être entre parenthèses avant d'ajouter la condition sur Paris.",
+    "code": null,
+    "solution": "SELECT nom || ' (' || ville || ')' AS fiche, secteur\nFROM clients\nWHERE (nom LIKE 'Clinique%' OR secteur = 'Automobile') AND ville <> 'Paris'\nORDER BY ville, nom",
+    "pourquoi": "On peut ranger par une colonne qu'on n'affiche pas. Ici, le tri utilise ville et nom, mais le résultat montre seulement fiche et secteur.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT nom || ' (' || ville || ')' AS fiche, secteur\nFROM clients\nWHERE (nom LIKE 'Clinique%' OR secteur = 'Automobile') AND ville <> 'Paris'\nORDER BY ville, nom",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Juste, avec les parenthèses au bon endroit."
+    },
+    "n": 5,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Ce qu'on ne peut pas reprocher",
+    "consigne": "Le client 3 se plaint des retards. On veut la liste de toutes les livraisons qui ne sont pas des retards confirmés de plus de 10 minutes. Une livraison au retard inconnu n'est pas un retard confirmé : elle doit apparaître.\nAffiche id, client_id et etat : « inconnu » si le retard n'est pas noté, sinon « correct ».\nRange par client_id, puis par id.",
+    "indice": null,
+    "code": null,
+    "solution": "SELECT id, client_id,\n    CASE WHEN retard IS NULL THEN 'inconnu' ELSE 'correct' END AS etat\nFROM livraisons\nWHERE retard <= 10 OR retard IS NULL\nORDER BY client_id, id",
+    "pourquoi": "WHERE retard <= 10 et WHERE NOT (retard > 10) perdent toutes les deux les NULL. En SQL, une ligne peut n'être ni dans une réponse, ni dans son contraire.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, client_id,\n    CASE WHEN retard IS NULL THEN 'inconnu' ELSE 'correct' END AS etat\nFROM livraisons\nWHERE retard <= 10 OR retard IS NULL\nORDER BY client_id, id",
+      "ordre": true,
+      "pieges": [
+        [
+          "SELECT id, client_id, CASE WHEN retard IS NULL THEN 'inconnu' ELSE 'correct' END AS etat FROM livraisons WHERE retard <= 10",
+          "Il manque les livraisons au retard inconnu. NULL <= 10 ne donne pas True."
+        ]
+      ],
+      "bravo": "Juste : tu as pensé aux cases vides."
+    },
+    "n": 6,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Le podium sans le premier",
+    "consigne": "Le plus gros contrat fausse toutes les présentations. On veut les trois livraisons suivantes : la 2e, la 3e et la 4e les plus chères.\nAffiche id, prix et prix_ttc, le prix avec 20 % de TVA, arrondi à deux décimales.\nRange du plus cher au moins cher.\nUn outil en plus : LIMIT 5 OFFSET 2 saute deux lignes, puis en garde cinq.",
+    "indice": null,
+    "code": null,
+    "solution": "SELECT id, prix, ROUND(prix * 1.2, 2) AS prix_ttc\nFROM livraisons\nORDER BY prix DESC, id\nLIMIT 3 OFFSET 1",
+    "pourquoi": "LIMIT et OFFSET servent aussi à afficher des pages sur un site. Sans ORDER BY, les pages pourraient se mélanger.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, prix, ROUND(prix * 1.2, 2) AS prix_ttc\nFROM livraisons\nORDER BY prix DESC, id\nLIMIT 3 OFFSET 1",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Juste."
+    },
+    "n": 7,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Qui travaille avec qui",
+    "consigne": "Trouve les couples client et chauffeur qui ont déjà fait ensemble au moins un trajet de plus de 30 km, retour d'information compris : le retard doit être connu.\nAffiche client_id et chauffeur_id, chaque couple une seule fois.\nRange par client_id, puis par chauffeur_id.\nUn outil en plus : SELECT DISTINCT enlève les lignes identiques du résultat.",
+    "indice": null,
+    "code": null,
+    "solution": "SELECT DISTINCT client_id, chauffeur_id\nFROM livraisons\nWHERE distance > 30 AND retard IS NOT NULL AND chauffeur_id IS NOT NULL\nORDER BY client_id, chauffeur_id",
+    "pourquoi": "DISTINCT porte sur toute la ligne, pas seulement sur la première colonne : c'est le couple qui doit être unique.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT DISTINCT client_id, chauffeur_id\nFROM livraisons\nWHERE distance > 30 AND retard IS NOT NULL AND chauffeur_id IS NOT NULL\nORDER BY client_id, chauffeur_id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Juste."
+    },
+    "n": 8,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "La troisième plus petite distance",
+    "consigne": "Question d'entretien : trouve la troisième plus petite distance, sans compter deux fois la même valeur.\nAffiche une seule colonne, troisieme, et une seule ligne.\nPar exemple, pour 5, 8, 8 et 9, la réponse est 9.",
+    "indice": null,
+    "code": null,
+    "solution": "SELECT DISTINCT distance AS troisieme\nFROM livraisons\nORDER BY troisieme\nLIMIT 1 OFFSET 2",
+    "pourquoi": "DISTINCT est appliqué avant LIMIT : les doublons ont disparu quand on compte les places.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT DISTINCT distance AS troisieme\nFROM livraisons\nORDER BY troisieme\nLIMIT 1 OFFSET 2",
+      "ordre": true,
+      "pieges": [
+        [
+          "SELECT distance AS troisieme FROM livraisons ORDER BY distance LIMIT 1 OFFSET 2",
+          "Deux livraisons ont la même distance : tu l'as comptée deux fois."
+        ]
+      ],
+      "bravo": "Juste. On demande souvent la même chose avec « le deuxième plus gros salaire »."
+    },
+    "n": 9,
+    "niveau": "Entretien"
+  },
+  {
+    "titre": "La nouvelle grille tarifaire",
+    "consigne": "La direction veut comparer les prix à une grille théorique : 20 euros, plus 0.5 euro par kilomètre, plus 40 euros si le poids dépasse 100 kg.\nAffiche id, prix, tarif, ecart (le prix moins le tarif) et verdict : « tres cher » si l'écart dépasse 200, « cher » sinon.\nGarde seulement les livraisons dont l'écart dépasse 50.\nRange du plus grand écart au plus petit, puis par id.",
+    "indice": null,
+    "code": null,
+    "solution": "SELECT id, prix,\n    20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END AS tarif,\n    prix - (20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END) AS ecart,\n    CASE WHEN prix - (20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END) > 200 THEN 'tres cher' ELSE 'cher' END AS verdict\nFROM livraisons\nWHERE prix - (20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END) > 50\nORDER BY ecart DESC, id",
+    "pourquoi": "Un CASE peut se glisser dans un calcul. Attention aux parenthèses : prix - 20 + … ne donnerait pas du tout le même résultat.",
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, prix,\n    20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END AS tarif,\n    prix - (20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END) AS ecart,\n    CASE WHEN prix - (20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END) > 200 THEN 'tres cher' ELSE 'cher' END AS verdict\nFROM livraisons\nWHERE prix - (20 + 0.5 * distance + CASE WHEN poids > 100 THEN 40 ELSE 0 END) > 50\nORDER BY ecart DESC, id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "Défi réussi. Tu as dû répéter le même calcul plusieurs fois : la leçon sur WITH va te libérer de ça."
+    },
+    "n": 10,
+    "niveau": "Défi"
+  }
+]

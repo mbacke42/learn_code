@@ -1,0 +1,377 @@
+[
+  {
+    "titre": "Une première variable",
+    "consigne": "Crée une variable colis qui vaut 12, puis affiche-la.",
+    "indice": "Le nom à gauche, le signe =, la valeur à droite. Ensuite, print.",
+    "code": null,
+    "solution": "colis = 12\nprint(colis)",
+    "pourquoi": "Les deux gestes de base : ranger une valeur sous un nom, puis la montrer.",
+    "exercice": {
+      "entrees": {
+        "colis": 12
+      },
+      "attendus": {},
+      "autres": [],
+      "affiche": [
+        "colis"
+      ],
+      "erreurs": [],
+      "bravo": "C'est ça : créer, puis afficher."
+    },
+    "n": 1,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Une réduction",
+    "consigne": "Un envoi coûte 80 euros, avec 15 euros de réduction. Crée prix et reduction. Calcule prix_final, puis affiche-le.",
+    "indice": "Utilise les deux variables dans le calcul, pas les nombres.",
+    "code": null,
+    "solution": "prix = 80\nreduction = 15\nprix_final = prix - reduction\nprint(prix_final)",
+    "pourquoi": "En écrivant prix - reduction, et non 80 - 15, le calcul reste juste si le prix change.",
+    "exercice": {
+      "entrees": {
+        "prix": 80,
+        "reduction": 15
+      },
+      "attendus": {
+        "prix_final": 65
+      },
+      "autres": [
+        {
+          "entrees": {
+            "prix": 50,
+            "reduction": 5
+          },
+          "attendus": {
+            "prix_final": 45
+          }
+        }
+      ],
+      "affiche": [
+        "prix_final"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : 65 euros."
+    },
+    "n": 2,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Des kilomètres par semaine",
+    "consigne": "Un camion fait 30 km par jour, pendant 5 jours. Crée km_par_jour et jours. Calcule total_km, puis affiche-le.",
+    "indice": "Le signe de la multiplication est l'étoile : *",
+    "code": null,
+    "solution": "km_par_jour = 30\njours = 5\ntotal_km = km_par_jour * jours\nprint(total_km)",
+    "pourquoi": "L'étoile multiplie. Un nom comme km_par_jour dit tout de suite ce qu'il contient.",
+    "exercice": {
+      "entrees": {
+        "km_par_jour": 30,
+        "jours": 5
+      },
+      "attendus": {
+        "total_km": 150
+      },
+      "autres": [
+        {
+          "entrees": {
+            "km_par_jour": 12,
+            "jours": 7
+          },
+          "attendus": {
+            "total_km": 84
+          }
+        }
+      ],
+      "affiche": [
+        "total_km"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : 150 km."
+    },
+    "n": 3,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Des minutes en heures",
+    "consigne": "Convertis minutes en heures, dans heures. Fabrique ensuite message, qui vaut exactement : Durée : 1.5 h. Affiche message.",
+    "indice": "Le message commence par la lettre f, juste avant les guillemets. Les accolades { } insèrent une variable.",
+    "code": "minutes = 90\n",
+    "solution": "minutes = 90\nheures = minutes / 60\nmessage = f\"Durée : {heures} h\"\nprint(message)",
+    "pourquoi": "Dans un texte précédé de f, ce qui est entre accolades est remplacé par sa valeur.",
+    "exercice": {
+      "entrees": {
+        "minutes": 90
+      },
+      "attendus": {
+        "heures": 1.5,
+        "message": "Durée : 1.5 h"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "minutes": 150
+          },
+          "attendus": {
+            "heures": 2.5,
+            "message": "Durée : 2.5 h"
+          }
+        }
+      ],
+      "affiche": [
+        "message"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : le message se met à jour tout seul si la durée change."
+    },
+    "n": 4,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Le coût d'un trajet",
+    "consigne": "Calcule cout_total : le prix de tous les litres, plus le péage. Affiche-le.",
+    "indice": "Deux calculs en une ligne : une multiplication, puis une addition.",
+    "code": "prix_litre = 1.8\nlitres = 50\npeage = 22.5\n",
+    "solution": "prix_litre = 1.8\nlitres = 50\npeage = 22.5\ncout_total = prix_litre * litres + peage\nprint(cout_total)",
+    "pourquoi": "Python fait la multiplication avant l'addition : pas besoin de parenthèses ici.",
+    "exercice": {
+      "entrees": {
+        "prix_litre": 1.8,
+        "litres": 50,
+        "peage": 22.5
+      },
+      "attendus": {
+        "cout_total": 112.5
+      },
+      "autres": [
+        {
+          "entrees": {
+            "prix_litre": 2,
+            "litres": 10,
+            "peage": 0
+          },
+          "attendus": {
+            "cout_total": 20
+          }
+        }
+      ],
+      "affiche": [
+        "cout_total"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : 112.5 euros."
+    },
+    "n": 5,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Un nom complet",
+    "consigne": "Fabrique nom_complet : le prénom, un espace, puis le nom. Affiche-le.",
+    "indice": "Avec des textes, + les colle l'un à l'autre. L'espace est lui aussi un texte : \" \"",
+    "code": "prenom = \"Awa\"\nnom = \"Diop\"\n",
+    "solution": "prenom = \"Awa\"\nnom = \"Diop\"\nnom_complet = prenom + \" \" + nom\nprint(nom_complet)",
+    "pourquoi": "Avec f\"{prenom} {nom}\", le résultat est le même, et souvent plus lisible.",
+    "exercice": {
+      "entrees": {
+        "prenom": "Awa",
+        "nom": "Diop"
+      },
+      "attendus": {
+        "nom_complet": "Awa Diop"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "prenom": "Karim",
+            "nom": "Petit"
+          },
+          "attendus": {
+            "nom_complet": "Karim Petit"
+          }
+        }
+      ],
+      "affiche": [
+        "nom_complet"
+      ],
+      "erreurs": [
+        {
+          "nom": "nom_complet",
+          "valeur": "AwaDiop",
+          "message": "Il manque un espace entre les deux. C'est un texte à ajouter : \" \""
+        }
+      ],
+      "bravo": "Juste, avec l'espace au bon endroit."
+    },
+    "n": 6,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Attention à l'ordre des calculs",
+    "consigne": "Trois trajets ont duré a, b et c minutes. Calcule leur durée moyenne dans moyenne, en une seule ligne, sans liste. Affiche-la.",
+    "indice": "Python divise avant d'additionner. Comment lui demander de faire l'addition d'abord ?",
+    "code": "a = 10\nb = 14\nc = 18\n",
+    "solution": "a = 10\nb = 14\nc = 18\nmoyenne = (a + b + c) / 3\nprint(moyenne)",
+    "pourquoi": "Sans parenthèses, Python calcule c / 3 en premier. L'erreur ne fait aucun message : il faut se demander si le résultat est plausible.",
+    "exercice": {
+      "entrees": {
+        "a": 10,
+        "b": 14,
+        "c": 18
+      },
+      "attendus": {
+        "moyenne": 14.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "a": 0,
+            "b": 0,
+            "c": 9
+          },
+          "attendus": {
+            "moyenne": 3.0
+          }
+        }
+      ],
+      "affiche": [
+        "moyenne"
+      ],
+      "erreurs": [
+        {
+          "nom": "moyenne",
+          "valeur": 30.0,
+          "message": "30, c'est 10 + 14 + 18 / 3 : seul le dernier nombre a été divisé."
+        }
+      ],
+      "bravo": "Juste : les parenthèses font toute la différence."
+    },
+    "n": 7,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Une hausse, puis une baisse",
+    "consigne": "Un prix augmente de taux pour cent : range le résultat dans apres_hausse. Puis ce nouveau prix baisse du même pourcentage : range le résultat dans apres_baisse. Affiche apres_baisse. Avant de lancer : revient-on au prix de départ ?",
+    "indice": "10 % de prix, c'est prix * 10 / 100. La baisse se calcule sur apres_hausse, pas sur prix.",
+    "code": "prix = 200\ntaux = 10\n",
+    "solution": "prix = 200\ntaux = 10\napres_hausse = prix + prix * taux / 100\napres_baisse = apres_hausse - apres_hausse * taux / 100\nprint(apres_baisse)",
+    "pourquoi": "Les pourcentages ne s'annulent pas : + 10 % puis - 10 % fait perdre 1 %. C'est un piège classique dans les rapports.",
+    "exercice": {
+      "entrees": {
+        "prix": 200,
+        "taux": 10
+      },
+      "attendus": {
+        "apres_hausse": 220.0,
+        "apres_baisse": 198.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "prix": 50,
+            "taux": 20
+          },
+          "attendus": {
+            "apres_hausse": 60.0,
+            "apres_baisse": 48.0
+          }
+        }
+      ],
+      "affiche": [
+        "apres_baisse"
+      ],
+      "erreurs": [
+        {
+          "nom": "apres_baisse",
+          "valeur": 200.0,
+          "message": "200 : tu as calculé la baisse sur l'ancien prix. Elle porte sur apres_hausse."
+        }
+      ],
+      "bravo": "Juste : 198, et pas 200. La baisse porte sur un prix plus élevé."
+    },
+    "n": 8,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Échanger deux variables",
+    "consigne": "Échange les valeurs de a et b : à la fin, a doit contenir l'ancienne valeur de b, et b l'ancienne valeur de a. Affiche a. N'écris pas les valeurs à la main.",
+    "indice": null,
+    "code": "a = 5\nb = 8\n",
+    "solution": "a = 5\nb = 8\nancien_a = a\na = b\nb = ancien_a\nprint(a)",
+    "pourquoi": "Si on écrit a = b puis b = a, l'ancienne valeur de a est perdue : il faut la mettre de côté. Python a aussi un raccourci : a, b = b, a.",
+    "exercice": {
+      "entrees": {
+        "a": 5,
+        "b": 8
+      },
+      "attendus": {
+        "a": 8,
+        "b": 5
+      },
+      "autres": [
+        {
+          "entrees": {
+            "a": 1,
+            "b": 100
+          },
+          "attendus": {
+            "a": 100,
+            "b": 1
+          }
+        }
+      ],
+      "affiche": [
+        "a"
+      ],
+      "erreurs": [],
+      "bravo": "Juste. C'est une question d'entretien très connue."
+    },
+    "n": 9,
+    "niveau": "Entretien"
+  },
+  {
+    "titre": "Deux heures et quart",
+    "consigne": "Transforme une durée en minutes en texte lisible. Pour 135, range 2 dans heures, 15 dans reste, et « 2 h 15 min » dans texte. Affiche texte. Deux outils en plus : 135 // 60 donne 2, la division sans la virgule ; 135 % 60 donne 15, ce qui reste.",
+    "indice": null,
+    "code": "minutes = 135\n",
+    "solution": "minutes = 135\nheures = minutes // 60\nreste = minutes % 60\ntexte = f\"{heures} h {reste} min\"\nprint(texte)",
+    "pourquoi": "// et % vont ensemble : le nombre de fois où 60 rentre, et ce qui reste. On les utilise pour les durées, les pages ou les lots.",
+    "exercice": {
+      "entrees": {
+        "minutes": 135
+      },
+      "attendus": {
+        "heures": 2,
+        "reste": 15,
+        "texte": "2 h 15 min"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "minutes": 59
+          },
+          "attendus": {
+            "heures": 0,
+            "reste": 59,
+            "texte": "0 h 59 min"
+          }
+        },
+        {
+          "entrees": {
+            "minutes": 600
+          },
+          "attendus": {
+            "heures": 10,
+            "reste": 0,
+            "texte": "10 h 0 min"
+          }
+        }
+      ],
+      "affiche": [
+        "texte"
+      ],
+      "erreurs": [],
+      "bravo": "Défi réussi : ça marche aussi pour 59 minutes et pour 10 heures pile."
+    },
+    "n": 10,
+    "niveau": "Défi"
+  }
+]

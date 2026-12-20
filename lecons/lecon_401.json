@@ -1,0 +1,256 @@
+{
+  "id": 401,
+  "module": "Ingénierie de données",
+  "etape": 1,
+  "langage": "sql",
+  "attente": "La base répond…",
+  "numero": 1,
+  "titre": "Comment interroger une base ?",
+  "intro": "Une entreprise range ses données dans des tables, pas dans des fichiers. SQL est la langue qui permet de leur poser des questions. Tu décris le résultat que tu veux, et la base trouve comment l'obtenir.",
+  "deja": "Rien d'obligatoire. Si tu connais les filtres de Pandas, tu vas reconnaître l'idée.",
+  "nouveau": "Choisir des colonnes, filtrer des lignes, ranger et couper le résultat, et connaître l'ordre réel des étapes.",
+  "code": "SELECT id, jour, distance, retard\nFROM livraisons\nWHERE distance > 100 AND retard > 15\nORDER BY retard DESC\nLIMIT 3",
+  "explications": {
+    "2": {
+      "fr": "La base commence ici : elle prend toutes les lignes de livraisons.",
+      "morceaux": [
+        [
+          "FROM",
+          "« depuis » ; c'est écrit en deuxième, mais exécuté en premier"
+        ],
+        [
+          "NULL",
+          "une case vide : l'information manque"
+        ]
+      ],
+      "sans": "la base ne sait pas où chercher, et elle refuse la requête."
+    },
+    "3": {
+      "fr": "Garde les lignes qui répondent oui aux deux questions.",
+      "morceaux": [
+        [
+          "WHERE",
+          "« où » : une question posée à chaque ligne"
+        ],
+        [
+          "AND",
+          "les deux conditions doivent être vraies ; « ou » s'écrit OR"
+        ],
+        [
+          "NULL > 15",
+          "ni vrai ni faux : la ligne n'est pas gardée"
+        ]
+      ],
+      "sans": "tu obtiens les trois plus grands retards, mais sans regarder la distance."
+    },
+    "1": {
+      "fr": "Garde quatre colonnes.",
+      "morceaux": [
+        [
+          "SELECT",
+          "« choisir » ; écrit en premier, exécuté presque en dernier"
+        ],
+        [
+          "SELECT *",
+          "l'étoile veut dire toutes les colonnes"
+        ]
+      ],
+      "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
+    },
+    "4": {
+      "fr": "Range le résultat, du plus grand retard au plus petit.",
+      "morceaux": [
+        [
+          "ORDER BY",
+          "« ranger par »"
+        ],
+        [
+          "DESC",
+          "en descendant ; sans ce mot, c'est en montant"
+        ],
+        [
+          "à savoir",
+          "sans ORDER BY, l'ordre des lignes n'est jamais garanti"
+        ]
+      ],
+      "sans": "LIMIT garde trois lignes, mais pas forcément les pires."
+    },
+    "5": {
+      "fr": "Garde seulement les trois premières lignes.",
+      "morceaux": [
+        [
+          "LIMIT",
+          "s'applique tout à la fin, une fois le résultat rangé"
+        ]
+      ],
+      "sans": "tu obtiens toutes les lignes."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "SELECT est écrit en premier.",
+      "ligne": "SELECT … FROM … WHERE …",
+      "question": "Que fait la base en premier ?",
+      "choix": [
+        [
+          "SELECT",
+          "Non : elle ne peut pas choisir des colonnes avant de savoir dans quelle table."
+        ],
+        [
+          "FROM",
+          "Oui : FROM, puis WHERE, puis SELECT, puis ORDER BY et LIMIT. Cet ordre explique beaucoup d'erreurs."
+        ],
+        [
+          "WHERE",
+          "Non : il faut d'abord des lignes à filtrer."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La colonne prix_km est créée dans SELECT.",
+      "ligne": "SELECT prix / distance AS prix_km\nFROM livraisons\nWHERE prix_km > 2",
+      "question": "Dans la plupart des bases, que se passe-t-il ?",
+      "choix": [
+        [
+          "Ça marche",
+          "Pas toujours : DuckDB l'accepte, mais PostgreSQL ou SQL Server refusent."
+        ],
+        [
+          "Erreur : prix_km n'existe pas encore",
+          "Oui : WHERE passe avant SELECT. La façon sûre est de répéter le calcul : WHERE prix / distance > 2."
+        ],
+        [
+          "Le filtre est ignoré",
+          "Non : une base n'ignore jamais une condition."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On cherche les livraisons dont le retard n'est pas noté.",
+      "ligne": "WHERE retard = NULL",
+      "question": "Combien de lignes obtient-on ?",
+      "choix": [
+        [
+          "Celles où la case est vide",
+          "Non : comparer à NULL avec = ne donne jamais True."
+        ],
+        [
+          "Aucune",
+          "Oui : il faut écrire WHERE retard IS NULL. C'est un grand classique d'entretien."
+        ],
+        [
+          "Toutes",
+          "Non : aucune ligne ne répond True."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut Lille ou Lyon, et plus de 100 kg.",
+      "ligne": "WHERE ville = 'Lille' OR ville = 'Lyon' AND poids > 100",
+      "question": "Que fait cette condition ?",
+      "choix": [
+        [
+          "Ce qu'on veut",
+          "Non : AND est traité avant OR, comme × avant +."
+        ],
+        [
+          "Elle garde tout Lille, et les gros poids de Lyon",
+          "Oui : il faut des parenthèses, ou ville IN ('Lille', 'Lyon') AND poids > 100."
+        ],
+        [
+          "Elle garde tout Lyon",
+          "Non : c'est l'inverse."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On cherche les deux livraisons les plus lourdes du mois de décembre.",
+    "code": "SELECT id, jour, poids\n___ livraisons\n___ jour >= '2026-12-01'\nORDER BY poids ___\n___ 2",
+    "trous": [
+      {
+        "ok": [
+          "FROM",
+          "from"
+        ],
+        "indice": "Premier trou : « depuis » en anglais."
+      },
+      {
+        "ok": [
+          "WHERE",
+          "where"
+        ],
+        "indice": "Deuxième trou : le mot qui filtre les lignes."
+      },
+      {
+        "ok": [
+          "DESC",
+          "desc"
+        ],
+        "indice": "Troisième trou : du plus grand au plus petit, en quatre lettres."
+      },
+      {
+        "ok": [
+          "LIMIT",
+          "limit"
+        ],
+        "indice": "Quatrième trou : le mot qui coupe le résultat."
+      }
+    ],
+    "bravo": "C'est juste : 180 kg, puis 120 kg."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut les livraisons sans chauffeur : leur id et leur jour. Cette requête ne renvoie aucune ligne, et pourtant il y en a une.",
+      "code": "SELECT id, jour\nFROM livraisons\nWHERE chauffeur_id = NULL",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT id, jour\nFROM livraisons\nWHERE chauffeur_id IS NULL",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : une case vide se cherche avec IS NULL."
+      }
+    },
+    {
+      "consigne": "On veut les clients de Reims ou de Lyon qui sont dans le secteur Maison : nom, ville et secteur. Celle-ci garde aussi la boulangerie. Cherche l'erreur de logique.",
+      "code": "SELECT nom, ville, secteur\nFROM clients\nWHERE ville = 'Reims' OR ville = 'Lyon' AND secteur = 'Maison'",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT nom, ville, secteur\nFROM clients\nWHERE (ville = 'Reims' OR ville = 'Lyon') AND secteur = 'Maison'",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : AND passe avant OR, donc les parenthèses sont nécessaires."
+      }
+    },
+    {
+      "consigne": "La base refuse cette requête. Lis l'explication : elle prend un mot pour une colonne.",
+      "code": "SELECT nom, ville\nFROM clients\nWHERE ville = \"Lille\"",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT nom, ville\nFROM clients\nWHERE ville = 'Lille'",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : en SQL, un texte s'écrit entre apostrophes. Les guillemets doubles désignent une colonne."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le responsable veut voir les longs trajets bien payés.\nAffiche id, distance, prix et une colonne prix_km : le prix divisé par la distance, arrondi à deux décimales.\nGarde les livraisons de plus de 100 km qui coûtent au moins 200 euros.\nRange du prix au kilomètre le plus élevé au plus bas.\nUn outil en plus : ROUND(nombre, 2) arrondit à deux décimales.",
+    "indices": [
+      "prix_km : ROUND(prix / distance, 2) AS prix_km",
+      "WHERE distance > 100 AND prix >= 200",
+      "ORDER BY prix_km DESC"
+    ],
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT id, distance, prix, ROUND(prix / distance, 2) AS prix_km\nFROM livraisons\nWHERE distance > 100 AND prix >= 200\nORDER BY prix_km DESC, id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "C'est juste. Tu viens d'écrire ta première vraie requête."
+    }
+  }
+}

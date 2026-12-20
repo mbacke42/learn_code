@@ -1,0 +1,541 @@
+[
+  {
+    "titre": "Lire une information",
+    "consigne": "Range la charge du camion dans charge, puis affiche-la.",
+    "indice": "Le nom du dictionnaire, puis la clé entre crochets et guillemets.",
+    "code": "camion = {\"plaque\": \"AB-123\", \"charge\": 800}\n",
+    "solution": "camion = {\"plaque\": \"AB-123\", \"charge\": 800}\ncharge = camion[\"charge\"]\nprint(charge)",
+    "pourquoi": "Une liste se lit par position, un dictionnaire par nom.",
+    "exercice": {
+      "entrees": {
+        "camion": {
+          "plaque": "AB-123",
+          "charge": 800
+        }
+      },
+      "attendus": {
+        "charge": 800
+      },
+      "autres": [
+        {
+          "entrees": {
+            "camion": {
+              "plaque": "CD-456",
+              "charge": 350
+            }
+          },
+          "attendus": {
+            "charge": 350
+          }
+        }
+      ],
+      "affiche": [
+        "charge"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : on retrouve une valeur par son nom."
+    },
+    "n": 1,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Ajouter une information",
+    "consigne": "Ajoute au dictionnaire chauffeur une clé ville qui vaut Reims. Affiche ensuite cette ville, en la lisant dans le dictionnaire.",
+    "indice": "chauffeur[\"ville\"] à gauche du signe =",
+    "code": "chauffeur = {\"nom\": \"Awa\", \"age\": 34}\n",
+    "solution": "chauffeur = {\"nom\": \"Awa\", \"age\": 34}\nchauffeur[\"ville\"] = \"Reims\"\nprint(chauffeur[\"ville\"])",
+    "pourquoi": "Écrire dans une clé qui n'existe pas la crée. Lire une clé qui n'existe pas fait planter.",
+    "exercice": {
+      "entrees": {
+        "chauffeur": {
+          "nom": "Awa",
+          "age": 34
+        }
+      },
+      "attendus": {
+        "chauffeur": {
+          "nom": "Awa",
+          "age": 34,
+          "ville": "Reims"
+        }
+      },
+      "autres": [
+        {
+          "entrees": {
+            "chauffeur": {
+              "nom": "Léa"
+            }
+          },
+          "attendus": {
+            "chauffeur": {
+              "nom": "Léa",
+              "ville": "Reims"
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "Reims"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : la clé n'existait pas, Python l'a créée."
+    },
+    "n": 2,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Mettre à jour un stock",
+    "consigne": "15 palettes partent. Mets à jour la clé palettes du stock, en calculant à partir de sa valeur actuelle. Affiche le nombre de palettes restantes.",
+    "indice": "La même clé apparaît des deux côtés du signe = : l'ancienne valeur à droite, la nouvelle à gauche.",
+    "code": "stock = {\"palettes\": 40, \"cartons\": 120}\n",
+    "solution": "stock = {\"palettes\": 40, \"cartons\": 120}\nstock[\"palettes\"] = stock[\"palettes\"] - 15\nprint(stock[\"palettes\"])",
+    "pourquoi": "Python calcule d'abord la droite, avec l'ancienne valeur, puis remplace.",
+    "exercice": {
+      "entrees": {
+        "stock": {
+          "palettes": 40,
+          "cartons": 120
+        }
+      },
+      "attendus": {
+        "stock": {
+          "palettes": 25,
+          "cartons": 120
+        }
+      },
+      "autres": [
+        {
+          "entrees": {
+            "stock": {
+              "palettes": 15,
+              "cartons": 0
+            }
+          },
+          "attendus": {
+            "stock": {
+              "palettes": 0,
+              "cartons": 0
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "25"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : il en reste 25."
+    },
+    "n": 3,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Le total d'une commande",
+    "consigne": "Ajoute à commande une clé total : le prix multiplié par la quantité. Affiche ce total.",
+    "indice": "Lis deux clés à droite, écris la troisième à gauche.",
+    "code": "commande = {\"prix\": 12, \"quantite\": 8}\n",
+    "solution": "commande = {\"prix\": 12, \"quantite\": 8}\ncommande[\"total\"] = commande[\"prix\"] * commande[\"quantite\"]\nprint(commande[\"total\"])",
+    "pourquoi": "C'est exactement ce que fait Pandas quand on crée une colonne à partir de deux autres.",
+    "exercice": {
+      "entrees": {
+        "commande": {
+          "prix": 12,
+          "quantite": 8
+        }
+      },
+      "attendus": {
+        "commande": {
+          "prix": 12,
+          "quantite": 8,
+          "total": 96
+        }
+      },
+      "autres": [
+        {
+          "entrees": {
+            "commande": {
+              "prix": 5,
+              "quantite": 0
+            }
+          },
+          "attendus": {
+            "commande": {
+              "prix": 5,
+              "quantite": 0,
+              "total": 0
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "96"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : 96 euros."
+    },
+    "n": 4,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Comparer deux agences",
+    "consigne": "Calcule dans ecart de combien le retard de Lille dépasse celui de Reims. Fabrique message, qui vaut exactement : Lille a 13 min de plus que Reims. Utilise les clés pour les noms et les nombres. Affiche message.",
+    "indice": "Range d'abord les villes dans des variables : le f-texte sera plus simple à écrire.",
+    "code": "a = {\"ville\": \"Reims\", \"retard\": 12}\nb = {\"ville\": \"Lille\", \"retard\": 25}\n",
+    "solution": "a = {\"ville\": \"Reims\", \"retard\": 12}\nb = {\"ville\": \"Lille\", \"retard\": 25}\necart = b[\"retard\"] - a[\"retard\"]\nville_a = a[\"ville\"]\nville_b = b[\"ville\"]\nmessage = f\"{ville_b} a {ecart} min de plus que {ville_a}\"\nprint(message)",
+    "pourquoi": "Mettre les valeurs dans des variables avant le f-texte évite de mélanger les guillemets.",
+    "exercice": {
+      "entrees": {
+        "a": {
+          "ville": "Reims",
+          "retard": 12
+        },
+        "b": {
+          "ville": "Lille",
+          "retard": 25
+        }
+      },
+      "attendus": {
+        "ecart": 13,
+        "message": "Lille a 13 min de plus que Reims"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "a": {
+              "ville": "Metz",
+              "retard": 1
+            },
+            "b": {
+              "ville": "Lyon",
+              "retard": 40
+            }
+          },
+          "attendus": {
+            "ecart": 39,
+            "message": "Lyon a 39 min de plus que Metz"
+          }
+        }
+      ],
+      "affiche": [
+        "message"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : le message suit les données."
+    },
+    "n": 5,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Une liste dans un dictionnaire",
+    "consigne": "La clé retards contient une liste. Calcule le retard moyen et range-le dans une nouvelle clé moyenne. Affiche cette moyenne.",
+    "indice": "livraison[\"retards\"] est une liste comme les autres : sum et len marchent dessus.",
+    "code": "livraison = {\"ville\": \"Lyon\", \"retards\": [12, 0, 30]}\n",
+    "solution": "livraison = {\"ville\": \"Lyon\", \"retards\": [12, 0, 30]}\nretards = livraison[\"retards\"]\nlivraison[\"moyenne\"] = sum(retards) / len(retards)\nprint(livraison[\"moyenne\"])",
+    "pourquoi": "Les données du web, au format JSON, sont presque toujours des listes et des dictionnaires emboîtés.",
+    "exercice": {
+      "entrees": {
+        "livraison": {
+          "ville": "Lyon",
+          "retards": [
+            12,
+            0,
+            30
+          ]
+        }
+      },
+      "attendus": {
+        "livraison": {
+          "ville": "Lyon",
+          "retards": [
+            12,
+            0,
+            30
+          ],
+          "moyenne": 14.0
+        }
+      },
+      "autres": [
+        {
+          "entrees": {
+            "livraison": {
+              "ville": "Metz",
+              "retards": [
+                5
+              ]
+            }
+          },
+          "attendus": {
+            "livraison": {
+              "ville": "Metz",
+              "retards": [
+                5
+              ],
+              "moyenne": 5.0
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "14.0"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : 14 minutes."
+    },
+    "n": 6,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Une clé qui manque parfois",
+    "consigne": "Certains colis ont des frais, d'autres non. Calcule total : deux euros par kilo, plus les frais s'il y en a. Ton code ne doit pas planter quand la clé frais n'existe pas. Affiche total. Un outil en plus : colis.get(\"frais\", 0) donne 0 si la clé manque.",
+    "indice": "La valeur après la virgule, dans get, est celle que tu obtiens si la clé n'existe pas.",
+    "code": "colis = {\"poids\": 12}\n",
+    "solution": "colis = {\"poids\": 12}\nfrais = colis.get(\"frais\", 0)\ntotal = colis[\"poids\"] * 2 + frais\nprint(total)",
+    "pourquoi": "Dans de vraies données, une information manque souvent. get évite le plantage, mais demande-toi toujours si 0 est la bonne valeur par défaut.",
+    "exercice": {
+      "entrees": {
+        "colis": {
+          "poids": 12
+        }
+      },
+      "attendus": {
+        "total": 24
+      },
+      "autres": [
+        {
+          "entrees": {
+            "colis": {
+              "poids": 10,
+              "frais": 7
+            }
+          },
+          "attendus": {
+            "total": 27
+          }
+        },
+        {
+          "entrees": {
+            "colis": {
+              "poids": 3
+            }
+          },
+          "attendus": {
+            "total": 6
+          }
+        }
+      ],
+      "affiche": [
+        "total"
+      ],
+      "erreurs": [],
+      "bravo": "Juste, avec ou sans frais : j'ai essayé les deux."
+    },
+    "n": 7,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Un dictionnaire dans un dictionnaire",
+    "consigne": "Une agence a des camions et des chauffeurs. L'agence reçoit un camion de plus : mets à jour le nombre de camions. Range ensuite dans libres le nombre de chauffeurs qui n'ont pas de camion. Affiche libres.",
+    "indice": "Deux paires de crochets, l'une après l'autre : entreprise[\"agence\"][\"camions\"]",
+    "code": "entreprise = {\"agence\": {\"ville\": \"Reims\", \"camions\": 3}, \"chauffeurs\": 6}\n",
+    "solution": "entreprise = {\"agence\": {\"ville\": \"Reims\", \"camions\": 3}, \"chauffeurs\": 6}\nentreprise[\"agence\"][\"camions\"] = entreprise[\"agence\"][\"camions\"] + 1\nlibres = entreprise[\"chauffeurs\"] - entreprise[\"agence\"][\"camions\"]\nprint(libres)",
+    "pourquoi": "Les crochets se lisent de gauche à droite : d'abord l'agence, puis ses camions.",
+    "exercice": {
+      "entrees": {
+        "entreprise": {
+          "agence": {
+            "ville": "Reims",
+            "camions": 3
+          },
+          "chauffeurs": 6
+        }
+      },
+      "attendus": {
+        "entreprise": {
+          "agence": {
+            "ville": "Reims",
+            "camions": 4
+          },
+          "chauffeurs": 6
+        },
+        "libres": 2
+      },
+      "autres": [
+        {
+          "entrees": {
+            "entreprise": {
+              "agence": {
+                "ville": "Metz",
+                "camions": 0
+              },
+              "chauffeurs": 4
+            }
+          },
+          "attendus": {
+            "entreprise": {
+              "agence": {
+                "ville": "Metz",
+                "camions": 1
+              },
+              "chauffeurs": 4
+            },
+            "libres": 3
+          }
+        }
+      ],
+      "affiche": [
+        "libres"
+      ],
+      "erreurs": [
+        {
+          "nom": "libres",
+          "valeur": 3,
+          "message": "3 : tu as calculé avant d'ajouter le camion, ou sans le mettre à jour."
+        }
+      ],
+      "bravo": "Juste : il faut lire le nombre de camions après la mise à jour."
+    },
+    "n": 8,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Le premier et le dernier",
+    "consigne": "livraisons est une liste de dictionnaires. Range dans trajet le texte « Reims -> Lyon » : la ville de la première livraison, une flèche, puis celle de la dernière. Range dans total la somme de leurs deux retards. Affiche trajet. Ton code doit marcher quelle que soit la longueur de la liste.",
+    "indice": null,
+    "code": "livraisons = [{\"ville\": \"Reims\", \"retard\": 5}, {\"ville\": \"Lille\", \"retard\": 0}, {\"ville\": \"Lyon\", \"retard\": 20}]\n",
+    "solution": "livraisons = [{\"ville\": \"Reims\", \"retard\": 5}, {\"ville\": \"Lille\", \"retard\": 0}, {\"ville\": \"Lyon\", \"retard\": 20}]\npremiere = livraisons[0]\nderniere = livraisons[-1]\ndepart = premiere[\"ville\"]\narrivee = derniere[\"ville\"]\ntrajet = f\"{depart} -> {arrivee}\"\ntotal = premiere[\"retard\"] + derniere[\"retard\"]\nprint(trajet)",
+    "pourquoi": "-1 désigne toujours le dernier élément. Écrire livraisons[2] ne marcherait que pour trois livraisons.",
+    "exercice": {
+      "entrees": {
+        "livraisons": [
+          {
+            "ville": "Reims",
+            "retard": 5
+          },
+          {
+            "ville": "Lille",
+            "retard": 0
+          },
+          {
+            "ville": "Lyon",
+            "retard": 20
+          }
+        ]
+      },
+      "attendus": {
+        "trajet": "Reims -> Lyon",
+        "total": 25
+      },
+      "autres": [
+        {
+          "entrees": {
+            "livraisons": [
+              {
+                "ville": "Metz",
+                "retard": 1
+              },
+              {
+                "ville": "Nancy",
+                "retard": 2
+              }
+            ]
+          },
+          "attendus": {
+            "trajet": "Metz -> Nancy",
+            "total": 3
+          }
+        },
+        {
+          "entrees": {
+            "livraisons": [
+              {
+                "ville": "A",
+                "retard": 1
+              },
+              {
+                "ville": "B",
+                "retard": 9
+              },
+              {
+                "ville": "C",
+                "retard": 9
+              },
+              {
+                "ville": "D",
+                "retard": 3
+              }
+            ]
+          },
+          "attendus": {
+            "trajet": "A -> D",
+            "total": 4
+          }
+        }
+      ],
+      "affiche": [
+        "trajet"
+      ],
+      "erreurs": [],
+      "bravo": "Juste, pour deux livraisons comme pour quatre."
+    },
+    "n": 9,
+    "niveau": "Entretien"
+  },
+  {
+    "titre": "La facture",
+    "consigne": "Chaque article du panier a deux nombres : la quantité, puis le prix. Fabrique facture, un dictionnaire avec trois clés : total (la somme pour les deux articles), tva (20 % du total) et a_payer (le total plus la TVA). Affiche le montant à payer.",
+    "indice": null,
+    "code": "panier = {\"palette\": [3, 10], \"carton\": [2, 25]}\n",
+    "solution": "panier = {\"palette\": [3, 10], \"carton\": [2, 25]}\npalette = panier[\"palette\"]\ncarton = panier[\"carton\"]\ntotal = palette[0] * palette[1] + carton[0] * carton[1]\ntva = total * 20 / 100\nfacture = {\"total\": total, \"tva\": tva, \"a_payer\": total + tva}\nprint(facture[\"a_payer\"])",
+    "pourquoi": "Découper en petites variables rend le calcul facile à relire et à corriger. Tout écrire en une ligne marcherait, mais personne n'aurait envie de la relire.",
+    "exercice": {
+      "entrees": {
+        "panier": {
+          "palette": [
+            3,
+            10
+          ],
+          "carton": [
+            2,
+            25
+          ]
+        }
+      },
+      "attendus": {
+        "facture": {
+          "total": 80,
+          "tva": 16.0,
+          "a_payer": 96.0
+        }
+      },
+      "autres": [
+        {
+          "entrees": {
+            "panier": {
+              "palette": [
+                1,
+                100
+              ],
+              "carton": [
+                0,
+                5
+              ]
+            }
+          },
+          "attendus": {
+            "facture": {
+              "total": 100,
+              "tva": 20.0,
+              "a_payer": 120.0
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "96"
+      ],
+      "erreurs": [],
+      "bravo": "Défi réussi : 80 euros, plus 16 de TVA, donc 96 à payer."
+    },
+    "n": 10,
+    "niveau": "Défi"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": 275,
+  "module": "Machine learning",
+  "etape": 7,
+  "numero": 5,
+  "type": "projet",
+  "titre": "Mini-projet : régler un réseau",
+  "intro": "Tu pars d'un modèle simple, tu cherches les bons réglages d'un réseau, et tu prouves ce qu'il apporte.",
+  "deja": "Les couches, le taux, alpha et GridSearchCV.",
+  "nouveau": "Enchaîner tout ce que tu sais pour régler un réseau honnêtement.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "Avec donnees/quartiers.csv, prédis rapide à partir de est et nord. Sépare avec test_size=0.3 et random_state=1. Cherche les réglages avec GridSearchCV et cv=5, sur un MLPClassifier qui a learning_rate_init=0.03, max_iter=500 et random_state=0. Grille, dans cet ordre : hidden_layer_sizes parmi (1,), (4,), (16,), puis alpha parmi 0.001 et 1.",
+    "objectifs": [
+      [
+        "score_base",
+        "La note de test d'une régression logistique"
+      ],
+      [
+        "meilleur",
+        "Les meilleurs réglages, sous forme de texte : str(recherche.best_params_)"
+      ],
+      [
+        "score_reseau",
+        "La note de test du meilleur réseau"
+      ],
+      [
+        "gain",
+        "Ce que le réseau gagne par rapport à la régression, affiché"
+      ]
+    ],
+    "indices": [
+      "grille = {\"hidden_layer_sizes\": [(1,), (4,), (16,)], \"alpha\": [0.001, 1]}",
+      "GridSearchCV(reseau, grille, cv=5), puis fit sur l'entraînement seulement.",
+      "recherche.score(X_test, y_test) utilise automatiquement le meilleur réseau."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1)\nbase = LogisticRegression()\nbase.fit(X_train, y_train)\nscore_base = base.score(X_test, y_test)\ngrille = {\"hidden_layer_sizes\": [(1,), (4,), (16,)], \"alpha\": [0.001, 1]}\nreseau = MLPClassifier(learning_rate_init=0.03, max_iter=500, random_state=0)\nrecherche = GridSearchCV(reseau, grille, cv=5)\nrecherche.fit(X_train, y_train)\nmeilleur = str(recherche.best_params_)\nscore_reseau = recherche.score(X_test, y_test)\ngain = score_reseau - score_base\nprint(meilleur, gain)",
+      "resultats": [
+        "score_base",
+        "meilleur",
+        "score_reseau",
+        "gain"
+      ],
+      "split": "test_size=0.3 et random_state=1",
+      "bravo": "Bravo, l'étape 7 est terminée : tu as réglé un réseau sans jamais regarder le test avant la fin.",
+      "aides": {
+        "score_base": "Une régression logistique, sans réglage particulier.",
+        "meilleur": "Vérifie la grille, cv=5 et les réglages fixes du réseau.",
+        "score_reseau": "C'est recherche.score sur le test.",
+        "gain": "C'est score_reseau moins score_base."
+      },
+      "affiche": [
+        "gain"
+      ]
+    }
+  }
+}

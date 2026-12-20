@@ -1,0 +1,272 @@
+{
+  "id": 211,
+  "module": "Machine learning",
+  "etape": 1,
+  "numero": 1,
+  "titre": "Pourquoi cacher une partie des données ?",
+  "intro": "Avant d'entraîner un modèle, on garde des lignes de côté pour le tester honnêtement.",
+  "deja": "Lire un fichier avec Pandas et choisir des colonnes.",
+  "nouveau": "Distinguer X et y, puis séparer l'entraînement et le test.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
+  "curseurs": [
+    {
+      "nom": "test_size",
+      "min": 0.1,
+      "max": 0.5,
+      "pas": 0.1,
+      "decimales": 1,
+      "ligne": 7,
+      "aide": "Part des livraisons gardées pour le test"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "4": {
+      "fr": "Lit le fichier des 40 livraisons.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Choisit ce que le modèle a le droit de regarder.",
+      "morceaux": [
+        [
+          "X",
+          "les informations connues avant la livraison"
+        ],
+        [
+          "[[ ]]",
+          "deux crochets : on garde un tableau"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "6": {
+      "fr": "Choisit ce qu'il faudra deviner.",
+      "morceaux": [
+        [
+          "y",
+          "la réponse : la durée"
+        ],
+        [
+          "[ ]",
+          "un crochet : une simple colonne"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "7": {
+      "fr": "Tire au sort 30 % des livraisons et les met de côté.",
+      "morceaux": [
+        [
+          "test_size=0.3",
+          "la part cachée"
+        ],
+        [
+          "l'ordre des noms",
+          "X train, X test, puis y train, y test : toujours celui-là"
+        ],
+        [
+          "random_state=0",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "X_test n'existe pas, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Compte les livraisons de test.",
+      "morceaux": [
+        [
+          "len(X_test)",
+          "le nombre de lignes cachées"
+        ]
+      ],
+      "sans": "nb_test n'existe pas, et print plante."
+    },
+    "9": {
+      "fr": "Affiche ce nombre à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre le résultat"
+        ]
+      ],
+      "sans": "la séparation est faite, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un élève révise avec les questions exactes de l'examen, puis a 20 sur 20.",
+      "ligne": "model.fit(X, y)",
+      "question": "À quoi ressemble cette situation en machine learning ?",
+      "choix": [
+        [
+          "Tester sur les données d'entraînement",
+          "Oui : la note est bonne, mais elle ne dit pas s'il a compris. C'est pour ça qu'on cache des données."
+        ],
+        [
+          "Avoir trop peu de données",
+          "Non : le problème n'est pas la quantité, c'est que le test a déjà été vu."
+        ],
+        [
+          "Avoir un bon modèle",
+          "On ne peut pas le savoir : il connaissait déjà les réponses."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tu veux prédire la durée d'une livraison.",
+      "ligne": "y = df[___]",
+      "question": "Quelle colonne va dans y ?",
+      "choix": [
+        [
+          "\"distance\"",
+          "Non : la distance est connue avant le départ. Elle va dans X."
+        ],
+        [
+          "\"duree\"",
+          "Oui : y contient la réponse à deviner."
+        ],
+        [
+          "Toutes les colonnes",
+          "Non : y contient seulement la réponse."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Il y a 40 livraisons.",
+      "ligne": "test_size=0.25",
+      "question": "Combien de livraisons servent à apprendre ?",
+      "choix": [
+        [
+          "10",
+          "Non : 10, c'est le test, 25 % de 40."
+        ],
+        [
+          "30",
+          "Oui : 40 moins les 10 du test."
+        ],
+        [
+          "25",
+          "Non : 0.25 est une proportion, pas un nombre."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tu relances deux fois le même code, sans random_state.",
+      "ligne": "train_test_split(X, y, test_size=0.3)",
+      "question": "Les livraisons de test sont-elles les mêmes ?",
+      "choix": [
+        [
+          "Oui",
+          "Non : sans random_state, le tirage change à chaque fois."
+        ],
+        [
+          "Non",
+          "Oui, elles changent. Avec random_state=0, ou un autre nombre fixe, elles resteraient identiques."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la séparation, avec 20 % de test.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, ___, y_train, y_test = train_test_split(X, ___, test_size=___, random_state=0)\nprint(len(X_test))",
+    "trous": [
+      {
+        "ok": [
+          "X_test"
+        ],
+        "indice": "Premier trou : après X_train vient l'autre morceau de X."
+      },
+      {
+        "ok": [
+          "y"
+        ],
+        "indice": "Deuxième trou : on sépare X et la réponse."
+      },
+      {
+        "ok": [
+          "0.2",
+          "0.20",
+          ".2"
+        ],
+        "indice": "Troisième trou : 20 % s'écrit comme une proportion, entre 0 et 1."
+      }
+    ],
+    "bravo": "C'est juste : 8 livraisons sur 40 sont cachées."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
+        "resultats": [
+          "nb_test"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : X et y sont coupés en deux, donc il y a quatre morceaux.",
+        "aides": {}
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il annonce 28 livraisons de test au lieu de 12.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_test, X_train, y_test, y_train = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
+        "resultats": [
+          "nb_test"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : train vient toujours avant test. Python ne vérifie pas tes noms, c'est à toi d'être attentif.",
+        "aides": {
+          "nb_test": "Regarde l'ordre des quatre noms à gauche."
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le fichier donnees/retards.csv contient 200 livraisons. Mets distance et trafic dans X, et retard dans y. Sépare avec test_size=0.25 et random_state=1. Range le nombre de lignes de test dans nb_test, puis affiche-le.",
+    "indices": [
+      "X a deux colonnes : df[[\"distance\", \"trafic\"]]",
+      "L'ordre est toujours : X_train, X_test, y_train, y_test",
+      "nb_test, c'est la longueur de X_test."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nnb_test = len(X_test)\nprint(nb_test)",
+      "resultats": [
+        "nb_test"
+      ],
+      "split": "test_size=0.25 et random_state=1",
+      "bravo": "C'est juste : 50 livraisons de test et 150 pour apprendre.",
+      "aides": {}
+    }
+  }
+}

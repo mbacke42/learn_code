@@ -1,0 +1,307 @@
+{
+  "id": 242,
+  "module": "Machine learning",
+  "etape": 4,
+  "numero": 2,
+  "titre": "Et si le centre était un vrai client ?",
+  "intro": "Le centre de K-means est une moyenne : aucun client ne lui ressemble forcément. K-medoids choisit un client réel comme représentant.",
+  "deja": "K-means et ses centres.",
+  "nouveau": "Représenter chaque groupe par un vrai point, moins sensible aux valeurs extrêmes.",
+  "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nimport kmedoids\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nkm = KMeans(n_clusters=3, n_init=10, random_state=0)\nkm.fit(X)\ncentres = km.cluster_centers_\nkmed = kmedoids.KMedoids(n_clusters=3, metric=\"euclidean\", random_state=0)\nkmed.fit(X.values)\nrepresentants = df.iloc[kmed.medoid_indices_]\nprint(representants)",
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge K-means, pour comparer.",
+      "morceaux": [
+        [
+          "KMeans",
+          "les centres sont des moyennes"
+        ]
+      ],
+      "sans": "Python ne connaît pas KMeans."
+    },
+    "3": {
+      "fr": "Charge K-medoids.",
+      "morceaux": [
+        [
+          "kmedoids",
+          "une bibliothèque à part : scikit-learn ne contient pas cette méthode"
+        ]
+      ],
+      "sans": "kmedoids n'existe pas, et la ligne 11 plante."
+    },
+    "5": {
+      "fr": "Lit 174 clients : leurs commandes par mois et leur panier moyen, en euros.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Choisit les deux informations à comparer.",
+      "morceaux": [
+        [
+          "X",
+          "commandes par mois et panier moyen"
+        ]
+      ],
+      "sans": "X n'existe pas, et fit plante."
+    },
+    "7": {
+      "fr": "Prépare K-means avec 3 groupes.",
+      "morceaux": [
+        [
+          "n_init=10",
+          "10 départs, on garde le meilleur"
+        ]
+      ],
+      "sans": "km n'existe pas, et fit plante."
+    },
+    "8": {
+      "fr": "Forme les groupes autour de moyennes.",
+      "morceaux": [
+        [
+          "en haut",
+          "les quatre clients exceptionnels tirent le centre vers eux"
+        ]
+      ],
+      "sans": "K-means reste vide, et la ligne suivante plante."
+    },
+    "9": {
+      "fr": "Garde les centres de K-means.",
+      "morceaux": [
+        [
+          "cluster_centers_",
+          "des moyennes : souvent, aucun client n'est exactement là"
+        ]
+      ],
+      "sans": "centres n'existe pas, mais le reste marche : rien d'autre ne l'utilise."
+    },
+    "10": {
+      "fr": "Prépare K-medoids avec 3 groupes.",
+      "morceaux": [
+        [
+          "metric=\"euclidean\"",
+          "la façon de mesurer les distances : ici, en ligne droite"
+        ],
+        [
+          "à savoir",
+          "tu peux choisir une autre distance, c'est un avantage de la méthode"
+        ]
+      ],
+      "sans": "kmed n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Essaie d'échanger les représentants, tant que ça s'améliore.",
+      "morceaux": [
+        [
+          ".values",
+          "cette bibliothèque veut les nombres seuls, sans le tableau Pandas autour"
+        ],
+        [
+          "un médoïde",
+          "le client dont la distance totale aux autres membres est la plus petite"
+        ],
+        [
+          "les +",
+          "les centres de K-means, pour comparer"
+        ]
+      ],
+      "sans": "K-medoids reste vide, et la ligne suivante plante."
+    },
+    "12": {
+      "fr": "Retrouve les trois clients choisis.",
+      "morceaux": [
+        [
+          "medoid_indices_",
+          "leur position dans le tableau"
+        ],
+        [
+          "df.iloc[…]",
+          "prend les lignes à ces positions"
+        ]
+      ],
+      "sans": "representants n'existe pas, et print plante."
+    },
+    "13": {
+      "fr": "Affiche ces trois clients.",
+      "morceaux": [
+        [
+          "l'intérêt",
+          "tu peux montrer un vrai client typique à ton équipe"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Trois paniers : 20, 22 et 90 euros.",
+      "ligne": "moyenne ou médoïde",
+      "question": "Lequel est le médoïde, le plus central ?",
+      "choix": [
+        [
+          "44",
+          "Non : 44, c'est la moyenne. Aucun panier ne vaut 44."
+        ],
+        [
+          "22",
+          "Oui : c'est une vraie valeur, et la plus proche de l'ensemble. Le 90 ne la déplace pas."
+        ],
+        [
+          "90",
+          "Non : c'est la valeur la plus éloignée des autres."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Un client dépense soudain 10 fois plus que les autres.",
+      "ligne": "km.fit(X) ou kmed.fit(X)",
+      "question": "Quel centre bouge le plus ?",
+      "choix": [
+        [
+          "Celui de K-means",
+          "Oui : une moyenne suit les valeurs extrêmes."
+        ],
+        [
+          "Celui de K-medoids",
+          "Non : il doit rester sur un vrai point central."
+        ],
+        [
+          "Les deux pareil",
+          "Non : c'est justement leur différence."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tes données sont des textes, et tu sais calculer une distance entre deux textes.",
+      "ligne": "KMedoids(metric=…)",
+      "question": "Quelle méthode convient ?",
+      "choix": [
+        [
+          "K-means",
+          "Non : il faudrait faire la moyenne de textes, ce qui n'a pas de sens."
+        ],
+        [
+          "K-medoids",
+          "Oui : il lui suffit de distances, il n'a jamais besoin de moyenne."
+        ],
+        [
+          "Aucune",
+          "Si : K-medoids se contente des distances."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tu passes de 1 000 à 100 000 clients.",
+      "ligne": "kmed.fit(X)",
+      "question": "Quel est le point faible de K-medoids ?",
+      "choix": [
+        [
+          "Il faut beaucoup de distances, donc de temps et de mémoire",
+          "Oui : il compare les points deux à deux. K-means est bien plus léger."
+        ],
+        [
+          "Il ne marche qu'en 2D",
+          "Non : il marche avec autant de colonnes que tu veux."
+        ],
+        [
+          "Il devient moins précis",
+          "Non : c'est une question de coût, pas de précision."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète K-medoids, avec 3 groupes.",
+    "code": "import pandas as pd\nimport ___\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = kmedoids.KMedoids(n_clusters=3, ___=\"euclidean\", random_state=0)\nmodel.fit(X.values)\nnoms = sorted(df.iloc[model.___][\"client\"])\nprint(noms)",
+    "trous": [
+      {
+        "ok": [
+          "kmedoids"
+        ],
+        "indice": "Premier trou : le nom de la bibliothèque, tout en minuscules."
+      },
+      {
+        "ok": [
+          "metric"
+        ],
+        "indice": "Deuxième trou : le réglage qui dit comment mesurer les distances."
+      },
+      {
+        "ok": [
+          "medoid_indices_"
+        ],
+        "indice": "Troisième trou : les positions des médoïdes, avec un tiret bas à la fin."
+      }
+    ],
+    "bravo": "C'est juste : voici les trois clients les plus typiques."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante, avec un message peu clair. Répare-le.",
+      "code": "import pandas as pd\nimport kmedoids\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = kmedoids.KMedoids(n_clusters=3, random_state=0)\nmodel.fit(X.values)\nnoms = sorted(df.iloc[model.medoid_indices_][\"client\"])\nprint(noms)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nimport kmedoids\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = kmedoids.KMedoids(n_clusters=3, metric=\"euclidean\", random_state=0)\nmodel.fit(X.values)\nnoms = sorted(df.iloc[model.medoid_indices_][\"client\"])\nprint(noms)",
+        "resultats": [
+          "noms"
+        ],
+        "bravo": "Réparé : sans metric, KMedoids croyait recevoir un tableau de distances.",
+        "aides": {
+          "noms": "Vérifie n_clusters, metric et random_state=0, puis sorted."
+        }
+      }
+    },
+    {
+      "consigne": "On veut les trois clients typiques, mais ceux qui s'affichent sont juste les trois premiers du fichier. Trouve pourquoi.",
+      "code": "import pandas as pd\nimport kmedoids\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = kmedoids.KMedoids(n_clusters=3, metric=\"euclidean\", random_state=0)\nmodel.fit(X.values)\nnoms = sorted(df.iloc[[0, 1, 2]][\"client\"])\nprint(noms)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nimport kmedoids\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = kmedoids.KMedoids(n_clusters=3, metric=\"euclidean\", random_state=0)\nmodel.fit(X.values)\nnoms = sorted(df.iloc[model.medoid_indices_][\"client\"])\nprint(noms)",
+        "resultats": [
+          "noms"
+        ],
+        "bravo": "Réparé : les positions doivent venir du modèle.",
+        "aides": {
+          "noms": "D'où viennent les positions données à iloc ?"
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/clients.csv, mets commandes et panier dans X, puis forme 4 groupes avec K-medoids, une distance euclidienne et random_state=0. Pense à lui donner X.values. Range dans noms la liste triée des identifiants (colonne client) des quatre médoïdes, puis affiche-la.",
+    "indices": [
+      "kmedoids.KMedoids(n_clusters=4, metric=\"euclidean\", random_state=0)",
+      "df.iloc[model.medoid_indices_] donne les quatre lignes.",
+      "sorted(…[\"client\"]) donne une liste triée."
+    ],
+    "exercice": {
+      "groupes": true,
+      "solution": "import pandas as pd\nimport kmedoids\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = kmedoids.KMedoids(n_clusters=4, metric=\"euclidean\", random_state=0)\nmodel.fit(X.values)\nnoms = sorted(df.iloc[model.medoid_indices_][\"client\"])\nprint(noms)",
+      "resultats": [
+        "noms"
+      ],
+      "bravo": "C'est juste : quatre vrais clients, un par groupe, que tu peux montrer en exemple.",
+      "aides": {
+        "noms": "Vérifie n_clusters, metric et random_state=0, puis sorted."
+      }
+    }
+  }
+}

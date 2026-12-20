@@ -1,0 +1,324 @@
+{
+  "id": 121,
+  "module": "Fondements Python pour la data",
+  "etape": 5,
+  "numero": 1,
+  "titre": "Quelle ville a le plus de retard ?",
+  "intro": "Dans ton mini-projet de l'étape 2, il t'a fallu deux fonctions et une boucle pour répondre. Avec Pandas, une ligne suffit.",
+  "deja": "Choisir une colonne, filtrer, et calculer une moyenne.",
+  "nouveau": "Ranger les lignes par groupe, puis calculer un résultat pour chaque groupe.",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nmoyennes = commandes.groupby(\"ville\")[\"retard\"].mean()\nnombres = commandes.groupby(\"ville\")[\"retard\"].count()\npire = moyennes.idxmax()\nprint(pire, moyennes[pire], nombres[pire])",
+  "explications": {
+    "1": {
+      "fr": "Charge Pandas.",
+      "morceaux": [
+        [
+          "as pd",
+          "son surnom habituel"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Lit le fichier et le range dans un tableau.",
+      "morceaux": [
+        [
+          "commandes",
+          "8 lignes, 4 villes différentes"
+        ]
+      ],
+      "sans": "commandes n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Calcule le retard moyen de chaque ville.",
+      "morceaux": [
+        [
+          "groupby(\"ville\")",
+          "1. range les lignes en paquets, un par ville"
+        ],
+        [
+          "[\"retard\"]",
+          "2. choisit la colonne à calculer"
+        ],
+        [
+          ".mean()",
+          "3. fait une moyenne par paquet"
+        ]
+      ],
+      "sans": "moyennes n'existe pas, et la ligne 6 plante."
+    },
+    "5": {
+      "fr": "Compte les livraisons de chaque ville.",
+      "morceaux": [
+        [
+          ".count()",
+          "le nombre de valeurs dans chaque paquet"
+        ],
+        [
+          "pourquoi",
+          "une moyenne sur une seule livraison ne prouve rien : regarde Paris"
+        ]
+      ],
+      "sans": "nombres n'existe pas, et print plante."
+    },
+    "6": {
+      "fr": "Trouve le nom de la ville qui a la plus grande moyenne.",
+      "morceaux": [
+        [
+          "idxmax()",
+          "donne le nom, alors que max() donnerait la valeur"
+        ]
+      ],
+      "sans": "pire n'existe pas, et print plante."
+    },
+    "7": {
+      "fr": "Affiche la ville, sa moyenne et son nombre de livraisons.",
+      "morceaux": [
+        [
+          "moyennes[pire]",
+          "la moyenne rangée sous ce nom"
+        ]
+      ],
+      "sans": "la réponse est trouvée, mais tu ne la vois pas."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Le tableau a 8 lignes et 4 villes différentes.",
+      "ligne": "commandes.groupby(\"ville\")[\"retard\"].mean()",
+      "question": "Combien de valeurs obtiens-tu ?",
+      "choix": [
+        [
+          "8",
+          "Non : les lignes d'une même ville sont réunies."
+        ],
+        [
+          "4",
+          "Oui : une valeur par groupe."
+        ],
+        [
+          "1",
+          "Non : ça, c'est la moyenne générale, sans groupby."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Paris a une seule livraison, à l'heure. Reims en a trois.",
+      "ligne": "Paris : 0.0   Reims : 15.0",
+      "question": "Peut-on dire que Paris livre mieux ?",
+      "choix": [
+        [
+          "Oui, 0 est plus petit que 15",
+          "Non : une seule livraison peut être un hasard."
+        ],
+        [
+          "Non, il y a trop peu de livraisons à Paris",
+          "Oui : regarde toujours count à côté de mean."
+        ],
+        [
+          "On ne peut pas comparer des villes",
+          "Non : on peut, avec assez de données."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut le nombre de livraisons par ville.",
+      "ligne": "commandes.groupby(\"ville\")[\"retard\"].___()",
+      "question": "Quel mot faut-il ?",
+      "choix": [
+        [
+          "sum",
+          "Non : sum additionnerait les minutes de retard."
+        ],
+        [
+          "count",
+          "Oui : count compte les valeurs de chaque groupe."
+        ],
+        [
+          "max",
+          "Non : max donne le plus grand retard."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "moyennes contient une valeur par ville.",
+      "ligne": "moyennes.sort_values(ascending=False)",
+      "question": "Que fait cette ligne ?",
+      "choix": [
+        [
+          "Elle range de la plus grande à la plus petite",
+          "Oui : ascending=False veut dire « pas en montant »."
+        ],
+        [
+          "Elle range par ordre alphabétique",
+          "Non : elle range les valeurs, pas les noms."
+        ],
+        [
+          "Elle enlève les petites valeurs",
+          "Non : elle ne change que l'ordre."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On cherche la plus longue distance de chaque ville, rangée de la plus grande à la plus petite.",
+    "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nmaxi = commandes.___(\"ville\")[___].max()\nclassement = maxi.___(ascending=False)\nprint(classement)",
+    "trous": [
+      {
+        "ok": [
+          "groupby"
+        ],
+        "indice": "Premier trou : « regrouper par » en anglais, en un seul mot."
+      },
+      {
+        "ok": [
+          "\"distance\"",
+          "'distance'"
+        ],
+        "indice": "Deuxième trou : la colonne à calculer, entre guillemets."
+      },
+      {
+        "ok": [
+          "sort_values"
+        ],
+        "indice": "Troisième trou : « ranger les valeurs », deux mots avec un tiret bas."
+      }
+    ],
+    "bravo": "C'est juste : Lyon arrive en tête, avec 470 km."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut le retard moyen par ville. Ce code plante, car il essaie de calculer une moyenne sur toutes les colonnes d'un coup. Laquelle faut-il choisir ?",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"code\"] = \"C\" + commandes[\"ville\"]\nmoyennes = commandes.groupby(\"ville\").mean()\nprint(moyennes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyennes": {
+            "Lille": 4.0,
+            "Lyon": 33.5,
+            "Paris": 0.0,
+            "Reims": 15.0
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "moyennes": {
+                "Metz": 2.5,
+                "Nancy": 29.0,
+                "Paris": 16.0,
+                "Reims": 11.0
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "moyennes"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : on choisit la colonne entre groupby et mean.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas. On voulait une moyenne par ville, mais il donne la même chose que le tableau de départ, rangé autrement.",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nmoyennes = commandes.groupby(\"distance\")[\"retard\"].mean()\nprint(moyennes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyennes": {
+            "Lille": 4.0,
+            "Lyon": 33.5,
+            "Paris": 0.0,
+            "Reims": 15.0
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "moyennes": {
+                "Metz": 2.5,
+                "Nancy": 29.0,
+                "Paris": 16.0,
+                "Reims": 11.0
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "moyennes"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : entre les parenthèses de groupby, on met ce qui définit les groupes.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Lis donnees/commandes.csv dans commandes. Calcule le nombre total de kilomètres parcourus pour chaque ville, dans totaux. Range le nom de la ville qui a le plus grand total dans plus_loin, puis affiche-le.",
+    "indices": [
+      "Total, donc sum et non mean.",
+      "totaux = commandes.groupby(\"ville\")[\"distance\"].sum()",
+      "plus_loin = totaux.idxmax()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "totaux": {
+          "Lille": 425,
+          "Lyon": 925,
+          "Paris": 140,
+          "Reims": 295
+        },
+        "plus_loin": "Lyon"
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/commandes.csv": "donnees/commandes_b.csv"
+          },
+          "attendus": {
+            "totaux": {
+              "Metz": 122,
+              "Nancy": 146,
+              "Paris": 145,
+              "Reims": 130
+            },
+            "plus_loin": "Nancy"
+          }
+        }
+      ],
+      "affiche": [
+        "plus_loin"
+      ],
+      "erreurs": [
+        {
+          "nom": "plus_loin",
+          "valeur": 925,
+          "message": "925, c'est le total. On veut le nom de la ville : idxmax au lieu de max."
+        }
+      ],
+      "bravo": "C'est juste : une seule ligne remplace ta boucle et tes deux fonctions.",
+      "fichiers": [
+        "donnees/commandes.csv"
+      ]
+    }
+  }
+}

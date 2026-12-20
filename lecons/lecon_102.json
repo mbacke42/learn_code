@@ -1,0 +1,354 @@
+{
+  "id": 102,
+  "module": "Fondements Python pour la data",
+  "etape": 1,
+  "numero": 2,
+  "titre": "Comment garder plusieurs retards ?",
+  "intro": "Une liste range plusieurs valeurs dans l'ordre, sous un seul nom.",
+  "deja": "Créer une variable, calculer, afficher.",
+  "nouveau": "Créer une liste, prendre un élément, en ajouter un, compter et additionner.",
+  "code": "retards = [12, 0, 25, 7]\npremier = retards[0]\ndernier = retards[-1]\nretards.append(18)\nnombre = len(retards)\nmoyenne = sum(retards) / nombre\nprint(moyenne)",
+  "explications": {
+    "1": {
+      "fr": "Crée une liste de quatre retards.",
+      "morceaux": [
+        [
+          "[ ]",
+          "les crochets fabriquent la liste"
+        ],
+        [
+          ",",
+          "sépare les éléments"
+        ],
+        [
+          "0, 1, 2, 3",
+          "sous les cases : la position de chaque élément"
+        ]
+      ],
+      "sans": "retards n'existe pas, et la ligne 2 plante."
+    },
+    "2": {
+      "fr": "Prend le premier élément.",
+      "morceaux": [
+        [
+          "retards[0]",
+          "l'élément à la position 0"
+        ],
+        [
+          "0",
+          "en Python, on compte à partir de zéro"
+        ]
+      ],
+      "sans": "premier n'existe pas, mais le reste du code marche : rien d'autre ne l'utilise."
+    },
+    "3": {
+      "fr": "Prend le dernier élément.",
+      "morceaux": [
+        [
+          "retards[-1]",
+          "-1 veut dire : en partant de la fin"
+        ]
+      ],
+      "sans": "dernier n'existe pas, mais le reste du code marche : rien d'autre ne l'utilise."
+    },
+    "4": {
+      "fr": "Ajoute 18 à la fin de la liste.",
+      "morceaux": [
+        [
+          ".append( )",
+          "modifie la liste elle-même"
+        ],
+        [
+          "à savoir",
+          "pas besoin d'écrire retards = devant"
+        ]
+      ],
+      "sans": "la liste garde quatre éléments, et la moyenne vaut 11.0."
+    },
+    "5": {
+      "fr": "Compte les éléments.",
+      "morceaux": [
+        [
+          "len( )",
+          "donne la longueur de la liste"
+        ]
+      ],
+      "sans": "nombre n'existe pas, et la moyenne plante."
+    },
+    "6": {
+      "fr": "Additionne tout, puis divise par le nombre.",
+      "morceaux": [
+        [
+          "sum(retards)",
+          "additionne tous les éléments"
+        ],
+        [
+          "/ nombre",
+          "divise par la quantité : c'est la moyenne"
+        ]
+      ],
+      "sans": "moyenne n'existe pas, et print plante."
+    },
+    "7": {
+      "fr": "Affiche la moyenne à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre ce qu'on met entre les parenthèses"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La liste est retards = [12, 0, 25, 7].",
+      "ligne": "x = retards[1]",
+      "question": "Que vaut x ?",
+      "choix": [
+        [
+          "12",
+          "Non : 12 est à la position 0, car on compte à partir de zéro."
+        ],
+        [
+          "0",
+          "Oui : la position 1, c'est le deuxième élément."
+        ],
+        [
+          "25",
+          "Non : 25 est à la position 2."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La liste a quatre éléments : [12, 0, 25, 7].",
+      "ligne": "x = retards[4]",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "x vaut 7",
+          "Non : 7 est à la position 3."
+        ],
+        [
+          "x vaut 0",
+          "Non : Python ne met pas une valeur par défaut."
+        ],
+        [
+          "Python plante",
+          "Oui : les positions vont de 0 à 3, la position 4 n'existe pas."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "La liste est [12, 0, 25, 7], puis cette ligne s'exécute.",
+      "ligne": "retards.append(3)",
+      "question": "Que donne len(retards) ?",
+      "choix": [
+        [
+          "4",
+          "Non : append a ajouté un élément."
+        ],
+        [
+          "5",
+          "Oui : quatre éléments, plus un."
+        ],
+        [
+          "3",
+          "Non : 3, c'est la valeur ajoutée, pas la longueur."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La liste est [12, 0, 25, 7].",
+      "ligne": "x = max(retards)",
+      "question": "Que vaut x ?",
+      "choix": [
+        [
+          "25",
+          "Oui : max donne la plus grande valeur. min donnerait la plus petite."
+        ],
+        [
+          "2",
+          "Non : 2, c'est la position de 25. max donne la valeur."
+        ],
+        [
+          "44",
+          "Non : 44, c'est la somme, donc sum."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On ajoute un colis de 90 kg, puis on calcule le poids moyen.",
+    "code": "poids = [40, 100, 70]\npoids.___(90)\ndernier = poids[___]\nmoyenne = sum(___) / len(poids)\nprint(moyenne)",
+    "trous": [
+      {
+        "ok": [
+          "append"
+        ],
+        "indice": "Premier trou : quel mot ajoute un élément à la fin ?"
+      },
+      {
+        "ok": [
+          "-1",
+          "3"
+        ],
+        "indice": "Deuxième trou : quelle position donne le dernier élément ?"
+      },
+      {
+        "ok": [
+          "poids"
+        ],
+        "indice": "Troisième trou : quelle liste veux-tu additionner ?"
+      }
+    ],
+    "bravo": "C'est juste : le dernier colis pèse 90 kg et la moyenne est 75.0."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code veut le dernier retard, mais il plante. Répare-le.",
+      "code": "retards = [12, 0, 25, 7]\ndernier = retards[4]\nprint(dernier)",
+      "exercice": {
+        "entrees": {
+          "retards": [
+            12,
+            0,
+            25,
+            7
+          ]
+        },
+        "attendus": {
+          "dernier": 7
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retards": [
+                5,
+                6,
+                8,
+                9
+              ]
+            },
+            "attendus": {
+              "dernier": 9
+            }
+          }
+        ],
+        "affiche": [
+          "dernier"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : quatre éléments, donc des positions de 0 à 3. Avec -1, ça marche quelle que soit la longueur."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais la moyenne est fausse. On attend 11.0.",
+      "code": "retards = [12, 0, 25, 7]\nmoyenne = sum(retards) / 3\nprint(moyenne)",
+      "exercice": {
+        "entrees": {
+          "retards": [
+            12,
+            0,
+            25,
+            7
+          ]
+        },
+        "attendus": {
+          "moyenne": 11.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retards": [
+                10,
+                20
+              ]
+            },
+            "attendus": {
+              "moyenne": 15.0
+            }
+          }
+        ],
+        "affiche": [
+          "moyenne"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : avec len(retards), le calcul reste juste même si la liste change."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Crée la liste distances avec 150, 45 et 230. Ajoute 95 à la fin. Range la plus grande distance dans plus_longue et la distance moyenne dans moyenne. Puis affiche moyenne.",
+    "indices": [
+      "La liste s'écrit avec des crochets, et 95 s'ajoute avec append sur la ligne suivante.",
+      "max donne la plus grande valeur d'une liste.",
+      "La moyenne, c'est sum(distances) divisé par len(distances), après l'ajout."
+    ],
+    "exercice": {
+      "entrees": {
+        "distances": [
+          150,
+          45,
+          230
+        ]
+      },
+      "attendus": {
+        "distances": [
+          150,
+          45,
+          230,
+          95
+        ],
+        "plus_longue": 230,
+        "moyenne": 130.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "distances": [
+              10,
+              20,
+              500
+            ]
+          },
+          "attendus": {
+            "distances": [
+              10,
+              20,
+              500,
+              95
+            ],
+            "plus_longue": 500,
+            "moyenne": 156.25
+          }
+        }
+      ],
+      "affiche": [
+        "moyenne"
+      ],
+      "erreurs": [
+        {
+          "nom": "moyenne",
+          "valeur": 141.66666666666666,
+          "message": "Ta moyenne ne compte pas 95. Ajoute-le avant de calculer."
+        },
+        {
+          "nom": "moyenne",
+          "valeur": 173.33333333333334,
+          "message": "Le total est bon, mais il y a maintenant quatre distances. Divise par len(distances)."
+        },
+        {
+          "nom": "moyenne",
+          "valeur": 520,
+          "message": "520, c'est le total. Il reste à le diviser par le nombre de distances."
+        }
+      ],
+      "bravo": "C'est juste, et ton code marche aussi avec une autre liste : je l'ai essayé."
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "id": 402,
+  "module": "Ingénierie de données",
+  "etape": 1,
+  "langage": "sql",
+  "attente": "La base répond…",
+  "numero": 2,
+  "titre": "Comment résumer par groupe ?",
+  "intro": "Personne ne lit dix mille lignes de livraisons. On veut un chiffre par client, par mois, par chauffeur. GROUP BY range les lignes en paquets, puis calcule un résultat pour chacun.",
+  "deja": "Choisir, filtrer et ranger des lignes.",
+  "nouveau": "Compter, additionner et faire des moyennes par groupe, puis filtrer les groupes eux-mêmes.",
+  "code": "SELECT client_id, COUNT(*) AS nombre, AVG(retard) AS retard_moyen\nFROM livraisons\nWHERE jour < '2026-12-01'\nGROUP BY client_id\nHAVING COUNT(*) >= 2\nORDER BY retard_moyen DESC",
+  "explications": {
+    "2": {
+      "fr": "Prend toutes les livraisons.",
+      "morceaux": [
+        [
+          "FROM",
+          "18 lignes au départ"
+        ]
+      ],
+      "sans": "la base ne sait pas où chercher."
+    },
+    "3": {
+      "fr": "Garde les livraisons de novembre.",
+      "morceaux": [
+        [
+          "WHERE",
+          "filtre les lignes, avant de faire les paquets"
+        ]
+      ],
+      "sans": "les livraisons de décembre entrent aussi dans le calcul."
+    },
+    "4": {
+      "fr": "Fait un paquet par client, puis calcule pour chacun.",
+      "morceaux": [
+        [
+          "GROUP BY client_id",
+          "toutes les lignes d'un même client ensemble"
+        ],
+        [
+          "COUNT(*)",
+          "compte les lignes du paquet"
+        ],
+        [
+          "AVG(retard)",
+          "la moyenne ; les NULL sont ignorés"
+        ],
+        [
+          "après",
+          "chaque paquet ne donne plus qu'une seule ligne"
+        ]
+      ],
+      "sans": "la base refuse : elle ne sait pas quel client_id afficher à côté d'un compte total."
+    },
+    "5": {
+      "fr": "Garde les paquets d'au moins deux livraisons.",
+      "morceaux": [
+        [
+          "HAVING",
+          "comme WHERE, mais pour les paquets"
+        ],
+        [
+          "pourquoi",
+          "une moyenne sur une seule livraison ne veut pas dire grand-chose"
+        ]
+      ],
+      "sans": "les clients d'une seule livraison restent dans le classement."
+    },
+    "1": {
+      "fr": "Affiche une ligne par paquet.",
+      "morceaux": [
+        [
+          "client_id",
+          "permis, car il est dans GROUP BY"
+        ],
+        [
+          "les autres colonnes",
+          "interdites, sauf dans un calcul : un paquet a plusieurs jours, plusieurs prix"
+        ]
+      ],
+      "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
+    },
+    "6": {
+      "fr": "Range du retard moyen le plus élevé au plus bas.",
+      "morceaux": [
+        [
+          "retard_moyen",
+          "ORDER BY passe après SELECT : il connaît le nouveau nom"
+        ]
+      ],
+      "sans": "l'ordre des clients n'est plus garanti."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un client a trois livraisons : retards 10, 20 et NULL.",
+      "ligne": "AVG(retard), COUNT(*), COUNT(retard)",
+      "question": "Que valent ces trois calculs ?",
+      "choix": [
+        [
+          "10, 3, 3",
+          "Non : la case vide ne compte pas comme un zéro."
+        ],
+        [
+          "15, 3, 2",
+          "Oui : AVG et COUNT(retard) ignorent NULL. COUNT(*) compte les lignes, vides ou non."
+        ],
+        [
+          "15, 2, 2",
+          "Non : COUNT(*) compte toutes les lignes."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut les clients dont le total dépasse 500 euros.",
+      "ligne": "WHERE SUM(prix) > 500",
+      "question": "Pourquoi la base refuse-t-elle ?",
+      "choix": [
+        [
+          "SUM n'existe pas",
+          "Non : le calcul est correct, c'est l'endroit qui ne va pas."
+        ],
+        [
+          "WHERE passe avant les paquets",
+          "Oui : le total n'existe pas encore. Il faut HAVING SUM(prix) > 500."
+        ],
+        [
+          "Il faut des apostrophes",
+          "Non : 500 est un nombre."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On regroupe par client, et on demande aussi le jour.",
+      "ligne": "SELECT client_id, jour, COUNT(*)\nFROM livraisons\nGROUP BY client_id",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "On obtient le premier jour",
+          "Non : la base ne choisit pas à ta place."
+        ],
+        [
+          "Erreur : jour n'est pas dans GROUP BY",
+          "Oui : un client a plusieurs jours. Écris MIN(jour), MAX(jour), ou ajoute jour à GROUP BY."
+        ],
+        [
+          "On obtient tous les jours",
+          "Non : il y a une seule ligne par client."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Un client paie 2 euros le kilo pour 10 kg, et 1 euro le kilo pour 990 kg.",
+      "ligne": "AVG(prix / poids)  ou  SUM(prix) / SUM(poids)",
+      "question": "Lequel donne son vrai prix moyen au kilo ?",
+      "choix": [
+        [
+          "AVG(prix / poids)",
+          "Non : il donne 1.50, comme si les deux envois comptaient autant."
+        ],
+        [
+          "SUM(prix) / SUM(poids)",
+          "Oui : 1010 euros pour 1000 kg, donc 1.01. Pour un ratio, on additionne d'abord."
+        ],
+        [
+          "Les deux",
+          "Non : ils donnent 1.50 et 1.01."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On veut le chiffre d'affaires des chauffeurs qui ont fait au moins quatre livraisons.",
+    "code": "SELECT chauffeur_id, ___(prix) AS ca\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL\n___ BY chauffeur_id\n___ COUNT(*) >= 4\nORDER BY ca DESC",
+    "trous": [
+      {
+        "ok": [
+          "SUM",
+          "sum"
+        ],
+        "indice": "Premier trou : additionner, en trois lettres."
+      },
+      {
+        "ok": [
+          "GROUP",
+          "group"
+        ],
+        "indice": "Deuxième trou : le mot qui fait des paquets."
+      },
+      {
+        "ok": [
+          "HAVING",
+          "having"
+        ],
+        "indice": "Troisième trou : comme WHERE, mais pour les paquets."
+      }
+    ],
+    "bravo": "C'est juste : deux questions différentes, WHERE pour les lignes et HAVING pour les paquets."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut client_id et ca, le total des prix, pour les clients au-dessus de 500 euros. La base refuse : pourquoi ?",
+      "code": "SELECT client_id, SUM(prix) AS ca\nFROM livraisons\nWHERE SUM(prix) > 500\nGROUP BY client_id",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT client_id, SUM(prix) AS ca\nFROM livraisons\nGROUP BY client_id\nHAVING SUM(prix) > 500",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : on filtre sur un calcul, donc après le regroupement."
+      }
+    },
+    {
+      "consigne": "On veut, par chauffeur connu, le nombre de livraisons dont le retard est noté : chauffeur_id et connues. Celle-ci compte une livraison de trop pour Karim, le chauffeur 2.",
+      "code": "SELECT chauffeur_id, COUNT(*) AS connues\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL\nGROUP BY chauffeur_id",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT chauffeur_id, COUNT(retard) AS connues\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL\nGROUP BY chauffeur_id",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : COUNT(colonne) ignore les cases vides, COUNT(*) compte toutes les lignes."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Prépare le bilan des clients réguliers.\nPour chaque client, affiche client_id, nombre (ses livraisons), ca (le total des prix) et retard_max.\nCompte seulement les livraisons de plus de 20 km.\nGarde les clients qui ont au moins deux livraisons de ce type.\nRange du plus gros chiffre d'affaires au plus petit, puis par client_id.",
+    "indices": [
+      "Le filtre sur les kilomètres porte sur les lignes : WHERE. Celui sur le nombre de livraisons porte sur les paquets : HAVING.",
+      "COUNT(*), SUM(prix) et MAX(retard), chacun avec AS.",
+      "ORDER BY ca DESC, client_id"
+    ],
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT client_id, COUNT(*) AS nombre, SUM(prix) AS ca, MAX(retard) AS retard_max\nFROM livraisons\nWHERE distance > 20\nGROUP BY client_id\nHAVING COUNT(*) >= 2\nORDER BY ca DESC, client_id",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "C'est juste : WHERE pour les lignes, HAVING pour les paquets."
+    }
+  }
+}

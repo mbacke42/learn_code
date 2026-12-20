@@ -1,0 +1,122 @@
+{
+  "id": 105,
+  "module": "Fondements Python pour la data",
+  "etape": 1,
+  "numero": 5,
+  "type": "projet",
+  "titre": "Mini-projet : le résumé d'une livraison",
+  "intro": "Tout ce que tu as appris dans l'étape 1, réuni dans un seul programme.",
+  "deja": "Les variables, les listes, les dictionnaires et les conditions.",
+  "nouveau": "Les combiner, sans modèle à suivre.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "Le dictionnaire livraison est déjà écrit. Il contient une ville et ses trois derniers retards, en minutes. Complète le programme pour atteindre les quatre objectifs.",
+    "code": "livraison = {\"ville\": \"Paris\", \"retards\": [10, 0, 35]}\n",
+    "objectifs": [
+      [
+        "retard_moyen",
+        "La moyenne des retards"
+      ],
+      [
+        "pire",
+        "Le plus grand retard"
+      ],
+      [
+        "statut",
+        "« à surveiller » si la moyenne dépasse 10, sinon « fiable »"
+      ],
+      [
+        "resume",
+        "La phrase « Paris : 15.0 min, à surveiller », fabriquée avec tes variables, puis affichée"
+      ]
+    ],
+    "indices": [
+      "livraison[\"retards\"] est une liste : tu peux la ranger dans une variable retards pour écrire moins.",
+      "sum, len et max marchent sur cette liste, comme dans la leçon 2.",
+      "Pour resume, commence par f\" puis glisse la ville, la moyenne et le statut entre accolades."
+    ],
+    "exercice": {
+      "entrees": {
+        "livraison": {
+          "ville": "Paris",
+          "retards": [
+            10,
+            0,
+            35
+          ]
+        }
+      },
+      "attendus": {
+        "retard_moyen": 15.0,
+        "pire": 35,
+        "statut": "à surveiller",
+        "resume": "Paris : 15.0 min, à surveiller"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "livraison": {
+              "ville": "Lille",
+              "retards": [
+                5,
+                0,
+                1
+              ]
+            }
+          },
+          "attendus": {
+            "retard_moyen": 2.0,
+            "pire": 5,
+            "statut": "fiable",
+            "resume": "Lille : 2.0 min, fiable"
+          }
+        },
+        {
+          "entrees": {
+            "livraison": {
+              "ville": "Reims",
+              "retards": [
+                10,
+                10
+              ]
+            }
+          },
+          "attendus": {
+            "retard_moyen": 10.0,
+            "pire": 10,
+            "statut": "fiable",
+            "resume": "Reims : 10.0 min, fiable"
+          }
+        },
+        {
+          "entrees": {
+            "livraison": {
+              "ville": "Lyon",
+              "retards": [
+                10,
+                12
+              ]
+            }
+          },
+          "attendus": {
+            "retard_moyen": 11.0,
+            "pire": 12,
+            "statut": "à surveiller",
+            "resume": "Lyon : 11.0 min, à surveiller"
+          }
+        }
+      ],
+      "affiche": [
+        "resume"
+      ],
+      "erreurs": [
+        {
+          "nom": "retard_moyen",
+          "valeur": 45,
+          "message": "45, c'est le total des retards. Divise-le par leur nombre."
+        }
+      ],
+      "bravo": "Bravo, l'étape 1 est terminée. Ton programme marche aussi avec trois autres livraisons : je l'ai essayé."
+    }
+  }
+}

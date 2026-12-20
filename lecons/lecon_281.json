@@ -1,0 +1,360 @@
+{
+  "id": 281,
+  "module": "Machine learning",
+  "etape": 8,
+  "numero": 1,
+  "titre": "Comment deviner ce qu'on ne voit pas ?",
+  "intro": "Tu as 200 durées, mais la colonne « ville ou campagne » a disparu. L'algorithme EM retrouve les deux moyennes quand même.",
+  "deja": "K-means : chacun rejoint un centre, puis les centres bougent.",
+  "nouveau": "Faire la même chose en douceur, avec des probabilités : c'est l'algorithme EM.",
+  "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
+  "curseurs": [
+    {
+      "nom": "tours",
+      "avant": "range(",
+      "min": 1,
+      "max": 30,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 8,
+      "aide": "Nombre de tours de l'algorithme"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "calcule sur toute une liste d'un coup, sans boucle"
+        ]
+      ],
+      "sans": "np n'existe pas, et le calcul plante."
+    },
+    "2": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "4": {
+      "fr": "Lit 200 durées de livraison, en minutes.",
+      "morceaux": [
+        [
+          ".values",
+          "garde seulement les nombres"
+        ],
+        [
+          "ce qui manque",
+          "on sait qu'il y a des livraisons en ville et à la campagne, mais pas lesquelles"
+        ]
+      ],
+      "sans": "x n'existe pas, et le calcul plante."
+    },
+    "5": {
+      "fr": "Devine deux moyennes de départ, volontairement mauvaises.",
+      "morceaux": [
+        [
+          "m1",
+          "la durée moyenne du groupe 1, sans doute la ville"
+        ],
+        [
+          "m2",
+          "celle du groupe 2"
+        ],
+        [
+          "deux noms, deux valeurs",
+          "Python les range dans l'ordre"
+        ]
+      ],
+      "sans": "m1 et m2 n'existent pas, et le calcul plante."
+    },
+    "6": {
+      "fr": "Fixe l'étalement des durées, supposé connu.",
+      "morceaux": [
+        [
+          "s",
+          "l'écart type : le même pour les deux groupes, pour simplifier"
+        ]
+      ],
+      "sans": "s n'existe pas, et le calcul plante."
+    },
+    "7": {
+      "fr": "Suppose, au départ, autant de livraisons dans chaque groupe.",
+      "morceaux": [
+        [
+          "p",
+          "la part du groupe 1"
+        ]
+      ],
+      "sans": "p n'existe pas, et le calcul plante."
+    },
+    "8": {
+      "fr": "Répète deux étapes : E, puis M.",
+      "morceaux": [
+        [
+          "E",
+          "« espérance » : à quel groupe appartient sans doute chaque durée ?"
+        ],
+        [
+          "M",
+          "« maximisation » : quelles moyennes collent le mieux ?"
+        ]
+      ],
+      "sans": "les lignes décalées n'ont plus de boucle, et Python refuse le code."
+    },
+    "9": {
+      "fr": "Étape E : à quel point chaque durée colle au groupe 1 ?",
+      "morceaux": [
+        [
+          "np.exp(-(x - m1) ** 2 …)",
+          "une courbe en cloche, haute près de m1"
+        ],
+        [
+          "p *",
+          "un groupe plus fréquent est plus probable"
+        ]
+      ],
+      "sans": "a n'existe pas, et la ligne 11 plante."
+    },
+    "10": {
+      "fr": "Même question pour le groupe 2.",
+      "morceaux": [
+        [
+          "1 - p",
+          "la part du groupe 2"
+        ]
+      ],
+      "sans": "b n'existe pas, et la ligne suivante plante."
+    },
+    "11": {
+      "fr": "En déduit la probabilité d'être dans le groupe 1.",
+      "morceaux": [
+        [
+          "r",
+          "entre 0 et 1, une valeur par durée"
+        ],
+        [
+          "les couleurs",
+          "les durées du milieu sont partagées entre les deux"
+        ],
+        [
+          "différence avec K-means",
+          "ici, une durée peut être à 70 % dans un groupe et à 30 % dans l'autre"
+        ]
+      ],
+      "sans": "r n'existe pas, et la ligne suivante plante."
+    },
+    "12": {
+      "fr": "Étape M : recalcule la moyenne du groupe 1.",
+      "morceaux": [
+        [
+          "r * x",
+          "chaque durée compte selon sa probabilité"
+        ],
+        [
+          "/ r.sum()",
+          "c'est une moyenne pondérée"
+        ]
+      ],
+      "sans": "m1 ne bouge jamais : le groupe 1 reste à sa valeur de départ."
+    },
+    "13": {
+      "fr": "Recalcule la moyenne du groupe 2.",
+      "morceaux": [
+        [
+          "1 - r",
+          "la probabilité d'être dans le groupe 2"
+        ]
+      ],
+      "sans": "m2 ne bouge jamais : le groupe 2 reste à sa valeur de départ."
+    },
+    "14": {
+      "fr": "Recalcule la part du groupe 1.",
+      "morceaux": [
+        [
+          "r.mean()",
+          "la probabilité moyenne"
+        ]
+      ],
+      "sans": "p reste à 0.5, et les moyennes sont un peu fausses."
+    },
+    "15": {
+      "fr": "Affiche les deux moyennes et la part.",
+      "morceaux": [
+        [
+          "à comparer",
+          "les données ont été fabriquées autour de 24 et 47 minutes, avec 65 % de livraisons en ville"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Pour une durée de 35 minutes, r vaut 0.5.",
+      "ligne": "r = a / (a + b)",
+      "question": "Que faut-il comprendre ?",
+      "choix": [
+        [
+          "Elle est dans le groupe 1",
+          "Non : 0.5 veut dire qu'on hésite."
+        ],
+        [
+          "On ne sait pas, elle compte pour moitié dans chaque groupe",
+          "Oui : c'est la souplesse d'EM. K-means, lui, trancherait."
+        ],
+        [
+          "C'est une erreur",
+          "Non : c'est normal pour une durée située au milieu."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On compare avec K-means.",
+      "ligne": "étape E et étape M",
+      "question": "À quoi ressemblent ces deux étapes ?",
+      "choix": [
+        [
+          "À rejoindre un centre, puis à déplacer les centres",
+          "Oui : EM est une version douce de K-means, avec des probabilités."
+        ],
+        [
+          "À ajouter des arbres",
+          "Non : ça, c'est le boosting."
+        ],
+        [
+          "À mélanger une colonne",
+          "Non : ça, c'est l'importance par permutation."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tu pars de deux moyennes identiques : m1 = m2 = 20.",
+      "ligne": "m1, m2 = 20.0, 20.0",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "EM trouve quand même les deux groupes",
+          "Non : les deux groupes reçoivent toujours les mêmes probabilités."
+        ],
+        [
+          "Les deux moyennes restent égales",
+          "Oui : rien ne les distingue, donc elles bougent ensemble. Le départ compte."
+        ],
+        [
+          "Python plante",
+          "Non : le calcul se fait, mais il ne sépare rien."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "À chaque tour d'EM, comment évolue la qualité de l'ajustement ?",
+      "ligne": "un tour de plus",
+      "question": "Choisis la bonne réponse.",
+      "choix": [
+        [
+          "Elle ne baisse jamais",
+          "Oui : c'est une propriété prouvée d'EM. En revanche, il peut s'arrêter sur une solution qui n'est pas la meilleure."
+        ],
+        [
+          "Elle monte et descend",
+          "Non : pas avec EM. Tu verras ce comportement avec MCEM."
+        ],
+        [
+          "Elle est toujours parfaite à la fin",
+          "Non : elle dépend du départ."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète les étapes E et M.",
+    "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + ___)\n    m1 = (___ * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.___()\nprint(m1, m2, p)",
+    "trous": [
+      {
+        "ok": [
+          "b"
+        ],
+        "indice": "Premier trou : on divise par le total des deux groupes."
+      },
+      {
+        "ok": [
+          "r"
+        ],
+        "indice": "Deuxième trou : chaque durée compte selon sa probabilité d'être dans le groupe 1."
+      },
+      {
+        "ok": [
+          "mean"
+        ],
+        "indice": "Troisième trou : « moyenne » en anglais."
+      }
+    ],
+    "bravo": "C'est juste. Rejoue les tours en dessous : les deux cloches trouvent leur place."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"durée\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
+      "exercice": {
+        "calcul": true,
+        "solution": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
+        "resultats": [
+          "m1",
+          "m2",
+          "p"
+        ],
+        "aides": {},
+        "bravo": "Réparé : le nom de la colonne n'a pas d'accent dans le fichier."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais m2 est faux : on attend environ 46.4.",
+      "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = (r * x).sum() / r.sum()\n    p = r.mean()\nprint(m1, m2, p)",
+      "exercice": {
+        "calcul": true,
+        "solution": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
+        "resultats": [
+          "m1",
+          "m2",
+          "p"
+        ],
+        "aides": {
+          "m1": "Regarde la ligne qui calcule m2 : elle fausse tout le reste.",
+          "m2": "Quelle probabilité correspond au groupe 2 ?"
+        },
+        "bravo": "Réparé : le groupe 2 utilise la probabilité restante, 1 - r."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le fichier donnees/attentes.csv contient 180 temps d'attente (colonne attente), de deux types inconnus. Écris EM avec m1 = 2.0, m2 = 10.0, s = 3 et p = 0.5 au départ, pendant 20 tours. Affiche m1, m2 et p à la fin.",
+    "indices": [
+      "Les calculs sont les mêmes que dans la leçon : seuls le fichier et les valeurs de départ changent.",
+      "Étape E : a, b, puis r = a / (a + b).",
+      "Étape M : m1, m2, puis p. Attention au décalage dans la boucle."
+    ],
+    "exercice": {
+      "calcul": true,
+      "solution": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/attentes.csv\")[\"attente\"].values\nm1, m2 = 2.0, 10.0\ns = 3\np = 0.5\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
+      "resultats": [
+        "m1",
+        "m2",
+        "p"
+      ],
+      "aides": {
+        "m1": "Vérifie le fichier, les valeurs de départ et les 20 tours."
+      },
+      "bravo": "C'est juste : deux types d'attente, autour de 8 et 19 minutes, retrouvés sans aucune étiquette."
+    }
+  }
+}

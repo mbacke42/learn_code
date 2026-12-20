@@ -1,0 +1,12 @@
+# Démarrer : docker compose up --build    puis ouvrir http://localhost:8765
+# Arrêter  : Ctrl + C, ou docker compose down
+services:
+  app:
+    build: .
+    image: apprendre-python
+    container_name: apprendre-python
+    ports:
+      - "127.0.0.1:8765:8765"     # accessible seulement depuis cet ordinateur
+    volumes:
+      - ./sauvegarde:/sauvegarde  # ta progression reste sur ton Mac
+    restart: unless-stopped

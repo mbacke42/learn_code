@@ -1,0 +1,444 @@
+{
+  "id": 271,
+  "module": "Machine learning",
+  "etape": 7,
+  "numero": 1,
+  "titre": "Que fait un seul neurone ?",
+  "intro": "Un réseau de neurones, c'est beaucoup de petits calculs très simples. Tu écris ici le plus petit possible, sans aucune bibliothèque.",
+  "deja": "Les variables, la boucle for et la régression logistique.",
+  "nouveau": "Calculer la réponse d'un neurone, puis corriger ses poids pour qu'il se trompe moins.",
+  "code": "from math import exp\n\ndistance = 0.8\ntrafic = 0.6\nvrai = 1\nw1 = 0.5\nw2 = -0.4\nb = 0.0\ntaux = 1.0\nfor tour in range(5):\n    somme = w1 * distance + w2 * trafic + b\n    sortie = 1 / (1 + exp(-somme))\n    erreur = sortie - vrai\n    w1 = w1 - taux * erreur * distance\n    w2 = w2 - taux * erreur * trafic\n    b = b - taux * erreur\nprint(sortie)",
+  "dessin": {
+    "neurone": {
+      "entrees": [
+        [
+          "distance",
+          "w1"
+        ],
+        [
+          "trafic",
+          "w2"
+        ]
+      ],
+      "biais": "b",
+      "somme": "somme",
+      "sortie": "sortie",
+      "vrai": "vrai"
+    }
+  },
+  "curseurs": [
+    {
+      "nom": "taux",
+      "avant": "taux = ",
+      "min": 0.5,
+      "max": 8,
+      "pas": 0.5,
+      "decimales": 1,
+      "ligne": 10,
+      "aide": "Taille des corrections à chaque tour"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge l'exponentielle.",
+      "morceaux": [
+        [
+          "exp",
+          "sert à transformer une somme en probabilité"
+        ]
+      ],
+      "sans": "exp n'existe pas, et la ligne 12 plante."
+    },
+    "3": {
+      "fr": "Première information : la distance, ramenée entre 0 et 1.",
+      "morceaux": [
+        [
+          "0.8",
+          "une livraison plutôt longue"
+        ]
+      ],
+      "sans": "distance n'existe pas, et le calcul plante."
+    },
+    "4": {
+      "fr": "Deuxième information : le trafic, entre 0 et 1.",
+      "morceaux": [
+        [
+          "0.6",
+          "un trafic assez dense"
+        ]
+      ],
+      "sans": "trafic n'existe pas, et le calcul plante."
+    },
+    "5": {
+      "fr": "La bonne réponse : cette livraison a été en retard.",
+      "morceaux": [
+        [
+          "1",
+          "retard ; 0 voudrait dire à l'heure"
+        ]
+      ],
+      "sans": "vrai n'existe pas, et le calcul de l'erreur plante."
+    },
+    "6": {
+      "fr": "L'importance donnée à la distance, au départ.",
+      "morceaux": [
+        [
+          "w1",
+          "w comme « weight », le poids"
+        ],
+        [
+          "0.5",
+          "un choix arbitraire : l'entraînement va le corriger"
+        ]
+      ],
+      "sans": "w1 n'existe pas, et le calcul plante."
+    },
+    "7": {
+      "fr": "L'importance donnée au trafic, au départ.",
+      "morceaux": [
+        [
+          "-0.4",
+          "négatif : plus de trafic ferait baisser la réponse, ce qui est absurde. Le neurone devra l'apprendre"
+        ]
+      ],
+      "sans": "w2 n'existe pas, et le calcul plante."
+    },
+    "8": {
+      "fr": "Le biais : un réglage qui ne dépend d'aucune information.",
+      "morceaux": [
+        [
+          "b",
+          "décale la réponse vers le haut ou vers le bas"
+        ]
+      ],
+      "sans": "b n'existe pas, et le calcul plante."
+    },
+    "9": {
+      "fr": "Le taux d'apprentissage.",
+      "morceaux": [
+        [
+          "taux",
+          "la taille des corrections"
+        ]
+      ],
+      "sans": "taux n'existe pas, et la correction plante."
+    },
+    "10": {
+      "fr": "Répète 5 fois : calculer, se tromper, corriger.",
+      "morceaux": [
+        [
+          "range(5)",
+          "les tours 0, 1, 2, 3 et 4"
+        ]
+      ],
+      "sans": "les lignes décalées n'ont plus de boucle, et Python refuse le code."
+    },
+    "11": {
+      "fr": "Additionne les informations, chacune avec son poids.",
+      "morceaux": [
+        [
+          "w1 * distance",
+          "la part de la distance"
+        ],
+        [
+          "w2 * trafic",
+          "la part du trafic"
+        ],
+        [
+          "+ b",
+          "le biais"
+        ]
+      ],
+      "sans": "somme n'existe pas, et la ligne suivante plante."
+    },
+    "12": {
+      "fr": "Transforme la somme en probabilité, entre 0 et 1.",
+      "morceaux": [
+        [
+          "1 / (1 + exp(-somme))",
+          "la courbe en S, appelée sigmoïde"
+        ],
+        [
+          "somme = 0",
+          "donne exactement 0.5"
+        ]
+      ],
+      "sans": "sortie n'existe pas, et le calcul de l'erreur plante."
+    },
+    "13": {
+      "fr": "Mesure l'écart avec la bonne réponse.",
+      "morceaux": [
+        [
+          "négatif",
+          "la réponse est trop basse : il faut la faire monter"
+        ]
+      ],
+      "sans": "erreur n'existe pas, et la correction plante."
+    },
+    "14": {
+      "fr": "Corrige le poids de la distance.",
+      "morceaux": [
+        [
+          "taux * erreur * distance",
+          "plus l'erreur et l'information sont grandes, plus on corrige"
+        ],
+        [
+          "le signe moins",
+          "on va dans le sens qui réduit l'erreur"
+        ]
+      ],
+      "sans": "w1 ne change jamais, et le neurone apprend moins vite."
+    },
+    "15": {
+      "fr": "Corrige le poids du trafic.",
+      "morceaux": [
+        [
+          "à regarder",
+          "il devient positif : le neurone a compris que le trafic ralentit"
+        ]
+      ],
+      "sans": "w2 reste négatif, et le neurone apprend moins vite."
+    },
+    "16": {
+      "fr": "Corrige le biais.",
+      "morceaux": [
+        [
+          "pas d'information",
+          "le biais ne dépend que de l'erreur"
+        ]
+      ],
+      "sans": "b reste à 0, et le neurone apprend moins vite."
+    },
+    "17": {
+      "fr": "Affiche la dernière réponse.",
+      "morceaux": [
+        [
+          "à comparer",
+          "elle était proche de 0.5 au premier tour"
+        ]
+      ],
+      "sans": "l'apprentissage est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La somme vaut 0.",
+      "ligne": "sortie = 1 / (1 + exp(-somme))",
+      "question": "Que vaut la sortie ?",
+      "choix": [
+        [
+          "0",
+          "Non : exp(0) vaut 1, donc on calcule 1 / 2."
+        ],
+        [
+          "0.5",
+          "Oui : le neurone hésite complètement."
+        ],
+        [
+          "1",
+          "Non : il faudrait une somme très grande."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La bonne réponse est 1, et le neurone répond 0.3.",
+      "ligne": "erreur = sortie - vrai",
+      "question": "Que vont faire les poids ?",
+      "choix": [
+        [
+          "Monter, si l'information est positive",
+          "Oui : l'erreur vaut -0.7, et le signe moins la transforme en hausse."
+        ],
+        [
+          "Baisser",
+          "Non : la réponse est déjà trop basse."
+        ],
+        [
+          "Rester identiques",
+          "Non : il y a une erreur, donc une correction."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Pour une livraison, distance vaut 0.",
+      "ligne": "w1 = w1 - taux * erreur * distance",
+      "question": "De combien w1 change-t-il ?",
+      "choix": [
+        [
+          "Beaucoup",
+          "Non : on multiplie par distance, qui vaut 0."
+        ],
+        [
+          "Pas du tout",
+          "Oui : une information absente n'est pas responsable de l'erreur."
+        ],
+        [
+          "Cela dépend du taux",
+          "Non : zéro multiplié par n'importe quoi reste zéro."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Ce neurone calcule une somme de poids, puis une sigmoïde.",
+      "ligne": "un neurone",
+      "question": "À quel modèle déjà vu ressemble-t-il ?",
+      "choix": [
+        [
+          "La régression logistique",
+          "Oui : c'est exactement le même calcul. Un réseau commence là où elle s'arrête."
+        ],
+        [
+          "L'arbre de décision",
+          "Non : un arbre pose des questions, il n'additionne pas."
+        ],
+        [
+          "K-means",
+          "Non : ici, on connaît la bonne réponse."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le calcul d'un neurone à une seule information.",
+    "code": "from math import exp\nx = 0.5\nw = 2.0\nb = -0.4\nsomme = ___ * x + ___\nsortie = 1 / (1 + exp(-___))\nprint(sortie)",
+    "trous": [
+      {
+        "ok": [
+          "w"
+        ],
+        "indice": "Premier trou : qu'est-ce qui multiplie l'information ?"
+      },
+      {
+        "ok": [
+          "b"
+        ],
+        "indice": "Deuxième trou : le réglage qui ne dépend d'aucune information."
+      },
+      {
+        "ok": [
+          "somme"
+        ],
+        "indice": "Troisième trou : on transforme le résultat de la ligne d'avant."
+      }
+    ],
+    "bravo": "C'est juste : le neurone répond environ 0.65."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "x = 0.5\nw = 2.0\nb = -0.4\nsomme = w * x + b\nsortie = 1 / (1 + exp(-somme))\nprint(sortie)",
+      "exercice": {
+        "entrees": {
+          "x": 0.5,
+          "w": 2.0,
+          "b": -0.4
+        },
+        "attendus": {
+          "sortie": 0.6456563062257954
+        },
+        "autres": [
+          {
+            "entrees": {
+              "x": 1.0,
+              "w": 1.0,
+              "b": 0.0
+            },
+            "attendus": {
+              "sortie": 0.7310585786300049
+            }
+          }
+        ],
+        "affiche": [
+          "sortie"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : exp n'existe pas tout seul, il faut le charger depuis math."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais le poids va dans le mauvais sens : il devrait monter à 2.015.",
+      "code": "x = 0.5\nw = 2.0\nerreur = -0.3\ntaux = 0.1\nw_nouveau = w + taux * erreur * x\nprint(w_nouveau)",
+      "exercice": {
+        "entrees": {
+          "x": 0.5,
+          "w": 2.0,
+          "erreur": -0.3,
+          "taux": 0.1
+        },
+        "attendus": {
+          "w_nouveau": 2.015
+        },
+        "autres": [
+          {
+            "entrees": {
+              "x": 1.0,
+              "w": 1.0,
+              "erreur": 0.5,
+              "taux": 0.2
+            },
+            "attendus": {
+              "w_nouveau": 0.9
+            }
+          }
+        ],
+        "affiche": [
+          "w_nouveau"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : avec un plus, le neurone se tromperait davantage à chaque tour."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Écris un tour complet pour un neurone à une seule information. Crée poids_colis (1.5), w (0.8), b (-0.2), vrai (0) et taux (0.5). Calcule somme, sortie et erreur, puis range le poids corrigé dans w_nouveau et affiche-le.",
+    "indices": [
+      "Commence par from math import exp, puis les cinq variables.",
+      "somme = w * poids_colis + b, puis la sigmoïde, puis sortie - vrai.",
+      "La correction : w - taux * erreur * poids_colis"
+    ],
+    "exercice": {
+      "entrees": {
+        "poids_colis": 1.5,
+        "w": 0.8,
+        "b": -0.2,
+        "vrai": 0,
+        "taux": 0.5
+      },
+      "attendus": {
+        "somme": 1.0,
+        "sortie": 0.7310585786300049,
+        "erreur": 0.7310585786300049,
+        "w_nouveau": 0.25170606602749634
+      },
+      "autres": [
+        {
+          "entrees": {
+            "poids_colis": 2.0,
+            "w": 0.5,
+            "b": 0.0,
+            "vrai": 1,
+            "taux": 1.0
+          },
+          "attendus": {
+            "w_nouveau": 1.0378828427399902
+          }
+        }
+      ],
+      "affiche": [
+        "w_nouveau"
+      ],
+      "erreurs": [
+        {
+          "nom": "w_nouveau",
+          "valeur": 1.3482939339725037,
+          "message": "Le poids monte, alors que la réponse est déjà trop haute. Vérifie le signe."
+        }
+      ],
+      "bravo": "C'est juste : tu as écrit un neurone qui apprend, sans aucune bibliothèque."
+    }
+  }
+}

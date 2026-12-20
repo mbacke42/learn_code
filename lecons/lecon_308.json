@@ -1,0 +1,393 @@
+{
+  "id": 308,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 3,
+  "titre": "Et si j'écrivais du SQL ?",
+  "intro": "SQL est le langage des bases de données, et on te le demandera dans presque tous les métiers de la data. Spark le comprend aussi : la même question peut s'écrire des deux façons, et il en fait le même genre de plan.",
+  "deja": "Filtrer, regrouper et ranger avec des méthodes Spark.",
+  "nouveau": "Donner un nom de table à un DataFrame, et l'interroger en SQL.",
+  "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\npar_ville = spark.sql(\"\"\"\n    SELECT ville, AVG(retard) AS moyenne\n    FROM colis\n    WHERE poids > 10\n    GROUP BY ville\n    ORDER BY moyenne DESC\n\"\"\")\npar_ville.show()",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Donne un nom de table à colis, pour SQL.",
+      "morceaux": [
+        [
+          "TempView",
+          "« vue temporaire » : un nom, pas une copie ; il disparaît avec Spark"
+        ],
+        [
+          "\"colis\"",
+          "le nom à écrire après FROM"
+        ]
+      ],
+      "sans": "SQL ne connaît pas la table colis, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Pose une question en SQL.",
+      "morceaux": [
+        [
+          "\"\"\" … \"\"\"",
+          "trois guillemets : un texte sur plusieurs lignes"
+        ],
+        [
+          "SELECT",
+          "les colonnes à garder ou à calculer, comme select et agg"
+        ],
+        [
+          "WHERE",
+          "le filtre sur les lignes, comme filter"
+        ],
+        [
+          "GROUP BY",
+          "les groupes, comme groupBy"
+        ],
+        [
+          "ORDER BY … DESC",
+          "le tri, comme orderBy"
+        ]
+      ],
+      "sans": "les lignes de SQL n'ont plus de début, et Python refuse le code."
+    },
+    "13": {
+      "fr": "Lance le calcul et affiche le résultat.",
+      "morceaux": [
+        [
+          "show()",
+          "comme d'habitude : spark.sql ne calcule rien, il note un plan"
+        ]
+      ],
+      "sans": "rien n'est calculé, et tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "En Spark : colis.filter(F.col(\"poids\") > 50)",
+      "ligne": "en SQL : ___ poids > 50",
+      "question": "Quel mot faut-il ?",
+      "choix": [
+        [
+          "SELECT",
+          "Non : SELECT choisit des colonnes."
+        ],
+        [
+          "WHERE",
+          "Oui : WHERE garde les lignes qui répondent oui."
+        ],
+        [
+          "FROM",
+          "Non : FROM dit dans quelle table chercher."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut seulement les villes dont le total dépasse 100 kg.",
+      "ligne": "GROUP BY ville ___ SUM(poids) > 100",
+      "question": "Quel mot faut-il ?",
+      "choix": [
+        [
+          "WHERE",
+          "Non : WHERE filtre les lignes avant le regroupement, quand le total n'existe pas encore."
+        ],
+        [
+          "HAVING",
+          "Oui : HAVING filtre les groupes, après le calcul."
+        ],
+        [
+          "ORDER BY",
+          "Non : il range, il n'enlève rien."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La même question, écrite en SQL ou avec groupBy.",
+      "ligne": "Laquelle est la plus rapide ?",
+      "question": "Que réponds-tu ?",
+      "choix": [
+        [
+          "SQL",
+          "Non : les deux passent par le même moteur."
+        ],
+        [
+          "groupBy",
+          "Non : les deux passent par le même moteur."
+        ],
+        [
+          "En général, c'est pareil",
+          "Oui : Spark les traduit dans le même genre de plan. Choisis la plus lisible pour ton équipe."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "On regroupe par ville, et on demande aussi la colonne colis.",
+      "ligne": "SELECT ville, colis, AVG(retard) … GROUP BY ville",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Spark affiche tous les colis",
+          "Non : il y a une seule ligne par ville."
+        ],
+        [
+          "Spark refuse",
+          "Oui : Reims a quatre colis. Lequel mettre dans la seule ligne de Reims ?"
+        ],
+        [
+          "Spark prend le premier",
+          "Non : il préfère te demander de préciser."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On compte les colis de chaque ville, en SQL.",
+    "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\nnombres = spark.___(\"\"\"\n    ___ ville, COUNT(*) AS nombre\n    ___ colis\n    GROUP BY ___\n\"\"\")\nnombres.show()",
+    "trous": [
+      {
+        "ok": [
+          "sql"
+        ],
+        "indice": "Premier trou : le nom du langage, en minuscules."
+      },
+      {
+        "ok": [
+          "SELECT",
+          "select"
+        ],
+        "indice": "Deuxième trou : « choisir » en anglais."
+      },
+      {
+        "ok": [
+          "FROM",
+          "from"
+        ],
+        "indice": "Troisième trou : « depuis » en anglais."
+      },
+      {
+        "ok": [
+          "ville"
+        ],
+        "indice": "Quatrième trou : la colonne qui définit les groupes."
+      }
+    ],
+    "bravo": "C'est juste : 4 colis à Reims, 3 à Lille, 2 à Lyon et 1 à Paris."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante : Spark ne trouve pas la table. Lis l'explication.",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\nlourds = spark.sql(\"\"\"\n    SELECT colis, poids\n    FROM livraisons\n    WHERE poids > 50\n\"\"\")\nlourds.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "lourds": {
+            "$tableau": {
+              "colis": [
+                "C02",
+                "C03",
+                "C08",
+                "C10"
+              ],
+              "poids": [
+                100,
+                70,
+                65,
+                80
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "lourds": {
+                "$tableau": {
+                  "colis": [
+                    "K01",
+                    "K04"
+                  ],
+                  "poids": [
+                    60,
+                    90
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "C03"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : après FROM, on écrit le nom donné à la vue.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "On veut le retard moyen de toutes les villes, en comptant les colis à l'heure. Celui-ci oublie Paris, et donne 13 à Lille au lieu de 8.67.",
+      "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\nmoyennes = spark.sql(\"\"\"\n    SELECT ville, AVG(retard) AS moyenne\n    FROM colis\n    WHERE retard > 0\n    GROUP BY ville\n\"\"\")\nmoyennes.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyennes": {
+            "$tableau": {
+              "moyenne": [
+                0.0,
+                14.0,
+                33.5,
+                8.666666666666666
+              ],
+              "ville": [
+                "Paris",
+                "Reims",
+                "Lyon",
+                "Lille"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "moyennes": {
+                "$tableau": {
+                  "moyenne": [
+                    0.0,
+                    10.0,
+                    25.0,
+                    31.0
+                  ],
+                  "ville": [
+                    "Lyon",
+                    "Reims",
+                    "Metz",
+                    "Lille"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "moyenne"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : WHERE enlevait les colis à l'heure avant le calcul, et la moyenne montait.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark, lis donnees/colis dans colis, et donne-lui un nom de table. En SQL, fabrique gros : pour chaque ville, la somme des poids dans une colonne total, en gardant seulement les villes dont le total dépasse 50. Affiche gros avec show.",
+    "indices": [
+      "colis.createOrReplaceTempView(\"colis\"), puis gros = spark.sql(\"\"\" … \"\"\")",
+      "SELECT ville, SUM(poids) AS total FROM colis GROUP BY ville",
+      "Pour filtrer les groupes, ajoute à la fin : HAVING SUM(poids) > 50"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "gros": {
+          "$tableau": {
+            "total": [
+              130,
+              185,
+              92
+            ],
+            "ville": [
+              "Reims",
+              "Lille",
+              "Lyon"
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "gros": {
+              "$tableau": {
+                "total": [
+                  100,
+                  60
+                ],
+                "ville": [
+                  "Reims",
+                  "Metz"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "total"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : tu sais poser la même question de deux façons.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

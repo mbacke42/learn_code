@@ -1,0 +1,486 @@
+{
+  "id": 124,
+  "module": "Fondements Python pour la data",
+  "etape": 5,
+  "numero": 4,
+  "titre": "Comment le montrer ?",
+  "intro": "Personne ne lit un tableau de chiffres en réunion. Un bon graphique donne la réponse en trois secondes, à condition de choisir la bonne forme et de nommer ce qu'on montre.",
+  "deja": "Regrouper et calculer par groupe.",
+  "nouveau": "Dessiner des barres avec Matplotlib, nommer l'axe, et écrire un titre qui dit quelque chose.",
+  "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nmoyennes = commandes.groupby(\"ville\")[\"retard\"].mean().sort_values()\nplt.bar(moyennes.index, moyennes)\nplt.ylabel(\"Retard moyen (minutes)\")\nplt.title(\"Les retards se concentrent à Lyon\")\nplt.show()",
+  "explications": {
+    "1": {
+      "fr": "Charge Matplotlib, la bibliothèque des graphiques.",
+      "morceaux": [
+        [
+          "matplotlib.pyplot",
+          "la partie qui dessine"
+        ],
+        [
+          "as plt",
+          "son surnom habituel"
+        ]
+      ],
+      "sans": "plt n'existe pas, et la ligne 6 plante."
+    },
+    "2": {
+      "fr": "Charge Pandas.",
+      "morceaux": [
+        [
+          "as pd",
+          "son surnom habituel"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la ligne 4 plante."
+    },
+    "4": {
+      "fr": "Lit le fichier et le range dans un tableau.",
+      "morceaux": [
+        [
+          "commandes",
+          "8 livraisons"
+        ]
+      ],
+      "sans": "commandes n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Calcule le retard moyen par ville, du plus petit au plus grand.",
+      "morceaux": [
+        [
+          "d'abord calculer",
+          "un graphique montre un résultat, il ne le calcule pas"
+        ],
+        [
+          "sort_values()",
+          "des barres rangées se lisent beaucoup plus vite"
+        ]
+      ],
+      "sans": "moyennes n'existe pas, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Dessine une barre par ville.",
+      "morceaux": [
+        [
+          "moyennes.index",
+          "les noms des villes, sous les barres"
+        ],
+        [
+          "moyennes",
+          "les hauteurs"
+        ]
+      ],
+      "sans": "le graphique est vide : il reste les textes."
+    },
+    "7": {
+      "fr": "Nomme l'axe de gauche.",
+      "morceaux": [
+        [
+          "ylabel",
+          "y est l'axe vertical"
+        ],
+        [
+          "(minutes)",
+          "l'unité : sans elle, on ne sait pas ce que veut dire 30"
+        ]
+      ],
+      "sans": "on ne sait pas ce que mesurent les barres."
+    },
+    "8": {
+      "fr": "Écrit le titre.",
+      "morceaux": [
+        [
+          "le titre",
+          "donne la conclusion, pas seulement le sujet"
+        ]
+      ],
+      "sans": "le lecteur doit trouver la conclusion tout seul."
+    },
+    "9": {
+      "fr": "Affiche le graphique.",
+      "morceaux": [
+        [
+          "show()",
+          "indispensable dans un vrai programme ; ici, le dessin apparaît déjà à chaque ligne"
+        ]
+      ],
+      "sans": "ici, rien ne change ; dans un programme à toi, aucune fenêtre ne s'ouvre."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Tu veux comparer le retard moyen de quatre villes.",
+      "ligne": "quatre noms, quatre nombres",
+      "question": "Quel graphique ?",
+      "choix": [
+        [
+          "Des barres",
+          "Oui : une barre par nom, et les hauteurs se comparent d'un coup d'œil."
+        ],
+        [
+          "Une courbe",
+          "Non : une courbe relie des points qui se suivent, comme des jours. Entre Lille et Lyon, il n'y a rien."
+        ],
+        [
+          "Un nuage de points",
+          "Non : il sert à comparer deux nombres."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tu veux savoir si les longs trajets ont plus de retard.",
+      "ligne": "distance et retard, pour chaque livraison",
+      "question": "Quel graphique ?",
+      "choix": [
+        [
+          "Des barres",
+          "Non : il faudrait une barre par livraison."
+        ],
+        [
+          "Un nuage de points",
+          "Oui : un point par livraison, distance en bas, retard à gauche."
+        ],
+        [
+          "Un camembert",
+          "Non : il montre les parts d'un tout."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Les ventes passent de 98 à 100. L'axe commence à 97.",
+      "ligne": "plt.ylim(97, 101)",
+      "question": "Que croit le lecteur ?",
+      "choix": [
+        [
+          "Que les ventes ont à peine bougé",
+          "Non : la deuxième barre paraît trois fois plus haute."
+        ],
+        [
+          "Que les ventes ont explosé",
+          "Oui : c'est un graphique trompeur. Avec des barres, l'axe commence à 0."
+        ],
+        [
+          "Rien, il lit les chiffres",
+          "Non : l'œil regarde d'abord les hauteurs."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Deux titres pour le même graphique.",
+      "ligne": "« Retard par ville » ou « Lyon dépasse 30 minutes de retard »",
+      "question": "Lequel aide le plus en réunion ?",
+      "choix": [
+        [
+          "Le premier",
+          "Non : il donne le sujet, pas la réponse."
+        ],
+        [
+          "Le second",
+          "Oui : on sait tout de suite quoi regarder. Vérifie seulement que les données le disent vraiment."
+        ],
+        [
+          "Aucun, un graphique se passe de titre",
+          "Non : sans titre, chacun comprend autre chose."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On regarde si les longs trajets ont plus de retard, avec un point par livraison.",
+    "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nplt.___(commandes[\"distance\"], commandes[\"retard\"])\nplt.___(\"Distance (km)\")\nplt.ylabel(___)\nplt.show()",
+    "trous": [
+      {
+        "ok": [
+          "scatter"
+        ],
+        "indice": "Premier trou : « éparpiller » en anglais, en sept lettres."
+      },
+      {
+        "ok": [
+          "xlabel"
+        ],
+        "indice": "Deuxième trou : comme ylabel, mais pour l'axe du bas."
+      },
+      {
+        "ok": [
+          "\"Retard (minutes)\"",
+          "'Retard (minutes)'",
+          "\"Retard\"",
+          "'Retard'"
+        ],
+        "indice": "Troisième trou : écris \"Retard (minutes)\", avec les guillemets."
+      }
+    ],
+    "bravo": "C'est juste. Lyon est loin et souvent en retard, mais un des longs trajets de Lille est à l'heure."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut le retard moyen par ville, en barres. Ce code plante : que faut-il donner à plt.bar ?",
+      "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nmoyennes = commandes.groupby(\"ville\")[\"retard\"].mean()\nplt.bar(moyennes)\nplt.ylabel(\"Retard moyen (minutes)\")\nplt.title(\"Retard moyen par ville\")\nplt.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyennes": {
+            "Lille": 4.0,
+            "Lyon": 33.5,
+            "Paris": 0.0,
+            "Reims": 15.0
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "moyennes": {
+                "Metz": 2.5,
+                "Nancy": 29.0,
+                "Paris": 16.0,
+                "Reims": 11.0
+              }
+            },
+            "graphique": {
+              "titre": "Retard moyen par ville",
+              "x": "",
+              "y": "Retard moyen (minutes)",
+              "type": "barres",
+              "donnees": [
+                [
+                  "Metz",
+                  2.5
+                ],
+                [
+                  "Nancy",
+                  29.0
+                ],
+                [
+                  "Paris",
+                  16.0
+                ],
+                [
+                  "Reims",
+                  11.0
+                ]
+              ],
+              "couche": false
+            }
+          }
+        ],
+        "affiche": [],
+        "erreurs": [],
+        "bravo": "Réparé : d'abord les noms, ensuite les hauteurs.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ],
+        "graphique": {
+          "titre": "Retard moyen par ville",
+          "x": "",
+          "y": "Retard moyen (minutes)",
+          "type": "barres",
+          "donnees": [
+            [
+              "Lille",
+              4.0
+            ],
+            [
+              "Lyon",
+              33.5
+            ],
+            [
+              "Paris",
+              0.0
+            ],
+            [
+              "Reims",
+              15.0
+            ]
+          ],
+          "couche": false
+        }
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il ment : pour Reims, il montre 30 minutes au lieu de 15. Huit barres sont dessinées pour quatre villes. Range le retard moyen par ville dans moyennes, puis dessine-le.",
+      "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nplt.bar(commandes[\"ville\"], commandes[\"retard\"])\nplt.ylabel(\"Retard moyen (minutes)\")\nplt.title(\"Retard moyen par ville\")\nplt.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyennes": {
+            "Lille": 4.0,
+            "Lyon": 33.5,
+            "Paris": 0.0,
+            "Reims": 15.0
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "moyennes": {
+                "Metz": 2.5,
+                "Nancy": 29.0,
+                "Paris": 16.0,
+                "Reims": 11.0
+              }
+            },
+            "graphique": {
+              "titre": "Retard moyen par ville",
+              "x": "",
+              "y": "Retard moyen (minutes)",
+              "type": "barres",
+              "donnees": [
+                [
+                  "Metz",
+                  2.5
+                ],
+                [
+                  "Nancy",
+                  29.0
+                ],
+                [
+                  "Paris",
+                  16.0
+                ],
+                [
+                  "Reims",
+                  11.0
+                ]
+              ],
+              "couche": false
+            }
+          }
+        ],
+        "affiche": [],
+        "erreurs": [],
+        "bravo": "Réparé : les barres d'une même ville se cachaient, et tu ne voyais que la plus haute.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ],
+        "graphique": {
+          "titre": "Retard moyen par ville",
+          "x": "",
+          "y": "Retard moyen (minutes)",
+          "type": "barres",
+          "donnees": [
+            [
+              "Lille",
+              4.0
+            ],
+            [
+              "Lyon",
+              33.5
+            ],
+            [
+              "Paris",
+              0.0
+            ],
+            [
+              "Reims",
+              15.0
+            ]
+          ],
+          "couche": false
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Lis donnees/commandes.csv dans commandes. Calcule le poids total par ville dans totaux. Dessine-le en barres, avec un nom sur l'axe des valeurs et un titre.",
+    "indices": [
+      "Deux imports : matplotlib.pyplot as plt, et pandas as pd.",
+      "totaux = commandes.groupby(\"ville\")[\"poids\"].sum()",
+      "plt.bar(totaux.index, totaux), puis plt.ylabel(…), plt.title(…) et plt.show()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "totaux": {
+          "Lille": 165,
+          "Lyon": 92,
+          "Paris": 30,
+          "Reims": 165
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/commandes.csv": "donnees/commandes_b.csv"
+          },
+          "attendus": {
+            "totaux": {
+              "Metz": 30,
+              "Nancy": 150,
+              "Paris": 25,
+              "Reims": 45
+            }
+          },
+          "graphique": {
+            "titre": "Poids livré par ville",
+            "x": "",
+            "y": "Poids total (kg)",
+            "type": "barres",
+            "donnees": [
+              [
+                "Metz",
+                30.0
+              ],
+              [
+                "Nancy",
+                150.0
+              ],
+              [
+                "Paris",
+                25.0
+              ],
+              [
+                "Reims",
+                45.0
+              ]
+            ],
+            "couche": false
+          }
+        }
+      ],
+      "affiche": [],
+      "erreurs": [],
+      "bravo": "C'est juste : ton graphique a les bonnes barres, un axe nommé et un titre. Je ne peux pas juger le texte du titre : dit-il ce qu'il faut retenir ?",
+      "fichiers": [
+        "donnees/commandes.csv"
+      ],
+      "graphique": {
+        "titre": "Poids livré par ville",
+        "x": "",
+        "y": "Poids total (kg)",
+        "type": "barres",
+        "donnees": [
+          [
+            "Lille",
+            165.0
+          ],
+          [
+            "Lyon",
+            92.0
+          ],
+          [
+            "Paris",
+            30.0
+          ],
+          [
+            "Reims",
+            165.0
+          ]
+        ],
+        "couche": false
+      }
+    }
+  }
+}

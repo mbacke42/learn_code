@@ -1,0 +1,333 @@
+{
+  "id": 243,
+  "module": "Machine learning",
+  "etape": 4,
+  "numero": 3,
+  "titre": "Comment trouver des groupes de toutes les formes ?",
+  "intro": "Des adresses suivent deux routes courbes. K-means les couperait en deux blocs. DBSCAN, lui, avance de voisin en voisin.",
+  "deja": "K-means et K-medoids : des groupes autour d'un centre.",
+  "nouveau": "Former des groupes par densité, sans choisir leur nombre, et repérer les points isolés.",
+  "code": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(eps=1.5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + 1\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
+  "curseurs": [
+    {
+      "nom": "eps",
+      "min": 0.5,
+      "max": 4,
+      "pas": 0.1,
+      "decimales": 1,
+      "ligne": 7,
+      "aide": "Distance maximale entre deux voisins, en km"
+    },
+    {
+      "nom": "min_samples",
+      "min": 2,
+      "max": 15,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 7,
+      "aide": "Nombre de points proches pour être « bien entouré »"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge DBSCAN.",
+      "morceaux": [
+        [
+          "DBSCAN",
+          "des groupes fondés sur la densité : là où les points sont serrés"
+        ]
+      ],
+      "sans": "Python ne connaît pas DBSCAN."
+    },
+    "4": {
+      "fr": "Lit 228 adresses de livraison.",
+      "morceaux": [
+        [
+          "est_km, nord_km",
+          "la position, en kilomètres"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Choisit la position de chaque adresse.",
+      "morceaux": [
+        [
+          "même unité",
+          "des kilomètres des deux côtés : les distances ont un sens"
+        ]
+      ],
+      "sans": "X n'existe pas, et fit plante."
+    },
+    "6": {
+      "fr": "Fixe les deux règles du voisinage.",
+      "morceaux": [
+        [
+          "eps=1.5",
+          "deux adresses sont voisines à moins de 1,5 km"
+        ],
+        [
+          "min_samples=5",
+          "il faut 5 adresses dans ce cercle, soi-même compris, pour continuer le groupe"
+        ],
+        [
+          "pas de n_clusters",
+          "le nombre de groupes sera trouvé, pas choisi"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "7": {
+      "fr": "Avance de proche en proche.",
+      "morceaux": [
+        [
+          "le cercle",
+          "le voisinage de l'adresse en cours"
+        ],
+        [
+          "bien entourée",
+          "elle fait entrer toutes ses voisines dans le groupe"
+        ],
+        [
+          "isolée",
+          "sans groupe à portée, elle reste à part"
+        ]
+      ],
+      "sans": "le modèle reste vide, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Garde le numéro de chaque adresse.",
+      "morceaux": [
+        [
+          "0, 1, 2…",
+          "le numéro du groupe"
+        ],
+        [
+          "-1",
+          "pas un groupe : un point isolé"
+        ]
+      ],
+      "sans": "labels n'existe pas, et la ligne suivante plante."
+    },
+    "9": {
+      "fr": "Compte les groupes.",
+      "morceaux": [
+        [
+          "labels.max() + 1",
+          "les numéros commencent à 0, donc on ajoute 1"
+        ]
+      ],
+      "sans": "nb_groupes n'existe pas, et print plante."
+    },
+    "10": {
+      "fr": "Compte les adresses isolées.",
+      "morceaux": [
+        [
+          "labels == -1",
+          "vrai ou faux pour chaque adresse"
+        ],
+        [
+          ".sum()",
+          "compte les vrais"
+        ]
+      ],
+      "sans": "nb_isoles n'existe pas, et print plante."
+    },
+    "11": {
+      "fr": "Affiche les deux nombres.",
+      "morceaux": [
+        [
+          "print(a, b)",
+          "deux valeurs, séparées par un espace"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Tu mets eps très petit : 0.4 km.",
+      "ligne": "DBSCAN(eps=0.4, min_samples=5)",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Presque toutes les adresses sont isolées",
+          "Oui : presque personne n'a assez de voisins aussi proches."
+        ],
+        [
+          "Il n'y a qu'un seul grand groupe",
+          "Non : ça, c'est quand eps est trop grand."
+        ],
+        [
+          "Rien ne change",
+          "Si : eps est le réglage le plus sensible."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Une adresse porte le numéro -1.",
+      "ligne": "model.labels_",
+      "question": "Que faut-il comprendre ?",
+      "choix": [
+        [
+          "Elle est dans le groupe -1",
+          "Non : les points -1 ne forment pas un groupe, ils sont loin les uns des autres."
+        ],
+        [
+          "Elle est isolée",
+          "Oui : DBSCAN accepte de laisser des points sans groupe. K-means ne le fait jamais."
+        ],
+        [
+          "C'est une erreur de calcul",
+          "Non : c'est une vraie information."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Deux routes courbes s'emboîtent.",
+      "ligne": "KMeans(n_clusters=2)",
+      "question": "Que ferait K-means ?",
+      "choix": [
+        [
+          "Il suivrait les deux routes",
+          "Non : il forme des blocs autour de deux centres."
+        ],
+        [
+          "Il couperait chaque route en morceaux",
+          "Oui : il ne regarde que la distance au centre, pas la continuité."
+        ],
+        [
+          "Il refuserait de répondre",
+          "Non : il répond toujours, et c'est à toi de te méfier."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Un quartier est très dense, un autre très étalé.",
+      "ligne": "DBSCAN(eps=…)",
+      "question": "Quelle est la difficulté ?",
+      "choix": [
+        [
+          "Un seul eps ne convient pas aux deux",
+          "Oui : c'est la limite de DBSCAN. Trop petit pour l'un, trop grand pour l'autre."
+        ],
+        [
+          "Aucune",
+          "Si : la densité change d'un endroit à l'autre."
+        ],
+        [
+          "Il faut plus de colonnes",
+          "Non : le problème vient de la règle unique de voisinage."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète DBSCAN, avec un voisinage de 2 km.",
+    "code": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(___=2, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + ___\nnb_isoles = (labels == ___).sum()\nprint(nb_groupes, nb_isoles)",
+    "trous": [
+      {
+        "ok": [
+          "eps"
+        ],
+        "indice": "Premier trou : le nom du réglage de distance, en trois lettres."
+      },
+      {
+        "ok": [
+          "1"
+        ],
+        "indice": "Deuxième trou : les numéros commencent à 0."
+      },
+      {
+        "ok": [
+          "-1"
+        ],
+        "indice": "Troisième trou : quel numéro portent les points isolés ?"
+      }
+    ],
+    "bravo": "C'est juste : deux routes, et quelques adresses isolées."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(eps=-1.5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + 1\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(eps=1.5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + 1\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
+        "resultats": [
+          "nb_groupes",
+          "nb_isoles"
+        ],
+        "bravo": "Réparé : une distance est toujours positive.",
+        "aides": {
+          "nb_groupes": "Vérifie eps et min_samples. Le plus grand numéro de groupe, plus 1.",
+          "nb_isoles": "Les points isolés portent le numéro -1."
+        },
+        "affiche": [
+          "nb_groupes",
+          "nb_isoles"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il annonce 1 groupe au lieu de 2.",
+      "code": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(eps=1.5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max()\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(eps=1.5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + 1\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
+        "resultats": [
+          "nb_groupes",
+          "nb_isoles"
+        ],
+        "bravo": "Réparé : avec les groupes 0 et 1, le plus grand numéro est 1, mais il y a bien 2 groupes.",
+        "aides": {
+          "nb_groupes": "Vérifie eps et min_samples. Le plus grand numéro de groupe, plus 1.",
+          "nb_isoles": "Les points isolés portent le numéro -1."
+        },
+        "affiche": [
+          "nb_groupes",
+          "nb_isoles"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Reviens aux clients de donnees/clients.csv, avec commandes et panier dans X. Utilise DBSCAN avec eps=5 et min_samples=5. Range le nombre de groupes dans nb_groupes et le nombre de clients isolés dans nb_isoles, puis affiche les deux.",
+    "indices": [
+      "DBSCAN(eps=5, min_samples=5), puis model.fit(X)",
+      "Le plus grand numéro, plus 1, donne le nombre de groupes.",
+      "(model.labels_ == -1).sum() compte les points isolés."
+    ],
+    "exercice": {
+      "groupes": true,
+      "solution": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = DBSCAN(eps=5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + 1\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
+      "resultats": [
+        "nb_groupes",
+        "nb_isoles"
+      ],
+      "bravo": "C'est juste : trois groupes, et les clients exceptionnels restent à part au lieu de tirer un centre vers eux.",
+      "aides": {
+        "nb_groupes": "Vérifie eps et min_samples. Le plus grand numéro de groupe, plus 1.",
+        "nb_isoles": "Les points isolés portent le numéro -1."
+      },
+      "affiche": [
+        "nb_groupes",
+        "nb_isoles"
+      ]
+    }
+  }
+}

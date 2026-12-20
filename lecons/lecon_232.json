@@ -1,0 +1,393 @@
+{
+  "id": 232,
+  "module": "Machine learning",
+  "etape": 3,
+  "numero": 2,
+  "titre": "Pourquoi cette livraison est-elle jugée risquée ?",
+  "intro": "L'importance parle du modèle en général. SHAP explique une seule prédiction, information par information.",
+  "deja": "Mesurer l'importance globale de chaque colonne.",
+  "nouveau": "Lire une explication SHAP : un point de départ, puis des poussées vers le haut ou vers le bas.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nn = 5\nune = valeurs[n]\nproba = model.predict_proba(X_test)[n, 1]\ncause = X.columns[abs(une.values).argmax()]\nprint(proba, cause)",
+  "curseurs": [
+    {
+      "nom": "livraison",
+      "avant": "n = ",
+      "min": 0,
+      "max": 119,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 15,
+      "aide": "Numéro de la livraison à expliquer"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "6": {
+      "fr": "Lit 400 livraisons, avec cinq informations chacune.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Garde toutes les colonnes, sauf la réponse.",
+      "morceaux": [
+        [
+          "drop(columns=\"retard\")",
+          "enlève la colonne retard"
+        ],
+        [
+          "il reste",
+          "distance, trafic, pluie, poids et heure"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Choisit la réponse : en retard ou non.",
+      "morceaux": [
+        [
+          "y",
+          "1 pour un retard, 0 sinon"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "9": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "10": {
+      "fr": "Crée un modèle XGBoost vide.",
+      "morceaux": [
+        [
+          "les réglages",
+          "ceux de l'étape 2 : nombre d'arbres, taux, profondeur"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Entraîne le modèle sur cinq informations à la fois.",
+      "morceaux": [
+        [
+          "à savoir",
+          "avec cinq colonnes, on ne peut plus dessiner la frontière. Il faut donc d'autres outils pour comprendre le modèle"
+        ]
+      ],
+      "sans": "le modèle reste vide, et SHAP plante."
+    },
+    "3": {
+      "fr": "Charge SHAP.",
+      "morceaux": [
+        [
+          "shap",
+          "une bibliothèque qui explique les prédictions"
+        ]
+      ],
+      "sans": "shap n'existe pas, et la ligne 12 plante."
+    },
+    "4": {
+      "fr": "Charge XGBoost.",
+      "morceaux": [
+        [
+          "XGBClassifier",
+          "le modèle à expliquer"
+        ]
+      ],
+      "sans": "Python ne connaît pas XGBClassifier."
+    },
+    "12": {
+      "fr": "Prépare l'explication du modèle.",
+      "morceaux": [
+        [
+          "TreeExplainer",
+          "la version rapide, faite pour les arbres"
+        ]
+      ],
+      "sans": "explainer n'existe pas, et la ligne suivante plante."
+    },
+    "13": {
+      "fr": "Calcule les contributions pour toutes les livraisons de test.",
+      "morceaux": [
+        [
+          "un point",
+          "une livraison"
+        ],
+        [
+          "à droite",
+          "l'information pousse vers le retard ; à gauche, vers l'heure"
+        ],
+        [
+          "la couleur",
+          "vive : valeur élevée ; sombre : valeur faible"
+        ]
+      ],
+      "sans": "valeurs n'existe pas, et la suite plante."
+    },
+    "14": {
+      "fr": "Choisit la livraison à expliquer.",
+      "morceaux": [
+        [
+          "5",
+          "la sixième, puisqu'on compte à partir de zéro"
+        ],
+        [
+          "le curseur",
+          "change ce numéro"
+        ]
+      ],
+      "sans": "n n'existe pas, et la ligne suivante plante."
+    },
+    "15": {
+      "fr": "Garde l'explication de cette livraison.",
+      "morceaux": [
+        [
+          "départ",
+          "la réponse moyenne du modèle, avant de connaître la livraison"
+        ],
+        [
+          "chaque barre",
+          "ce qu'une information ajoute ou enlève"
+        ],
+        [
+          "arrivée",
+          "le total, que l'on convertit en probabilité"
+        ]
+      ],
+      "sans": "une n'existe pas, et la recherche de la cause plante."
+    },
+    "16": {
+      "fr": "Demande la probabilité de retard de cette livraison.",
+      "morceaux": [
+        [
+          "[n, 1]",
+          "la ligne n, et la colonne 1 : le retard"
+        ],
+        [
+          "à vérifier",
+          "c'est la probabilité écrite sous le dessin"
+        ]
+      ],
+      "sans": "proba n'existe pas, et print plante."
+    },
+    "17": {
+      "fr": "Trouve l'information qui pèse le plus.",
+      "morceaux": [
+        [
+          "abs( )",
+          "enlève le signe : une forte poussée vers le bas compte aussi"
+        ],
+        [
+          "argmax()",
+          "la position de la plus grande valeur"
+        ],
+        [
+          "X.columns[…]",
+          "le nom à cette position"
+        ]
+      ],
+      "sans": "cause n'existe pas, et print plante."
+    },
+    "18": {
+      "fr": "Affiche la probabilité et la cause principale.",
+      "morceaux": [
+        [
+          "print(a, b)",
+          "deux valeurs, séparées par un espace"
+        ]
+      ],
+      "sans": "tout est calculé, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Pour une livraison, SHAP donne : trafic +1.1, pluie +0.7, distance −0.4.",
+      "ligne": "une.values",
+      "question": "Que signifie le +1.1 ?",
+      "choix": [
+        [
+          "Le trafic a augmenté de 1.1",
+          "Non : ce n'est pas la valeur du trafic, c'est son effet sur la réponse."
+        ],
+        [
+          "Le trafic pousse la réponse vers le retard",
+          "Oui : une valeur positive pousse vers la classe 1, ici le retard."
+        ],
+        [
+          "Le trafic est bon pour le modèle",
+          "Non : SHAP ne dit pas bon ou mauvais, il dit dans quel sens ça pousse."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Départ : 0.1. Contributions : +1.1, +0.7 et −0.4.",
+      "ligne": "une.base_values + une.values.sum()",
+      "question": "Où arrive-t-on ?",
+      "choix": [
+        [
+          "1.5",
+          "Oui : 0.1 + 1.1 + 0.7 − 0.4. SHAP explique toute la différence, rien ne manque."
+        ],
+        [
+          "2.3",
+          "Non : −0.4 se soustrait."
+        ],
+        [
+          "1.4",
+          "Presque : tu as oublié le point de départ, 0.1."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Pour XGBoost, l'arrivée vaut 1.5.",
+      "ligne": "model.predict_proba(…)",
+      "question": "Est-ce une probabilité ?",
+      "choix": [
+        [
+          "Oui, 150 %",
+          "Impossible : une probabilité reste entre 0 et 1."
+        ],
+        [
+          "Non, il faut la convertir",
+          "Oui : SHAP travaille ici en log-odds. Au-dessus de 0, le retard est plus probable que l'absence de retard ; 1.5 donne environ 82 %."
+        ],
+        [
+          "Non, c'est une erreur",
+          "Non : c'est une autre unité, pas une erreur."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "En général, la distance est l'information la plus importante.",
+      "ligne": "une.values",
+      "question": "Est-elle forcément la cause principale pour chaque livraison ?",
+      "choix": [
+        [
+          "Oui",
+          "Non : une livraison courte sous la pluie peut être expliquée par la pluie."
+        ],
+        [
+          "Non",
+          "Oui : le général et le particulier sont deux questions différentes. C'est tout l'intérêt de SHAP."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On explique la livraison numéro 3.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.___(model)\nvaleurs = explainer(___)\nune = valeurs[3]\ncause = X.columns[abs(une.values).___()]\nprint(cause)",
+    "trous": [
+      {
+        "ok": [
+          "TreeExplainer"
+        ],
+        "indice": "Premier trou : l'outil de SHAP pour les arbres, « Tree » puis « Explainer »."
+      },
+      {
+        "ok": [
+          "X_test"
+        ],
+        "indice": "Deuxième trou : on explique les livraisons de test."
+      },
+      {
+        "ok": [
+          "argmax"
+        ],
+        "indice": "Troisième trou : quel mot donne la position de la plus grande valeur ?"
+      }
+    ],
+    "bravo": "C'est juste. Regarde les poussées de cette livraison en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[5]\ncause = X.columns[abs(une.values).argmax()]\nprint(cause)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[5]\ncause = X.columns[abs(une.values).argmax()]\nprint(cause)",
+        "resultats": [
+          "cause"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : SHAP explique un modèle déjà entraîné. Un modèle vide n'a rien à expliquer.",
+        "aides": {
+          "cause": "Vérifie les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0."
+        }
+      }
+    },
+    {
+      "consigne": "On veut vérifier le total de la livraison 5, mais il est faux : il manque quelque chose au calcul.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[5]\ntotal = une.values.sum()\nprint(total)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[5]\ntotal = une.base_values + une.values.sum()\nprint(total)",
+        "resultats": [
+          "total"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : sans le point de départ, l'addition ne retombe pas sur la réponse du modèle.",
+        "aides": {
+          "total": "Une explication SHAP part toujours de une.base_values."
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/risques.csv, prédis retard avec toutes les autres colonnes et XGBoost : 60 arbres, un taux de 0.1, une profondeur de 3 et random_state=0. Sépare avec test_size=0.3 et random_state=1. Explique avec SHAP la livraison de test numéro 3, range dans cause l'information qui pèse le plus, en valeur absolue, puis affiche-la.",
+    "indices": [
+      "explainer = shap.TreeExplainer(model), puis valeurs = explainer(X_test)",
+      "La livraison numéro 3 : valeurs[3]",
+      "abs(une.values).argmax() donne une position ; X.columns la transforme en nom."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[3]\ncause = X.columns[abs(une.values).argmax()]\nprint(cause)",
+      "resultats": [
+        "cause"
+      ],
+      "split": "test_size=0.3 et random_state=1",
+      "bravo": "C'est juste : tu peux maintenant dire à quelqu'un pourquoi le modèle a répondu ça.",
+      "aides": {
+        "cause": "Vérifie le numéro de la livraison, abs, et les réglages du modèle."
+      }
+    }
+  }
+}

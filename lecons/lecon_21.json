@@ -1,0 +1,353 @@
+{
+  "id": 21,
+  "module": "Machine learning",
+  "numero": 2,
+  "titre": "Combien de temps prendra la livraison ?",
+  "intro": "Tu prédis la durée d'une livraison à partir de sa distance, avec scikit-learn.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nerreur = mean_absolute_error(y_test, y_pred)\nprint(erreur)",
+  "curseurs": [
+    {
+      "nom": "test_size",
+      "min": 0.1,
+      "max": 0.5,
+      "pas": 0.1,
+      "decimales": 1,
+      "ligne": 9,
+      "aide": "Part des livraisons gardées pour le test"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "import pandas",
+          "charge la bibliothèque"
+        ],
+        [
+          "as pd",
+          "lui donne un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "from … import …",
+          "prend un seul outil dans une grande bibliothèque"
+        ],
+        [
+          "sklearn",
+          "le nom de scikit-learn dans le code"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge le modèle linéaire.",
+      "morceaux": [
+        [
+          "LinearRegression",
+          "le modèle qui trace une droite"
+        ]
+      ],
+      "sans": "Python ne connaît pas LinearRegression."
+    },
+    "4": {
+      "fr": "Charge l'outil qui mesure l'erreur.",
+      "morceaux": [
+        [
+          "mean_absolute_error",
+          "l'erreur absolue moyenne, souvent notée MAE"
+        ]
+      ],
+      "sans": "tu ne peux plus mesurer la qualité du modèle."
+    },
+    "6": {
+      "fr": "Lit le fichier des 40 livraisons.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ],
+        [
+          "df",
+          "le nom du tableau, pour « DataFrame »"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée."
+    },
+    "7": {
+      "fr": "Choisit ce que le modèle a le droit de regarder : la distance.",
+      "morceaux": [
+        [
+          "X",
+          "les informations de départ"
+        ],
+        [
+          "[[ ]]",
+          "deux crochets : on garde un tableau, même avec une seule colonne"
+        ]
+      ],
+      "sans": "le modèle n'a rien pour faire sa prédiction."
+    },
+    "8": {
+      "fr": "Choisit ce que le modèle doit deviner : la durée.",
+      "morceaux": [
+        [
+          "y",
+          "la réponse à prédire"
+        ],
+        [
+          "[ ]",
+          "un seul crochet : une simple colonne"
+        ]
+      ],
+      "sans": "le modèle ne sait pas quoi apprendre."
+    },
+    "9": {
+      "fr": "Cache une partie des livraisons pour le test.",
+      "morceaux": [
+        [
+          "test_size",
+          "la part mise de côté : 0.3 veut dire 30 %"
+        ],
+        [
+          "random_state=0",
+          "garde le même tirage au sort à chaque exécution"
+        ],
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des livraisons jamais vues"
+        ]
+      ],
+      "sans": "tu testes le modèle sur ce qu'il a déjà vu, et il paraît meilleur qu'il n'est."
+    },
+    "10": {
+      "fr": "Crée un modèle vide.",
+      "morceaux": [
+        [
+          "LinearRegression()",
+          "une droite, sans pente ni départ pour l'instant"
+        ],
+        [
+          "( )",
+          "les parenthèses créent le modèle"
+        ]
+      ],
+      "sans": "il n'y a rien à entraîner."
+    },
+    "11": {
+      "fr": "Trouve la droite la plus proche des points d'entraînement.",
+      "morceaux": [
+        [
+          "fit",
+          "« ajuste-toi à ces données »"
+        ],
+        [
+          "X_train, y_train",
+          "les distances et leurs vraies durées"
+        ],
+        [
+          "à savoir",
+          "la droite est trouvée en un seul calcul ; le mouvement est là pour t'aider à voir"
+        ]
+      ],
+      "sans": "le modèle reste vide, et predict plante."
+    },
+    "12": {
+      "fr": "Prédit la durée des livraisons cachées.",
+      "morceaux": [
+        [
+          "predict",
+          "lit la durée sur la droite, pour chaque distance"
+        ],
+        [
+          "X_test",
+          "des distances que le modèle n'a jamais vues"
+        ]
+      ],
+      "sans": "tu n'as rien à comparer aux vraies durées."
+    },
+    "13": {
+      "fr": "Mesure l'erreur moyenne, en minutes.",
+      "morceaux": [
+        [
+          "y_test",
+          "les vraies durées"
+        ],
+        [
+          "y_pred",
+          "les durées prédites"
+        ],
+        [
+          "les traits",
+          "un écart par livraison de test ; l'erreur est leur moyenne"
+        ]
+      ],
+      "sans": "tu as un modèle, mais tu ne sais pas s'il est bon."
+    },
+    "14": {
+      "fr": "Affiche l'erreur à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre ce qu'on met entre les parenthèses"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Tu veux prédire la durée d'une livraison à partir de sa distance.",
+      "ligne": "X = df[[___]]",
+      "question": "Quelle colonne va dans X ?",
+      "choix": [
+        [
+          "\"duree\"",
+          "Non : la durée, c'est la réponse à deviner. Elle va dans y."
+        ],
+        [
+          "\"distance\"",
+          "Oui : X contient ce que tu connais avant la livraison."
+        ],
+        [
+          "\"ville\"",
+          "Non : la ville pourrait servir plus tard, mais ici on part seulement de la distance."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Le fichier contient 40 livraisons.",
+      "ligne": "train_test_split(X, y, test_size=0.3, random_state=0)",
+      "question": "Combien de livraisons sont gardées pour le test ?",
+      "choix": [
+        [
+          "12",
+          "Oui : 30 % de 40, donc 12. Les 28 autres servent à apprendre."
+        ],
+        [
+          "28",
+          "Non : 28, c'est le nombre de livraisons pour apprendre."
+        ],
+        [
+          "30",
+          "Non : 0.3 est une proportion, pas un nombre de livraisons."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La ligne model = LinearRegression() vient de s'exécuter.",
+      "ligne": "model = LinearRegression()",
+      "question": "Que sait le modèle à ce moment-là ?",
+      "choix": [
+        [
+          "Il connaît déjà la droite",
+          "Pas encore : il n'a vu aucune donnée. C'est fit qui trouve la droite."
+        ],
+        [
+          "Il a lu le fichier",
+          "Non : il ne reçoit des données qu'au moment de fit."
+        ],
+        [
+          "Rien du tout",
+          "Oui : il est vide jusqu'à fit."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "Le modèle a appris. Tu veux savoir s'il est fiable.",
+      "ligne": "y_pred = model.predict(___)",
+      "question": "Que faut-il lui donner ?",
+      "choix": [
+        [
+          "X_train",
+          "Non : il a déjà vu ces livraisons. C'est comme donner un examen avec les réponses."
+        ],
+        [
+          "X_test",
+          "Oui : des livraisons jamais vues, pour un test honnête."
+        ],
+        [
+          "y_test",
+          "Non : ce sont les vraies réponses. Il doit prédire à partir des distances."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Remplis ce qui manque pour apprendre, prédire, puis mesurer.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.___(X_train, y_train)\ny_pred = model.predict(___)\nerreur = mean_absolute_error(___, y_pred)\nprint(erreur)",
+    "trous": [
+      {
+        "ok": [
+          "fit"
+        ],
+        "indice": "Premier trou : quel mot dit au modèle d'apprendre ?"
+      },
+      {
+        "ok": [
+          "X_test"
+        ],
+        "indice": "Deuxième trou : on teste sur des distances que le modèle n'a jamais vues."
+      },
+      {
+        "ok": [
+          "y_test"
+        ],
+        "indice": "Troisième trou : on compare les prédictions aux vraies durées du test."
+      }
+    ],
+    "bravo": "C'est juste. Regarde ton modèle apprendre en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[\"distance\"]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nerreur = mean_absolute_error(y_test, y_pred)\nprint(erreur)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nerreur = mean_absolute_error(y_test, y_pred)\nprint(erreur)",
+        "colonne": "distance",
+        "cible": "duree",
+        "bravo": "Réparé : avec deux crochets, X reste un tableau, et c'est ce que le modèle attend."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais le modèle triche. Trouve où.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X, y)\ny_pred = model.predict(X_test)\nerreur = mean_absolute_error(y_test, y_pred)\nprint(erreur)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nerreur = mean_absolute_error(y_test, y_pred)\nprint(erreur)",
+        "colonne": "distance",
+        "cible": "duree",
+        "bravo": "Réparé : le modèle apprend seulement sur l'entraînement, donc l'erreur de test veut dire quelque chose."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Cette fois, prédis le carburant consommé (colonne carburant) à partir de la distance. Le fichier est donnees/livraisons.csv. Utilise test_size=0.3 et random_state=0, range l'erreur absolue moyenne dans erreur, puis affiche-la.",
+    "indices": [
+      "Commence par les quatre imports : pandas, train_test_split, LinearRegression et mean_absolute_error.",
+      "Lis le fichier, puis crée X avec deux crochets et y avec un seul.",
+      "Ensuite, l'ordre est toujours le même : séparer, créer le modèle, fit, predict, mesurer."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"carburant\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nerreur = mean_absolute_error(y_test, y_pred)\nprint(erreur)",
+      "colonne": "distance",
+      "cible": "carburant",
+      "bravo": "C'est juste : tu as écrit un modèle complet, de la lecture du fichier jusqu'à l'erreur."
+    }
+  },
+  "deja": "Séparer les données en entraînement et en test.",
+  "nouveau": "Entraîner un modèle, prédire un nombre, puis mesurer l'erreur.",
+  "etape": 1
+}

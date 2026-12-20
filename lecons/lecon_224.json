@@ -1,0 +1,316 @@
+{
+  "id": 224,
+  "module": "Machine learning",
+  "etape": 2,
+  "numero": 4,
+  "titre": "Comment trouver les bons réglages ?",
+  "intro": "Au lieu de bouger les curseurs à la main, on laisse l'ordinateur essayer toutes les combinaisons.",
+  "deja": "Les réglages de XGBoost et la validation croisée.",
+  "nouveau": "Chercher les meilleurs hyperparamètres sans toucher aux données de test.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\ngrille = {\"max_depth\": [1, 3, 6], \"learning_rate\": [0.01, 0.1, 1.0]}\nrecherche = GridSearchCV(XGBClassifier(n_estimators=50, random_state=0), grille, cv=5)\nrecherche.fit(X_train, y_train)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.best_params_, score_test)",
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge la séparation et la recherche de réglages.",
+      "morceaux": [
+        [
+          "GridSearchCV",
+          "grid search : « recherche sur une grille » ; CV : validation croisée"
+        ]
+      ],
+      "sans": "Python ne connaît pas ces outils."
+    },
+    "3": {
+      "fr": "Charge XGBoost.",
+      "morceaux": [
+        [
+          "XGBClassifier",
+          "le modèle à régler"
+        ]
+      ],
+      "sans": "Python ne connaît pas XGBClassifier."
+    },
+    "5": {
+      "fr": "Lit les relevés de 210 camions.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Choisit la température et la vibration du moteur.",
+      "morceaux": [
+        [
+          "X",
+          "deux mesures, donc deux axes"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "7": {
+      "fr": "Choisit la réponse : en panne ou non.",
+      "morceaux": [
+        [
+          "y",
+          "1 pour une panne, 0 sinon"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "9": {
+      "fr": "Liste les valeurs à essayer pour chaque réglage.",
+      "morceaux": [
+        [
+          "un dictionnaire",
+          "la clé est le nom du réglage, la valeur est la liste à essayer"
+        ],
+        [
+          "3 × 3",
+          "neuf combinaisons en tout"
+        ]
+      ],
+      "sans": "grille n'existe pas, et la ligne suivante plante."
+    },
+    "10": {
+      "fr": "Prépare la recherche.",
+      "morceaux": [
+        [
+          "le modèle",
+          "XGBoost, avec les réglages qu'on ne cherche pas"
+        ],
+        [
+          "cv=5",
+          "chaque combinaison est testée 5 fois, sur des parts différentes de l'entraînement"
+        ]
+      ],
+      "sans": "recherche n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Essaie tout, puis garde le meilleur.",
+      "morceaux": [
+        [
+          "9 × 5",
+          "45 entraînements, plus un dernier avec les meilleurs réglages"
+        ],
+        [
+          "le tableau",
+          "la note moyenne de chaque combinaison ; la meilleure est entourée"
+        ],
+        [
+          "important",
+          "les données de test ne servent pas au choix"
+        ]
+      ],
+      "sans": "la recherche est vide, et la ligne suivante plante."
+    },
+    "12": {
+      "fr": "Note le meilleur modèle sur le test.",
+      "morceaux": [
+        [
+          "score_test",
+          "une seule fois, à la fin"
+        ]
+      ],
+      "sans": "score_test n'existe pas, et print plante."
+    },
+    "13": {
+      "fr": "Affiche les réglages choisis et la note.",
+      "morceaux": [
+        [
+          "best_params_",
+          "les meilleurs réglages ; le tiret bas final veut dire « appris pendant fit »"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La grille contient 4 profondeurs et 3 taux d'apprentissage, avec cv=5.",
+      "ligne": "GridSearchCV(modele, grille, cv=5)",
+      "question": "Combien d'entraînements pour comparer les réglages ?",
+      "choix": [
+        [
+          "7",
+          "Non : on essaie toutes les paires, donc on multiplie."
+        ],
+        [
+          "12",
+          "Presque : 12 combinaisons, mais chacune est testée 5 fois."
+        ],
+        [
+          "60",
+          "Oui : 4 × 3 × 5. Ça grandit très vite."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "Tu essaies 50 réglages et tu gardes celui qui a la meilleure note sur le test.",
+      "ligne": "model.score(X_test, y_test)",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Aucun",
+          "Si : à force d'essayer, tu choisis le réglage qui tombe bien sur ce test précis."
+        ],
+        [
+          "La note du test devient trop optimiste",
+          "Oui : le test a servi à choisir, il n'est plus « jamais vu ». D'où la validation croisée sur l'entraînement."
+        ],
+        [
+          "C'est trop lent",
+          "Ce n'est pas le vrai problème."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Le meilleur réglage trouvé est max_depth=6, la plus grande valeur de ta grille.",
+      "ligne": "recherche.best_params_",
+      "question": "Que fais-tu ensuite ?",
+      "choix": [
+        [
+          "J'essaie aussi des valeurs plus grandes",
+          "Oui : le meilleur est peut-être en dehors de ta grille."
+        ],
+        [
+          "Je m'arrête, c'est le meilleur",
+          "Pas sûr : c'est seulement le meilleur parmi ceux que tu as essayés."
+        ],
+        [
+          "Je supprime ce réglage",
+          "Non : il a l'air important."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Deux réglages ont presque la même note : 0.83 et 0.82.",
+      "ligne": "cv_results_",
+      "question": "Lequel choisir ?",
+      "choix": [
+        [
+          "Toujours le premier",
+          "Pas forcément : un écart si petit peut venir du hasard."
+        ],
+        [
+          "Le plus simple des deux",
+          "Oui, en général : à note presque égale, un modèle plus simple est plus stable."
+        ],
+        [
+          "Le plus lent",
+          "Non : la lenteur n'est pas une qualité."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la recherche de réglages.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\ngrille = {___: [1, 3, 6], \"learning_rate\": [0.01, 0.1, 1.0]}\nrecherche = ___(XGBClassifier(n_estimators=50, random_state=0), grille, cv=5)\nrecherche.fit(X_train, y_train)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.___, score_test)",
+    "trous": [
+      {
+        "ok": [
+          "\"max_depth\"",
+          "'max_depth'"
+        ],
+        "indice": "Premier trou : le nom du réglage de profondeur, entre guillemets."
+      },
+      {
+        "ok": [
+          "GridSearchCV"
+        ],
+        "indice": "Deuxième trou : l'outil importé à la ligne 2."
+      },
+      {
+        "ok": [
+          "best_params_"
+        ],
+        "indice": "Troisième trou : les meilleurs réglages. N'oublie pas le tiret bas à la fin."
+      }
+    ],
+    "bravo": "C'est juste. Regarde le tableau des neuf combinaisons en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\ngrille = {\"profondeur\": [1, 3, 6], \"min_samples_leaf\": [1, 5, 20]}\nrecherche = GridSearchCV(DecisionTreeClassifier(random_state=0), grille, cv=5)\nrecherche.fit(X_train, y_train)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.best_params_, score_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\ngrille = {\"max_depth\": [1, 3, 6], \"min_samples_leaf\": [1, 5, 20]}\nrecherche = GridSearchCV(DecisionTreeClassifier(random_state=0), grille, cv=5)\nrecherche.fit(X_train, y_train)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.best_params_, score_test)",
+        "resultats": [
+          "score_test"
+        ],
+        "split": "test_size=0.3 et random_state=2",
+        "bravo": "Réparé : les clés de la grille doivent être les vrais noms des réglages du modèle.",
+        "aides": {
+          "score_test": "Vérifie les valeurs de la grille, cv=5 et random_state=0."
+        }
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais la recherche triche. Trouve où.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\ngrille = {\"max_depth\": [1, 3, 6], \"learning_rate\": [0.01, 0.1, 1.0]}\nrecherche = GridSearchCV(XGBClassifier(n_estimators=50, random_state=0), grille, cv=5)\nrecherche.fit(X, y)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.best_params_, score_test)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\ngrille = {\"max_depth\": [1, 3, 6], \"learning_rate\": [0.01, 0.1, 1.0]}\nrecherche = GridSearchCV(XGBClassifier(n_estimators=50, random_state=0), grille, cv=5)\nrecherche.fit(X_train, y_train)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.best_params_, score_test)",
+        "resultats": [
+          "score_test"
+        ],
+        "split": "test_size=0.3 et random_state=2",
+        "bravo": "Réparé : les réglages sont choisis sans jamais regarder le test.",
+        "aides": {
+          "score_test": "Vérifie les valeurs de la grille, cv=5 et random_state=0."
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Cherche les meilleurs réglages d'un arbre de décision sur donnees/pannes.csv (panne, à partir de temperature et vibration). Sépare avec test_size=0.3 et random_state=3. Essaie max_depth parmi 2, 4, 8 et min_samples_leaf parmi 1, 5, 20, avec cv=5 et random_state=0 dans l'arbre. Range la note de test dans score_test, puis affiche-la.",
+    "indices": [
+      "min_samples_leaf, c'est le nombre minimum de camions dans une zone.",
+      "grille = {\"max_depth\": [2, 4, 8], \"min_samples_leaf\": [1, 5, 20]}",
+      "GridSearchCV(DecisionTreeClassifier(random_state=0), grille, cv=5)"
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, GridSearchCV\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=3)\ngrille = {\"max_depth\": [2, 4, 8], \"min_samples_leaf\": [1, 5, 20]}\nrecherche = GridSearchCV(DecisionTreeClassifier(random_state=0), grille, cv=5)\nrecherche.fit(X_train, y_train)\nscore_test = recherche.score(X_test, y_test)\nprint(recherche.best_params_, score_test)",
+      "resultats": [
+        "score_test"
+      ],
+      "split": "test_size=0.3 et random_state=3",
+      "bravo": "C'est juste : tu as laissé la validation croisée choisir, et le test n'a servi qu'une fois.",
+      "aides": {
+        "score_test": "Vérifie les valeurs de la grille, cv=5 et random_state=0."
+      }
+    }
+  }
+}

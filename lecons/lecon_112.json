@@ -1,0 +1,328 @@
+{
+  "id": 112,
+  "module": "Fondements Python pour la data",
+  "etape": 3,
+  "numero": 2,
+  "titre": "Comment ouvrir un fichier de données ?",
+  "intro": "Un fichier CSV est un tableau enregistré en texte. Pandas le lit en une ligne. Ensuite, le premier réflexe est toujours le même : regarder ce qu'il contient.",
+  "deja": "Les listes et les tableaux NumPy.",
+  "nouveau": "Lire un fichier CSV, voir ses premières lignes, et connaître sa taille et ses colonnes.",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nprint(commandes.head(3))\ntaille = commandes.shape\ncolonnes = list(commandes.columns)\nprint(taille, colonnes)",
+  "explications": {
+    "1": {
+      "fr": "Charge Pandas, la bibliothèque des tableaux de données.",
+      "morceaux": [
+        [
+          "as pd",
+          "son surnom habituel"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Lit le fichier et le range dans un tableau.",
+      "morceaux": [
+        [
+          "read_csv",
+          "« lis ce CSV »"
+        ],
+        [
+          "\"donnees/commandes.csv\"",
+          "le dossier, puis le nom du fichier, entre guillemets"
+        ],
+        [
+          "commandes",
+          "le tableau ; Pandas l'appelle un DataFrame"
+        ]
+      ],
+      "sans": "commandes n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Affiche les trois premières lignes.",
+      "morceaux": [
+        [
+          "head",
+          "« tête » : le début du tableau"
+        ],
+        [
+          "3",
+          "combien de lignes ; sans nombre, il en montre cinq"
+        ],
+        [
+          "0, 1, 2 à gauche",
+          "le numéro des lignes, appelé index"
+        ]
+      ],
+      "sans": "tu travailles sans avoir regardé tes données : c'est comme ça qu'on rate un problème."
+    },
+    "5": {
+      "fr": "Demande la taille du tableau.",
+      "morceaux": [
+        [
+          "shape",
+          "« forme » : d'abord les lignes, ensuite les colonnes"
+        ],
+        [
+          "pas de parenthèses",
+          "on lit une information, on ne lance pas une action"
+        ]
+      ],
+      "sans": "taille n'existe pas, et le dernier print plante."
+    },
+    "6": {
+      "fr": "Récupère le nom des colonnes.",
+      "morceaux": [
+        [
+          "commandes.columns",
+          "les noms, dans l'ordre"
+        ],
+        [
+          "list( )",
+          "en fait une liste simple à lire"
+        ]
+      ],
+      "sans": "colonnes n'existe pas, et le dernier print plante."
+    },
+    "7": {
+      "fr": "Affiche la taille et les colonnes.",
+      "morceaux": [
+        [
+          "(8, 4)",
+          "8 lignes et 4 colonnes"
+        ]
+      ],
+      "sans": "tout est calculé, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un tableau affiche shape = (200, 6).",
+      "ligne": "(200, 6)",
+      "question": "Que sais-tu ?",
+      "choix": [
+        [
+          "200 lignes et 6 colonnes",
+          "Oui : toujours les lignes d'abord."
+        ],
+        [
+          "200 colonnes et 6 lignes",
+          "Non : c'est l'inverse."
+        ],
+        [
+          "1200 lignes",
+          "Non : 1200, c'est le nombre de cases."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le fichier contient 8 lignes de données.",
+      "ligne": "commandes.head()",
+      "question": "Combien de lignes vois-tu ?",
+      "choix": [
+        [
+          "1",
+          "Non : head montre plusieurs lignes."
+        ],
+        [
+          "5",
+          "Oui : c'est le nombre par défaut. Le tableau, lui, garde ses 8 lignes."
+        ],
+        [
+          "8",
+          "Non : pour tout voir, il faut afficher commandes."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Le fichier s'appelle commandes.csv et il est dans le dossier donnees.",
+      "ligne": "pd.read_csv(\"commandes.csv\")",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Pandas cherche dans tous les dossiers",
+          "Non : il regarde seulement à l'endroit indiqué."
+        ],
+        [
+          "Une erreur FileNotFoundError",
+          "Oui : il manque le dossier. Il faut écrire donnees/commandes.csv."
+        ],
+        [
+          "Un tableau vide",
+          "Non : Python préfère s'arrêter."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "shape vaut (8, 4).",
+      "ligne": "commandes.shape[0]",
+      "question": "Que vaut cette ligne ?",
+      "choix": [
+        [
+          "8",
+          "Oui : la position 0 est la première, donc le nombre de lignes."
+        ],
+        [
+          "4",
+          "Non : 4 est à la position 1."
+        ],
+        [
+          "(8, 4)",
+          "Non : les crochets prennent une seule des deux valeurs."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On ouvre le fichier et on regarde ce qu'il contient.",
+    "code": "import pandas as ___\n\ncommandes = pd.___(\"donnees/commandes.csv\")\nprint(commandes.___(2))\nprint(commandes.___)",
+    "trous": [
+      {
+        "ok": [
+          "pd"
+        ],
+        "indice": "Premier trou : le surnom de Pandas, en deux lettres."
+      },
+      {
+        "ok": [
+          "read_csv"
+        ],
+        "indice": "Deuxième trou : « lire » en anglais, un tiret bas, puis csv."
+      },
+      {
+        "ok": [
+          "head"
+        ],
+        "indice": "Troisième trou : « tête » en anglais."
+      },
+      {
+        "ok": [
+          "shape",
+          "columns"
+        ],
+        "indice": "Quatrième trou : l'information qui donne la taille."
+      }
+    ],
+    "bravo": "C'est juste. Ces quatre lignes ouvrent presque toutes les analyses."
+  },
+  "reparer": [
+    {
+      "consigne": "Python ne trouve pas le fichier. Lis le message et corrige.",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commande.csv\")\nnombre = len(commandes)\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "nombre": 8
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "nombre": 6
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : il manquait un s. Le nom du fichier doit être exact.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas. Il annonce 4 commandes, alors qu'il y en a 8.",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nnombre = commandes.shape[1]\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "nombre": 8
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "nombre": 6
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [
+          {
+            "nom": "nombre",
+            "valeur": 4,
+            "message": "4, c'est le nombre de colonnes. Les lignes sont à l'autre position."
+          }
+        ],
+        "bravo": "Réparé : la position 0 donne les lignes, la position 1 les colonnes.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Lis le fichier donnees/commandes.csv dans un tableau appelé commandes. Range son nombre de lignes dans nombre et la liste de ses colonnes dans colonnes. Affiche nombre.",
+    "indices": [
+      "Les deux premières lignes : import pandas as pd, puis commandes = pd.read_csv(\"donnees/commandes.csv\")",
+      "nombre = commandes.shape[0], ou len(commandes)",
+      "colonnes = list(commandes.columns)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "nombre": 8,
+        "colonnes": [
+          "ville",
+          "distance",
+          "poids",
+          "retard"
+        ]
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/commandes.csv": "donnees/commandes_b.csv"
+          },
+          "attendus": {
+            "nombre": 6,
+            "colonnes": [
+              "ville",
+              "distance",
+              "poids",
+              "retard"
+            ]
+          }
+        }
+      ],
+      "affiche": [
+        "nombre"
+      ],
+      "erreurs": [
+        {
+          "nom": "nombre",
+          "valeur": 4,
+          "message": "4, c'est le nombre de colonnes. Les lignes sont à la position 0 de shape."
+        }
+      ],
+      "bravo": "C'est juste : tu sais ouvrir un fichier de données.",
+      "fichiers": [
+        "donnees/commandes.csv"
+      ]
+    }
+  }
+}

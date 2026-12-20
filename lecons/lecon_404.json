@@ -1,0 +1,252 @@
+{
+  "id": 404,
+  "module": "Ingénierie de données",
+  "etape": 1,
+  "langage": "sql",
+  "attente": "La base répond…",
+  "numero": 4,
+  "titre": "Comment découper une question difficile ?",
+  "intro": "Quels clients dépensent plus que la moyenne ? Il faut d'abord un total par client, puis la moyenne de ces totaux, puis une comparaison. WITH permet de poser ces questions l'une après l'autre, et de donner un nom à chaque réponse.",
+  "deja": "Filtrer, regrouper et joindre.",
+  "nouveau": "Nommer un résultat intermédiaire avec WITH, et utiliser une requête dans une autre.",
+  "code": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY client_id\n)\nSELECT c.nom, p.ca\nFROM par_client AS p\nJOIN clients AS c ON c.id = p.client_id\nWHERE p.ca > (SELECT AVG(ca) FROM par_client)\nORDER BY p.ca DESC",
+  "explications": {
+    "3": {
+      "fr": "Première question : on part des livraisons.",
+      "morceaux": [
+        [
+          "WITH par_client AS ( … )",
+          "donne un nom au résultat de la requête entre parenthèses"
+        ],
+        [
+          "on appelle ça",
+          "une CTE, « common table expression » : le mot revient souvent en entretien"
+        ]
+      ],
+      "sans": "la base ne sait pas où chercher."
+    },
+    "4": {
+      "fr": "Fait un total par client.",
+      "morceaux": [
+        [
+          "par_client",
+          "sera une petite table : un client, un total"
+        ]
+      ],
+      "sans": "la base refuse : il faut dire comment regrouper."
+    },
+    "2": {
+      "fr": "Le résultat s'appelle par_client.",
+      "morceaux": [
+        [
+          "ca",
+          "le nom à utiliser dans la suite"
+        ]
+      ],
+      "sans": "la parenthèse serait vide."
+    },
+    "7": {
+      "fr": "Deuxième question : on repart de par_client, comme d'une vraie table.",
+      "morceaux": [
+        [
+          "FROM par_client",
+          "elle existe seulement le temps de cette requête"
+        ]
+      ],
+      "sans": "la base ne sait pas où chercher."
+    },
+    "8": {
+      "fr": "Ajoute le nom de chaque client.",
+      "morceaux": [
+        [
+          "JOIN",
+          "marche sur un WITH comme sur une table"
+        ]
+      ],
+      "sans": "c.nom n'existe pas."
+    },
+    "9": {
+      "fr": "Garde les clients au-dessus de la moyenne.",
+      "morceaux": [
+        [
+          "(SELECT AVG(ca) …)",
+          "une sous-requête : elle donne un seul nombre, calculé à part"
+        ],
+        [
+          "AVG(ca)",
+          "la moyenne des totaux, et non celle des livraisons"
+        ]
+      ],
+      "sans": "tous les clients restent."
+    },
+    "6": {
+      "fr": "Garde le nom et le total.",
+      "morceaux": [
+        [
+          "p.ca",
+          "déjà calculé : on ne refait pas la somme"
+        ]
+      ],
+      "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
+    },
+    "10": {
+      "fr": "Range du plus gros au plus petit.",
+      "morceaux": [
+        [
+          "DESC",
+          "en descendant"
+        ]
+      ],
+      "sans": "l'ordre n'est plus garanti."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "On calcule un total par client dans WITH, puis :",
+      "ligne": "SELECT AVG(ca) FROM par_client",
+      "question": "Que mesure ce nombre ?",
+      "choix": [
+        [
+          "Le prix moyen d'une livraison",
+          "Non : ce serait AVG(prix) sur la table livraisons."
+        ],
+        [
+          "La dépense moyenne d'un client",
+          "Oui : chaque client compte une fois, quel que soit son nombre de livraisons."
+        ],
+        [
+          "Le total de l'entreprise",
+          "Non : ce serait SUM(ca)."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On cherche les chauffeurs sans livraison. Une livraison a un chauffeur NULL.",
+      "ligne": "WHERE id NOT IN (SELECT chauffeur_id FROM livraisons)",
+      "question": "Que renvoie cette requête ?",
+      "choix": [
+        [
+          "Les chauffeurs sans livraison",
+          "Non : le NULL gâche tout."
+        ],
+        [
+          "Rien du tout",
+          "Oui : avec un NULL dans la liste, la base ne peut jamais être sûre. Ajoute WHERE chauffeur_id IS NOT NULL, ou utilise NOT EXISTS."
+        ],
+        [
+          "Tous les chauffeurs",
+          "Non : c'est l'inverse."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On écrit deux WITH.",
+      "ligne": "WITH a AS ( … ), b AS ( … )\nSELECT …",
+      "question": "b peut-il utiliser a ?",
+      "choix": [
+        [
+          "Non",
+          "Si : c'est même tout l'intérêt."
+        ],
+        [
+          "Oui",
+          "Oui : chaque bloc peut lire les précédents. On construit la réponse étage par étage."
+        ],
+        [
+          "Seulement avec JOIN",
+          "Non : b peut lire a comme n'importe quelle table."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Une sous-requête renvoie trois lignes.",
+      "ligne": "WHERE prix > (SELECT prix FROM livraisons LIMIT 3)",
+      "question": "Est-ce possible ?",
+      "choix": [
+        [
+          "Oui, la base prend la plus grande",
+          "Non : rien ne le lui demande."
+        ],
+        [
+          "Non, après > il faut une seule valeur",
+          "Oui : utilise MAX, ou IN si tu veux comparer avec une liste."
+        ],
+        [
+          "Oui, la base compare trois fois",
+          "Non : il faudrait écrire ANY ou ALL."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On cherche les mois dont le chiffre d'affaires dépasse 1000 euros.",
+    "code": "___ par_mois ___ (\n    SELECT strftime(jour, '%Y-%m') AS mois, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY mois\n)\nSELECT mois, ca\nFROM ___\nWHERE ca > 1000\nORDER BY mois",
+    "trous": [
+      {
+        "ok": [
+          "WITH",
+          "with"
+        ],
+        "indice": "Premier trou : « avec » en anglais."
+      },
+      {
+        "ok": [
+          "AS",
+          "as"
+        ],
+        "indice": "Deuxième trou : le petit mot qui donne un nom."
+      },
+      {
+        "ok": [
+          "PAR_MOIS",
+          "par_mois"
+        ],
+        "indice": "Troisième trou : le nom choisi à la première ligne."
+      }
+    ],
+    "bravo": "C'est juste : WHERE suffit, car ca est devenu une colonne ordinaire."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut les chauffeurs qui n'ont fait aucune livraison : leur nom. Inès est dans ce cas, mais la requête ne renvoie rien. Une case vide se cache dans la sous-requête.",
+      "code": "SELECT nom\nFROM chauffeurs\nWHERE id NOT IN (SELECT chauffeur_id FROM livraisons)",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT nom\nFROM chauffeurs\nWHERE id NOT IN (SELECT chauffeur_id FROM livraisons WHERE chauffeur_id IS NOT NULL)",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : un seul NULL dans la liste rend NOT IN inutilisable."
+      }
+    },
+    {
+      "consigne": "On veut la dépense moyenne d'un client, dans une colonne moyenne : le total de chaque client, puis la moyenne de ces totaux. Celle-ci donne le prix moyen d'une livraison.",
+      "code": "SELECT AVG(prix) AS moyenne\nFROM livraisons",
+      "exercice": {
+        "sql": true,
+        "solution": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY client_id\n)\nSELECT AVG(ca) AS moyenne\nFROM par_client",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : on ne peut pas écrire AVG(SUM(prix)) directement. Il faut deux étages."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Trouve les chauffeurs qui roulent plus que les autres.\nCalcule d'abord le total de kilomètres de chaque chauffeur connu. Puis garde ceux qui dépassent la moyenne de ces totaux.\nAffiche nom, agence, km et ecart : ce qui dépasse la moyenne, arrondi à une décimale.\nRange du plus grand km au plus petit.",
+    "indices": [
+      "WITH par_chauffeur AS ( … ) avec chauffeur_id et SUM(distance) AS km.",
+      "La moyenne s'écrit (SELECT AVG(km) FROM par_chauffeur). Elle sert deux fois : dans WHERE et dans ecart.",
+      "N'oublie pas WHERE chauffeur_id IS NOT NULL dans le WITH, et la jointure avec chauffeurs."
+    ],
+    "exercice": {
+      "sql": true,
+      "solution": "WITH par_chauffeur AS (\n    SELECT chauffeur_id, SUM(distance) AS km\n    FROM livraisons\n    WHERE chauffeur_id IS NOT NULL\n    GROUP BY chauffeur_id\n)\nSELECT ch.nom, ch.agence, p.km, ROUND(p.km - (SELECT AVG(km) FROM par_chauffeur), 1) AS ecart\nFROM par_chauffeur AS p\nJOIN chauffeurs AS ch ON ch.id = p.chauffeur_id\nWHERE p.km > (SELECT AVG(km) FROM par_chauffeur)\nORDER BY p.km DESC, ch.nom",
+      "ordre": true,
+      "pieges": [],
+      "bravo": "C'est juste : trois questions simples au lieu d'une question impossible."
+    }
+  }
+}

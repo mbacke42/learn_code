@@ -1,0 +1,296 @@
+{
+  "id": 101,
+  "module": "Fondements Python pour la data",
+  "etape": 1,
+  "numero": 1,
+  "titre": "Comment décrire une livraison ?",
+  "intro": "Tu ranges des informations dans des variables, puis tu calcules avec.",
+  "deja": "Rien : c'est le départ.",
+  "nouveau": "Créer une variable, reconnaître un texte et un nombre, calculer et afficher.",
+  "code": "ville = \"Reims\"\ndistance = 150\nduree = 2.5\nvitesse = distance / duree\nmessage = f\"{ville} : {vitesse} km/h\"\nprint(message)",
+  "explications": {
+    "1": {
+      "fr": "Range le texte Reims sous le nom ville.",
+      "morceaux": [
+        [
+          "ville",
+          "le nom que tu choisis"
+        ],
+        [
+          "=",
+          "range ce qui est à droite dans le nom de gauche"
+        ],
+        [
+          "\" \"",
+          "les guillemets disent : ceci est du texte"
+        ]
+      ],
+      "sans": "ville n'existe pas, et la ligne 5 plante."
+    },
+    "2": {
+      "fr": "Range le nombre 150 sous le nom distance.",
+      "morceaux": [
+        [
+          "150",
+          "pas de guillemets : c'est un nombre, on peut calculer avec"
+        ]
+      ],
+      "sans": "distance n'existe pas, et le calcul plante."
+    },
+    "3": {
+      "fr": "Range un nombre à virgule.",
+      "morceaux": [
+        [
+          "2.5",
+          "en Python, la virgule s'écrit avec un point"
+        ]
+      ],
+      "sans": "duree n'existe pas, et le calcul plante."
+    },
+    "4": {
+      "fr": "Divise la distance par la durée, puis garde le résultat.",
+      "morceaux": [
+        [
+          "distance / duree",
+          "Python remplace chaque nom par sa valeur"
+        ],
+        [
+          "/",
+          "divise, et donne toujours un nombre à virgule"
+        ]
+      ],
+      "sans": "vitesse n'existe pas, et la ligne 5 plante."
+    },
+    "5": {
+      "fr": "Fabrique une phrase avec les valeurs des variables.",
+      "morceaux": [
+        [
+          "f\" \"",
+          "le f permet de glisser des variables dans le texte"
+        ],
+        [
+          "{ville}",
+          "est remplacé par la valeur de ville"
+        ]
+      ],
+      "sans": "message n'existe pas, et print plante."
+    },
+    "6": {
+      "fr": "Affiche la phrase à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre ce qu'on met entre les parenthèses"
+        ]
+      ],
+      "sans": "tout est calculé, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Deux lignes s'exécutent, l'une après l'autre : distance = 150, puis celle-ci.",
+      "ligne": "distance = 180",
+      "question": "Que vaut distance à la fin ?",
+      "choix": [
+        [
+          "150",
+          "Non : une variable garde seulement sa dernière valeur."
+        ],
+        [
+          "180",
+          "Oui : la nouvelle valeur remplace l'ancienne."
+        ],
+        [
+          "330",
+          "Non : « = » remplace, il n'additionne pas."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Regarde bien les guillemets.",
+      "ligne": "distance = \"150\"",
+      "question": "Qu'est-ce que Python range dans distance ?",
+      "choix": [
+        [
+          "Un nombre",
+          "Non : les guillemets en font un texte, même s'il ne contient que des chiffres."
+        ],
+        [
+          "Un texte",
+          "Oui : avec des guillemets, c'est toujours du texte."
+        ],
+        [
+          "Rien, il plante",
+          "Non : Python accepte. Le problème arrive plus tard, quand tu calcules avec."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Ici, on met un + entre deux textes.",
+      "ligne": "total = \"150\" + \"20\"",
+      "question": "Que vaut total ?",
+      "choix": [
+        [
+          "170",
+          "Non : ce sont des textes, pas des nombres."
+        ],
+        [
+          "\"15020\"",
+          "Oui : entre deux textes, « + » les colle bout à bout."
+        ],
+        [
+          "Python plante",
+          "Non : coller deux textes est permis. C'est justement un piège, car rien ne te prévient."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "10 se divise exactement par 2.",
+      "ligne": "moitie = 10 / 2",
+      "question": "Qu'est-ce que Python range dans moitie ?",
+      "choix": [
+        [
+          "5.0",
+          "Oui : « / » donne toujours un nombre à virgule, même quand le résultat est rond."
+        ],
+        [
+          "5",
+          "Presque : « / » donne toujours un nombre à virgule, donc 5.0."
+        ],
+        [
+          "\"10 / 2\"",
+          "Non : sans guillemets, Python fait le calcul."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On calcule le poids moyen d'un colis, puis on l'affiche dans une phrase.",
+    "code": "poids = 300\ncolis = 12\npoids_moyen = ___ / colis\nmessage = ___\"Un colis pèse {___} kg\"\nprint(message)",
+    "trous": [
+      {
+        "ok": [
+          "poids"
+        ],
+        "indice": "Premier trou : qu'est-ce qu'on divise par le nombre de colis ?"
+      },
+      {
+        "ok": [
+          "f",
+          "F"
+        ],
+        "indice": "Deuxième trou : une seule lettre, devant les guillemets, pour glisser une variable dans le texte."
+      },
+      {
+        "ok": [
+          "poids_moyen"
+        ],
+        "indice": "Troisième trou : quelle variable contient le résultat du calcul ?"
+      }
+    ],
+    "bravo": "C'est juste : un colis pèse 25.0 kg."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "ville = Reims\ndistance = 150\nprint(ville)",
+      "exercice": {
+        "entrees": {
+          "ville": "Reims",
+          "distance": 150
+        },
+        "attendus": {
+          "ville": "Reims"
+        },
+        "autres": [],
+        "affiche": [
+          "ville"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : sans guillemets, Python cherchait une variable appelée Reims."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il affiche 1212. On attend 24.",
+      "code": "retard = \"12\"\ndeux_retards = retard + retard\nprint(deux_retards)",
+      "exercice": {
+        "entrees": {
+          "retard": 12
+        },
+        "attendus": {
+          "deux_retards": 24
+        },
+        "autres": [
+          {
+            "entrees": {
+              "retard": 5
+            },
+            "attendus": {
+              "deux_retards": 10
+            }
+          }
+        ],
+        "affiche": [
+          "deux_retards"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : sans guillemets, 12 est un nombre, et « + » additionne."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Un camion va à Lille. Crée ville (le texte Lille), distance (240) et litres (60). Calcule dans consommation le nombre de litres pour 100 km : les litres divisés par la distance, fois 100. Puis affiche consommation.",
+    "indices": [
+      "Commence par trois lignes : ville, distance et litres. Seule la ville a des guillemets.",
+      "La multiplication s'écrit avec une étoile : *",
+      "La ligne du calcul commence par : consommation = litres / ..."
+    ],
+    "exercice": {
+      "entrees": {
+        "ville": "Lille",
+        "distance": 240,
+        "litres": 60
+      },
+      "attendus": {
+        "consommation": 25.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "ville": "Lyon",
+            "distance": 500,
+            "litres": 100
+          },
+          "attendus": {
+            "consommation": 20.0
+          }
+        }
+      ],
+      "affiche": [
+        "consommation"
+      ],
+      "erreurs": [
+        {
+          "nom": "consommation",
+          "valeur": 0.25,
+          "message": "0.25, c'est la consommation pour 1 km. Multiplie par 100."
+        },
+        {
+          "nom": "consommation",
+          "valeur": 400.0,
+          "message": "Tu as divisé la distance par les litres. C'est l'inverse."
+        },
+        {
+          "nom": "consommation",
+          "valeur": 4.0,
+          "message": "Tu as divisé la distance par les litres. C'est l'inverse, et il faut multiplier par 100."
+        }
+      ],
+      "bravo": "C'est juste, et ton calcul marche aussi avec un autre camion : je l'ai essayé."
+    }
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "id": 122,
+  "module": "Fondements Python pour la data",
+  "etape": 5,
+  "numero": 2,
+  "titre": "Comment réunir deux fichiers ?",
+  "intro": "Les livraisons sont dans un fichier, les agences dans un autre. Pour savoir quelle agence est en retard, il faut les réunir grâce à ce qu'ils ont en commun : la ville.",
+  "deja": "Ouvrir un fichier, compter les cases vides et regrouper.",
+  "nouveau": "Joindre deux tableaux, et vérifier ce qu'on a perdu ou ajouté.",
+  "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\ncommuns = courses.merge(villes, on=\"ville\")\nensemble = courses.merge(villes, on=\"ville\", how=\"left\")\nmanque = ensemble[\"agence\"].isna().sum()\nprint(len(communs), len(ensemble), manque)",
+  "explications": {
+    "1": {
+      "fr": "Charge Pandas.",
+      "morceaux": [
+        [
+          "as pd",
+          "son surnom habituel"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Lit les livraisons.",
+      "morceaux": [
+        [
+          "courses",
+          "5 colis, avec leur ville"
+        ]
+      ],
+      "sans": "courses n'existe pas, et la ligne 5 plante."
+    },
+    "4": {
+      "fr": "Lit les villes et leur agence.",
+      "morceaux": [
+        [
+          "villes",
+          "Metz y est, mais Paris n'y est pas"
+        ]
+      ],
+      "sans": "villes n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Réunit les lignes qui ont la même ville.",
+      "morceaux": [
+        [
+          "merge",
+          "« fusionner »"
+        ],
+        [
+          "on=\"ville\"",
+          "la colonne commune, appelée la clé"
+        ],
+        [
+          "P3 a disparu",
+          "Paris n'a pas d'agence connue : sans autre indication, la ligne est perdue"
+        ]
+      ],
+      "sans": "communs n'existe pas, et print plante."
+    },
+    "6": {
+      "fr": "Réunit, en gardant toutes les livraisons.",
+      "morceaux": [
+        [
+          "how=\"left\"",
+          "« garde tout ce qui est à gauche », donc tout courses"
+        ],
+        [
+          "NaN",
+          "Paris reste, avec une agence vide"
+        ]
+      ],
+      "sans": "ensemble n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Compte les livraisons sans agence.",
+      "morceaux": [
+        [
+          "isna().sum()",
+          "le contrôle à faire après chaque jointure"
+        ]
+      ],
+      "sans": "manque n'existe pas, et print plante."
+    },
+    "8": {
+      "fr": "Compare les tailles.",
+      "morceaux": [
+        [
+          "4, 5, 1",
+          "4 lignes communes, 5 livraisons gardées, 1 sans agence"
+        ]
+      ],
+      "sans": "tout est calculé, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "courses a 5 lignes. Une des villes n'existe pas dans villes.",
+      "ligne": "courses.merge(villes, on=\"ville\")",
+      "question": "Combien de lignes reste-t-il, si chaque ville n'apparaît qu'une fois dans villes ?",
+      "choix": [
+        [
+          "5",
+          "Non : pour les garder toutes, il faut how=\"left\"."
+        ],
+        [
+          "4",
+          "Oui : la ligne sans correspondance disparaît, sans aucun message."
+        ],
+        [
+          "9",
+          "Non : les tableaux ne sont pas empilés."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dans villes, Reims apparaît deux fois par erreur.",
+      "ligne": "courses.merge(villes, on=\"ville\", how=\"left\")",
+      "question": "Que deviennent les livraisons de Reims ?",
+      "choix": [
+        [
+          "Elles sont comptées deux fois",
+          "Oui : chaque livraison est copiée pour chaque correspondance. Tes totaux deviennent faux."
+        ],
+        [
+          "Pandas garde la première",
+          "Non : il garde toutes les correspondances."
+        ],
+        [
+          "Python plante",
+          "Non, et c'est le danger. Compare toujours len avant et après."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Un fichier écrit « Reims » et l'autre « reims ».",
+      "ligne": "merge(…, on=\"ville\")",
+      "question": "Les lignes se correspondent-elles ?",
+      "choix": [
+        [
+          "Oui, c'est la même ville",
+          "Non : pour Python, une majuscule change le texte."
+        ],
+        [
+          "Non, les textes sont différents",
+          "Oui : il faut nettoyer avant, par exemple avec .str.lower()."
+        ],
+        [
+          "Une fois sur deux",
+          "Non : la comparaison est toujours exacte."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tu veux toutes les livraisons, même sans agence connue.",
+      "ligne": "how=___",
+      "question": "Que faut-il écrire ?",
+      "choix": [
+        [
+          "\"inner\"",
+          "Non : inner garde seulement les lignes communes. C'est le choix par défaut."
+        ],
+        [
+          "\"left\"",
+          "Oui, si le tableau des livraisons est à gauche, avant .merge."
+        ],
+        [
+          "\"right\"",
+          "Non : right garderait toutes les villes, même Metz, qui n'a aucune livraison."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On ajoute le nombre de camions de chaque ville, sans perdre de livraison.",
+    "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\ncomplet = courses.___(villes, on=___, how=___)\nprint(len(complet) == len(courses))",
+    "trous": [
+      {
+        "ok": [
+          "merge"
+        ],
+        "indice": "Premier trou : « fusionner » en anglais."
+      },
+      {
+        "ok": [
+          "\"ville\"",
+          "'ville'"
+        ],
+        "indice": "Deuxième trou : la colonne présente dans les deux fichiers."
+      },
+      {
+        "ok": [
+          "\"left\"",
+          "'left'"
+        ],
+        "indice": "Troisième trou : le tableau à garder en entier est à gauche."
+      }
+    ],
+    "bravo": "C'est juste : True, aucune livraison perdue ni ajoutée. C'est le bon réflexe après une jointure."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut garder toutes les livraisons et leur ajouter l'agence. Ce code plante : regarde bien le nom de la colonne commune.",
+      "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\nensemble = courses.merge(villes, on=\"Ville\", how=\"left\")\nprint(ensemble)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "ensemble": {
+            "$tableau": {
+              "colis": [
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5"
+              ],
+              "ville": [
+                "Reims",
+                "Lille",
+                "Paris",
+                "Reims",
+                "Lyon"
+              ],
+              "retard": [
+                12,
+                0,
+                5,
+                30,
+                45
+              ],
+              "agence": [
+                "Est",
+                "Nord",
+                null,
+                "Est",
+                "Sud"
+              ],
+              "camions": [
+                3.0,
+                2.0,
+                null,
+                3.0,
+                4.0
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/courses.csv": "donnees/courses_b.csv",
+              "donnees/villes.csv": "donnees/villes_b.csv"
+            },
+            "attendus": {
+              "ensemble": {
+                "$tableau": {
+                  "colis": [
+                    "Q1",
+                    "Q2",
+                    "Q3",
+                    "Q4"
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Dijon",
+                    "Metz",
+                    "Nancy"
+                  ],
+                  "retard": [
+                    8,
+                    20,
+                    4,
+                    15
+                  ],
+                  "agence": [
+                    "Est",
+                    null,
+                    "Est",
+                    "Est"
+                  ],
+                  "camions": [
+                    1.0,
+                    null,
+                    1.0,
+                    2.0
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "P5"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : le nom de la clé doit être exact, majuscules comprises.",
+        "fichiers": [
+          "donnees/courses.csv",
+          "donnees/villes.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "Il y a 5 livraisons, mais le résultat a 7 lignes. Cherche l'erreur dans le fichier des villes, et corrige-la avant la jointure.",
+      "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes_double.csv\")\nensemble = courses.merge(villes, on=\"ville\", how=\"left\")\nnombre = len(ensemble)\nprint(nombre)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "ensemble": {
+            "$tableau": {
+              "colis": [
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5"
+              ],
+              "ville": [
+                "Reims",
+                "Lille",
+                "Paris",
+                "Reims",
+                "Lyon"
+              ],
+              "retard": [
+                12,
+                0,
+                5,
+                30,
+                45
+              ],
+              "agence": [
+                "Est",
+                "Nord",
+                null,
+                "Est",
+                "Sud"
+              ],
+              "camions": [
+                3.0,
+                2.0,
+                null,
+                3.0,
+                4.0
+              ]
+            }
+          },
+          "nombre": 5
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/courses.csv": "donnees/courses_b.csv",
+              "donnees/villes_double.csv": "donnees/villes_double_b.csv"
+            },
+            "attendus": {
+              "ensemble": {
+                "$tableau": {
+                  "colis": [
+                    "Q1",
+                    "Q2",
+                    "Q3",
+                    "Q4"
+                  ],
+                  "ville": [
+                    "Metz",
+                    "Dijon",
+                    "Metz",
+                    "Nancy"
+                  ],
+                  "retard": [
+                    8,
+                    20,
+                    4,
+                    15
+                  ],
+                  "agence": [
+                    "Est",
+                    null,
+                    "Est",
+                    "Est"
+                  ],
+                  "camions": [
+                    1.0,
+                    null,
+                    1.0,
+                    2.0
+                  ]
+                }
+              },
+              "nombre": 4
+            }
+          }
+        ],
+        "affiche": [
+          "nombre"
+        ],
+        "erreurs": [
+          {
+            "nom": "nombre",
+            "valeur": 7,
+            "message": "Les livraisons de Reims sont comptées deux fois. Quelle fonction enlève les lignes en double ?"
+          }
+        ],
+        "bravo": "Réparé : Reims était deux fois dans villes. Une clé doit être unique du côté où l'on cherche l'information.",
+        "fichiers": [
+          "donnees/courses.csv",
+          "donnees/villes_double.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Lis donnees/courses.csv dans courses et donnees/villes.csv dans villes. Réunis-les dans ensemble, en gardant toutes les livraisons. Compte les livraisons sans agence dans sans_agence. Calcule le retard moyen par agence dans par_agence. Affiche par_agence.",
+    "indices": [
+      "ensemble = courses.merge(villes, on=\"ville\", how=\"left\")",
+      "sans_agence = ensemble[\"agence\"].isna().sum()",
+      "par_agence = ensemble.groupby(\"agence\")[\"retard\"].mean()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "ensemble": {
+          "$tableau": {
+            "colis": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5"
+            ],
+            "ville": [
+              "Reims",
+              "Lille",
+              "Paris",
+              "Reims",
+              "Lyon"
+            ],
+            "retard": [
+              12,
+              0,
+              5,
+              30,
+              45
+            ],
+            "agence": [
+              "Est",
+              "Nord",
+              null,
+              "Est",
+              "Sud"
+            ],
+            "camions": [
+              3.0,
+              2.0,
+              null,
+              3.0,
+              4.0
+            ]
+          }
+        },
+        "sans_agence": 1,
+        "par_agence": {
+          "Est": 21.0,
+          "Nord": 0.0,
+          "Sud": 45.0
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/courses.csv": "donnees/courses_b.csv",
+            "donnees/villes.csv": "donnees/villes_b.csv"
+          },
+          "attendus": {
+            "ensemble": {
+              "$tableau": {
+                "colis": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4"
+                ],
+                "ville": [
+                  "Metz",
+                  "Dijon",
+                  "Metz",
+                  "Nancy"
+                ],
+                "retard": [
+                  8,
+                  20,
+                  4,
+                  15
+                ],
+                "agence": [
+                  "Est",
+                  null,
+                  "Est",
+                  "Est"
+                ],
+                "camions": [
+                  1.0,
+                  null,
+                  1.0,
+                  2.0
+                ]
+              }
+            },
+            "sans_agence": 1,
+            "par_agence": {
+              "Est": 9.0
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "par_agence"
+      ],
+      "erreurs": [
+        {
+          "nom": "sans_agence",
+          "valeur": 0,
+          "message": "0 : les livraisons sans agence ont disparu. Il manque how=\"left\"."
+        }
+      ],
+      "bravo": "C'est juste : deux fichiers réunis, et tu sais ce qui manque.",
+      "fichiers": [
+        "donnees/courses.csv",
+        "donnees/villes.csv"
+      ]
+    }
+  }
+}

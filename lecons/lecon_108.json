@@ -1,0 +1,289 @@
+{
+  "id": 108,
+  "module": "Fondements Python pour la data",
+  "etape": 2,
+  "numero": 3,
+  "titre": "Comment réutiliser mon calcul ?",
+  "intro": "Tu calcules la moyenne pour Reims, puis pour Lille, puis pour Lyon. Une fonction s'écrit une fois et sert autant de fois que tu veux.",
+  "deja": "Les boucles, les conditions et les listes.",
+  "nouveau": "Écrire une fonction, lui donner des valeurs, et récupérer son résultat.",
+  "code": "def retard_moyen(retards):\n    total = sum(retards)\n    return total / len(retards)\n\nreims = retard_moyen([12, 0, 25, 7])\nlille = retard_moyen([5, 3])\nprint(reims, lille)",
+  "explications": {
+    "1": {
+      "fr": "Fabrique une fonction appelée retard_moyen.",
+      "morceaux": [
+        [
+          "def",
+          "« définir »"
+        ],
+        [
+          "retard_moyen",
+          "le nom que tu choisis"
+        ],
+        [
+          "(retards)",
+          "ce que la fonction recevra ; ce nom n'existe qu'à l'intérieur"
+        ],
+        [
+          "à savoir",
+          "rien n'est encore calculé : la fonction attend qu'on l'appelle"
+        ]
+      ],
+      "sans": "les lignes décalées n'ont plus de début, et Python refuse le code."
+    },
+    "2": {
+      "fr": "Additionne les retards reçus.",
+      "morceaux": [
+        [
+          "retards",
+          "la liste donnée au moment de l'appel"
+        ],
+        [
+          "total",
+          "une variable qui disparaît à la fin de la fonction"
+        ]
+      ],
+      "sans": "total n'existe pas, et la ligne suivante plante."
+    },
+    "3": {
+      "fr": "Renvoie le résultat à la ligne qui a appelé.",
+      "morceaux": [
+        [
+          "return",
+          "« renvoyer » : termine la fonction et donne sa réponse"
+        ]
+      ],
+      "sans": "la fonction ne renvoie rien : reims et lille valent None."
+    },
+    "5": {
+      "fr": "Reçoit le résultat et le range sous le nom reims.",
+      "morceaux": [
+        [
+          "retard_moyen([…])",
+          "l'appel : Python va exécuter la fonction, puis revient ici"
+        ],
+        [
+          "reims =",
+          "garde ce que return renvoie"
+        ]
+      ],
+      "sans": "reims n'existe pas, et print plante."
+    },
+    "6": {
+      "fr": "La même fonction, avec une autre liste.",
+      "morceaux": [
+        [
+          "l'intérêt",
+          "aucun calcul à réécrire"
+        ]
+      ],
+      "sans": "lille n'existe pas, et print plante."
+    },
+    "7": {
+      "fr": "Affiche les deux moyennes.",
+      "morceaux": [
+        [
+          "print(a, b)",
+          "deux valeurs, séparées par un espace"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Ton programme contient seulement la fonction, et aucune autre ligne.",
+      "ligne": "def retard_moyen(retards):",
+      "question": "Que s'affiche-t-il ?",
+      "choix": [
+        [
+          "La moyenne",
+          "Non : personne n'a appelé la fonction."
+        ],
+        [
+          "Rien",
+          "Oui : def enregistre la recette, mais ne la cuisine pas."
+        ],
+        [
+          "Une erreur",
+          "Non : une fonction jamais appelée ne pose pas de problème."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Une fonction se termine par print(total) au lieu de return total.",
+      "ligne": "x = ma_fonction([1, 2])",
+      "question": "Que vaut x ?",
+      "choix": [
+        [
+          "3",
+          "Non : 3 s'affiche à l'écran, mais n'est pas renvoyé."
+        ],
+        [
+          "None",
+          "Oui : print montre, return donne. Sans return, la fonction renvoie None, c'est-à-dire rien."
+        ],
+        [
+          "\"3\"",
+          "Non : rien n'est renvoyé."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "La fonction crée une variable total. Après l'appel, on écrit print(total).",
+      "ligne": "print(total)",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Le total s'affiche",
+          "Non : total n'existait que dans la fonction."
+        ],
+        [
+          "Python plante",
+          "Oui : NameError. Pour récupérer une valeur, il faut la renvoyer avec return."
+        ],
+        [
+          "0 s'affiche",
+          "Non : Python n'invente pas de valeur."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "def cout(distance, prix=0.5): return distance * prix",
+      "ligne": "cout(100)",
+      "question": "Que renvoie cet appel ?",
+      "choix": [
+        [
+          "Une erreur, il manque prix",
+          "Non : prix a une valeur par défaut."
+        ],
+        [
+          "50.0",
+          "Oui : prix vaut 0.5 si on ne précise rien. C'est comme ça que marchent les réglages des modèles, par exemple max_depth."
+        ],
+        [
+          "100.5",
+          "Non : on multiplie."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Une fonction qui convertit des minutes en heures.",
+    "code": "___ en_heures(minutes):\n    heures = ___ / 60\n    ___ heures\n\nprint(en_heures(90))",
+    "trous": [
+      {
+        "ok": [
+          "def"
+        ],
+        "indice": "Premier trou : quel mot fabrique une fonction ?"
+      },
+      {
+        "ok": [
+          "minutes"
+        ],
+        "indice": "Deuxième trou : la valeur reçue entre parenthèses."
+      },
+      {
+        "ok": [
+          "return"
+        ],
+        "indice": "Troisième trou : quel mot renvoie le résultat ?"
+      }
+    ],
+    "bravo": "C'est juste : 90 minutes font 1.5 heure."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante au moment d'additionner. Lance-le, lis l'erreur, puis répare la fonction.",
+      "code": "def vitesse(distance, duree):\n    print(distance / duree)\n\ntotal = vitesse(150, 2) + vitesse(90, 1)\nprint(total)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "total": 165.0
+        },
+        "autres": [],
+        "affiche": [
+          "total"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : return donne le résultat à la ligne qui en a besoin.",
+        "appels": [
+          {
+            "appel": "vitesse(100, 2)",
+            "attendu": 50.0
+          }
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais la fonction répond toujours 11.0, quelle que soit la liste.",
+      "code": "retards = [12, 0, 25, 7]\n\ndef moyenne(valeurs):\n    return sum(retards) / len(retards)\n\nprint(moyenne([10, 20]))",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "affiche": [
+          "15.0"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : une fonction doit travailler avec ce qu'elle reçoit, pas avec une variable extérieure.",
+        "appels": [
+          {
+            "appel": "moyenne([10, 20])",
+            "attendu": 15.0
+          },
+          {
+            "appel": "moyenne([4])",
+            "attendu": 4.0
+          }
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Écris une fonction consommation(litres, distance) qui renvoie le nombre de litres pour 100 km. Utilise-la pour un camion qui a consommé 60 litres sur 240 km, range le résultat dans camion, puis affiche-le.",
+    "indices": [
+      "La première ligne : def consommation(litres, distance):",
+      "Le calcul : litres / distance * 100, renvoyé avec return.",
+      "Sous la fonction, sans décalage : camion = consommation(60, 240)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "camion": 25.0
+      },
+      "autres": [],
+      "affiche": [
+        "camion"
+      ],
+      "erreurs": [
+        {
+          "nom": "camion",
+          "valeur": 0.25,
+          "message": "0.25, c'est la consommation pour 1 km. Multiplie par 100."
+        },
+        {
+          "nom": "camion",
+          "valeur": 400.0,
+          "message": "Les deux valeurs sont inversées. Vérifie l'ordre entre parenthèses."
+        }
+      ],
+      "bravo": "C'est juste : j'ai aussi appelé ta fonction avec d'autres camions, et elle répond bien.",
+      "appels": [
+        {
+          "appel": "consommation(60, 240)",
+          "attendu": 25.0
+        },
+        {
+          "appel": "consommation(100, 500)",
+          "attendu": 20.0
+        }
+      ]
+    }
+  }
+}

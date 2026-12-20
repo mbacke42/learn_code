@@ -1,0 +1,400 @@
+{
+  "id": 215,
+  "module": "Machine learning",
+  "etape": 1,
+  "numero": 6,
+  "titre": "Mon modèle est-il vraiment bon ?",
+  "intro": "Un seul score cache beaucoup de choses. Ici, tu regardes quelles erreurs fait le modèle.",
+  "deja": "Entraîner un modèle de classement et lire sa part de bonnes réponses.",
+  "nouveau": "La matrice de confusion, la précision, le rappel, le seuil et la validation croisée.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix, precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba > 0.5).astype(int)\nmatrice = confusion_matrix(y_test, y_pred)\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nscores = cross_val_score(model, X, y, cv=5)\nprint(precision, rappel, scores.mean())",
+  "curseurs": [
+    {
+      "nom": "seuil",
+      "avant": "proba > ",
+      "min": 0.1,
+      "max": 0.9,
+      "pas": 0.1,
+      "decimales": 1,
+      "ligne": 13,
+      "aide": "Probabilité à partir de laquelle on annonce un retard"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge la séparation et la validation croisée.",
+      "morceaux": [
+        [
+          "cross_val_score",
+          "teste le modèle plusieurs fois, sur des parts différentes"
+        ]
+      ],
+      "sans": "Python ne connaît pas ces outils."
+    },
+    "3": {
+      "fr": "Charge la régression logistique.",
+      "morceaux": [
+        [
+          "LogisticRegression",
+          "le modèle de la leçon 3"
+        ]
+      ],
+      "sans": "Python ne connaît pas LogisticRegression."
+    },
+    "4": {
+      "fr": "Charge trois façons de regarder les erreurs.",
+      "morceaux": [
+        [
+          "confusion_matrix",
+          "le détail des réponses"
+        ],
+        [
+          "precision_score, recall_score",
+          "deux notes différentes"
+        ]
+      ],
+      "sans": "Python ne connaît pas ces mesures."
+    },
+    "6": {
+      "fr": "Lit les 200 livraisons.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Choisit la distance et le trafic.",
+      "morceaux": [
+        [
+          "X",
+          "les deux informations"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Choisit la réponse : en retard ou non.",
+      "morceaux": [
+        [
+          "y",
+          "1 pour un retard"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "9": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "10": {
+      "fr": "Crée un modèle vide.",
+      "morceaux": [
+        [
+          "model",
+          "le modèle à évaluer"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "11": {
+      "fr": "Trouve la frontière.",
+      "morceaux": [
+        [
+          "fit",
+          "apprend sur l'entraînement seulement"
+        ]
+      ],
+      "sans": "le modèle reste vide, et la suite plante."
+    },
+    "12": {
+      "fr": "Donne la probabilité de retard de chaque livraison.",
+      "morceaux": [
+        [
+          "[:, 1]",
+          "garde la probabilité de la classe 1"
+        ]
+      ],
+      "sans": "proba n'existe pas, et la ligne suivante plante."
+    },
+    "13": {
+      "fr": "Annonce un retard quand la probabilité dépasse le seuil.",
+      "morceaux": [
+        [
+          "proba > 0.5",
+          "vrai ou faux pour chaque livraison"
+        ],
+        [
+          ".astype(int)",
+          "transforme vrai en 1 et faux en 0"
+        ],
+        [
+          "le curseur",
+          "baisse le seuil pour annoncer plus de retards"
+        ]
+      ],
+      "sans": "y_pred n'existe pas, et les mesures plantent."
+    },
+    "14": {
+      "fr": "Range les réponses dans un tableau de 2 sur 2.",
+      "morceaux": [
+        [
+          "les lignes",
+          "la vérité : 0 à l'heure, 1 en retard"
+        ],
+        [
+          "les colonnes",
+          "ce que le modèle a répondu"
+        ],
+        [
+          "la diagonale",
+          "les bonnes réponses ; le reste, ce sont les erreurs"
+        ]
+      ],
+      "sans": "matrice n'existe pas, mais le reste marche : rien d'autre ne l'utilise."
+    },
+    "15": {
+      "fr": "Quand le modèle annonce un retard, a-t-il raison ?",
+      "morceaux": [
+        [
+          "précision",
+          "parmi les retards annoncés, la part de vrais retards"
+        ]
+      ],
+      "sans": "precision n'existe pas, et print plante."
+    },
+    "16": {
+      "fr": "Parmi les vrais retards, combien en a-t-il trouvés ?",
+      "morceaux": [
+        [
+          "rappel",
+          "parmi les vrais retards, la part que le modèle a vue"
+        ]
+      ],
+      "sans": "rappel n'existe pas, et print plante."
+    },
+    "17": {
+      "fr": "Refait l'entraînement et le test 5 fois.",
+      "morceaux": [
+        [
+          "cv=5",
+          "les données sont coupées en 5 parts, chacune sert de test à son tour"
+        ],
+        [
+          "scores",
+          "5 scores : s'ils sont proches, le modèle est stable"
+        ]
+      ],
+      "sans": "scores n'existe pas, et print plante."
+    },
+    "18": {
+      "fr": "Affiche la précision, le rappel et le score moyen.",
+      "morceaux": [
+        [
+          "scores.mean()",
+          "la moyenne des 5 scores"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Sur 100 livraisons, 5 sont en retard. Un modèle répond toujours « à l'heure ».",
+      "ligne": "accuracy_score(y_test, y_pred)",
+      "question": "Que vaut sa part de bonnes réponses ?",
+      "choix": [
+        [
+          "0.95",
+          "Oui, et pourtant il ne trouve aucun retard. Voilà pourquoi ce score ne suffit pas."
+        ],
+        [
+          "0.05",
+          "Non : il a raison pour les 95 livraisons à l'heure."
+        ],
+        [
+          "0.5",
+          "Non : il a raison 95 fois sur 100."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le modèle annonce 10 retards, dont 8 sont vrais.",
+      "ligne": "precision_score(y_test, y_pred)",
+      "question": "Que vaut la précision ?",
+      "choix": [
+        [
+          "0.8",
+          "Oui : 8 annonces justes sur 10."
+        ],
+        [
+          "0.1",
+          "Non : on divise par le nombre de retards annoncés."
+        ],
+        [
+          "On ne peut pas savoir",
+          "Si : la précision regarde seulement les retards annoncés. Pour le rappel, en revanche, il manquerait une information."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Rater une panne coûte très cher. Vérifier un camion sain coûte peu.",
+      "ligne": "seuil = ?",
+      "question": "Quelle note surveilles-tu en priorité ?",
+      "choix": [
+        [
+          "Le rappel",
+          "Oui : tu veux trouver presque toutes les pannes, quitte à vérifier quelques camions pour rien."
+        ],
+        [
+          "La précision",
+          "Non : elle serait prioritaire si chaque fausse alerte coûtait cher."
+        ],
+        [
+          "Aucune",
+          "Non : le choix de la note dépend justement du coût des erreurs."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tu baisses le seuil de 0.5 à 0.2.",
+      "ligne": "y_pred = (proba > 0.2).astype(int)",
+      "question": "Que fait le rappel ?",
+      "choix": [
+        [
+          "Il baisse",
+          "Non : avec plus de retards annoncés, on ne peut pas en trouver moins."
+        ],
+        [
+          "Il monte, ou reste pareil",
+          "Oui : le modèle annonce plus de retards, donc il en rate moins. En échange, la précision baisse souvent."
+        ],
+        [
+          "Il ne dépend pas du seuil",
+          "Si : bouge le curseur dans « Comprendre » pour le voir."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète les mesures.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.___(X_test)\nprecision = ___(y_test, y_pred)\nrappel = recall_score(___, y_pred)\nprint(precision, rappel)",
+    "trous": [
+      {
+        "ok": [
+          "predict"
+        ],
+        "indice": "Premier trou : quel mot donne les réponses 0 ou 1 ?"
+      },
+      {
+        "ok": [
+          "precision_score"
+        ],
+        "indice": "Deuxième trou : la fonction importée à la ligne 4, pour la précision."
+      },
+      {
+        "ok": [
+          "y_test"
+        ],
+        "indice": "Troisième trou : les vraies réponses viennent en premier."
+      }
+    ],
+    "bravo": "C'est juste : la précision et le rappel sont calculés dans le bon ordre."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante au moment de mesurer. Répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict_proba(X_test)[:, 1]\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nprint(precision, rappel)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nprint(precision, rappel)",
+        "resultats": [
+          "precision",
+          "rappel"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : ces mesures comparent des 0 et des 1, pas des probabilités.",
+        "aides": {},
+        "affiche": [
+          "precision",
+          "rappel"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais la précision et le rappel sont échangés. Trouve pourquoi.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprecision = precision_score(y_pred, y_test)\nrappel = recall_score(y_pred, y_test)\nprint(precision, rappel)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nprint(precision, rappel)",
+        "resultats": [
+          "precision",
+          "rappel"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : toujours les vraies réponses d'abord. Python ne peut pas deviner l'inversion.",
+        "aides": {
+          "precision": "L'ordre compte : les vraies réponses d'abord, les prédictions ensuite.",
+          "rappel": "L'ordre compte : les vraies réponses d'abord, les prédictions ensuite."
+        },
+        "affiche": [
+          "precision",
+          "rappel"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration, avec QDA. Utilise test_size=0.3 et random_state=0. Range la précision dans precision et le rappel dans rappel, puis affiche les deux.",
+    "indices": [
+      "Les mesures viennent de sklearn.metrics : precision_score et recall_score.",
+      "y_pred = model.predict(X_test) donne les réponses 0 ou 1.",
+      "Les deux mesures prennent y_test, puis y_pred."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\nfrom sklearn.metrics import precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = QuadraticDiscriminantAnalysis()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nprint(precision, rappel)",
+      "resultats": [
+        "precision",
+        "rappel"
+      ],
+      "split": "test_size=0.3 et random_state=0",
+      "bravo": "C'est juste. Demande-toi maintenant laquelle compte le plus : pour des pannes, c'est souvent le rappel.",
+      "aides": {
+        "precision": "L'ordre compte : les vraies réponses d'abord, les prédictions ensuite.",
+        "rappel": "L'ordre compte : les vraies réponses d'abord, les prédictions ensuite."
+      },
+      "affiche": [
+        "precision",
+        "rappel"
+      ]
+    }
+  }
+}

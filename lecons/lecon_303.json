@@ -1,0 +1,436 @@
+{
+  "id": 303,
+  "module": "PySpark",
+  "etape": 1,
+  "numero": 3,
+  "titre": "Comment choisir et ranger les lignes ?",
+  "intro": "Tu connais ces gestes avec Pandas. Avec Spark, chaque ouvrier filtre sa partition dans son coin. Mais pour ranger toutes les lignes, les ouvriers doivent se parler.",
+  "deja": "Les transformations, les actions, et les filtres de Pandas.",
+  "nouveau": "Désigner une colonne avec F.col, combiner des conditions, et voir ce que coûte un tri.",
+  "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreims = colis.filter((F.col(\"retard\") > 10) & (F.col(\"ville\") == \"Reims\"))\nfiche = reims.select(\"colis\", \"retard\")\nclassement = fiche.orderBy(F.col(\"retard\").desc())\nclassement.show()",
+  "explications": {
+    "1": {
+      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "morceaux": [
+        [
+          "SparkSession",
+          "la porte d'entrée de Spark"
+        ],
+        [
+          "functions as F",
+          "les fonctions sur les colonnes ; F est leur surnom habituel"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "spark",
+          "le nom habituel de ta session"
+        ],
+        [
+          "getOrCreate()",
+          "« obtenir ou créer » ; c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Indique les données à lire : tout un dossier.",
+      "morceaux": [
+        [
+          "\"donnees/colis\"",
+          "trois fichiers, un par jour ; Spark les réunit"
+        ],
+        [
+          "header=True",
+          "la première ligne contient les noms des colonnes"
+        ],
+        [
+          "inferSchema=True",
+          "devine les types ; sans lui, tout reste du texte"
+        ]
+      ],
+      "sans": "colis n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Garde les colis de Reims qui ont plus de 10 minutes de retard.",
+      "morceaux": [
+        [
+          "F.col(\"retard\")",
+          "désigne la colonne par son nom, sans répéter celui du tableau"
+        ],
+        [
+          "&",
+          "« et », avec des parenthèses autour de chaque condition, comme en Pandas"
+        ],
+        [
+          "chaque partition",
+          "elle trie ses propres lignes ; aucune ne voyage"
+        ]
+      ],
+      "sans": "reims n'existe pas, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Garde deux colonnes.",
+      "morceaux": [
+        [
+          "select",
+          "les noms directement ; Pandas demandait deux paires de crochets"
+        ]
+      ],
+      "sans": "fiche n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Range du plus grand retard au plus petit.",
+      "morceaux": [
+        [
+          "orderBy",
+          "Pandas dit sort_values"
+        ],
+        [
+          ".desc()",
+          "du plus grand au plus petit"
+        ],
+        [
+          "le coût",
+          "pour comparer toutes les lignes, Spark doit les déplacer entre partitions : c'est un shuffle"
+        ]
+      ],
+      "sans": "classement n'existe pas, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Lance le calcul et affiche le résultat.",
+      "morceaux": [
+        [
+          "show()",
+          "l'action ; tout le plan s'exécute ici"
+        ]
+      ],
+      "sans": "rien n'est calculé, et tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Le tableau a 100 partitions, sur 10 machines.",
+      "ligne": "colis.filter(F.col(\"retard\") > 10)",
+      "question": "Les lignes doivent-elles voyager entre les machines ?",
+      "choix": [
+        [
+          "Oui, pour être comparées",
+          "Non : pour savoir si un retard dépasse 10, une ligne n'a pas besoin des autres."
+        ],
+        [
+          "Non, chacune est vérifiée sur place",
+          "Oui : c'est pour ça qu'un filtre est peu coûteux, même sur des milliards de lignes."
+        ],
+        [
+          "Seulement les grandes",
+          "Non : la taille n'y change rien."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On range toutes les lignes par retard.",
+      "ligne": "colis.orderBy(\"retard\")",
+      "question": "Pourquoi est-ce plus coûteux ?",
+      "choix": [
+        [
+          "Il faut comparer des lignes de partitions différentes",
+          "Oui : elles voyagent sur le réseau. Range le plus tard possible, quand il reste peu de lignes."
+        ],
+        [
+          "Trier est interdit en Spark",
+          "Non : c'est seulement plus long."
+        ],
+        [
+          "Spark trie deux fois",
+          "Non : le coût vient surtout du voyage."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On veut les colis de Lille ou de Lyon.",
+      "ligne": "(F.col(\"ville\") == \"Lille\") ___ (F.col(\"ville\") == \"Lyon\")",
+      "question": "Quel signe faut-il ?",
+      "choix": [
+        [
+          "or",
+          "Non : ce mot ne marche pas sur une colonne."
+        ],
+        [
+          "&",
+          "Non : aucune ville n'est les deux à la fois."
+        ],
+        [
+          "|",
+          "Oui : le même « ou » que dans Pandas."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "Deux programmes donnent le même résultat.",
+      "ligne": "A : filtrer, puis ranger\nB : ranger, puis filtrer",
+      "question": "Lequel est le plus sûr pour aller vite ?",
+      "choix": [
+        [
+          "A",
+          "Oui : moins de lignes à déplacer. Spark sait souvent corriger B tout seul, mais pas toujours."
+        ],
+        [
+          "B",
+          "Non : il déplace des lignes qu'il va jeter ensuite."
+        ],
+        [
+          "C'est toujours pareil",
+          "Non : l'ordre peut changer beaucoup le travail."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "On cherche les colis légers, du plus léger au plus lourd.",
+    "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nlegers = colis.filter(F.___(\"poids\") < 40)\nclassement = legers.___(\"poids\")\nclassement.show()\npremier = classement.___()[\"colis\"]\nprint(premier)",
+    "trous": [
+      {
+        "ok": [
+          "col"
+        ],
+        "indice": "Premier trou : le début du mot « colonne », en trois lettres."
+      },
+      {
+        "ok": [
+          "orderBy",
+          "sort"
+        ],
+        "indice": "Deuxième trou : « ranger par », en un mot avec une majuscule au milieu."
+      },
+      {
+        "ok": [
+          "first"
+        ],
+        "indice": "Troisième trou : « premier » en anglais."
+      }
+    ],
+    "bravo": "C'est juste : C05, avec 5 kg."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut les colis de Reims en retard. Ce code plante sur le filtre : lis l'explication.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreims = colis.filter(F.col(\"retard\") > 10 and F.col(\"ville\") == \"Reims\")\nreims.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "reims": {
+            "$tableau": {
+              "colis": [
+                "C01",
+                "C03",
+                "C07"
+              ],
+              "poids": [
+                40,
+                70,
+                15
+              ],
+              "retard": [
+                12,
+                30,
+                11
+              ],
+              "ville": [
+                "Reims",
+                "Reims",
+                "Reims"
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "reims": {
+                "$tableau": {
+                  "colis": [
+                    "K02"
+                  ],
+                  "poids": [
+                    10
+                  ],
+                  "retard": [
+                    14
+                  ],
+                  "ville": [
+                    "Reims"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "C07"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : & et des parenthèses, comme avec Pandas.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    },
+    {
+      "consigne": "On veut le colis qui a le plus de retard, C04. Celui-ci ne plante pas, mais il en donne un qui est à l'heure.",
+      "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\npire = colis.orderBy(F.col(\"retard\")).first()[\"colis\"]\nprint(pire)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "pire": "C04"
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/colis": "donnees/colis_b"
+            },
+            "attendus": {
+              "pire": "K05"
+            }
+          }
+        ],
+        "affiche": [
+          "pire"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : sans desc, Spark range du plus petit au plus grand.",
+        "fichiers": [
+          "donnees/colis"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Démarre Spark et lis donnees/colis dans colis. Garde dans choix les colis de Lille ou de Lyon. Fabrique classement : les colonnes colis et retard de choix, du plus grand retard au plus petit. Range le nom du premier colis dans premier. Affiche classement avec show, puis premier.",
+    "indices": [
+      "« Ou » s'écrit | entre deux conditions, chacune entre parenthèses.",
+      "classement = choix.select(\"colis\", \"retard\").orderBy(F.col(\"retard\").desc())",
+      "premier = classement.first()[\"colis\"]"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "choix": {
+          "$tableau": {
+            "colis": [
+              "C02",
+              "C04",
+              "C06",
+              "C08",
+              "C10"
+            ],
+            "poids": [
+              100,
+              12,
+              20,
+              65,
+              80
+            ],
+            "retard": [
+              0,
+              45,
+              18,
+              8,
+              22
+            ],
+            "ville": [
+              "Lille",
+              "Lyon",
+              "Lille",
+              "Lille",
+              "Lyon"
+            ]
+          }
+        },
+        "classement": {
+          "$tableau": {
+            "colis": [
+              "C02",
+              "C04",
+              "C06",
+              "C08",
+              "C10"
+            ],
+            "retard": [
+              0,
+              45,
+              18,
+              8,
+              22
+            ]
+          }
+        },
+        "premier": "C04"
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/colis": "donnees/colis_b"
+          },
+          "attendus": {
+            "choix": {
+              "$tableau": {
+                "colis": [
+                  "K03",
+                  "K05"
+                ],
+                "poids": [
+                  35,
+                  8
+                ],
+                "retard": [
+                  0,
+                  31
+                ],
+                "ville": [
+                  "Lyon",
+                  "Lille"
+                ]
+              }
+            },
+            "classement": {
+              "$tableau": {
+                "colis": [
+                  "K03",
+                  "K05"
+                ],
+                "retard": [
+                  0,
+                  31
+                ]
+              }
+            },
+            "premier": "K05"
+          }
+        }
+      ],
+      "affiche": [
+        "premier"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : tu filtres d'abord, tu ranges à la fin, et c'est le bon ordre.",
+      "fichiers": [
+        "donnees/colis"
+      ]
+    }
+  }
+}

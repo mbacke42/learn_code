@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.DS_Store
+progression.json
+sauvegarde/
+resultats/
+spark-warehouse/
+metastore_db/
+derby.log
+.dockerignore
+Dockerfile
+compose.yaml

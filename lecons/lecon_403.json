@@ -1,0 +1,250 @@
+{
+  "id": 403,
+  "module": "Ingénierie de données",
+  "etape": 1,
+  "langage": "sql",
+  "attente": "La base répond…",
+  "numero": 3,
+  "titre": "Comment réunir plusieurs tables ?",
+  "intro": "La table livraisons dit « client 4 », pas « Meubles Duval ». C'est voulu : chaque information est rangée à un seul endroit, et les tables se parlent grâce à leurs identifiants.",
+  "deja": "Filtrer et regrouper dans une table.",
+  "nouveau": "Relier des tables avec JOIN, garder les lignes sans correspondance avec LEFT JOIN, et éviter les pièges de comptage.",
+  "code": "SELECT c.nom, c.ville, COUNT(l.id) AS nombre\nFROM clients AS c\nLEFT JOIN livraisons AS l ON l.client_id = c.id\nGROUP BY c.nom, c.ville\nORDER BY nombre DESC, c.nom",
+  "explications": {
+    "2": {
+      "fr": "Prend tous les clients, et les appelle c.",
+      "morceaux": [
+        [
+          "AS c",
+          "un surnom court, appelé alias"
+        ],
+        [
+          "c.nom",
+          "la colonne nom de la table c"
+        ]
+      ],
+      "sans": "la base ne sait pas où chercher."
+    },
+    "3": {
+      "fr": "Colle à chaque client ses livraisons.",
+      "morceaux": [
+        [
+          "ON",
+          "la condition qui relie les deux tables : le même identifiant"
+        ],
+        [
+          "plusieurs livraisons",
+          "le client est répété autant de fois"
+        ],
+        [
+          "LEFT",
+          "garde aussi les clients sans livraison : leurs cases de droite sont NULL"
+        ],
+        [
+          "avec JOIN seul",
+          "Atelier Blanc disparaîtrait"
+        ]
+      ],
+      "sans": "l.id n'existe pas, et la base refuse la requête."
+    },
+    "4": {
+      "fr": "Fait un paquet par client.",
+      "morceaux": [
+        [
+          "COUNT(l.id)",
+          "compte les livraisons trouvées ; pour Atelier Blanc, 0"
+        ],
+        [
+          "COUNT(*)",
+          "compterait 1, car la ligne existe quand même"
+        ]
+      ],
+      "sans": "la base refuse : elle ne sait pas quel nom afficher."
+    },
+    "1": {
+      "fr": "Affiche une ligne par client.",
+      "morceaux": [
+        [
+          "c.nom",
+          "il faut préciser la table quand deux tables ont une colonne du même nom, comme id"
+        ]
+      ],
+      "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
+    },
+    "5": {
+      "fr": "Range du client le plus livré au moins livré.",
+      "morceaux": [
+        [
+          "c.nom",
+          "départage les égalités, dans l'ordre alphabétique"
+        ]
+      ],
+      "sans": "l'ordre n'est plus garanti."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un client n'a aucune livraison.",
+      "ligne": "FROM clients AS c\nJOIN livraisons AS l ON l.client_id = c.id",
+      "question": "Apparaît-il dans le résultat ?",
+      "choix": [
+        [
+          "Oui, avec des cases vides",
+          "Non : c'est ce que ferait LEFT JOIN."
+        ],
+        [
+          "Non",
+          "Oui : JOIN garde seulement les lignes qui ont une correspondance des deux côtés."
+        ],
+        [
+          "Oui, une fois",
+          "Non : sans correspondance, aucune ligne."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Un client a trois livraisons.",
+      "ligne": "clients JOIN livraisons",
+      "question": "Combien de lignes pour lui ?",
+      "choix": [
+        [
+          "1",
+          "Non : il y a une ligne par couple trouvé."
+        ],
+        [
+          "3",
+          "Oui : ses informations sont répétées. Attention si tu additionnes ensuite une colonne de clients."
+        ],
+        [
+          "4",
+          "Non : sa ligne de départ ne s'ajoute pas."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut tous les clients, avec leurs livraisons de décembre s'ils en ont.",
+      "ligne": "LEFT JOIN livraisons AS l ON l.client_id = c.id\nWHERE l.jour >= '2026-12-01'",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Aucun",
+          "Non : les clients sans livraison ont jour à NULL, et WHERE les enlève."
+        ],
+        [
+          "Les clients sans livraison en décembre disparaissent",
+          "Oui : il faut mettre la condition dans ON, avec AND. WHERE transforme ce LEFT JOIN en JOIN."
+        ],
+        [
+          "La date est mal écrite",
+          "Non : elle est correcte."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On oublie la condition ON.",
+      "ligne": "FROM clients, livraisons",
+      "question": "Avec 7 clients et 18 livraisons, combien de lignes ?",
+      "choix": [
+        [
+          "18",
+          "Non : rien ne dit quel client va avec quelle livraison."
+        ],
+        [
+          "25",
+          "Non : les tables ne s'ajoutent pas."
+        ],
+        [
+          "126",
+          "Oui : chaque client avec chaque livraison, 7 × 18. Sur de grandes tables, ce genre d'oubli bloque un serveur."
+        ]
+      ],
+      "bon": 2
+    }
+  ],
+  "completer": {
+    "consigne": "On affiche chaque livraison avec le nom de son client et de son chauffeur, s'il est connu.",
+    "code": "SELECT l.id, c.nom AS client, ch.nom AS chauffeur\nFROM livraisons AS l\nJOIN clients AS c ___ c.id = l.client_id\n___ JOIN chauffeurs AS ch ON ch.id = l.___\nORDER BY l.id",
+    "trous": [
+      {
+        "ok": [
+          "ON",
+          "on"
+        ],
+        "indice": "Premier trou : le mot qui introduit la condition, en deux lettres."
+      },
+      {
+        "ok": [
+          "LEFT",
+          "left"
+        ],
+        "indice": "Deuxième trou : pour garder la livraison sans chauffeur."
+      },
+      {
+        "ok": [
+          "CHAUFFEUR_ID",
+          "chauffeur_id"
+        ],
+        "indice": "Troisième trou : la colonne de livraisons qui désigne un chauffeur."
+      }
+    ],
+    "bravo": "C'est juste : la livraison 115 est là, avec un chauffeur NULL."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut tous les chauffeurs et leur nombre de livraisons : nom et nombre. Inès n'en a aucune, mais cette requête lui en donne une.",
+      "code": "SELECT ch.nom, COUNT(*) AS nombre\nFROM chauffeurs AS ch\nLEFT JOIN livraisons AS l ON l.chauffeur_id = ch.id\nGROUP BY ch.nom",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT ch.nom, COUNT(l.id) AS nombre\nFROM chauffeurs AS ch\nLEFT JOIN livraisons AS l ON l.chauffeur_id = ch.id\nGROUP BY ch.nom",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : COUNT(l.id) ignore la ligne vide créée par LEFT JOIN."
+      }
+    },
+    {
+      "consigne": "On veut tous les clients, avec leur nombre de livraisons de décembre : nom et nombre, 0 compris. Atelier Blanc a disparu. Où mettre la condition sur la date ?",
+      "code": "SELECT c.nom, COUNT(l.id) AS nombre\nFROM clients AS c\nLEFT JOIN livraisons AS l ON l.client_id = c.id\nWHERE l.jour >= '2026-12-01'\nGROUP BY c.nom",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT c.nom, COUNT(l.id) AS nombre\nFROM clients AS c\nLEFT JOIN livraisons AS l ON l.client_id = c.id AND l.jour >= '2026-12-01'\nGROUP BY c.nom",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : dans ON, la condition choisit quelles livraisons coller, sans enlever de client."
+      }
+    },
+    {
+      "consigne": "On veut id, nom du client et prix, pour les livraisons de plus de 400 euros. La base refuse : elle hésite entre deux colonnes.",
+      "code": "SELECT id, nom, prix\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nWHERE prix > 400",
+      "exercice": {
+        "sql": true,
+        "solution": "SELECT l.id, c.nom, l.prix\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nWHERE l.prix > 400",
+        "ordre": false,
+        "pieges": [],
+        "bravo": "Réparé : les deux tables ont une colonne id, il faut dire laquelle."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Prépare le bilan par ville.\nPour chaque ville de client, affiche ville, clients (le nombre de clients, même sans livraison), livraisons (leur nombre) et ca (le total des prix, 0 s'il n'y en a aucun).\nToutes les villes doivent apparaître.\nRange du plus gros ca au plus petit, puis par ville.\nUn outil en plus : COALESCE(valeur, 0) remplace NULL par 0.",
+    "indices": [
+      "Pars de clients, avec un LEFT JOIN vers livraisons.",
+      "Un client est répété à chaque livraison : pour compter les clients, il faut COUNT(DISTINCT c.id).",
+      "COALESCE(SUM(l.prix), 0) AS ca"
+    ],
+    "exercice": {
+      "sql": true,
+      "solution": "SELECT c.ville, COUNT(DISTINCT c.id) AS clients, COUNT(l.id) AS livraisons, COALESCE(SUM(l.prix), 0) AS ca\nFROM clients AS c\nLEFT JOIN livraisons AS l ON l.client_id = c.id\nGROUP BY c.ville\nORDER BY ca DESC, c.ville",
+      "ordre": true,
+      "pieges": [
+        [
+          "SELECT c.ville, COUNT(c.id) AS clients, COUNT(l.id) AS livraisons, COALESCE(SUM(l.prix), 0) AS ca FROM clients AS c LEFT JOIN livraisons AS l ON l.client_id = c.id GROUP BY c.ville",
+          "Un client qui a quatre livraisons est compté quatre fois. Il faut compter les clients différents."
+        ]
+      ],
+      "bravo": "C'est juste : tu as évité le piège des clients comptés plusieurs fois."
+    }
+  }
+}

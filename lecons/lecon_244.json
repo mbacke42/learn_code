@@ -1,0 +1,293 @@
+{
+  "id": 244,
+  "module": "Machine learning",
+  "etape": 4,
+  "numero": 4,
+  "titre": "Et si les points choisissaient leur chef ?",
+  "intro": "Avec Affinity Propagation, les clients s'envoient des messages jusqu'à élire des représentants. Personne ne fixe le nombre de groupes.",
+  "deja": "K-medoids : un vrai point représente chaque groupe.",
+  "nouveau": "Laisser les points élire leurs représentants, et régler leur nombre avec la préférence.",
+  "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-10000, damping=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
+  "curseurs": [
+    {
+      "nom": "préférence (négative)",
+      "avant": "preference=-",
+      "min": 500,
+      "max": 20000,
+      "pas": 500,
+      "decimales": 0,
+      "ligne": 7,
+      "aide": "Plus ce nombre est grand, moins il y a de chefs"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge Affinity Propagation.",
+      "morceaux": [
+        [
+          "propagation d'affinité",
+          "des messages qui circulent entre les points"
+        ]
+      ],
+      "sans": "Python ne connaît pas AffinityPropagation."
+    },
+    "4": {
+      "fr": "Lit 174 clients : leurs commandes par mois et leur panier moyen, en euros.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Choisit les deux informations à comparer.",
+      "morceaux": [
+        [
+          "X",
+          "commandes par mois et panier moyen"
+        ]
+      ],
+      "sans": "X n'existe pas, et fit plante."
+    },
+    "6": {
+      "fr": "Fixe les règles de l'élection.",
+      "morceaux": [
+        [
+          "preference=-10000",
+          "l'envie de chaque client d'être chef : plus c'est négatif, moins il y a de chefs"
+        ],
+        [
+          "damping=0.9",
+          "freine les changements d'avis, pour que les votes se stabilisent"
+        ],
+        [
+          "pas de n_clusters",
+          "le nombre de groupes sera un résultat"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "7": {
+      "fr": "Les clients s'échangent des messages.",
+      "morceaux": [
+        [
+          "message 1",
+          "« tu ferais un bon représentant pour moi »"
+        ],
+        [
+          "message 2",
+          "« beaucoup d'autres me soutiennent déjà »"
+        ],
+        [
+          "les traits",
+          "relient chaque client à son chef élu"
+        ]
+      ],
+      "sans": "le modèle reste vide, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Retrouve les chefs élus.",
+      "morceaux": [
+        [
+          "cluster_centers_indices_",
+          "leur position dans le tableau"
+        ],
+        [
+          "de vrais clients",
+          "comme avec K-medoids"
+        ]
+      ],
+      "sans": "chefs n'existe pas, et la ligne suivante plante."
+    },
+    "9": {
+      "fr": "Compte les groupes : un par chef.",
+      "morceaux": [
+        [
+          "len(chefs)",
+          "le nombre de lignes"
+        ]
+      ],
+      "sans": "nb_groupes n'existe pas, et print plante."
+    },
+    "10": {
+      "fr": "Affiche le nombre de groupes.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre le résultat"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "On compare avec K-medoids.",
+      "ligne": "AffinityPropagation()",
+      "question": "Qu'est-ce que tu n'as plus à choisir ?",
+      "choix": [
+        [
+          "Le nombre de groupes",
+          "Oui : il dépend de l'élection. Mais la préférence l'influence beaucoup."
+        ],
+        [
+          "Les colonnes",
+          "Non : c'est toujours à toi de choisir X."
+        ],
+        [
+          "Les données",
+          "Non plus."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tu passes la préférence de -10000 à -500.",
+      "ligne": "preference=-500",
+      "question": "Combien de chefs obtiens-tu ?",
+      "choix": [
+        [
+          "Plus qu'avant",
+          "Oui : chaque client a plus facilement envie d'être chef."
+        ],
+        [
+          "Moins qu'avant",
+          "Non : c'est l'inverse, -500 est plus grand que -10000."
+        ],
+        [
+          "Le même nombre",
+          "Non : c'est le réglage le plus important de la méthode."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Les votes changent à chaque tour sans jamais se fixer.",
+      "ligne": "damping=0.9",
+      "question": "Que faire ?",
+      "choix": [
+        [
+          "Augmenter damping, vers 1",
+          "Oui : les messages changent plus doucement, et l'élection finit par se stabiliser."
+        ],
+        [
+          "Retirer des colonnes",
+          "Non : le problème vient des messages qui oscillent."
+        ],
+        [
+          "Rien, c'est normal",
+          "Non : sans accord stable, le résultat n'est pas fiable."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Chaque client envoie des messages à tous les autres.",
+      "ligne": "model.fit(X)",
+      "question": "Que se passe-t-il avec 50 000 clients ?",
+      "choix": [
+        [
+          "C'est aussi rapide",
+          "Non : le nombre de messages grandit avec le carré du nombre de clients."
+        ],
+        [
+          "C'est très lent et lourd en mémoire",
+          "Oui : la méthode convient à quelques milliers de points, pas plus."
+        ],
+        [
+          "Les groupes disparaissent",
+          "Non : c'est le calcul qui devient trop lourd."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète l'élection.",
+    "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(___=-5000, ___=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = ___(chefs)\nprint(nb_groupes)",
+    "trous": [
+      {
+        "ok": [
+          "preference"
+        ],
+        "indice": "Premier trou : l'envie d'être chef, en anglais et sans accent."
+      },
+      {
+        "ok": [
+          "damping"
+        ],
+        "indice": "Deuxième trou : le réglage qui freine les changements. Il commence par d."
+      },
+      {
+        "ok": [
+          "len"
+        ],
+        "indice": "Troisième trou : quel mot compte les éléments ?"
+      }
+    ],
+    "bravo": "C'est juste : avec une préférence de -5000, quatre chefs sont élus."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le : damping devait valoir 0.9.",
+      "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-10000, damping=9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-10000, damping=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
+        "resultats": [
+          "nb_groupes"
+        ],
+        "bravo": "Réparé : damping est une proportion, entre 0.5 et 1.",
+        "aides": {
+          "nb_groupes": "Vérifie preference, damping=0.9, max_iter=500 et random_state=0."
+        }
+      }
+    },
+    {
+      "consigne": "On attend 3 groupes, mais celui-ci en trouve 10. Trouve le réglage fautif : la préférence devait valoir -10000.",
+      "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-500, damping=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-10000, damping=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
+        "resultats": [
+          "nb_groupes"
+        ],
+        "bravo": "Réparé : une préférence plus négative donne moins de chefs.",
+        "aides": {
+          "nb_groupes": "Vérifie preference, damping=0.9, max_iter=500 et random_state=0."
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/segments.csv, mets visites et montant dans X, puis utilise Affinity Propagation avec preference=-5000, damping=0.9, max_iter=500 et random_state=0. Range le nombre de groupes trouvés dans nb_groupes, puis affiche-le.",
+    "indices": [
+      "L'import : from sklearn.cluster import AffinityPropagation",
+      "Quatre réglages entre les parenthèses, séparés par des virgules.",
+      "nb_groupes = len(model.cluster_centers_indices_)"
+    ],
+    "exercice": {
+      "groupes": true,
+      "solution": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/segments.csv\")\nX = df[[\"visites\", \"montant\"]]\nmodel = AffinityPropagation(preference=-5000, damping=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
+      "resultats": [
+        "nb_groupes"
+      ],
+      "bravo": "C'est juste : 4 groupes, le même nombre qu'avec K-means, mais cette fois sans l'avoir demandé.",
+      "aides": {
+        "nb_groupes": "Vérifie preference, damping=0.9, max_iter=500 et random_state=0."
+      }
+    }
+  }
+}

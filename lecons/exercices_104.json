@@ -1,0 +1,532 @@
+[
+  {
+    "titre": "Lourd ou léger",
+    "consigne": "Range « lourd » dans categorie si le poids dépasse 1000, sinon « leger », sans accent. Affiche categorie.",
+    "indice": "if, une question, deux-points, puis une ligne décalée. Ensuite else:",
+    "code": "poids = 1300\n",
+    "solution": "poids = 1300\nif poids > 1000:\n    categorie = \"lourd\"\nelse:\n    categorie = \"leger\"\nprint(categorie)",
+    "pourquoi": "1000 pile n'est pas au-dessus de 1000 : avec >, il est léger.",
+    "exercice": {
+      "entrees": {
+        "poids": 1300
+      },
+      "attendus": {
+        "categorie": "lourd"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "poids": 200
+          },
+          "attendus": {
+            "categorie": "leger"
+          }
+        },
+        {
+          "entrees": {
+            "poids": 1000
+          },
+          "attendus": {
+            "categorie": "leger"
+          }
+        }
+      ],
+      "affiche": [
+        "categorie"
+      ],
+      "erreurs": [],
+      "bravo": "Juste."
+    },
+    "n": 1,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Court ou long",
+    "consigne": "Range « court » dans trajet si la distance est plus petite que 100, sinon « long ». Affiche trajet.",
+    "indice": "Le signe « plus petit que » est <",
+    "code": "distance = 80\n",
+    "solution": "distance = 80\nif distance < 100:\n    trajet = \"court\"\nelse:\n    trajet = \"long\"\nprint(trajet)",
+    "pourquoi": "else n'a pas de condition : il attrape tout le reste.",
+    "exercice": {
+      "entrees": {
+        "distance": 80
+      },
+      "attendus": {
+        "trajet": "court"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "distance": 100
+          },
+          "attendus": {
+            "trajet": "long"
+          }
+        },
+        {
+          "entrees": {
+            "distance": 350
+          },
+          "attendus": {
+            "trajet": "long"
+          }
+        }
+      ],
+      "affiche": [
+        "trajet"
+      ],
+      "erreurs": [],
+      "bravo": "Juste."
+    },
+    "n": 2,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Comparer un texte",
+    "consigne": "Range « Nord » dans region si la ville est Lille, sinon « autre ». Affiche region.",
+    "indice": "Pour comparer, il faut deux signes égal.",
+    "code": "ville = \"Lille\"\n",
+    "solution": "ville = \"Lille\"\nif ville == \"Lille\":\n    region = \"Nord\"\nelse:\n    region = \"autre\"\nprint(region)",
+    "pourquoi": "« lille » sans majuscule n'est pas égal à « Lille ». Python compare lettre par lettre.",
+    "exercice": {
+      "entrees": {
+        "ville": "Lille"
+      },
+      "attendus": {
+        "region": "Nord"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "ville": "Reims"
+          },
+          "attendus": {
+            "region": "autre"
+          }
+        },
+        {
+          "entrees": {
+            "ville": "lille"
+          },
+          "attendus": {
+            "region": "autre"
+          }
+        }
+      ],
+      "affiche": [
+        "region"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : == compare, = range."
+    },
+    "n": 3,
+    "niveau": "Facile"
+  },
+  {
+    "titre": "Trois niveaux",
+    "consigne": "Range dans etat : « vieux » si l'âge dépasse 10 ans, « moyen » s'il dépasse 5 ans, et « recent » sinon, sans accent. Affiche etat.",
+    "indice": "Commence par la condition la plus exigeante, puis elif, puis else.",
+    "code": "age = 12\n",
+    "solution": "age = 12\nif age > 10:\n    etat = \"vieux\"\nelif age > 5:\n    etat = \"moyen\"\nelse:\n    etat = \"recent\"\nprint(etat)",
+    "pourquoi": "Si on testait age > 5 en premier, un camion de 12 ans serait « moyen » : la deuxième question ne serait jamais posée.",
+    "exercice": {
+      "entrees": {
+        "age": 12
+      },
+      "attendus": {
+        "etat": "vieux"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "age": 8
+          },
+          "attendus": {
+            "etat": "moyen"
+          }
+        },
+        {
+          "entrees": {
+            "age": 5
+          },
+          "attendus": {
+            "etat": "recent"
+          }
+        },
+        {
+          "entrees": {
+            "age": 10
+          },
+          "attendus": {
+            "etat": "moyen"
+          }
+        },
+        {
+          "entrees": {
+            "age": 1
+          },
+          "attendus": {
+            "etat": "recent"
+          }
+        }
+      ],
+      "affiche": [
+        "etat"
+      ],
+      "erreurs": [
+        {
+          "nom": "etat",
+          "valeur": "moyen",
+          "message": "12 dépasse 5, mais aussi 10. Python s'arrête à la première réponse vraie : laquelle mettre en premier ?"
+        }
+      ],
+      "bravo": "Juste, pour les trois niveaux."
+    },
+    "n": 4,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Deux conditions à la fois",
+    "consigne": "Range « haute » dans priorite si le retard dépasse 15 et que le client est important, sinon « normale ». important vaut déjà True ou False. Affiche priorite.",
+    "indice": "« Et » s'écrit and. important est déjà une réponse vraie ou fausse : tu peux l'utiliser telle quelle.",
+    "code": "retard = 20\nimportant = True\n",
+    "solution": "retard = 20\nimportant = True\nif retard > 15 and important:\n    priorite = \"haute\"\nelse:\n    priorite = \"normale\"\nprint(priorite)",
+    "pourquoi": "Écrire important == True marche aussi, mais n'apporte rien : important est déjà vrai ou faux.",
+    "exercice": {
+      "entrees": {
+        "retard": 20,
+        "important": true
+      },
+      "attendus": {
+        "priorite": "haute"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "retard": 20,
+            "important": false
+          },
+          "attendus": {
+            "priorite": "normale"
+          }
+        },
+        {
+          "entrees": {
+            "retard": 5,
+            "important": true
+          },
+          "attendus": {
+            "priorite": "normale"
+          }
+        },
+        {
+          "entrees": {
+            "retard": 0,
+            "important": false
+          },
+          "attendus": {
+            "priorite": "normale"
+          }
+        }
+      ],
+      "affiche": [
+        "priorite"
+      ],
+      "erreurs": [],
+      "bravo": "Juste : les deux doivent être vraies."
+    },
+    "n": 5,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "Le week-end",
+    "consigne": "Range « ferme » dans statut si le jour est samedi ou dimanche, sinon « ouvert ». Affiche statut.",
+    "indice": "« Ou » s'écrit or. Il faut répéter jour == de chaque côté.",
+    "code": "jour = \"dimanche\"\n",
+    "solution": "jour = \"dimanche\"\nif jour == \"samedi\" or jour == \"dimanche\":\n    statut = \"ferme\"\nelse:\n    statut = \"ouvert\"\nprint(statut)",
+    "pourquoi": "Le piège : if jour == \"samedi\" or \"dimanche\" est toujours vrai, car un texte non vide compte comme vrai. Essaie avec mardi.",
+    "exercice": {
+      "entrees": {
+        "jour": "dimanche"
+      },
+      "attendus": {
+        "statut": "ferme"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "jour": "samedi"
+          },
+          "attendus": {
+            "statut": "ferme"
+          }
+        },
+        {
+          "entrees": {
+            "jour": "mardi"
+          },
+          "attendus": {
+            "statut": "ouvert"
+          }
+        }
+      ],
+      "affiche": [
+        "statut"
+      ],
+      "erreurs": [],
+      "bravo": "Juste, même pour un mardi."
+    },
+    "n": 6,
+    "niveau": "Moyen"
+  },
+  {
+    "titre": "La chaîne du froid",
+    "consigne": "Une marchandise doit rester entre 2 et 8 degrés, 2 et 8 compris. Range dans alerte : « trop froid », « trop chaud » ou « ok ». Affiche alerte.",
+    "indice": "Cherche d'abord les deux problèmes. Tout le reste est ok.",
+    "code": "temperature = 9\n",
+    "solution": "temperature = 9\nif temperature < 2:\n    alerte = \"trop froid\"\nelif temperature > 8:\n    alerte = \"trop chaud\"\nelse:\n    alerte = \"ok\"\nprint(alerte)",
+    "pourquoi": "Les erreurs se cachent aux limites. Essaie toujours ton code avec la valeur exacte de la borne.",
+    "exercice": {
+      "entrees": {
+        "temperature": 9
+      },
+      "attendus": {
+        "alerte": "trop chaud"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "temperature": 2
+          },
+          "attendus": {
+            "alerte": "ok"
+          }
+        },
+        {
+          "entrees": {
+            "temperature": 8
+          },
+          "attendus": {
+            "alerte": "ok"
+          }
+        },
+        {
+          "entrees": {
+            "temperature": 1
+          },
+          "attendus": {
+            "alerte": "trop froid"
+          }
+        },
+        {
+          "entrees": {
+            "temperature": 5
+          },
+          "attendus": {
+            "alerte": "ok"
+          }
+        },
+        {
+          "entrees": {
+            "temperature": -3
+          },
+          "attendus": {
+            "alerte": "trop froid"
+          }
+        }
+      ],
+      "affiche": [
+        "alerte"
+      ],
+      "erreurs": [],
+      "bravo": "Juste, y compris à 2 et à 8 degrés pile."
+    },
+    "n": 7,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "Ne pas diviser par zéro",
+    "consigne": "Calcule conso, les litres pour 100 km : les litres divisés par la distance, fois 100. Si le camion n'a pas roulé, conso doit valoir 0, sans plantage. Affiche conso.",
+    "indice": "Pose la question avant de diviser : la distance est-elle égale à 0 ?",
+    "code": "litres = 5\ndistance = 0\n",
+    "solution": "litres = 5\ndistance = 0\nif distance == 0:\n    conso = 0\nelse:\n    conso = litres / distance * 100\nprint(conso)",
+    "pourquoi": "Python ne calcule pas la ligne d'une branche qu'il n'emprunte pas : la division n'a jamais lieu quand la distance vaut 0.",
+    "exercice": {
+      "entrees": {
+        "litres": 5,
+        "distance": 0
+      },
+      "attendus": {
+        "conso": 0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "litres": 60,
+            "distance": 240
+          },
+          "attendus": {
+            "conso": 25.0
+          }
+        },
+        {
+          "entrees": {
+            "litres": 0,
+            "distance": 100
+          },
+          "attendus": {
+            "conso": 0.0
+          }
+        }
+      ],
+      "affiche": [
+        "conso"
+      ],
+      "erreurs": [],
+      "bravo": "Juste, à l'arrêt comme sur la route."
+    },
+    "n": 8,
+    "niveau": "Difficile"
+  },
+  {
+    "titre": "FizzBuzz",
+    "consigne": "Une question d'entretien célèbre, pour un seul nombre. Range dans resultat : « FizzBuzz » si n est divisible par 3 et par 5, « Fizz » s'il est divisible seulement par 3, « Buzz » seulement par 5, et n lui-même sinon. Affiche resultat. Un outil en plus : n % 3 donne le reste de la division par 3 ; il vaut 0 si n est divisible par 3.",
+    "indice": null,
+    "code": "n = 15\n",
+    "solution": "n = 15\nif n % 3 == 0 and n % 5 == 0:\n    resultat = \"FizzBuzz\"\nelif n % 3 == 0:\n    resultat = \"Fizz\"\nelif n % 5 == 0:\n    resultat = \"Buzz\"\nelse:\n    resultat = n\nprint(resultat)",
+    "pourquoi": "Le cas le plus précis passe en premier. Si on teste d'abord n % 3, 15 donne « Fizz » et on ne va jamais plus loin.",
+    "exercice": {
+      "entrees": {
+        "n": 15
+      },
+      "attendus": {
+        "resultat": "FizzBuzz"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "n": 9
+          },
+          "attendus": {
+            "resultat": "Fizz"
+          }
+        },
+        {
+          "entrees": {
+            "n": 10
+          },
+          "attendus": {
+            "resultat": "Buzz"
+          }
+        },
+        {
+          "entrees": {
+            "n": 7
+          },
+          "attendus": {
+            "resultat": 7
+          }
+        },
+        {
+          "entrees": {
+            "n": 30
+          },
+          "attendus": {
+            "resultat": "FizzBuzz"
+          }
+        }
+      ],
+      "affiche": [
+        "resultat"
+      ],
+      "erreurs": [
+        {
+          "nom": "resultat",
+          "valeur": "Fizz",
+          "message": "15 est divisible par 3, mais aussi par 5. Quelle question faut-il poser en premier ?"
+        }
+      ],
+      "bravo": "Juste dans les quatre cas."
+    },
+    "n": 9,
+    "niveau": "Entretien"
+  },
+  {
+    "titre": "Le prix d'un envoi",
+    "consigne": "Calcule prix. Le tarif de base dépend du poids : 5 euros jusqu'à 10 kg compris, 12 euros jusqu'à 50 kg compris, 30 euros au-delà. Au-dessus de 100 km, ajoute 0.1 euro par kilomètre en plus de 100. Si l'envoi est express, double le tout. Affiche prix.",
+    "indice": null,
+    "code": "poids = 40\ndistance = 250\nexpress = True\n",
+    "solution": "poids = 40\ndistance = 250\nexpress = True\nif poids <= 10:\n    prix = 5\nelif poids <= 50:\n    prix = 12\nelse:\n    prix = 30\n\nif distance > 100:\n    prix = prix + (distance - 100) * 0.1\n\nif express:\n    prix = prix * 2\nprint(prix)",
+    "pourquoi": "Trois if séparés, et non des elif, car les trois règles peuvent s'appliquer ensemble. L'ordre compte : on double à la fin.",
+    "exercice": {
+      "entrees": {
+        "poids": 40,
+        "distance": 250,
+        "express": true
+      },
+      "attendus": {
+        "prix": 54.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "poids": 10,
+            "distance": 100,
+            "express": false
+          },
+          "attendus": {
+            "prix": 5
+          }
+        },
+        {
+          "entrees": {
+            "poids": 51,
+            "distance": 80,
+            "express": true
+          },
+          "attendus": {
+            "prix": 60
+          }
+        },
+        {
+          "entrees": {
+            "poids": 50,
+            "distance": 300,
+            "express": false
+          },
+          "attendus": {
+            "prix": 32.0
+          }
+        },
+        {
+          "entrees": {
+            "poids": 2,
+            "distance": 101,
+            "express": true
+          },
+          "attendus": {
+            "prix": 10.2
+          }
+        }
+      ],
+      "affiche": [
+        "prix"
+      ],
+      "erreurs": [
+        {
+          "nom": "prix",
+          "valeur": 39.0,
+          "message": "39 : tu as doublé seulement le tarif de base. Express double aussi les kilomètres."
+        },
+        {
+          "nom": "prix",
+          "valeur": 74.0,
+          "message": "74 : tu comptes tous les kilomètres. Seuls ceux au-dessus de 100 sont payants."
+        }
+      ],
+      "bravo": "Défi réussi : trois règles indépendantes, dans le bon ordre."
+    },
+    "n": 10,
+    "niveau": "Défi"
+  }
+]

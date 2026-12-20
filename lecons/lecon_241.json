@@ -1,0 +1,315 @@
+{
+  "id": 241,
+  "module": "Machine learning",
+  "etape": 4,
+  "numero": 1,
+  "titre": "Comment former des groupes de clients ?",
+  "intro": "Cette fois, personne ne te donne la bonne réponse. K-means cherche des groupes tout seul.",
+  "deja": "Entraîner un modèle à partir de réponses connues (y).",
+  "nouveau": "Travailler sans y : former des groupes autour de centres, et juger s'ils sont bien séparés.",
+  "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, init=\"random\", n_init=1, random_state=4)\nmodel.fit(X)\ndf[\"groupe\"] = model.labels_\nscore = silhouette_score(X, model.labels_)\nprint(score)",
+  "curseurs": [
+    {
+      "nom": "n_clusters",
+      "min": 2,
+      "max": 7,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 8,
+      "aide": "Nombre de groupes demandés"
+    },
+    {
+      "nom": "random_state",
+      "min": 0,
+      "max": 7,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 8,
+      "aide": "Tirage des centres de départ (essaie 3)"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge K-means.",
+      "morceaux": [
+        [
+          "sklearn.cluster",
+          "les méthodes qui forment des groupes"
+        ]
+      ],
+      "sans": "Python ne connaît pas KMeans."
+    },
+    "3": {
+      "fr": "Charge une note pour les groupes.",
+      "morceaux": [
+        [
+          "silhouette_score",
+          "proche de 1 : groupes bien séparés ; proche de 0 : ils se mélangent"
+        ]
+      ],
+      "sans": "Python ne connaît pas silhouette_score."
+    },
+    "5": {
+      "fr": "Lit 174 clients : leurs commandes par mois et leur panier moyen, en euros.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Choisit les deux informations à comparer.",
+      "morceaux": [
+        [
+          "pas de y",
+          "il n'y a aucune réponse à prédire"
+        ],
+        [
+          "pas de test",
+          "on ne cherche pas à prévoir, mais à décrire"
+        ]
+      ],
+      "sans": "X n'existe pas, et fit plante."
+    },
+    "7": {
+      "fr": "Demande 3 groupes, avec un départ au hasard.",
+      "morceaux": [
+        [
+          "n_clusters=3",
+          "c'est toi qui choisis le nombre de groupes"
+        ],
+        [
+          "init=\"random\"",
+          "les premiers centres sont des clients tirés au sort"
+        ],
+        [
+          "n_init=1",
+          "un seul essai, pour bien voir ce qui se passe"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "8": {
+      "fr": "Répète deux gestes jusqu'à ce que plus rien ne bouge.",
+      "morceaux": [
+        [
+          "geste 1",
+          "chaque client rejoint le centre le plus proche"
+        ],
+        [
+          "geste 2",
+          "chaque centre se place au milieu de ses clients"
+        ],
+        [
+          "le curseur",
+          "rejoue ces gestes un par un"
+        ]
+      ],
+      "sans": "le modèle reste vide, et la ligne suivante plante."
+    },
+    "9": {
+      "fr": "Ajoute le numéro du groupe à chaque client.",
+      "morceaux": [
+        [
+          "labels_",
+          "un numéro par client, dans le même ordre"
+        ],
+        [
+          "attention",
+          "le numéro 0, 1 ou 2 ne veut rien dire en lui-même"
+        ]
+      ],
+      "sans": "le tableau n'a pas de colonne groupe, mais le reste marche."
+    },
+    "10": {
+      "fr": "Note la séparation des groupes.",
+      "morceaux": [
+        [
+          "silhouette_score",
+          "compare la distance à son groupe avec la distance au groupe voisin"
+        ]
+      ],
+      "sans": "score n'existe pas, et print plante."
+    },
+    "11": {
+      "fr": "Affiche la note à l'écran.",
+      "morceaux": [
+        [
+          "print( )",
+          "montre le résultat"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Dans X, il y a des clients. Il n'y a pas de colonne « bon groupe ».",
+      "ligne": "model.fit(X)",
+      "question": "Pourquoi n'y a-t-il pas de y ?",
+      "choix": [
+        [
+          "On l'a oublié",
+          "Non : ici, la réponse n'existe pas. On cherche une structure."
+        ],
+        [
+          "Personne ne connaît les groupes à l'avance",
+          "Oui : on appelle ça l'apprentissage non supervisé."
+        ],
+        [
+          "K-means l'invente avant de commencer",
+          "Non : il part de centres au hasard, puis il les améliore."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Un client est à 4 du centre A et à 9 du centre B.",
+      "ligne": "geste 1",
+      "question": "Que fait-il ?",
+      "choix": [
+        [
+          "Il rejoint A",
+          "Oui : toujours le centre le plus proche."
+        ],
+        [
+          "Il rejoint B",
+          "Non : B est plus loin."
+        ],
+        [
+          "Il reste seul",
+          "Non : avec K-means, chaque client a forcément un groupe, même s'il est très loin de tout."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Une colonne va de 0 à 1, une autre de 0 à 50 000.",
+      "ligne": "model.fit(X)",
+      "question": "Quel est le risque ?",
+      "choix": [
+        [
+          "Aucun",
+          "Si : les distances seront presque entièrement décidées par la grande colonne."
+        ],
+        [
+          "La grande colonne décide de tout",
+          "Oui : il faut d'abord mettre les colonnes à la même échelle, par exemple avec StandardScaler."
+        ],
+        [
+          "Python plante",
+          "Non, et c'est le danger : rien ne te prévient."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Deux départs au hasard donnent deux résultats différents.",
+      "ligne": "n_init=10",
+      "question": "Que fait n_init=10 ?",
+      "choix": [
+        [
+          "Il demande 10 groupes",
+          "Non : ça, c'est n_clusters."
+        ],
+        [
+          "Il essaie 10 départs et garde le meilleur",
+          "Oui : c'est la protection contre un mauvais tirage, comme celui de random_state=3."
+        ],
+        [
+          "Il s'arrête après 10 tours",
+          "Non : ça, c'est max_iter."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète K-means, avec 4 groupes.",
+    "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(___=4, n_init=10, random_state=0)\nmodel.fit(___)\nscore = silhouette_score(X, model.___)\nprint(score)",
+    "trous": [
+      {
+        "ok": [
+          "n_clusters"
+        ],
+        "indice": "Premier trou : le nombre de groupes. « Groupes » se dit clusters."
+      },
+      {
+        "ok": [
+          "X"
+        ],
+        "indice": "Deuxième trou : les données. Il n'y a pas de réponse à donner."
+      },
+      {
+        "ok": [
+          "labels_"
+        ],
+        "indice": "Troisième trou : les numéros de groupe. N'oublie pas le tiret bas à la fin."
+      }
+    ],
+    "bravo": "C'est juste. Avec 4 groupes, les clients exceptionnels ont maintenant le leur."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"client\", \"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0)\nmodel.fit(X)\nscore = silhouette_score(X, model.labels_)\nprint(score)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0)\nmodel.fit(X)\nscore = silhouette_score(X, model.labels_)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "bravo": "Réparé : K-means calcule des distances, donc il lui faut seulement des nombres.",
+        "aides": {
+          "score": "Vérifie n_clusters, n_init=10 et random_state=0."
+        }
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais les groupes sont mauvais : le départ est mal tombé. On voudrait 10 essais, et random_state=0.",
+      "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, init=\"random\", n_init=1, random_state=3)\nmodel.fit(X)\nscore = silhouette_score(X, model.labels_)\nprint(score)",
+      "exercice": {
+        "groupes": true,
+        "solution": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0)\nmodel.fit(X)\nscore = silhouette_score(X, model.labels_)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "bravo": "Réparé : avec 10 départs, un mauvais tirage ne décide plus du résultat.",
+        "aides": {
+          "score": "Vérifie n_clusters, n_init=10 et random_state=0."
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le fichier donnees/segments.csv décrit d'autres clients. Mets visites et montant dans X, puis forme 4 groupes avec K-means, n_init=10 et random_state=0. Range la note de séparation dans score, puis affiche-la.",
+    "indices": [
+      "Deux imports de scikit-learn : KMeans et silhouette_score.",
+      "KMeans(n_clusters=4, n_init=10, random_state=0)",
+      "silhouette_score prend X, puis model.labels_"
+    ],
+    "exercice": {
+      "groupes": true,
+      "solution": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/segments.csv\")\nX = df[[\"visites\", \"montant\"]]\nmodel = KMeans(n_clusters=4, n_init=10, random_state=0)\nmodel.fit(X)\nscore = silhouette_score(X, model.labels_)\nprint(score)",
+      "resultats": [
+        "score"
+      ],
+      "bravo": "C'est juste : avec plus de 0.7, ces quatre groupes sont bien séparés.",
+      "aides": {
+        "score": "Vérifie n_clusters, n_init=10 et random_state=0."
+      }
+    }
+  }
+}

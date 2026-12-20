@@ -1,0 +1,137 @@
+{
+  "id": 110,
+  "module": "Fondements Python pour la data",
+  "etape": 2,
+  "numero": 5,
+  "type": "projet",
+  "titre": "Mini-projet : les retards par ville",
+  "intro": "Cinq livraisons, deux villes, et une question : où y a-t-il le plus de retard ? C'est exactement ce que Pandas fera pour toi en une ligne, à l'étape suivante.",
+  "deja": "Les boucles, les conditions, les fonctions et les dictionnaires.",
+  "nouveau": "Découper un problème en petites fonctions, puis les assembler.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "La liste livraisons est déjà écrite. Écris deux fonctions, puis utilise-les pour comparer les villes. Ton programme doit marcher aussi avec d'autres villes.",
+    "code": "livraisons = [\n    {\"ville\": \"Reims\", \"retard\": 12},\n    {\"ville\": \"Lille\", \"retard\": 0},\n    {\"ville\": \"Reims\", \"retard\": 30},\n    {\"ville\": \"Lille\", \"retard\": 8},\n    {\"ville\": \"Reims\", \"retard\": 3},\n]\n",
+    "objectifs": [
+      [
+        "retards_de",
+        "Une fonction retards_de(livraisons, ville) qui renvoie la liste des retards de cette ville"
+      ],
+      [
+        "moyenne",
+        "Une fonction moyenne(valeurs) qui renvoie la moyenne, ou 0 si la liste est vide"
+      ],
+      [
+        "par_ville",
+        "Un dictionnaire : la ville, puis son retard moyen"
+      ],
+      [
+        "pire",
+        "Le nom de la ville qui a le plus grand retard moyen, affiché"
+      ]
+    ],
+    "indices": [
+      "retards_de : une liste vide, une boucle sur les livraisons, un if sur livraison[\"ville\"], puis return.",
+      "par_ville : pars de {}, et pour chaque livraison, écris par_ville[ville] = moyenne(retards_de(livraisons, ville)).",
+      "pire : une boucle sur les villes de par_ville, en gardant la plus grande moyenne. Ou directement : max(par_ville, key=par_ville.get)"
+    ],
+    "exercice": {
+      "entrees": {
+        "livraisons": [
+          {
+            "ville": "Reims",
+            "retard": 12
+          },
+          {
+            "ville": "Lille",
+            "retard": 0
+          },
+          {
+            "ville": "Reims",
+            "retard": 30
+          },
+          {
+            "ville": "Lille",
+            "retard": 8
+          },
+          {
+            "ville": "Reims",
+            "retard": 3
+          }
+        ]
+      },
+      "attendus": {
+        "par_ville": {
+          "Reims": 15.0,
+          "Lille": 4.0
+        },
+        "pire": "Reims"
+      },
+      "autres": [
+        {
+          "entrees": {
+            "livraisons": [
+              {
+                "ville": "Lyon",
+                "retard": 40
+              },
+              {
+                "ville": "Paris",
+                "retard": 10
+              },
+              {
+                "ville": "Lyon",
+                "retard": 20
+              }
+            ]
+          },
+          "attendus": {
+            "par_ville": {
+              "Lyon": 30.0,
+              "Paris": 10.0
+            },
+            "pire": "Lyon"
+          }
+        },
+        {
+          "entrees": {
+            "livraisons": [
+              {
+                "ville": "Metz",
+                "retard": 5
+              }
+            ]
+          },
+          "attendus": {
+            "par_ville": {
+              "Metz": 5.0
+            },
+            "pire": "Metz"
+          }
+        }
+      ],
+      "affiche": [
+        "pire"
+      ],
+      "erreurs": [],
+      "bravo": "Bravo, l'étape 2 est terminée. Ton programme marche aussi avec d'autres villes : je l'ai essayé.",
+      "appels": [
+        {
+          "appel": "retards_de([{'ville': 'A', 'retard': 4}, {'ville': 'B', 'retard': 9}, {'ville': 'A', 'retard': 6}], 'A')",
+          "attendu": [
+            4,
+            6
+          ]
+        },
+        {
+          "appel": "moyenne([4, 6])",
+          "attendu": 5.0
+        },
+        {
+          "appel": "moyenne([])",
+          "attendu": 0
+        }
+      ]
+    }
+  }
+}

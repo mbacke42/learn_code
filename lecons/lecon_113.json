@@ -1,0 +1,418 @@
+{
+  "id": 113,
+  "module": "Fondements Python pour la data",
+  "etape": 3,
+  "numero": 3,
+  "titre": "Comment garder seulement ce qui m'intéresse ?",
+  "intro": "Un vrai fichier a souvent 30 colonnes, et tu en utilises trois. Choisir ses colonnes rend tout plus lisible.",
+  "deja": "Ouvrir un fichier et connaître ses colonnes.",
+  "nouveau": "Prendre une colonne, en prendre plusieurs, et calculer sur l'une d'elles.",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nretards = commandes[\"retard\"]\npetit = commandes[[\"ville\", \"retard\"]]\nmoyenne = commandes[\"retard\"].mean()\nprint(moyenne)",
+  "explications": {
+    "1": {
+      "fr": "Charge Pandas.",
+      "morceaux": [
+        [
+          "as pd",
+          "son surnom habituel"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Lit le fichier et le range dans un tableau.",
+      "morceaux": [
+        [
+          "commandes",
+          "8 lignes et 4 colonnes"
+        ]
+      ],
+      "sans": "commandes n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Prend une seule colonne.",
+      "morceaux": [
+        [
+          "[\"retard\"]",
+          "une paire de crochets, et le nom entre guillemets"
+        ],
+        [
+          "le résultat",
+          "une colonne seule ; Pandas l'appelle une Series"
+        ]
+      ],
+      "sans": "retards n'existe pas, mais le reste marche."
+    },
+    "5": {
+      "fr": "Prend plusieurs colonnes.",
+      "morceaux": [
+        [
+          "[[ … ]]",
+          "deux paires de crochets : la deuxième fabrique une liste de noms"
+        ],
+        [
+          "le résultat",
+          "un tableau plus petit"
+        ],
+        [
+          "commandes",
+          "il ne change pas : il a toujours ses 4 colonnes"
+        ]
+      ],
+      "sans": "petit n'existe pas, mais le reste marche."
+    },
+    "6": {
+      "fr": "Calcule la moyenne d'une colonne.",
+      "morceaux": [
+        [
+          "commandes[\"retard\"]",
+          "d'abord on choisit la colonne"
+        ],
+        [
+          ".mean()",
+          "ensuite on calcule ; il existe aussi .sum(), .max() et .min()"
+        ]
+      ],
+      "sans": "moyenne n'existe pas, et print plante."
+    },
+    "7": {
+      "fr": "Affiche la moyenne.",
+      "morceaux": [
+        [
+          "moyenne",
+          "en minutes"
+        ]
+      ],
+      "sans": "le calcul est fait, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "On veut la colonne ville.",
+      "ligne": "commandes[ville]",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "On obtient la colonne",
+          "Non : sans guillemets, Python cherche une variable appelée ville."
+        ],
+        [
+          "Une erreur NameError",
+          "Oui : il manque les guillemets. Il faut écrire commandes[\"ville\"]."
+        ],
+        [
+          "On obtient toutes les colonnes",
+          "Non : Python s'arrête."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut deux colonnes.",
+      "ligne": "commandes[\"ville\", \"retard\"]",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "On obtient les deux colonnes",
+          "Non : il manque une paire de crochets."
+        ],
+        [
+          "On obtient seulement la première",
+          "Non : Pandas cherche une colonne qui porterait les deux noms à la fois."
+        ],
+        [
+          "Une erreur KeyError",
+          "Oui : pour plusieurs colonnes, il faut une liste, donc deux paires de crochets."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "Après petit = commandes[[\"ville\"]], on écrit :",
+      "ligne": "commandes.shape",
+      "question": "Que vaut cette ligne ?",
+      "choix": [
+        [
+          "(8, 4)",
+          "Oui : choisir des colonnes fabrique un nouveau tableau. L'original ne change pas."
+        ],
+        [
+          "(8, 1)",
+          "Non : ça, c'est petit."
+        ],
+        [
+          "(1, 4)",
+          "Non : on a choisi une colonne, pas une ligne."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Tous les modèles de machine learning commencent par une ligne comme celle-ci.",
+      "ligne": "X = df[[\"distance\"]]",
+      "question": "Pourquoi deux paires de crochets pour une seule colonne ?",
+      "choix": [
+        [
+          "C'est une faute de frappe",
+          "Non : c'est voulu."
+        ],
+        [
+          "Pour obtenir un tableau, et non une colonne seule",
+          "Oui : les modèles attendent un tableau pour X, même s'il n'a qu'une colonne."
+        ],
+        [
+          "Pour aller plus vite",
+          "Non : ça ne change pas la vitesse."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On garde la ville et la distance, puis on cherche la plus grande distance.",
+    "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ntrajets = commandes[[\"ville\", ___]]\nplus_loin = commandes[___].___()\nprint(plus_loin)",
+    "trous": [
+      {
+        "ok": [
+          "\"distance\"",
+          "'distance'"
+        ],
+        "indice": "Premier trou : le nom de la deuxième colonne, avec ses guillemets."
+      },
+      {
+        "ok": [
+          "\"distance\"",
+          "'distance'"
+        ],
+        "indice": "Deuxième trou : la même colonne, avec ses guillemets."
+      },
+      {
+        "ok": [
+          "max"
+        ],
+        "indice": "Troisième trou : le mot qui donne la plus grande valeur, en trois lettres."
+      }
+    ],
+    "bravo": "C'est juste : le trajet le plus long fait 470 km."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante quand il choisit les colonnes. Lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\npetit = commandes[\"ville\", \"retard\"]\nprint(petit)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "petit": {
+            "$tableau": {
+              "ville": [
+                "Reims",
+                "Lille",
+                "Reims",
+                "Lyon",
+                "Lille",
+                "Paris",
+                "Reims",
+                "Lyon"
+              ],
+              "retard": [
+                12,
+                0,
+                30,
+                45,
+                8,
+                0,
+                3,
+                22
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "petit": {
+                "$tableau": {
+                  "ville": [
+                    "Metz",
+                    "Nancy",
+                    "Reims",
+                    "Metz",
+                    "Nancy",
+                    "Paris"
+                  ],
+                  "retard": [
+                    5,
+                    18,
+                    11,
+                    0,
+                    40,
+                    16
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "petit"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : plusieurs colonnes, donc une liste de noms dans les crochets.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "La colonne retard existe dans le fichier, et pourtant Python ne la trouve plus. Pourquoi ?",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes = commandes[[\"ville\", \"distance\"]]\nmoyenne = commandes[\"retard\"].mean()\nprint(moyenne)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "moyenne": 15.0
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "moyenne": 15.0
+            }
+          }
+        ],
+        "affiche": [
+          "moyenne"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : la ligne 4 remplaçait le tableau complet par un plus petit. Donne un autre nom au résultat.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas. On voulait le poids total, 452 kg, mais il répond 1785.",
+      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ntotal = commandes[\"distance\"].sum()\nprint(total)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "total": 452
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/commandes.csv": "donnees/commandes_b.csv"
+            },
+            "attendus": {
+              "total": 250
+            }
+          }
+        ],
+        "affiche": [
+          "total"
+        ],
+        "erreurs": [
+          {
+            "nom": "total",
+            "valeur": 1785,
+            "message": "1785, c'est le total des distances. Quelle colonne contient les poids ?"
+          }
+        ],
+        "bravo": "Réparé. Python ne pouvait pas deviner que c'était la mauvaise colonne : c'est à toi de vérifier.",
+        "fichiers": [
+          "donnees/commandes.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Lis donnees/commandes.csv dans commandes. Fabrique un tableau fiche avec les colonnes ville et poids. Range le plus grand poids dans poids_max, puis affiche-le.",
+    "indices": [
+      "Les deux premières lignes sont les mêmes que dans la leçon.",
+      "fiche = commandes[[\"ville\", \"poids\"]]",
+      "poids_max = commandes[\"poids\"].max()"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "fiche": {
+          "$tableau": {
+            "ville": [
+              "Reims",
+              "Lille",
+              "Reims",
+              "Lyon",
+              "Lille",
+              "Paris",
+              "Reims",
+              "Lyon"
+            ],
+            "poids": [
+              40,
+              100,
+              70,
+              12,
+              65,
+              30,
+              55,
+              80
+            ]
+          }
+        },
+        "poids_max": 100
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/commandes.csv": "donnees/commandes_b.csv"
+          },
+          "attendus": {
+            "fiche": {
+              "$tableau": {
+                "ville": [
+                  "Metz",
+                  "Nancy",
+                  "Reims",
+                  "Metz",
+                  "Nancy",
+                  "Paris"
+                ],
+                "poids": [
+                  20,
+                  90,
+                  45,
+                  10,
+                  60,
+                  25
+                ]
+              }
+            },
+            "poids_max": 90
+          }
+        }
+      ],
+      "affiche": [
+        "poids_max"
+      ],
+      "erreurs": [
+        {
+          "nom": "poids_max",
+          "valeur": 470,
+          "message": "470, c'est la plus grande distance. Prends la colonne poids."
+        }
+      ],
+      "bravo": "C'est juste, et ça marche aussi avec un autre fichier : je l'ai essayé.",
+      "fichiers": [
+        "donnees/commandes.csv"
+      ]
+    }
+  }
+}

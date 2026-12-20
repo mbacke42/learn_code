@@ -1,0 +1,1035 @@
+{
+  "id": 311,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 5,
+  "titre": "Comment classer dans chaque groupe ?",
+  "intro": "Avec groupBy, les quatre livraisons d'un chauffeur deviennent une seule ligne. Une fenêtre les garde toutes, et ajoute à chacune un calcul fait sur son groupe : son rang, le maximum du groupe, sa part du total.",
+  "deja": "groupBy en Spark, et les fenêtres en SQL si tu as fait la leçon 5 du module Ingénierie de données.",
+  "nouveau": "Définir une fenêtre avec Window, classer avec row_number, rank et dense_rank, et garder les N premiers de chaque groupe.",
+  "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nfenetre = Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"prix\").desc())\nclassees = connues.withColumn(\"rang\", F.row_number().over(fenetre))\nmeilleures = classees.filter(F.col(\"rang\") == 1)\nmeilleures.select(\"chauffeur_id\", \"id\", \"prix\").show()",
+  "explications": {
+    "1": {
+      "fr": "Charge Spark, l'outil des fenêtres et les fonctions sur les colonnes.",
+      "morceaux": [
+        [
+          "Window",
+          "fabrique des fenêtres : des groupes et un ordre"
+        ],
+        [
+          "functions as F",
+          "row_number, lag, sum…"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "getOrCreate()",
+          "c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Lit les livraisons : les mêmes que dans le module SQL.",
+      "morceaux": [
+        [
+          "inferSchema=True",
+          "jour devient une vraie date, et les nombres de vrais nombres"
+        ]
+      ],
+      "sans": "livraisons n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Garde les livraisons qui ont un chauffeur.",
+      "morceaux": [
+        [
+          "isNotNull()",
+          "vrai si la case n'est pas vide"
+        ],
+        [
+          "sinon",
+          "les livraisons sans chauffeur formeraient leur propre groupe, null"
+        ]
+      ],
+      "sans": "connues n'existe pas, et la ligne 7 plante."
+    },
+    "6": {
+      "fr": "Décrit une fenêtre : des groupes, et un ordre dans chaque groupe.",
+      "morceaux": [
+        [
+          "partitionBy(\"chauffeur_id\")",
+          "un groupe par chauffeur ; rien n'est réuni, contrairement à groupBy"
+        ],
+        [
+          "orderBy(… .desc())",
+          "la plus chère d'abord"
+        ],
+        [
+          "rien n'est calculé",
+          "fenetre est une description, qu'on utilise ensuite"
+        ],
+        [
+          "en SQL",
+          "OVER (PARTITION BY chauffeur_id ORDER BY prix DESC)"
+        ]
+      ],
+      "sans": "fenetre n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Numérote les livraisons dans chaque groupe.",
+      "morceaux": [
+        [
+          "F.row_number()",
+          "1, 2, 3… sans ex aequo"
+        ],
+        [
+          ".over(fenetre)",
+          "dans quels groupes, et dans quel ordre"
+        ],
+        [
+          "déplace le curseur",
+          "pour un rang, chaque ligne regarde celles qui la précèdent dans son groupe"
+        ]
+      ],
+      "sans": "classees n'existe pas, et la ligne suivante plante."
+    },
+    "8": {
+      "fr": "Garde la première de chaque groupe.",
+      "morceaux": [
+        [
+          "en Spark",
+          "on filtre directement sur le rang ; en SQL, il fallait un WITH"
+        ]
+      ],
+      "sans": "meilleures n'existe pas, et la dernière ligne plante."
+    },
+    "9": {
+      "fr": "Lance le calcul et affiche le résultat.",
+      "morceaux": [
+        [
+          "show()",
+          "l'action : tout le plan s'exécute ici"
+        ]
+      ],
+      "sans": "rien n'est calculé, et tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Le tableau a 18 lignes et 5 chauffeurs.",
+      "ligne": "livraisons.withColumn(\"rang\", F.row_number().over(fenetre))",
+      "question": "Combien de lignes a le résultat ?",
+      "choix": [
+        [
+          "5",
+          "Non : ça, c'est ce que donnerait groupBy."
+        ],
+        [
+          "18",
+          "Oui : une fenêtre ajoute une colonne, sans enlever de ligne."
+        ],
+        [
+          "1",
+          "Non : il n'y a aucun regroupement."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Trois livraisons coûtent 50, 50 et 40 euros, dans le même groupe.",
+      "ligne": "F.dense_rank().over(Window.partitionBy(…).orderBy(F.col(\"prix\").desc()))",
+      "question": "Quels sont les rangs ?",
+      "choix": [
+        [
+          "1, 2, 3",
+          "Non : ça, c'est row_number."
+        ],
+        [
+          "1, 1, 3",
+          "Non : ça, c'est rank, qui saute un rang après une égalité."
+        ],
+        [
+          "1, 1, 2",
+          "Oui : dense_rank ne laisse pas de trou."
+        ]
+      ],
+      "bon": 2
+    },
+    {
+      "avant": "On oublie orderBy.",
+      "ligne": "F.row_number().over(Window.partitionBy(\"client_id\"))",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Spark numérote dans l'ordre du fichier",
+          "Non : il ne veut pas deviner un ordre."
+        ],
+        [
+          "Spark refuse",
+          "Oui : numéroter n'a pas de sens sans ordre. Le message parle d'une fenêtre qui doit être rangée."
+        ],
+        [
+          "Toutes les lignes ont le rang 1",
+          "Non : il refuse avant."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut le prix le plus élevé de chaque client, à côté de chaque livraison.",
+      "ligne": "F.max(\"prix\").over(Window.partitionBy(\"client_id\"))",
+      "question": "Faut-il un orderBy ?",
+      "choix": [
+        [
+          "Oui, toujours",
+          "Non : avec un orderBy, max regarderait seulement jusqu'à la ligne en cours."
+        ],
+        [
+          "Non",
+          "Oui : sans ordre, la fenêtre est tout le groupe. C'est ce qu'on veut pour un maximum ou un total."
+        ],
+        [
+          "Seulement avec desc",
+          "Non : l'ordre ne change rien à un maximum… sauf qu'il réduit la fenêtre."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On garde les deux plus longues livraisons de chaque client.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nfenetre = Window.___(\"client_id\").orderBy(F.col(\"distance\").___())\nclassees = livraisons.withColumn(\"rang\", F.row_number().___(fenetre))\ntop = classees.filter(F.col(\"rang\") <= ___)\ntop.select(\"client_id\", \"id\", \"distance\", \"rang\").show()",
+    "trous": [
+      {
+        "ok": [
+          "partitionBy"
+        ],
+        "indice": "Premier trou : « séparer en groupes », avec un B majuscule."
+      },
+      {
+        "ok": [
+          "desc"
+        ],
+        "indice": "Deuxième trou : du plus grand au plus petit."
+      },
+      {
+        "ok": [
+          "over"
+        ],
+        "indice": "Troisième trou : le mot qui relie une fonction à sa fenêtre."
+      },
+      {
+        "ok": [
+          "2"
+        ],
+        "indice": "Quatrième trou : combien en garde-t-on ?"
+      }
+    ],
+    "bravo": "C'est juste : « les N premiers de chaque groupe » est la question de fenêtre la plus posée en entretien."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut le rang de chaque livraison chez son chauffeur, de la plus chère à la moins chère, puis par id. Spark refuse : lis l'explication.",
+      "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nclassees = connues.withColumn(\"rang\", F.row_number().over(Window.partitionBy(\"chauffeur_id\")))\nclassees.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "classees": {
+            "$tableau": {
+              "chauffeur_id": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                2,
+                2,
+                2,
+                2,
+                3,
+                3,
+                3,
+                4,
+                4,
+                4,
+                4
+              ],
+              "client_id": [
+                1,
+                1,
+                1,
+                4,
+                6,
+                2,
+                2,
+                3,
+                3,
+                3,
+                1,
+                5,
+                5,
+                4,
+                4,
+                6,
+                6
+              ],
+              "distance": [
+                95,
+                95,
+                95,
+                480,
+                455,
+                30,
+                30,
+                210,
+                25,
+                25,
+                10,
+                12,
+                12,
+                40,
+                40,
+                35,
+                470
+              ],
+              "id": [
+                101,
+                105,
+                113,
+                109,
+                117,
+                102,
+                108,
+                111,
+                103,
+                118,
+                110,
+                106,
+                114,
+                104,
+                116,
+                112,
+                107
+              ],
+              "jour": [
+                "date 2026-11-02",
+                "date 2026-11-05",
+                "date 2026-12-01",
+                "date 2026-11-12",
+                "date 2026-12-07",
+                "date 2026-11-02",
+                "date 2026-11-10",
+                "date 2026-11-18",
+                "date 2026-11-02",
+                "date 2026-12-08",
+                "date 2026-11-16",
+                "date 2026-11-06",
+                "date 2026-12-02",
+                "date 2026-11-04",
+                "date 2026-12-04",
+                "date 2026-11-20",
+                "date 2026-11-09"
+              ],
+              "poids": [
+                40,
+                35,
+                45,
+                250,
+                20,
+                100,
+                90,
+                8,
+                5,
+                6,
+                50,
+                10,
+                8,
+                200,
+                180,
+                12,
+                15
+              ],
+              "prix": [
+                120,
+                115,
+                125,
+                610,
+                470,
+                90,
+                85,
+                190,
+                45,
+                45,
+                40,
+                30,
+                28,
+                150,
+                145,
+                60,
+                480
+              ],
+              "rang": [
+                4,
+                5,
+                3,
+                1,
+                2,
+                2,
+                3,
+                1,
+                4,
+                5,
+                1,
+                2,
+                3,
+                2,
+                3,
+                4,
+                1
+              ],
+              "retard": [
+                12,
+                30,
+                5,
+                60,
+                35,
+                0,
+                8,
+                18,
+                0,
+                null,
+                0,
+                0,
+                0,
+                45,
+                15,
+                3,
+                22
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+            },
+            "attendus": {
+              "classees": {
+                "$tableau": {
+                  "chauffeur_id": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    2,
+                    2,
+                    2,
+                    2,
+                    2,
+                    3,
+                    3,
+                    3
+                  ],
+                  "client_id": [
+                    1,
+                    1,
+                    3,
+                    3,
+                    3,
+                    2,
+                    2,
+                    4,
+                    4,
+                    5,
+                    1,
+                    1,
+                    2
+                  ],
+                  "distance": [
+                    20,
+                    20,
+                    380,
+                    60,
+                    60,
+                    150,
+                    150,
+                    255,
+                    260,
+                    15,
+                    20,
+                    22,
+                    140
+                  ],
+                  "id": [
+                    201,
+                    214,
+                    210,
+                    203,
+                    206,
+                    202,
+                    207,
+                    213,
+                    204,
+                    211,
+                    205,
+                    209,
+                    212
+                  ],
+                  "jour": [
+                    "date 2026-11-03",
+                    "date 2026-12-10",
+                    "date 2026-12-02",
+                    "date 2026-11-04",
+                    "date 2026-11-17",
+                    "date 2026-11-04",
+                    "date 2026-11-20",
+                    "date 2026-12-09",
+                    "date 2026-11-04",
+                    "date 2026-12-03",
+                    "date 2026-11-12",
+                    "date 2026-12-01",
+                    "date 2026-12-05"
+                  ],
+                  "poids": [
+                    15,
+                    10,
+                    30,
+                    90,
+                    95,
+                    70,
+                    65,
+                    190,
+                    160,
+                    110,
+                    12,
+                    18,
+                    60
+                  ],
+                  "prix": [
+                    40,
+                    36,
+                    400,
+                    110,
+                    112,
+                    160,
+                    155,
+                    330,
+                    320,
+                    52,
+                    38,
+                    42,
+                    150
+                  ],
+                  "rang": [
+                    4,
+                    5,
+                    1,
+                    3,
+                    2,
+                    3,
+                    4,
+                    1,
+                    2,
+                    5,
+                    3,
+                    2,
+                    1
+                  ],
+                  "retard": [
+                    20,
+                    0,
+                    28,
+                    35,
+                    41,
+                    0,
+                    17,
+                    19,
+                    50,
+                    0,
+                    0,
+                    4,
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "rang"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : un rang a besoin d'un ordre.",
+        "fichiers": [
+          "donnees/sql/livraisons.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "On veut le rang de chaque livraison chez son client, de la plus récente à la plus ancienne, puis par id décroissant. Celui-ci ne plante pas, mais les rangs vont jusqu'à 18.",
+      "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclassees = livraisons.withColumn(\"rang\", F.row_number().over(Window.orderBy(F.col(\"jour\").desc(), F.col(\"id\").desc())))\nclassees.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "classees": {
+            "$tableau": {
+              "chauffeur_id": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                2,
+                2,
+                2,
+                2,
+                3,
+                3,
+                3,
+                4,
+                4,
+                4,
+                4,
+                null
+              ],
+              "client_id": [
+                1,
+                1,
+                1,
+                4,
+                6,
+                2,
+                2,
+                3,
+                3,
+                3,
+                1,
+                5,
+                5,
+                4,
+                4,
+                6,
+                6,
+                2
+              ],
+              "distance": [
+                95,
+                95,
+                95,
+                480,
+                455,
+                30,
+                30,
+                210,
+                25,
+                25,
+                10,
+                12,
+                12,
+                40,
+                40,
+                35,
+                470,
+                220
+              ],
+              "id": [
+                101,
+                105,
+                113,
+                109,
+                117,
+                102,
+                108,
+                111,
+                103,
+                118,
+                110,
+                106,
+                114,
+                104,
+                116,
+                112,
+                107,
+                115
+              ],
+              "jour": [
+                "date 2026-11-02",
+                "date 2026-11-05",
+                "date 2026-12-01",
+                "date 2026-11-12",
+                "date 2026-12-07",
+                "date 2026-11-02",
+                "date 2026-11-10",
+                "date 2026-11-18",
+                "date 2026-11-02",
+                "date 2026-12-08",
+                "date 2026-11-16",
+                "date 2026-11-06",
+                "date 2026-12-02",
+                "date 2026-11-04",
+                "date 2026-12-04",
+                "date 2026-11-20",
+                "date 2026-11-09",
+                "date 2026-12-03"
+              ],
+              "poids": [
+                40,
+                35,
+                45,
+                250,
+                20,
+                100,
+                90,
+                8,
+                5,
+                6,
+                50,
+                10,
+                8,
+                200,
+                180,
+                12,
+                15,
+                120
+              ],
+              "prix": [
+                120,
+                115,
+                125,
+                610,
+                470,
+                90,
+                85,
+                190,
+                45,
+                45,
+                40,
+                30,
+                28,
+                150,
+                145,
+                60,
+                480,
+                260
+              ],
+              "rang": [
+                4,
+                3,
+                1,
+                2,
+                1,
+                3,
+                2,
+                2,
+                3,
+                1,
+                2,
+                2,
+                1,
+                3,
+                1,
+                2,
+                3,
+                1
+              ],
+              "retard": [
+                12,
+                30,
+                5,
+                60,
+                35,
+                0,
+                8,
+                18,
+                0,
+                null,
+                0,
+                0,
+                0,
+                45,
+                15,
+                3,
+                22,
+                null
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+            },
+            "attendus": {
+              "classees": {
+                "$tableau": {
+                  "chauffeur_id": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    2,
+                    2,
+                    2,
+                    2,
+                    2,
+                    3,
+                    3,
+                    3,
+                    null
+                  ],
+                  "client_id": [
+                    1,
+                    1,
+                    3,
+                    3,
+                    3,
+                    2,
+                    2,
+                    4,
+                    4,
+                    5,
+                    1,
+                    1,
+                    2,
+                    4
+                  ],
+                  "distance": [
+                    20,
+                    20,
+                    380,
+                    60,
+                    60,
+                    150,
+                    150,
+                    255,
+                    260,
+                    15,
+                    20,
+                    22,
+                    140,
+                    260
+                  ],
+                  "id": [
+                    201,
+                    214,
+                    210,
+                    203,
+                    206,
+                    202,
+                    207,
+                    213,
+                    204,
+                    211,
+                    205,
+                    209,
+                    212,
+                    208
+                  ],
+                  "jour": [
+                    "date 2026-11-03",
+                    "date 2026-12-10",
+                    "date 2026-12-02",
+                    "date 2026-11-04",
+                    "date 2026-11-17",
+                    "date 2026-11-04",
+                    "date 2026-11-20",
+                    "date 2026-12-09",
+                    "date 2026-11-04",
+                    "date 2026-12-03",
+                    "date 2026-11-12",
+                    "date 2026-12-01",
+                    "date 2026-12-05",
+                    "date 2026-11-25"
+                  ],
+                  "poids": [
+                    15,
+                    10,
+                    30,
+                    90,
+                    95,
+                    70,
+                    65,
+                    190,
+                    160,
+                    110,
+                    12,
+                    18,
+                    60,
+                    210
+                  ],
+                  "prix": [
+                    40,
+                    36,
+                    400,
+                    110,
+                    112,
+                    160,
+                    155,
+                    330,
+                    320,
+                    52,
+                    38,
+                    42,
+                    150,
+                    350
+                  ],
+                  "rang": [
+                    4,
+                    1,
+                    1,
+                    3,
+                    2,
+                    3,
+                    2,
+                    1,
+                    3,
+                    1,
+                    3,
+                    2,
+                    1,
+                    2
+                  ],
+                  "retard": [
+                    20,
+                    0,
+                    28,
+                    35,
+                    41,
+                    0,
+                    17,
+                    19,
+                    50,
+                    0,
+                    0,
+                    4,
+                    null,
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "rang"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : sans partitionBy, toutes les lignes forment un seul groupe.",
+        "fichiers": [
+          "donnees/sql/livraisons.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Pour chaque client, trouve sa livraison la plus longue. À distance égale, le plus petit id passe en premier.\nFabrique longues, avec exactement les colonnes client_id, id, distance et nombre : le nombre total de livraisons de ce client.\nAffiche longues avec show.",
+    "indices": [
+      "Deux fenêtres : une avec orderBy pour le rang, une sans pour compter tout le groupe.",
+      "F.count(\"*\").over(Window.partitionBy(\"client_id\"))",
+      "Calcule nombre avant de filtrer sur le rang : après le filtre, il ne reste qu'une ligne par client."
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "longues": {
+          "$tableau": {
+            "client_id": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "distance": [
+              95,
+              220,
+              210,
+              480,
+              12,
+              470
+            ],
+            "id": [
+              101,
+              115,
+              111,
+              109,
+              106,
+              107
+            ],
+            "nombre": [
+              4,
+              3,
+              3,
+              3,
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "longues": {
+              "$tableau": {
+                "client_id": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "distance": [
+                  22,
+                  150,
+                  380,
+                  260,
+                  15
+                ],
+                "id": [
+                  209,
+                  202,
+                  210,
+                  204,
+                  211
+                ],
+                "nombre": [
+                  4,
+                  3,
+                  3,
+                  3,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "nombre"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : tu as compté avant de filtrer, et c'est tout le piège.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    }
+  }
+}

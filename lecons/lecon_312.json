@@ -1,0 +1,1115 @@
+{
+  "id": 312,
+  "module": "PySpark",
+  "etape": 2,
+  "numero": 6,
+  "titre": "Comment comparer avec la ligne d'avant ?",
+  "intro": "Le prix monte-t-il ? Combien de jours entre deux commandes ? Où en est le chiffre d'affaires du mois ? Toutes ces questions comparent une ligne à celles qui l'entourent. Une fenêtre rangée dans le temps permet de le faire.",
+  "deja": "Les fenêtres pour classer.",
+  "nouveau": "Lire la ligne d'avant avec lag, cumuler, et calculer une moyenne mobile avec rowsBetween.",
+  "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\ndeux = livraisons.filter(F.col(\"chauffeur_id\").isin(1, 4))\nordre = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nsuivi = deux.withColumn(\"avant\", F.lag(\"prix\").over(ordre))\nsuivi = suivi.withColumn(\"cumul\", F.sum(\"prix\").over(ordre))\nsuivi = suivi.withColumn(\"mobile\", F.round(F.avg(\"prix\").over(ordre.rowsBetween(-2, 0)), 1))\nsuivi.select(\"chauffeur_id\", \"id\", \"prix\", \"avant\", \"cumul\", \"mobile\").show()",
+  "explications": {
+    "1": {
+      "fr": "Charge Spark, l'outil des fenêtres et les fonctions sur les colonnes.",
+      "morceaux": [
+        [
+          "Window",
+          "fabrique des fenêtres : des groupes et un ordre"
+        ],
+        [
+          "functions as F",
+          "row_number, lag, sum…"
+        ]
+      ],
+      "sans": "SparkSession n'existe pas, et la ligne 3 plante."
+    },
+    "3": {
+      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "morceaux": [
+        [
+          "getOrCreate()",
+          "c'est cette ligne qui prend quelques secondes"
+        ]
+      ],
+      "sans": "spark n'existe pas, et la ligne suivante plante."
+    },
+    "4": {
+      "fr": "Lit les livraisons : les mêmes que dans le module SQL.",
+      "morceaux": [
+        [
+          "inferSchema=True",
+          "jour devient une vraie date, et les nombres de vrais nombres"
+        ]
+      ],
+      "sans": "livraisons n'existe pas, et la ligne suivante plante."
+    },
+    "5": {
+      "fr": "Garde deux chauffeurs, pour que le dessin reste lisible.",
+      "morceaux": [
+        [
+          "isin(1, 4)",
+          "vrai si la valeur est dans la liste ; en SQL, IN (1, 4)"
+        ]
+      ],
+      "sans": "deux n'existe pas, et la ligne 7 plante."
+    },
+    "6": {
+      "fr": "Décrit une fenêtre rangée dans le temps.",
+      "morceaux": [
+        [
+          "orderBy(\"jour\", \"id\")",
+          "id départage deux livraisons du même jour : sans lui, l'ordre pourrait changer d'une exécution à l'autre"
+        ]
+      ],
+      "sans": "ordre n'existe pas, et la ligne suivante plante."
+    },
+    "7": {
+      "fr": "Va chercher le prix de la livraison précédente.",
+      "morceaux": [
+        [
+          "F.lag(\"prix\")",
+          "la ligne d'avant ; F.lead donne celle d'après"
+        ],
+        [
+          "null",
+          "la première livraison de chaque chauffeur n'a rien avant elle"
+        ]
+      ],
+      "sans": "la colonne avant disparaît, et la dernière ligne plante."
+    },
+    "8": {
+      "fr": "Additionne les prix, du début jusqu'à cette ligne.",
+      "morceaux": [
+        [
+          "avec orderBy",
+          "la somme devient un cumul : déplace le curseur, la fenêtre grandit"
+        ],
+        [
+          "sans orderBy",
+          "ce serait le total du chauffeur, sur chaque ligne"
+        ]
+      ],
+      "sans": "la colonne cumul disparaît, et la dernière ligne plante."
+    },
+    "9": {
+      "fr": "Fait la moyenne de cette livraison et des deux d'avant.",
+      "morceaux": [
+        [
+          "rowsBetween(-2, 0)",
+          "de deux lignes avant jusqu'à la ligne en cours"
+        ],
+        [
+          "une moyenne mobile",
+          "elle lisse les variations d'un jour à l'autre"
+        ],
+        [
+          "au début",
+          "il n'y a qu'une ou deux lignes à regarder"
+        ]
+      ],
+      "sans": "la colonne mobile disparaît, et la dernière ligne plante."
+    },
+    "10": {
+      "fr": "Lance le calcul et affiche le résultat.",
+      "morceaux": [
+        [
+          "show()",
+          "l'action"
+        ]
+      ],
+      "sans": "rien n'est calculé, et tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un client a trois livraisons, aux prix 100, 120 et 90.",
+      "ligne": "F.lag(\"prix\").over(Window.partitionBy(\"client_id\").orderBy(\"jour\"))",
+      "question": "Que contient la colonne, dans l'ordre ?",
+      "choix": [
+        [
+          "null, 100, 120",
+          "Oui : chaque ligne reçoit le prix de la précédente, et la première n'en a pas."
+        ],
+        [
+          "100, 120, 90",
+          "Non : ça, c'est le prix lui-même."
+        ],
+        [
+          "120, 90, null",
+          "Non : ça, c'est F.lead."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On calcule un cumul, mais on oublie orderBy.",
+      "ligne": "F.sum(\"prix\").over(Window.partitionBy(\"client_id\"))",
+      "question": "Qu'obtient-on ?",
+      "choix": [
+        [
+          "Le cumul",
+          "Non : sans ordre, Spark ne sait pas ce qui vient avant."
+        ],
+        [
+          "Le total du client, sur chaque ligne",
+          "Oui : la fenêtre est tout le groupe."
+        ],
+        [
+          "Une erreur",
+          "Non : c'est permis, et souvent utile."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Deux livraisons d'un client ont lieu le même jour.",
+      "ligne": "Window.partitionBy(\"client_id\").orderBy(\"jour\")",
+      "question": "Quel est le risque ?",
+      "choix": [
+        [
+          "Aucun",
+          "Si : l'ordre entre les deux n'est pas fixé."
+        ],
+        [
+          "Le cumul compte les deux d'un coup",
+          "Oui : par défaut, les lignes à égalité sont prises ensemble. Ajoute \"id\" à orderBy pour un ordre exact."
+        ],
+        [
+          "Spark refuse",
+          "Non : il accepte, et c'est le danger."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "On veut la moyenne des trois dernières livraisons, celle-ci comprise.",
+      "ligne": "ordre.rowsBetween(___, 0)",
+      "question": "Que faut-il écrire ?",
+      "choix": [
+        [
+          "-3",
+          "Non : avec la ligne en cours, ça ferait quatre lignes."
+        ],
+        [
+          "-2",
+          "Oui : deux lignes avant, plus celle-ci."
+        ],
+        [
+          "Window.unboundedPreceding",
+          "Non : ce serait depuis le début."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "On calcule l'écart de chaque retard avec le retard précédent du même client.",
+    "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nordre = Window.___(\"client_id\").orderBy(\"jour\", ___)\nsuivi = livraisons.withColumn(\"avant\", F.___(\"retard\").over(ordre))\nsuivi = suivi.withColumn(\"ecart\", F.col(\"retard\") - F.col(___))\nsuivi.select(\"client_id\", \"id\", \"retard\", \"avant\", \"ecart\").show()",
+    "trous": [
+      {
+        "ok": [
+          "partitionBy"
+        ],
+        "indice": "Premier trou : un groupe par client."
+      },
+      {
+        "ok": [
+          "\"id\"",
+          "'id'"
+        ],
+        "indice": "Deuxième trou : la colonne qui départage deux livraisons du même jour, entre guillemets."
+      },
+      {
+        "ok": [
+          "lag"
+        ],
+        "indice": "Troisième trou : « la ligne d'avant », en trois lettres."
+      },
+      {
+        "ok": [
+          "\"avant\"",
+          "'avant'"
+        ],
+        "indice": "Quatrième trou : la colonne calculée à la ligne du dessus."
+      }
+    ],
+    "bravo": "C'est juste. Un retard inconnu donne un écart inconnu : null n'est pas zéro."
+  },
+  "reparer": [
+    {
+      "consigne": "On veut, pour chaque client, le prix de sa livraison précédente. Spark refuse : il manque quelque chose à lag.",
+      "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nordre = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nsuivi = livraisons.withColumn(\"avant\", F.lag(\"prix\"))\nsuivi.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "suivi": {
+            "$tableau": {
+              "avant": [
+                115,
+                120,
+                150,
+                190,
+                30,
+                40,
+                45,
+                480,
+                60,
+                610,
+                85,
+                90,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+              ],
+              "chauffeur_id": [
+                3,
+                1,
+                1,
+                2,
+                3,
+                1,
+                2,
+                4,
+                1,
+                4,
+                null,
+                2,
+                1,
+                2,
+                2,
+                3,
+                4,
+                4
+              ],
+              "client_id": [
+                1,
+                1,
+                4,
+                3,
+                5,
+                1,
+                3,
+                6,
+                6,
+                4,
+                2,
+                2,
+                1,
+                2,
+                3,
+                5,
+                4,
+                6
+              ],
+              "distance": [
+                10,
+                95,
+                480,
+                25,
+                12,
+                95,
+                210,
+                35,
+                455,
+                40,
+                220,
+                30,
+                95,
+                30,
+                25,
+                12,
+                40,
+                470
+              ],
+              "id": [
+                110,
+                105,
+                109,
+                118,
+                114,
+                113,
+                111,
+                112,
+                117,
+                116,
+                115,
+                108,
+                101,
+                102,
+                103,
+                106,
+                104,
+                107
+              ],
+              "jour": [
+                "date 2026-11-16",
+                "date 2026-11-05",
+                "date 2026-11-12",
+                "date 2026-12-08",
+                "date 2026-12-02",
+                "date 2026-12-01",
+                "date 2026-11-18",
+                "date 2026-11-20",
+                "date 2026-12-07",
+                "date 2026-12-04",
+                "date 2026-12-03",
+                "date 2026-11-10",
+                "date 2026-11-02",
+                "date 2026-11-02",
+                "date 2026-11-02",
+                "date 2026-11-06",
+                "date 2026-11-04",
+                "date 2026-11-09"
+              ],
+              "poids": [
+                50,
+                35,
+                250,
+                6,
+                8,
+                45,
+                8,
+                12,
+                20,
+                180,
+                120,
+                90,
+                40,
+                100,
+                5,
+                10,
+                200,
+                15
+              ],
+              "prix": [
+                40,
+                115,
+                610,
+                45,
+                28,
+                125,
+                190,
+                60,
+                470,
+                145,
+                260,
+                85,
+                120,
+                90,
+                45,
+                30,
+                150,
+                480
+              ],
+              "retard": [
+                0,
+                30,
+                60,
+                null,
+                0,
+                5,
+                18,
+                3,
+                35,
+                15,
+                null,
+                8,
+                12,
+                0,
+                0,
+                0,
+                45,
+                22
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+            },
+            "attendus": {
+              "suivi": {
+                "$tableau": {
+                  "avant": [
+                    110,
+                    112,
+                    155,
+                    160,
+                    320,
+                    350,
+                    38,
+                    40,
+                    42,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null
+                  ],
+                  "chauffeur_id": [
+                    1,
+                    1,
+                    3,
+                    2,
+                    null,
+                    2,
+                    3,
+                    3,
+                    1,
+                    1,
+                    1,
+                    2,
+                    2,
+                    2
+                  ],
+                  "client_id": [
+                    3,
+                    3,
+                    2,
+                    2,
+                    4,
+                    4,
+                    1,
+                    1,
+                    1,
+                    1,
+                    3,
+                    2,
+                    4,
+                    5
+                  ],
+                  "distance": [
+                    60,
+                    380,
+                    140,
+                    150,
+                    260,
+                    255,
+                    22,
+                    20,
+                    20,
+                    20,
+                    60,
+                    150,
+                    260,
+                    15
+                  ],
+                  "id": [
+                    206,
+                    210,
+                    212,
+                    207,
+                    208,
+                    213,
+                    209,
+                    205,
+                    214,
+                    201,
+                    203,
+                    202,
+                    204,
+                    211
+                  ],
+                  "jour": [
+                    "date 2026-11-17",
+                    "date 2026-12-02",
+                    "date 2026-12-05",
+                    "date 2026-11-20",
+                    "date 2026-11-25",
+                    "date 2026-12-09",
+                    "date 2026-12-01",
+                    "date 2026-11-12",
+                    "date 2026-12-10",
+                    "date 2026-11-03",
+                    "date 2026-11-04",
+                    "date 2026-11-04",
+                    "date 2026-11-04",
+                    "date 2026-12-03"
+                  ],
+                  "poids": [
+                    95,
+                    30,
+                    60,
+                    65,
+                    210,
+                    190,
+                    18,
+                    12,
+                    10,
+                    15,
+                    90,
+                    70,
+                    160,
+                    110
+                  ],
+                  "prix": [
+                    112,
+                    400,
+                    150,
+                    155,
+                    350,
+                    330,
+                    42,
+                    38,
+                    36,
+                    40,
+                    110,
+                    160,
+                    320,
+                    52
+                  ],
+                  "retard": [
+                    41,
+                    28,
+                    null,
+                    17,
+                    null,
+                    19,
+                    4,
+                    0,
+                    0,
+                    20,
+                    35,
+                    0,
+                    50,
+                    0
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "avant"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : lag a besoin d'une fenêtre pour savoir ce qui vient avant.",
+        "fichiers": [
+          "donnees/sql/livraisons.csv"
+        ]
+      }
+    },
+    {
+      "consigne": "On veut le cumul des prix de chaque chauffeur connu, par jour puis par id. Celui-ci ne plante pas, mais le cumul ne repart pas de zéro pour chaque chauffeur.",
+      "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\ncumuls = connues.withColumn(\"cumul\", F.sum(\"prix\").over(Window.orderBy(\"jour\", \"id\")))\ncumuls.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "cumuls": {
+            "$tableau": {
+              "chauffeur_id": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                2,
+                2,
+                2,
+                2,
+                2,
+                3,
+                3,
+                3,
+                4,
+                4,
+                4,
+                4
+              ],
+              "client_id": [
+                1,
+                1,
+                1,
+                4,
+                6,
+                2,
+                2,
+                3,
+                3,
+                3,
+                1,
+                5,
+                5,
+                4,
+                4,
+                6,
+                6
+              ],
+              "cumul": [
+                120,
+                235,
+                970,
+                845,
+                1440,
+                220,
+                90,
+                135,
+                410,
+                455,
+                70,
+                30,
+                98,
+                150,
+                835,
+                630,
+                690
+              ],
+              "distance": [
+                95,
+                95,
+                95,
+                480,
+                455,
+                30,
+                30,
+                25,
+                210,
+                25,
+                10,
+                12,
+                12,
+                40,
+                40,
+                470,
+                35
+              ],
+              "id": [
+                101,
+                105,
+                113,
+                109,
+                117,
+                108,
+                102,
+                103,
+                111,
+                118,
+                110,
+                106,
+                114,
+                104,
+                116,
+                107,
+                112
+              ],
+              "jour": [
+                "date 2026-11-02",
+                "date 2026-11-05",
+                "date 2026-12-01",
+                "date 2026-11-12",
+                "date 2026-12-07",
+                "date 2026-11-10",
+                "date 2026-11-02",
+                "date 2026-11-02",
+                "date 2026-11-18",
+                "date 2026-12-08",
+                "date 2026-11-16",
+                "date 2026-11-06",
+                "date 2026-12-02",
+                "date 2026-11-04",
+                "date 2026-12-04",
+                "date 2026-11-09",
+                "date 2026-11-20"
+              ],
+              "poids": [
+                40,
+                35,
+                45,
+                250,
+                20,
+                90,
+                100,
+                5,
+                8,
+                6,
+                50,
+                10,
+                8,
+                200,
+                180,
+                15,
+                12
+              ],
+              "prix": [
+                120,
+                115,
+                125,
+                610,
+                470,
+                85,
+                90,
+                45,
+                190,
+                45,
+                40,
+                30,
+                28,
+                150,
+                145,
+                480,
+                60
+              ],
+              "retard": [
+                12,
+                30,
+                5,
+                60,
+                35,
+                8,
+                0,
+                0,
+                18,
+                null,
+                0,
+                0,
+                0,
+                45,
+                15,
+                22,
+                3
+              ]
+            }
+          }
+        },
+        "autres": [
+          {
+            "entrees": {},
+            "fichiers": {
+              "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+            },
+            "attendus": {
+              "cumuls": {
+                "$tableau": {
+                  "chauffeur_id": [
+                    1,
+                    1,
+                    1,
+                    1,
+                    1,
+                    2,
+                    2,
+                    2,
+                    2,
+                    2,
+                    3,
+                    3,
+                    3
+                  ],
+                  "client_id": [
+                    1,
+                    1,
+                    3,
+                    3,
+                    3,
+                    2,
+                    2,
+                    4,
+                    4,
+                    5,
+                    1,
+                    1,
+                    2
+                  ],
+                  "cumul": [
+                    40,
+                    698,
+                    150,
+                    262,
+                    662,
+                    160,
+                    635,
+                    1017,
+                    480,
+                    687,
+                    38,
+                    80,
+                    230
+                  ],
+                  "distance": [
+                    20,
+                    20,
+                    60,
+                    60,
+                    380,
+                    150,
+                    150,
+                    255,
+                    260,
+                    15,
+                    20,
+                    22,
+                    140
+                  ],
+                  "id": [
+                    201,
+                    214,
+                    203,
+                    206,
+                    210,
+                    202,
+                    207,
+                    213,
+                    204,
+                    211,
+                    205,
+                    209,
+                    212
+                  ],
+                  "jour": [
+                    "date 2026-11-03",
+                    "date 2026-12-10",
+                    "date 2026-11-04",
+                    "date 2026-11-17",
+                    "date 2026-12-02",
+                    "date 2026-11-04",
+                    "date 2026-11-20",
+                    "date 2026-12-09",
+                    "date 2026-11-04",
+                    "date 2026-12-03",
+                    "date 2026-11-12",
+                    "date 2026-12-01",
+                    "date 2026-12-05"
+                  ],
+                  "poids": [
+                    15,
+                    10,
+                    90,
+                    95,
+                    30,
+                    70,
+                    65,
+                    190,
+                    160,
+                    110,
+                    12,
+                    18,
+                    60
+                  ],
+                  "prix": [
+                    40,
+                    36,
+                    110,
+                    112,
+                    400,
+                    160,
+                    155,
+                    330,
+                    320,
+                    52,
+                    38,
+                    42,
+                    150
+                  ],
+                  "retard": [
+                    20,
+                    0,
+                    35,
+                    41,
+                    28,
+                    0,
+                    17,
+                    19,
+                    50,
+                    0,
+                    0,
+                    4,
+                    null
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "affiche": [
+          "cumul"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : partitionBy fait repartir le cumul de zéro.",
+        "fichiers": [
+          "donnees/sql/livraisons.csv"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Pour chaque livraison qui a un chauffeur, calcule km_cumul : les kilomètres du chauffeur depuis sa première livraison, celle-ci comprise, par jour puis par id. Calcule aussi km_total : tous les kilomètres de ce chauffeur.\nFabrique kms, avec exactement chauffeur_id, id, km_cumul et km_total. Affiche-le.",
+    "indices": [
+      "Une même fenêtre de groupes, avec ou sans orderBy.",
+      "F.sum(\"distance\").over(w.orderBy(\"jour\", \"id\")) pour le cumul.",
+      "F.sum(\"distance\").over(w) pour le total."
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "kms": {
+          "$tableau": {
+            "chauffeur_id": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "id": [
+              101,
+              105,
+              109,
+              113,
+              117,
+              102,
+              103,
+              108,
+              111,
+              118,
+              106,
+              110,
+              114,
+              104,
+              107,
+              112,
+              116
+            ],
+            "km_cumul": [
+              95,
+              190,
+              670,
+              765,
+              1220,
+              30,
+              55,
+              85,
+              295,
+              320,
+              12,
+              22,
+              34,
+              40,
+              510,
+              545,
+              585
+            ],
+            "km_total": [
+              1220,
+              1220,
+              1220,
+              1220,
+              1220,
+              320,
+              320,
+              320,
+              320,
+              320,
+              34,
+              34,
+              34,
+              585,
+              585,
+              585,
+              585
+            ]
+          }
+        }
+      },
+      "autres": [
+        {
+          "entrees": {},
+          "fichiers": {
+            "donnees/sql/livraisons.csv": "donnees/sql_b/livraisons.csv"
+          },
+          "attendus": {
+            "kms": {
+              "$tableau": {
+                "chauffeur_id": [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  3,
+                  3
+                ],
+                "id": [
+                  201,
+                  203,
+                  206,
+                  210,
+                  214,
+                  202,
+                  204,
+                  207,
+                  211,
+                  213,
+                  205,
+                  209,
+                  212
+                ],
+                "km_cumul": [
+                  20,
+                  80,
+                  140,
+                  520,
+                  540,
+                  150,
+                  410,
+                  560,
+                  575,
+                  830,
+                  20,
+                  42,
+                  182
+                ],
+                "km_total": [
+                  540,
+                  540,
+                  540,
+                  540,
+                  540,
+                  830,
+                  830,
+                  830,
+                  830,
+                  830,
+                  182,
+                  182,
+                  182
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "affiche": [
+        "km_total"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : la même somme, avec ou sans ordre, et deux résultats différents.",
+      "fichiers": [
+        "donnees/sql/livraisons.csv"
+      ]
+    }
+  }
+}

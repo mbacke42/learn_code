@@ -1,0 +1,334 @@
+{
+  "id": 272,
+  "module": "Machine learning",
+  "etape": 7,
+  "numero": 2,
+  "titre": "À quoi servent les couches ?",
+  "intro": "Un neurone trace un seul trait. En plaçant plusieurs neurones côte à côte, le réseau peut entourer une zone.",
+  "deja": "Un neurone : une somme avec des poids, puis une courbe en S.",
+  "nouveau": "Assembler des neurones en couches, et voir le trait dessiné par chacun.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(3,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+  "curseurs": [
+    {
+      "nom": "neurones",
+      "avant": "hidden_layer_sizes=(",
+      "min": 1,
+      "max": 12,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 10,
+      "aide": "Nombre de neurones dans la couche cachée"
+    }
+  ],
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement d'un côté, test de l'autre"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge le réseau de neurones.",
+      "morceaux": [
+        [
+          "MLPClassifier",
+          "MLP : « perceptron multicouche », plusieurs couches de neurones"
+        ]
+      ],
+      "sans": "Python ne connaît pas MLPClassifier."
+    },
+    "5": {
+      "fr": "Lit 280 adresses autour du dépôt.",
+      "morceaux": [
+        [
+          "pd.read_csv(…)",
+          "transforme le fichier en tableau"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée, et la ligne suivante plante."
+    },
+    "6": {
+      "fr": "Choisit la position, en kilomètres depuis le dépôt.",
+      "morceaux": [
+        [
+          "est, nord",
+          "0 et 0 : le dépôt ; négatif : à l'ouest ou au sud"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "7": {
+      "fr": "Choisit la réponse : livraison en moins d'une heure, ou non.",
+      "morceaux": [
+        [
+          "à regarder",
+          "les adresses rapides forment une zone ronde"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "8": {
+      "fr": "Cache 30 % des lignes pour le test.",
+      "morceaux": [
+        [
+          "X_train, y_train",
+          "pour apprendre"
+        ],
+        [
+          "X_test, y_test",
+          "pour vérifier, sur des lignes jamais vues"
+        ],
+        [
+          "random_state",
+          "garde le même tirage à chaque exécution"
+        ]
+      ],
+      "sans": "il n'y a pas de données de test, et la suite plante."
+    },
+    "9": {
+      "fr": "Décrit le réseau, encore vide.",
+      "morceaux": [
+        [
+          "hidden_layer_sizes=(3,)",
+          "une couche cachée de 3 neurones ; (8, 8) ferait deux couches"
+        ],
+        [
+          "learning_rate_init",
+          "le taux d'apprentissage"
+        ],
+        [
+          "max_iter=300",
+          "300 epochs au maximum"
+        ]
+      ],
+      "sans": "model n'existe pas, et fit plante."
+    },
+    "10": {
+      "fr": "Corrige tous les poids, epoch après epoch.",
+      "morceaux": [
+        [
+          "une epoch",
+          "un passage sur toutes les adresses d'entraînement"
+        ],
+        [
+          "les traits",
+          "un par neurone caché : c'est là qu'il change d'avis"
+        ],
+        [
+          "trois traits",
+          "assez pour fermer une zone autour du dépôt"
+        ]
+      ],
+      "sans": "le réseau reste vide, et la ligne suivante plante."
+    },
+    "11": {
+      "fr": "Note le réseau sur l'entraînement.",
+      "morceaux": [
+        [
+          "score_train",
+          "sert à comparer, jamais à juger"
+        ]
+      ],
+      "sans": "score_train n'existe pas, et print plante."
+    },
+    "12": {
+      "fr": "Note le réseau sur des adresses jamais vues.",
+      "morceaux": [
+        [
+          "score_test",
+          "la vraie note"
+        ]
+      ],
+      "sans": "score_test n'existe pas, et print plante."
+    },
+    "13": {
+      "fr": "Affiche les deux notes.",
+      "morceaux": [
+        [
+          "print(a, b)",
+          "deux valeurs"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Les adresses rapides forment un rond autour du dépôt.",
+      "ligne": "hidden_layer_sizes=(1,)",
+      "question": "Que peut faire un réseau avec un seul neurone caché ?",
+      "choix": [
+        [
+          "Entourer la zone",
+          "Non : un neurone trace un trait, et un trait n'entoure rien."
+        ],
+        [
+          "Couper le plan en deux",
+          "Oui : il n'est pas meilleur qu'une régression logistique. Essaie avec le curseur."
+        ],
+        [
+          "Planter",
+          "Non : il répond, mais mal."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Que veut dire hidden_layer_sizes=(8, 4) ?",
+      "ligne": "MLPClassifier(hidden_layer_sizes=(8, 4))",
+      "question": "Choisis la bonne lecture.",
+      "choix": [
+        [
+          "32 neurones dans une couche",
+          "Non : on ne multiplie pas."
+        ],
+        [
+          "Une couche de 8 neurones, puis une de 4",
+          "Oui : un nombre par couche cachée."
+        ],
+        [
+          "8 epochs et 4 neurones",
+          "Non : les epochs se règlent avec max_iter."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Dans cette leçon, 6 neurones font moins bien que 4.",
+      "ligne": "random_state=0",
+      "question": "Comment est-ce possible ?",
+      "choix": [
+        [
+          "Trop de neurones, c'est toujours mauvais",
+          "Non : 8 et 12 neurones marchent très bien ici."
+        ],
+        [
+          "Le tirage de départ est mal tombé",
+          "Oui : les poids partent au hasard, et l'entraînement reste parfois bloqué. On essaie donc plusieurs random_state."
+        ],
+        [
+          "C'est une erreur du code",
+          "Non : ça arrive vraiment, et c'est bon à savoir."
+        ]
+      ],
+      "bon": 1
+    },
+    {
+      "avant": "Tes colonnes vont de 0 à 1 pour l'une, de 0 à 50 000 pour l'autre.",
+      "ligne": "model.fit(X_train, y_train)",
+      "question": "Que faut-il faire avant ?",
+      "choix": [
+        [
+          "Rien",
+          "Non : les réseaux sont très sensibles à l'échelle des colonnes."
+        ],
+        [
+          "Mettre à la même échelle, avec StandardScaler",
+          "Oui : sinon l'apprentissage est lent ou bloqué. Ici, est et nord ont déjà la même échelle."
+        ],
+        [
+          "Ajouter des couches",
+          "Non : ça ne règle pas le problème d'échelle."
+        ]
+      ],
+      "bon": 1
+    }
+  ],
+  "completer": {
+    "consigne": "Complète un réseau avec une couche de 8 neurones.",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.___ import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(___=(8,), learning_rate_init=0.03, ___=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+    "trous": [
+      {
+        "ok": [
+          "neural_network"
+        ],
+        "indice": "Premier trou : « réseau de neurones » en anglais, en deux mots reliés par un tiret bas."
+      },
+      {
+        "ok": [
+          "hidden_layer_sizes"
+        ],
+        "indice": "Deuxième trou : les tailles des couches cachées, en trois mots."
+      },
+      {
+        "ok": [
+          "max_iter"
+        ],
+        "indice": "Troisième trou : le nombre maximum d'epochs."
+      }
+    ],
+    "bravo": "C'est juste. Regarde les traits des 8 neurones en dessous."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(0,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(score)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(3,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : une couche doit contenir au moins un neurone. Ici, on en veut 3.",
+        "aides": {
+          "score": "On veut une couche de 3 neurones."
+        }
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il plafonne à 65 %. Il devait avoir 3 neurones.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(1,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(score)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(3,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(score)",
+        "resultats": [
+          "score"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : avec trois traits, le réseau peut enfin entourer la zone.",
+        "aides": {
+          "score": "Combien de neurones a ta couche ?"
+        }
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/quartiers.csv, prédis rapide à partir de est et nord. Utilise un réseau avec une couche de 8 neurones, learning_rate_init=0.03, max_iter=300 et random_state=0. Sépare avec test_size=0.3 et random_state=1. Range les notes dans score_train et score_test, puis affiche-les.",
+    "indices": [
+      "L'import : from sklearn.neural_network import MLPClassifier",
+      "hidden_layer_sizes=(8,) : la virgule est nécessaire.",
+      "Ensuite, comme toujours : fit, puis score deux fois."
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=1)\nmodel = MLPClassifier(hidden_layer_sizes=(8,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
+      "resultats": [
+        "score_train",
+        "score_test"
+      ],
+      "split": "test_size=0.3 et random_state=1",
+      "bravo": "C'est juste : ton réseau entoure la zone, sur l'entraînement comme sur le test.",
+      "aides": {
+        "score": "Vérifie tous les réglages du réseau, dont random_state=0.",
+        "score_train": "Vérifie tous les réglages du réseau, dont random_state=0.",
+        "score_test": "Vérifie tous les réglages du réseau, dont random_state=0."
+      },
+      "affiche": [
+        "score_train",
+        "score_test"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+progression.json
+resultats/
+sauvegarde/
+.DS_Store
