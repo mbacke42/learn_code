@@ -1,0 +1,649 @@
+{
+  "id": 502,
+  "module": "Réseaux de neurones",
+  "etape": 1,
+  "numero": 2,
+  "titre": "Comment le perceptron apprend-il ?",
+  "intro": "Au lieu de choisir les poids à la main, le perceptron les trouve seul. Il part de zéro, regarde chaque exemple, et corrige ses poids à chaque erreur. Une epoch, c'est un passage sur tous les exemples.",
+  "deja": "Le neurone : somme pondérée, biais et seuil.",
+  "nouveau": "La règle d'apprentissage du perceptron, le taux d'apprentissage et les epochs.",
+  "objectif": "Avance pas à pas : à chaque erreur, la droite bouge. Après 4 epochs, les 4 points sont bien classés.",
+  "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
+  "dessin": {
+    "logique": {
+      "vrais": "vrais",
+      "neurones": [
+        {
+          "nom": "perceptron",
+          "w": [
+            "w1",
+            "w2",
+            "b"
+          ]
+        }
+      ]
+    },
+    "suivre": [
+      "fautes"
+    ],
+    "boucle": 7
+  },
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "range(",
+      "min": 1,
+      "max": 8,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 7,
+      "aide": "Nombre de passages sur les 4 exemples"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        3,
+        "1 à 3 epochs : il reste des fautes. La droite cherche encore sa place."
+      ],
+      [
+        8,
+        "À partir de 4 epochs, fautes = 0 : la droite sépare les 0 et les 1, et plus rien ne bouge."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Les quatre exemples.",
+      "morceaux": [
+        [
+          "[x1, x2]",
+          "les deux entrées de chaque exemple"
+        ]
+      ],
+      "sans": "il n'y a rien à apprendre."
+    },
+    "2": {
+      "fr": "Les bonnes réponses : ici, la porte OU.",
+      "morceaux": [
+        [
+          "vrais",
+          "une réponse par exemple, dans le même ordre"
+        ]
+      ],
+      "sans": "le perceptron ne peut pas savoir s'il se trompe."
+    },
+    "3": {
+      "fr": "Le premier poids part de zéro.",
+      "morceaux": [
+        [
+          "0.0",
+          "le perceptron ne sait encore rien"
+        ]
+      ],
+      "sans": "w1 n'existe pas, et la somme plante."
+    },
+    "4": {
+      "fr": "Le deuxième poids aussi.",
+      "morceaux": [
+        [
+          "w2",
+          "le poids de x2"
+        ]
+      ],
+      "sans": "w2 n'existe pas, et la somme plante."
+    },
+    "5": {
+      "fr": "Le biais aussi.",
+      "morceaux": [
+        [
+          "b",
+          "le seuil, qui sera appris lui aussi"
+        ]
+      ],
+      "sans": "b n'existe pas, et la somme plante."
+    },
+    "6": {
+      "fr": "La taille de chaque correction.",
+      "morceaux": [
+        [
+          "taux",
+          "le taux d'apprentissage : petit, des petits pas ; grand, des grands pas"
+        ]
+      ],
+      "sans": "taux n'existe pas, et la correction plante."
+    },
+    "7": {
+      "fr": "Répète l'apprentissage plusieurs fois.",
+      "morceaux": [
+        [
+          "epoch",
+          "un passage complet sur les 4 exemples"
+        ]
+      ],
+      "sans": "le perceptron ne voit chaque exemple qu'une fois."
+    },
+    "8": {
+      "fr": "Remet le compteur d'erreurs à zéro.",
+      "morceaux": [
+        [
+          "fautes",
+          "combien d'exemples ratés pendant cette epoch"
+        ]
+      ],
+      "sans": "les fautes s'additionnent d'une epoch à l'autre."
+    },
+    "9": {
+      "fr": "Prend les exemples un par un.",
+      "morceaux": [
+        [
+          "i",
+          "la position de l'exemple : 0, 1, 2 puis 3"
+        ]
+      ],
+      "sans": "un seul exemple serait vu."
+    },
+    "10": {
+      "fr": "Lit les deux entrées de l'exemple.",
+      "morceaux": [
+        [
+          "entrees[i]",
+          "la paire à la position i"
+        ]
+      ],
+      "sans": "x1 et x2 n'existent pas."
+    },
+    "11": {
+      "fr": "Le neurone calcule sa somme.",
+      "morceaux": [
+        [
+          "w1 * x1 + w2 * x2 + b",
+          "la même somme qu'à la leçon précédente"
+        ]
+      ],
+      "sans": "somme n'existe pas."
+    },
+    "12": {
+      "fr": "Le seuil.",
+      "morceaux": [
+        [
+          "> 0",
+          "1 si la somme dépasse 0"
+        ]
+      ],
+      "sans": "pas de décision."
+    },
+    "13": {
+      "fr": "Il répond 1.",
+      "morceaux": [
+        [
+          "sortie = 1",
+          "la somme dépasse 0"
+        ]
+      ],
+      "sans": "sortie n'existe pas quand la somme dépasse 0."
+    },
+    "15": {
+      "fr": "Il répond 0.",
+      "morceaux": [
+        [
+          "sortie = 0",
+          "la somme reste ≤ 0"
+        ]
+      ],
+      "sans": "sortie n'existe pas quand la somme reste ≤ 0."
+    },
+    "16": {
+      "fr": "L'erreur : bonne réponse moins réponse du neurone.",
+      "morceaux": [
+        [
+          "0",
+          "juste : rien ne bougera"
+        ],
+        [
+          "1",
+          "il a dit 0 au lieu de 1 : il faut monter"
+        ],
+        [
+          "-1",
+          "il a dit 1 au lieu de 0 : il faut descendre"
+        ]
+      ],
+      "sans": "le perceptron ne sait pas dans quel sens corriger."
+    },
+    "17": {
+      "fr": "Corrige le premier poids.",
+      "morceaux": [
+        [
+          "taux * erreur * x1",
+          "si x1 vaut 0, cette entrée n'a pas joué : w1 ne bouge pas"
+        ]
+      ],
+      "sans": "w1 reste à 0 pour toujours."
+    },
+    "18": {
+      "fr": "Corrige le deuxième poids.",
+      "morceaux": [
+        [
+          "* x2",
+          "même règle pour x2"
+        ]
+      ],
+      "sans": "w2 reste à 0 pour toujours."
+    },
+    "19": {
+      "fr": "Corrige le biais.",
+      "morceaux": [
+        [
+          "taux * erreur",
+          "le biais bouge à chaque erreur, quelles que soient les entrées"
+        ]
+      ],
+      "sans": "le seuil ne bouge jamais."
+    },
+    "20": {
+      "fr": "Compte l'erreur.",
+      "morceaux": [
+        [
+          "abs(erreur)",
+          "valeur absolue : −1 compte comme une faute, pas comme −1"
+        ]
+      ],
+      "sans": "on ne sait pas quand l'apprentissage est fini."
+    },
+    "21": {
+      "fr": "Affiche le nombre de fautes de l'epoch.",
+      "morceaux": [
+        [
+          "1, 2, 1, 0",
+          "à la 4e epoch, plus aucune faute"
+        ]
+      ],
+      "sans": "tu ne vois pas la progression."
+    },
+    "22": {
+      "fr": "Affiche les poids appris.",
+      "morceaux": [
+        [
+          "0.5 0.5 0.0",
+          "la droite x1 + x2 = 0 décalée : c'est la porte OU"
+        ]
+      ],
+      "sans": "tu ne vois pas le résultat."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Pour l'entrée (0, 1), la bonne réponse est 1, mais le neurone répond 0.",
+      "ligne": "erreur = vrais[i] - sortie",
+      "question": "Que vaut erreur ?",
+      "choix": [
+        [
+          "1",
+          "Oui : 1 − 0 = 1. Les poids vont monter."
+        ],
+        [
+          "-1",
+          "Non : ce serait le cas s'il avait répondu 1 au lieu de 0."
+        ],
+        [
+          "0",
+          "Non : 0 veut dire qu'il a répondu juste."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "erreur = 1, x1 = 0, x2 = 1 et taux = 0.5.",
+      "ligne": "w1 = w1 + taux * erreur * x1",
+      "question": "Quels nombres changent ?",
+      "choix": [
+        [
+          "w2 et b",
+          "Oui : w1 reçoit 0,5 × 1 × 0 = 0. Seule l'entrée qui a joué est corrigée, plus le biais."
+        ],
+        [
+          "w1, w2 et b",
+          "Non : x1 vaut 0, donc w1 ne bouge pas."
+        ],
+        [
+          "Seulement b",
+          "Non : x2 vaut 1, donc w2 bouge aussi."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le neurone répond juste sur un exemple.",
+      "ligne": "erreur = vrais[i] - sortie",
+      "question": "Que deviennent les poids ?",
+      "choix": [
+        [
+          "Ils ne bougent pas",
+          "Oui : erreur = 0, donc chaque correction vaut 0. Le perceptron n'apprend que de ses fautes."
+        ],
+        [
+          "Ils augmentent un peu",
+          "Non : rien ne pousse à les changer."
+        ],
+        [
+          "Ils reviennent à zéro",
+          "Non : ce qui est appris reste appris."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On passe le taux de 0.5 à 0.1, toujours en partant de poids nuls.",
+      "ligne": "taux = 0.1",
+      "question": "Que trouve le perceptron ?",
+      "choix": [
+        [
+          "La même droite, avec des poids 5 fois plus petits",
+          "Oui : en partant de zéro, toutes les corrections sont divisées par 5. La droite w1·x1 + w2·x2 + b = 0 ne change pas."
+        ],
+        [
+          "Une autre porte",
+          "Non : les bonnes réponses n'ont pas changé."
+        ],
+        [
+          "Il n'apprend plus",
+          "Non : il apprend pareil, à plus petits pas."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la règle d'apprentissage.",
+    "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - ___\n        w1 = w1 + ___ * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * ___\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
+    "trous": [
+      {
+        "ok": [
+          "sortie"
+        ],
+        "indice": "Premier trou : ce que le neurone a répondu."
+      },
+      {
+        "ok": [
+          "taux"
+        ],
+        "indice": "Deuxième trou : la taille de la correction."
+      },
+      {
+        "ok": [
+          "erreur"
+        ],
+        "indice": "Troisième trou : le biais bouge du taux fois…"
+      }
+    ],
+    "bravo": "C'est juste : fautes 1, 2, 1, puis 0. Le perceptron a appris OU."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante dès le premier exemple. Répare-le.",
+      "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees(i)\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
+      "exercice": {
+        "entrees": {
+          "entrees": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "vrais": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "w1": 0.0,
+          "w2": 0.0,
+          "b": 0.0,
+          "taux": 0.5
+        },
+        "attendus": {
+          "w1": 0.5,
+          "w2": 0.5,
+          "b": 0.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "entrees": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "vrais": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "w1": 0.0,
+              "w2": 0.0,
+              "b": 0.0,
+              "taux": 0.5
+            },
+            "attendus": {
+              "w1": 1.0,
+              "w2": 1.0,
+              "b": -0.5
+            }
+          }
+        ],
+        "affiche": [
+          "w1",
+          "w2",
+          "b"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : on lit une case de liste avec des crochets. Les parenthèses servent à appeler une fonction."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais le perceptron n'apprend jamais OU. Trouve pourquoi.",
+      "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = sortie - vrais[i]\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
+      "exercice": {
+        "entrees": {
+          "entrees": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "vrais": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "w1": 0.0,
+          "w2": 0.0,
+          "b": 0.0,
+          "taux": 0.5
+        },
+        "attendus": {
+          "w1": 0.5,
+          "w2": 0.5,
+          "b": 0.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "entrees": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "vrais": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "w1": 0.0,
+              "w2": 0.0,
+              "b": 0.0,
+              "taux": 0.5
+            },
+            "attendus": {
+              "w1": 1.0,
+              "w2": 1.0,
+              "b": -0.5
+            }
+          }
+        ],
+        "affiche": [
+          "w1",
+          "w2",
+          "b"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : l'erreur, c'est la bonne réponse moins la réponse donnée. À l'envers, chaque correction pousse dans le mauvais sens."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Fais apprendre la porte ET (vrais = [0, 0, 0, 1]) à un perceptron qui part de w1 = 0.0, w2 = 0.0 et b = 0.0, avec taux = 0.5 et 6 epochs, sur les mêmes entrees. Garde les noms w1, w2 et b, puis affiche-les.",
+    "indices": [
+      "Deux boucles : for epoch in range(6), puis for i in range(4).",
+      "erreur = vrais[i] - sortie",
+      "Chaque poids : w1 = w1 + taux * erreur * x1"
+    ],
+    "exercice": {
+      "entrees": {
+        "entrees": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "vrais": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "w1": 0.0,
+        "w2": 0.0,
+        "b": 0.0,
+        "taux": 0.5
+      },
+      "attendus": {
+        "w1": 1.0,
+        "w2": 0.5,
+        "b": -1.0
+      },
+      "autres": [
+        {
+          "entrees": {
+            "entrees": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "vrais": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "w1": 0.0,
+            "w2": 0.0,
+            "b": 0.0,
+            "taux": 0.5
+          },
+          "attendus": {
+            "w1": 0.5,
+            "w2": 0.5,
+            "b": 0.0
+          }
+        }
+      ],
+      "affiche": [
+        "w1",
+        "w2",
+        "b"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : w1 = 1.0, w2 = 0.5, b = -1.0. Seule (1, 1) dépasse le seuil : c'est ET."
+    }
+  }
+}

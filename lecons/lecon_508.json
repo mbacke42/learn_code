@@ -1,0 +1,755 @@
+{
+  "id": 508,
+  "module": "Réseaux de neurones",
+  "etape": 2,
+  "numero": 3,
+  "titre": "D'où vient la correction des poids ?",
+  "intro": "L'exemple chiffré de ton cours : 2 entrées, 2 neurones cachés, 1 sortie. On propage de gauche à droite, on mesure l'erreur, puis on la fait remonter de droite à gauche. Chaque neurone reçoit un delta : sa part de responsabilité dans l'erreur. C'est la rétropropagation.",
+  "deja": "La sigmoïde (leçon 271), la perte et la descente de gradient.",
+  "nouveau": "La rétropropagation, avec la règle de la chaîne : les deltas de la couche cachée viennent du delta de la sortie.",
+  "objectif": "Avance pas à pas : les valeurs avancent vers la droite, puis les deltas (en orange) remontent vers la gauche, et les poids corrigés passent en rose.",
+  "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * sortie * (1 - sortie)\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
+  "dessin": {
+    "reseau": {
+      "couches": [
+        [
+          "x1",
+          "x2"
+        ],
+        [
+          "h1",
+          "h2"
+        ],
+        [
+          "sortie"
+        ]
+      ],
+      "aretes": [
+        [
+          "x1",
+          "h1",
+          "w1"
+        ],
+        [
+          "x2",
+          "h1",
+          "w2"
+        ],
+        [
+          "x1",
+          "h2",
+          "w3"
+        ],
+        [
+          "x2",
+          "h2",
+          "w4"
+        ],
+        [
+          "h1",
+          "sortie",
+          "w5"
+        ],
+        [
+          "h2",
+          "sortie",
+          "w6"
+        ]
+      ],
+      "biais": {
+        "h1": "b1",
+        "h2": "b1",
+        "sortie": "b2"
+      },
+      "deltas": {
+        "sortie": "delta_s",
+        "h1": "delta_h1",
+        "h2": "delta_h2"
+      }
+    }
+  },
+  "curseurs": [
+    {
+      "nom": "vrai",
+      "avant": "vrai = ",
+      "min": 0,
+      "max": 1,
+      "pas": 0.05,
+      "decimales": 2,
+      "ligne": 8,
+      "aide": "La bonne réponse"
+    },
+    {
+      "nom": "taux",
+      "avant": "taux = ",
+      "min": 0.1,
+      "max": 2,
+      "pas": 0.1,
+      "decimales": 1,
+      "ligne": 17,
+      "aide": "La taille des corrections"
+    }
+  ],
+  "notes_curseur": {
+    "vrai": [
+      [
+        0.6,
+        "vrai bien en dessous de la sortie (0,75) : grosse erreur, gros deltas, tous les poids baissent."
+      ],
+      [
+        0.75,
+        "vrai juste en dessous de 0,75 : petite erreur, les poids baissent à peine."
+      ],
+      [
+        0.9,
+        "vrai juste au-dessus de 0,75 : les deltas deviennent négatifs, les poids montent un peu."
+      ],
+      [
+        1.0,
+        "vrai bien au-dessus : deltas négatifs, les poids montent."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe l'exponentielle.",
+      "morceaux": [
+        [
+          "exp",
+          "sert à la sigmoïde"
+        ]
+      ],
+      "sans": "la sigmoïde plante."
+    },
+    "3": {
+      "fr": "La sigmoïde, l'activation de tous les neurones ici.",
+      "morceaux": [
+        [
+          "z",
+          "la somme pondérée du neurone"
+        ]
+      ],
+      "sans": "il faudrait recopier la formule cinq fois."
+    },
+    "4": {
+      "fr": "Écrase la somme entre 0 et 1.",
+      "morceaux": [
+        [
+          "1 / (1 + exp(-z))",
+          "vaut 0,5 quand z = 0"
+        ]
+      ],
+      "sans": "la fonction ne renvoie rien."
+    },
+    "6": {
+      "fr": "La première entrée.",
+      "morceaux": [
+        [
+          "0.05",
+          "la valeur du cours"
+        ]
+      ],
+      "sans": "x1 n'existe pas."
+    },
+    "7": {
+      "fr": "La deuxième entrée.",
+      "morceaux": [
+        [
+          "0.10",
+          "la valeur du cours"
+        ]
+      ],
+      "sans": "x2 n'existe pas."
+    },
+    "8": {
+      "fr": "La bonne réponse.",
+      "morceaux": [
+        [
+          "0.01",
+          "le réseau devrait sortir presque 0"
+        ]
+      ],
+      "sans": "on ne peut pas mesurer l'erreur."
+    },
+    "9": {
+      "fr": "Poids de x1 vers h1.",
+      "morceaux": [
+        [
+          "w1",
+          "le lien du haut"
+        ]
+      ],
+      "sans": "h1 ne peut pas être calculé."
+    },
+    "10": {
+      "fr": "Poids de x2 vers h1.",
+      "morceaux": [
+        [
+          "w2",
+          "le lien qui monte"
+        ]
+      ],
+      "sans": "h1 ne peut pas être calculé."
+    },
+    "11": {
+      "fr": "Poids de x1 vers h2.",
+      "morceaux": [
+        [
+          "w3",
+          "le lien qui descend"
+        ]
+      ],
+      "sans": "h2 ne peut pas être calculé."
+    },
+    "12": {
+      "fr": "Poids de x2 vers h2.",
+      "morceaux": [
+        [
+          "w4",
+          "le lien du bas"
+        ]
+      ],
+      "sans": "h2 ne peut pas être calculé."
+    },
+    "13": {
+      "fr": "Poids de h1 vers la sortie.",
+      "morceaux": [
+        [
+          "w5",
+          "le premier poids corrigé"
+        ]
+      ],
+      "sans": "la sortie ne peut pas être calculée."
+    },
+    "14": {
+      "fr": "Poids de h2 vers la sortie.",
+      "morceaux": [
+        [
+          "w6",
+          "le deuxième lien vers la sortie"
+        ]
+      ],
+      "sans": "la sortie ne peut pas être calculée."
+    },
+    "15": {
+      "fr": "Le biais de la couche cachée.",
+      "morceaux": [
+        [
+          "b1",
+          "dans ce cours, h1 et h2 partagent le même biais"
+        ]
+      ],
+      "sans": "les sommes cachées plantent."
+    },
+    "16": {
+      "fr": "Le biais de la sortie.",
+      "morceaux": [
+        [
+          "b2",
+          "ajouté à la somme du neurone de sortie"
+        ]
+      ],
+      "sans": "la sortie plante."
+    },
+    "17": {
+      "fr": "Le taux d'apprentissage.",
+      "morceaux": [
+        [
+          "0.5",
+          "η dans le cours"
+        ]
+      ],
+      "sans": "les corrections plantent."
+    },
+    "18": {
+      "fr": "Propagation : le premier neurone caché.",
+      "morceaux": [
+        [
+          "w1 * x1 + w2 * x2 + b1",
+          "0,3775 dans le cours"
+        ],
+        [
+          "sigmoide",
+          "donne 0,5933"
+        ]
+      ],
+      "sans": "h1 n'existe pas."
+    },
+    "19": {
+      "fr": "Le deuxième neurone caché.",
+      "morceaux": [
+        [
+          "w3 * x1 + w4 * x2 + b1",
+          "0,3925"
+        ],
+        [
+          "sigmoide",
+          "donne 0,5969"
+        ]
+      ],
+      "sans": "h2 n'existe pas."
+    },
+    "20": {
+      "fr": "La sortie du réseau.",
+      "morceaux": [
+        [
+          "w5 * h1 + w6 * h2 + b2",
+          "les sorties cachées deviennent les entrées"
+        ],
+        [
+          "0.7514",
+          "loin de la bonne réponse, 0,01"
+        ]
+      ],
+      "sans": "le réseau ne répond rien."
+    },
+    "21": {
+      "fr": "La perte.",
+      "morceaux": [
+        [
+          "0.5 *",
+          "le ½ du cours : il simplifie la dérivée"
+        ],
+        [
+          "0.2748",
+          "la valeur du cours"
+        ]
+      ],
+      "sans": "on ne sait pas combien le réseau se trompe."
+    },
+    "22": {
+      "fr": "Le delta de la sortie : règle de la chaîne, deux morceaux multipliés.",
+      "morceaux": [
+        [
+          "sortie - vrai",
+          "∂perte/∂sortie = 0,7414"
+        ],
+        [
+          "sortie * (1 - sortie)",
+          "la dérivée de la sigmoïde = 0,1868"
+        ]
+      ],
+      "sans": "aucune correction n'est possible."
+    },
+    "23": {
+      "fr": "Le delta de h1 : l'erreur remonte par w5.",
+      "morceaux": [
+        [
+          "delta_s * w5",
+          "la part de l'erreur qui est passée par le lien w5"
+        ],
+        [
+          "h1 * (1 - h1)",
+          "la dérivée de la sigmoïde de h1"
+        ]
+      ],
+      "sans": "w1 et w2 ne peuvent pas être corrigés."
+    },
+    "24": {
+      "fr": "Le delta de h2 : l'erreur remonte par w6.",
+      "morceaux": [
+        [
+          "delta_s * w6",
+          "la part de l'erreur passée par w6"
+        ]
+      ],
+      "sans": "w3 et w4 ne peuvent pas être corrigés."
+    },
+    "25": {
+      "fr": "Corrige w5.",
+      "morceaux": [
+        [
+          "delta_s * h1",
+          "la pente de la perte pour w5 : 0,0822 dans le cours"
+        ],
+        [
+          "0.3589",
+          "le nouveau w5 du cours"
+        ]
+      ],
+      "sans": "w5 ne bouge pas."
+    },
+    "26": {
+      "fr": "Corrige w6.",
+      "morceaux": [
+        [
+          "delta_s * h2",
+          "même règle, avec h2"
+        ]
+      ],
+      "sans": "w6 ne bouge pas."
+    },
+    "27": {
+      "fr": "Corrige le biais de sortie.",
+      "morceaux": [
+        [
+          "taux * delta_s",
+          "un biais reçoit une entrée qui vaut toujours 1"
+        ]
+      ],
+      "sans": "b2 ne bouge pas."
+    },
+    "28": {
+      "fr": "Corrige w1, avec le delta de h1.",
+      "morceaux": [
+        [
+          "delta_h1 * x1",
+          "le delta du neurone d'arrivée, fois l'entrée du lien"
+        ]
+      ],
+      "sans": "w1 ne bouge pas."
+    },
+    "29": {
+      "fr": "Corrige w2.",
+      "morceaux": [
+        [
+          "delta_h1 * x2",
+          "même neurone d'arrivée, autre entrée"
+        ]
+      ],
+      "sans": "w2 ne bouge pas."
+    },
+    "30": {
+      "fr": "Corrige w3, avec le delta de h2.",
+      "morceaux": [
+        [
+          "delta_h2 * x1",
+          "le lien de x1 vers h2"
+        ]
+      ],
+      "sans": "w3 ne bouge pas."
+    },
+    "31": {
+      "fr": "Corrige w4.",
+      "morceaux": [
+        [
+          "delta_h2 * x2",
+          "le lien de x2 vers h2"
+        ]
+      ],
+      "sans": "w4 ne bouge pas."
+    },
+    "32": {
+      "fr": "Corrige le biais partagé.",
+      "morceaux": [
+        [
+          "delta_h1 + delta_h2",
+          "b1 sert aux deux neurones : il reçoit les deux deltas"
+        ]
+      ],
+      "sans": "b1 ne bouge pas."
+    },
+    "33": {
+      "fr": "Affiche la perte et deux poids corrigés.",
+      "morceaux": [
+        [
+          "0.3589",
+          "w5, comme dans le cours"
+        ]
+      ],
+      "sans": "tu ne vois pas le résultat."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "sortie = 0.7514 et vrai = 0.01, avec perte = 0.5 * (vrai - sortie) ** 2.",
+      "ligne": "delta_s = (sortie - vrai) * sortie * (1 - sortie)",
+      "question": "Que vaut le premier morceau, sortie - vrai ?",
+      "choix": [
+        [
+          "0.7414",
+          "Oui : c'est la dérivée de la perte par rapport à la sortie. Le ½ de la perte annule le 2 de la dérivée."
+        ],
+        [
+          "-0.7414",
+          "Non : la dérivée de ½(vrai − sortie)² par rapport à la sortie est sortie − vrai."
+        ],
+        [
+          "0.2748",
+          "Non : 0,2748 est la perte elle-même."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le code calcule delta_h1 avant de corriger w5.",
+      "ligne": "delta_h1 = delta_s * w5 * h1 * (1 - h1)\n...\nw5 = w5 - taux * delta_s * h1",
+      "question": "Pourquoi cet ordre ?",
+      "choix": [
+        [
+          "L'erreur est passée par l'ancien w5 : c'est lui qu'il faut utiliser",
+          "Oui : on calcule toutes les pentes avec les poids qui ont produit l'erreur, puis on corrige tout."
+        ],
+        [
+          "Pour aller plus vite",
+          "Non : ce n'est pas une question de vitesse, l'autre ordre donne un résultat faux."
+        ],
+        [
+          "L'ordre n'a pas d'importance",
+          "Non : c'est le bug de l'exercice Réparer."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La correction de w5 vaut taux × delta_s × h1.",
+      "ligne": "w5 = w5 - taux * delta_s * h1",
+      "question": "Pourquoi multiplier par h1 ?",
+      "choix": [
+        [
+          "w5 multiplie h1 : si h1 était proche de 0, w5 n'aurait presque pas compté dans l'erreur",
+          "Oui : la pente de la perte pour w5 est delta_s × h1."
+        ],
+        [
+          "Pour que w5 reste entre 0 et 1",
+          "Non : un poids peut prendre n'importe quelle valeur."
+        ],
+        [
+          "Parce que h1 est le plus grand",
+          "Non : w6 est corrigé avec h2 de la même façon."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Pour calculer delta_h1, il faut delta_s.",
+      "ligne": "delta_h1 = delta_s * w5 * h1 * (1 - h1)",
+      "question": "Pourquoi parle-t-on de rétropropagation ?",
+      "choix": [
+        [
+          "Les deltas se calculent de la sortie vers l'entrée, chacun à partir du suivant",
+          "Oui : c'est la règle de la chaîne, appliquée couche par couche, à l'envers. C'est pour ça que le TP1 parcourt les couches avec reversed."
+        ],
+        [
+          "Parce qu'on revient au début des données",
+          "Non : on reste sur le même exemple."
+        ],
+        [
+          "Parce que les poids reviennent à leur valeur d'avant",
+          "Non : les poids sont corrigés."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la rétropropagation.",
+    "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * ___ * (1 - sortie)\ndelta_h1 = delta_s * ___ * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * ___\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
+    "trous": [
+      {
+        "ok": [
+          "sortie"
+        ],
+        "indice": "Premier trou : la dérivée de la sigmoïde est sortie × (1 − sortie)."
+      },
+      {
+        "ok": [
+          "w5"
+        ],
+        "indice": "Deuxième trou : le lien par lequel l'erreur remonte jusqu'à h1."
+      },
+      {
+        "ok": [
+          "h1"
+        ],
+        "indice": "Troisième trou : ce que w5 multiplie."
+      }
+    ],
+    "bravo": "C'est juste : w5 passe à 0,3589, comme dans le cours."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code ne plante pas, mais w1 n'a pas la valeur du cours. Trouve pourquoi.",
+      "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * sortie * (1 - sortie)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
+      "exercice": {
+        "entrees": {
+          "x1": 0.05,
+          "x2": 0.1,
+          "vrai": 0.01,
+          "w1": 0.15,
+          "w2": 0.2,
+          "w3": 0.25,
+          "w4": 0.3,
+          "w5": 0.4,
+          "w6": 0.45,
+          "b1": 0.35,
+          "b2": 0.6,
+          "taux": 0.5
+        },
+        "attendus": {
+          "perte": 0.274811083176155,
+          "w5": 0.35891647971788465,
+          "w6": 0.4086661860762334,
+          "b2": 0.5307507191857215,
+          "w1": 0.1496658019894278,
+          "w2": 0.19933160397885563,
+          "w3": 0.24962509811277758,
+          "w4": 0.29925019622555515,
+          "b1": 0.33581800204410783
+        },
+        "autres": [
+          {
+            "entrees": {
+              "x1": 0.05,
+              "x2": 0.1,
+              "vrai": 0.99,
+              "w1": 0.15,
+              "w2": 0.2,
+              "w3": 0.25,
+              "w4": 0.3,
+              "w5": 0.4,
+              "w6": 0.45,
+              "b1": 0.35,
+              "b2": 0.6,
+              "taux": 0.5
+            },
+            "attendus": {
+              "perte": 0.02847331501488555,
+              "w5": 0.413224204117128,
+              "w6": 0.46330477010036625,
+              "b2": 0.6222903640721117,
+              "w1": 0.1501075736128987,
+              "w2": 0.20021514722579745,
+              "w3": 0.2501206756151002,
+              "w4": 0.3002413512302004,
+              "b1": 0.35456498455997826
+            }
+          }
+        ],
+        "affiche": [
+          "w5",
+          "w1"
+        ],
+        "erreurs": [
+          {
+            "nom": "w1",
+            "valeur": 0.14970012706629177,
+            "message": "w1 n'est pas le bon : delta_h1 est calculé avec le nouveau w5, alors que l'erreur est passée par l'ancien. Calcule tous les deltas avant de corriger les poids."
+          }
+        ],
+        "bravo": "Réparé : on calcule d'abord toutes les pentes avec les anciens poids, puis on corrige tout d'un coup."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais w5 n'est pas celui du cours. Trouve pourquoi.",
+      "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * (1 - sortie)\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
+      "exercice": {
+        "entrees": {
+          "x1": 0.05,
+          "x2": 0.1,
+          "vrai": 0.01,
+          "w1": 0.15,
+          "w2": 0.2,
+          "w3": 0.25,
+          "w4": 0.3,
+          "w5": 0.4,
+          "w6": 0.45,
+          "b1": 0.35,
+          "b2": 0.6,
+          "taux": 0.5
+        },
+        "attendus": {
+          "perte": 0.274811083176155,
+          "w5": 0.35891647971788465,
+          "w6": 0.4086661860762334,
+          "b2": 0.5307507191857215,
+          "w1": 0.1496658019894278,
+          "w2": 0.19933160397885563,
+          "w3": 0.24962509811277758,
+          "w4": 0.29925019622555515,
+          "b1": 0.33581800204410783
+        },
+        "autres": [
+          {
+            "entrees": {
+              "x1": 0.05,
+              "x2": 0.1,
+              "vrai": 0.99,
+              "w1": 0.15,
+              "w2": 0.2,
+              "w3": 0.25,
+              "w4": 0.3,
+              "w5": 0.4,
+              "w6": 0.45,
+              "b1": 0.35,
+              "b2": 0.6,
+              "taux": 0.5
+            },
+            "attendus": {
+              "perte": 0.02847331501488555,
+              "w5": 0.413224204117128,
+              "w6": 0.46330477010036625,
+              "b2": 0.6222903640721117,
+              "w1": 0.1501075736128987,
+              "w2": 0.20021514722579745,
+              "w3": 0.2501206756151002,
+              "w4": 0.3002413512302004,
+              "b1": 0.35456498455997826
+            }
+          }
+        ],
+        "affiche": [
+          "w5",
+          "w1"
+        ],
+        "erreurs": [
+          {
+            "nom": "w5",
+            "valeur": 0.34532149291077097,
+            "message": "w5 n'est pas le bon : dans delta_s, la dérivée de la sigmoïde est incomplète. Elle vaut sortie * (1 - sortie)."
+          }
+        ],
+        "bravo": "Réparé : la règle de la chaîne multiplie la dérivée de la perte par la dérivée de la sigmoïde, en entier."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "On ne garde que le neurone de sortie. Pars de h1 = 0.6, h2 = 0.4, w5 = 0.4, w6 = 0.45, b2 = 0.6, vrai = 0.01 et taux = 0.5. Calcule sortie avec la sigmoïde, puis delta_s, puis corrige w5, w6 et b2.",
+    "indices": [
+      "sortie = 1 / (1 + exp(-(w5 * h1 + w6 * h2 + b2)))",
+      "delta_s = (sortie - vrai) * sortie * (1 - sortie)",
+      "w5 = w5 - taux * delta_s * h1, et pareil pour w6 avec h2. Le biais : sans facteur."
+    ],
+    "exercice": {
+      "entrees": {
+        "h1": 0.6,
+        "h2": 0.4,
+        "w5": 0.4,
+        "w6": 0.45,
+        "b2": 0.6,
+        "vrai": 0.01,
+        "taux": 0.5
+      },
+      "attendus": {
+        "w5": 0.3576352378312893,
+        "w6": 0.42175682522085955,
+        "b2": 0.5293920630521488
+      },
+      "autres": [
+        {
+          "entrees": {
+            "h1": 0.6,
+            "h2": 0.4,
+            "w5": 0.4,
+            "w6": 0.45,
+            "b2": 0.6,
+            "vrai": 0.99,
+            "taux": 0.5
+          },
+          "attendus": {
+            "w5": 0.4149028738162737,
+            "w6": 0.45993524921084916,
+            "b2": 0.6248381230271228
+          }
+        }
+      ],
+      "affiche": [
+        "w5",
+        "w6",
+        "b2"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : c'est exactement la première moitié de la rétropropagation."
+    }
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "id": 533,
+  "module": "Réseaux de neurones",
+  "etape": 7,
+  "numero": 3,
+  "titre": "Qu'est-ce que l'attention ?",
+  "intro": "Un réseau récurrent lit dans l'ordre et doit tout garder en mémoire. L'attention fait autrement : chaque élément regarde directement tous les autres, et décide lesquels comptent pour lui. Chacun pose une question (Q), montre une clé (K) et porte une valeur (V). Plus une question ressemble à une clé, plus l'élément regarde là. C'est le cœur des Transformers, les réseaux derrière les grands modèles de langage.",
+  "deja": "La softmax (506), les produits de matrices (510).",
+  "nouveau": "L'auto-attention à la main : scores Q·Kᵀ, division par √d, softmax, moyenne pondérée des valeurs.",
+  "objectif": "Avance pas à pas jusqu'au dessin : chaque ligne montre qui regarde qui. « colis » et « arrivé », qui se ressemblent, se regardent beaucoup.",
+  "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ K.T / np.sqrt(X.shape[1])\npoids = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nsortie = poids @ V\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
+  "explications": {
+    "1": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour les matrices"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "2": {
+      "fr": "Importe matplotlib.",
+      "morceaux": [
+        [
+          "plt",
+          "pour dessiner la grille"
+        ]
+      ],
+      "sans": "pas de dessin."
+    },
+    "4": {
+      "fr": "Quatre mots, dans l'ordre.",
+      "morceaux": [
+        [
+          "mots",
+          "seulement pour les étiquettes du dessin"
+        ]
+      ],
+      "sans": "le dessin n'a pas de noms."
+    },
+    "5": {
+      "fr": "Chaque mot devient 3 nombres.",
+      "morceaux": [
+        [
+          "X",
+          "4 lignes (les mots), 3 colonnes"
+        ],
+        [
+          "[0.1, 2.0, 0.0]",
+          "« colis »"
+        ],
+        [
+          "[0.0, 1.8, 0.4]",
+          "« arrivé » : il ressemble à « colis »"
+        ]
+      ],
+      "sans": "pas de mots à comparer."
+    },
+    "6": {
+      "fr": "Les questions.",
+      "morceaux": [
+        [
+          "Q = X",
+          "ici, chaque mot pose sa question avec ses propres nombres"
+        ]
+      ],
+      "sans": "Q n'existe pas."
+    },
+    "7": {
+      "fr": "Les clés.",
+      "morceaux": [
+        [
+          "K = X",
+          "ce que chaque mot montre aux autres"
+        ]
+      ],
+      "sans": "K n'existe pas."
+    },
+    "8": {
+      "fr": "Les valeurs.",
+      "morceaux": [
+        [
+          "V = X",
+          "ce que chaque mot transmet s'il est regardé"
+        ]
+      ],
+      "sans": "V n'existe pas."
+    },
+    "9": {
+      "fr": "Les scores : chaque question contre chaque clé.",
+      "morceaux": [
+        [
+          "Q @ K.T",
+          "une grille 4 × 4 de produits scalaires : grands si les deux se ressemblent"
+        ],
+        [
+          "/ np.sqrt(...)",
+          "divise par √3 pour que les scores ne soient pas trop grands"
+        ]
+      ],
+      "sans": "scores n'existe pas."
+    },
+    "10": {
+      "fr": "La softmax de chaque ligne : les poids d'attention.",
+      "morceaux": [
+        [
+          "sum(axis=1, keepdims=True)",
+          "chaque ligne fait 1 au total"
+        ]
+      ],
+      "sans": "poids n'existe pas."
+    },
+    "11": {
+      "fr": "La nouvelle version de chaque mot : un mélange des valeurs.",
+      "morceaux": [
+        [
+          "poids @ V",
+          "chaque mot prend surtout des mots qu'il regarde"
+        ]
+      ],
+      "sans": "sortie n'existe pas."
+    },
+    "12": {
+      "fr": "Affiche les poids, arrondis.",
+      "morceaux": [
+        [
+          "0.39",
+          "environ : ce que « colis » accorde à « arrivé »"
+        ]
+      ],
+      "sans": "tu ne vois pas les poids."
+    },
+    "13": {
+      "fr": "Dessine la grille des poids.",
+      "morceaux": [
+        [
+          "Reds",
+          "plus c'est rouge, plus le mot de la ligne regarde celui de la colonne"
+        ]
+      ],
+      "sans": "pas de dessin."
+    },
+    "14": {
+      "fr": "Les mots en bas.",
+      "morceaux": [
+        [
+          "xticks",
+          "les colonnes : les mots regardés"
+        ]
+      ],
+      "sans": "les colonnes n'ont pas de nom."
+    },
+    "15": {
+      "fr": "Les mots à gauche.",
+      "morceaux": [
+        [
+          "yticks",
+          "les lignes : les mots qui regardent"
+        ]
+      ],
+      "sans": "les lignes n'ont pas de nom."
+    },
+    "16": {
+      "fr": "L'échelle des couleurs.",
+      "morceaux": [
+        [
+          "colorbar",
+          "de 0 à 1"
+        ]
+      ],
+      "sans": "on ne lit pas les valeurs."
+    },
+    "17": {
+      "fr": "Affiche le dessin.",
+      "morceaux": [
+        [
+          "show",
+          "dans la page"
+        ]
+      ],
+      "sans": "le dessin reste caché."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "« colis » vaut [0.1, 2.0, 0.0] et « arrivé » [0.0, 1.8, 0.4].",
+      "ligne": "scores = Q @ K.T / np.sqrt(X.shape[1])",
+      "question": "Pourquoi leur score est-il grand ?",
+      "choix": [
+        [
+          "Leurs nombres sont grands aux mêmes endroits : leur produit scalaire est grand",
+          "Oui : 0,1 × 0 + 2,0 × 1,8 + 0 × 0,4 = 3,6, avant la division par √3."
+        ],
+        [
+          "Ils sont côte à côte dans la phrase",
+          "Non : l'attention ne regarde pas l'ordre ici. Les Transformers ajoutent la position à part."
+        ],
+        [
+          "Par hasard",
+          "Non : c'est un calcul."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La ligne de « colis » dans poids fait 1 au total.",
+      "ligne": "poids = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)",
+      "question": "Pourquoi ?",
+      "choix": [
+        [
+          "C'est une softmax : chaque mot répartit 100 % de son attention",
+          "Oui : comme les probabilités de classes à la leçon 506."
+        ],
+        [
+          "Par hasard",
+          "Non : la division l'impose."
+        ],
+        [
+          "Parce qu'il y a 4 mots",
+          "Non : ce serait vrai avec n'importe quel nombre de mots."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On enlève la division par √3.",
+      "ligne": "scores = Q @ K.T",
+      "question": "Que deviennent les poids ?",
+      "choix": [
+        [
+          "Plus tranchés : chaque mot regarde encore plus son voisin préféré",
+          "Oui : des scores plus grands rendent la softmax plus extrême. Avec beaucoup de dimensions, ça bloquerait l'apprentissage, d'où la racine."
+        ],
+        [
+          "Plus égaux",
+          "Non : c'est l'inverse."
+        ],
+        [
+          "Identiques",
+          "Non : la softmax n'est pas insensible à l'échelle."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Dans un vrai Transformer, Q, K et V ne valent pas X.",
+      "ligne": "Q = X @ W_q",
+      "question": "D'où viennent-ils ?",
+      "choix": [
+        [
+          "De trois matrices de poids apprises : W_q, W_k et W_v",
+          "Oui : le réseau apprend quelles questions poser et quelles clés montrer. C'est l'exercice Écrire."
+        ],
+        [
+          "Ils sont tirés au hasard à chaque fois",
+          "Non : ils partent au hasard, puis ils apprennent."
+        ],
+        [
+          "Ce sont les mots eux-mêmes",
+          "Non : seulement dans cette leçon simplifiée."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète l'attention.",
+    "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ ___.T / np.sqrt(X.shape[1])\npoids = np.___(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nsortie = poids @ ___\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
+    "trous": [
+      {
+        "ok": [
+          "K"
+        ],
+        "indice": "Premier trou : les questions sont comparées aux clés."
+      },
+      {
+        "ok": [
+          "exp"
+        ],
+        "indice": "Deuxième trou : la softmax commence par l'exponentielle."
+      },
+      {
+        "ok": [
+          "V"
+        ],
+        "indice": "Troisième trou : on mélange les valeurs."
+      }
+    ],
+    "bravo": "C'est juste : scores, softmax, mélange des valeurs."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais ses lignes de poids ne font pas 1. Trouve pourquoi.",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ K.T / np.sqrt(X.shape[1])\npoids = np.exp(scores) / np.exp(scores).sum()\nsortie = poids @ V\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "poids": [
+            [
+              0.32375719478477843,
+              0.1881584793519205,
+              0.3020860177292729,
+              0.18599830813402823
+            ],
+            [
+              0.05166646503925755,
+              0.49385822314250916,
+              0.0647138685889442,
+              0.38976144322928913
+            ],
+            [
+              0.2867990100032387,
+              0.22374813928963658,
+              0.27703411035909725,
+              0.2124187403480274
+            ],
+            [
+              0.060119570828752654,
+              0.458797241966313,
+              0.07231904511754658,
+              0.40876414208738776
+            ]
+          ],
+          "sortie": [
+            [
+              0.6144504586763161,
+              0.7715311168909464,
+              0.16935936398349427
+            ],
+            [
+              0.15929476908355825,
+              1.7022298178155275,
+              0.17270925715846158
+            ],
+            [
+              0.5585045232553899,
+              0.8852568332775419,
+              0.17003070917576846
+            ],
+            [
+              0.17108643563117587,
+              1.6678337487134334,
+              0.1827614755124603
+            ]
+          ]
+        },
+        "autres": [],
+        "affiche": [],
+        "erreurs": [
+          {
+            "nom": "poids",
+            "valeur": [
+              [
+                0.03683705643572132,
+                0.021408650168697578,
+                0.03437131239950663,
+                0.02116286613564399
+              ],
+              [
+                0.021408650168697578,
+                0.20463637146762495,
+                0.026815006070786566,
+                0.16150256033584526
+              ],
+              [
+                0.03437131239950663,
+                0.026815006070786566,
+                0.033201041915606334,
+                0.025457238795661415
+              ],
+              [
+                0.02116286613564399,
+                0.16150256033584526,
+                0.025457238795661415,
+                0.14389026236876462
+              ]
+            ],
+            "message": "Chaque ligne doit faire 1 : la softmax se fait ligne par ligne, avec sum(axis=1, keepdims=True). Ici, on divise par la somme de toute la grille."
+          }
+        ],
+        "bravo": "Réparé : chaque mot répartit sa propre attention."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais son attention est trop tranchée. Trouve pourquoi.",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ K.T\npoids = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nsortie = poids @ V\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "poids": [
+            [
+              0.32375719478477843,
+              0.1881584793519205,
+              0.3020860177292729,
+              0.18599830813402823
+            ],
+            [
+              0.05166646503925755,
+              0.49385822314250916,
+              0.0647138685889442,
+              0.38976144322928913
+            ],
+            [
+              0.2867990100032387,
+              0.22374813928963658,
+              0.27703411035909725,
+              0.2124187403480274
+            ],
+            [
+              0.060119570828752654,
+              0.458797241966313,
+              0.07231904511754658,
+              0.40876414208738776
+            ]
+          ],
+          "sortie": [
+            [
+              0.6144504586763161,
+              0.7715311168909464,
+              0.16935936398349427
+            ],
+            [
+              0.15929476908355825,
+              1.7022298178155275,
+              0.17270925715846158
+            ],
+            [
+              0.5585045232553899,
+              0.8852568332775419,
+              0.17003070917576846
+            ],
+            [
+              0.17108643563117587,
+              1.6678337487134334,
+              0.1827614755124603
+            ]
+          ]
+        },
+        "autres": [],
+        "affiche": [],
+        "erreurs": [
+          {
+            "nom": "poids",
+            "valeur": [
+              [
+                0.3758775107556463,
+                0.14682821838642734,
+                0.3333734459915559,
+                0.14392082486637062
+              ],
+              [
+                0.011697085071264228,
+                0.5836722861998795,
+                0.017276369994668646,
+                0.38735425873418755
+              ],
+              [
+                0.3137949753529487,
+                0.2041264853455721,
+                0.29552097860435056,
+                0.18655756069712867
+              ],
+              [
+                0.015668601117514037,
+                0.5293547335832461,
+                0.021577665627233986,
+                0.4333989996720058
+              ]
+            ],
+            "message": "Les poids sont trop extrêmes : il manque la division des scores par la racine du nombre de colonnes, np.sqrt(X.shape[1])."
+          }
+        ],
+        "bravo": "Réparé : diviser par √d garde les scores dans une taille raisonnable."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le vrai calcul d'un Transformer : Q, K et V viennent de trois matrices de poids. Avec le même X, prends W_q = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 2.0]]), W_k = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]) et W_v = np.eye(3). Calcule Q = X @ W_q, K = X @ W_k, V = X @ W_v, puis les mêmes scores, poids et sortie.",
+    "indices": [
+      "Q = X @ W_q, et pareil pour K et V.",
+      "Le reste du calcul ne change pas.",
+      "np.eye(3) est la matrice identité : V vaut X."
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "poids": [
+          [
+            0.12365060108028998,
+            0.3746425502082852,
+            0.13561715755839707,
+            0.36608969115302764
+          ],
+          [
+            0.3776458313661943,
+            0.1499341760788181,
+            0.3403701676957159,
+            0.13204982485927172
+          ],
+          [
+            0.14498678891522881,
+            0.36099209213865824,
+            0.1571925779822008,
+            0.3368285409639123
+          ],
+          [
+            0.38366996699923117,
+            0.13729051703962597,
+            0.33019112454952165,
+            0.14884839141162115
+          ]
+        ],
+        "sortie": [
+          [
+            0.28317029790367587,
+            1.4353699760036995,
+            0.18472771243310876
+          ],
+          [
+            0.6989723999002204,
+            0.6056320704434685,
+            0.16238611298651914
+          ],
+          [
+            0.3225593183130754,
+            1.3597140736087987,
+            0.17944803196683076
+          ],
+          [
+            0.6945710307977633,
+            0.6085463635300744,
+            0.16929246241944687
+          ]
+        ]
+      },
+      "autres": [],
+      "affiche": [],
+      "erreurs": [],
+      "bravo": "C'est juste : changer W_q et W_k change qui regarde qui. Dans un Transformer, ces matrices sont apprises, et il y en a plusieurs jeux en parallèle (plusieurs têtes)."
+    }
+  }
+}

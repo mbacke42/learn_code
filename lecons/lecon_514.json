@@ -1,0 +1,560 @@
+{
+  "id": 514,
+  "module": "Réseaux de neurones",
+  "etape": 3,
+  "numero": 3,
+  "titre": "Quelle activation choisir ?",
+  "intro": "Sans activation, empiler des couches ne sert à rien : plusieurs sommes pondérées à la suite ne font qu'une seule somme pondérée. L'activation plie le calcul. La sigmoïde et tanh s'aplatissent aux extrémités, et leur pente devient presque nulle : le gradient s'éteint en remontant. ReLU, max(0, z), garde une pente de 1 pour tout z positif.",
+  "deja": "La sigmoïde de l'étape 2, le réseau Keras et la normalisation.",
+  "nouveau": "Sigmoïde, tanh, ReLU et LeakyReLU dans les couches cachées ; l'activation de sortie selon la tâche.",
+  "objectif": "La courbe du bas montre la perte après 20 epochs pour chaque activation : la sigmoïde reste derrière.",
+  "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=activation))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[activation] = perte\nprint(pertes)",
+  "dessin": {
+    "suivre": [
+      "perte"
+    ],
+    "boucle": 14
+  },
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 5,
+      "max": 60,
+      "pas": 5,
+      "decimales": 0,
+      "ligne": 22,
+      "aide": "Le nombre d'epochs pour chaque activation"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        15,
+        "Peu d'epochs : l'écart de vitesse se voit le mieux. La sigmoïde a à peine commencé."
+      ],
+      [
+        60,
+        "Beaucoup d'epochs : tout le monde finit par apprendre, mais la sigmoïde reste plus lente."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "3": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "4": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon précédente"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "6": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "le même jeu"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "7": {
+      "fr": "Les mesures.",
+      "morceaux": [
+        [
+          "X",
+          "8 colonnes"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "8": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "9": {
+      "fr": "Découpe.",
+      "morceaux": [
+        [
+          "stratify=y",
+          "mêmes proportions"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "10": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris une seule fois, pour tous les réseaux"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "11": {
+      "fr": "Apprend sur l'entraînement et transforme.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "sur X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "12": {
+      "fr": "Transforme le test.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "test brut."
+    },
+    "13": {
+      "fr": "Un dictionnaire pour les résultats.",
+      "morceaux": [
+        [
+          "{}",
+          "une perte par activation"
+        ]
+      ],
+      "sans": "pertes n'existe pas."
+    },
+    "14": {
+      "fr": "Essaie quatre activations.",
+      "morceaux": [
+        [
+          "activation",
+          "le nom donné à Keras"
+        ]
+      ],
+      "sans": "un seul essai."
+    },
+    "15": {
+      "fr": "Le même hasard pour chaque essai.",
+      "morceaux": [
+        [
+          "dans la boucle",
+          "les quatre réseaux partent des mêmes conditions : la comparaison est juste"
+        ]
+      ],
+      "sans": "chaque réseau partirait d'un tirage différent."
+    },
+    "16": {
+      "fr": "Un nouveau réseau à chaque tour.",
+      "morceaux": [
+        [
+          "Sequential",
+          "on ne réutilise pas le réseau d'avant"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "17": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "comme avant"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "18": {
+      "fr": "Première couche cachée, avec l'activation du tour.",
+      "morceaux": [
+        [
+          "activation=activation",
+          "sigmoid, puis tanh, puis relu, puis leaky_relu"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "19": {
+      "fr": "Deuxième couche cachée, même activation.",
+      "morceaux": [
+        [
+          "Dense(8",
+          "8 neurones"
+        ]
+      ],
+      "sans": "une seule couche cachée."
+    },
+    "20": {
+      "fr": "La sortie garde sigmoid.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "en sortie, l'activation dépend de la tâche, pas de nos essais"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "21": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "binary_crossentropy",
+          "la log loss"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "22": {
+      "fr": "Entraîne 20 epochs.",
+      "morceaux": [
+        [
+          "epochs=20",
+          "peu, pour voir qui apprend le plus vite"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "23": {
+      "fr": "La perte à la dernière epoch.",
+      "morceaux": [
+        [
+          "history[\"loss\"]",
+          "la perte d'entraînement, epoch après epoch"
+        ],
+        [
+          "[-1]",
+          "la dernière"
+        ]
+      ],
+      "sans": "perte n'existe pas."
+    },
+    "24": {
+      "fr": "Range la perte de cette activation.",
+      "morceaux": [
+        [
+          "pertes[activation]",
+          "la clé est le nom de l'activation"
+        ]
+      ],
+      "sans": "le résultat est perdu."
+    },
+    "25": {
+      "fr": "Affiche les quatre pertes.",
+      "morceaux": [
+        [
+          "0.55",
+          "environ, pour sigmoid"
+        ],
+        [
+          "0.48",
+          "environ, pour relu"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La dérivée de la sigmoïde vaut au plus 0,25.",
+      "ligne": "model.add(keras.layers.Dense(12, activation=\"sigmoid\"))",
+      "question": "Que se passe-t-il quand l'erreur remonte plusieurs couches sigmoïdes ?",
+      "choix": [
+        [
+          "Elle est multipliée par 0,25 ou moins à chaque couche : elle s'éteint",
+          "Oui : c'est la disparition du gradient. Les premières couches apprennent très lentement."
+        ],
+        [
+          "Elle grandit",
+          "Non : multiplier par moins de 0,25 la rend plus petite."
+        ],
+        [
+          "Rien ne change",
+          "Non : c'est la règle de la chaîne de la leçon 508."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "ReLU vaut max(0, z).",
+      "ligne": "activation=\"relu\"",
+      "question": "Quel est son défaut ?",
+      "choix": [
+        [
+          "Un neurone dont la somme reste négative ne reçoit plus aucune correction",
+          "Oui : sa pente vaut 0 : il est « mort ». LeakyReLU garde une petite pente pour z négatif."
+        ],
+        [
+          "Elle est lente à calculer",
+          "Non : c'est l'activation la plus simple."
+        ],
+        [
+          "Elle sort des valeurs entre 0 et 1",
+          "Non : elle n'a pas de maximum."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On veut prédire un prix.",
+      "ligne": "model.add(keras.layers.Dense(1, activation=...))",
+      "question": "Quelle activation en sortie ?",
+      "choix": [
+        [
+          "Aucune (linear)",
+          "Oui : un prix peut prendre n'importe quelle valeur. C'est la leçon 516."
+        ],
+        [
+          "sigmoid",
+          "Non : elle bloquerait la sortie entre 0 et 1."
+        ],
+        [
+          "relu",
+          "Non : ça marche parfois, mais la sortie classique d'une régression est linéaire."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On retire toutes les activations des couches cachées.",
+      "ligne": "keras.layers.Dense(12)",
+      "question": "Que vaut le réseau ?",
+      "choix": [
+        [
+          "Une seule couche : des sommes pondérées à la suite font une somme pondérée",
+          "Oui : sans activation, la profondeur ne sert à rien. C'est le perceptron de l'étape 1."
+        ],
+        [
+          "Il apprend plus vite",
+          "Non : il apprend moins de choses."
+        ],
+        [
+          "Python plante",
+          "Non : Keras accepte, l'activation par défaut est linear."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la comparaison des activations.",
+    "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=___))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.___[\"loss\"][-1]\n    pertes[___] = perte\nprint(pertes)",
+    "trous": [
+      {
+        "ok": [
+          "activation"
+        ],
+        "indice": "Premier trou : la variable de la boucle."
+      },
+      {
+        "ok": [
+          "history"
+        ],
+        "indice": "Deuxième trou : le dictionnaire des pertes, epoch par epoch."
+      },
+      {
+        "ok": [
+          "activation"
+        ],
+        "indice": "Troisième trou : la clé du dictionnaire."
+      }
+    ],
+    "bravo": "C'est juste : la sigmoïde est la plus lente des quatre."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais le dernier réseau ne sort plus une probabilité. Trouve pourquoi.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=activation))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=activation))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[activation] = perte\nprint(pertes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "perte": [
+            0.32,
+            0.59
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "leaky_relu"
+            ],
+            [
+              "Dense",
+              8,
+              "leaky_relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "cles": {
+          "pertes": [
+            "sigmoid",
+            "tanh",
+            "relu",
+            "leaky_relu"
+          ]
+        },
+        "bravo": "Réparé : on compare les activations des couches cachées. La sortie, elle, dépend de la tâche : sigmoid pour deux classes."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais à la fin il ne reste qu'une activation dans pertes. Trouve pourquoi.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=activation))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\npertes[activation] = perte\nprint(pertes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "perte": [
+            0.32,
+            0.59
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "leaky_relu"
+            ],
+            [
+              "Dense",
+              8,
+              "leaky_relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "cles": {
+          "pertes": [
+            "sigmoid",
+            "tanh",
+            "relu",
+            "leaky_relu"
+          ]
+        },
+        "bravo": "Réparé : le rangement doit être dans la boucle, une fois par activation."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Sur le diabète normalisé (StandardScaler appris sur X_train), après keras.utils.set_random_seed(1) et le même découpage, construis un réseau avec deux couches cachées tanh : Dense(16, activation=\"tanh\") puis Dense(8, activation=\"tanh\"), et une sortie Dense(1, activation=\"sigmoid\"). binary_crossentropy, adam, accuracy, 30 epochs par paquets de 32. Range la précision sur le test dans precision et affiche-la.",
+    "indices": [
+      "Le même début que la leçon.",
+      "Les couches cachées : activation=\"tanh\".",
+      "perte, precision = model.evaluate(X_test, y_test)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "precision"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "precision": [
+          0.66,
+          0.91
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            16,
+            "tanh"
+          ],
+          [
+            "Dense",
+            8,
+            "tanh"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy"
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend la moyenne et l'écart-type du test : c'est une fuite. Il doit les apprendre sur l'entraînement seulement, puis seulement transformer le test avec scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "fit_transform\\(\\s*X\\s*\\)",
+          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+        ]
+      ],
+      "bravo": "C'est juste : environ 76 % sur le test. tanh, centrée sur 0, apprend plus vite que la sigmoïde."
+    }
+  }
+}

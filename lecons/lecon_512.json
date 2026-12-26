@@ -1,0 +1,499 @@
+{
+  "id": 512,
+  "module": "Réseaux de neurones",
+  "etape": 3,
+  "numero": 1,
+  "titre": "Comment écrire un réseau en Keras ?",
+  "intro": "Keras fait pour toi tout ce que tu as codé à la main à l'étape 2 : la propagation, la perte, la rétropropagation et la descente de gradient. Tu décris le réseau couche par couche, tu le compiles (perte et optimiseur), puis tu l'entraînes avec fit. C'est le réseau de ton TP3, sur le diabète.",
+  "deja": "L'étape 2 : un réseau, sa perte, sa descente et sa rétropropagation, écrits à la main.",
+  "nouveau": "Sequential, Input, Dense, compile, fit, evaluate et predict.",
+  "objectif": "Avance pas à pas : le réseau se construit couche par couche sur le dessin. Après fit, la courbe du bas montre la perte qui baisse epoch après epoch.",
+  "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 5,
+      "max": 150,
+      "pas": 5,
+      "decimales": 0,
+      "ligne": 16,
+      "aide": "Le nombre de passages sur les données"
+    },
+    {
+      "nom": "neurones",
+      "avant": "keras.layers.Dense(",
+      "min": 1,
+      "max": 64,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 12,
+      "aide": "Les neurones de la première couche cachée"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        20,
+        "Peu d'epochs : la perte baisse encore, le réseau n'a pas fini d'apprendre."
+      ],
+      [
+        150,
+        "Beaucoup d'epochs : la perte d'entraînement continue de baisser, mais regarde val_loss. Si elle remonte, le réseau apprend par cœur (étape 4)."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "ici avec le moteur JAX, choisi par l'appli"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe pandas, pour lire le fichier.",
+      "morceaux": [
+        [
+          "pd",
+          "le surnom habituel"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "3": {
+      "fr": "Importe la fonction qui sépare entraînement et test.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "la même qu'en machine learning"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "5": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "set_random_seed(1)",
+          "les poids de départ et les mélanges seront les mêmes à chaque exécution"
+        ]
+      ],
+      "sans": "le score change à chaque exécution."
+    },
+    "6": {
+      "fr": "Lit les 768 patientes du TP3.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "8 mesures médicales, et diabete = 1 ou 0"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "7": {
+      "fr": "Les 8 mesures, en tableau NumPy.",
+      "morceaux": [
+        [
+          ".values",
+          "Keras veut des nombres, pas un tableau pandas"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "8": {
+      "fr": "La réponse : diabétique ou non.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "9": {
+      "fr": "Garde un quart des patientes pour le test.",
+      "morceaux": [
+        [
+          "stratify=y",
+          "autant de diabétiques en proportion dans chaque partie"
+        ]
+      ],
+      "sans": "on ne pourrait pas mesurer le réseau honnêtement."
+    },
+    "10": {
+      "fr": "Un réseau vide, où les couches s'empilent.",
+      "morceaux": [
+        [
+          "Sequential",
+          "chaque couche reçoit la sortie de la précédente"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "11": {
+      "fr": "La forme des entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 nombres par patiente"
+        ]
+      ],
+      "sans": "Keras ne sait pas combien de poids créer dans la première couche."
+    },
+    "12": {
+      "fr": "Première couche cachée : 12 neurones.",
+      "morceaux": [
+        [
+          "Dense",
+          "chaque neurone est relié à toutes les entrées"
+        ],
+        [
+          "relu",
+          "max(0, z) : l'activation habituelle des couches cachées"
+        ]
+      ],
+      "sans": "le réseau n'a pas de couche cachée."
+    },
+    "13": {
+      "fr": "Deuxième couche cachée : 8 neurones.",
+      "morceaux": [
+        [
+          "Dense(8",
+          "elle reçoit les 12 sorties de la couche d'avant"
+        ]
+      ],
+      "sans": "le réseau n'a qu'une couche cachée."
+    },
+    "14": {
+      "fr": "La sortie : un seul neurone.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité entre 0 et 1 : celle d'être diabétique"
+        ]
+      ],
+      "sans": "le réseau ne répond rien."
+    },
+    "15": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "binary_crossentropy",
+          "la log loss de la leçon 506"
+        ],
+        [
+          "adam",
+          "une descente de gradient améliorée (étape 4)"
+        ],
+        [
+          "accuracy",
+          "la part de bonnes réponses, affichée en plus"
+        ]
+      ],
+      "sans": "fit refuse de s'exécuter."
+    },
+    "16": {
+      "fr": "Entraîne le réseau.",
+      "morceaux": [
+        [
+          "epochs=50",
+          "50 passages sur les données"
+        ],
+        [
+          "batch_size=32",
+          "une correction tous les 32 exemples (leçon 509)"
+        ],
+        [
+          "validation_split=0.2",
+          "garde 20 % de l'entraînement de côté pour surveiller : c'est val_loss"
+        ]
+      ],
+      "sans": "les poids restent tirés au hasard."
+    },
+    "17": {
+      "fr": "Mesure le réseau sur le test.",
+      "morceaux": [
+        [
+          "perte, precision",
+          "evaluate renvoie la perte, puis chaque métrique demandée"
+        ]
+      ],
+      "sans": "on ne sait pas s'il marche sur de nouvelles patientes."
+    },
+    "18": {
+      "fr": "Affiche la précision sur le test.",
+      "morceaux": [
+        [
+          "0.63",
+          "environ, selon l'ordinateur"
+        ]
+      ],
+      "sans": "tu ne vois pas le score."
+    },
+    "19": {
+      "fr": "Demande au réseau ses réponses pour 5 patientes.",
+      "morceaux": [
+        [
+          "predict",
+          "renvoie une probabilité par patiente"
+        ],
+        [
+          "X_test[:5]",
+          "les 5 premières lignes du test"
+        ]
+      ],
+      "sans": "probas n'existe pas."
+    },
+    "20": {
+      "fr": "Affiche les probabilités, arrondies.",
+      "morceaux": [
+        [
+          "0.5",
+          "au-dessus, le réseau répond diabétique"
+        ]
+      ],
+      "sans": "tu ne vois pas les réponses."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La couche cachée Dense(12) reçoit 8 entrées.",
+      "ligne": "model.add(keras.layers.Dense(12, activation=\"relu\"))",
+      "question": "Combien de nombres cette couche doit-elle apprendre ?",
+      "choix": [
+        [
+          "108",
+          "Oui : 8 × 12 poids, plus 12 biais. Le dessin affiche ce nombre sous chaque couche."
+        ],
+        [
+          "12",
+          "Non : chaque neurone a un poids par entrée, plus un biais."
+        ],
+        [
+          "96",
+          "Non : tu as oublié les 12 biais."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On veut prédire diabétique (1) ou non (0).",
+      "ligne": "model.add(keras.layers.Dense(1, activation=\"sigmoid\"))",
+      "question": "Pourquoi sigmoid en sortie ?",
+      "choix": [
+        [
+          "Pour sortir une probabilité entre 0 et 1",
+          "Oui : avec binary_crossentropy, c'est le couple habituel pour deux classes."
+        ],
+        [
+          "Parce qu'elle apprend plus vite",
+          "Non : en couche cachée, elle apprend même plus lentement que ReLU."
+        ],
+        [
+          "Pour avoir 0 ou 1 exactement",
+          "Non : elle donne une probabilité ; on la coupe à 0,5 ensuite."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On oublie la ligne model.compile(...).",
+      "ligne": "historique = model.fit(...)",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "fit s'arrête : Keras ne sait ni quelle perte calculer, ni comment corriger",
+          "Oui : compile choisit la perte, l'optimiseur et les métriques."
+        ],
+        [
+          "Keras choisit une perte au hasard",
+          "Non : il refuse d'entraîner."
+        ],
+        [
+          "Rien : compile est facultatif",
+          "Non : c'est l'objet de l'exercice Réparer."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "fit utilise 576 patientes d'entraînement, avec validation_split=0.2.",
+      "ligne": "model.fit(X_train, y_train, ..., validation_split=0.2)",
+      "question": "Sur combien de patientes les poids sont-ils vraiment corrigés ?",
+      "choix": [
+        [
+          "Environ 460",
+          "Oui : 20 % sont gardées pour calculer val_loss, sans jamais corriger les poids avec elles."
+        ],
+        [
+          "576",
+          "Non : validation_split en met une partie de côté."
+        ],
+        [
+          "768",
+          "Non : le test n'est jamais utilisé par fit."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le réseau Keras.",
+    "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(___,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"___\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.___(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
+    "trous": [
+      {
+        "ok": [
+          "8"
+        ],
+        "indice": "Premier trou : le nombre de mesures par patiente."
+      },
+      {
+        "ok": [
+          "sigmoid"
+        ],
+        "indice": "Deuxième trou : l'activation qui donne une probabilité entre 0 et 1."
+      },
+      {
+        "ok": [
+          "fit"
+        ],
+        "indice": "Troisième trou : la méthode qui entraîne le réseau."
+      }
+    ],
+    "bravo": "C'est juste : ton premier réseau Keras s'entraîne."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce réseau s'entraîne, mais sa sortie n'est pas une probabilité. Répare-le.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision"
+        ],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "precision": [
+            0.48,
+            0.83
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "bravo": "Réparé : avec binary_crossentropy, la sortie doit être une probabilité. C'est le rôle de sigmoid."
+      }
+    },
+    {
+      "consigne": "Ce code plante au moment d'entraîner. Répare-le.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision"
+        ],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "precision": [
+            0.48,
+            0.83
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "bravo": "Réparé : compile dit à Keras quelle perte faire baisser, et avec quel optimiseur."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le sonar de ton TP1, en Keras. Avec donnees/sonar.csv, prédis objet (1 pour M, 0 pour R) à partir des 60 autres colonnes. Après keras.utils.set_random_seed(1), découpe avec train_test_split(test_size=0.25, stratify=y, random_state=1). Le réseau : Dense(30, activation=\"relu\"), puis Dense(1, activation=\"sigmoid\"). Compile avec binary_crossentropy, adam et accuracy, entraîne 50 epochs par paquets de 16, puis range la précision sur le test dans precision et affiche-la.",
+    "indices": [
+      "y = (df[\"objet\"] == \"M\").astype(int).values",
+      "keras.Input(shape=(60,)) : 60 mesures par écho.",
+      "perte, precision = model.evaluate(X_test, y_test)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "precision"
+      ],
+      "fichiers": [
+        "donnees/sonar.csv"
+      ],
+      "bornes": {
+        "precision": [
+          0.581,
+          0.931
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            30,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy"
+      },
+      "bravo": "C'est juste : environ 73 % sur le test. Au mini-projet 505, le perceptron seul faisait 70 % en moyenne."
+    }
+  }
+}

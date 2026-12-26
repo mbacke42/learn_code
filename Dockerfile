@@ -37,6 +37,7 @@ RUN python -c "import matplotlib.pyplot" \
     && python -c "import numpy as np, umap; umap.UMAP(random_state=0).fit_transform(np.random.default_rng(0).normal(size=(200, 6)))"
 
 ENV HOTE=0.0.0.0 \
+    KERAS_BACKEND=jax \
     PORT=8765 \
     DOSSIER_SAUVEGARDE=/sauvegarde \
     MPLBACKEND=Agg

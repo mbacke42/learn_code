@@ -6,7 +6,7 @@
   "titre": "À quoi servent les couches ?",
   "intro": "Un neurone trace un seul trait. En plaçant plusieurs neurones côte à côte, le réseau peut entourer une zone.",
   "deja": "Un neurone : une somme avec des poids, puis une courbe en S.",
-  "nouveau": "Assembler des neurones en couches, et voir le trait dessiné par chacun.",
+  "nouveau": "Assembler des neurones en couches, voir le trait dessiné par chacun, et savoir ce qu'est une epoch.",
   "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\n\ndf = pd.read_csv(\"donnees/quartiers.csv\")\nX = df[[\"est\", \"nord\"]]\ny = df[\"rapide\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = MLPClassifier(hidden_layer_sizes=(3,), learning_rate_init=0.03, max_iter=300, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
   "curseurs": [
     {
@@ -112,7 +112,7 @@
         ],
         [
           "max_iter=300",
-          "300 epochs au maximum"
+          "au plus 300 epochs ; une epoch = un passage du réseau sur toutes les lignes d'entraînement"
         ]
       ],
       "sans": "model n'existe pas, et fit plante."
@@ -330,5 +330,26 @@
         "score_test"
       ]
     }
+  },
+  "objectif": "Change le nombre de neurones cachés et regarde la frontière, le réseau et les scores.",
+  "notes_curseur": {
+    "neurones": [
+      [
+        1,
+        "Un seul neurone ne trace qu'une seule droite : il ne peut pas entourer la zone rapide."
+      ],
+      [
+        2,
+        "Deux traits forment un angle, mais la zone reste ouverte d'un côté."
+      ],
+      [
+        5,
+        "Quelques neurones suffisent à fermer la zone autour du dépôt. Compare les scores train et test."
+      ],
+      [
+        12,
+        "Beaucoup de neurones découpent une frontière très fine : surveille l'écart entre train et test (surapprentissage)."
+      ]
+    ]
   }
 }

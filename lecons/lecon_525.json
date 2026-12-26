@@ -1,0 +1,614 @@
+{
+  "id": 525,
+  "module": "Réseaux de neurones",
+  "etape": 5,
+  "numero": 2,
+  "titre": "Comment réutiliser un modèle entraîné ?",
+  "intro": "Un réseau entraîné vaut de l'or : on l'enregistre pour s'en resservir sans tout réentraîner. model.save écrit tout dans un seul fichier .keras : l'architecture, les poids, et même l'optimiseur. Ton TP3 montre aussi l'autre façon : l'architecture en JSON d'un côté, les poids seuls de l'autre. Dans les deux cas, on vérifie que le réseau rechargé répond exactement comme l'original.",
+  "deja": "Le réseau Keras et son évaluation.",
+  "nouveau": "model.save, keras.models.load_model, to_json, save_weights, model_from_json et load_weights.",
+  "objectif": "Le réseau rechargé a exactement le même score que l'original (environ 73 %), et pareil vaut True : ses réponses sont identiques.",
+  "code": "import os\nimport keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32)\nperte, precision = model.evaluate(X_test, y_test)\nos.makedirs(\"resultats\", exist_ok=True)\nmodel.save(\"resultats/diabete.keras\")\nrecharge = keras.models.load_model(\"resultats/diabete.keras\")\nperte2, precision2 = recharge.evaluate(X_test, y_test)\npareil = bool(np.allclose(model.predict(X_test), recharge.predict(X_test)))\nprint(precision, precision2, pareil)",
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 5,
+      "max": 100,
+      "pas": 5,
+      "decimales": 0,
+      "ligne": 22,
+      "aide": "Le nombre de passages avant d'enregistrer"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        100,
+        "Quel que soit l'entraînement, le réseau rechargé répond exactement comme celui qui a été enregistré."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe os, pour créer un dossier.",
+      "morceaux": [
+        [
+          "os",
+          "le module du système de fichiers"
+        ]
+      ],
+      "sans": "makedirs plante."
+    },
+    "2": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau, et de quoi l'enregistrer"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "3": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour comparer les réponses"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "4": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "5": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "6": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon 513"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "8": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "le même réseau"
+        ]
+      ],
+      "sans": "les scores changent."
+    },
+    "9": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "768 patientes"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "10": {
+      "fr": "Les mesures.",
+      "morceaux": [
+        [
+          "X",
+          "8 colonnes"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "11": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "12": {
+      "fr": "Découpe.",
+      "morceaux": [
+        [
+          "X_test",
+          "pour vérifier le réseau rechargé"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "13": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "il faudra l'enregistrer aussi, pour s'en resservir"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "14": {
+      "fr": "Apprend et transforme l'entraînement.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "15": {
+      "fr": "Transforme le test.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "test brut."
+    },
+    "16": {
+      "fr": "Le réseau.",
+      "morceaux": [
+        [
+          "Sequential",
+          "celui du TP3"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "17": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 mesures"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "18": {
+      "fr": "12 neurones.",
+      "morceaux": [
+        [
+          "relu",
+          "couche cachée"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "19": {
+      "fr": "8 neurones.",
+      "morceaux": [
+        [
+          "relu",
+          "deuxième couche"
+        ]
+      ],
+      "sans": "une seule couche cachée."
+    },
+    "20": {
+      "fr": "La sortie.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "21": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "adam",
+          "l'optimiseur sera enregistré aussi"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "22": {
+      "fr": "Entraîne.",
+      "morceaux": [
+        [
+          "epochs=50",
+          "avant d'enregistrer"
+        ]
+      ],
+      "sans": "on enregistrerait un réseau qui ne sait rien."
+    },
+    "23": {
+      "fr": "Le score du réseau original.",
+      "morceaux": [
+        [
+          "evaluate",
+          "à comparer avec celui du réseau rechargé"
+        ]
+      ],
+      "sans": "pas de comparaison."
+    },
+    "24": {
+      "fr": "Crée le dossier resultats s'il n'existe pas.",
+      "morceaux": [
+        [
+          "exist_ok=True",
+          "pas d'erreur s'il existe déjà"
+        ]
+      ],
+      "sans": "save plante si le dossier manque."
+    },
+    "25": {
+      "fr": "Enregistre tout le réseau dans un seul fichier.",
+      "morceaux": [
+        [
+          ".keras",
+          "le format recommandé : architecture, poids et optimiseur"
+        ]
+      ],
+      "sans": "rien n'est enregistré."
+    },
+    "26": {
+      "fr": "Recharge le réseau depuis le fichier.",
+      "morceaux": [
+        [
+          "load_model",
+          "il est prêt à servir, déjà compilé"
+        ]
+      ],
+      "sans": "recharge n'existe pas."
+    },
+    "27": {
+      "fr": "Le score du réseau rechargé.",
+      "morceaux": [
+        [
+          "recharge.evaluate",
+          "sur le même test"
+        ]
+      ],
+      "sans": "pas de comparaison."
+    },
+    "28": {
+      "fr": "Vérifie que les deux réseaux donnent les mêmes réponses.",
+      "morceaux": [
+        [
+          "np.allclose",
+          "vrai si toutes les probabilités sont égales, à un arrondi près"
+        ]
+      ],
+      "sans": "on ne sait pas si l'enregistrement a marché."
+    },
+    "29": {
+      "fr": "Affiche les deux scores et la vérification.",
+      "morceaux": [
+        [
+          "True",
+          "le réseau rechargé est identique"
+        ]
+      ],
+      "sans": "tu ne vois pas le résultat."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "On enregistre avec model.save(\"resultats/diabete.keras\").",
+      "ligne": "model.save(\"resultats/diabete.keras\")",
+      "question": "Que contient le fichier ?",
+      "choix": [
+        [
+          "L'architecture, les poids et l'état de l'optimiseur",
+          "Oui : load_model rend un réseau prêt à prédire, et même à reprendre son entraînement."
+        ],
+        [
+          "Les poids seulement",
+          "Non : ça, c'est save_weights."
+        ],
+        [
+          "Les données d'entraînement",
+          "Non : les données ne sont jamais dans le modèle."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le réseau a été entraîné sur des données normalisées par StandardScaler.",
+      "ligne": "recharge.predict(nouvelles_mesures)",
+      "question": "Que faut-il enregistrer en plus du réseau ?",
+      "choix": [
+        [
+          "Le scaler, pour normaliser les nouvelles mesures exactement de la même façon",
+          "Oui : par exemple avec joblib.dump(scaler, \"resultats/scaler.joblib\"). Sans lui, le réseau recevrait des nombres bruts."
+        ],
+        [
+          "Rien",
+          "Non : le réseau ne sait pas normaliser tout seul."
+        ],
+        [
+          "Le test",
+          "Non : le test n'est pas utile pour prédire."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On a l'architecture en JSON et les poids dans un fichier .weights.h5.",
+      "ligne": "copie = keras.models.model_from_json(architecture)",
+      "question": "Que manque-t-il pour appeler copie.evaluate ?",
+      "choix": [
+        [
+          "Charger les poids, puis compiler",
+          "Oui : load_weights, puis compile avec la perte et les métriques. C'est l'exercice Écrire."
+        ],
+        [
+          "Rien",
+          "Non : sans poids, le réseau répond au hasard ; sans compile, evaluate refuse."
+        ],
+        [
+          "Réentraîner",
+          "Non : les poids enregistrés suffisent."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On enregistre le réseau avant fit.",
+      "ligne": "model.save(...)\nmodel.fit(...)",
+      "question": "Que vaut le réseau rechargé ?",
+      "choix": [
+        [
+          "Rien : il a les poids tirés au hasard du départ",
+          "Oui : un fichier garde l'état du moment où on l'écrit. C'est l'exercice Réparer."
+        ],
+        [
+          "Le réseau entraîné",
+          "Non : l'entraînement a eu lieu après."
+        ],
+        [
+          "Python plante",
+          "Non : ça marche, c'est ce qui rend l'erreur dangereuse."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète l'enregistrement et le rechargement.",
+    "code": "import os\nimport keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32)\nperte, precision = model.evaluate(X_test, y_test)\nos.makedirs(\"resultats\", exist_ok=True)\nmodel.___(\"resultats/diabete.keras\")\nrecharge = keras.models.___(\"resultats/diabete.keras\")\nperte2, precision2 = recharge.evaluate(X_test, y_test)\npareil = bool(np.___(model.predict(X_test), recharge.predict(X_test)))\nprint(precision, precision2, pareil)",
+    "trous": [
+      {
+        "ok": [
+          "save"
+        ],
+        "indice": "Premier trou : enregistrer le réseau."
+      },
+      {
+        "ok": [
+          "load_model"
+        ],
+        "indice": "Deuxième trou : recharger un réseau enregistré."
+      },
+      {
+        "ok": [
+          "allclose"
+        ],
+        "indice": "Troisième trou : comparer deux tableaux de nombres, à un arrondi près."
+      }
+    ],
+    "bravo": "C'est juste : le réseau rechargé est identique à l'original."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante au moment d'enregistrer. Répare-le.",
+      "code": "import os\nimport keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32)\nperte, precision = model.evaluate(X_test, y_test)\nos.makedirs(\"resultats\", exist_ok=True)\nmodel.save(\"resultats/diabete\")\nrecharge = keras.models.load_model(\"resultats/diabete\")\nperte2, precision2 = recharge.evaluate(X_test, y_test)\npareil = bool(np.allclose(model.predict(X_test), recharge.predict(X_test)))\nprint(precision, precision2, pareil)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "pareil": true
+        },
+        "autres": [],
+        "affiche": [
+          "precision2"
+        ],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "precision2": [
+            0.614,
+            0.854
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ]
+        ],
+        "erreurs": [
+          {
+            "nom": "pareil",
+            "valeur": false,
+            "message": "Le réseau rechargé ne répond pas comme l'original. Il a été enregistré avant fit, avec ses poids tirés au hasard : enregistre-le après l'entraînement."
+          }
+        ],
+        "bravo": "Réparé : le nom du fichier doit finir par .keras."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais le réseau rechargé ne vaut rien. Trouve pourquoi.",
+      "code": "import os\nimport keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nos.makedirs(\"resultats\", exist_ok=True)\nmodel.save(\"resultats/diabete.keras\")\nmodel.fit(X_train, y_train, epochs=50, batch_size=32)\nperte, precision = model.evaluate(X_test, y_test)\nrecharge = keras.models.load_model(\"resultats/diabete.keras\")\nperte2, precision2 = recharge.evaluate(X_test, y_test)\npareil = bool(np.allclose(model.predict(X_test), recharge.predict(X_test)))\nprint(precision, precision2, pareil)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {
+          "pareil": true
+        },
+        "autres": [],
+        "affiche": [
+          "precision2"
+        ],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "precision2": [
+            0.614,
+            0.854
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ]
+        ],
+        "erreurs": [
+          {
+            "nom": "pareil",
+            "valeur": false,
+            "message": "Le réseau rechargé ne répond pas comme l'original. Il a été enregistré avant fit, avec ses poids tirés au hasard : enregistre-le après l'entraînement."
+          }
+        ],
+        "bravo": "Réparé : on enregistre après l'entraînement."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "La façon de ton TP3 en deux fichiers. Après l'entraînement, range l'architecture dans architecture = model.to_json(), et les poids avec model.save_weights(\"resultats/diabete.weights.h5\"). Puis reconstruis copie = keras.models.model_from_json(architecture), charge les poids, compile copie comme l'original, et range son score sur le test dans precision2. Range dans pareil la vérification bool(np.allclose(...)) des réponses des deux réseaux.",
+    "indices": [
+      "copie.load_weights(\"resultats/diabete.weights.h5\")",
+      "copie.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])",
+      "perte2, precision2 = copie.evaluate(X_test, y_test)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "pareil": true
+      },
+      "autres": [],
+      "affiche": [
+        "precision2"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "precision2": [
+          0.614,
+          0.854
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            12,
+            "relu"
+          ],
+          [
+            "Dense",
+            8,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy"
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ]
+      ],
+      "erreurs": [],
+      "requis": [
+        [
+          "model_from_json",
+          "Reconstruis le réseau à partir de son architecture : keras.models.model_from_json(architecture)."
+        ],
+        [
+          "load_weights",
+          "Charge les poids enregistrés : copie.load_weights(...)."
+        ]
+      ],
+      "bravo": "C'est juste : architecture et poids séparés, et le même réseau à l'arrivée."
+    }
+  }
+}

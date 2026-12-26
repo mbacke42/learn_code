@@ -1,0 +1,533 @@
+{
+  "id": 510,
+  "module": "Réseaux de neurones",
+  "etape": 2,
+  "numero": 5,
+  "titre": "Pourquoi pas tous les poids à zéro ?",
+  "intro": "Si tous les poids partent de zéro, les neurones d'une même couche calculent la même chose, reçoivent la même correction, et restent identiques pour toujours : c'est la symétrie. On tire donc les poids au hasard, avec une taille bien choisie (Glorot ou He). Le code est aussi écrit en tableaux : Z = X @ W + b calcule toute une couche, pour tous les exemples, d'un coup.",
+  "deja": "La rétropropagation, et le réseau à deux neurones cachés de l'étape 1.",
+  "nouveau": "La symétrie, l'initialisation de Glorot et de He, et le calcul vectorisé Z = X @ W + b.",
+  "objectif": "Avec depart = 0, les poids bougent mais ecart reste à 0 : les deux neurones cachés restent jumeaux. Pousse depart vers 1 : ils se séparent.",
+  "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.sqrt(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X @ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2.T) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 - taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
+  "dessin": {
+    "suivre": [
+      "ecart"
+    ]
+  },
+  "curseurs": [
+    {
+      "nom": "depart",
+      "avant": "depart = ",
+      "min": 0,
+      "max": 1,
+      "pas": 0.25,
+      "decimales": 2,
+      "ligne": 6,
+      "aide": "0 : tous les poids à zéro · 1 : tirage de Glorot"
+    }
+  ],
+  "notes_curseur": {
+    "depart": [
+      [
+        0,
+        "0 : tous les poids partent de zéro. Les deux neurones cachés reçoivent exactement les mêmes corrections : ecart reste à 0."
+      ],
+      [
+        1,
+        "Au-dessus de 0 : chaque neurone part d'un endroit différent. ecart grandit : ils apprennent des choses différentes."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour les tableaux et le hasard"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "3": {
+      "fr": "Les 4 entrées possibles, en tableau.",
+      "morceaux": [
+        [
+          "4 lignes, 2 colonnes",
+          "un exemple par ligne"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "4": {
+      "fr": "Les bonnes réponses de la porte OU, en colonne.",
+      "morceaux": [
+        [
+          "[[0], [1], [1], [1]]",
+          "4 lignes, 1 colonne, comme la sortie du réseau"
+        ]
+      ],
+      "sans": "pas d'erreur à calculer."
+    },
+    "5": {
+      "fr": "Un générateur de hasard.",
+      "morceaux": [
+        [
+          "default_rng(0)",
+          "la graine 0 : le même tirage à chaque fois"
+        ]
+      ],
+      "sans": "pas de tirage au hasard."
+    },
+    "6": {
+      "fr": "Le réglage de cette leçon.",
+      "morceaux": [
+        [
+          "0",
+          "tous les poids à zéro"
+        ],
+        [
+          "1",
+          "le tirage de Glorot en entier"
+        ]
+      ],
+      "sans": "depart n'existe pas."
+    },
+    "7": {
+      "fr": "Les poids de la couche cachée : 2 entrées vers 2 neurones.",
+      "morceaux": [
+        [
+          "rng.normal(0, écart-type, (2, 2))",
+          "un tableau 2 × 2 tiré au hasard"
+        ],
+        [
+          "np.sqrt(2 / (2 + 2))",
+          "l'écart-type de Glorot : √(2 / (entrées + sorties))"
+        ]
+      ],
+      "sans": "W1 n'existe pas."
+    },
+    "8": {
+      "fr": "Les biais cachés partent de zéro.",
+      "morceaux": [
+        [
+          "np.zeros(2)",
+          "les biais peuvent partir de zéro sans problème"
+        ]
+      ],
+      "sans": "b1 n'existe pas."
+    },
+    "9": {
+      "fr": "Les poids de sortie : 2 neurones vers 1.",
+      "morceaux": [
+        [
+          "(2, 1)",
+          "2 lignes, 1 colonne"
+        ]
+      ],
+      "sans": "W2 n'existe pas."
+    },
+    "10": {
+      "fr": "Le biais de sortie.",
+      "morceaux": [
+        [
+          "np.zeros(1)",
+          "un seul neurone de sortie"
+        ]
+      ],
+      "sans": "b2 n'existe pas."
+    },
+    "11": {
+      "fr": "Le taux d'apprentissage.",
+      "morceaux": [
+        [
+          "1.0",
+          "la taille des pas"
+        ]
+      ],
+      "sans": "taux n'existe pas."
+    },
+    "12": {
+      "fr": "Répète l'apprentissage 20 fois.",
+      "morceaux": [
+        [
+          "epoch",
+          "à chaque fois, sur les 4 exemples d'un coup"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "13": {
+      "fr": "La couche cachée pour les 4 exemples d'un coup.",
+      "morceaux": [
+        [
+          "X @ W1 + b1",
+          "Z = XW + b : chaque ligne × chaque colonne de poids"
+        ],
+        [
+          "1 / (1 + np.exp(-...))",
+          "la sigmoïde sur tout le tableau"
+        ]
+      ],
+      "sans": "H n'existe pas."
+    },
+    "14": {
+      "fr": "La sortie, pour les 4 exemples.",
+      "morceaux": [
+        [
+          "H @ W2 + b2",
+          "les sorties cachées deviennent les entrées"
+        ]
+      ],
+      "sans": "S n'existe pas."
+    },
+    "15": {
+      "fr": "Les deltas de sortie, un par exemple.",
+      "morceaux": [
+        [
+          "(S - y) * S * (1 - S)",
+          "la même formule qu'à la leçon précédente, sur tout le tableau"
+        ]
+      ],
+      "sans": "dS n'existe pas."
+    },
+    "16": {
+      "fr": "Les deltas cachés : l'erreur remonte par W2.",
+      "morceaux": [
+        [
+          "dS @ W2.T",
+          "W2 transposé : on remonte les liens dans l'autre sens"
+        ]
+      ],
+      "sans": "dH n'existe pas."
+    },
+    "17": {
+      "fr": "Corrige tous les poids de sortie d'un coup.",
+      "morceaux": [
+        [
+          "H.T @ dS",
+          "les pentes de tous les poids, additionnées sur les 4 exemples"
+        ]
+      ],
+      "sans": "W2 ne bouge pas."
+    },
+    "18": {
+      "fr": "Corrige le biais de sortie.",
+      "morceaux": [
+        [
+          "dS.sum(axis=0)",
+          "la somme des deltas sur les exemples"
+        ]
+      ],
+      "sans": "b2 ne bouge pas."
+    },
+    "19": {
+      "fr": "Corrige les poids cachés.",
+      "morceaux": [
+        [
+          "X.T @ dH",
+          "même règle : entrées × deltas"
+        ]
+      ],
+      "sans": "W1 ne bouge pas."
+    },
+    "20": {
+      "fr": "Corrige les biais cachés.",
+      "morceaux": [
+        [
+          "dH.sum(axis=0)",
+          "un biais par neurone caché"
+        ]
+      ],
+      "sans": "b1 ne bouge pas."
+    },
+    "21": {
+      "fr": "Mesure à quel point les deux neurones cachés sont différents.",
+      "morceaux": [
+        [
+          "W1[:, 0] - W1[:, 1]",
+          "les poids du neurone 1 moins ceux du neurone 2"
+        ],
+        [
+          "0",
+          "les deux neurones sont identiques"
+        ]
+      ],
+      "sans": "la courbe n'a rien à montrer."
+    },
+    "22": {
+      "fr": "Affiche les poids cachés.",
+      "morceaux": [
+        [
+          "deux colonnes",
+          "une par neurone caché"
+        ]
+      ],
+      "sans": "tu ne vois pas W1."
+    },
+    "23": {
+      "fr": "Affiche l'écart entre les deux neurones.",
+      "morceaux": [
+        [
+          "0.0",
+          "avec depart = 0 : des jumeaux parfaits"
+        ]
+      ],
+      "sans": "tu ne vois pas l'écart."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Tous les poids valent 0 au départ.",
+      "ligne": "H = 1 / (1 + np.exp(-(X @ W1 + b1)))",
+      "question": "Que valent les sorties cachées H ?",
+      "choix": [
+        [
+          "0,5 partout",
+          "Oui : la somme vaut 0 pour tout le monde, et la sigmoïde de 0 vaut 0,5. Les deux neurones disent la même chose."
+        ],
+        [
+          "0 partout",
+          "Non : sigmoïde(0) vaut 0,5, pas 0."
+        ],
+        [
+          "Des valeurs différentes pour chaque neurone",
+          "Non : rien ne les distingue."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Les deux neurones cachés ont les mêmes poids.",
+      "ligne": "W1 = W1 - taux * X.T @ dH",
+      "question": "Que deviennent-ils après la correction ?",
+      "choix": [
+        [
+          "Toujours identiques",
+          "Oui : mêmes sorties, mêmes deltas, mêmes corrections. Le réseau a deux neurones qui n'en valent qu'un."
+        ],
+        [
+          "Différents",
+          "Non : rien dans le calcul ne peut les séparer."
+        ],
+        [
+          "Ils reviennent à zéro",
+          "Non : ils bougent, mais ensemble."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Une couche a 2 entrées et 2 neurones.",
+      "ligne": "np.sqrt(2 / (2 + 2))",
+      "question": "Quel est l'écart-type de Glorot ?",
+      "choix": [
+        [
+          "√0,5, environ 0,71",
+          "Oui : √(2 / (entrées + sorties)). Le tirage n'est ni trop petit, ni trop grand, et le signal garde la même taille d'une couche à l'autre."
+        ],
+        [
+          "2",
+          "Non : il faut prendre la racine de 2 / (2 + 2)."
+        ],
+        [
+          "0",
+          "Non : on retomberait dans la symétrie."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Les couches cachées utilisent ReLU au lieu de la sigmoïde.",
+      "ligne": "rng.normal(0, np.sqrt(2 / entrees), forme)",
+      "question": "Quelle initialisation choisir ?",
+      "choix": [
+        [
+          "He : √(2 / entrées)",
+          "Oui : ReLU met la moitié des valeurs à 0, He compense avec un tirage un peu plus large. C'est le choix habituel avec ReLU."
+        ],
+        [
+          "Glorot, toujours",
+          "Non : Glorot convient à la sigmoïde et à tanh."
+        ],
+        [
+          "Tous les poids à 1",
+          "Non : même problème de symétrie qu'avec 0."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le réseau vectorisé.",
+    "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.___(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X ___ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2.___) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 - taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
+    "trous": [
+      {
+        "ok": [
+          "sqrt"
+        ],
+        "indice": "Premier trou : l'écart-type de Glorot est une racine carrée."
+      },
+      {
+        "ok": [
+          "@"
+        ],
+        "indice": "Deuxième trou : le produit de matrices."
+      },
+      {
+        "ok": [
+          "T"
+        ],
+        "indice": "Troisième trou : on remonte les liens dans l'autre sens, avec la transposée."
+      }
+    ],
+    "bravo": "C'est juste : avec depart = 0, ecart reste à 0."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante au premier tour. Répare-le.",
+      "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.sqrt(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X @ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 - taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
+      "exercice": {
+        "entrees": {
+          "depart": 0,
+          "taux": 1.0
+        },
+        "attendus": {
+          "W1": [
+            [
+              0.16342119299424,
+              0.16342119299424
+            ],
+            [
+              0.16342119299424,
+              0.16342119299424
+            ]
+          ],
+          "ecart": 0.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "depart": 1,
+              "taux": 1.0
+            },
+            "attendus": {
+              "W1": [
+                [
+                  0.05911693101888117,
+                  0.242127637090191
+                ],
+                [
+                  0.423160638200115,
+                  0.40156251542567134
+                ]
+              ],
+              "ecart": 0.2046088288457535
+            }
+          }
+        ],
+        "affiche": [
+          "ecart"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : dS a 1 colonne et W2 a 2 lignes. Pour remonter de la sortie vers les 2 neurones cachés, il faut W2.T, de forme (1, 2)."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais la couche cachée apprend à l'envers. Trouve pourquoi.",
+      "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.sqrt(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X @ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2.T) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 + taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
+      "exercice": {
+        "entrees": {
+          "depart": 0,
+          "taux": 1.0
+        },
+        "attendus": {
+          "W1": [
+            [
+              0.16342119299424,
+              0.16342119299424
+            ],
+            [
+              0.16342119299424,
+              0.16342119299424
+            ]
+          ],
+          "ecart": 0.0
+        },
+        "autres": [
+          {
+            "entrees": {
+              "depart": 1,
+              "taux": 1.0
+            },
+            "attendus": {
+              "W1": [
+                [
+                  0.05911693101888117,
+                  0.242127637090191
+                ],
+                [
+                  0.423160638200115,
+                  0.40156251542567134
+                ]
+              ],
+              "ecart": 0.2046088288457535
+            }
+          }
+        ],
+        "affiche": [
+          "ecart"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : chaque poids, caché ou non, descend sa pente : le signe moins vaut pour toutes les couches."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Deux exemples à 3 entrées : X = np.array([[1.0, 2.0, 0.5], [0.0, 1.0, 3.0]]). Avec rng = np.random.default_rng(42), crée W1 de forme (3, 4) avec l'initialisation de He (moyenne 0, écart-type np.sqrt(2 / 3)) et b1 = np.zeros(4). Calcule Z = X @ W1 + b1, puis A = np.maximum(0, Z), l'activation ReLU.",
+    "indices": [
+      "W1 = rng.normal(0, np.sqrt(2 / 3), (3, 4))",
+      "Z a 2 lignes (les exemples) et 4 colonnes (les neurones).",
+      "np.maximum(0, Z) remplace chaque nombre négatif par 0."
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "Z": [
+          [
+            -2.9440857116702426,
+            -3.323847422301505,
+            1.1805160595852497,
+            0.5690781122656188
+          ],
+          [
+            -1.6341678237791786,
+            -3.1527474658421957,
+            2.2584575713413084,
+            1.6469823724604296
+          ]
+        ],
+        "A": [
+          [
+            0.0,
+            0.0,
+            1.1805160595852497,
+            0.5690781122656188
+          ],
+          [
+            0.0,
+            0.0,
+            2.2584575713413084,
+            1.6469823724604296
+          ]
+        ]
+      },
+      "autres": [],
+      "affiche": [
+        "A"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : une couche Dense(4, activation=\"relu\") de Keras fait exactement ce calcul."
+    }
+  }
+}

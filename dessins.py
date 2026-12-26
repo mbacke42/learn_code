@@ -16,12 +16,15 @@ class Journal:
         self.split = self.fit = self.predict = self.erreur = None
         self.mesures = set()
         self.perm = None
+        self.roc = None          # courbe ROC : (taux de faux positifs, rappel, seuils)
         self.melange = False     # vrai pour EM et MCEM, écrits à la main
         self.groupes = False     # vrai si le code cherche des groupes, sans réponse connue
         self.moyens = None       # centres de K-means, pour les comparer à ceux de K-medoids
         self.vus = []            # les lignes sur lesquelles on a demandé des prédictions
         self.scenes = []
         self.derniere = None
+        self.keras = None        # le dernier entraînement Keras : le modèle et son historique
+        self.keras_tous = []     # tous les entraînements du code, pour comparer leurs courbes
 
 
 def _entourer(f, noter):
@@ -81,12 +84,138 @@ def installer(code):
             return
         _suivre_groupes([kmedoids.KMedoids])
         _fait.add("kmedoids")
+    if "keras" in code and "keras" not in _fait:
+        try:
+            _installer_keras()
+        except Exception:
+            return
+        _fait.add("keras")
     if "shap" in code and "shap" not in _fait:
         try:
             import shap      # chargé ici : c'est beaucoup plus lent pendant le pas à pas
         except Exception:
             return
         _fait.add("shap")
+
+
+def _installer_keras():
+    """Entoure fit et evaluate de Keras : on garde le modèle, l'historique et le score de test."""
+    import keras
+    fit, evaluate = keras.Model.fit, keras.Model.evaluate
+
+    def fit_calme(self, *a, **k):
+        k.setdefault("verbose", 0)        # pas de barres de progression dans la sortie écran
+        return fit(self, *a, **k)
+
+    def evaluate_calme(self, *a, **k):
+        k.setdefault("verbose", 0)
+        return evaluate(self, *a, **k)
+
+    def note_fit(j, a, k, r):
+        h = dict(getattr(r, "history", {}) or {})
+        j.keras = {"modele": a[0], "hist": h, "test": None}
+        if "loss" in h:
+            j.keras_tous.append({"nom": _etiquette(a[0]), "loss": [round(float(x), 4) for x in h["loss"]],
+                                 **({"val_loss": [round(float(x), 4) for x in h["val_loss"]]} if "val_loss" in h else {})})
+
+    def note_eval(j, a, k, r):
+        if j.keras is not None:
+            j.keras["test"] = r
+
+    predict = keras.Model.predict
+
+    def predict_calme(self, *a, **k):
+        k.setdefault("verbose", 0)
+        return predict(self, *a, **k)
+
+    keras.Model.fit = _entourer(fit_calme, note_fit)
+    keras.Model.evaluate = _entourer(evaluate_calme, note_eval)
+    keras.Model.predict = _entourer(predict_calme, lambda j, a, k, r: None)
+
+
+def _etiquette(m):
+    """Un nom court pour un entraînement : l'optimiseur, son taux, et ce qui freine le par-cœur."""
+    o = getattr(m, "optimizer", None)
+    nom = type(o).__name__ if o is not None else "?"
+    try:
+        lr = float(o.learning_rate)
+        nom += f" {lr:g}"
+    except Exception:
+        pass
+    try:
+        if getattr(o, "momentum", 0):
+            nom += f" momentum {float(o.momentum):g}"
+    except Exception:
+        pass
+    plus = []
+    for c in m.layers:
+        if type(c).__name__ == "Dropout":
+            plus.append(f"dropout {c.rate:g}")
+        if getattr(c, "kernel_regularizer", None) is not None:
+            plus.append("L2")
+    tailles = [str(c.units) for c in m.layers if getattr(c, "units", None)]
+    return " · ".join([nom, "-".join(tailles)] + sorted(set(plus)))
+
+
+def _modele_keras(esp):
+    for v in esp.values():
+        if type(v).__module__.startswith("keras") and hasattr(v, "layers") and hasattr(v, "compile"):
+            return v
+    return None
+
+
+def _keras(j, esp):
+    """L'architecture du réseau Keras, et ses courbes d'apprentissage s'il a été entraîné."""
+    m = j.keras["modele"] if j.keras else _modele_keras(esp)
+    if m is None:
+        return None
+    couches = []
+    for c in m.layers:
+        act = getattr(c, "activation", None)
+        try:
+            n = int(c.count_params())
+        except Exception:
+            n = None
+        e = {"nom": type(c).__name__, "unites": getattr(c, "units", None),
+             "activation": getattr(act, "__name__", None) if act is not None else None,
+             "taux": getattr(c, "rate", None), "params": n}
+        if getattr(c, "filters", None):
+            e["filtres"], e["noyau"] = int(c.filters), list(getattr(c, "kernel_size", []) or [])
+        if getattr(c, "pool_size", None):
+            e["pool"] = list(c.pool_size)
+        try:
+            e["forme"] = [int(x) for x in c.output.shape[1:]]
+        except Exception:
+            pass
+        couches.append(e)
+    try:
+        forme = [int(x) for x in m.inputs[0].shape[1:]]
+        entrees = forme[-1] if len(forme) == 1 else None
+    except Exception:
+        forme, entrees = [], None
+    s = {"type": "keras", "modele": "Keras", "couches": couches, "entrees": entrees, "forme": forme}
+    try:
+        s["perte"] = m.loss if isinstance(m.loss, str) else getattr(m.loss, "name", None) or type(m.loss).__name__
+    except Exception:
+        pass
+    if j.keras:
+        h = j.keras["hist"]
+        n = len(h.get("loss", []))
+        garde = list(range(n)) if n <= 200 else sorted({round(i * (n - 1) / 199) for i in range(200)})
+        s["hist"] = {k: [round(float(v[i]), 4) for i in garde] for k, v in h.items() if len(v) == n}
+        s["epochs"] = [i + 1 for i in garde]
+        if "loss" in h:
+            s["etapes"] = [{"t": f"epoch {i + 1}", "train": round(float(h["loss"][i]), 4),
+                            **({"test": round(float(h["val_loss"][i]), 4)} if "val_loss" in h else {})} for i in garde]
+        if "val_loss" in h and h["val_loss"]:
+            v = [float(x) for x in h["val_loss"]]
+            s["meilleure"] = {"epoch": v.index(min(v)) + 1, "val_loss": round(min(v), 4)}
+        if len(j.keras_tous) > 1:
+            s["tous"] = [{**e, "loss": e["loss"][:300], **({"val_loss": e["val_loss"][:300]} if "val_loss" in e else {})} for e in j.keras_tous[-8:]]
+        t = j.keras.get("test")
+        if t is not None:
+            s["test"] = [round(float(x), 4) for x in (t if isinstance(t, (list, tuple)) else [t])]
+    return s
 
 
 def _note_split(j, a, k, r):
@@ -169,6 +298,7 @@ def _installer_sklearn():
     import sklearn.ensemble as en
     import sklearn.inspection as ins
     import sklearn.model_selection as ms
+    import sklearn.pipeline as pi
     import sklearn.tree as tr
 
     ms.train_test_split = _entourer(ms.train_test_split, _note_split)
@@ -176,10 +306,17 @@ def _installer_sklearn():
         j.perm = (colonnes(_arg(a, k, 1, "X")), [float(v) for v in r.importances_mean])
     ins.permutation_importance = _entourer(ins.permutation_importance, perm)
     ms.cross_val_score = _entourer(ms.cross_val_score, lambda j, a, k, r: j.mesures.add("cross_val_score"))
+    def roc(j, a, k, r):
+        j.mesures.add("roc_curve")
+        j.roc = r
+    me.roc_curve = _entourer(me.roc_curve, roc)
     lm.LinearRegression.fit = _entourer(lm.LinearRegression.fit, _note_fit)
     lm.LinearRegression.predict = _entourer(lm.LinearRegression.predict, _note_predict)
     _suivre_modeles([lm.LogisticRegression, da.LinearDiscriminantAnalysis, da.QuadraticDiscriminantAnalysis,
-                     tr.DecisionTreeClassifier, en.RandomForestClassifier, ms.GridSearchCV, nn.MLPClassifier])
+                     tr.DecisionTreeClassifier, en.RandomForestClassifier, ms.GridSearchCV, nn.MLPClassifier,
+                     pi.Pipeline])     # un Pipeline compte comme un seul modèle : on ne suit pas le modèle caché dedans
+    for nom, f in (("fit", _note_fit), ("predict", _note_predict), ("score", _note_score)):
+        setattr(tr.DecisionTreeRegressor, nom, _entourer(getattr(tr.DecisionTreeRegressor, nom), f))
     _suivre_groupes([cl.KMeans, cl.DBSCAN, cl.AffinityPropagation, ne.LocalOutlierFactor])
     _suivre_cartes([de.PCA])
     mf.trustworthiness = _entourer(mf.trustworthiness, _note_mesure("trustworthiness"))
@@ -232,9 +369,14 @@ def scene(j, esp):
         if j.melange:
             s = _melange(esp)
             return _garder(j, s) if s else None
+        if j.keras is not None or ("keras" in _fait and _modele_keras(esp) is not None):
+            s = _keras(j, esp)
+            return _garder(j, s) if s else None
         s = _explication(j, esp)
         if s:
             return _garder(j, s)
+        if j.roc is not None:
+            return _garder(j, _roc(j))
         if j.groupes:
             s = _groupes(j, esp)
             return _garder(j, s) if s else None
@@ -247,7 +389,13 @@ def scene(j, esp):
             if not d:
                 return None
             X, y = d
-        s = _classes(j, esp, X, y) if getattr(X, "ndim", 1) == 2 and X.shape[1] == 2 else _regression(j, esp, X, y)
+        nom = type(j.fit["modele"]).__name__ if j.fit else ""
+        if getattr(X, "ndim", 1) == 2 and X.shape[1] == 2 and nom != "DecisionTreeRegressor":
+            s = _classes(j, esp, X, y)
+        else:
+            s = None if nom in SIMPLES else _regression(j, esp, X, y)
+        if not s and nom in SIMPLES:
+            s = _scene_arbre(j)
         if not s:
             return None
         s["separe"] = bool(j.split)
@@ -312,6 +460,16 @@ def _explication(j, esp):
         o = sorted(zip(*j.perm), key=lambda q: -q[1])
         return {"type": "barres", "titre": "Baisse du score quand on mélange la colonne", "lignes": [{"nom": n, "v": round(v, 4)} for n, v in o]}
     return None
+
+
+def _roc(j):
+    """Courbe ROC : pour chaque seuil, la part des vrais 1 trouvés et la part des 0 pris à tort pour des 1."""
+    import numpy as np
+    fpr, tpr, seuils = (np.asarray(v, dtype=float) for v in j.roc)
+    garde = np.unique(np.linspace(0, len(fpr) - 1, min(len(fpr), 120)).round().astype(int))
+    seuils = np.where(np.isfinite(seuils), seuils, 1.0)
+    return {"type": "roc", "fpr": [round(float(v), 4) for v in fpr[garde]], "tpr": [round(float(v), 4) for v in tpr[garde]],
+            "seuils": [round(float(v), 4) for v in np.clip(seuils[garde], 0, 1)], "auc": round(float(((fpr[1:] - fpr[:-1]) * (tpr[1:] + tpr[:-1]) / 2).sum()), 4)}
 
 
 def _groupes(j, esp):
@@ -556,11 +714,13 @@ def _etapes(j, mod, G):
     import numpy as np
     from sklearn.base import clone
     nom, X, y = type(mod).__name__, j.fit["X"], np.asarray(j.fit["y"])
+    arbres = []
     if nom == "DecisionTreeClassifier":
         fs = []
         for d in range(1, min(mod.get_depth(), 16) + 1):
             m = clone(mod).set_params(max_depth=d).fit(X, j.fit["y"])
             fs.append((f"profondeur {d}", lambda Z, m=m: m.predict_proba(Z)[:, 1]))
+            arbres.append(_arbre(m, colonnes(X) or ["x1", "x2"]))
     elif nom == "RandomForestClassifier":
         def foret(k):
             return lambda Z: np.mean([a.predict_proba(np.asarray(Z))[:, 1] for a in mod.estimators_[:k]], axis=0)
@@ -574,8 +734,10 @@ def _etapes(j, mod, G):
     else:
         return []
     r = []
-    for t, f in fs:
+    for i, (t, f) in enumerate(fs):
         e = {"t": t, "zone": _hexa(f(G)), "train": round(float(np.mean((f(X) > 0.5) != y)), 4)}
+        if arbres:
+            e["arbre"] = arbres[i]
         if j.split:
             e["test"] = round(float(np.mean((f(j.split["Xt"]) > 0.5) != np.asarray(j.split["yt"]))), 4)
         r.append(e)
@@ -609,20 +771,87 @@ def _epochs(j, mod, G):
     return r
 
 
-def _arbre(m, noms):
-    """Les questions d'un arbre de décision, jusqu'à 3 niveaux."""
+SIMPLES = ("DecisionTreeClassifier", "DecisionTreeRegressor")
+
+
+def _arbre(m, noms, prof=4):
+    """Les questions d'un arbre de décision, jusqu'à `prof` niveaux, pour le dessiner en schéma.
+
+    Chaque nœud dit combien de lignes y arrivent (n) et son impureté (g).
+    Classement : la classe la plus fréquente (k), sa part (pk), et la part de la classe 1 (p) si la cible est 0 / 1.
+    Régression : la moyenne de la cible (v)."""
+    import numpy as np
     t = m.tree_
+    classes = getattr(m, "classes_", None)
+    noms = list(noms) if noms and len(noms) == t.n_features else [f"x{i + 1}" for i in range(t.n_features)]
+
+    def cache(i):
+        """Le nombre de questions qu'on ne dessine pas sous ce nœud."""
+        g, d = t.children_left[i], t.children_right[i]
+        return 0 if g == -1 else 1 + cache(g) + cache(d)
 
     def noeud(i, p):
         v = t.value[i][0]
-        n = {"n": int(t.n_node_samples[i]), "p": round(float(v[1] / v.sum()), 2)}
-        if t.children_left[i] != -1 and p < 3:
-            n["q"] = f"{noms[t.feature[i]]} ≤ {t.threshold[i]:.3g}"
+        n = {"n": int(t.n_node_samples[i]), "g": round(float(t.impurity[i]), 3)}
+        if classes is None:
+            n["v"] = round(float(v[0]), 3)
+        else:
+            parts = v / v.sum()
+            k = int(np.argmax(parts))
+            n["k"], n["pk"] = k, round(float(parts[k]), 2)
+            if len(classes) == 2:
+                n["p"] = round(float(parts[1]), 2)
+        if t.children_left[i] != -1 and p < prof:
+            n["q"] = f"{noms[t.feature[i]]} ≤ {_seuil(t.threshold[i])}"
             n["oui"], n["non"] = noeud(t.children_left[i], p + 1), noeud(t.children_right[i], p + 1)
         elif t.children_left[i] != -1:
-            n["suite"] = True
+            n["suite"] = cache(i)
         return n
     return noeud(0, 0)
+
+
+def _seuil(x):
+    """Un seuil lisible : 336 000 plutôt que 3.36e+05."""
+    return f"{x:,.0f}".replace(",", " ") if abs(x) >= 1000 else f"{x:.3g}"
+
+
+def _erreur_arbre(m, X, y):
+    """Taux d'erreur pour un classement, erreur moyenne (en unités de la cible) pour une régression."""
+    import numpy as np
+    p, y = m.predict(X), np.asarray(y)
+    if type(m).__name__ == "DecisionTreeRegressor":
+        return round(float(np.mean(np.abs(p - y))), 4)
+    return round(float(np.mean(p != y)), 4)
+
+
+def _scene_arbre(j):
+    """Le schéma de l'arbre seul, quelles que soient les colonnes : il pousse profondeur après profondeur."""
+    from sklearn.base import clone
+    m, X, y = j.fit["modele"], j.fit["X"], j.fit["y"]
+    if not hasattr(m, "tree_"):
+        return None
+    if "scene_arbre" not in j.fit:
+        noms = colonnes(X) or [f"x{i + 1}" for i in range(m.n_features_in_)]
+        regr = type(m).__name__ == "DecisionTreeRegressor"
+        s = {"type": "arbre", "modele": type(m).__name__, "cible": str(getattr(y, "name", None) or "y"),
+             "regression": regr, "profondeur": int(m.get_depth()), "feuilles": int(m.get_n_leaves()),
+             "colonnes": len(noms), "lignes": int(m.tree_.n_node_samples[0])}
+        if not regr:
+            s["classes"] = [str(c) for c in m.classes_]
+        etapes = []
+        for d in range(1, min(m.get_depth(), 10) + 1):
+            md = m if d == m.get_depth() else clone(m).set_params(max_depth=d).fit(X, y)
+            e = {"t": f"profondeur {d}", "arbre": _arbre(md, noms), "train": _erreur_arbre(md, X, y)}
+            if j.split:
+                e["test"] = _erreur_arbre(md, j.split["Xt"], j.split["yt"])
+            etapes.append(e)
+        if not etapes:
+            etapes = [{"t": "profondeur 0", "arbre": _arbre(m, noms), "train": _erreur_arbre(m, X, y)}]
+        s["etapes"] = etapes
+        j.fit["scene_arbre"] = s
+    s = dict(j.fit["scene_arbre"])
+    s["separe"] = bool(j.split)
+    return s
 
 
 def _grille(m):

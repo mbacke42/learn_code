@@ -1,0 +1,551 @@
+{
+  "id": 515,
+  "module": "Réseaux de neurones",
+  "etape": 3,
+  "numero": 4,
+  "titre": "Et s'il y a plus de deux classes ?",
+  "intro": "Les graines de blé ont 3 variétés. La sortie a donc 3 neurones, et softmax transforme leurs scores en 3 probabilités qui font 1 au total (leçon 506). Les réponses sont écrites en one-hot : la variété 2 devient [0, 0, 1]. La perte est l'entropie croisée multi-classes.",
+  "deja": "La softmax et l'entropie croisée écrites à la main (506), et le mini-projet Seeds (511).",
+  "nouveau": "Dense(3, softmax), to_categorical, categorical_crossentropy, et predict qui renvoie 3 probabilités par ligne.",
+  "objectif": "Le même problème qu'au mini-projet 511, en 15 lignes. Regarde les 3 probabilités par graine à la fin : la plus grande donne la variété. Précision : environ 92 %.",
+  "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/graines.csv\")\nX = df.drop(columns=\"variete\").values\ny = df[\"variete\"].values - 1\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nY_train = keras.utils.to_categorical(y_train, 3)\nY_test = keras.utils.to_categorical(y_test, 3)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(7,)))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(3, activation=\"softmax\"))\nmodel.compile(loss=\"categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, Y_train, epochs=50, batch_size=16, validation_split=0.2)\nperte, precision = model.evaluate(X_test, Y_test)\nprint(precision)\nprobas = model.predict(X_test[:3])\nprint(probas.round(2), y_test[:3])",
+  "curseurs": [
+    {
+      "nom": "neurones",
+      "avant": "keras.layers.Dense(",
+      "min": 1,
+      "max": 32,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 18,
+      "aide": "Les neurones de la couche cachée"
+    }
+  ],
+  "notes_curseur": {
+    "neurones": [
+      [
+        2,
+        "1 ou 2 neurones cachés : le réseau a trop peu de place pour séparer 3 variétés."
+      ],
+      [
+        32,
+        "À partir de quelques neurones, la précision plafonne : 7 mesures suffisent à bien séparer ces graines."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "3": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "4": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "les mesures ont des tailles différentes"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "6": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "le même réseau à chaque fois"
+        ]
+      ],
+      "sans": "le score change."
+    },
+    "7": {
+      "fr": "Lit les graines du TP1.",
+      "morceaux": [
+        [
+          "graines.csv",
+          "210 graines, 3 variétés"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "8": {
+      "fr": "Les 7 mesures.",
+      "morceaux": [
+        [
+          "X",
+          "surface, périmètre, longueur…"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "9": {
+      "fr": "La variété, de 0 à 2.",
+      "morceaux": [
+        [
+          "- 1",
+          "les variétés 1, 2, 3 deviennent 0, 1, 2 : des numéros de neurone"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "10": {
+      "fr": "Découpe.",
+      "morceaux": [
+        [
+          "stratify=y",
+          "les 3 variétés en mêmes proportions"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "11": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris sur l'entraînement"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "12": {
+      "fr": "Apprend et transforme l'entraînement.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "13": {
+      "fr": "Transforme le test.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "test brut."
+    },
+    "14": {
+      "fr": "Le one-hot des réponses d'entraînement.",
+      "morceaux": [
+        [
+          "to_categorical(y_train, 3)",
+          "2 devient [0, 0, 1]"
+        ]
+      ],
+      "sans": "categorical_crossentropy recevrait de simples numéros."
+    },
+    "15": {
+      "fr": "Le one-hot des réponses de test.",
+      "morceaux": [
+        [
+          "Y_test",
+          "même forme : 3 colonnes"
+        ]
+      ],
+      "sans": "evaluate plante."
+    },
+    "16": {
+      "fr": "Le réseau.",
+      "morceaux": [
+        [
+          "Sequential",
+          "comme avant"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "17": {
+      "fr": "7 entrées.",
+      "morceaux": [
+        [
+          "shape=(7,)",
+          "7 mesures par graine"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "18": {
+      "fr": "Une couche cachée de 8 neurones.",
+      "morceaux": [
+        [
+          "relu",
+          "couche cachée"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "19": {
+      "fr": "La sortie : un neurone par variété.",
+      "morceaux": [
+        [
+          "Dense(3",
+          "3 scores"
+        ],
+        [
+          "softmax",
+          "transformés en 3 probabilités qui font 1"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "20": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "categorical_crossentropy",
+          "−log(probabilité de la bonne variété), leçon 506"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "21": {
+      "fr": "Entraîne.",
+      "morceaux": [
+        [
+          "Y_train",
+          "les réponses en one-hot"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "22": {
+      "fr": "Mesure sur le test.",
+      "morceaux": [
+        [
+          "Y_test",
+          "en one-hot aussi"
+        ]
+      ],
+      "sans": "pas de score."
+    },
+    "23": {
+      "fr": "Affiche la précision.",
+      "morceaux": [
+        [
+          "0.92",
+          "environ"
+        ]
+      ],
+      "sans": "tu ne vois pas le score."
+    },
+    "24": {
+      "fr": "Les probabilités pour 3 graines.",
+      "morceaux": [
+        [
+          "predict",
+          "une ligne par graine, une colonne par variété"
+        ]
+      ],
+      "sans": "probas n'existe pas."
+    },
+    "25": {
+      "fr": "Affiche les probabilités et les vraies variétés.",
+      "morceaux": [
+        [
+          "argmax",
+          "la colonne la plus grande donne la variété prédite"
+        ]
+      ],
+      "sans": "tu ne vois pas les réponses."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "y_train contient 2.",
+      "ligne": "Y_train = keras.utils.to_categorical(y_train, 3)",
+      "question": "Que devient 2 ?",
+      "choix": [
+        [
+          "[0, 0, 1]",
+          "Oui : un 1 dans la colonne de la variété, des 0 ailleurs."
+        ],
+        [
+          "[2]",
+          "Non : to_categorical fait 3 colonnes."
+        ],
+        [
+          "[1, 1, 0]",
+          "Non : une seule case vaut 1."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le réseau répond [0.59, 0.12, 0.29] pour une graine.",
+      "ligne": "probas = model.predict(X_test[:3])",
+      "question": "Quelle variété prédit-il ?",
+      "choix": [
+        [
+          "La variété 0",
+          "Oui : c'est la plus grande probabilité. En code : probas.argmax(axis=1)."
+        ],
+        [
+          "Aucune : il n'est pas sûr",
+          "Non : on prend la plus grande, même à 59 %."
+        ],
+        [
+          "La variété 2",
+          "Non : 0,29 est plus petit que 0,59."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On remplace softmax par sigmoid dans la sortie.",
+      "ligne": "model.add(keras.layers.Dense(3, activation=\"sigmoid\"))",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Les 3 nombres ne font plus 1 au total : ce ne sont plus des probabilités de classes exclusives",
+          "Oui : sigmoid convient quand une ligne peut avoir plusieurs étiquettes à la fois."
+        ],
+        [
+          "Python plante",
+          "Non : Keras accepte."
+        ],
+        [
+          "Aucun",
+          "Non : avec une seule bonne classe par graine, c'est softmax."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On ne veut pas faire de one-hot.",
+      "ligne": "model.compile(loss=..., ...)",
+      "question": "Quelle perte choisir ?",
+      "choix": [
+        [
+          "sparse_categorical_crossentropy",
+          "Oui : elle prend directement les numéros 0, 1, 2. C'est l'exercice Écrire."
+        ],
+        [
+          "binary_crossentropy",
+          "Non : elle est faite pour deux classes."
+        ],
+        [
+          "mean_squared_error",
+          "Non : c'est pour prédire un nombre."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le réseau à 3 classes.",
+    "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/graines.csv\")\nX = df.drop(columns=\"variete\").values\ny = df[\"variete\"].values - 1\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nY_train = keras.utils.___(y_train, 3)\nY_test = keras.utils.to_categorical(y_test, 3)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(7,)))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(3, activation=\"___\"))\nmodel.compile(loss=\"___\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, Y_train, epochs=50, batch_size=16, validation_split=0.2)\nperte, precision = model.evaluate(X_test, Y_test)\nprint(precision)\nprobas = model.predict(X_test[:3])\nprint(probas.round(2), y_test[:3])",
+    "trous": [
+      {
+        "ok": [
+          "to_categorical"
+        ],
+        "indice": "Premier trou : la fonction qui fait le one-hot."
+      },
+      {
+        "ok": [
+          "softmax"
+        ],
+        "indice": "Deuxième trou : l'activation qui donne 3 probabilités qui font 1."
+      },
+      {
+        "ok": [
+          "categorical_crossentropy"
+        ],
+        "indice": "Troisième trou : l'entropie croisée multi-classes, avec des réponses en one-hot."
+      }
+    ],
+    "bravo": "C'est juste : 3 neurones, softmax, et l'entropie croisée multi-classes."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais sa perte n'est pas faite pour 3 classes. Répare-le.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/graines.csv\")\nX = df.drop(columns=\"variete\").values\ny = df[\"variete\"].values - 1\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nY_train = keras.utils.to_categorical(y_train, 3)\nY_test = keras.utils.to_categorical(y_test, 3)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(7,)))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(3, activation=\"softmax\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, Y_train, epochs=50, batch_size=16, validation_split=0.2)\nperte, precision = model.evaluate(X_test, Y_test)\nprint(precision)\nprobas = model.predict(X_test[:3])\nprint(probas.round(2), y_test[:3])",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision"
+        ],
+        "fichiers": [
+          "donnees/graines.csv"
+        ],
+        "bornes": {
+          "precision": [
+            0.775,
+            1.0
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              3,
+              "softmax"
+            ]
+          ],
+          "perte": "categorical_crossentropy"
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend la moyenne et l'écart-type du test : c'est une fuite. Il doit les apprendre sur l'entraînement seulement, puis seulement transformer le test avec scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "fit_transform\\(\\s*X\\s*\\)",
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+          ]
+        ],
+        "bravo": "Réparé : avec softmax et du one-hot, la perte est categorical_crossentropy."
+      }
+    },
+    {
+      "consigne": "Ce code plante au moment d'entraîner. Répare-le.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/graines.csv\")\nX = df.drop(columns=\"variete\").values\ny = df[\"variete\"].values - 1\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nY_train = keras.utils.to_categorical(y_train, 3)\nY_test = keras.utils.to_categorical(y_test, 3)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(7,)))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"softmax\"))\nmodel.compile(loss=\"categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, Y_train, epochs=50, batch_size=16, validation_split=0.2)\nperte, precision = model.evaluate(X_test, Y_test)\nprint(precision)\nprobas = model.predict(X_test[:3])\nprint(probas.round(2), y_test[:3])",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision"
+        ],
+        "fichiers": [
+          "donnees/graines.csv"
+        ],
+        "bornes": {
+          "precision": [
+            0.775,
+            1.0
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              3,
+              "softmax"
+            ]
+          ],
+          "perte": "categorical_crossentropy"
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend la moyenne et l'écart-type du test : c'est une fuite. Il doit les apprendre sur l'entraînement seulement, puis seulement transformer le test avec scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "fit_transform\\(\\s*X\\s*\\)",
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+          ]
+        ],
+        "bravo": "Réparé : il faut un neurone de sortie par variété, comme il y a 3 colonnes dans Y_train."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Le même réseau sur les graines, mais sans one-hot. Après keras.utils.set_random_seed(1), le même découpage et la même normalisation, entraîne Dense(8, relu) puis Dense(3, softmax) directement sur y_train, avec la perte sparse_categorical_crossentropy, adam et accuracy, 50 epochs par paquets de 16 avec validation_split=0.2. Range la précision sur le test dans precision et affiche-la.",
+    "indices": [
+      "Pas de to_categorical : y_train contient 0, 1 ou 2.",
+      "loss=\"sparse_categorical_crossentropy\"",
+      "perte, precision = model.evaluate(X_test, y_test)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "precision"
+      ],
+      "fichiers": [
+        "donnees/graines.csv"
+      ],
+      "bornes": {
+        "precision": [
+          0.775,
+          1.0
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            8,
+            "relu"
+          ],
+          [
+            "Dense",
+            3,
+            "softmax"
+          ]
+        ],
+        "perte": "sparse_categorical_crossentropy"
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend la moyenne et l'écart-type du test : c'est une fuite. Il doit les apprendre sur l'entraînement seulement, puis seulement transformer le test avec scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "fit_transform\\(\\s*X\\s*\\)",
+          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+        ]
+      ],
+      "bravo": "C'est juste : environ 92 %. sparse_categorical_crossentropy fait le one-hot pour toi."
+    }
+  }
+}

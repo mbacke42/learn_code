@@ -1,0 +1,693 @@
+{
+  "id": 504,
+  "module": "Réseaux de neurones",
+  "etape": 1,
+  "numero": 4,
+  "titre": "Comment une couche cachée résout-elle XOR ?",
+  "intro": "Deux neurones cachés tracent chacun une droite : NON ET et OU. Un troisième neurone, ET, répond 1 seulement entre les deux droites. Cette bande contient exactement (0, 1) et (1, 0) : c'est XOR.",
+  "deja": "Le neurone, le perceptron, et pourquoi une droite ne suffit pas pour XOR.",
+  "nouveau": "La couche cachée : des neurones dont les sorties servent d'entrées au suivant. XOR = ET(NON ET, OU).",
+  "objectif": "Regarde la bande rose entre les deux droites. Bouge les biais : si une droite sort du bon endroit, un point tombe du mauvais côté.",
+  "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return 1\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1, x2)\n    h2 = neurone(ou, x1, x2)\n    sortie = neurone(et, h1, h2)\n    sorties.append(sortie)\nprint(sorties)",
+  "dessin": {
+    "logique": {
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "neurones": [
+        {
+          "nom": "NON ET",
+          "var": "non_et"
+        },
+        {
+          "nom": "OU",
+          "var": "ou"
+        }
+      ]
+    }
+  },
+  "curseurs": [
+    {
+      "nom": "biais OU",
+      "avant": "ou = [1, 1, ",
+      "min": -1.5,
+      "max": 0.5,
+      "pas": 0.25,
+      "decimales": 2,
+      "ligne": 3,
+      "aide": "Le biais du neurone OU"
+    },
+    {
+      "nom": "biais NON ET",
+      "avant": "non_et = [-1, -1, ",
+      "min": 0.5,
+      "max": 2.5,
+      "pas": 0.25,
+      "decimales": 2,
+      "ligne": 2,
+      "aide": "Le biais du neurone NON ET"
+    }
+  ],
+  "notes_curseur": {
+    "biais OU": [
+      [
+        -1,
+        "Biais OU ≤ −1 : ce neurone devient un ET. Plus aucune zone où les deux disent 1 : XOR échoue."
+      ],
+      [
+        0,
+        "Biais OU entre −1 et 0 : la bonne place."
+      ],
+      [
+        0.5,
+        "Biais OU > 0 : il répond 1 même pour (0, 0), qui entre dans la bande : XOR échoue."
+      ]
+    ],
+    "biais NON ET": [
+      [
+        1,
+        "Biais NON ET ≤ 1 : il répond 0 pour (0, 1) et (1, 0) : XOR échoue."
+      ],
+      [
+        2,
+        "Biais NON ET entre 1 et 2 : la bonne place."
+      ],
+      [
+        2.5,
+        "Biais NON ET > 2 : il répond 1 même pour (1, 1) : XOR échoue sur ce point."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Les quatre entrées possibles.",
+      "morceaux": [
+        [
+          "entrees",
+          "les mêmes que pour le perceptron"
+        ]
+      ],
+      "sans": "la boucle n'a rien à parcourir."
+    },
+    "2": {
+      "fr": "Les poids du neurone NON ET.",
+      "morceaux": [
+        [
+          "[-1, -1, 1.5]",
+          "w1, w2 puis le biais : répond 0 seulement pour (1, 1)"
+        ]
+      ],
+      "sans": "le premier neurone caché n'existe pas."
+    },
+    "3": {
+      "fr": "Les poids du neurone OU.",
+      "morceaux": [
+        [
+          "[1, 1, -0.5]",
+          "répond 0 seulement pour (0, 0)"
+        ]
+      ],
+      "sans": "le deuxième neurone caché n'existe pas."
+    },
+    "4": {
+      "fr": "Les poids du neurone de sortie, ET.",
+      "morceaux": [
+        [
+          "[1, 1, -1.5]",
+          "répond 1 seulement si ses deux entrées valent 1"
+        ]
+      ],
+      "sans": "la sortie n'existe pas."
+    },
+    "6": {
+      "fr": "Une fonction : un neurone qu'on peut réutiliser.",
+      "morceaux": [
+        [
+          "poids",
+          "la liste des 3 nombres du neurone"
+        ],
+        [
+          "a, b",
+          "ses deux entrées"
+        ]
+      ],
+      "sans": "il faudrait recopier le calcul trois fois."
+    },
+    "7": {
+      "fr": "La somme pondérée, plus le biais.",
+      "morceaux": [
+        [
+          "poids[2]",
+          "le troisième nombre : le biais"
+        ]
+      ],
+      "sans": "somme n'existe pas."
+    },
+    "8": {
+      "fr": "Le seuil.",
+      "morceaux": [
+        [
+          "> 0",
+          "comme d'habitude"
+        ]
+      ],
+      "sans": "pas de décision."
+    },
+    "9": {
+      "fr": "Le neurone répond 1.",
+      "morceaux": [
+        [
+          "return",
+          "renvoie la réponse à qui a appelé la fonction"
+        ]
+      ],
+      "sans": "la fonction ne renvoie rien."
+    },
+    "10": {
+      "fr": "Sinon, il répond 0.",
+      "morceaux": [
+        [
+          "return 0",
+          "on n'arrive ici que si la somme est ≤ 0"
+        ]
+      ],
+      "sans": "la fonction renvoie None."
+    },
+    "12": {
+      "fr": "Une liste pour les réponses du réseau.",
+      "morceaux": [
+        [
+          "[]",
+          "vide au départ"
+        ]
+      ],
+      "sans": "append plante."
+    },
+    "13": {
+      "fr": "Prend les entrées une par une.",
+      "morceaux": [
+        [
+          "x1, x2",
+          "les deux valeurs"
+        ]
+      ],
+      "sans": "le réseau ne calcule rien."
+    },
+    "14": {
+      "fr": "Premier neurone caché.",
+      "morceaux": [
+        [
+          "h1",
+          "la réponse de NON ET"
+        ]
+      ],
+      "sans": "la sortie n'a pas sa première entrée."
+    },
+    "15": {
+      "fr": "Deuxième neurone caché.",
+      "morceaux": [
+        [
+          "h2",
+          "la réponse de OU"
+        ]
+      ],
+      "sans": "la sortie n'a pas sa deuxième entrée."
+    },
+    "16": {
+      "fr": "Le neurone de sortie reçoit h1 et h2, pas x1 et x2.",
+      "morceaux": [
+        [
+          "neurone(et, h1, h2)",
+          "c'est ça, une couche : les sorties d'une couche sont les entrées de la suivante"
+        ]
+      ],
+      "sans": "sortie n'existe pas."
+    },
+    "17": {
+      "fr": "Range la réponse du réseau.",
+      "morceaux": [
+        [
+          "append",
+          "ajoute à la fin"
+        ]
+      ],
+      "sans": "les réponses sont perdues."
+    },
+    "18": {
+      "fr": "Affiche les réponses.",
+      "morceaux": [
+        [
+          "[0, 1, 1, 0]",
+          "c'est XOR"
+        ]
+      ],
+      "sans": "tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "non_et = [-1, -1, 1.5], et l'entrée est (1, 1).",
+      "ligne": "h1 = neurone(non_et, x1, x2)",
+      "question": "Que vaut h1 ?",
+      "choix": [
+        [
+          "0",
+          "Oui : −1 − 1 + 1,5 = −0,5 ≤ 0. NON ET(1, 1) = 0."
+        ],
+        [
+          "1",
+          "Non : c'est la seule entrée pour laquelle NON ET répond 0."
+        ],
+        [
+          "-0.5",
+          "Non : c'est la somme ; la fonction renvoie 0 ou 1."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Pour l'entrée (0, 1), h1 = 1 et h2 = 1.",
+      "ligne": "sortie = neurone(et, h1, h2)",
+      "question": "Que vaut sortie ?",
+      "choix": [
+        [
+          "1",
+          "Oui : 1 + 1 − 1,5 = 0,5 > 0. XOR(0, 1) = 1."
+        ],
+        [
+          "0",
+          "Non : les deux neurones cachés disent 1, donc ET dit 1."
+        ],
+        [
+          "2",
+          "Non : un neurone répond 0 ou 1."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le perceptron seul échouait sur XOR.",
+      "ligne": "h1 = …\nh2 = …\nsortie = neurone(et, h1, h2)",
+      "question": "Pourquoi deux neurones cachés suffisent-ils ?",
+      "choix": [
+        [
+          "Chacun trace une droite, et ET garde la bande entre les deux",
+          "Oui : la bande contient (0, 1) et (1, 0), et laisse dehors (0, 0) et (1, 1)."
+        ],
+        [
+          "Ils ont plus de poids",
+          "Non : ce n'est pas le nombre de poids, c'est la deuxième droite."
+        ],
+        [
+          "Ils apprennent plus vite",
+          "Non : ici, rien n'est appris, les poids sont donnés."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Ici, les poids viennent du cours, choisis à la main.",
+      "ligne": "non_et = [-1, -1, 1.5]",
+      "question": "Dans un vrai réseau, qui trouve ces poids ?",
+      "choix": [
+        [
+          "L'apprentissage, par rétropropagation",
+          "Oui : c'est l'étape 2. Avec des milliers de poids, on ne peut plus les choisir à la main."
+        ],
+        [
+          "Le programmeur, toujours",
+          "Non : impossible avec des milliers de poids."
+        ],
+        [
+          "La règle du perceptron",
+          "Non : elle ne sait corriger qu'un neurone dont on connaît la bonne réponse ; un neurone caché n'en a pas."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le réseau XOR.",
+    "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return ___\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1, x2)\n    h2 = neurone(___, x1, x2)\n    sortie = neurone(et, ___, h2)\n    sorties.append(sortie)\nprint(sorties)",
+    "trous": [
+      {
+        "ok": [
+          "1"
+        ],
+        "indice": "Premier trou : ce que renvoie un neurone activé."
+      },
+      {
+        "ok": [
+          "ou"
+        ],
+        "indice": "Deuxième trou : le deuxième neurone caché."
+      },
+      {
+        "ok": [
+          "h1"
+        ],
+        "indice": "Troisième trou : la sortie reçoit les réponses des neurones cachés."
+      }
+    ],
+    "bravo": "C'est juste : [0, 1, 1, 0], c'est XOR."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante au premier neurone caché. Répare-le.",
+      "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return 1\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1)\n    h2 = neurone(ou, x1, x2)\n    sortie = neurone(et, h1, h2)\n    sorties.append(sortie)\nprint(sorties)",
+      "exercice": {
+        "entrees": {
+          "entrees": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "non_et": [
+            -1,
+            -1,
+            1.5
+          ],
+          "ou": [
+            1,
+            1,
+            -0.5
+          ],
+          "et": [
+            1,
+            1,
+            -1.5
+          ]
+        },
+        "attendus": {
+          "sorties": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "entrees": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "non_et": [
+                -1,
+                -1,
+                1.5
+              ],
+              "ou": [
+                1,
+                1,
+                -0.5
+              ],
+              "et": [
+                1,
+                1,
+                -1.5
+              ]
+            },
+            "attendus": {
+              "sorties": [
+                0,
+                1
+              ]
+            }
+          }
+        ],
+        "affiche": [
+          "sorties"
+        ],
+        "appels": [
+          {
+            "appel": "neurone([1, 1, -1.5], 1, 1)",
+            "attendu": 1
+          },
+          {
+            "appel": "neurone([1, 1, -1.5], 0, 1)",
+            "attendu": 0
+          }
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : la fonction attend trois choses, les poids et deux entrées."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il calcule ET au lieu de XOR. Trouve pourquoi.",
+      "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return 1\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1, x2)\n    h2 = neurone(ou, x1, x2)\n    sortie = neurone(et, x1, x2)\n    sorties.append(sortie)\nprint(sorties)",
+      "exercice": {
+        "entrees": {
+          "entrees": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "non_et": [
+            -1,
+            -1,
+            1.5
+          ],
+          "ou": [
+            1,
+            1,
+            -0.5
+          ],
+          "et": [
+            1,
+            1,
+            -1.5
+          ]
+        },
+        "attendus": {
+          "sorties": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "entrees": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "non_et": [
+                -1,
+                -1,
+                1.5
+              ],
+              "ou": [
+                1,
+                1,
+                -0.5
+              ],
+              "et": [
+                1,
+                1,
+                -1.5
+              ]
+            },
+            "attendus": {
+              "sorties": [
+                0,
+                1
+              ]
+            }
+          }
+        ],
+        "affiche": [
+          "sorties"
+        ],
+        "appels": [
+          {
+            "appel": "neurone([1, 1, -1.5], 1, 1)",
+            "attendu": 1
+          },
+          {
+            "appel": "neurone([1, 1, -1.5], 0, 1)",
+            "attendu": 0
+          }
+        ],
+        "erreurs": [
+          {
+            "nom": "sorties",
+            "valeur": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "message": "sorties vaut [0, 0, 0, 1] : c'est ET de x1 et x2. Le neurone de sortie doit recevoir les réponses des neurones cachés, h1 et h2."
+          }
+        ],
+        "bravo": "Réparé : sans h1 et h2, la couche cachée ne servait à rien."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec les mêmes entrees et les mêmes poids non_et, ou et et, écris la fonction neurone(poids, a, b) qui renvoie 1 si poids[0] * a + poids[1] * b + poids[2] dépasse 0, sinon 0. Puis calcule la réponse du réseau XOR pour chaque entrée et range-la dans sorties. Affiche sorties.",
+    "indices": [
+      "def neurone(poids, a, b): puis le calcul de la somme.",
+      "Pour chaque entrée : h1 avec non_et, h2 avec ou.",
+      "La sortie : neurone(et, h1, h2)."
+    ],
+    "exercice": {
+      "entrees": {
+        "entrees": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "non_et": [
+          -1,
+          -1,
+          1.5
+        ],
+        "ou": [
+          1,
+          1,
+          -0.5
+        ],
+        "et": [
+          1,
+          1,
+          -1.5
+        ]
+      },
+      "attendus": {
+        "sorties": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "autres": [
+        {
+          "entrees": {
+            "entrees": [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "non_et": [
+              -1,
+              -1,
+              1.5
+            ],
+            "ou": [
+              1,
+              1,
+              -0.5
+            ],
+            "et": [
+              1,
+              1,
+              -1.5
+            ]
+          },
+          "attendus": {
+            "sorties": [
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "affiche": [
+        "sorties"
+      ],
+      "appels": [
+        {
+          "appel": "neurone([1, 1, -1.5], 1, 1)",
+          "attendu": 1
+        },
+        {
+          "appel": "neurone([1, 1, -1.5], 0, 1)",
+          "attendu": 0
+        }
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : ton premier réseau à deux couches."
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "id": 214,
   "module": "Machine learning",
   "etape": 1,
-  "numero": 5,
+  "numero": 6,
   "titre": "Et si la frontière était courbe ?",
   "intro": "Certains camions tombent en panne quand la température ou la vibration sort de la normale. Une droite ne suffit plus.",
   "deja": "LDA : un centre par classe et une forme commune.",

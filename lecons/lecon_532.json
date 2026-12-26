@@ -1,0 +1,632 @@
+{
+  "id": 532,
+  "module": "Réseaux de neurones",
+  "etape": 7,
+  "numero": 2,
+  "titre": "Comment un réseau se souvient-il ?",
+  "intro": "Un réseau dense voit les 14 jours d'un coup, sans notion d'ordre. Un réseau récurrent les lit un par un, dans l'ordre, et garde un état, une mémoire qu'il met à jour à chaque jour. Le LSTM a trois portes (oublier, retenir, sortir) ; le GRU, plus simple, en a deux. Les deux sont comparés ici à la référence de la leçon précédente.",
+  "deja": "Les fenêtres et la référence (531).",
+  "nouveau": "Les réseaux récurrents : LSTM et GRU, et la forme (fenêtre, 1) de leurs entrées.",
+  "objectif": "La référence se trompe de 10.7 colis. Le GRU fait mieux (7.9), mais pas le LSTM (13.3) : plus gros, il apprend plus lentement. Un modèle plus compliqué ne gagne pas d'office.",
+  "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., None]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    if nom == \"LSTM\":\n        model.add(keras.layers.LSTM(16))\n    else:\n        model.add(keras.layers.GRU(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel() * ecart + moyenne\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 20,
+      "max": 200,
+      "pas": 20,
+      "decimales": 0,
+      "ligne": 27,
+      "aide": "Le nombre d'epochs pour chaque réseau"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        60,
+        "Peu d'epochs : le LSTM est encore loin derrière."
+      ],
+      [
+        200,
+        "Plus d'epochs : le LSTM se rapproche, mais reste derrière la référence ici. Le GRU, lui, s'améliore encore un peu."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour les fenêtres et les erreurs"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "3": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "5": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "pour la préparation"
+        ]
+      ],
+      "sans": "le hasard change."
+    },
+    "6": {
+      "fr": "La série des colis.",
+      "morceaux": [
+        [
+          "demande.csv",
+          "730 jours"
+        ]
+      ],
+      "sans": "pas de série."
+    },
+    "7": {
+      "fr": "14 jours regardés.",
+      "morceaux": [
+        [
+          "fenetre",
+          "la longueur de la séquence"
+        ]
+      ],
+      "sans": "fenetre n'existe pas."
+    },
+    "8": {
+      "fr": "Les fenêtres.",
+      "morceaux": [
+        [
+          "serie[i:i + fenetre]",
+          "comme à la leçon 531"
+        ]
+      ],
+      "sans": "pas d'entrées."
+    },
+    "9": {
+      "fr": "Les réponses.",
+      "morceaux": [
+        [
+          "serie[fenetre:]",
+          "le jour qui suit chaque fenêtre"
+        ]
+      ],
+      "sans": "pas de réponses."
+    },
+    "10": {
+      "fr": "80 % pour apprendre.",
+      "morceaux": [
+        [
+          "coupe",
+          "la position du découpage"
+        ]
+      ],
+      "sans": "coupe n'existe pas."
+    },
+    "11": {
+      "fr": "Coupe dans le temps.",
+      "morceaux": [
+        [
+          "X[coupe:]",
+          "la suite, jamais vue"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "12": {
+      "fr": "La référence : la semaine passée.",
+      "morceaux": [
+        [
+          "X_test[:, -7]",
+          "7 jours avant"
+        ]
+      ],
+      "sans": "pas de repère."
+    },
+    "13": {
+      "fr": "Les chiffres de normalisation, pris sur l'entraînement.",
+      "morceaux": [
+        [
+          "X_train",
+          "jamais le test"
+        ]
+      ],
+      "sans": "pas de normalisation."
+    },
+    "14": {
+      "fr": "Normalise, et ajoute une dimension.",
+      "morceaux": [
+        [
+          "[..., None]",
+          "(fenêtres, 14) devient (fenêtres, 14, 1) : 14 jours, 1 nombre par jour"
+        ]
+      ],
+      "sans": "le LSTM refuse des fenêtres plates."
+    },
+    "15": {
+      "fr": "Pareil pour le test.",
+      "morceaux": [
+        [
+          "moyenne, ecart",
+          "ceux de l'entraînement"
+        ]
+      ],
+      "sans": "le test resterait brut."
+    },
+    "16": {
+      "fr": "Un dictionnaire pour les erreurs.",
+      "morceaux": [
+        [
+          "{}",
+          "une par réseau"
+        ]
+      ],
+      "sans": "erreurs n'existe pas."
+    },
+    "17": {
+      "fr": "Essaie les deux réseaux récurrents.",
+      "morceaux": [
+        [
+          "nom",
+          "\"LSTM\", puis \"GRU\""
+        ]
+      ],
+      "sans": "un seul essai."
+    },
+    "18": {
+      "fr": "Le même tirage pour les deux.",
+      "morceaux": [
+        [
+          "set_random_seed",
+          "comparaison juste"
+        ]
+      ],
+      "sans": "la comparaison ne serait pas juste."
+    },
+    "19": {
+      "fr": "Un réseau neuf.",
+      "morceaux": [
+        [
+          "Sequential",
+          "à chaque essai"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "20": {
+      "fr": "Des séquences de 14 jours, 1 nombre par jour.",
+      "morceaux": [
+        [
+          "(fenetre, 1)",
+          "longueur, puis nombre de valeurs par pas"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la forme."
+    },
+    "21": {
+      "fr": "Au premier tour, un LSTM.",
+      "morceaux": [
+        [
+          "nom == \"LSTM\"",
+          "vrai au premier tour"
+        ]
+      ],
+      "sans": "les deux essais seraient pareils."
+    },
+    "22": {
+      "fr": "Un LSTM de 16 unités.",
+      "morceaux": [
+        [
+          "LSTM(16)",
+          "lit les 14 jours dans l'ordre, avec trois portes, et rend son état final"
+        ]
+      ],
+      "sans": "pas de mémoire."
+    },
+    "23": {
+      "fr": "Sinon…",
+      "morceaux": [
+        [
+          "else",
+          "au deuxième tour"
+        ]
+      ],
+      "sans": "pas de GRU."
+    },
+    "24": {
+      "fr": "Un GRU de 16 unités.",
+      "morceaux": [
+        [
+          "GRU(16)",
+          "pareil, avec deux portes : moins de poids"
+        ]
+      ],
+      "sans": "pas de GRU."
+    },
+    "25": {
+      "fr": "La sortie : les colis de demain.",
+      "morceaux": [
+        [
+          "Dense(1)",
+          "sans activation"
+        ]
+      ],
+      "sans": "pas de prévision."
+    },
+    "26": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "mean_squared_error",
+          "une régression"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "27": {
+      "fr": "Entraîne 80 epochs.",
+      "morceaux": [
+        [
+          "(y_train - moyenne) / ecart",
+          "les réponses normalisées"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "28": {
+      "fr": "Prévoit, puis revient en colis.",
+      "morceaux": [
+        [
+          "* ecart + moyenne",
+          "défait la normalisation"
+        ]
+      ],
+      "sans": "prevus n'existe pas."
+    },
+    "29": {
+      "fr": "L'erreur moyenne de ce réseau.",
+      "morceaux": [
+        [
+          "np.abs",
+          "en colis"
+        ]
+      ],
+      "sans": "erreur n'existe pas."
+    },
+    "30": {
+      "fr": "Range l'erreur.",
+      "morceaux": [
+        [
+          "erreurs[nom]",
+          "la clé est le nom"
+        ]
+      ],
+      "sans": "le résultat est perdu."
+    },
+    "31": {
+      "fr": "Affiche la référence et les deux erreurs.",
+      "morceaux": [
+        [
+          "7.9",
+          "environ, pour le GRU"
+        ],
+        [
+          "13.3",
+          "environ, pour le LSTM"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "X_train a la forme (572, 14).",
+      "ligne": "X_train = ((X_train - moyenne) / ecart)[..., None]",
+      "question": "Quelle forme attend un LSTM ?",
+      "choix": [
+        [
+          "(572, 14, 1)",
+          "Oui : fenêtres, pas de temps, valeurs par pas. Avec la météo en plus, on aurait (572, 14, 2)."
+        ],
+        [
+          "(572, 14)",
+          "Non : il faut dire combien de valeurs arrivent à chaque jour."
+        ],
+        [
+          "(14, 572)",
+          "Non : les fenêtres restent en premier."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le LSTM lit les 14 jours un par un.",
+      "ligne": "model.add(keras.layers.LSTM(16))",
+      "question": "Que transmet-il d'un jour au suivant ?",
+      "choix": [
+        [
+          "Un état de 16 nombres : sa mémoire de ce qu'il a déjà lu",
+          "Oui : à chaque jour, ses portes décident quoi oublier, quoi ajouter, et quoi montrer."
+        ],
+        [
+          "Rien : il traite chaque jour à part",
+          "Non : c'est justement la différence avec un réseau dense."
+        ],
+        [
+          "Les 14 jours en entier",
+          "Non : il en garde un résumé."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le GRU fait 7.9, le LSTM 13.3, la référence 10.7.",
+      "ligne": "print(reference, erreurs)",
+      "question": "Pourquoi le LSTM fait-il moins bien ?",
+      "choix": [
+        [
+          "Plus de poids et trois portes : il lui faut plus de données et plus d'epochs pour apprendre",
+          "Oui : sur une petite série, le GRU, plus simple, apprend plus vite. Sans la référence, on aurait pu croire le LSTM utile."
+        ],
+        [
+          "Le LSTM ne marche pas pour les séries",
+          "Non : il est très utilisé, mais il demande plus de données."
+        ],
+        [
+          "Il y a un bug",
+          "Non : les deux réseaux ont la même préparation."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On veut empiler deux GRU.",
+      "ligne": "keras.layers.GRU(16, return_sequences=True)",
+      "question": "À quoi sert return_sequences=True ?",
+      "choix": [
+        [
+          "Le premier GRU rend son état à chaque jour, pour que le second lise lui aussi une séquence",
+          "Oui : sans ça, il ne rend que son état final, et le second n'aurait rien à lire. C'est l'exercice Écrire."
+        ],
+        [
+          "Il rend la prévision de chaque jour",
+          "Non : il rend un état, pas une prévision."
+        ],
+        [
+          "Il double la mémoire",
+          "Non : il change ce qu'il rend."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète les réseaux récurrents.",
+    "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., ___]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    if nom == \"LSTM\":\n        model.add(keras.layers.___(16))\n    else:\n        model.add(keras.layers.___(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel() * ecart + moyenne\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
+    "trous": [
+      {
+        "ok": [
+          "None"
+        ],
+        "indice": "Premier trou : ajouter une dimension à la fin."
+      },
+      {
+        "ok": [
+          "LSTM"
+        ],
+        "indice": "Deuxième trou : le réseau récurrent à trois portes."
+      },
+      {
+        "ok": [
+          "GRU"
+        ],
+        "indice": "Troisième trou : le réseau récurrent à deux portes."
+      }
+    ],
+    "bravo": "C'est juste : deux réseaux récurrents, comparés à la référence."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais ses erreurs sont énormes, plus de 100 colis. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., None]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    if nom == \"LSTM\":\n        model.add(keras.layers.LSTM(16))\n    else:\n        model.add(keras.layers.GRU(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel()\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
+      "exercice": {
+        "entrees": {
+          "fenetre": 14
+        },
+        "attendus": {
+          "reference": 10.70138888888889
+        },
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/demande.csv"
+        ],
+        "bornes": {
+          "erreur": [
+            0.0,
+            11.7
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "GRU",
+              16,
+              "tanh"
+            ],
+            [
+              "Dense",
+              1,
+              "linear"
+            ]
+          ],
+          "perte": "mean_squared_error"
+        },
+        "interdits": [
+          [
+            "train_test_split",
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          ],
+          [
+            "(X_test|X|serie)\\.(mean|std)\\(\\)",
+            "La moyenne et l'écart-type doivent venir de l'entraînement seulement : X_train.mean() et X_train.std()."
+          ]
+        ],
+        "cles": {
+          "erreurs": [
+            "LSTM",
+            "GRU"
+          ]
+        },
+        "hors_bornes": {
+          "erreur": "Les prévisions sont restées normalisées, autour de 0, alors que les vrais colis sont autour de 130. Défais la normalisation : * ecart + moyenne."
+        },
+        "bravo": "Réparé : le réseau prévoit des nombres normalisés ; on les remet en colis avant de comparer."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais il compare deux fois le même réseau. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., None]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    model.add(keras.layers.LSTM(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel() * ecart + moyenne\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
+      "exercice": {
+        "entrees": {
+          "fenetre": 14
+        },
+        "attendus": {
+          "reference": 10.70138888888889
+        },
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/demande.csv"
+        ],
+        "bornes": {
+          "erreur": [
+            0.0,
+            11.7
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "GRU",
+              16,
+              "tanh"
+            ],
+            [
+              "Dense",
+              1,
+              "linear"
+            ]
+          ],
+          "perte": "mean_squared_error"
+        },
+        "interdits": [
+          [
+            "train_test_split",
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          ],
+          [
+            "(X_test|X|serie)\\.(mean|std)\\(\\)",
+            "La moyenne et l'écart-type doivent venir de l'entraînement seulement : X_train.mean() et X_train.std()."
+          ]
+        ],
+        "cles": {
+          "erreurs": [
+            "LSTM",
+            "GRU"
+          ]
+        },
+        "bravo": "Réparé : le test if nom == \"LSTM\" choisit la bonne couche à chaque tour."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Empile deux GRU. Garde la préparation de la leçon, mais n'essaie qu'un réseau : GRU(16, return_sequences=True), puis GRU(8), puis Dense(1). Même compilation, 80 epochs. Range son erreur moyenne en colis dans erreur, et la référence dans reference.",
+    "indices": [
+      "Une seule boucle n'est plus utile : tu peux écrire le réseau directement.",
+      "keras.layers.GRU(16, return_sequences=True)",
+      "erreur = np.mean(np.abs(prevus - y_test))"
+    ],
+    "exercice": {
+      "entrees": {
+        "fenetre": 14
+      },
+      "attendus": {
+        "reference": 10.70138888888889
+      },
+      "autres": [],
+      "erreurs": [],
+      "affiche": [],
+      "fichiers": [
+        "donnees/demande.csv"
+      ],
+      "bornes": {
+        "erreur": [
+          0.0,
+          11.7
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "GRU",
+            16,
+            "tanh"
+          ],
+          [
+            "GRU",
+            8,
+            "tanh"
+          ],
+          [
+            "Dense",
+            1,
+            "linear"
+          ]
+        ],
+        "perte": "mean_squared_error"
+      },
+      "interdits": [
+        [
+          "train_test_split",
+          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+        ],
+        [
+          "(X_test|X|serie)\\.(mean|std)\\(\\)",
+          "La moyenne et l'écart-type doivent venir de l'entraînement seulement : X_train.mean() et X_train.std()."
+        ]
+      ],
+      "cles": {},
+      "requis": [
+        [
+          "return_sequences\\s*=\\s*True",
+          "Le premier GRU doit rendre une séquence au second : return_sequences=True."
+        ]
+      ],
+      "bravo": "C'est juste : environ 8.5 colis d'erreur avec deux GRU, contre 7.9 avec un seul."
+    }
+  }
+}

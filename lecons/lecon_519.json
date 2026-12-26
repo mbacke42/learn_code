@@ -1,0 +1,603 @@
+{
+  "id": 519,
+  "module": "Réseaux de neurones",
+  "etape": 4,
+  "numero": 2,
+  "titre": "Quel taux d'apprentissage ?",
+  "intro": "Le taux d'apprentissage est le réglage le plus important : il fixe la taille de chaque pas. Trop petit, le réseau stagne. Trop grand, il saute par-dessus le minimum et oscille (leçon 507). Une décroissance commence par de grands pas, puis les raccourcit au fil de l'entraînement.",
+  "deja": "La descente de gradient (507), et l'optimiseur SGD.",
+  "nouveau": "Choisir le taux, de 0,0001 à 3, et la décroissance du taux avec ExponentialDecay.",
+  "objectif": "Le dessin superpose 6 courbes. À 0,0001, la perte ne bouge presque pas (0.72) ; à 1, elle descend le plus bas (0.37) ; à 3, elle oscille et remonte (0.47).",
+  "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, 3.0]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(learning_rate=taux))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[taux] = perte\nprint(pertes)",
+  "dessin": {
+    "suivre": [
+      "perte"
+    ],
+    "boucle": 14
+  },
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 5,
+      "max": 80,
+      "pas": 5,
+      "decimales": 0,
+      "ligne": 22,
+      "aide": "Le nombre d'epochs pour chaque taux"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        15,
+        "Peu d'epochs : seuls les grands taux ont eu le temps de descendre."
+      ],
+      [
+        80,
+        "Beaucoup d'epochs : 0,0001 n'a toujours presque pas bougé, et 3 oscille toujours."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "3": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "4": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon 513"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "6": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "768 patientes"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "7": {
+      "fr": "Les 8 mesures.",
+      "morceaux": [
+        [
+          "X",
+          "en tableau NumPy"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "8": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "9": {
+      "fr": "Garde un quart pour le test.",
+      "morceaux": [
+        [
+          "stratify=y",
+          "mêmes proportions"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "10": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris une seule fois"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "11": {
+      "fr": "Apprend sur l'entraînement et transforme.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "12": {
+      "fr": "Transforme le test.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "test brut."
+    },
+    "13": {
+      "fr": "Un dictionnaire pour les résultats.",
+      "morceaux": [
+        [
+          "{}",
+          "une perte par taux"
+        ]
+      ],
+      "sans": "pertes n'existe pas."
+    },
+    "14": {
+      "fr": "Essaie 6 taux, chacun 10 fois plus grand que le précédent ou presque.",
+      "morceaux": [
+        [
+          "0.0001",
+          "minuscule"
+        ],
+        [
+          "3.0",
+          "énorme"
+        ]
+      ],
+      "sans": "un seul essai."
+    },
+    "15": {
+      "fr": "Le même hasard pour chaque essai.",
+      "morceaux": [
+        [
+          "dans la boucle",
+          "tous les réseaux partent du même tirage : la comparaison est juste"
+        ]
+      ],
+      "sans": "chaque réseau partirait d'un tirage différent."
+    },
+    "16": {
+      "fr": "Un réseau neuf à chaque tour.",
+      "morceaux": [
+        [
+          "Sequential",
+          "on ne continue pas le réseau d'avant"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "17": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 mesures par patiente"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "18": {
+      "fr": "12 neurones cachés.",
+      "morceaux": [
+        [
+          "relu",
+          "couche cachée"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "19": {
+      "fr": "8 neurones cachés.",
+      "morceaux": [
+        [
+          "Dense(8",
+          "deuxième couche cachée"
+        ]
+      ],
+      "sans": "une seule couche cachée."
+    },
+    "20": {
+      "fr": "La sortie.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "21": {
+      "fr": "Compile avec SGD et le taux du tour.",
+      "morceaux": [
+        [
+          "learning_rate=taux",
+          "la taille des pas"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "22": {
+      "fr": "Entraîne 30 epochs.",
+      "morceaux": [
+        [
+          "epochs=30",
+          "le même temps pour tous"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "23": {
+      "fr": "La perte à la dernière epoch.",
+      "morceaux": [
+        [
+          "[-1]",
+          "la dernière valeur"
+        ]
+      ],
+      "sans": "perte n'existe pas."
+    },
+    "24": {
+      "fr": "Range la perte de ce taux.",
+      "morceaux": [
+        [
+          "pertes[taux]",
+          "la clé est le taux"
+        ]
+      ],
+      "sans": "le résultat est perdu."
+    },
+    "25": {
+      "fr": "Affiche les six pertes.",
+      "morceaux": [
+        [
+          "0.72",
+          "à 0,0001 : rien n'a bougé"
+        ],
+        [
+          "0.37",
+          "à 1 : le plus bas"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Au départ, la perte vaut environ 0,73.",
+      "ligne": "learning_rate=0.0001",
+      "question": "Pourquoi vaut-elle encore 0.72 après 30 epochs ?",
+      "choix": [
+        [
+          "Les pas sont si petits que les poids ont à peine bougé",
+          "Oui : le réseau apprend, mais il lui faudrait des milliers d'epochs."
+        ],
+        [
+          "Le réseau est trop petit",
+          "Non : le même réseau descend très bien avec un taux plus grand."
+        ],
+        [
+          "La perte est bloquée à 0,72",
+          "Non : elle descend, très lentement."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "À 3, la courbe descend, puis remonte, puis redescend.",
+      "ligne": "learning_rate=3.0",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Les pas sont trop grands : les poids sautent par-dessus le minimum",
+          "Oui : comme à la leçon 507 avec un taux au-delà de 1. Plus grand encore, la perte peut exploser."
+        ],
+        [
+          "Le réseau apprend par cœur",
+          "Non : c'est la perte d'entraînement elle-même qui remonte."
+        ],
+        [
+          "Il faut plus d'epochs",
+          "Non : il oscille, il ne converge pas."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Ici, 1 donne la perte la plus basse avec SGD.",
+      "ligne": "learning_rate=1.0",
+      "question": "Peut-on garder 1 pour tous les problèmes ?",
+      "choix": [
+        [
+          "Non : le bon taux dépend du problème, du réseau et de l'optimiseur",
+          "Oui : avec Adam, on part plutôt de 0,001. On essaie quelques valeurs espacées d'un facteur 10."
+        ],
+        [
+          "Oui",
+          "Non : un autre réseau pourrait diverger à 1."
+        ],
+        [
+          "Oui, si on normalise",
+          "Non : la normalisation aide, mais ne fixe pas le taux."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "ExponentialDecay(0.5, decay_steps=15, decay_rate=0.9).",
+      "ligne": "learning_rate=plan",
+      "question": "Que fait ce plan ?",
+      "choix": [
+        [
+          "Il part de 0,5 et multiplie le taux par 0,9 toutes les 15 corrections",
+          "Oui : de grands pas au début pour avancer vite, de petits pas à la fin pour se poser au fond."
+        ],
+        [
+          "Il garde 0,5 tout le temps",
+          "Non : le taux décroît."
+        ],
+        [
+          "Il augmente le taux",
+          "Non : decay veut dire diminuer."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la comparaison des taux.",
+    "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, ___]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(___=taux))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"___\"][-1]\n    pertes[taux] = perte\nprint(pertes)",
+    "trous": [
+      {
+        "ok": [
+          "3.0"
+        ],
+        "indice": "Premier trou : le plus grand taux essayé, trois fois 1."
+      },
+      {
+        "ok": [
+          "learning_rate"
+        ],
+        "indice": "Deuxième trou : le nom du réglage de la taille des pas."
+      },
+      {
+        "ok": [
+          "loss"
+        ],
+        "indice": "Troisième trou : la perte d'entraînement dans l'historique."
+      }
+    ],
+    "bravo": "C'est juste : six taux, du plus timide au plus brutal."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais les six courbes sont identiques. Trouve pourquoi.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, 3.0]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(learning_rate=0.01))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[taux] = perte\nprint(pertes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "perte": [
+            0.269,
+            0.719
+          ]
+        },
+        "cles": {
+          "pertes": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            3.0
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "(?m)^keras\\.utils\\.set_random_seed",
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+          ]
+        ],
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy",
+          "optimiseur": "sgd"
+        },
+        "requis": [
+          [
+            "learning_rate\\s*=\\s*taux",
+            "Le taux du tour n'est pas utilisé : SGD reçoit toujours 0.01. Donne-lui learning_rate=taux."
+          ]
+        ],
+        "bravo": "Réparé : chaque réseau descend avec le taux de son tour."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais il ne reste qu'un taux dans pertes. Trouve pourquoi.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, 3.0]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(learning_rate=taux))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\npertes[taux] = perte\nprint(pertes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "perte": [
+            0.269,
+            0.719
+          ]
+        },
+        "cles": {
+          "pertes": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0,
+            3.0
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "(?m)^keras\\.utils\\.set_random_seed",
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+          ]
+        ],
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy",
+          "optimiseur": "sgd"
+        },
+        "bravo": "Réparé : le rangement doit être dans la boucle, une fois par taux."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Entraîne une seule fois le même réseau avec un taux qui décroît. Sur le diabète normalisé, après keras.utils.set_random_seed(1), crée plan = keras.optimizers.schedules.ExponentialDecay(0.5, decay_steps=15, decay_rate=0.9), compile le réseau Dense(12, relu), Dense(8, relu), Dense(1, sigmoid) avec keras.optimizers.SGD(learning_rate=plan), et entraîne 30 epochs par paquets de 32. Range la dernière perte dans perte et affiche-la.",
+    "indices": [
+      "Le plan remplace le nombre : SGD(learning_rate=plan).",
+      "decay_steps compte les corrections, pas les epochs : ici 18 corrections par epoch.",
+      "perte = historique.history[\"loss\"][-1]"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "perte"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "perte": [
+          0.274,
+          0.514
+        ]
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ]
+      ],
+      "requis": [
+        [
+          "ExponentialDecay",
+          "Il manque le plan de décroissance : keras.optimizers.schedules.ExponentialDecay(0.5, decay_steps=15, decay_rate=0.9)."
+        ]
+      ],
+      "bravo": "C'est juste : environ 0.39, mieux qu'avec un taux fixe de 0,1 (0.41) et proche du meilleur taux fixe, sans avoir eu à le chercher.",
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            12,
+            "relu"
+          ],
+          [
+            "Dense",
+            8,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy",
+        "optimiseur": "sgd"
+      }
+    }
+  }
+}

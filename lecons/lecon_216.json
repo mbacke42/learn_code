@@ -2,7 +2,7 @@
   "id": 216,
   "module": "Machine learning",
   "etape": 1,
-  "numero": 7,
+  "numero": 11,
   "type": "projet",
   "titre": "Mini-projet : quel modèle pour prévoir les pannes ?",
   "intro": "Tu compares trois modèles sur les mêmes camions, puis tu choisis.",

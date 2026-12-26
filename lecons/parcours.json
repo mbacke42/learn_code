@@ -282,12 +282,22 @@
     "conseil": "les bases de Pandas (Fondements, étape 3)"
   },
   {
-    "id": 212,
+    "id": 219,
     "module": "Machine learning",
     "etape": 1,
     "etape_titre": "Prédire et classer",
     "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
     "numero": 3,
+    "titre": "Mes prévisions de durée sont-elles bonnes ?",
+    "sujet": "RMSE, R² et erreurs une par une"
+  },
+  {
+    "id": 212,
+    "module": "Machine learning",
+    "etape": 1,
+    "etape_titre": "Prédire et classer",
+    "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
+    "numero": 4,
     "titre": "La livraison sera-t-elle en retard ?",
     "sujet": "Régression logistique",
     "conseil": "les bases de Pandas (Fondements, étape 3)"
@@ -298,7 +308,7 @@
     "etape": 1,
     "etape_titre": "Prédire et classer",
     "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
-    "numero": 4,
+    "numero": 5,
     "titre": "Et si on comparait deux nuages de points ?",
     "sujet": "LDA",
     "conseil": "les bases de Pandas (Fondements, étape 3)"
@@ -309,7 +319,7 @@
     "etape": 1,
     "etape_titre": "Prédire et classer",
     "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
-    "numero": 5,
+    "numero": 6,
     "titre": "Et si la frontière était courbe ?",
     "sujet": "QDA",
     "conseil": "les bases de Pandas (Fondements, étape 3)"
@@ -320,10 +330,40 @@
     "etape": 1,
     "etape_titre": "Prédire et classer",
     "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
-    "numero": 6,
+    "numero": 7,
     "titre": "Mon modèle est-il vraiment bon ?",
-    "sujet": "Matrice de confusion, précision, rappel, validation croisée",
+    "sujet": "Matrice de confusion, précision, rappel, seuil",
     "conseil": "les bases de Pandas (Fondements, étape 3)"
+  },
+  {
+    "id": 220,
+    "module": "Machine learning",
+    "etape": 1,
+    "etape_titre": "Prédire et classer",
+    "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
+    "numero": 8,
+    "titre": "Et si les avaries sont rares ?",
+    "sujet": "Classes rares : F1, courbe ROC, AUC"
+  },
+  {
+    "id": 217,
+    "module": "Machine learning",
+    "etape": 1,
+    "etape_titre": "Prédire et classer",
+    "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
+    "numero": 9,
+    "titre": "Un seul découpage suffit-il ?",
+    "sujet": "Validation croisée"
+  },
+  {
+    "id": 218,
+    "module": "Machine learning",
+    "etape": 1,
+    "etape_titre": "Prédire et classer",
+    "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
+    "numero": 10,
+    "titre": "Comment donner une ville à un modèle ?",
+    "sujet": "Préparer les données : encodage, Pipeline"
   },
   {
     "id": 216,
@@ -331,7 +371,7 @@
     "etape": 1,
     "etape_titre": "Prédire et classer",
     "but": "Tu sauras choisir entre plusieurs modèles, avec des chiffres.",
-    "numero": 7,
+    "numero": 11,
     "titre": "Mini-projet : quel modèle pour prévoir les pannes ?",
     "sujet": "Mini-projet",
     "conseil": "les bases de Pandas (Fondements, étape 3)"
@@ -466,7 +506,8 @@
     "numero": 4,
     "titre": "Et si les points choisissaient leur chef ?",
     "sujet": "Affinity Propagation",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape 3)",
+    "approfondissement": true
   },
   {
     "id": 245,
@@ -587,7 +628,8 @@
     "numero": 1,
     "titre": "Comment deviner ce qu'on ne voit pas ?",
     "sujet": "Algorithme EM",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape 3)",
+    "approfondissement": true
   },
   {
     "id": 282,
@@ -598,7 +640,443 @@
     "numero": 2,
     "titre": "Et si le calcul était impossible ?",
     "sujet": "MCEM",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape 3)",
+    "approfondissement": true
+  },
+  {
+    "id": 501,
+    "module": "Réseaux de neurones",
+    "etape": 1,
+    "etape_titre": "Le neurone",
+    "but": "Tu sauras ce que calcule un neurone, comment il apprend, et pourquoi il faut des couches.",
+    "numero": 1,
+    "titre": "Qu'est-ce qu'un neurone artificiel ?",
+    "sujet": "Neurone formel, portes logiques",
+    "conseil": "les Fondements (boucles, listes et fonctions)"
+  },
+  {
+    "id": 502,
+    "module": "Réseaux de neurones",
+    "etape": 1,
+    "etape_titre": "Le neurone",
+    "but": "Tu sauras ce que calcule un neurone, comment il apprend, et pourquoi il faut des couches.",
+    "numero": 2,
+    "titre": "Comment le perceptron apprend-il ?",
+    "sujet": "Règle du perceptron",
+    "conseil": "les Fondements (boucles, listes et fonctions)"
+  },
+  {
+    "id": 503,
+    "module": "Réseaux de neurones",
+    "etape": 1,
+    "etape_titre": "Le neurone",
+    "but": "Tu sauras ce que calcule un neurone, comment il apprend, et pourquoi il faut des couches.",
+    "numero": 3,
+    "titre": "Pourquoi le perceptron échoue-t-il sur XOR ?",
+    "sujet": "Séparation linéaire, XOR",
+    "conseil": "les Fondements (boucles, listes et fonctions)"
+  },
+  {
+    "id": 504,
+    "module": "Réseaux de neurones",
+    "etape": 1,
+    "etape_titre": "Le neurone",
+    "but": "Tu sauras ce que calcule un neurone, comment il apprend, et pourquoi il faut des couches.",
+    "numero": 4,
+    "titre": "Comment une couche cachée résout-elle XOR ?",
+    "sujet": "Couche cachée",
+    "conseil": "les Fondements (boucles, listes et fonctions)"
+  },
+  {
+    "id": 505,
+    "module": "Réseaux de neurones",
+    "etape": 1,
+    "etape_titre": "Le neurone",
+    "but": "Tu sauras ce que calcule un neurone, comment il apprend, et pourquoi il faut des couches.",
+    "numero": 5,
+    "titre": "Mini-projet : un perceptron sur Sonar",
+    "sujet": "Mini-projet",
+    "conseil": "les Fondements (boucles, listes et fonctions)"
+  },
+  {
+    "id": 506,
+    "module": "Réseaux de neurones",
+    "etape": 2,
+    "etape_titre": "Comment un réseau apprend",
+    "but": "Tu sauras mesurer l'erreur, la faire descendre, et la faire remonter jusqu'aux premiers poids.",
+    "numero": 1,
+    "titre": "Comment mesurer l'erreur ?",
+    "sujet": "MSE, log loss, softmax",
+    "conseil": "l'étape 1 et les tableaux NumPy"
+  },
+  {
+    "id": 507,
+    "module": "Réseaux de neurones",
+    "etape": 2,
+    "etape_titre": "Comment un réseau apprend",
+    "but": "Tu sauras mesurer l'erreur, la faire descendre, et la faire remonter jusqu'aux premiers poids.",
+    "numero": 2,
+    "titre": "Comment descendre vers le minimum ?",
+    "sujet": "Descente de gradient",
+    "conseil": "l'étape 1 et les tableaux NumPy"
+  },
+  {
+    "id": 508,
+    "module": "Réseaux de neurones",
+    "etape": 2,
+    "etape_titre": "Comment un réseau apprend",
+    "but": "Tu sauras mesurer l'erreur, la faire descendre, et la faire remonter jusqu'aux premiers poids.",
+    "numero": 3,
+    "titre": "D'où vient la correction des poids ?",
+    "sujet": "Rétropropagation",
+    "conseil": "l'étape 1 et les tableaux NumPy"
+  },
+  {
+    "id": 509,
+    "module": "Réseaux de neurones",
+    "etape": 2,
+    "etape_titre": "Comment un réseau apprend",
+    "but": "Tu sauras mesurer l'erreur, la faire descendre, et la faire remonter jusqu'aux premiers poids.",
+    "numero": 4,
+    "titre": "Faut-il corriger après chaque exemple ?",
+    "sujet": "Batch, mini-batch",
+    "conseil": "l'étape 1 et les tableaux NumPy"
+  },
+  {
+    "id": 510,
+    "module": "Réseaux de neurones",
+    "etape": 2,
+    "etape_titre": "Comment un réseau apprend",
+    "but": "Tu sauras mesurer l'erreur, la faire descendre, et la faire remonter jusqu'aux premiers poids.",
+    "numero": 5,
+    "titre": "Pourquoi pas tous les poids à zéro ?",
+    "sujet": "Initialisation, vectorisation",
+    "conseil": "l'étape 1 et les tableaux NumPy"
+  },
+  {
+    "id": 511,
+    "module": "Réseaux de neurones",
+    "etape": 2,
+    "etape_titre": "Comment un réseau apprend",
+    "but": "Tu sauras mesurer l'erreur, la faire descendre, et la faire remonter jusqu'aux premiers poids.",
+    "numero": 6,
+    "titre": "Mini-projet : un réseau à la main sur Seeds",
+    "sujet": "Mini-projet",
+    "conseil": "l'étape 1 et les tableaux NumPy"
+  },
+  {
+    "id": 512,
+    "module": "Réseaux de neurones",
+    "etape": 3,
+    "etape_titre": "Construire un réseau avec Keras",
+    "but": "Tu sauras écrire, entraîner, évaluer et valider un réseau avec Keras, pour classer ou pour prédire un nombre.",
+    "numero": 1,
+    "titre": "Comment écrire un réseau en Keras ?",
+    "sujet": "Sequential, Dense, fit",
+    "conseil": "l'étape 2, pour savoir ce que Keras fait à ta place"
+  },
+  {
+    "id": 513,
+    "module": "Réseaux de neurones",
+    "etape": 3,
+    "etape_titre": "Construire un réseau avec Keras",
+    "but": "Tu sauras écrire, entraîner, évaluer et valider un réseau avec Keras, pour classer ou pour prédire un nombre.",
+    "numero": 2,
+    "titre": "Pourquoi normaliser ?",
+    "sujet": "Normalisation",
+    "conseil": "l'étape 2, pour savoir ce que Keras fait à ta place"
+  },
+  {
+    "id": 514,
+    "module": "Réseaux de neurones",
+    "etape": 3,
+    "etape_titre": "Construire un réseau avec Keras",
+    "but": "Tu sauras écrire, entraîner, évaluer et valider un réseau avec Keras, pour classer ou pour prédire un nombre.",
+    "numero": 3,
+    "titre": "Quelle activation choisir ?",
+    "sujet": "Activations",
+    "conseil": "l'étape 2, pour savoir ce que Keras fait à ta place"
+  },
+  {
+    "id": 515,
+    "module": "Réseaux de neurones",
+    "etape": 3,
+    "etape_titre": "Construire un réseau avec Keras",
+    "but": "Tu sauras écrire, entraîner, évaluer et valider un réseau avec Keras, pour classer ou pour prédire un nombre.",
+    "numero": 4,
+    "titre": "Et s'il y a plus de deux classes ?",
+    "sujet": "Softmax, one-hot",
+    "conseil": "l'étape 2, pour savoir ce que Keras fait à ta place"
+  },
+  {
+    "id": 516,
+    "module": "Réseaux de neurones",
+    "etape": 3,
+    "etape_titre": "Construire un réseau avec Keras",
+    "but": "Tu sauras écrire, entraîner, évaluer et valider un réseau avec Keras, pour classer ou pour prédire un nombre.",
+    "numero": 5,
+    "titre": "Et pour prédire un nombre ?",
+    "sujet": "Régression",
+    "conseil": "l'étape 2, pour savoir ce que Keras fait à ta place"
+  },
+  {
+    "id": 517,
+    "module": "Réseaux de neurones",
+    "etape": 3,
+    "etape_titre": "Construire un réseau avec Keras",
+    "but": "Tu sauras écrire, entraîner, évaluer et valider un réseau avec Keras, pour classer ou pour prédire un nombre.",
+    "numero": 6,
+    "titre": "Comment valider pendant l'entraînement ?",
+    "sujet": "Validation, k-fold",
+    "conseil": "l'étape 2, pour savoir ce que Keras fait à ta place"
+  },
+  {
+    "id": 518,
+    "module": "Réseaux de neurones",
+    "etape": 4,
+    "etape_titre": "Optimiser et régulariser",
+    "but": "Tu sauras choisir l'optimiseur et le taux, repérer le par-cœur, le freiner, arrêter à temps et chercher les bons réglages.",
+    "numero": 1,
+    "titre": "Quel optimiseur choisir ?",
+    "sujet": "SGD, momentum, Adam",
+    "conseil": "l'étape 3, et la validation pendant l'entraînement (517)"
+  },
+  {
+    "id": 519,
+    "module": "Réseaux de neurones",
+    "etape": 4,
+    "etape_titre": "Optimiser et régulariser",
+    "but": "Tu sauras choisir l'optimiseur et le taux, repérer le par-cœur, le freiner, arrêter à temps et chercher les bons réglages.",
+    "numero": 2,
+    "titre": "Quel taux d'apprentissage ?",
+    "sujet": "Taux, décroissance",
+    "conseil": "l'étape 3, et la validation pendant l'entraînement (517)"
+  },
+  {
+    "id": 520,
+    "module": "Réseaux de neurones",
+    "etape": 4,
+    "etape_titre": "Optimiser et régulariser",
+    "but": "Tu sauras choisir l'optimiseur et le taux, repérer le par-cœur, le freiner, arrêter à temps et chercher les bons réglages.",
+    "numero": 3,
+    "titre": "Quand le réseau apprend-il par cœur ?",
+    "sujet": "Sur-apprentissage",
+    "conseil": "l'étape 3, et la validation pendant l'entraînement (517)"
+  },
+  {
+    "id": 521,
+    "module": "Réseaux de neurones",
+    "etape": 4,
+    "etape_titre": "Optimiser et régulariser",
+    "but": "Tu sauras choisir l'optimiseur et le taux, repérer le par-cœur, le freiner, arrêter à temps et chercher les bons réglages.",
+    "numero": 4,
+    "titre": "Comment freiner le par-cœur ?",
+    "sujet": "L2, Dropout",
+    "conseil": "l'étape 3, et la validation pendant l'entraînement (517)"
+  },
+  {
+    "id": 522,
+    "module": "Réseaux de neurones",
+    "etape": 4,
+    "etape_titre": "Optimiser et régulariser",
+    "but": "Tu sauras choisir l'optimiseur et le taux, repérer le par-cœur, le freiner, arrêter à temps et chercher les bons réglages.",
+    "numero": 5,
+    "titre": "Quand arrêter l'entraînement ?",
+    "sujet": "EarlyStopping",
+    "conseil": "l'étape 3, et la validation pendant l'entraînement (517)"
+  },
+  {
+    "id": 523,
+    "module": "Réseaux de neurones",
+    "etape": 4,
+    "etape_titre": "Optimiser et régulariser",
+    "but": "Tu sauras choisir l'optimiseur et le taux, repérer le par-cœur, le freiner, arrêter à temps et chercher les bons réglages.",
+    "numero": 6,
+    "titre": "Comment trouver les bons réglages ?",
+    "sujet": "Grille, hasard",
+    "conseil": "l'étape 3, et la validation pendant l'entraînement (517)"
+  },
+  {
+    "id": 524,
+    "module": "Réseaux de neurones",
+    "etape": 5,
+    "etape_titre": "Évaluer et sauvegarder",
+    "but": "Tu sauras juger honnêtement un réseau, l'enregistrer, le recharger, et mener un projet de bout en bout.",
+    "numero": 1,
+    "titre": "Mon réseau est-il vraiment bon ?",
+    "sujet": "Paresseux, matrice, F1",
+    "conseil": "les étapes 3 et 4"
+  },
+  {
+    "id": 525,
+    "module": "Réseaux de neurones",
+    "etape": 5,
+    "etape_titre": "Évaluer et sauvegarder",
+    "but": "Tu sauras juger honnêtement un réseau, l'enregistrer, le recharger, et mener un projet de bout en bout.",
+    "numero": 2,
+    "titre": "Comment réutiliser un modèle entraîné ?",
+    "sujet": "save, load_model",
+    "conseil": "les étapes 3 et 4"
+  },
+  {
+    "id": 526,
+    "module": "Réseaux de neurones",
+    "etape": 5,
+    "etape_titre": "Évaluer et sauvegarder",
+    "but": "Tu sauras juger honnêtement un réseau, l'enregistrer, le recharger, et mener un projet de bout en bout.",
+    "numero": 3,
+    "titre": "Mini-projet : le diabète de bout en bout",
+    "sujet": "Mini-projet",
+    "conseil": "les étapes 3 et 4"
+  },
+  {
+    "id": 527,
+    "module": "Réseaux de neurones",
+    "etape": 6,
+    "etape_titre": "Images (CNN)",
+    "but": "Tu sauras ce que calcule une convolution, construire un CNN, augmenter tes images et réutiliser un réseau déjà entraîné.",
+    "numero": 1,
+    "titre": "Qu'est-ce qu'une convolution ?",
+    "sujet": "Convolution à la main",
+    "conseil": "l'étape 3 (Keras) et l'étape 4 (régulariser)"
+  },
+  {
+    "id": 528,
+    "module": "Réseaux de neurones",
+    "etape": 6,
+    "etape_titre": "Images (CNN)",
+    "but": "Tu sauras ce que calcule une convolution, construire un CNN, augmenter tes images et réutiliser un réseau déjà entraîné.",
+    "numero": 2,
+    "titre": "Comment un CNN reconnaît-il un chiffre ?",
+    "sujet": "Conv2D, pooling",
+    "conseil": "l'étape 3 (Keras) et l'étape 4 (régulariser)"
+  },
+  {
+    "id": 529,
+    "module": "Réseaux de neurones",
+    "etape": 6,
+    "etape_titre": "Images (CNN)",
+    "but": "Tu sauras ce que calcule une convolution, construire un CNN, augmenter tes images et réutiliser un réseau déjà entraîné.",
+    "numero": 3,
+    "titre": "Comment avoir plus d'images sans en collecter ?",
+    "sujet": "Augmentation",
+    "conseil": "l'étape 3 (Keras) et l'étape 4 (régulariser)"
+  },
+  {
+    "id": 530,
+    "module": "Réseaux de neurones",
+    "etape": 6,
+    "etape_titre": "Images (CNN)",
+    "but": "Tu sauras ce que calcule une convolution, construire un CNN, augmenter tes images et réutiliser un réseau déjà entraîné.",
+    "numero": 4,
+    "titre": "Comment partir d'un modèle déjà entraîné ?",
+    "sujet": "Transfert, fine-tuning",
+    "conseil": "l'étape 3 (Keras) et l'étape 4 (régulariser)"
+  },
+  {
+    "id": 531,
+    "module": "Réseaux de neurones",
+    "etape": 7,
+    "etape_titre": "Séquences",
+    "but": "Tu sauras préparer une série dans le temps, la comparer à une référence, utiliser un réseau récurrent, et comprendre l'attention des Transformers.",
+    "numero": 1,
+    "titre": "Comment prévoir la suite d'une série ?",
+    "sujet": "Fenêtres, référence",
+    "conseil": "l'étape 3 (Keras) et l'arrêt anticipé (522)"
+  },
+  {
+    "id": 532,
+    "module": "Réseaux de neurones",
+    "etape": 7,
+    "etape_titre": "Séquences",
+    "but": "Tu sauras préparer une série dans le temps, la comparer à une référence, utiliser un réseau récurrent, et comprendre l'attention des Transformers.",
+    "numero": 2,
+    "titre": "Comment un réseau se souvient-il ?",
+    "sujet": "LSTM, GRU",
+    "conseil": "l'étape 3 (Keras) et l'arrêt anticipé (522)"
+  },
+  {
+    "id": 533,
+    "module": "Réseaux de neurones",
+    "etape": 7,
+    "etape_titre": "Séquences",
+    "but": "Tu sauras préparer une série dans le temps, la comparer à une référence, utiliser un réseau récurrent, et comprendre l'attention des Transformers.",
+    "numero": 3,
+    "titre": "Qu'est-ce que l'attention ?",
+    "sujet": "Attention",
+    "conseil": "l'étape 3 (Keras) et l'arrêt anticipé (522)"
+  },
+  {
+    "id": 534,
+    "module": "Réseaux de neurones",
+    "etape": 7,
+    "etape_titre": "Séquences",
+    "but": "Tu sauras préparer une série dans le temps, la comparer à une référence, utiliser un réseau récurrent, et comprendre l'attention des Transformers.",
+    "numero": 4,
+    "titre": "Mini-projet : prévoir la demande de livraisons",
+    "sujet": "Mini-projet",
+    "conseil": "l'étape 3 (Keras) et l'arrêt anticipé (522)"
+  },
+  {
+    "id": 401,
+    "module": "Ingénierie de données",
+    "etape": 1,
+    "etape_titre": "SQL",
+    "but": "Tu sauras répondre à une question métier avec une requête.",
+    "numero": 1,
+    "titre": "Comment interroger une base ?",
+    "sujet": "SELECT, WHERE, ORDER BY",
+    "conseil": "les Fondements (étape 3 : les tableaux)"
+  },
+  {
+    "id": 402,
+    "module": "Ingénierie de données",
+    "etape": 1,
+    "etape_titre": "SQL",
+    "but": "Tu sauras répondre à une question métier avec une requête.",
+    "numero": 2,
+    "titre": "Comment résumer par groupe ?",
+    "sujet": "GROUP BY, HAVING"
+  },
+  {
+    "id": 403,
+    "module": "Ingénierie de données",
+    "etape": 1,
+    "etape_titre": "SQL",
+    "but": "Tu sauras répondre à une question métier avec une requête.",
+    "numero": 3,
+    "titre": "Comment réunir plusieurs tables ?",
+    "sujet": "JOIN, LEFT JOIN"
+  },
+  {
+    "id": 404,
+    "module": "Ingénierie de données",
+    "etape": 1,
+    "etape_titre": "SQL",
+    "but": "Tu sauras répondre à une question métier avec une requête.",
+    "numero": 4,
+    "titre": "Comment découper une question difficile ?",
+    "sujet": "WITH et sous-requêtes"
+  },
+  {
+    "id": 405,
+    "module": "Ingénierie de données",
+    "etape": 1,
+    "etape_titre": "SQL",
+    "but": "Tu sauras répondre à une question métier avec une requête.",
+    "numero": 5,
+    "titre": "Comment comparer une ligne à ses voisines ?",
+    "sujet": "Fenêtres : OVER, rang, cumul, ligne d'avant"
+  },
+  {
+    "id": 406,
+    "module": "Ingénierie de données",
+    "etape": 1,
+    "etape_titre": "SQL",
+    "but": "Tu sauras répondre à une question métier avec une requête.",
+    "numero": 6,
+    "titre": "Mini-projet : cinq questions du directeur",
+    "sujet": "Mini-projet"
   },
   {
     "id": 301,
@@ -609,7 +1087,7 @@
     "numero": 1,
     "titre": "Pourquoi Spark ?",
     "sujet": "Session, dossier et partitions",
-    "conseil": "les Fondements"
+    "conseil": "les Fondements et le SQL (Ingénierie de données)"
   },
   {
     "id": 302,
@@ -731,65 +1209,5 @@
     "titre": "Mini-projet : une chaîne de traitement",
     "sujet": "Mini-projet",
     "conseil": "les Fondements"
-  },
-  {
-    "id": 401,
-    "module": "Ingénierie de données",
-    "etape": 1,
-    "etape_titre": "SQL",
-    "but": "Tu sauras répondre à une question métier avec une requête.",
-    "numero": 1,
-    "titre": "Comment interroger une base ?",
-    "sujet": "SELECT, WHERE, ORDER BY"
-  },
-  {
-    "id": 402,
-    "module": "Ingénierie de données",
-    "etape": 1,
-    "etape_titre": "SQL",
-    "but": "Tu sauras répondre à une question métier avec une requête.",
-    "numero": 2,
-    "titre": "Comment résumer par groupe ?",
-    "sujet": "GROUP BY, HAVING"
-  },
-  {
-    "id": 403,
-    "module": "Ingénierie de données",
-    "etape": 1,
-    "etape_titre": "SQL",
-    "but": "Tu sauras répondre à une question métier avec une requête.",
-    "numero": 3,
-    "titre": "Comment réunir plusieurs tables ?",
-    "sujet": "JOIN, LEFT JOIN"
-  },
-  {
-    "id": 404,
-    "module": "Ingénierie de données",
-    "etape": 1,
-    "etape_titre": "SQL",
-    "but": "Tu sauras répondre à une question métier avec une requête.",
-    "numero": 4,
-    "titre": "Comment découper une question difficile ?",
-    "sujet": "WITH et sous-requêtes"
-  },
-  {
-    "id": 405,
-    "module": "Ingénierie de données",
-    "etape": 1,
-    "etape_titre": "SQL",
-    "but": "Tu sauras répondre à une question métier avec une requête.",
-    "numero": 5,
-    "titre": "Comment comparer une ligne à ses voisines ?",
-    "sujet": "Fenêtres : OVER, rang, cumul, ligne d'avant"
-  },
-  {
-    "id": 406,
-    "module": "Ingénierie de données",
-    "etape": 1,
-    "etape_titre": "SQL",
-    "but": "Tu sauras répondre à une question métier avec une requête.",
-    "numero": 6,
-    "titre": "Mini-projet : cinq questions du directeur",
-    "sujet": "Mini-projet"
   }
 ]

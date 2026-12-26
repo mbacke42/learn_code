@@ -11,3 +11,5 @@ pyspark>=3.5,<3.6
 jdk4py>=17,<21; sys_platform == "darwin"
 duckdb>=1.0
 sqlglot>=25
+keras>=3
+jax[cpu]>=0.4.30

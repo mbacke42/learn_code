@@ -1,0 +1,363 @@
+{
+  "id": 507,
+  "module": "Réseaux de neurones",
+  "etape": 2,
+  "numero": 2,
+  "titre": "Comment descendre vers le minimum ?",
+  "intro": "Pour faire baisser la perte, on regarde la pente : si elle est positive, on recule ; si elle est négative, on avance. Chaque pas vaut taux × pente. C'est la descente de gradient. Ici, le coût (w − 3)² a son minimum en w = 3.",
+  "deja": "La perte : un nombre qui dit à quel point on se trompe.",
+  "nouveau": "La descente de gradient, et le rôle du taux d'apprentissage.",
+  "objectif": "Bouge le taux : petit, la descente est lente ; trop grand, w saute par-dessus le minimum, puis s'envole.",
+  "code": "w = 0.0\ntaux = 0.1\nfor etape in range(15):\n    cout = (w - 3) ** 2\n    pente = 2 * (w - 3)\n    w = w - taux * pente\nprint(w, cout)",
+  "dessin": {
+    "descente": {
+      "w": "w",
+      "centre": 3
+    },
+    "suivre": [
+      "cout",
+      "w"
+    ]
+  },
+  "curseurs": [
+    {
+      "nom": "taux",
+      "avant": "taux = ",
+      "min": 0.05,
+      "max": 1.1,
+      "pas": 0.05,
+      "decimales": 2,
+      "ligne": 2,
+      "aide": "La taille des pas"
+    },
+    {
+      "nom": "étapes",
+      "avant": "range(",
+      "min": 1,
+      "max": 30,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 3,
+      "aide": "Le nombre de pas"
+    }
+  ],
+  "notes_curseur": {
+    "taux": [
+      [
+        0.45,
+        "Jusqu'à 0,45 : w approche 3 sans jamais le dépasser. Plus le taux est petit, plus c'est lent."
+      ],
+      [
+        0.5,
+        "0,5 : w tombe sur 3 dès le premier pas. C'est un hasard de cette courbe, pas une règle."
+      ],
+      [
+        0.95,
+        "Entre 0,5 et 1 : w saute par-dessus le minimum et rebondit, mais finit par arriver."
+      ],
+      [
+        1.0,
+        "1 : w rebondit entre 0 et 6 pour toujours."
+      ],
+      [
+        1.1,
+        "Au-delà de 1 : chaque pas va plus loin que le précédent. La descente diverge."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Le poids part de 0.",
+      "morceaux": [
+        [
+          "0.0",
+          "loin du minimum, qui est en 3"
+        ]
+      ],
+      "sans": "w n'existe pas."
+    },
+    "2": {
+      "fr": "Le taux d'apprentissage.",
+      "morceaux": [
+        [
+          "0.1",
+          "chaque pas vaut un dixième de la pente"
+        ]
+      ],
+      "sans": "taux n'existe pas."
+    },
+    "3": {
+      "fr": "Fait 15 pas.",
+      "morceaux": [
+        [
+          "etape",
+          "le numéro du pas"
+        ]
+      ],
+      "sans": "un seul calcul, pas de descente."
+    },
+    "4": {
+      "fr": "Le coût pour la valeur actuelle de w.",
+      "morceaux": [
+        [
+          "(w - 3) ** 2",
+          "vaut 0 en w = 3, et grandit quand on s'en éloigne"
+        ]
+      ],
+      "sans": "on ne sait pas si on descend."
+    },
+    "5": {
+      "fr": "La pente du coût : sa dérivée.",
+      "morceaux": [
+        [
+          "2 * (w - 3)",
+          "la dérivée de (w − 3)²"
+        ],
+        [
+          "négative",
+          "le coût baisse quand w augmente : il faut avancer"
+        ]
+      ],
+      "sans": "on ne sait pas dans quel sens aller."
+    },
+    "6": {
+      "fr": "Fait un pas dans le sens qui descend.",
+      "morceaux": [
+        [
+          "- taux * pente",
+          "le signe moins fait aller à l'opposé de la pente"
+        ]
+      ],
+      "sans": "w ne bouge jamais."
+    },
+    "7": {
+      "fr": "Affiche le w final et le dernier coût.",
+      "morceaux": [
+        [
+          "2.89",
+          "w est presque arrivé en 3"
+        ]
+      ],
+      "sans": "tu ne vois pas le résultat."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "w = 0.",
+      "ligne": "pente = 2 * (w - 3)",
+      "question": "Que vaut pente ?",
+      "choix": [
+        [
+          "-6",
+          "Oui : 2 × (0 − 3) = −6. Elle est négative : il faut augmenter w."
+        ],
+        [
+          "6",
+          "Non : attention au signe, 0 − 3 = −3."
+        ],
+        [
+          "9",
+          "Non : 9 est le coût, pas la pente."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "w = 0, pente = -6 et taux = 0.1.",
+      "ligne": "w = w - taux * pente",
+      "question": "Que devient w ?",
+      "choix": [
+        [
+          "0.6",
+          "Oui : 0 − 0,1 × (−6) = 0,6. On avance vers 3."
+        ],
+        [
+          "-0.6",
+          "Non : moins par moins donne plus."
+        ],
+        [
+          "3",
+          "Non : il faudrait un taux de 0,5 pour y arriver d'un coup."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On remplace taux = 0.1 par taux = 1.1.",
+      "ligne": "taux = 1.1",
+      "question": "Que fait w ?",
+      "choix": [
+        [
+          "Il saute de plus en plus loin du minimum",
+          "Oui : 6,6, puis −1,32, puis 8,18… La descente diverge."
+        ],
+        [
+          "Il arrive plus vite en 3",
+          "Non : un pas trop grand dépasse le minimum, puis le dépasse encore plus."
+        ],
+        [
+          "Il ne bouge plus",
+          "Non : il bouge beaucoup, mais dans le mauvais sens."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Dans un vrai réseau, w est remplacé par des milliers de poids.",
+      "ligne": "w = w - taux * pente",
+      "question": "Qu'est-ce qui change ?",
+      "choix": [
+        [
+          "Chaque poids a sa propre pente, et tous font un pas en même temps",
+          "Oui : c'est le gradient, la liste de toutes les pentes. La rétropropagation sert à les calculer."
+        ],
+        [
+          "Rien : on corrige un poids à la fois",
+          "Non : tous les poids bougent à chaque pas."
+        ],
+        [
+          "On n'a plus besoin de taux",
+          "Non : le taux reste le réglage le plus important."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la descente de gradient.",
+    "code": "w = 0.0\ntaux = 0.1\nfor etape in ___(15):\n    cout = (w - 3) ** 2\n    pente = ___ * (w - 3)\n    w = w ___ taux * pente\nprint(w, cout)",
+    "trous": [
+      {
+        "ok": [
+          "range"
+        ],
+        "indice": "Premier trou : la fonction qui compte de 0 à 14."
+      },
+      {
+        "ok": [
+          "2"
+        ],
+        "indice": "Deuxième trou : la dérivée de (w − 3)² est … × (w − 3)."
+      },
+      {
+        "ok": [
+          "-"
+        ],
+        "indice": "Troisième trou : on va à l'opposé de la pente."
+      }
+    ],
+    "bravo": "C'est juste : w arrive près de 3."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code ne plante pas, mais w s'éloigne du minimum. Trouve pourquoi.",
+      "code": "w = 0.0\ntaux = 0.1\nfor etape in range(15):\n    cout = (w - 3) ** 2\n    pente = 2 * (w - 3)\n    w = w + taux * pente\nprint(w, cout)",
+      "exercice": {
+        "entrees": {
+          "w": 0.0,
+          "taux": 0.1
+        },
+        "attendus": {
+          "w": 2.894446883733504,
+          "cout": 0.017408531802450628
+        },
+        "autres": [
+          {
+            "entrees": {
+              "w": 0.0,
+              "taux": 0.3
+            },
+            "attendus": {
+              "w": 2.999996778774528,
+              "cout": 6.48518346325656e-11
+            }
+          }
+        ],
+        "affiche": [
+          "w"
+        ],
+        "erreurs": [
+          {
+            "nom": "w",
+            "valeur": -43.22106472375911,
+            "message": "w vaut -43 : il monte la pente au lieu de la descendre. Le pas doit aller à l'opposé de la pente."
+          }
+        ],
+        "bravo": "Réparé : descendre, c'est aller à l'opposé de la pente, d'où le signe moins."
+      }
+    },
+    {
+      "consigne": "Celui-ci descend bien, mais vers le mauvais endroit. Trouve pourquoi.",
+      "code": "w = 0.0\ntaux = 0.1\nfor etape in range(15):\n    cout = (w - 3) ** 2\n    pente = 2 * (w + 3)\n    w = w - taux * pente\nprint(w, cout)",
+      "exercice": {
+        "entrees": {
+          "w": 0.0,
+          "taux": 0.1
+        },
+        "attendus": {
+          "w": 2.894446883733504,
+          "cout": 0.017408531802450628
+        },
+        "autres": [
+          {
+            "entrees": {
+              "w": 0.0,
+              "taux": 0.3
+            },
+            "attendus": {
+              "w": 2.999996778774528,
+              "cout": 6.48518346325656e-11
+            }
+          }
+        ],
+        "affiche": [
+          "w"
+        ],
+        "erreurs": [
+          {
+            "nom": "w",
+            "valeur": -2.894446883733504,
+            "message": "w s'approche de -2.89, pas de 3 : la pente calculée n'est pas celle de ce coût. La dérivée de (w − 3)² est 2 × (w − 3)."
+          }
+        ],
+        "bravo": "Réparé : la pente doit être la dérivée du coût qu'on veut faire baisser, sinon on descend une autre courbe."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Fais descendre le coût (w + 2) ** 2 + 1. Pars de w = 5.0, avec taux = 0.2 et 20 pas. À chaque pas, calcule la pente 2 * (w + 2), puis fais le pas. Affiche le w final.",
+    "indices": [
+      "Le même code, avec un autre coût et une autre pente.",
+      "La pente est la dérivée du coût : le + 1 disparaît.",
+      "Le minimum est en w = −2 : tu dois en être très près."
+    ],
+    "suivre": [
+      "w"
+    ],
+    "exercice": {
+      "entrees": {
+        "w": 5.0,
+        "taux": 0.2
+      },
+      "attendus": {
+        "w": -1.9997440689091956
+      },
+      "autres": [
+        {
+          "entrees": {
+            "w": -6.0,
+            "taux": 0.2
+          },
+          "attendus": {
+            "w": -2.0001462463376023
+          }
+        }
+      ],
+      "affiche": [
+        "w"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : w = -1.9997, presque −2. Le + 1 ne change pas l'endroit du minimum, seulement sa hauteur."
+    }
+  }
+}

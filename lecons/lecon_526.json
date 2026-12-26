@@ -1,0 +1,113 @@
+{
+  "id": 526,
+  "module": "Réseaux de neurones",
+  "etape": 5,
+  "numero": 3,
+  "type": "projet",
+  "titre": "Mini-projet : le diabète de bout en bout",
+  "intro": "Ton TP4, en entier. Trois parties (entraînement, validation, test), une normalisation apprise sur l'entraînement, un réseau freiné par Dropout, un arrêt anticipé surveillé sur la validation, puis le test, une seule fois, comparé au modèle paresseux. Et le réseau final enregistré, prêt à resservir.",
+  "deja": "Toute l'étape 3, l'étape 4 et les deux leçons d'avant.",
+  "nouveau": "Mener un projet de réseau de neurones de bout en bout, sans fuite.",
+  "ecrire": {
+    "titre": "À toi de jouer",
+    "consigne": "Avec donnees/diabete.csv et keras.utils.set_random_seed(1) : 1) mets 20 % des patientes de côté pour le test (train_test_split, stratify, random_state=1), puis coupe le reste en entraînement et validation (test_size=0.25, stratify, random_state=1). 2) Apprends un StandardScaler sur l'entraînement seulement, et transforme les trois parties. 3) Le réseau : Dense(16, relu), Dropout(0.2), Dense(8, relu), Dense(1, sigmoid), binary_crossentropy, adam, accuracy. 4) Entraîne jusqu'à 300 epochs par paquets de 32, avec validation_data=(X_val, y_val) et EarlyStopping(monitor=\"val_loss\", patience=15, restore_best_weights=True). 5) Sur le test, seuil 0,5 : precision_test, paresseux (part des non-diabétiques), f1 et matrice. 6) Enregistre le réseau dans resultats/diabete_final.keras.",
+    "objectifs": [
+      [
+        "precision_test",
+        "La part de bonnes réponses sur le test"
+      ],
+      [
+        "paresseux",
+        "Le score du modèle qui répond toujours 0"
+      ],
+      [
+        "f1",
+        "Le F1 de la classe diabétique"
+      ]
+    ],
+    "indices": [
+      "Deux train_test_split : d'abord le test, puis la validation dans le reste.",
+      "scaler.fit_transform(X_train), puis scaler.transform pour X_val et X_test.",
+      "predictions = (model.predict(X_test).ravel() > 0.5).astype(int)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {
+        "paresseux": 0.6493506493506493
+      },
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "precision_test",
+        "f1"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "precision_test": [
+          0.64,
+          0.88
+        ],
+        "f1": [
+          0.419,
+          0.819
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            16,
+            "relu"
+          ],
+          [
+            "Dropout",
+            null,
+            0.2
+          ],
+          [
+            "Dense",
+            8,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy"
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "fit_transform\\(\\s*X_val",
+          "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+        ],
+        [
+          "validation_data\\s*=\\s*\\(\\s*X_test",
+          "La validation sert à arrêter l'entraînement : si c'est le test, le test a servi à choisir. Utilise X_val."
+        ]
+      ],
+      "requis": [
+        [
+          "restore_best_weights\\s*=\\s*True",
+          "Garde les poids de la meilleure epoch : restore_best_weights=True."
+        ],
+        [
+          "\\.save\\(\\s*[\\\"']resultats/diabete_final\\.keras",
+          "Enregistre le réseau final : model.save(\"resultats/diabete_final.keras\")."
+        ]
+      ],
+      "bravo": "C'est juste : environ 76 % sur le test contre 65 % pour le modèle paresseux, et un F1 d'environ 0.62. Le réseau est enregistré, prêt à resservir."
+    }
+  }
+}

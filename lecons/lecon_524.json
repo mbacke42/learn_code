@@ -1,0 +1,692 @@
+{
+  "id": 524,
+  "module": "Réseaux de neurones",
+  "etape": 5,
+  "numero": 1,
+  "titre": "Mon réseau est-il vraiment bon ?",
+  "intro": "Une précision de 70 % ne veut rien dire seule. Il faut la comparer à un modèle paresseux, qui répond toujours la classe la plus fréquente ; regarder la matrice de confusion pour voir quelles erreurs le réseau fait ; et, quand une classe compte plus, suivre le F1. Le test sert une seule fois, à la toute fin, avec le réseau déjà choisi.",
+  "deja": "Les métriques de classification (220), et le réseau Keras sur le diabète.",
+  "nouveau": "Comparer au modèle paresseux, lire la matrice de confusion et le F1 d'un réseau, et choisir son seuil.",
+  "objectif": "Le réseau a environ 72 % de bonnes réponses, mais répondre toujours « pas diabétique » en donne déjà 65 %. Bouge le seuil : le F1 change.",
+  "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > seuil).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == 0)\nmatrice = confusion_matrix(y_test, predictions)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
+  "curseurs": [
+    {
+      "nom": "seuil",
+      "avant": "seuil = ",
+      "min": 0.1,
+      "max": 0.9,
+      "pas": 0.05,
+      "decimales": 2,
+      "ligne": 24,
+      "aide": "Au-dessus de ce seuil, le réseau répond diabétique"
+    }
+  ],
+  "notes_curseur": {
+    "seuil": [
+      [
+        0.35,
+        "Seuil bas : le réseau répond plus souvent diabétique. Il en rate moins (rappel plus haut), au prix de fausses alertes. À 0,3, F1 ≈ 0.66."
+      ],
+      [
+        0.6,
+        "Autour de 0,5 : le réglage par défaut. F1 ≈ 0.56."
+      ],
+      [
+        0.9,
+        "Seuil haut : le réseau ne répond diabétique que s'il est très sûr. Il rate beaucoup de diabétiques. À 0,7, F1 ≈ 0.48."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour les moyennes"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "3": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "4": {
+      "fr": "Importe deux mesures de scikit-learn.",
+      "morceaux": [
+        [
+          "confusion_matrix",
+          "le tableau des bonnes et mauvaises réponses"
+        ],
+        [
+          "f1_score",
+          "la moyenne harmonique de la précision et du rappel"
+        ]
+      ],
+      "sans": "les mesures plantent."
+    },
+    "5": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "6": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon 513"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "8": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "le même réseau à chaque fois"
+        ]
+      ],
+      "sans": "les scores changent."
+    },
+    "9": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "768 patientes"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "10": {
+      "fr": "Les mesures.",
+      "morceaux": [
+        [
+          "X",
+          "8 colonnes"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "11": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "1 : diabétique, 0 : non"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "12": {
+      "fr": "Garde un quart pour le test.",
+      "morceaux": [
+        [
+          "X_test",
+          "on n'y touche qu'à la fin"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "13": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris sur l'entraînement"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "14": {
+      "fr": "Apprend et transforme l'entraînement.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "15": {
+      "fr": "Transforme le test.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "test brut."
+    },
+    "16": {
+      "fr": "Le réseau de l'étape 3.",
+      "morceaux": [
+        [
+          "Sequential",
+          "déjà choisi"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "17": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 mesures"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "18": {
+      "fr": "12 neurones.",
+      "morceaux": [
+        [
+          "relu",
+          "couche cachée"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "19": {
+      "fr": "8 neurones.",
+      "morceaux": [
+        [
+          "relu",
+          "deuxième couche"
+        ]
+      ],
+      "sans": "une seule couche cachée."
+    },
+    "20": {
+      "fr": "La sortie.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "21": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "binary_crossentropy",
+          "la log loss"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "22": {
+      "fr": "Entraîne.",
+      "morceaux": [
+        [
+          "validation_split=0.2",
+          "les réglages se jugent sur la validation, pas sur le test"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "23": {
+      "fr": "Les probabilités pour chaque patiente du test.",
+      "morceaux": [
+        [
+          ".ravel()",
+          "une simple liste de 192 nombres"
+        ]
+      ],
+      "sans": "probas n'existe pas."
+    },
+    "24": {
+      "fr": "Le seuil de décision.",
+      "morceaux": [
+        [
+          "0.5",
+          "au-dessus, on répond diabétique"
+        ]
+      ],
+      "sans": "seuil n'existe pas."
+    },
+    "25": {
+      "fr": "Transforme chaque probabilité en 0 ou 1.",
+      "morceaux": [
+        [
+          "probas > seuil",
+          "vrai ou faux"
+        ],
+        [
+          ".astype(int)",
+          "1 ou 0"
+        ]
+      ],
+      "sans": "pas de réponses."
+    },
+    "26": {
+      "fr": "La part de bonnes réponses.",
+      "morceaux": [
+        [
+          "predictions == y_test",
+          "vrai quand le réseau a raison"
+        ]
+      ],
+      "sans": "precision n'existe pas."
+    },
+    "27": {
+      "fr": "Le score du modèle paresseux, qui répond toujours 0.",
+      "morceaux": [
+        [
+          "y_test == 0",
+          "la part de patientes non diabétiques"
+        ]
+      ],
+      "sans": "on ne sait pas si le réseau fait mieux que rien."
+    },
+    "28": {
+      "fr": "La matrice de confusion.",
+      "morceaux": [
+        [
+          "lignes",
+          "la vraie réponse"
+        ],
+        [
+          "colonnes",
+          "la réponse du réseau"
+        ],
+        [
+          "[105 20]",
+          "les non-diabétiques : bien classées, puis fausses alertes"
+        ],
+        [
+          "[33 34]",
+          "les diabétiques : ratées, puis trouvées"
+        ]
+      ],
+      "sans": "on ne voit pas quelles erreurs le réseau fait."
+    },
+    "29": {
+      "fr": "Le F1 de la classe diabétique.",
+      "morceaux": [
+        [
+          "f1_score",
+          "monte seulement si le réseau trouve beaucoup de diabétiques sans trop de fausses alertes"
+        ]
+      ],
+      "sans": "f1 n'existe pas."
+    },
+    "30": {
+      "fr": "Affiche la précision et le score paresseux.",
+      "morceaux": [
+        [
+          "0.72",
+          "environ"
+        ],
+        [
+          "0.65",
+          "le modèle paresseux"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    },
+    "31": {
+      "fr": "Affiche la matrice.",
+      "morceaux": [
+        [
+          "2 × 2",
+          "4 cases"
+        ]
+      ],
+      "sans": "tu ne la vois pas."
+    },
+    "32": {
+      "fr": "Affiche le F1.",
+      "morceaux": [
+        [
+          "0.56",
+          "environ"
+        ]
+      ],
+      "sans": "tu ne le vois pas."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Le test contient 65 % de patientes non diabétiques.",
+      "ligne": "paresseux = np.mean(y_test == 0)",
+      "question": "Que vaut un modèle qui répond toujours « non diabétique » ?",
+      "choix": [
+        [
+          "65 %",
+          "Oui : il a raison pour toutes les non-diabétiques. Le réseau doit faire mieux que ça pour servir à quelque chose."
+        ],
+        [
+          "0 %",
+          "Non : il a raison pour la majorité."
+        ],
+        [
+          "50 %",
+          "Non : les deux classes ne sont pas à égalité."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La matrice vaut [[105, 20], [33, 34]].",
+      "ligne": "matrice = confusion_matrix(y_test, predictions)",
+      "question": "Combien de diabétiques le réseau a-t-il ratées ?",
+      "choix": [
+        [
+          "33",
+          "Oui : deuxième ligne (vraies diabétiques), première colonne (réponse 0). Il en a trouvé 34."
+        ],
+        [
+          "20",
+          "Non : ce sont les fausses alertes, des non-diabétiques classées diabétiques."
+        ],
+        [
+          "34",
+          "Non : ce sont celles qu'il a trouvées."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On baisse le seuil de 0,5 à 0,3.",
+      "ligne": "seuil = 0.3",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Le réseau trouve plus de diabétiques, mais fait plus de fausses alertes",
+          "Oui : pour un dépistage, rater une malade coûte souvent plus cher qu'une fausse alerte."
+        ],
+        [
+          "La précision monte forcément",
+          "Non : elle peut baisser, à cause des fausses alertes."
+        ],
+        [
+          "Rien ne change",
+          "Non : les réponses changent pour les patientes entre 0,3 et 0,5."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On a essayé 20 réglages, et on garde celui qui a le meilleur score sur le test.",
+      "ligne": "model.evaluate(X_test, y_test)",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Le test a servi à choisir : son score est trop optimiste",
+          "Oui : on choisit sur la validation, puis on mesure une seule fois sur le test."
+        ],
+        [
+          "Aucun",
+          "Non : c'est une fuite, plus discrète que les autres."
+        ],
+        [
+          "Il faut 30 réglages",
+          "Non : le nombre ne change rien au problème."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète l'évaluation.",
+    "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > ___).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == ___)\nmatrice = ___(y_test, predictions)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
+    "trous": [
+      {
+        "ok": [
+          "seuil"
+        ],
+        "indice": "Premier trou : la valeur au-dessus de laquelle on répond 1."
+      },
+      {
+        "ok": [
+          "0"
+        ],
+        "indice": "Deuxième trou : la classe la plus fréquente, celle que répond le modèle paresseux."
+      },
+      {
+        "ok": [
+          "confusion_matrix"
+        ],
+        "indice": "Troisième trou : le tableau des bonnes et mauvaises réponses."
+      }
+    ],
+    "bravo": "C'est juste : le réseau est comparé à un modèle paresseux, et ses erreurs sont détaillées."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais son modèle paresseux a un score très bas. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > seuil).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == 1)\nmatrice = confusion_matrix(y_test, predictions)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
+      "exercice": {
+        "entrees": {
+          "seuil": 0.5
+        },
+        "attendus": {
+          "paresseux": 0.6510416666666666
+        },
+        "autres": [],
+        "erreurs": [
+          {
+            "nom": "paresseux",
+            "valeur": 0.34895833333333337,
+            "message": "Le modèle paresseux répond toujours la classe la plus fréquente. Ici, ce sont les non-diabétiques : 0, pas 1."
+          }
+        ],
+        "affiche": [
+          "precision",
+          "f1"
+        ],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "precision": [
+            0.604,
+            0.844
+          ],
+          "f1": [
+            0.362,
+            0.762
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ]
+        ],
+        "requis": [
+          [
+            "confusion_matrix\\(\\s*y_test\\s*,",
+            "Dans confusion_matrix, les vraies réponses viennent d'abord : confusion_matrix(y_test, predictions). Sinon, les lignes et les colonnes sont inversées."
+          ]
+        ],
+        "bravo": "Réparé : le modèle paresseux est le premier repère à battre."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais sa matrice est retournée. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > seuil).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == 0)\nmatrice = confusion_matrix(predictions, y_test)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
+      "exercice": {
+        "entrees": {
+          "seuil": 0.5
+        },
+        "attendus": {
+          "paresseux": 0.6510416666666666
+        },
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision",
+          "f1"
+        ],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "precision": [
+            0.604,
+            0.844
+          ],
+          "f1": [
+            0.362,
+            0.762
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ]
+        ],
+        "requis": [
+          [
+            "confusion_matrix\\(\\s*y_test\\s*,",
+            "Dans confusion_matrix, les vraies réponses viennent d'abord : confusion_matrix(y_test, predictions). Sinon, les lignes et les colonnes sont inversées."
+          ]
+        ],
+        "bravo": "Réparé : vraies réponses d'abord, prévisions ensuite. Les lignes sont la réalité."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Pour un dépistage, rater une diabétique coûte plus cher qu'une fausse alerte. Reprends le code avec seuil = 0.3. Importe aussi recall_score, et range dans rappel la part des diabétiques trouvées : recall_score(y_test, predictions). Range le F1 dans f1, puis affiche f1 et rappel.",
+    "indices": [
+      "from sklearn.metrics import confusion_matrix, f1_score, recall_score",
+      "seuil = 0.3",
+      "rappel = recall_score(y_test, predictions)"
+    ],
+    "exercice": {
+      "entrees": {
+        "seuil": 0.3
+      },
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "f1",
+        "rappel"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "f1": [
+          0.458,
+          0.858
+        ],
+        "rappel": [
+          0.57,
+          1.0
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            12,
+            "relu"
+          ],
+          [
+            "Dense",
+            8,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy"
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ]
+      ],
+      "requis": [],
+      "bravo": "C'est juste : avec 0,3, le réseau trouve environ 72 % des diabétiques, contre 51 % avec 0,5."
+    }
+  }
+}

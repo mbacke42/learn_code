@@ -10,7 +10,7 @@
   <div class="topbar-inner">
     <a class="brand" href="#parcours" aria-label="Apprendre Python, accueil">
       <span class="brand-mark" aria-hidden="true">Py</span>
-      <span class="brand-text"><b>Apprendre Python</b><small>Data · ML · PySpark · SQL</small></span>
+      <span class="brand-text"><b>Apprendre Python</b></span>
     </a>
     <nav class="nav-pills" id="nav" aria-label="Écrans">
       <button data-v="parcours">Parcours <span id="nav-revoir" class="nav-badge" hidden></span></button>
@@ -24,99 +24,80 @@
   </div>
 </header>
 
-<main>
+<main id="app-main">
   <p id="panne" class="card err" role="alert" hidden></p>
 
-  <section id="v-parcours" class="stack" hidden>
+  <!-- ======================= PARCOURS ======================= -->
+  <section id="v-parcours" class="stack page-wrap" hidden>
     <div id="suite" class="hero card"></div>
     <div id="kpis" class="kpis"></div>
     <div class="stack" style="gap:10px">
       <div class="section-head">
         <h2>Tes modules</h2>
-        <span class="soft petit">Clique sur un module pour filtrer la liste</span>
+        <span class="soft petit">Clique sur un module pour voir ses leçons</span>
       </div>
-      <div id="modules-grid" class="modules-grid"></div>
+      <div id="modules-grid" class="modules-grid" role="tablist" aria-label="Modules"></div>
     </div>
     <div class="card catalog">
       <div class="catalog-bar">
         <div class="row filter-pills" id="filtres" role="tablist" aria-label="Filtrer les leçons"></div>
-        <input id="recherche" class="search-input" type="search" placeholder="Chercher (ex : groupby, SHAP, SQL…)" aria-label="Rechercher une leçon">
+        <input id="recherche" class="search-input" type="search" placeholder="Chercher (ex : neurone, SHAP, SQL…)" aria-label="Rechercher une leçon">
       </div>
       <div id="list"></div>
     </div>
   </section>
 
-  <section id="v-lecon" class="stack" hidden>
-    <div class="card lesson-head stack">
-      <div class="lesson-crumb-row">
-        <div class="crumb" id="crumb"></div>
-        <div class="row" style="gap:6px">
-          <button id="btn-reperes" class="btn-soft" type="button" aria-expanded="false" aria-controls="reperes">Repères ▾</button>
-          <button id="btn-tables" class="btn-soft" type="button" hidden>Tables SQL ▾</button>
-          <button id="btn-prev-lecon" class="icon-btn" type="button" aria-label="Leçon précédente" title="Leçon précédente">‹</button>
-          <button id="btn-next-lecon" class="icon-btn" type="button" aria-label="Leçon suivante" title="Leçon suivante">›</button>
-        </div>
-      </div>
-      <div class="lesson-title-row">
-        <div class="stack" style="gap:4px">
+  <!-- ======================= LEÇON : COCKPIT ZÉRO SCROLL ======================= -->
+  <section id="v-lecon" class="cockpit-page" hidden>
+    <div class="lesson-bar">
+      <div class="lesson-bar-left">
+        <button type="button" class="btn-soft btn-xs" id="crumb-back" title="Retour au parcours">←</button>
+        <div class="lesson-bar-titles">
           <h1 id="titre"></h1>
-          <p class="soft" id="intro"></p>
+          <span id="crumb" class="soft"></span>
         </div>
-        <span id="lecon-badge" class="badge badge-pri"></span>
       </div>
-      <div id="reperes" hidden></div>
-      <div id="tables-panel" hidden></div>
       <div class="stepper-wrap"><div class="stepper" id="tabs" role="tablist" aria-label="Étapes"></div></div>
+      <div class="lesson-bar-right">
+        <button id="btn-reperes" class="btn-soft btn-xs" type="button" aria-expanded="false" aria-controls="reperes" title="Afficher les repères et l'introduction">Repères ▾</button>
+        <button id="btn-tables" class="btn-soft btn-xs" type="button" hidden title="Afficher les tables SQL">Tables ▾</button>
+        <button id="btn-prev-lecon" class="icon-btn" type="button" aria-label="Leçon précédente" title="Leçon précédente">‹</button>
+        <button id="btn-next-lecon" class="icon-btn" type="button" aria-label="Leçon suivante" title="Leçon suivante">›</button>
+      </div>
     </div>
 
-    <div class="t" id="comprendre"></div>
+    <!-- Drawers repliables (ne poussent pas la page en permanence) -->
+    <div id="reperes" class="drawer card" hidden></div>
+    <div id="tables-panel" class="drawer card" hidden></div>
+
+    <div class="t cockpit-body" id="comprendre"></div>
     <div class="t card stack narrow-card" id="deviner" hidden></div>
     <div class="t stack narrow-card" id="completer" hidden></div>
-    <div class="t stack" id="reparer" hidden></div>
-    <div class="t stack" id="ecrire" hidden></div>
-    <div class="t stack" id="exos" hidden></div>
+    <div class="t cockpit-body" id="reparer" hidden></div>
+    <div class="t cockpit-body" id="ecrire" hidden></div>
+    <div class="t cockpit-body exos-wrap" id="exos" hidden></div>
   </section>
 
-  <section id="v-moncode" class="stack" hidden>
-    <div class="sandbox-head">
-      <div class="stack" style="gap:4px">
-        <h1>Bac à sable</h1>
-        <p class="soft">Colle du Python ou une requête SQL : chaque étape est dessinée et expliquée. Pandas, scikit-learn et PySpark marchent avec <code>donnees/</code>. En SQL : <code>clients</code>, <code>chauffeurs</code>, <code>livraisons</code>.</p>
+  <!-- ======================= MON CODE : COCKPIT ZÉRO SCROLL ======================= -->
+  <section id="v-moncode" class="cockpit-page" hidden>
+    <div class="lesson-bar">
+      <div class="lesson-bar-left">
+        <div class="lesson-bar-titles">
+          <h1>Bac à sable</h1>
+          <span id="libre-mode" class="soft">Python · SQL auto-détecté · données/</span>
+        </div>
       </div>
       <div class="lang-switch" role="group" aria-label="Exemples rapides">
         <button type="button" data-snip="for">Boucle for</button>
+        <button type="button" data-snip="neurone">1 neurone</button>
         <button type="button" data-snip="pandas">Pandas CSV</button>
-        <button type="button" data-snip="sql">SQL GROUP BY</button>
+        <button type="button" data-snip="sql">SQL JOIN</button>
+      </div>
+      <div class="lesson-bar-right">
+        <button type="button" id="libre-clear" class="btn-soft btn-xs">Effacer</button>
       </div>
     </div>
-    <div class="workspace">
-      <div class="card editor-card stack" style="gap:0;padding:0;overflow:hidden">
-        <div class="editor-head">
-          <span class="editor-title"><span class="dot"></span><span id="libre-mode">Python · SQL auto-détecté</span></span>
-          <span class="soft petit">⌘ / Ctrl + ↵</span>
-        </div>
-        <div class="code-input-wrap">
-          <div id="libre-gutter" class="gutter" aria-hidden="true"></div>
-          <textarea id="libre" spellcheck="false" autocapitalize="off" aria-label="Ton code"></textarea>
-        </div>
-        <div class="editor-foot">
-          <div class="row">
-            <button class="go" id="librego">Exécuter pas à pas</button>
-            <button type="button" id="libre-clear" class="btn-soft">Effacer</button>
-          </div>
-          <span class="soft petit">Enregistré localement</span>
-        </div>
-      </div>
-      <div id="libreres" class="sandbox-res">
-        <div class="card empty-res">
-          <span class="empty-ico" aria-hidden="true">▶</span>
-          <div>
-            <b>Prêt à exécuter</b>
-            <p class="soft petit">La trace pas à pas, les variables, les graphiques et la sortie écran apparaîtront ici.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="libre-mount" class="cockpit-body"></div>
   </section>
 </main>
 
@@ -128,8 +109,9 @@
     </div>
     <div class="shortcut-list">
       <div><span>Exécuter / vérifier le code</span><kbd>⌘ / Ctrl + Entrée</kbd></div>
-      <div><span>Étape suivante (Comprendre)</span><kbd>→</kbd></div>
-      <div><span>Étape précédente (Comprendre)</span><kbd>←</kbd></div>
+      <div><span>Étape suivante</span><kbd>→</kbd></div>
+      <div><span>Étape précédente</span><kbd>←</kbd></div>
+      <div><span>Indenter / désindenter</span><kbd>Tab / ⇧ Tab</kbd></div>
       <div><span>Ouvrir / fermer cette aide</span><kbd>?</kbd></div>
       <div><span>Fermer une fenêtre</span><kbd>Échap</kbd></div>
     </div>

@@ -1,5 +1,9 @@
 """Apprendre Python : le serveur. Il tourne seulement sur ton ordinateur."""
 import datetime
+from typing import Optional
+import atexit
+import queue
+import signal
 import json
 import os
 import subprocess
@@ -26,7 +30,8 @@ JOURS = [1, 3, 7]          # délais avant chaque révision
 ETAPES = 5                 # comprendre, deviner, compléter, réparer, écrire
 SECONDES = 5               # temps maximum pour un code simple
 SECONDES_ML = 60           # scikit-learn est long à charger la première fois
-SECONDES_SPARK = 150       # Spark démarre un programme Java à chaque exécution
+SECONDES_SPARK = 150       # la première fois, Spark démarre un programme Java ; ensuite il reste allumé
+SECONDES_KERAS = 150       # la première fois, Keras et JAX se chargent ; ensuite l'ouvrier reste allumé
 
 app = FastAPI(title="Apprendre Python")
 
@@ -44,6 +49,7 @@ async def seulement_cette_page(request: Request, suite):
 
 class Code(BaseModel):
     code: str = Field(max_length=20000)
+    lecon: Optional[int] = None
 
 
 class Exercice(Code):
@@ -87,6 +93,63 @@ def lire_progression():
         return {}
 
 
+class OuvrierSpark:
+    """Un programme à part qui garde Spark (et Java) allumé entre deux exécutions.
+    S'il dépasse le temps permis ou s'arrête, on le tue ; le suivant redémarre Spark.
+    Le même mécanisme sert à garder Keras chargé (ouvrier_keras.py)."""
+    MARQUE = "REPONSE "
+
+    def __init__(self, script="ouvrier_spark.py"):
+        self.script = script
+        self.p, self.reponses = None, None
+        self.verrou = threading.Lock()
+
+    def _demarrer(self):
+        self.p = subprocess.Popen([sys.executable, "-I", str(ICI / self.script)], cwd=ICI,
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                  text=True, encoding="utf-8", bufsize=1, start_new_session=True)
+        self.reponses = queue.Queue()
+        threading.Thread(target=self._lire, args=(self.p, self.reponses), daemon=True).start()
+
+    def _lire(self, p, q):
+        for ligne in p.stdout:                       # Java peut écrire d'autres lignes : on les ignore
+            if ligne.startswith(self.MARQUE):
+                q.put(ligne[len(self.MARQUE):])
+        q.put(None)                                  # l'ouvrier s'est arrêté
+
+    def arreter(self):
+        if self.p and self.p.poll() is None:
+            try:
+                os.killpg(self.p.pid, signal.SIGKILL)      # emporte aussi le programme Java
+            except (ProcessLookupError, PermissionError, AttributeError):
+                self.p.kill()
+        self.p = None
+
+    def executer(self, demande, temps):
+        with self.verrou:
+            if not self.p or self.p.poll() is not None:
+                self._demarrer()
+            try:
+                self.p.stdin.write(json.dumps(demande) + "\n")
+                self.p.stdin.flush()
+                r = self.reponses.get(timeout=temps)
+            except queue.Empty:
+                self.arreter()
+                raise subprocess.TimeoutExpired("ouvrier_spark", temps)
+            except OSError:
+                r = None
+            if r is None:
+                self.arreter()
+                raise ValueError("ouvrier arrêté")
+            return json.loads(r)
+
+
+OUVRIER_SPARK = OuvrierSpark()
+atexit.register(OUVRIER_SPARK.arreter)
+OUVRIER_KERAS = OuvrierSpark("ouvrier_keras.py")
+atexit.register(OUVRIER_KERAS.arreter)
+
+
 def lancer(demande):
     """Exécute le code dans un programme à part, arrêté s'il dure trop longtemps."""
     def souci(t):
@@ -94,8 +157,20 @@ def lancer(demande):
                 "erreur": {"type": "Arrêt", "ligne": None, "fr": t, "msg": ""},
                 "verdict": {"ok": False, "t": t} if demande.get("exercice") else None}
     temps = SECONDES_ML if any(m in demande["code"] for m in ("sklearn", "pandas", "numpy", "xgboost", "shap", "kmedoids", "umap", "matplotlib")) else SECONDES
+    if "keras" in demande["code"] and "pyspark" not in demande["code"]:
+        try:
+            return OUVRIER_KERAS.executer(demande, SECONDES_KERAS)
+        except subprocess.TimeoutExpired:
+            return souci(f"Ton code tournait encore après {SECONDES_KERAS} secondes, je l'ai arrêté. Réduis le nombre d'epochs.")
+        except ValueError:
+            return souci("Keras s'est arrêté brutalement. Relance ton code : il redémarre.")
     if "pyspark" in demande["code"]:
-        temps = SECONDES_SPARK
+        try:
+            return OUVRIER_SPARK.executer(demande, SECONDES_SPARK)
+        except subprocess.TimeoutExpired:
+            return souci(f"Ton code tournait encore après {SECONDES_SPARK} secondes, je l'ai arrêté. Vérifie tes boucles.")
+        except ValueError:
+            return souci("Spark s'est arrêté brutalement. Relance ton code : il redémarre.")
     try:
         p = subprocess.run([sys.executable, "-I", str(ICI / "moteur.py")], input=json.dumps(demande),
                            capture_output=True, text=True, encoding="utf-8",
@@ -121,7 +196,7 @@ def parcours():
         l["faite"] = ETAPES - 1 in l["etapes"]
         l["exercices"] = len(lire_exercices(l["id"]))
         l["exercices_faits"] = sum(v == "ok" for v in p.get("exos", {}).values())
-    finis = {m for m in {l["module"] for l in liste} if all(l["faite"] for l in liste if l["module"] == m)}
+    finis = {m for m in {l["module"] for l in liste} if all(l["faite"] for l in liste if l["module"] == m and not l.get("approfondissement"))}
     ouvert = {}
     for l in liste:
         m = l["module"]
@@ -132,6 +207,9 @@ def parcours():
             l["statut"] = "faite"
         else:
             l["statut"] = "ouverte" if libre or l["etapes"] else "verrouillee"
+            if l.get("approfondissement"):   # facultative : jamais proposée d'office, et elle ne bloque pas la suite
+                l["a_son_tour"] = False
+                continue
             l["a_son_tour"] = libre      # une leçon commencée en avance reste ouverte, mais n'est pas proposée
             ouvert[m] = False
     return liste
@@ -148,7 +226,19 @@ def lecon(n: int):
 
 @app.post("/api/executer")
 def executer(c: Code):
-    return lancer({"code": c.code})
+    demande = {"code": c.code}
+    if c.lecon is not None:
+        try:
+            demande.update(limite(lire_lecon(c.lecon)))
+        except Exception:
+            pass
+    return lancer(demande)
+
+
+def limite(l):
+    """Une leçon qui entraîne un réseau peut demander plus d'étapes que la limite habituelle (600)."""
+    m = l.get("etapes_max")
+    return {"etapes_max": min(int(m), 6000)} if m else {}
 
 
 @app.post("/api/corriger")
@@ -162,7 +252,7 @@ def corriger(e: Exercice):
         ex = lire_exercices(e.lecon)[e.numero]["exercice"]
     else:
         raise HTTPException(404, "Exercice inconnu.")
-    return lancer({"code": e.code, "exercice": ex})
+    return lancer({"code": e.code, "exercice": ex, **limite(l)})
 
 
 @app.post("/api/etape")

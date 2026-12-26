@@ -1,0 +1,575 @@
+{
+  "id": 528,
+  "module": "Réseaux de neurones",
+  "etape": 6,
+  "numero": 2,
+  "titre": "Comment un CNN reconnaît-il un chiffre ?",
+  "intro": "Un réseau de convolution (CNN) apprend lui-même ses filtres. Conv2D fait glisser 8 filtres de 3 × 3 sur l'image, chacun cherche une forme. MaxPooling2D garde le plus fort de chaque carré de 2 × 2 : l'image rétrécit, mais les formes trouvées restent. Flatten met tout à plat, et une couche Dense décide du chiffre.",
+  "deja": "La convolution à la main (527), la softmax et le réseau Keras.",
+  "nouveau": "Conv2D, MaxPooling2D, Flatten, et les images en forme (hauteur, largeur, canaux).",
+  "objectif": "Le CNN reconnaît environ 95 % des chiffres du test, contre 90 % pour le même réseau sans convolution. À la fin, le dessin montre les filtres qu'il a appris.",
+  "code": "import keras\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8, 8, 1)))\nmodel.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\nmodel.add(keras.layers.MaxPooling2D(2))\nmodel.add(keras.layers.Flatten())\nmodel.add(keras.layers.Dense(10, activation=\"softmax\"))\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=15, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nfiltres = model.layers[0].get_weights()[0]\nn = filtres.shape[3]\nfig, cases = plt.subplots(1, n)\nfor k in range(n):\n    cases[k].imshow(filtres[:, :, 0, k], cmap=\"coolwarm\")\n    cases[k].axis(\"off\")\nplt.show()",
+  "curseurs": [
+    {
+      "nom": "filtres",
+      "avant": "keras.layers.Conv2D(",
+      "min": 2,
+      "max": 16,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 13,
+      "aide": "Le nombre de filtres de la convolution"
+    }
+  ],
+  "notes_curseur": {
+    "filtres": [
+      [
+        3,
+        "Très peu de filtres : le réseau ne cherche que quelques formes, et reconnaît moins bien les chiffres."
+      ],
+      [
+        16,
+        "Plus de filtres : plus de formes cherchées, mais aussi plus de poids à apprendre. Le dessin du bas les montre tous."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe matplotlib.",
+      "morceaux": [
+        [
+          "plt",
+          "pour dessiner les filtres"
+        ]
+      ],
+      "sans": "pas de dessin."
+    },
+    "3": {
+      "fr": "Importe les chiffres manuscrits.",
+      "morceaux": [
+        [
+          "load_digits",
+          "1 797 images de 8 × 8"
+        ]
+      ],
+      "sans": "pas d'images."
+    },
+    "4": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "6": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "les mêmes filtres de départ"
+        ]
+      ],
+      "sans": "le score change."
+    },
+    "7": {
+      "fr": "Charge les chiffres.",
+      "morceaux": [
+        [
+          "chiffres",
+          "les images et leurs réponses"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "8": {
+      "fr": "Les images, avec un canal en plus.",
+      "morceaux": [
+        [
+          "[..., None]",
+          "8 × 8 devient 8 × 8 × 1 : un seul canal, du gris"
+        ],
+        [
+          "/ 16",
+          "des pixels entre 0 et 1"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "9": {
+      "fr": "Le chiffre dessiné, de 0 à 9.",
+      "morceaux": [
+        [
+          "target",
+          "la bonne réponse"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "10": {
+      "fr": "Garde un quart pour le test.",
+      "morceaux": [
+        [
+          "stratify=y",
+          "autant de chaque chiffre"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "11": {
+      "fr": "Le réseau.",
+      "morceaux": [
+        [
+          "Sequential",
+          "les couches s'empilent"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "12": {
+      "fr": "La forme des images.",
+      "morceaux": [
+        [
+          "(8, 8, 1)",
+          "hauteur, largeur, canaux"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "13": {
+      "fr": "8 filtres de 3 × 3, appris.",
+      "morceaux": [
+        [
+          "Conv2D(8, 3",
+          "8 filtres, de taille 3"
+        ],
+        [
+          "padding=\"same\"",
+          "ajoute une bordure de 0 : la sortie garde 8 × 8"
+        ],
+        [
+          "relu",
+          "garde seulement les réponses positives"
+        ]
+      ],
+      "sans": "le réseau ne cherche aucune forme."
+    },
+    "14": {
+      "fr": "Garde le plus fort de chaque carré de 2 × 2.",
+      "morceaux": [
+        [
+          "MaxPooling2D(2)",
+          "8 × 8 devient 4 × 4"
+        ]
+      ],
+      "sans": "le réseau aurait 4 fois plus de nombres à lire ensuite."
+    },
+    "15": {
+      "fr": "Met tout à plat.",
+      "morceaux": [
+        [
+          "Flatten",
+          "4 × 4 × 8 devient 128 nombres"
+        ]
+      ],
+      "sans": "Dense ne sait pas lire un tableau en 3 dimensions."
+    },
+    "16": {
+      "fr": "Décide du chiffre.",
+      "morceaux": [
+        [
+          "Dense(10",
+          "une sortie par chiffre"
+        ],
+        [
+          "softmax",
+          "10 probabilités qui font 1"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "17": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "sparse_categorical_crossentropy",
+          "les réponses sont des numéros de 0 à 9"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "18": {
+      "fr": "Entraîne 15 epochs.",
+      "morceaux": [
+        [
+          "validation_split=0.2",
+          "val_loss sur la courbe du bas"
+        ]
+      ],
+      "sans": "les filtres restent au hasard."
+    },
+    "19": {
+      "fr": "Le score sur le test.",
+      "morceaux": [
+        [
+          "evaluate",
+          "des chiffres jamais vus"
+        ]
+      ],
+      "sans": "pas de score."
+    },
+    "20": {
+      "fr": "Affiche la précision.",
+      "morceaux": [
+        [
+          "0.95",
+          "environ"
+        ]
+      ],
+      "sans": "tu ne vois pas le score."
+    },
+    "21": {
+      "fr": "Les poids appris de la convolution.",
+      "morceaux": [
+        [
+          "layers[0]",
+          "la couche Conv2D"
+        ],
+        [
+          "get_weights()[0]",
+          "les filtres, de forme 3 × 3 × 1 × 8"
+        ]
+      ],
+      "sans": "filtres n'existe pas."
+    },
+    "22": {
+      "fr": "Le nombre de filtres.",
+      "morceaux": [
+        [
+          "shape[3]",
+          "la quatrième dimension : un filtre par position"
+        ]
+      ],
+      "sans": "n n'existe pas."
+    },
+    "23": {
+      "fr": "Une case de dessin par filtre.",
+      "morceaux": [
+        [
+          "subplots(1, n)",
+          "1 ligne, n dessins"
+        ]
+      ],
+      "sans": "pas de place pour dessiner."
+    },
+    "24": {
+      "fr": "Pour chaque filtre.",
+      "morceaux": [
+        [
+          "k",
+          "de 0 à n − 1"
+        ]
+      ],
+      "sans": "un seul filtre dessiné."
+    },
+    "25": {
+      "fr": "Dessine le filtre k.",
+      "morceaux": [
+        [
+          "filtres[:, :, 0, k]",
+          "ses 3 × 3 poids"
+        ],
+        [
+          "coolwarm",
+          "rouge : positif, bleu : négatif"
+        ]
+      ],
+      "sans": "tu ne vois pas les filtres."
+    },
+    "26": {
+      "fr": "Retire les graduations autour du filtre.",
+      "morceaux": [
+        [
+          "axis(\"off\")",
+          "on ne garde que les couleurs"
+        ]
+      ],
+      "sans": "chaque petit dessin a ses chiffres d'axes."
+    },
+    "27": {
+      "fr": "Affiche les filtres.",
+      "morceaux": [
+        [
+          "show",
+          "dans la page"
+        ]
+      ],
+      "sans": "les dessins restent cachés."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Une image de 8 × 8 × 1, 8 filtres de 3 × 3, padding=\"same\".",
+      "ligne": "model.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))",
+      "question": "Quelle est la forme de la sortie ?",
+      "choix": [
+        [
+          "8 × 8 × 8",
+          "Oui : la même taille grâce au padding, et une carte par filtre."
+        ],
+        [
+          "6 × 6 × 1",
+          "Non : padding=\"same\" garde 8 × 8, et il y a 8 filtres."
+        ],
+        [
+          "8 × 8 × 1",
+          "Non : chaque filtre fait sa propre carte."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Combien de poids a cette couche Conv2D ?",
+      "ligne": "keras.layers.Conv2D(8, 3, ...)",
+      "question": "Calcule-les.",
+      "choix": [
+        [
+          "80",
+          "Oui : chaque filtre a 3 × 3 × 1 = 9 poids et un biais, soit 10, fois 8 filtres. Beaucoup moins qu'une couche Dense sur les 64 pixels."
+        ],
+        [
+          "512",
+          "Non : les filtres sont partagés sur toute l'image."
+        ],
+        [
+          "9",
+          "Non : il y a 8 filtres, chacun avec un biais."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "MaxPooling2D(2) reçoit 8 × 8 × 8.",
+      "ligne": "model.add(keras.layers.MaxPooling2D(2))",
+      "question": "Que rend-il ?",
+      "choix": [
+        [
+          "4 × 4 × 8",
+          "Oui : il garde le maximum de chaque carré de 2 × 2, filtre par filtre."
+        ],
+        [
+          "8 × 8 × 4",
+          "Non : il réduit la hauteur et la largeur, pas le nombre de filtres."
+        ],
+        [
+          "2 × 2 × 8",
+          "Non : 2 est la taille du carré, pas celle du résultat."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Avec convolution : 95 %. Sans : 90 %.",
+      "ligne": "Conv2D",
+      "question": "Pourquoi la convolution aide-t-elle ?",
+      "choix": [
+        [
+          "Le même filtre cherche la même forme partout dans l'image",
+          "Oui : un trait reste un trait, où qu'il soit. Le réseau n'a pas à l'apprendre à chaque endroit."
+        ],
+        [
+          "Elle a plus de poids",
+          "Non : elle en a beaucoup moins."
+        ],
+        [
+          "Elle normalise l'image",
+          "Non : elle cherche des formes."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le CNN.",
+    "code": "import keras\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8, 8, 1)))\nmodel.add(keras.layers.___(8, 3, activation=\"relu\", padding=\"same\"))\nmodel.add(keras.layers.___(2))\nmodel.add(keras.layers.___())\nmodel.add(keras.layers.Dense(10, activation=\"softmax\"))\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=15, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nfiltres = model.layers[0].get_weights()[0]\nn = filtres.shape[3]\nfig, cases = plt.subplots(1, n)\nfor k in range(n):\n    cases[k].imshow(filtres[:, :, 0, k], cmap=\"coolwarm\")\n    cases[k].axis(\"off\")\nplt.show()",
+    "trous": [
+      {
+        "ok": [
+          "Conv2D"
+        ],
+        "indice": "Premier trou : la couche de convolution pour les images."
+      },
+      {
+        "ok": [
+          "MaxPooling2D"
+        ],
+        "indice": "Deuxième trou : garder le maximum de chaque carré."
+      },
+      {
+        "ok": [
+          "Flatten"
+        ],
+        "indice": "Troisième trou : mettre à plat avant Dense."
+      }
+    ],
+    "bravo": "C'est juste : convolution, pooling, mise à plat, décision."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante en construisant le réseau. Répare-le.",
+      "code": "import keras\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8, 8)))\nmodel.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\nmodel.add(keras.layers.MaxPooling2D(2))\nmodel.add(keras.layers.Flatten())\nmodel.add(keras.layers.Dense(10, activation=\"softmax\"))\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=15, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nfiltres = model.layers[0].get_weights()[0]\nn = filtres.shape[3]\nfig, cases = plt.subplots(1, n)\nfor k in range(n):\n    cases[k].imshow(filtres[:, :, 0, k], cmap=\"coolwarm\")\n    cases[k].axis(\"off\")\nplt.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision"
+        ],
+        "bornes": {
+          "precision": [
+            0.827,
+            1.0
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Conv2D",
+              8,
+              "relu"
+            ],
+            [
+              "MaxPooling2D",
+              null,
+              null
+            ],
+            [
+              "Flatten",
+              null,
+              null
+            ],
+            [
+              "Dense",
+              10,
+              "softmax"
+            ]
+          ],
+          "perte": "sparse_categorical_crossentropy"
+        },
+        "bravo": "Réparé : une image a toujours un nombre de canaux : 1 pour le gris, 3 pour la couleur."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais ses 10 sorties ne sont pas des probabilités de chiffres. Trouve pourquoi.",
+      "code": "import keras\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8, 8, 1)))\nmodel.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\nmodel.add(keras.layers.MaxPooling2D(2))\nmodel.add(keras.layers.Flatten())\nmodel.add(keras.layers.Dense(10, activation=\"sigmoid\"))\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=15, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nfiltres = model.layers[0].get_weights()[0]\nn = filtres.shape[3]\nfig, cases = plt.subplots(1, n)\nfor k in range(n):\n    cases[k].imshow(filtres[:, :, 0, k], cmap=\"coolwarm\")\n    cases[k].axis(\"off\")\nplt.show()",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "precision"
+        ],
+        "bornes": {
+          "precision": [
+            0.827,
+            1.0
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Conv2D",
+              8,
+              "relu"
+            ],
+            [
+              "MaxPooling2D",
+              null,
+              null
+            ],
+            [
+              "Flatten",
+              null,
+              null
+            ],
+            [
+              "Dense",
+              10,
+              "softmax"
+            ]
+          ],
+          "perte": "sparse_categorical_crossentropy"
+        },
+        "bravo": "Réparé : un seul chiffre par image, donc softmax : 10 probabilités qui font 1."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Ajoute une deuxième convolution. Garde le code de la leçon jusqu'au score, sans le dessin des filtres, et ajoute juste après MaxPooling2D une couche Conv2D(16, 3, activation=\"relu\", padding=\"same\"), avant Flatten. Range la précision sur le test dans precision et affiche-la.",
+    "indices": [
+      "L'ordre : Conv2D(8), MaxPooling2D(2), Conv2D(16), Flatten, Dense(10).",
+      "La deuxième convolution reçoit 4 × 4 × 8 : elle combine les formes trouvées par la première.",
+      "perte, precision = model.evaluate(X_test, y_test)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "precision"
+      ],
+      "bornes": {
+        "precision": [
+          0.827,
+          1.0
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Conv2D",
+            8,
+            "relu"
+          ],
+          [
+            "MaxPooling2D",
+            null,
+            null
+          ],
+          [
+            "Conv2D",
+            16,
+            "relu"
+          ],
+          [
+            "Flatten",
+            null,
+            null
+          ],
+          [
+            "Dense",
+            10,
+            "softmax"
+          ]
+        ],
+        "perte": "sparse_categorical_crossentropy"
+      },
+      "bravo": "C'est juste : environ 95 %. Une deuxième convolution cherche des formes faites de formes : des boucles, des croisements."
+    }
+  }
+}

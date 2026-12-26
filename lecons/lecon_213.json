@@ -2,7 +2,7 @@
   "id": 213,
   "module": "Machine learning",
   "etape": 1,
-  "numero": 4,
+  "numero": 5,
   "titre": "Et si on comparait deux nuages de points ?",
   "intro": "LDA résume chaque classe par un centre et une forme, puis trace la frontière entre les deux.",
   "deja": "Classer avec une frontière droite et mesurer un score.",

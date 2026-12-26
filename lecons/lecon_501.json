@@ -1,0 +1,494 @@
+{
+  "id": 501,
+  "module": "Réseaux de neurones",
+  "etape": 1,
+  "numero": 1,
+  "titre": "Qu'est-ce qu'un neurone artificiel ?",
+  "intro": "Un neurone artificiel fait une somme pondérée de ses entrées, ajoute un biais, puis répond 1 si le total dépasse 0. Avec les bons poids, un seul neurone calcule une porte logique : ET, OU ou NON.",
+  "deja": "Les listes, la boucle for et if / else.",
+  "nouveau": "Le neurone formel : poids, biais, seuil ; les portes ET, OU et NON.",
+  "objectif": "Bouge le biais b : la droite se déplace, et le même neurone devient la porte ET, puis la porte OU.",
+  "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nw1 = 1\nw2 = 1\nb = -1.5\nsorties = []\nfor x1, x2 in entrees:\n    somme = w1 * x1 + w2 * x2 + b\n    if somme > 0:\n        sortie = 1\n    else:\n        sortie = 0\n    sorties.append(sortie)\nprint(sorties)",
+  "dessin": {
+    "logique": {
+      "neurones": [
+        {
+          "nom": "neurone",
+          "w": [
+            "w1",
+            "w2",
+            "b"
+          ]
+        }
+      ]
+    }
+  },
+  "curseurs": [
+    {
+      "nom": "b",
+      "avant": "b = ",
+      "min": -2.5,
+      "max": 0.5,
+      "pas": 0.25,
+      "decimales": 2,
+      "ligne": 4,
+      "aide": "Le biais : il déplace le seuil"
+    },
+    {
+      "nom": "w1",
+      "avant": "w1 = ",
+      "min": -2,
+      "max": 2,
+      "pas": 0.5,
+      "decimales": 1,
+      "ligne": 2,
+      "aide": "Le poids de la première entrée"
+    }
+  ],
+  "notes_curseur": {
+    "b": [
+      [
+        -2,
+        "b ≤ −2 : même (1, 1) donne une somme ≤ 0. Le neurone répond toujours 0."
+      ],
+      [
+        -1,
+        "Entre −2 et −1 : seule l'entrée (1, 1) dépasse 0. C'est la porte ET."
+      ],
+      [
+        0,
+        "Entre −1 et 0 : une seule entrée à 1 suffit. C'est la porte OU."
+      ],
+      [
+        0.5,
+        "b > 0 : même (0, 0) dépasse 0. Le neurone répond toujours 1."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Les quatre entrées possibles, deux valeurs à chaque fois.",
+      "morceaux": [
+        [
+          "[0, 1]",
+          "x1 vaut 0, x2 vaut 1"
+        ]
+      ],
+      "sans": "la boucle n'a rien à parcourir."
+    },
+    "2": {
+      "fr": "Le poids de la première entrée.",
+      "morceaux": [
+        [
+          "w1",
+          "dit combien x1 compte dans la somme"
+        ]
+      ],
+      "sans": "w1 n'existe pas, et la somme plante."
+    },
+    "3": {
+      "fr": "Le poids de la deuxième entrée.",
+      "morceaux": [
+        [
+          "w2",
+          "dit combien x2 compte"
+        ]
+      ],
+      "sans": "w2 n'existe pas, et la somme plante."
+    },
+    "4": {
+      "fr": "Le biais.",
+      "morceaux": [
+        [
+          "b = -1.5",
+          "il faut que w1·x1 + w2·x2 dépasse 1,5 pour que le neurone réponde 1"
+        ]
+      ],
+      "sans": "b n'existe pas, et la somme plante."
+    },
+    "5": {
+      "fr": "Une liste vide pour ranger les réponses.",
+      "morceaux": [
+        [
+          "[]",
+          "elle se remplit à chaque tour"
+        ]
+      ],
+      "sans": "append plante : sorties n'existe pas."
+    },
+    "6": {
+      "fr": "Prend les entrées une par une.",
+      "morceaux": [
+        [
+          "x1, x2",
+          "les deux valeurs de la paire, chacune dans son nom"
+        ]
+      ],
+      "sans": "le neurone ne calcule rien."
+    },
+    "7": {
+      "fr": "La somme pondérée, plus le biais.",
+      "morceaux": [
+        [
+          "w1 * x1",
+          "l'entrée multipliée par son poids"
+        ],
+        [
+          "+ b",
+          "décale le total"
+        ]
+      ],
+      "sans": "somme n'existe pas, et le test plante."
+    },
+    "8": {
+      "fr": "Le seuil : le neurone s'active si la somme dépasse 0.",
+      "morceaux": [
+        [
+          "> 0",
+          "strictement plus grand : une somme de 0 donne 0"
+        ]
+      ],
+      "sans": "le neurone n'a plus de décision."
+    },
+    "9": {
+      "fr": "Le neurone répond 1.",
+      "morceaux": [
+        [
+          "sortie = 1",
+          "la somme a dépassé 0"
+        ]
+      ],
+      "sans": "sortie n'existe pas quand la somme dépasse 0."
+    },
+    "11": {
+      "fr": "Le neurone répond 0.",
+      "morceaux": [
+        [
+          "sortie = 0",
+          "la somme est restée ≤ 0"
+        ]
+      ],
+      "sans": "sortie n'existe pas quand la somme reste ≤ 0."
+    },
+    "12": {
+      "fr": "Range la réponse.",
+      "morceaux": [
+        [
+          "append",
+          "ajoute à la fin de la liste"
+        ]
+      ],
+      "sans": "les réponses sont calculées puis perdues."
+    },
+    "13": {
+      "fr": "Affiche les quatre réponses.",
+      "morceaux": [
+        [
+          "[0, 0, 0, 1]",
+          "seule (1, 1) donne 1 : c'est ET"
+        ]
+      ],
+      "sans": "tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "w1 = 1, w2 = 1, b = -1.5, et l'entrée est (1, 0).",
+      "ligne": "somme = w1 * x1 + w2 * x2 + b",
+      "question": "Que vaut somme ?",
+      "choix": [
+        [
+          "-0.5",
+          "Oui : 1 × 1 + 1 × 0 − 1,5 = −0,5. Le neurone répond 0."
+        ],
+        [
+          "0.5",
+          "Non : le biais est négatif, il retire 1,5."
+        ],
+        [
+          "1",
+          "Non : n'oublie pas le biais."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On garde w1 = 1 et w2 = 1, mais b passe à -0.5.",
+      "ligne": "b = -0.5",
+      "question": "Quelle porte calcule maintenant le neurone ?",
+      "choix": [
+        [
+          "OU",
+          "Oui : une seule entrée à 1 donne 0,5 > 0. Seule (0, 0) reste à 0."
+        ],
+        [
+          "ET",
+          "Non : il faudrait un biais plus bas, entre −2 et −1."
+        ],
+        [
+          "NON",
+          "Non : la porte NON n'a qu'une entrée."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On retire le biais : somme = w1 * x1 + w2 * x2.",
+      "ligne": "somme = w1 * x1 + w2 * x2",
+      "question": "Quel problème apparaît ?",
+      "choix": [
+        [
+          "L'entrée (0, 0) donne toujours une somme de 0",
+          "Oui : sans biais, la droite passe forcément par (0, 0). Le biais la déplace."
+        ],
+        [
+          "Le neurone répond toujours 1",
+          "Non : avec des poids positifs, (0, 0) donne 0."
+        ],
+        [
+          "Aucun",
+          "Non : sans biais, on ne peut plus choisir le seuil."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La porte NON a une seule entrée x, avec w = -1 et b = 0.5. On lui donne x = 1.",
+      "ligne": "somme = w * x + b",
+      "question": "Que répond le neurone ?",
+      "choix": [
+        [
+          "0",
+          "Oui : −1 + 0,5 = −0,5 ≤ 0. NON(1) = 0."
+        ],
+        [
+          "1",
+          "Non : c'est la réponse pour x = 0."
+        ],
+        [
+          "-0.5",
+          "Non : −0,5 est la somme ; la sortie vaut 0 ou 1."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le neurone.",
+    "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nw1 = 1\nw2 = 1\nb = -1.5\nsorties = []\nfor x1, x2 in entrees:\n    somme = w1 * x1 + w2 * x2 + ___\n    if somme ___ 0:\n        sortie = 1\n    else:\n        sortie = 0\n    sorties.___(sortie)\nprint(sorties)",
+    "trous": [
+      {
+        "ok": [
+          "b"
+        ],
+        "indice": "Premier trou : ce qu'on ajoute à la somme pondérée."
+      },
+      {
+        "ok": [
+          ">"
+        ],
+        "indice": "Deuxième trou : le neurone s'active si la somme est plus grande que 0."
+      },
+      {
+        "ok": [
+          "append"
+        ],
+        "indice": "Troisième trou : la méthode qui ajoute à la fin d'une liste."
+      }
+    ],
+    "bravo": "C'est juste : [0, 0, 0, 1], la porte ET."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante dès la première réponse. Répare-le.",
+      "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nw1 = 1\nw2 = 1\nb = -1.5\nfor x1, x2 in entrees:\n    somme = w1 * x1 + w2 * x2 + b\n    if somme > 0:\n        sortie = 1\n    else:\n        sortie = 0\n    sorties.append(sortie)\nprint(sorties)",
+      "exercice": {
+        "entrees": {
+          "entrees": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "w1": 1,
+          "w2": 1,
+          "b": -1.5
+        },
+        "attendus": {
+          "sorties": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "entrees": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "w1": 1,
+              "w2": 1,
+              "b": -1.5
+            },
+            "attendus": {
+              "sorties": [
+                1,
+                0
+              ]
+            }
+          }
+        ],
+        "affiche": [
+          "sorties"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : une liste doit exister avant qu'on y ajoute quelque chose."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais il ne garde qu'une seule réponse. Trouve pourquoi.",
+      "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nw1 = 1\nw2 = 1\nb = -1.5\nsorties = []\nfor x1, x2 in entrees:\n    somme = w1 * x1 + w2 * x2 + b\n    if somme > 0:\n        sortie = 1\n    else:\n        sortie = 0\nsorties.append(sortie)\nprint(sorties)",
+      "exercice": {
+        "entrees": {
+          "entrees": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "w1": 1,
+          "w2": 1,
+          "b": -1.5
+        },
+        "attendus": {
+          "sorties": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "entrees": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "w1": 1,
+              "w2": 1,
+              "b": -1.5
+            },
+            "attendus": {
+              "sorties": [
+                1,
+                0
+              ]
+            }
+          }
+        ],
+        "affiche": [
+          "sorties"
+        ],
+        "erreurs": [
+          {
+            "nom": "sorties",
+            "valeur": [
+              1
+            ],
+            "message": "sorties ne contient qu'une réponse : l'ajout est fait une seule fois, après la boucle. Décale sorties.append(sortie) pour qu'il soit dans la boucle."
+          }
+        ],
+        "bravo": "Réparé : le décalage dit à Python ce qui se répète. Ici, l'ajout doit se faire à chaque tour."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Écris le neurone NON, qui n'a qu'une entrée x. Pars de entrees = [0, 1], w = -1 et b = 0.5. Pour chaque x, calcule somme = w * x + b, puis la sortie (1 si somme > 0, sinon 0), et range les sorties dans la liste sorties. Affiche-la.",
+    "indices": [
+      "La boucle : for x in entrees:",
+      "Le seuil : if somme > 0:",
+      "Tu dois obtenir [1, 0] : NON inverse son entrée."
+    ],
+    "exercice": {
+      "entrees": {
+        "entrees": [
+          0,
+          1
+        ],
+        "w": -1,
+        "b": 0.5
+      },
+      "attendus": {
+        "sorties": [
+          1,
+          0
+        ]
+      },
+      "autres": [
+        {
+          "entrees": {
+            "entrees": [
+              1,
+              1,
+              0
+            ],
+            "w": -1,
+            "b": 0.5
+          },
+          "attendus": {
+            "sorties": [
+              0,
+              0,
+              1
+            ]
+          }
+        }
+      ],
+      "affiche": [
+        "sorties"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : un seul neurone, et la porte NON est faite."
+    }
+  }
+}

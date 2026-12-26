@@ -1,0 +1,509 @@
+{
+  "id": 506,
+  "module": "Réseaux de neurones",
+  "etape": 2,
+  "numero": 1,
+  "titre": "Comment mesurer l'erreur ?",
+  "intro": "Pour apprendre, un réseau doit savoir à quel point il se trompe. Ce nombre s'appelle la perte (ou le coût). En régression, on prend souvent l'erreur quadratique (MSE). En classification, la log loss punit très fort une réponse fausse donnée avec assurance.",
+  "deja": "Le perceptron, qui compte seulement ses fautes.",
+  "nouveau": "La MSE, la log loss (entropie croisée binaire), et l'entropie croisée à plusieurs classes avec softmax.",
+  "objectif": "Compare les deux courbes : quand le neurone répond 0,01 alors que la bonne réponse est 1, la MSE reste sous 1, mais la log loss monte à 4,6.",
+  "code": "from math import log\n\nvrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** 2\n    erreur_log = -(vrai * log(p) + (1 - vrai) * log(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.append(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
+  "dessin": {
+    "suivre": [
+      "erreur_mse",
+      "erreur_log"
+    ]
+  },
+  "curseurs": [
+    {
+      "nom": "vrai",
+      "avant": "vrai = ",
+      "min": 0,
+      "max": 1,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 3,
+      "aide": "La bonne réponse : 0 ou 1"
+    }
+  ],
+  "notes_curseur": {
+    "vrai": [
+      [
+        0,
+        "vrai = 0 : la perte est faible quand p est petit, et explose quand le neurone dit 0,99 avec assurance."
+      ],
+      [
+        1,
+        "vrai = 1 : la perte est faible quand p est proche de 1, et explose quand p tombe à 0,01."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe le logarithme.",
+      "morceaux": [
+        [
+          "log",
+          "le logarithme naturel : log(1) = 0, et log(p) devient très négatif quand p approche 0"
+        ]
+      ],
+      "sans": "log n'existe pas, et la ligne 9 plante."
+    },
+    "3": {
+      "fr": "La bonne réponse.",
+      "morceaux": [
+        [
+          "1",
+          "en classification binaire : 1 ou 0"
+        ]
+      ],
+      "sans": "on ne peut pas mesurer d'erreur."
+    },
+    "4": {
+      "fr": "Sept réponses possibles du neurone, de très sûr à très faux.",
+      "morceaux": [
+        [
+          "0.99",
+          "le neurone est presque sûr que c'est 1"
+        ],
+        [
+          "0.01",
+          "le neurone est presque sûr que c'est 0"
+        ]
+      ],
+      "sans": "la boucle n'a rien à parcourir."
+    },
+    "5": {
+      "fr": "Une liste pour les erreurs quadratiques.",
+      "morceaux": [
+        [
+          "[]",
+          "vide au départ"
+        ]
+      ],
+      "sans": "append plante."
+    },
+    "6": {
+      "fr": "Une liste pour les log loss.",
+      "morceaux": [
+        [
+          "[]",
+          "vide au départ"
+        ]
+      ],
+      "sans": "append plante."
+    },
+    "7": {
+      "fr": "Prend chaque réponse possible.",
+      "morceaux": [
+        [
+          "p",
+          "la probabilité donnée par le neurone"
+        ]
+      ],
+      "sans": "rien n'est calculé."
+    },
+    "8": {
+      "fr": "L'erreur quadratique : l'écart, au carré.",
+      "morceaux": [
+        [
+          "** 2",
+          "au carré : toujours positif, et les gros écarts comptent plus"
+        ]
+      ],
+      "sans": "pas de MSE."
+    },
+    "9": {
+      "fr": "La log loss.",
+      "morceaux": [
+        [
+          "vrai * log(p)",
+          "compte seulement si vrai vaut 1"
+        ],
+        [
+          "(1 - vrai) * log(1 - p)",
+          "compte seulement si vrai vaut 0"
+        ],
+        [
+          "-",
+          "le log d'un nombre entre 0 et 1 est négatif : on retourne le signe pour avoir une perte positive"
+        ]
+      ],
+      "sans": "pas de log loss."
+    },
+    "10": {
+      "fr": "Range l'erreur quadratique.",
+      "morceaux": [
+        [
+          "append",
+          "ajoute à la fin"
+        ]
+      ],
+      "sans": "elle est perdue."
+    },
+    "11": {
+      "fr": "Range la log loss.",
+      "morceaux": [
+        [
+          "append",
+          "ajoute à la fin"
+        ]
+      ],
+      "sans": "elle est perdue."
+    },
+    "12": {
+      "fr": "Affiche les MSE.",
+      "morceaux": [
+        [
+          "0.98",
+          "le pire cas, p = 0,01 : moins de 1"
+        ]
+      ],
+      "sans": "tu ne les vois pas."
+    },
+    "13": {
+      "fr": "Affiche les log loss.",
+      "morceaux": [
+        [
+          "4.6",
+          "le pire cas : presque 5 fois plus que la MSE"
+        ]
+      ],
+      "sans": "tu ne les vois pas."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "vrai = 1 et le neurone répond p = 0.5.",
+      "ligne": "erreur_log = -(vrai * log(p) + (1 - vrai) * log(1 - p))",
+      "question": "Que reste-t-il du calcul ?",
+      "choix": [
+        [
+          "-log(0.5), soit environ 0,69",
+          "Oui : (1 − vrai) vaut 0, le deuxième morceau disparaît. Il reste −log(p)."
+        ],
+        [
+          "-log(1 - 0.5)",
+          "Non : ce morceau compte seulement quand vrai vaut 0."
+        ],
+        [
+          "0",
+          "Non : 0,5 n'est pas une réponse juste, il reste une perte."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La bonne réponse est 1, et le neurone dit 0,01 avec assurance.",
+      "ligne": "erreur_log = -(vrai * log(p) + ...)",
+      "question": "Pourquoi préfère-t-on la log loss à la MSE en classification ?",
+      "choix": [
+        [
+          "Elle punit beaucoup plus une erreur faite avec assurance",
+          "Oui : 4,6 contre 0,98. Le gradient reste fort, et le réseau corrige vite ses grosses erreurs."
+        ],
+        [
+          "Elle est plus simple à calculer",
+          "Non : la MSE est plus simple."
+        ],
+        [
+          "Elle donne toujours de plus petits nombres",
+          "Non : c'est l'inverse quand la réponse est très fausse."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le neurone répond p = 1.0 exactement, et vrai = 0.",
+      "ligne": "log(1 - p)",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Python plante : log(0) n'existe pas",
+          "Oui : c'est pour ça que les bibliothèques bornent p, par exemple entre 1e-7 et 1 − 1e-7."
+        ],
+        [
+          "La perte vaut 0",
+          "Non : la réponse est complètement fausse."
+        ],
+        [
+          "La perte vaut 1",
+          "Non : il n'y a pas de maximum, la perte part à l'infini."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Trois classes. Le réseau donne les probabilités [0.7, 0.2, 0.1], et la bonne classe est la 0.",
+      "ligne": "perte = -log(probas[classe])",
+      "question": "Que vaut la perte ?",
+      "choix": [
+        [
+          "-log(0.7), soit environ 0,36",
+          "Oui : l'entropie croisée regarde seulement la probabilité donnée à la bonne classe."
+        ],
+        [
+          "-log(0.7) - log(0.2) - log(0.1)",
+          "Non : seule la bonne classe compte."
+        ],
+        [
+          "1 - 0.7",
+          "Non : ça, c'est un écart, pas une entropie croisée."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le calcul des deux pertes.",
+    "code": "from math import log\n\nvrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** ___\n    erreur_log = -(vrai * log(p) + (1 - vrai) * ___(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.___(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
+    "trous": [
+      {
+        "ok": [
+          "2"
+        ],
+        "indice": "Premier trou : l'écart est mis au carré."
+      },
+      {
+        "ok": [
+          "log"
+        ],
+        "indice": "Deuxième trou : la même fonction que pour vrai = 1."
+      },
+      {
+        "ok": [
+          "append"
+        ],
+        "indice": "Troisième trou : ajouter à la fin de la liste."
+      }
+    ],
+    "bravo": "C'est juste : la log loss monte jusqu'à 4,6, la MSE reste sous 1."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante dès le premier tour. Répare-le.",
+      "code": "vrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** 2\n    erreur_log = -(vrai * log(p) + (1 - vrai) * log(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.append(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
+      "exercice": {
+        "entrees": {
+          "vrai": 1,
+          "probas": [
+            0.99,
+            0.9,
+            0.7,
+            0.5,
+            0.3,
+            0.1,
+            0.01
+          ]
+        },
+        "attendus": {
+          "liste_mse": [
+            0.00010000000000000018,
+            0.009999999999999995,
+            0.09000000000000002,
+            0.25,
+            0.48999999999999994,
+            0.81,
+            0.9801
+          ],
+          "liste_log": [
+            0.01005033585350145,
+            0.10536051565782628,
+            0.35667494393873245,
+            0.6931471805599453,
+            1.2039728043259361,
+            2.3025850929940455,
+            4.605170185988091
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "vrai": 0,
+              "probas": [
+                0.99,
+                0.9,
+                0.7,
+                0.5,
+                0.3,
+                0.1,
+                0.01
+              ]
+            },
+            "attendus": {
+              "liste_mse": [
+                0.9801,
+                0.81,
+                0.48999999999999994,
+                0.25,
+                0.09,
+                0.010000000000000002,
+                0.0001
+              ],
+              "liste_log": [
+                4.605170185988091,
+                2.302585092994046,
+                1.203972804325936,
+                0.6931471805599453,
+                0.35667494393873245,
+                0.10536051565782628,
+                0.01005033585350145
+              ]
+            }
+          }
+        ],
+        "affiche": [
+          "liste_log"
+        ],
+        "erreurs": [],
+        "bravo": "Réparé : log vient du module math, il faut l'importer."
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais ses pertes sont négatives. Trouve pourquoi.",
+      "code": "from math import log\n\nvrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** 2\n    erreur_log = (vrai * log(p) + (1 - vrai) * log(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.append(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
+      "exercice": {
+        "entrees": {
+          "vrai": 1,
+          "probas": [
+            0.99,
+            0.9,
+            0.7,
+            0.5,
+            0.3,
+            0.1,
+            0.01
+          ]
+        },
+        "attendus": {
+          "liste_mse": [
+            0.00010000000000000018,
+            0.009999999999999995,
+            0.09000000000000002,
+            0.25,
+            0.48999999999999994,
+            0.81,
+            0.9801
+          ],
+          "liste_log": [
+            0.01005033585350145,
+            0.10536051565782628,
+            0.35667494393873245,
+            0.6931471805599453,
+            1.2039728043259361,
+            2.3025850929940455,
+            4.605170185988091
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "vrai": 0,
+              "probas": [
+                0.99,
+                0.9,
+                0.7,
+                0.5,
+                0.3,
+                0.1,
+                0.01
+              ]
+            },
+            "attendus": {
+              "liste_mse": [
+                0.9801,
+                0.81,
+                0.48999999999999994,
+                0.25,
+                0.09,
+                0.010000000000000002,
+                0.0001
+              ],
+              "liste_log": [
+                4.605170185988091,
+                2.302585092994046,
+                1.203972804325936,
+                0.6931471805599453,
+                0.35667494393873245,
+                0.10536051565782628,
+                0.01005033585350145
+              ]
+            }
+          }
+        ],
+        "affiche": [
+          "liste_log"
+        ],
+        "erreurs": [
+          {
+            "nom": "liste_log",
+            "valeur": [
+              -0.01005033585350145,
+              -0.10536051565782628,
+              -0.35667494393873245,
+              -0.6931471805599453,
+              -1.2039728043259361,
+              -2.3025850929940455,
+              -4.605170185988091
+            ],
+            "message": "liste_log ne contient que des nombres négatifs : le log d'une probabilité est toujours négatif. Il manque le signe moins devant la parenthèse."
+          }
+        ],
+        "bravo": "Réparé : une perte doit être positive, et plus grande quand on se trompe plus."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Trois classes. Le réseau donne les scores = [2.0, 1.0, 0.1], et la bonne classe est classe = 0. Transforme les scores en probabilités avec softmax : chaque exp(score) divisé par la somme des exp(score). Range-les dans la liste probas. Puis calcule l'entropie croisée : perte = -log(probas[classe]).",
+    "indices": [
+      "from math import exp, log",
+      "Une boucle pour la somme des exp(s), puis une autre pour remplir probas.",
+      "Les probabilités doivent faire 1 au total."
+    ],
+    "exercice": {
+      "entrees": {
+        "scores": [
+          2.0,
+          1.0,
+          0.1
+        ],
+        "classe": 0
+      },
+      "attendus": {
+        "probas": [
+          0.6590011388859679,
+          0.2424329707047139,
+          0.09856589040931818
+        ],
+        "perte": 0.4170300162778335
+      },
+      "autres": [
+        {
+          "entrees": {
+            "scores": [
+              0.5,
+              2.5,
+              1.0
+            ],
+            "classe": 2
+          },
+          "attendus": {
+            "probas": [
+              0.09962364806231834,
+              0.7361247243125939,
+              0.16425162762508783
+            ],
+            "perte": 1.8063557122291465
+          }
+        }
+      ],
+      "affiche": [
+        "probas",
+        "perte"
+      ],
+      "erreurs": [],
+      "bravo": "C'est juste : la bonne classe reçoit 0.66, et la perte vaut 0.42. C'est exactement ce que fait Keras avec softmax et categorical_crossentropy."
+    }
+  }
+}

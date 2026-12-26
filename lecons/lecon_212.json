@@ -2,7 +2,7 @@
   "id": 212,
   "module": "Machine learning",
   "etape": 1,
-  "numero": 3,
+  "numero": 4,
   "titre": "La livraison sera-t-elle en retard ?",
   "intro": "La régression logistique ne prédit pas un nombre : elle répond oui ou non, avec une probabilité.",
   "deja": "Séparer les données, puis fit, predict et une mesure.",

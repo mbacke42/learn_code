@@ -1,0 +1,399 @@
+{
+  "id": 219,
+  "module": "Machine learning",
+  "etape": 1,
+  "numero": 3,
+  "titre": "Mes prévisions de durée sont-elles bonnes ?",
+  "intro": "Le MAE dit de combien le modèle se trompe en moyenne. Mais une seule grosse erreur, comme un camion bloqué trois heures, peut compter plus que dix petites. Le RMSE la remarque, et le R² dit si le modèle fait mieux que de répondre toujours la moyenne.",
+  "deja": "Entraîner une régression linéaire et mesurer son erreur avec le MAE.",
+  "nouveau": "Le RMSE, le R², et lire les erreurs une par une.",
+  "objectif": "Bouge le curseur : une seule livraison bloquée fait grimper le RMSE bien plus vite que le MAE, et le R² baisse.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\ndf.loc[22, \"duree\"] = 240\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nmae = mean_absolute_error(y_test, y_pred)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(mae, rmse, r2)",
+  "curseurs": [
+    {
+      "nom": "duree",
+      "avant": "\"duree\"] = ",
+      "min": 240,
+      "max": 600,
+      "pas": 30,
+      "decimales": 0,
+      "ligne": 7,
+      "aide": "Durée de la livraison n° 22, qui est dans le test"
+    }
+  ],
+  "notes_curseur": {
+    "duree": [
+      [
+        270,
+        "Durée réelle : 240 min. MAE 13, RMSE 18, R² 0,97 : le modèle explique presque toutes les durées."
+      ],
+      [
+        480,
+        "Un bouchon : à 450 min, le MAE passe à 31, mais le RMSE à 66. Les erreurs au carré grossissent vite."
+      ],
+      [
+        600,
+        "À 600 min, le RMSE vaut 109, deux fois et demie le MAE, et le R² tombe à 0,51. Une seule ligne suffit."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "morceaux": [
+        [
+          "as pd",
+          "un nom plus court"
+        ]
+      ],
+      "sans": "pd n'existe pas, et la lecture du fichier plante."
+    },
+    "2": {
+      "fr": "Charge l'outil qui sépare les données.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "lignes pour apprendre, lignes pour tester"
+        ]
+      ],
+      "sans": "Python ne connaît pas train_test_split."
+    },
+    "3": {
+      "fr": "Charge la régression linéaire.",
+      "morceaux": [
+        [
+          "LinearRegression",
+          "trace la droite qui colle le mieux aux points"
+        ]
+      ],
+      "sans": "le modèle n'existe pas."
+    },
+    "4": {
+      "fr": "Charge les trois mesures d'erreur.",
+      "morceaux": [
+        [
+          "mean_squared_error",
+          "la moyenne des erreurs au carré"
+        ],
+        [
+          "r2_score",
+          "compare le modèle à la moyenne"
+        ]
+      ],
+      "sans": "Python ne connaît pas ces mesures."
+    },
+    "6": {
+      "fr": "Lit les 40 livraisons.",
+      "morceaux": [
+        [
+          "duree",
+          "la durée en minutes : c'est ce qu'on prédit"
+        ]
+      ],
+      "sans": "il n'y a aucune donnée."
+    },
+    "7": {
+      "fr": "Fixe la durée de la livraison n° 22.",
+      "morceaux": [
+        [
+          "240",
+          "sa vraie durée ; avec le curseur, imagine qu'elle reste bloquée"
+        ],
+        [
+          "df.loc[22, …]",
+          "la ligne 22, la colonne duree"
+        ]
+      ],
+      "sans": "la livraison garde sa vraie durée : tout se passe comme à 240."
+    },
+    "8": {
+      "fr": "Garde la colonne qui sert à prédire.",
+      "morceaux": [
+        [
+          "X",
+          "la distance en km"
+        ]
+      ],
+      "sans": "X n'existe pas, et la séparation plante."
+    },
+    "9": {
+      "fr": "Garde la réponse à prédire.",
+      "morceaux": [
+        [
+          "y",
+          "la durée en minutes"
+        ]
+      ],
+      "sans": "y n'existe pas, et la séparation plante."
+    },
+    "10": {
+      "fr": "Garde 12 livraisons pour le test.",
+      "morceaux": [
+        [
+          "random_state=0",
+          "toujours les mêmes ; la n° 22 en fait partie"
+        ]
+      ],
+      "sans": "il n'y a pas de test, et la suite plante."
+    },
+    "11": {
+      "fr": "Crée une droite vide.",
+      "morceaux": [
+        [
+          "model",
+          "le modèle à évaluer"
+        ]
+      ],
+      "sans": "fit plante."
+    },
+    "12": {
+      "fr": "Trace la droite avec les 28 livraisons d'entraînement.",
+      "morceaux": [
+        [
+          "fit",
+          "trouve la pente et le départ"
+        ]
+      ],
+      "sans": "le modèle reste vide, et predict plante."
+    },
+    "13": {
+      "fr": "Prévoit la durée des 12 livraisons du test.",
+      "morceaux": [
+        [
+          "y_pred",
+          "les carrés roses du dessin"
+        ]
+      ],
+      "sans": "il n'y a rien à mesurer."
+    },
+    "14": {
+      "fr": "Erreur moyenne, en minutes.",
+      "morceaux": [
+        [
+          "mean_absolute_error",
+          "chaque erreur compte pour sa taille"
+        ]
+      ],
+      "sans": "mae n'existe pas, et print plante."
+    },
+    "15": {
+      "fr": "Erreur quadratique moyenne, remise en minutes.",
+      "morceaux": [
+        [
+          "mean_squared_error",
+          "met chaque erreur au carré : 10 compte pour 100, 100 compte pour 10 000"
+        ],
+        [
+          "** 0.5",
+          "la racine carrée, pour revenir en minutes"
+        ]
+      ],
+      "sans": "rmse n'existe pas, et print plante."
+    },
+    "16": {
+      "fr": "Part des écarts expliquée par le modèle.",
+      "morceaux": [
+        [
+          "r2_score",
+          "1 = parfait ; 0 = pas mieux que répondre toujours la moyenne ; négatif = pire"
+        ],
+        [
+          "y_test, y_pred",
+          "d'abord le vrai, puis le prévu : l'ordre compte"
+        ]
+      ],
+      "sans": "r2 n'existe pas, et print plante."
+    },
+    "17": {
+      "fr": "Affiche les trois mesures.",
+      "morceaux": [
+        [
+          "mae et rmse",
+          "en minutes"
+        ],
+        [
+          "r2",
+          "sans unité"
+        ]
+      ],
+      "sans": "les calculs sont faits, mais tu ne vois rien."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Sur le test : MAE = 13 min.",
+      "ligne": "rmse = mean_squared_error(y_test, y_pred) ** 0.5",
+      "question": "Le RMSE peut-il valoir 10 min ?",
+      "choix": [
+        [
+          "Non, il vaut au moins le MAE",
+          "Oui : les erreurs au carré donnent plus de poids aux grosses. Le RMSE est égal au MAE seulement si toutes les erreurs ont la même taille."
+        ],
+        [
+          "Oui, s'il y a beaucoup de petites erreurs",
+          "Non : il ne descend jamais sous le MAE."
+        ],
+        [
+          "Ça dépend du test_size",
+          "Non : c'est vrai sur n'importe quel test."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Une livraison du test passe de 240 à 600 minutes.",
+      "ligne": "df.loc[22, \"duree\"] = 600",
+      "question": "Quelle mesure grimpe le plus ?",
+      "choix": [
+        [
+          "Le RMSE",
+          "Oui : de 18 à 109, alors que le MAE passe de 13 à 43. Le RMSE sert quand une grosse erreur coûte cher."
+        ],
+        [
+          "Le MAE",
+          "Non : il grimpe aussi, mais moins vite."
+        ],
+        [
+          "Les deux pareil",
+          "Non : l'erreur au carré grossit bien plus vite que l'erreur."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Un modèle a un R² de 0 sur le test.",
+      "ligne": "r2 = r2_score(y_test, y_pred)",
+      "question": "Qu'est-ce que ça veut dire ?",
+      "choix": [
+        [
+          "Il ne fait pas mieux que répondre toujours la durée moyenne",
+          "Oui : le R² compare ses erreurs à celles de cette réponse simple."
+        ],
+        [
+          "Il ne se trompe jamais",
+          "Non : ce serait un R² de 1."
+        ],
+        [
+          "Il se trompe de 0 minute en moyenne",
+          "Non : le R² n'est pas en minutes."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le chef demande : « De combien de minutes se trompe le modèle ? »",
+      "ligne": "print(mae, rmse, r2)",
+      "question": "Quelle valeur lui donner ?",
+      "choix": [
+        [
+          "Le MAE",
+          "Oui : 13 minutes en moyenne, c'est le plus facile à comprendre. Le RMSE sert à repérer les grosses erreurs."
+        ],
+        [
+          "Le R²",
+          "Non : il n'est pas en minutes."
+        ],
+        [
+          "La somme des erreurs",
+          "Non : elle grossit avec le nombre de livraisons, et les erreurs + et − s'annulent."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le RMSE et le R².",
+    "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nmae = mean_absolute_error(y_test, y_pred)\nrmse = ___(y_test, y_pred) ** ___\nr2 = ___(y_test, y_pred)\nprint(mae, rmse, r2)",
+    "trous": [
+      {
+        "ok": [
+          "mean_squared_error"
+        ],
+        "indice": "Premier trou : la moyenne des erreurs au carré."
+      },
+      {
+        "ok": [
+          "0.5",
+          ".5"
+        ],
+        "indice": "Deuxième trou : la puissance qui fait une racine carrée."
+      },
+      {
+        "ok": [
+          "r2_score"
+        ],
+        "indice": "Troisième trou : la mesure qui compare le modèle à la moyenne."
+      }
+    ],
+    "bravo": "C'est juste : MAE 13 min, RMSE 18 min, R² 0,97."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante à la ligne du R². Répare-le.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
+        "resultats": [
+          "rmse",
+          "r2"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : chaque mesure doit être chargée à la ligne 4 avant de servir.",
+        "aides": {
+          "rmse": "Le RMSE est la racine carrée de mean_squared_error : ** 0.5, avec un point.",
+          "r2": "r2_score compare y_test et y_pred, dans cet ordre."
+        },
+        "affiche": [
+          "rmse",
+          "r2"
+        ]
+      }
+    },
+    {
+      "consigne": "Celui-ci ne plante pas, mais rmse ne ressemble pas à un nombre. Trouve pourquoi.",
+      "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0,5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
+      "exercice": {
+        "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
+        "resultats": [
+          "rmse",
+          "r2"
+        ],
+        "split": "test_size=0.3 et random_state=0",
+        "bravo": "Réparé : en Python, les décimales s'écrivent avec un point. Avec une virgule, ** 0,5 fabrique deux valeurs : le nombre puissance 0, puis 5.",
+        "aides": {
+          "rmse": "Le RMSE est la racine carrée de mean_squared_error : ** 0.5, avec un point.",
+          "r2": "r2_score compare y_test et y_pred, dans cet ordre."
+        },
+        "affiche": [
+          "rmse",
+          "r2"
+        ]
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Avec donnees/livraisons.csv, prédis le carburant (colonne carburant) à partir de la distance, avec une régression linéaire. Sépare avec test_size=0.3 et random_state=0. Range le RMSE dans rmse et le R² dans r2, puis affiche-les.",
+    "indices": [
+      "y = df[\"carburant\"]",
+      "rmse = mean_squared_error(y_test, y_pred) ** 0.5",
+      "r2 = r2_score(y_test, y_pred)"
+    ],
+    "exercice": {
+      "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"carburant\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
+      "resultats": [
+        "rmse",
+        "r2"
+      ],
+      "split": "test_size=0.3 et random_state=0",
+      "bravo": "C'est juste. Le carburant suit la distance de près : le R² est élevé.",
+      "aides": {
+        "rmse": "Le RMSE est la racine carrée de mean_squared_error : ** 0.5, avec un point.",
+        "r2": "r2_score compare y_test et y_pred, dans cet ordre."
+      },
+      "affiche": [
+        "rmse",
+        "r2"
+      ]
+    }
+  }
+}

@@ -2,12 +2,12 @@
   "id": 215,
   "module": "Machine learning",
   "etape": 1,
-  "numero": 6,
+  "numero": 7,
   "titre": "Mon modèle est-il vraiment bon ?",
   "intro": "Un seul score cache beaucoup de choses. Ici, tu regardes quelles erreurs fait le modèle.",
   "deja": "Entraîner un modèle de classement et lire sa part de bonnes réponses.",
-  "nouveau": "La matrice de confusion, la précision, le rappel, le seuil et la validation croisée.",
-  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix, precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba > 0.5).astype(int)\nmatrice = confusion_matrix(y_test, y_pred)\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nscores = cross_val_score(model, X, y, cv=5)\nprint(precision, rappel, scores.mean())",
+  "nouveau": "La matrice de confusion, la précision, le rappel et le seuil.",
+  "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix, precision_score, recall_score\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba > 0.5).astype(int)\nmatrice = confusion_matrix(y_test, y_pred)\nprecision = precision_score(y_test, y_pred)\nrappel = recall_score(y_test, y_pred)\nprint(precision, rappel)",
   "curseurs": [
     {
       "nom": "seuil",
@@ -32,14 +32,14 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge la séparation et la validation croisée.",
+      "fr": "Charge l'outil qui sépare les données.",
       "morceaux": [
         [
-          "cross_val_score",
-          "teste le modèle plusieurs fois, sur des parts différentes"
+          "train_test_split",
+          "coupe le tableau en lignes pour apprendre et lignes pour tester"
         ]
       ],
-      "sans": "Python ne connaît pas ces outils."
+      "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
       "fr": "Charge la régression logistique.",
@@ -200,25 +200,15 @@
       "sans": "rappel n'existe pas, et print plante."
     },
     "17": {
-      "fr": "Refait l'entraînement et le test 5 fois.",
+      "fr": "Affiche la précision et le rappel.",
       "morceaux": [
         [
-          "cv=5",
-          "les données sont coupées en 5 parts, chacune sert de test à son tour"
+          "print(a, b)",
+          "deux valeurs sur la même ligne"
         ],
         [
-          "scores",
-          "5 scores : s'ils sont proches, le modèle est stable"
-        ]
-      ],
-      "sans": "scores n'existe pas, et print plante."
-    },
-    "18": {
-      "fr": "Affiche la précision, le rappel et le score moyen.",
-      "morceaux": [
-        [
-          "scores.mean()",
-          "la moyenne des 5 scores"
+          "le curseur",
+          "bouge le seuil : l'une monte quand l'autre baisse"
         ]
       ],
       "sans": "les calculs sont faits, mais tu ne vois rien."

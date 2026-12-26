@@ -1,0 +1,654 @@
+{
+  "id": 518,
+  "module": "Réseaux de neurones",
+  "etape": 4,
+  "numero": 1,
+  "titre": "Quel optimiseur choisir ?",
+  "intro": "L'optimiseur décide comment chaque poids bouge après le calcul du gradient. SGD fait un pas dans le sens de la pente (leçon 507). Le momentum garde une partie du pas précédent, comme une bille qui prend de l'élan. RMSprop et Adam adaptent la taille du pas à chaque poids. Adam combine les deux idées : c'est le choix par défaut le plus courant.",
+  "deja": "La descente de gradient (507) et le réseau Keras de l'étape 3.",
+  "nouveau": "SGD, momentum, RMSprop et Adam, comparés sur le même réseau et le même tirage.",
+  "objectif": "Le dessin superpose les 4 courbes de perte. Après 30 epochs, SGD seul reste vers 0.54, quand le momentum descend vers 0.41.",
+  "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\noptimiseurs = {\n    \"SGD\": keras.optimizers.SGD(learning_rate=0.01),\n    \"SGD + momentum\": keras.optimizers.SGD(learning_rate=0.01, momentum=0.9),\n    \"RMSprop\": keras.optimizers.RMSprop(learning_rate=0.001),\n    \"Adam\": keras.optimizers.Adam(learning_rate=0.001),\n}\npertes = {}\nfor nom, opt in optimiseurs.items():\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=opt)\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[nom] = perte\nprint(pertes)",
+  "dessin": {
+    "suivre": [
+      "perte"
+    ],
+    "boucle": 20
+  },
+  "curseurs": [
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 5,
+      "max": 80,
+      "pas": 5,
+      "decimales": 0,
+      "ligne": 28,
+      "aide": "Le nombre d'epochs pour chaque optimiseur"
+    }
+  ],
+  "notes_curseur": {
+    "epochs": [
+      [
+        15,
+        "Peu d'epochs : l'écart de vitesse est le plus visible. SGD a à peine commencé."
+      ],
+      [
+        80,
+        "Beaucoup d'epochs : SGD finit par descendre aussi, mais il lui faut bien plus de temps."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "3": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "4": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon 513"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "6": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "768 patientes"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "7": {
+      "fr": "Les 8 mesures.",
+      "morceaux": [
+        [
+          "X",
+          "en tableau NumPy"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "8": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "9": {
+      "fr": "Garde un quart pour le test.",
+      "morceaux": [
+        [
+          "stratify=y",
+          "mêmes proportions"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "10": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris une seule fois"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "11": {
+      "fr": "Apprend sur l'entraînement et transforme.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "12": {
+      "fr": "Transforme le test.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "test brut."
+    },
+    "13": {
+      "fr": "Les quatre optimiseurs à comparer, chacun avec son nom.",
+      "morceaux": [
+        [
+          "{",
+          "un dictionnaire : nom, puis optimiseur"
+        ]
+      ],
+      "sans": "rien à comparer."
+    },
+    "14": {
+      "fr": "La descente de gradient simple.",
+      "morceaux": [
+        [
+          "learning_rate=0.01",
+          "la taille du pas"
+        ]
+      ],
+      "sans": "pas de SGD."
+    },
+    "15": {
+      "fr": "SGD avec élan.",
+      "morceaux": [
+        [
+          "momentum=0.9",
+          "garde 90 % du pas précédent"
+        ]
+      ],
+      "sans": "pas de momentum."
+    },
+    "16": {
+      "fr": "RMSprop : un pas adapté à chaque poids.",
+      "morceaux": [
+        [
+          "0.001",
+          "son taux habituel"
+        ]
+      ],
+      "sans": "pas de RMSprop."
+    },
+    "17": {
+      "fr": "Adam : élan et pas adapté.",
+      "morceaux": [
+        [
+          "Adam",
+          "l'optimiseur des leçons précédentes"
+        ]
+      ],
+      "sans": "pas d'Adam."
+    },
+    "18": {
+      "fr": "Ferme le dictionnaire.",
+      "morceaux": [
+        [
+          "}",
+          "fin de la liste des optimiseurs"
+        ]
+      ],
+      "sans": "Python ne sait pas où finit le dictionnaire."
+    },
+    "19": {
+      "fr": "Un dictionnaire pour les résultats.",
+      "morceaux": [
+        [
+          "{}",
+          "une perte par optimiseur"
+        ]
+      ],
+      "sans": "pertes n'existe pas."
+    },
+    "20": {
+      "fr": "Essaie chaque optimiseur.",
+      "morceaux": [
+        [
+          ".items()",
+          "donne le nom et l'optimiseur à chaque tour"
+        ]
+      ],
+      "sans": "un seul essai."
+    },
+    "21": {
+      "fr": "Le même hasard pour chaque essai.",
+      "morceaux": [
+        [
+          "dans la boucle",
+          "tous les réseaux partent du même tirage : la comparaison est juste"
+        ]
+      ],
+      "sans": "chaque réseau partirait d'un tirage différent."
+    },
+    "22": {
+      "fr": "Un réseau neuf à chaque tour.",
+      "morceaux": [
+        [
+          "Sequential",
+          "on ne continue pas le réseau d'avant"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "23": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 mesures par patiente"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "24": {
+      "fr": "12 neurones cachés.",
+      "morceaux": [
+        [
+          "relu",
+          "couche cachée"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "25": {
+      "fr": "8 neurones cachés.",
+      "morceaux": [
+        [
+          "Dense(8",
+          "deuxième couche cachée"
+        ]
+      ],
+      "sans": "une seule couche cachée."
+    },
+    "26": {
+      "fr": "La sortie.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "27": {
+      "fr": "Compile avec l'optimiseur du tour.",
+      "morceaux": [
+        [
+          "optimizer=opt",
+          "l'objet optimiseur, avec ses réglages"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "28": {
+      "fr": "Entraîne 30 epochs.",
+      "morceaux": [
+        [
+          "epochs=30",
+          "assez pour voir les différences de vitesse"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "29": {
+      "fr": "La perte à la dernière epoch.",
+      "morceaux": [
+        [
+          "[-1]",
+          "la dernière valeur"
+        ]
+      ],
+      "sans": "perte n'existe pas."
+    },
+    "30": {
+      "fr": "Range la perte de cet optimiseur.",
+      "morceaux": [
+        [
+          "pertes[nom]",
+          "la clé est le nom"
+        ]
+      ],
+      "sans": "le résultat est perdu."
+    },
+    "31": {
+      "fr": "Affiche les quatre pertes.",
+      "morceaux": [
+        [
+          "0.54",
+          "environ, pour SGD"
+        ],
+        [
+          "0.41",
+          "environ, avec momentum"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Un poids a reçu un pas de −0,2 au tour d'avant. Le gradient demande maintenant un pas de −0,1. momentum = 0.9.",
+      "ligne": "keras.optimizers.SGD(learning_rate=0.01, momentum=0.9)",
+      "question": "Pourquoi le pas est-il plus grand qu'avec SGD seul ?",
+      "choix": [
+        [
+          "Le momentum ajoute 90 % du pas précédent : le poids garde son élan",
+          "Oui : quand la pente reste dans le même sens, les pas s'additionnent et on descend plus vite."
+        ],
+        [
+          "Le taux est plus grand",
+          "Non : c'est le même learning_rate."
+        ],
+        [
+          "Il ne l'est pas",
+          "Non : c'est tout l'intérêt du momentum."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Un poids reçoit toujours de très grands gradients, un autre de très petits.",
+      "ligne": "keras.optimizers.RMSprop(learning_rate=0.001)",
+      "question": "Que fait RMSprop ?",
+      "choix": [
+        [
+          "Il divise chaque pas par la taille habituelle des gradients de ce poids",
+          "Oui : les deux poids avancent à une vitesse comparable. C'est aussi ce que fait Adam."
+        ],
+        [
+          "Il ignore les petits gradients",
+          "Non : il les agrandit plutôt, en relatif."
+        ],
+        [
+          "Il change la perte",
+          "Non : il change seulement la façon de descendre."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On ne sait pas quoi choisir pour un nouveau problème.",
+      "ligne": "optimizer=...",
+      "question": "Quel est le choix de départ le plus courant ?",
+      "choix": [
+        [
+          "Adam, avec learning_rate=0.001",
+          "Oui : il marche bien sans beaucoup de réglages. On essaie ensuite SGD avec momentum si on veut gratter un peu."
+        ],
+        [
+          "SGD sans momentum",
+          "Non : c'est souvent le plus lent, comme ici."
+        ],
+        [
+          "Le plus récent",
+          "Non : le plus récent n'est pas forcément le meilleur."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La graine est fixée dans la boucle, avant chaque réseau.",
+      "ligne": "    keras.utils.set_random_seed(1)",
+      "question": "Pourquoi ?",
+      "choix": [
+        [
+          "Les quatre réseaux partent des mêmes poids : seule la façon de descendre change",
+          "Oui : sinon un optimiseur pourrait gagner seulement grâce à un meilleur tirage de départ."
+        ],
+        [
+          "Pour aller plus vite",
+          "Non : ça ne change pas la vitesse."
+        ],
+        [
+          "Keras l'exige",
+          "Non : c'est pour que la comparaison soit juste."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la comparaison des optimiseurs.",
+    "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\noptimiseurs = {\n    \"SGD\": keras.optimizers.SGD(learning_rate=0.01),\n    \"SGD + momentum\": keras.optimizers.SGD(learning_rate=0.01, ___=0.9),\n    \"RMSprop\": keras.optimizers.RMSprop(learning_rate=0.001),\n    \"Adam\": keras.optimizers.Adam(learning_rate=0.001),\n}\npertes = {}\nfor nom, opt in optimiseurs.___():\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=___)\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[nom] = perte\nprint(pertes)",
+    "trous": [
+      {
+        "ok": [
+          "momentum"
+        ],
+        "indice": "Premier trou : l'élan."
+      },
+      {
+        "ok": [
+          "items"
+        ],
+        "indice": "Deuxième trou : la méthode qui donne la clé et la valeur."
+      },
+      {
+        "ok": [
+          "opt"
+        ],
+        "indice": "Troisième trou : l'optimiseur du tour."
+      }
+    ],
+    "bravo": "C'est juste : quatre réseaux, quatre façons de descendre."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais les quatre courbes se ressemblent beaucoup. Trouve pourquoi.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\noptimiseurs = {\n    \"SGD\": keras.optimizers.SGD(learning_rate=0.01),\n    \"SGD + momentum\": keras.optimizers.SGD(learning_rate=0.01, momentum=0.9),\n    \"RMSprop\": keras.optimizers.RMSprop(learning_rate=0.001),\n    \"Adam\": keras.optimizers.Adam(learning_rate=0.001),\n}\npertes = {}\nfor nom, opt in optimiseurs.items():\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"sgd\")\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[nom] = perte\nprint(pertes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "perte": [
+            0.321,
+            0.561
+          ]
+        },
+        "cles": {
+          "pertes": [
+            "SGD",
+            "SGD + momentum",
+            "RMSprop",
+            "Adam"
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "(?m)^keras\\.utils\\.set_random_seed",
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+          ]
+        ],
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy",
+          "optimiseur": "adam"
+        },
+        "bravo": "Réparé : chaque réseau doit être compilé avec l'optimiseur du tour, opt."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais la comparaison n'est pas juste. Trouve pourquoi.",
+      "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\noptimiseurs = {\n    \"SGD\": keras.optimizers.SGD(learning_rate=0.01),\n    \"SGD + momentum\": keras.optimizers.SGD(learning_rate=0.01, momentum=0.9),\n    \"RMSprop\": keras.optimizers.RMSprop(learning_rate=0.001),\n    \"Adam\": keras.optimizers.Adam(learning_rate=0.001),\n}\npertes = {}\nkeras.utils.set_random_seed(1)\nfor nom, opt in optimiseurs.items():\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=opt)\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[nom] = perte\nprint(pertes)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "perte": [
+            0.321,
+            0.561
+          ]
+        },
+        "cles": {
+          "pertes": [
+            "SGD",
+            "SGD + momentum",
+            "RMSprop",
+            "Adam"
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "\\.fit\\(\\s*X_test",
+            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          ],
+          [
+            "(?m)^keras\\.utils\\.set_random_seed",
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+          ]
+        ],
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              12,
+              "relu"
+            ],
+            [
+              "Dense",
+              8,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy",
+          "optimiseur": "adam"
+        },
+        "bravo": "Réparé : avec la graine dans la boucle, les quatre réseaux partent du même tirage."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Compare deux SGD (learning_rate=0.01) sur le diabète normalisé : momentum=0.5 et momentum=0.9. Pour chaque valeur, fixe la graine avec keras.utils.set_random_seed(1), construis le réseau Dense(12, relu), Dense(8, relu), Dense(1, sigmoid), compile avec keras.optimizers.SGD(learning_rate=0.01, momentum=momentum) et entraîne 30 epochs par paquets de 32. Range la dernière perte dans le dictionnaire pertes, sous les clés \"momentum 0.5\" et \"momentum 0.9\", et dans perte pour le dernier réseau.",
+    "indices": [
+      "for momentum in [0.5, 0.9]:",
+      "La clé : \"momentum \" + str(momentum)",
+      "perte = historique.history[\"loss\"][-1]"
+    ],
+    "suivre": [
+      "perte"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "perte": [
+          0.286,
+          0.526
+        ]
+      },
+      "cles": {
+        "pertes": [
+          "momentum 0.5",
+          "momentum 0.9"
+        ]
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "\\.fit\\(\\s*X_test",
+          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+        ],
+        [
+          "(?m)^keras\\.utils\\.set_random_seed",
+          "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+        ]
+      ],
+      "bravo": "C'est juste : environ 0.48 avec 0,5, et 0.41 avec 0,9. Plus d'élan, descente plus rapide.",
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            12,
+            "relu"
+          ],
+          [
+            "Dense",
+            8,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy",
+        "optimiseur": "sgd"
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@ variables après chaque ligne, et décrit chaque ligne en français."""
 import operator
 import ast, base64, re, sys, io, json, difflib, os, traceback, types
 os.environ["MPLBACKEND"] = "Agg"        # les graphiques sont dessinés dans la page, pas dans une fenêtre
+os.environ.setdefault("KERAS_BACKEND", "jax")   # Keras avec JAX : le moteur le plus léger
 
 _ici = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _ici)
@@ -13,6 +14,7 @@ sys.path.remove(_ici)
 
 NOM = "<lecon>"
 MAX = 600
+LEGER = 600               # étapes gardées en entier ; une leçon peut autoriser plus d'étapes (etapes_max)
 
 class Trop(BaseException):
     pass
@@ -63,6 +65,22 @@ def photo(v):
     if lib == "numpy" and nom == "ndarray" and v.ndim == 2:
         return {"t": "tableau", "cols": [str(i) for i in range(min(8, v.shape[1]))], "n": len(v), "m": v.shape[1],
                 "idx": [str(i) for i in range(min(5, len(v)))], "rows": [[case(x) for x in l] for l in v[:5, :8].tolist()]}
+    if lib == "keras" and hasattr(v, "layers") and hasattr(v, "compile"):
+        try:
+            n = int(v.count_params()) if v.built else 0
+        except Exception:
+            n = 0
+        etat = f"{len(v.layers)} couche{'s' if len(v.layers) > 1 else ''}" + (f", {n} poids" if n else "")
+        try:
+            pas = int(v.optimizer.iterations) if getattr(v, "optimizer", None) is not None else 0
+        except Exception:
+            pas = 0
+        etat += ", entraîné" if pas else (", compilé" if getattr(v, "loss", None) is not None else "")
+        return {"t": "modèle", "v": "réseau Keras", "etat": etat}
+    if lib == "keras" and nom == "History":
+        h = getattr(v, "history", {}) or {}
+        n = len(h.get("loss", []))
+        return {"t": "modèle", "v": "historique", "etat": f"{n} epoch{'s' if n > 1 else ''} : " + ", ".join(h)}
     if nom == "Generator" and lib == "numpy":
         return {"t": "modèle", "v": "hasard", "etat": "prêt à tirer des nombres au hasard"}
     if nom == "Explanation":
@@ -80,6 +98,14 @@ def photo(v):
             return {"t": "modèle", "v": nom, "etat": f"une carte de {len(v.embedding_)} points"}
         if nom == "MLPClassifier" and hasattr(v, "coefs_"):
             return {"t": "modèle", "v": nom, "etat": f"entraîné : {sum(c.size for c in v.coefs_) + sum(c.size for c in v.intercepts_)} réglages appris en {v.n_iter_} epochs"}
+        if nom == "ColumnTransformer" and hasattr(v, "transformers_"):
+            try:
+                n = len(v.get_feature_names_out())
+            except Exception:
+                n = None
+            return {"t": "modèle", "v": nom, "etat": "a appris sur ses colonnes" + (f" : il en donne {n}" if n else "")}
+        if nom == "OneHotEncoder" and hasattr(v, "categories_"):
+            return {"t": "modèle", "v": nom, "etat": "a appris les catégories : " + ", ".join(str(c) for c in v.categories_[0][:8])}
         if nom == "StandardScaler" and hasattr(v, "mean_"):
             return {"t": "modèle", "v": nom, "etat": "a appris la moyenne et l'écart de chaque colonne"}
         if hasattr(v, "labels_"):
@@ -437,6 +463,16 @@ def decrire(n):
         return "Calcule quelque chose, mais ne range le résultat nulle part : il est perdu.", morceaux(n.value)
     return "Python exécute cette instruction.", []
 
+def _bibliotheque(nom):
+    """Le module d'où vient un nom oublié dans les imports (scikit-learn surtout), s'il est déjà chargé."""
+    for mod in ("sklearn.metrics", "sklearn.model_selection", "sklearn.linear_model", "sklearn.preprocessing",
+                "sklearn.pipeline", "sklearn.compose", "sklearn.tree", "sklearn.ensemble", "sklearn.cluster", "sklearn.decomposition"):
+        m = sys.modules.get(mod)
+        if m is not None and nom in getattr(m, "__all__", ()):
+            return mod
+    return None
+
+
 def erreur_fr(e, code):
     lig = None
     if isinstance(e, SyntaxError):
@@ -471,13 +507,33 @@ def erreur_fr(e, code):
             p = difflib.get_close_matches(nom, connus - {nom}, 1)
         except Exception:
             p = []
-        t += f"Tu voulais peut-être écrire « {p[0]} » ?" if p else "Il faut le créer avec « = » avant de l'utiliser. Si c'est du texte, mets des guillemets."
+        source = _bibliotheque(nom)
+        if source:
+            t += f"C'est un outil de {source} : charge-le d'abord, avec « from {source} import {nom} » ou en l'ajoutant à la ligne qui importe déjà depuis {source}."
+        else:
+            t += f"Tu voulais peut-être écrire « {p[0]} » ?" if p else "Il faut le créer avec « = » avant de l'utiliser. Si c'est du texte, mets des guillemets."
     elif isinstance(e, ZeroDivisionError):
         t = "Tu divises par zéro, et c'est impossible. Regarde ce que vaut le nombre du bas à ce moment-là."
     elif isinstance(e, IndexError):
         t = "Tu demandes une case qui n'existe pas. Les positions commencent à 0 : une liste de 4 éléments va de 0 à 3."
     elif isinstance(e, KeyError) and "None of" in m and lig and ".fit(" in code.split("\n")[lig - 1]:
         t = "Cette bibliothèque ne sait pas lire un tableau Pandas. Donne-lui seulement les nombres, avec X.values."
+    elif "expected min_ndim=4" in m:
+        t = "Une couche Conv2D attend des images avec un canal : la forme est (hauteur, largeur, canaux), par exemple keras.Input(shape=(8, 8, 1)). Pour des images en gris, ajoute ce canal avec X[..., None]."
+    elif "Data cardinality is ambiguous" in m:
+        t = "Les entrées et les réponses n'ont pas le même nombre de lignes. Si tu as multiplié les images (augmentation), multiplie aussi les réponses de la même façon."
+    elif "Invalid filepath extension for saving" in m:
+        t = "Le nom du fichier doit finir par .keras : par exemple model.save(\"resultats/diabete.keras\")."
+    elif "must end in `.weights.h5`" in m:
+        t = "Pour enregistrer seulement les poids, le nom du fichier doit finir par .weights.h5."
+    elif "must call `compile()`" in m:
+        t = "Le réseau n'est pas compilé. Avant fit, il faut model.compile(loss=..., optimizer=...) : Keras doit savoir quelle perte faire baisser, et comment."
+    elif "same shape" in m and "target" in m and "output" in m:
+        f = re.search(r"target\.shape=\(([^)]*)\), output\.shape=\(([^)]*)\)", m)
+        t = "La sortie du réseau n'a pas la même forme que les réponses" + (f" (réponses : {f.group(1)}, sortie : {f.group(2)})" if f else "") + ". Le dernier Dense doit avoir un neurone par colonne de réponse : 1 pour deux classes ou un nombre, 3 pour 3 classes en one-hot."
+    elif "expected axis -1 of input shape to have value" in m:
+        f = re.search(r"to have value (\d+).*?shape \(([^)]*)\)", m, re.S)
+        t = "Le réseau n'attend pas ce nombre de colonnes en entrée" + (f" : il en attend {f.group(1)}, il reçoit un tableau de forme ({f.group(2)})" if f else "") + ". keras.Input(shape=(n,)) doit avoir autant de valeurs que X a de colonnes."
     elif "could not be broadcast" in m:
         t = "Tu combines deux listes qui n'ont pas la même longueur. Regarde la ligne qui a fabriqué l'une d'elles."
     elif "time data" in m and "match format" in m:
@@ -498,8 +554,13 @@ def erreur_fr(e, code):
         t = "Tu donnes une liste qui n'a pas autant de valeurs que le tableau a de lignes."
     elif "could not convert string to float" in m and not (lig and re.search(r"\.(fit|predict|score)\(", code.split("\n")[lig - 1])):
         t = "Python ne sait pas lire ce texte comme un nombre. S'il y a une virgule, remplace-la d'abord par un point."
+    elif "could not convert string to float" in m and ("OneHotEncoder" in code or "ColumnTransformer" in code):
+        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. Ta préparation existe, mais le modèle ne s'en sert pas : mets-les ensemble, model = Pipeline([(\"prep\", prep), (\"modele\", ...)])."
     elif "could not convert string to float" in m:
-        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. Retire la colonne de texte de X."
+        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. Retire la colonne de texte de X, ou transforme-la en colonnes de 0 et de 1 avec OneHotEncoder."
+    elif "unknown categor" in m:
+        inconnue = re.findall(r"\[([^\]]+)\]", m)
+        t = (f"Le modèle rencontre une catégorie qu'il n'a jamais vue à l'entraînement ({inconnue[0]}). " if inconnue else "Le modèle rencontre une catégorie qu'il n'a jamais vue à l'entraînement. ") + "Ajoute handle_unknown=\"ignore\" dans OneHotEncoder : elle aura alors des 0 dans toutes ses colonnes."
     elif isinstance(e, KeyError) and m.startswith("("):
         t = "Pour choisir plusieurs colonnes, il faut deux paires de crochets : tableau[[\"ville\", \"retard\"]]."
     elif "truth value" in m:
@@ -572,6 +633,10 @@ def executer(code, arbre=None):
             for k in range(n.lineno + 1, n.end_lineno + 1):
                 debut[k] = n.lineno
     longues = set(debut.values())
+    # Depuis Python 3.12, une compréhension tourne dans la même fonction : chaque élément ferait une étape.
+    # On la compte comme une seule ligne, comme avec les versions précédentes.
+    comprehensions = {k for n in ast.walk(arbre) if isinstance(n, (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp))
+                      for k in range(n.lineno, n.end_lineno + 1)}
     noeuds = {}
     for n in ast.walk(arbre):
         if isinstance(n, ast.stmt) and n.lineno not in noeuds:
@@ -582,7 +647,7 @@ def executer(code, arbre=None):
     if spark:
         moteur_spark.preparer()
     j = None
-    if any(b in code for b in ("sklearn", "xgboost", "shap", "kmedoids", "umap")):
+    if any(b in code for b in ("sklearn", "xgboost", "shap", "kmedoids", "umap", "keras")):
         try:
             dessins.installer(code)
             j = dessins.Journal()
@@ -603,6 +668,15 @@ def executer(code, arbre=None):
         if L is None:
             return
         n = noeuds.get(L)
+        if len(r["steps"]) >= LEGER:      # au-delà, on ne garde que les nombres simples : la trace reste légère
+            simples = {k: v for k, v in fr.f_locals.items() if not k.startswith("__")
+                       and (type(v) in (int, float, bool) or (type(v).__module__ == "numpy" and getattr(v, "ndim", 1) == 0))}
+            r["steps"].append({"l": L, "vars": visibles(simples), "calc": None, "boucles": [], "leger": True,
+                               "note": f"Au-delà de {LEGER} étapes, la mémoire ne montre plus que les nombres simples.",
+                               "fn": None if fr.f_code.co_name == "<module>" else fr.f_code.co_name, "out": sortie.getvalue()[-2000:]})
+            if len(r["steps"]) >= MAX:
+                raise Trop()
+            return
         d = dict(fr.f_locals)
         s = {"l": L, "vars": visibles(d), "calc": None, "note": None, "boucles": [],
              "fn": None if fr.f_code.co_name == "<module>" else fr.f_code.co_name}
@@ -697,13 +771,13 @@ def executer(code, arbre=None):
             etats[id(fr)] = {"l": None, "avant": {}, "b": {}, "err": False, "m": fr.f_code.co_name == "<module>"}
         elif ev == "line":
             ici = debut.get(fr.f_lineno, fr.f_lineno)
-            if ici in longues and et["l"] == ici:
+            if (ici in longues or ici in comprehensions) and et["l"] == ici:
                 return suivre
             if not et["err"]:
                 finir(fr, ici)
             et["err"] = False
             et["l"] = ici
-            et["avant"] = {k: (list(v) if isinstance(v, list) else v.copy() if j is None and est(v, "pandas", "DataFrame") and len(v) <= 60 else v) for k, v in fr.f_locals.items()}
+            et["avant"] = {} if len(r["steps"]) >= LEGER else {k: (list(v) if isinstance(v, list) else v.copy() if j is None and est(v, "pandas", "DataFrame") and len(v) <= 60 else v) for k, v in fr.f_locals.items()}
         elif ev == "exception":
             et["err"] = True
         elif ev == "return":
@@ -913,6 +987,8 @@ def corriger_valeurs(code, ex):
     r = propre(r)
     att = ex["attendus"]
     r["objectifs"] = {n: n in esp and pareil(esp[n], v) for n, v in att.items()}
+    bornes = ex.get("bornes", {})
+    r["objectifs"].update({n: n in esp and dans_bornes(esp[n], b) for n, b in bornes.items()})
     for c in ex.get("appels", []):
         f = c["appel"].split("(")[0]
         r["objectifs"][f] = r["objectifs"].get(f, True) and essayer(esp, c["appel"], c["attendu"])[0]
@@ -933,6 +1009,12 @@ def corriger_valeurs(code, ex):
     for f in ex.get("fichiers", []):
         if not any(isinstance(x, ast.Constant) and x.value == f for x in ast.walk(arbre)):
             return rep(False, f"Ton programme doit utiliser {f}, écrit exactement comme ça." if "pyspark" in code else f"Ton programme doit lire le fichier {f}, avec pd.read_csv.")
+    for motif, message in ex.get("interdits", []):      # ce que les scores ne montrent pas : une fuite de données
+        if re.search(motif, code):
+            return rep(False, message)
+    for motif, message in ex.get("requis", []):         # un réglage qui doit être écrit, comme restore_best_weights=True
+        if not re.search(motif, code):
+            return rep(False, message)
     for nom, v in ex["entrees"].items():
         n = affectation(arbre, nom)
         if n is not None and nom in ex.get("numpy", []):
@@ -963,6 +1045,24 @@ def corriger_valeurs(code, ex):
             if dire(esp[nom]) == dire(v):
                 return rep(False, f"{nom} a la bonne taille, mais pas les bonnes valeurs. Avance ligne par ligne et cherche où ça part de travers.")
             return rep(False, f"{nom} vaut {dire(esp[nom])}, mais on attend {dire(v)}. Avance ligne par ligne et cherche où ça part de travers.")
+    for nom, cles in ex.get("cles", {}).items():
+        if nom not in esp:
+            return rep(False, f"Il manque une variable appelée {nom}.")
+        donne = [list(k) if isinstance(k, tuple) else k for k in esp[nom]] if isinstance(esp[nom], dict) else None
+        if donne != cles:
+            return rep(False, f"{nom} devrait contenir {len(cles)} entrées : {', '.join(map(str, cles))}. Chez toi : {', '.join(map(str, donne)) if donne else 'rien'}.")
+    if ex.get("keras"):
+        pb = verifier_keras(esp, ex["keras"])
+        if pb:
+            return rep(False, pb)
+    for nom, b in bornes.items():
+        if nom not in esp:
+            return rep(False, f"Il manque une variable appelée {nom}.")
+        if not dans_bornes(esp[nom], b):
+            v = simple(esp[nom])
+            if not isinstance(v, (int, float)) or isinstance(v, bool):
+                return rep(False, f"{nom} doit être un nombre. Chez toi, il vaut {dire(esp[nom])}.")
+            return rep(False, ex.get("hors_bornes", {}).get(nom) or f"{nom} vaut {v:.3f}, mais on attend un résultat entre {b[0]} et {b[1]}. Vérifie tes réglages.")
     if conseil:
         return rep(False, conseil)
     for cas in ex["autres"]:
@@ -994,7 +1094,10 @@ def corriger_valeurs(code, ex):
             return rep(False, "Ton graphique est juste avec ce fichier, mais pas avec un autre. Donne-lui tes variables, pas des valeurs écrites à la main.")
     for nom in ex["affiche"]:
         v = att.get(nom, ex["entrees"].get(nom, nom))
-        if type(esp.get(nom)).__name__ == "Timestamp":
+        if nom in bornes and isinstance(simple(esp.get(nom)), (int, float)):
+            x = float(simple(esp[nom]))      # un score s'affiche arrondi, ou en pourcentage
+            vu = any(abs(float(t) - x) < 0.006 or abs(float(t) - 100 * x) < 0.6 for t in re.findall(r"-?\d+(?:\.\d+)?", r["sortie"]))
+        elif type(esp.get(nom)).__name__ == "Timestamp":
             vu = str(esp[nom]) in r["sortie"] or str(esp[nom])[:10] in r["sortie"]
         elif nom in esp and type(esp[nom]).__module__.split(".")[0] in ("pandas", "numpy") and getattr(esp[nom], "ndim", 0):
             vu = str(esp[nom]) in r["sortie"] or str(simple(esp[nom])) in r["sortie"]
@@ -1007,6 +1110,58 @@ def corriger_valeurs(code, ex):
         if not vu:
             return rep(False, f"Le résultat est juste. Il reste à l'afficher avec print{'.' if nom not in att else '(' + nom + ').'}")
     return rep(True, ex["bravo"])
+
+
+def dans_bornes(v, b):
+    v = simple(v)
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and b[0] <= v <= b[1]
+
+
+def verifier_keras(esp, k):
+    """Vérifie l'architecture d'un réseau Keras : ses couches, sa perte, et qu'il a bien été entraîné.
+    Les scores ne sont pas comparés au chiffre près : ils changent un peu d'un ordinateur à l'autre."""
+    nom = k.get("modele", "model")
+    m = esp.get(nom)
+    if m is None or not hasattr(m, "layers"):
+        return f"Il manque le réseau : une variable appelée {nom}, créée avec keras.Sequential."
+    def decrire(c):
+        return c[0] + (f"({c[1]}" + (f", activation=\"{c[2]}\"" if c[2] else "") + ")" if c[1] is not None else (f"({c[2]})" if c[2] is not None else ""))
+    vu = []
+    for c in m.layers:
+        act = getattr(c, "activation", None)
+        unites = getattr(c, "units", None)
+        if unites is None:
+            unites = getattr(c, "filters", None)        # Conv2D : le nombre de filtres
+        vu.append([type(c).__name__, unites, getattr(c, "rate", None) if type(c).__name__ == "Dropout" else (getattr(act, "__name__", None) if act is not None else None)])
+    voulu = k["couches"]
+    texte = " puis ".join(decrire(c) for c in voulu)
+    if len(vu) != len(voulu):
+        return f"Ton réseau a {len(vu)} couche{'s' if len(vu) > 1 else ''} (sans compter Input), on en attend {len(voulu)} : {texte}."
+    for i, (a, b) in enumerate(zip(vu, voulu), 1):
+        if a[0] != b[0]:
+            return f"La couche {i} est une couche {a[0]}, on attend {decrire(b)}."
+        if b[1] is not None and a[1] != b[1]:
+            return f"La couche {i} a {a[1]} {'filtres' if b[0].startswith('Conv') else 'neurones'}, on en attend {b[1]}."
+        if b[2] is not None and a[2] != b[2]:
+            if b[0] == "Dropout":
+                return f"La couche {i} éteint une part {a[2]} des neurones, on attend {b[2]}."
+            return f"La couche {i} utilise l'activation {a[2]}, on attend {b[2]}." + (" Sans activation, Dense calcule une simple somme pondérée (linear)." if a[2] == "linear" else "")
+    if getattr(m, "optimizer", None) is None or getattr(m, "loss", None) is None:
+        return "Le réseau n'est pas compilé : il manque model.compile(loss=..., optimizer=...)."
+    perte = m.loss if isinstance(m.loss, str) else getattr(m.loss, "name", type(m.loss).__name__)
+    if k.get("perte") and perte != k["perte"]:
+        return f"La perte choisie est {perte}, on attend {k['perte']}."
+    if k.get("optimiseur"):
+        o = type(m.optimizer).__name__.lower()
+        if o != k["optimiseur"].lower():
+            return f"L'optimiseur est {type(m.optimizer).__name__}, on attend {k['optimiseur']}."
+    try:
+        n = int(m.optimizer.iterations)
+    except Exception:
+        n = 1
+    if n == 0:
+        return "Le réseau n'est pas entraîné : il manque model.fit(...)."
+    return None
 
 
 def corriger_modele(code, ex):
@@ -1034,6 +1189,8 @@ def corriger_modele(code, ex):
     if X and cible in X:
         return rep(False, f"X contient la colonne {cible}, c'est-à-dire la réponse. Le modèle n'a plus rien à deviner : enlève-la.")
     if X != Xb:
+        if X and Xb and all(any(c == x or c.startswith(x + "_") for x in Xb) for c in X):
+            return rep(False, f"Tu as transformé X avant de séparer. Garde X = df[[{', '.join(repr(c) for c in Xb)}]] tel quel, et fais l'encodage dans un Pipeline : il n'apprend que sur l'entraînement.")
         return rep(False, f"X doit contenir seulement : {', '.join(Xb)}.")
     if getattr(s["ya"], "name", cible) != cible:
         return rep(False, f"Tu prédis « {s['ya'].name} », mais on te demande de prédire « {cible} ».")
@@ -1165,6 +1322,8 @@ def proche(a, b):
 
 if __name__ == "__main__":
     demande = json.load(sys.stdin)
+    if demande.get("etapes_max"):
+        MAX = min(int(demande["etapes_max"]), 6000)
     if (demande.get("exercice") or {}).get("sql"):
         resultat = moteur_sql.corriger(demande["code"], demande["exercice"])
     elif not demande.get("exercice") and moteur_sql.est_sql(demande["code"]):

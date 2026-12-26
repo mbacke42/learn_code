@@ -1,0 +1,643 @@
+{
+  "id": 530,
+  "module": "Réseaux de neurones",
+  "etape": 6,
+  "numero": 4,
+  "titre": "Comment partir d'un modèle déjà entraîné ?",
+  "intro": "Les premières couches d'un CNN apprennent des formes simples (traits, bords, courbes) utiles pour beaucoup de tâches. Le transfert réutilise ces couches pour un nouveau problème : on gèle la base apprise et on entraîne seulement une nouvelle tête. Ici, la base apprend sur les chiffres 0 à 4. Puis elle sert à reconnaître 5 à 9, avec seulement 10 images. En vrai, on part de réseaux entraînés sur des millions de photos, comme MobileNet dans keras.applications.",
+  "deja": "Le CNN (528), et l'enregistrement des réseaux (525).",
+  "nouveau": "Le transfert : geler une base (trainable = False), ajouter une nouvelle tête ; puis le réglage fin (fine-tuning).",
+  "objectif": "Avec seulement 10 images de 5 à 9, le réseau qui réutilise la base reconnaît environ 77 % des chiffres du test, contre 68 % pour le même réseau parti de zéro.",
+  "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10] - 5\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nbase.trainable = False\nmodel = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe les chiffres.",
+      "morceaux": [
+        [
+          "load_digits",
+          "les images de 8 × 8"
+        ]
+      ],
+      "sans": "pas d'images."
+    },
+    "3": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et test"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "5": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "les mêmes poids de départ"
+        ]
+      ],
+      "sans": "les scores changent."
+    },
+    "6": {
+      "fr": "Charge les chiffres.",
+      "morceaux": [
+        [
+          "chiffres",
+          "images et réponses"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "7": {
+      "fr": "Les images, avec leur canal.",
+      "morceaux": [
+        [
+          "[..., None]",
+          "8 × 8 × 1"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "8": {
+      "fr": "Les chiffres dessinés.",
+      "morceaux": [
+        [
+          "target",
+          "de 0 à 9"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "9": {
+      "fr": "Découpe.",
+      "morceaux": [
+        [
+          "X_test",
+          "pour mesurer à la fin"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "10": {
+      "fr": "Les images de 0 à 4 : le premier problème.",
+      "morceaux": [
+        [
+          "y_train < 5",
+          "vrai pour 0, 1, 2, 3 et 4"
+        ]
+      ],
+      "sans": "avant n'existe pas."
+    },
+    "11": {
+      "fr": "Seulement 10 images de 5 à 9 : le nouveau problème.",
+      "morceaux": [
+        [
+          "[:10]",
+          "très peu d'exemples"
+        ],
+        [
+          "- 5",
+          "5 à 9 deviennent 0 à 4 : 5 sorties"
+        ]
+      ],
+      "sans": "pas de nouveau problème."
+    },
+    "12": {
+      "fr": "Les images de test de 5 à 9.",
+      "morceaux": [
+        [
+          "y_test >= 5",
+          "pour juger le nouveau problème"
+        ]
+      ],
+      "sans": "pas de mesure."
+    },
+    "13": {
+      "fr": "La base : les couches qui cherchent des formes.",
+      "morceaux": [
+        [
+          "base",
+          "elle sera réutilisée"
+        ]
+      ],
+      "sans": "base n'existe pas."
+    },
+    "14": {
+      "fr": "Des images de 8 × 8 × 1.",
+      "morceaux": [
+        [
+          "(8, 8, 1)",
+          "un canal"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "15": {
+      "fr": "16 filtres.",
+      "morceaux": [
+        [
+          "Conv2D(16",
+          "des formes simples"
+        ]
+      ],
+      "sans": "pas de convolution."
+    },
+    "16": {
+      "fr": "Le pooling.",
+      "morceaux": [
+        [
+          "MaxPooling2D(2)",
+          "4 × 4"
+        ]
+      ],
+      "sans": "pas de pooling."
+    },
+    "17": {
+      "fr": "32 filtres.",
+      "morceaux": [
+        [
+          "Conv2D(32",
+          "des formes faites de formes"
+        ]
+      ],
+      "sans": "une seule convolution."
+    },
+    "18": {
+      "fr": "À plat.",
+      "morceaux": [
+        [
+          "Flatten",
+          "4 × 4 × 32 = 512 nombres"
+        ]
+      ],
+      "sans": "la tête ne peut pas lire."
+    },
+    "19": {
+      "fr": "Le premier réseau : la base, plus une tête pour 0 à 4.",
+      "morceaux": [
+        [
+          "Sequential([base, ...])",
+          "un réseau peut contenir un autre réseau"
+        ]
+      ],
+      "sans": "source n'existe pas."
+    },
+    "20": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "sparse_categorical_crossentropy",
+          "5 classes"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "21": {
+      "fr": "La base apprend ses formes sur les chiffres 0 à 4.",
+      "morceaux": [
+        [
+          "X_train[avant]",
+          "environ 670 images"
+        ]
+      ],
+      "sans": "la base ne sait rien."
+    },
+    "22": {
+      "fr": "Gèle la base : ses poids ne bougeront plus.",
+      "morceaux": [
+        [
+          "trainable = False",
+          "les corrections ne touchent plus la base"
+        ]
+      ],
+      "sans": "10 images suffiraient à abîmer ce qu'elle sait."
+    },
+    "23": {
+      "fr": "Le nouveau réseau : la même base, une tête neuve pour 5 à 9.",
+      "morceaux": [
+        [
+          "base",
+          "les mêmes couches, avec leurs poids appris"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "24": {
+      "fr": "Prépare l'entraînement de la tête.",
+      "morceaux": [
+        [
+          "compile",
+          "après avoir gelé : Keras en tient compte"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "25": {
+      "fr": "Entraîne seulement la tête, sur 10 images.",
+      "morceaux": [
+        [
+          "X_peu",
+          "le nouveau problème"
+        ]
+      ],
+      "sans": "la tête répond au hasard."
+    },
+    "26": {
+      "fr": "Le score avec transfert.",
+      "morceaux": [
+        [
+          "X_eval",
+          "les chiffres 5 à 9 du test"
+        ]
+      ],
+      "sans": "pas de score."
+    },
+    "27": {
+      "fr": "Même hasard pour le réseau neuf.",
+      "morceaux": [
+        [
+          "set_random_seed",
+          "comparaison juste"
+        ]
+      ],
+      "sans": "les deux réseaux partiraient de tirages différents."
+    },
+    "28": {
+      "fr": "Le même réseau, parti de zéro.",
+      "morceaux": [
+        [
+          "neuf",
+          "rien de réutilisé"
+        ]
+      ],
+      "sans": "pas de comparaison."
+    },
+    "29": {
+      "fr": "Des images de 8 × 8 × 1.",
+      "morceaux": [
+        [
+          "(8, 8, 1)",
+          "comme la base"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "30": {
+      "fr": "16 filtres, tirés au hasard.",
+      "morceaux": [
+        [
+          "Conv2D(16",
+          "à apprendre avec 10 images"
+        ]
+      ],
+      "sans": "pas de convolution."
+    },
+    "31": {
+      "fr": "Le pooling.",
+      "morceaux": [
+        [
+          "MaxPooling2D(2)",
+          "comme la base"
+        ]
+      ],
+      "sans": "pas de pooling."
+    },
+    "32": {
+      "fr": "32 filtres.",
+      "morceaux": [
+        [
+          "Conv2D(32",
+          "comme la base"
+        ]
+      ],
+      "sans": "une seule convolution."
+    },
+    "33": {
+      "fr": "À plat.",
+      "morceaux": [
+        [
+          "Flatten",
+          "512 nombres"
+        ]
+      ],
+      "sans": "la tête ne peut pas lire."
+    },
+    "34": {
+      "fr": "La tête.",
+      "morceaux": [
+        [
+          "Dense(5",
+          "5 chiffres"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "35": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "adam",
+          "comme la tête"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "36": {
+      "fr": "Entraîne tout, sur les mêmes 10 images.",
+      "morceaux": [
+        [
+          "40 epochs",
+          "le même temps que la tête"
+        ]
+      ],
+      "sans": "le réseau ne sait rien."
+    },
+    "37": {
+      "fr": "Le score sans transfert.",
+      "morceaux": [
+        [
+          "sans_transfert",
+          "à comparer"
+        ]
+      ],
+      "sans": "pas de comparaison."
+    },
+    "38": {
+      "fr": "Affiche les deux scores.",
+      "morceaux": [
+        [
+          "0.77",
+          "environ, avec transfert"
+        ],
+        [
+          "0.68",
+          "environ, sans"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La base a 4 800 poids, la tête 2 565.",
+      "ligne": "base.trainable = False",
+      "question": "Combien de poids apprennent avec les 10 images ?",
+      "choix": [
+        [
+          "Les 2 565 de la tête",
+          "Oui : la base gelée garde ce qu'elle a appris sur 0 à 4. Avec 10 images, mieux vaut apprendre peu de poids."
+        ],
+        [
+          "Tous",
+          "Non : la base est gelée."
+        ],
+        [
+          "Aucun",
+          "Non : la tête apprend."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Avec 10 images, le réseau parti de zéro doit tout apprendre.",
+      "ligne": "neuf.fit(X_peu, y_peu, ...)",
+      "question": "Pourquoi fait-il moins bien ?",
+      "choix": [
+        [
+          "10 images ne suffisent pas pour apprendre de bons filtres",
+          "Oui : la base, elle, a appris ses filtres sur environ 670 images. Ils servent aussi pour 5 à 9."
+        ],
+        [
+          "Il est plus petit",
+          "Non : il a exactement les mêmes couches."
+        ],
+        [
+          "Il apprend trop vite",
+          "Non : c'est le manque d'exemples."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Après avoir entraîné la tête, on dégèle la base et on continue avec un taux 10 fois plus petit.",
+      "ligne": "base.trainable = True\nmodel.compile(..., optimizer=keras.optimizers.Adam(learning_rate=0.0001))",
+      "question": "Pourquoi un taux si petit ?",
+      "choix": [
+        [
+          "Pour ajuster finement la base sans détruire ce qu'elle sait",
+          "Oui : c'est le réglage fin (fine-tuning). C'est l'exercice Écrire."
+        ],
+        [
+          "Pour aller plus vite",
+          "Non : un petit taux va plus lentement."
+        ],
+        [
+          "Keras l'exige",
+          "Non : c'est un choix de prudence."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Pour des photos, on part de MobileNet, entraîné sur 1,4 million d'images.",
+      "ligne": "keras.applications.MobileNetV2(weights=\"imagenet\", include_top=False)",
+      "question": "Que veut dire include_top=False ?",
+      "choix": [
+        [
+          "On garde la base, sans la tête qui classait les 1 000 catégories d'origine",
+          "Oui : on ajoute sa propre tête, pour ses propres classes. Exactement comme ici avec base."
+        ],
+        [
+          "On garde seulement la tête",
+          "Non : c'est l'inverse."
+        ],
+        [
+          "On télécharge un réseau vide",
+          "Non : weights=\"imagenet\" donne les poids appris."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète le transfert.",
+    "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10] - 5\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nbase.___ = False\nmodel = keras.Sequential([___, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(___, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
+    "trous": [
+      {
+        "ok": [
+          "trainable"
+        ],
+        "indice": "Premier trou : la propriété qui dit si des couches apprennent."
+      },
+      {
+        "ok": [
+          "base"
+        ],
+        "indice": "Deuxième trou : les couches déjà entraînées."
+      },
+      {
+        "ok": [
+          "X_peu"
+        ],
+        "indice": "Troisième trou : les 10 images du nouveau problème."
+      }
+    ],
+    "bravo": "C'est juste : la base gelée, une tête neuve, et seulement 10 images."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais la base apprise est abîmée par les 10 images. Trouve pourquoi.",
+      "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10] - 5\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nmodel = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "avec_transfert"
+        ],
+        "bornes": {
+          "avec_transfert": [
+            0.622,
+            0.922
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Sequential",
+              null,
+              null
+            ],
+            [
+              "Dense",
+              5,
+              "softmax"
+            ]
+          ],
+          "perte": "sparse_categorical_crossentropy"
+        },
+        "requis": [
+          [
+            "base\\.trainable\\s*=\\s*False",
+            "Gèle la base avant d'entraîner la nouvelle tête : base.trainable = False. Sinon, 10 images suffisent à abîmer ce qu'elle a appris."
+          ]
+        ],
+        "bravo": "Réparé : on gèle la base pour que la tête apprenne sans la déformer."
+      }
+    },
+    {
+      "consigne": "Ce code tourne, mais la nouvelle tête n'apprend presque rien. Trouve pourquoi.",
+      "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10]\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nbase.trainable = False\nmodel = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [
+          "avec_transfert"
+        ],
+        "bornes": {
+          "avec_transfert": [
+            0.622,
+            0.922
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Sequential",
+              null,
+              null
+            ],
+            [
+              "Dense",
+              5,
+              "softmax"
+            ]
+          ],
+          "perte": "sparse_categorical_crossentropy"
+        },
+        "requis": [
+          [
+            "base\\.trainable\\s*=\\s*False",
+            "Gèle la base avant d'entraîner la nouvelle tête : base.trainable = False. Sinon, 10 images suffisent à abîmer ce qu'elle a appris."
+          ]
+        ],
+        "hors_bornes": {
+          "avec_transfert": "Le score est très bas : les réponses vont de 5 à 9, mais la tête n'a que 5 sorties, numérotées de 0 à 4. Retire 5 aux réponses d'entraînement."
+        },
+        "bravo": "Réparé : la tête a 5 sorties, numérotées de 0 à 4. Les chiffres 5 à 9 doivent devenir 0 à 4."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Ajoute le réglage fin. Garde le code de la leçon jusqu'au score avec transfert, sans le réseau neuf. Puis dégèle la base (base.trainable = True), recompile model avec keras.optimizers.Adam(learning_rate=0.0001), entraîne encore 20 epochs par paquets de 8 sur les 10 images, et range le nouveau score sur X_eval dans affine. Affiche avec_transfert et affine.",
+    "indices": [
+      "base.trainable = True",
+      "model.compile(loss=\"sparse_categorical_crossentropy\", optimizer=keras.optimizers.Adam(learning_rate=0.0001), metrics=[\"accuracy\"])",
+      "perte, affine = model.evaluate(X_eval, y_eval)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "affine"
+      ],
+      "bornes": {
+        "affine": [
+          0.631,
+          0.931
+        ],
+        "avec_transfert": [
+          0.622,
+          0.922
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Sequential",
+            null,
+            null
+          ],
+          [
+            "Dense",
+            5,
+            "softmax"
+          ]
+        ],
+        "perte": "sparse_categorical_crossentropy"
+      },
+      "requis": [
+        [
+          "base\\.trainable\\s*=\\s*False",
+          "Commence par geler la base pour entraîner la tête : base.trainable = False."
+        ],
+        [
+          "base\\.trainable\\s*=\\s*True",
+          "Dégèle la base pour le réglage fin : base.trainable = True."
+        ],
+        [
+          "learning_rate\\s*=\\s*(0\\.0001|1e-4)",
+          "Le réglage fin se fait avec un petit taux : learning_rate=0.0001."
+        ]
+      ],
+      "bravo": "C'est juste : environ 77 % avec la base gelée, puis 78 % après le réglage fin."
+    }
+  }
+}

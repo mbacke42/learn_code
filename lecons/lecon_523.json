@@ -1,0 +1,640 @@
+{
+  "id": 523,
+  "module": "Réseaux de neurones",
+  "etape": 4,
+  "numero": 6,
+  "titre": "Comment trouver les bons réglages ?",
+  "intro": "Le nombre de neurones, le taux, le Dropout, la taille des paquets… sont des hyperparamètres : le réseau ne les apprend pas, c'est toi qui les choisis. La recherche en grille essaie toutes les combinaisons d'une liste. La recherche au hasard tire des combinaisons dans des intervalles : à budget égal, elle explore plus de valeurs différentes de chaque réglage. Dans les deux cas, on juge sur la validation, jamais sur le test.",
+  "deja": "Le taux d'apprentissage (519), la validation (517) et les fonctions Python.",
+  "nouveau": "Les hyperparamètres, la recherche en grille et la recherche au hasard (GridSearch, RandomizedSearch).",
+  "objectif": "Huit réseaux s'entraînent : 4 en grille, 4 au hasard. Compare la meilleure combinaison de chaque méthode : environ 76 % pour la grille, 74 % pour le hasard.",
+  "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\n\ndef essayer(neurones, taux):\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(neurones, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.Adam(learning_rate=taux), metrics=[\"accuracy\"])\n    model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte, precision = model.evaluate(X_val, y_val)\n    return precision\n\ngrille = {}\nfor neurones in [8, 32]:\n    for taux in [0.001, 0.01]:\n        grille[(neurones, taux)] = essayer(neurones, taux)\nrng = np.random.default_rng(1)\nhasard = {}\nfor essai in range(4):\n    neurones = int(rng.choice([4, 8, 16, 32, 64]))\n    taux = float(10 ** rng.uniform(-3.5, -1.5))\n    hasard[(neurones, round(taux, 4))] = essayer(neurones, taux)\nmeilleur_grille = max(grille, key=grille.get)\nmeilleur_hasard = max(hasard, key=hasard.get)\nscore_grille = grille[meilleur_grille]\nprint(meilleur_grille, score_grille)\nprint(meilleur_hasard, hasard[meilleur_hasard])",
+  "curseurs": [
+    {
+      "nom": "essais au hasard",
+      "avant": "for essai in range(",
+      "min": 1,
+      "max": 8,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 32,
+      "aide": "Le nombre de combinaisons tirées au hasard"
+    }
+  ],
+  "notes_curseur": {
+    "essais au hasard": [
+      [
+        3,
+        "Peu d'essais : le hasard peut passer à côté des bonnes zones."
+      ],
+      [
+        8,
+        "Plus d'essais : le hasard couvre plus de valeurs différentes de chaque réglage, mais chaque essai coûte un entraînement complet."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour le hasard"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "3": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "4": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "entraînement et validation"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "5": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon 513"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "7": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "768 patientes"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "8": {
+      "fr": "Les mesures.",
+      "morceaux": [
+        [
+          "X",
+          "8 colonnes"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "9": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "10": {
+      "fr": "Garde un quart pour la validation.",
+      "morceaux": [
+        [
+          "X_val",
+          "pour juger les réglages ; le test serait mis de côté avant, dans un vrai projet"
+        ]
+      ],
+      "sans": "pas de validation."
+    },
+    "11": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris sur l'entraînement"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "12": {
+      "fr": "Apprend et transforme l'entraînement.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "13": {
+      "fr": "Transforme la validation.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "validation brute."
+    },
+    "15": {
+      "fr": "Une fonction qui entraîne un réseau avec deux réglages, et renvoie son score.",
+      "morceaux": [
+        [
+          "neurones",
+          "la taille de la couche cachée"
+        ],
+        [
+          "taux",
+          "le taux d'Adam"
+        ]
+      ],
+      "sans": "il faudrait recopier le réseau à chaque essai."
+    },
+    "16": {
+      "fr": "Le même tirage pour chaque essai.",
+      "morceaux": [
+        [
+          "set_random_seed",
+          "seuls les réglages changent"
+        ]
+      ],
+      "sans": "les essais ne seraient pas comparables."
+    },
+    "17": {
+      "fr": "Un réseau neuf.",
+      "morceaux": [
+        [
+          "Sequential",
+          "à chaque appel"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "18": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 mesures"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "19": {
+      "fr": "La couche cachée, avec le nombre de neurones essayé.",
+      "morceaux": [
+        [
+          "neurones",
+          "le premier réglage"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "20": {
+      "fr": "La sortie.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "21": {
+      "fr": "Compile avec le taux essayé.",
+      "morceaux": [
+        [
+          "learning_rate=taux",
+          "le deuxième réglage"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "22": {
+      "fr": "Entraîne 30 epochs.",
+      "morceaux": [
+        [
+          "epochs=30",
+          "le même temps pour tous"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "23": {
+      "fr": "Le score sur la validation.",
+      "morceaux": [
+        [
+          "X_val",
+          "jamais le test"
+        ]
+      ],
+      "sans": "pas de score."
+    },
+    "24": {
+      "fr": "Renvoie le score.",
+      "morceaux": [
+        [
+          "return",
+          "à qui a appelé la fonction"
+        ]
+      ],
+      "sans": "la fonction renverrait None."
+    },
+    "26": {
+      "fr": "Un dictionnaire pour la grille.",
+      "morceaux": [
+        [
+          "{}",
+          "clé : (neurones, taux), valeur : le score"
+        ]
+      ],
+      "sans": "grille n'existe pas."
+    },
+    "27": {
+      "fr": "Deux tailles de couche.",
+      "morceaux": [
+        [
+          "[8, 32]",
+          "les valeurs de la grille"
+        ]
+      ],
+      "sans": "pas de grille."
+    },
+    "28": {
+      "fr": "Deux taux, pour chaque taille.",
+      "morceaux": [
+        [
+          "[0.001, 0.01]",
+          "2 × 2 = 4 combinaisons"
+        ]
+      ],
+      "sans": "un seul taux."
+    },
+    "29": {
+      "fr": "Entraîne et range le score de la combinaison.",
+      "morceaux": [
+        [
+          "(neurones, taux)",
+          "un couple comme clé"
+        ]
+      ],
+      "sans": "le score est perdu."
+    },
+    "30": {
+      "fr": "Un générateur de hasard.",
+      "morceaux": [
+        [
+          "default_rng(1)",
+          "les mêmes tirages à chaque fois"
+        ]
+      ],
+      "sans": "pas de hasard."
+    },
+    "31": {
+      "fr": "Un dictionnaire pour la recherche au hasard.",
+      "morceaux": [
+        [
+          "{}",
+          "même forme que grille"
+        ]
+      ],
+      "sans": "hasard n'existe pas."
+    },
+    "32": {
+      "fr": "Quatre essais au hasard : le même budget que la grille.",
+      "morceaux": [
+        [
+          "range(4)",
+          "4 entraînements"
+        ]
+      ],
+      "sans": "pas de recherche au hasard."
+    },
+    "33": {
+      "fr": "Tire une taille de couche.",
+      "morceaux": [
+        [
+          "rng.choice",
+          "une valeur au hasard dans la liste"
+        ]
+      ],
+      "sans": "neurones ne change pas."
+    },
+    "34": {
+      "fr": "Tire un taux entre 0,0003 et 0,03.",
+      "morceaux": [
+        [
+          "10 ** rng.uniform(-3.5, -1.5)",
+          "au hasard sur une échelle de puissances de 10"
+        ]
+      ],
+      "sans": "taux ne change pas."
+    },
+    "35": {
+      "fr": "Entraîne et range le score.",
+      "morceaux": [
+        [
+          "round(taux, 4)",
+          "une clé plus lisible"
+        ]
+      ],
+      "sans": "le score est perdu."
+    },
+    "36": {
+      "fr": "La meilleure combinaison de la grille.",
+      "morceaux": [
+        [
+          "max(grille, key=grille.get)",
+          "la clé dont la valeur est la plus grande"
+        ]
+      ],
+      "sans": "meilleur_grille n'existe pas."
+    },
+    "37": {
+      "fr": "La meilleure combinaison du hasard.",
+      "morceaux": [
+        [
+          "max",
+          "même calcul"
+        ]
+      ],
+      "sans": "meilleur_hasard n'existe pas."
+    },
+    "38": {
+      "fr": "Le score de la meilleure combinaison de la grille.",
+      "morceaux": [
+        [
+          "grille[meilleur_grille]",
+          "sa précision sur la validation"
+        ]
+      ],
+      "sans": "score_grille n'existe pas."
+    },
+    "39": {
+      "fr": "Affiche le gagnant de la grille.",
+      "morceaux": [
+        [
+          "(32, 0.001)",
+          "environ"
+        ]
+      ],
+      "sans": "tu ne le vois pas."
+    },
+    "40": {
+      "fr": "Affiche le gagnant du hasard.",
+      "morceaux": [
+        [
+          "hasard[meilleur_hasard]",
+          "son score"
+        ]
+      ],
+      "sans": "tu ne le vois pas."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Une grille de 3 tailles, 3 taux et 3 taux de Dropout.",
+      "ligne": "for ... for ... for ...",
+      "question": "Combien de réseaux faut-il entraîner ?",
+      "choix": [
+        [
+          "27",
+          "Oui : 3 × 3 × 3. Chaque réglage de plus multiplie le coût : c'est le défaut de la grille."
+        ],
+        [
+          "9",
+          "Non : il faut multiplier les trois."
+        ],
+        [
+          "3",
+          "Non : on essaie toutes les combinaisons."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Seul le taux compte vraiment ; la taille change peu le score.",
+      "ligne": "grille 2 × 2  contre  4 essais au hasard",
+      "question": "Combien de taux différents chaque méthode essaie-t-elle ?",
+      "choix": [
+        [
+          "2 pour la grille, 4 pour le hasard",
+          "Oui : c'est l'argument de la recherche au hasard. À budget égal, elle essaie plus de valeurs du réglage qui compte."
+        ],
+        [
+          "4 pour les deux",
+          "Non : la grille répète les mêmes 2 taux."
+        ],
+        [
+          "2 pour les deux",
+          "Non : chaque essai au hasard tire un nouveau taux."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On choisit les réglages d'après le score sur le test.",
+      "ligne": "model.evaluate(X_test, y_test)",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Le test a servi à choisir : il n'est plus une mesure honnête",
+          "Oui : on choisit sur la validation, puis on mesure une seule fois sur le test (étape 5)."
+        ],
+        [
+          "Aucun",
+          "Non : le score final serait trop optimiste."
+        ],
+        [
+          "Keras refuse",
+          "Non : c'est une erreur de méthode, pas de code."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Pourquoi tirer le taux avec 10 ** rng.uniform(-3.5, -1.5) plutôt que rng.uniform(0.0003, 0.03) ?",
+      "ligne": "taux = float(10 ** rng.uniform(-3.5, -1.5))",
+      "question": "Quel est l'avantage ?",
+      "choix": [
+        [
+          "Autant de tirages entre 0,0003 et 0,003 qu'entre 0,003 et 0,03",
+          "Oui : un taux compte par son ordre de grandeur. Tiré à plat, presque tous les tirages tomberaient au-dessus de 0,003."
+        ],
+        [
+          "Les tirages sont plus grands",
+          "Non : l'intervalle est le même."
+        ],
+        [
+          "Aucun",
+          "Non : la répartition change beaucoup."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la recherche.",
+    "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\n\ndef essayer(neurones, taux):\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(neurones, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.Adam(learning_rate=taux), metrics=[\"accuracy\"])\n    model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte, precision = model.evaluate(X_val, y_val)\n    return precision\n\ngrille = {}\nfor neurones in [8, 32]:\n    for taux in [0.001, 0.01]:\n        grille[(neurones, taux)] = ___(neurones, taux)\nrng = np.random.default_rng(1)\nhasard = {}\nfor essai in range(4):\n    neurones = int(rng.___([4, 8, 16, 32, 64]))\n    taux = float(10 ** rng.uniform(-3.5, -1.5))\n    hasard[(neurones, round(taux, 4))] = essayer(neurones, taux)\nmeilleur_grille = ___(grille, key=grille.get)\nmeilleur_hasard = max(hasard, key=hasard.get)\nscore_grille = grille[meilleur_grille]\nprint(meilleur_grille, score_grille)\nprint(meilleur_hasard, hasard[meilleur_hasard])",
+    "trous": [
+      {
+        "ok": [
+          "essayer"
+        ],
+        "indice": "Premier trou : la fonction qui entraîne un réseau et renvoie son score."
+      },
+      {
+        "ok": [
+          "choice"
+        ],
+        "indice": "Deuxième trou : choisir une valeur au hasard dans une liste."
+      },
+      {
+        "ok": [
+          "max"
+        ],
+        "indice": "Troisième trou : la meilleure combinaison est celle qui a le plus grand score."
+      }
+    ],
+    "bravo": "C'est juste : deux méthodes, le même budget de 4 réseaux."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, mais il choisit ses réglages en trichant. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\n\ndef essayer(neurones, taux):\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(neurones, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.Adam(learning_rate=taux), metrics=[\"accuracy\"])\n    model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte, precision = model.evaluate(X_test, y_test)\n    return precision\n\ngrille = {}\nfor neurones in [8, 32]:\n    for taux in [0.001, 0.01]:\n        grille[(neurones, taux)] = essayer(neurones, taux)\nrng = np.random.default_rng(1)\nhasard = {}\nfor essai in range(4):\n    neurones = int(rng.choice([4, 8, 16, 32, 64]))\n    taux = float(10 ** rng.uniform(-3.5, -1.5))\n    hasard[(neurones, round(taux, 4))] = essayer(neurones, taux)\nmeilleur_grille = max(grille, key=grille.get)\nmeilleur_hasard = max(hasard, key=hasard.get)\nscore_grille = grille[meilleur_grille]\nprint(meilleur_grille, score_grille)\nprint(meilleur_hasard, hasard[meilleur_hasard])",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "score_grille": [
+            0.64,
+            0.88
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_val",
+            "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+          ],
+          [
+            "evaluate\\(\\s*X_test",
+            "On choisit les réglages sur la validation, jamais sur le test : sinon le test n'est plus une surprise."
+          ]
+        ],
+        "bravo": "Réparé : les réglages se choisissent sur une validation. Le test reste à part, pour la mesure finale."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais la grille n'essaie que deux combinaisons. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\n\ndef essayer(neurones, taux):\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(neurones, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.Adam(learning_rate=taux), metrics=[\"accuracy\"])\n    model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte, precision = model.evaluate(X_val, y_val)\n    return precision\n\ngrille = {}\nfor neurones in [8, 32]:\n    taux = 0.001\n    grille[(neurones, taux)] = essayer(neurones, taux)\nrng = np.random.default_rng(1)\nhasard = {}\nfor essai in range(4):\n    neurones = int(rng.choice([4, 8, 16, 32, 64]))\n    taux = float(10 ** rng.uniform(-3.5, -1.5))\n    hasard[(neurones, round(taux, 4))] = essayer(neurones, taux)\nmeilleur_grille = max(grille, key=grille.get)\nmeilleur_hasard = max(hasard, key=hasard.get)\nscore_grille = grille[meilleur_grille]\nprint(meilleur_grille, score_grille)\nprint(meilleur_hasard, hasard[meilleur_hasard])",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "score_grille": [
+            0.64,
+            0.88
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_val",
+            "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+          ],
+          [
+            "evaluate\\(\\s*X_test",
+            "On choisit les réglages sur la validation, jamais sur le test : sinon le test n'est plus une surprise."
+          ]
+        ],
+        "cles": {
+          "grille": [
+            [
+              8,
+              0.001
+            ],
+            [
+              8,
+              0.01
+            ],
+            [
+              32,
+              0.001
+            ],
+            [
+              32,
+              0.01
+            ]
+          ]
+        },
+        "bravo": "Réparé : une grille croise tous les réglages : une boucle dans une boucle."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Garde la fonction essayer de la leçon, et écris une grille plus grande : neurones dans [4, 16, 64] et taux dans [0.001, 0.003, 0.01]. Range chaque score dans le dictionnaire grille, avec la clé (neurones, taux). Range la meilleure combinaison dans meilleur, son score dans score_grille, et affiche-les.",
+    "indices": [
+      "Deux boucles l'une dans l'autre.",
+      "meilleur = max(grille, key=grille.get)",
+      "Neuf réseaux : compte une vingtaine de secondes."
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "score_grille"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "score_grille": [
+          0.63,
+          0.87
+        ]
+      },
+      "interdits": [
+        [
+          "fit_transform\\(\\s*X_val",
+          "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+        ],
+        [
+          "evaluate\\(\\s*X_test",
+          "On choisit les réglages sur la validation, jamais sur le test : sinon le test n'est plus une surprise."
+        ]
+      ],
+      "bravo": "C'est juste : la meilleure des 9 combinaisons atteint environ 75 % sur la validation. Il resterait à la mesurer une seule fois sur le test."
+    }
+  }
+}

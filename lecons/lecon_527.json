@@ -1,0 +1,729 @@
+{
+  "id": 527,
+  "module": "Réseaux de neurones",
+  "etape": 6,
+  "numero": 1,
+  "titre": "Qu'est-ce qu'une convolution ?",
+  "intro": "Une image est un tableau de nombres : ici 8 × 8 pixels, de 0 (noir) à 1 (blanc). Une convolution fait glisser un petit filtre de 3 × 3 sur l'image. À chaque position, elle multiplie le morceau d'image par le filtre, case par case, et fait la somme. Ce filtre-ci répond fort là où l'image passe du sombre au clair, de gauche à droite : il trouve les bords verticaux.",
+  "deja": "Les tableaux NumPy, et les boucles imbriquées.",
+  "nouveau": "Le filtre de convolution, calculé à la main ; ce qu'est une carte de caractéristiques.",
+  "objectif": "Avance pas à pas : la sortie se remplit case par case. À la fin, l'image de droite montre en rouge les bords où le blanc commence, en bleu ceux où il finit. Change de chiffre avec le curseur.",
+  "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + 3, j:j + 3]\n        sortie[i, j] = (morceau * filtre).sum()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.imshow(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
+  "curseurs": [
+    {
+      "nom": "chiffre",
+      "avant": "chiffre = ",
+      "min": 0,
+      "max": 9,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 5,
+      "aide": "L'image choisie parmi les chiffres"
+    }
+  ],
+  "notes_curseur": {
+    "chiffre": [
+      [
+        9,
+        "Chaque chiffre a ses propres bords verticaux : le même filtre les trouve tous."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour les tableaux"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "2": {
+      "fr": "Importe matplotlib, pour dessiner.",
+      "morceaux": [
+        [
+          "plt",
+          "le surnom habituel"
+        ]
+      ],
+      "sans": "pas de dessin."
+    },
+    "3": {
+      "fr": "Importe les chiffres manuscrits de scikit-learn.",
+      "morceaux": [
+        [
+          "load_digits",
+          "1 797 chiffres de 8 × 8 pixels"
+        ]
+      ],
+      "sans": "pas d'images."
+    },
+    "5": {
+      "fr": "Le numéro de l'image choisie.",
+      "morceaux": [
+        [
+          "0",
+          "la première image : un zéro"
+        ]
+      ],
+      "sans": "chiffre n'existe pas."
+    },
+    "6": {
+      "fr": "L'image, avec des pixels entre 0 et 1.",
+      "morceaux": [
+        [
+          "images[chiffre]",
+          "un tableau 8 × 8"
+        ],
+        [
+          "/ 16",
+          "les pixels vont de 0 à 16 dans ce jeu"
+        ]
+      ],
+      "sans": "pas d'image."
+    },
+    "7": {
+      "fr": "Le filtre : 3 × 3 nombres.",
+      "morceaux": [
+        [
+          "-1 ... 1",
+          "colonne de gauche négative, colonne de droite positive : il compare la droite à la gauche"
+        ]
+      ],
+      "sans": "pas de filtre."
+    },
+    "8": {
+      "fr": "Le résultat : 6 × 6 cases.",
+      "morceaux": [
+        [
+          "(6, 6)",
+          "un filtre de 3 tient à 6 places sur 8 pixels"
+        ]
+      ],
+      "sans": "sortie n'existe pas."
+    },
+    "9": {
+      "fr": "Chaque ligne de départ possible.",
+      "morceaux": [
+        [
+          "range(6)",
+          "de 0 à 5"
+        ]
+      ],
+      "sans": "le filtre ne glisse pas."
+    },
+    "10": {
+      "fr": "Chaque colonne de départ possible.",
+      "morceaux": [
+        [
+          "range(6)",
+          "de 0 à 5"
+        ]
+      ],
+      "sans": "le filtre ne glisse pas."
+    },
+    "11": {
+      "fr": "Le morceau d'image sous le filtre.",
+      "morceaux": [
+        [
+          "image[i:i + 3, j:j + 3]",
+          "3 lignes et 3 colonnes à partir de (i, j)"
+        ]
+      ],
+      "sans": "morceau n'existe pas."
+    },
+    "12": {
+      "fr": "Multiplie case par case, puis additionne.",
+      "morceaux": [
+        [
+          "morceau * filtre",
+          "9 produits"
+        ],
+        [
+          ".sum()",
+          "leur somme : grande si le morceau ressemble au filtre"
+        ]
+      ],
+      "sans": "la sortie reste à 0."
+    },
+    "13": {
+      "fr": "Deux dessins côte à côte.",
+      "morceaux": [
+        [
+          "subplots(1, 2)",
+          "1 ligne, 2 dessins"
+        ]
+      ],
+      "sans": "pas de place pour dessiner."
+    },
+    "14": {
+      "fr": "Dessine l'image en gris.",
+      "morceaux": [
+        [
+          "imshow",
+          "un pixel par case"
+        ]
+      ],
+      "sans": "tu ne vois pas l'image."
+    },
+    "15": {
+      "fr": "Dessine la sortie.",
+      "morceaux": [
+        [
+          "coolwarm",
+          "rouge : positif, bleu : négatif"
+        ]
+      ],
+      "sans": "tu ne vois pas les bords."
+    },
+    "16": {
+      "fr": "Affiche les dessins.",
+      "morceaux": [
+        [
+          "show",
+          "les dessins apparaissent dans la page"
+        ]
+      ],
+      "sans": "les dessins restent cachés."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "Le morceau d'image est tout noir (que des 0).",
+      "ligne": "sortie[i, j] = (morceau * filtre).sum()",
+      "question": "Que vaut la case de sortie ?",
+      "choix": [
+        [
+          "0",
+          "Oui : 0 fois n'importe quoi fait 0. Pas de bord ici."
+        ],
+        [
+          "-1",
+          "Non : on multiplie par les pixels, qui valent 0."
+        ],
+        [
+          "9",
+          "Non : la somme de produits nuls est nulle."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le morceau est noir à gauche (0) et blanc à droite (1), sur ses 3 lignes.",
+      "ligne": "filtre = [[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]]",
+      "question": "Que vaut la case de sortie ?",
+      "choix": [
+        [
+          "3",
+          "Oui : 3 × (−1 × 0) + 3 × (1 × 1) = 3. Le filtre a trouvé un bord vertical."
+        ],
+        [
+          "0",
+          "Non : il y a un changement de gauche à droite."
+        ],
+        [
+          "-3",
+          "Non : ce serait blanc à gauche et noir à droite."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Une image de 8 × 8 et un filtre de 3 × 3.",
+      "ligne": "sortie = np.zeros((6, 6))",
+      "question": "Pourquoi la sortie fait-elle 6 × 6 ?",
+      "choix": [
+        [
+          "Le filtre doit tenir en entier dans l'image : 8 − 3 + 1 = 6 places",
+          "Oui : avec padding=\"same\", Keras ajoute une bordure de zéros pour garder 8 × 8."
+        ],
+        [
+          "Le filtre efface les bords",
+          "Non : il ne peut juste pas déborder."
+        ],
+        [
+          "C'est un choix au hasard",
+          "Non : c'est un calcul."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Dans un réseau de neurones, on ne choisit pas les nombres du filtre.",
+      "ligne": "filtre = ...",
+      "question": "Qui les choisit ?",
+      "choix": [
+        [
+          "La rétropropagation : ce sont des poids comme les autres",
+          "Oui : un CNN apprend ses propres filtres, ceux qui aident à reconnaître les chiffres. C'est la leçon suivante."
+        ],
+        [
+          "Le programmeur, toujours",
+          "Non : seulement dans cette leçon."
+        ],
+        [
+          "Ils sont tirés au hasard et ne bougent plus",
+          "Non : ils partent au hasard, puis ils apprennent."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la convolution.",
+    "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + ___, j:j + 3]\n        sortie[i, j] = (morceau * ___).sum()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.___(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
+    "trous": [
+      {
+        "ok": [
+          "3"
+        ],
+        "indice": "Premier trou : le filtre fait 3 lignes."
+      },
+      {
+        "ok": [
+          "filtre"
+        ],
+        "indice": "Deuxième trou : on multiplie le morceau par le filtre."
+      },
+      {
+        "ok": [
+          "imshow"
+        ],
+        "indice": "Troisième trou : dessiner un tableau comme une image."
+      }
+    ],
+    "bravo": "C'est juste : le filtre a trouvé les bords verticaux."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante dès la première case. Répare-le.",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + 2, j:j + 3]\n        sortie[i, j] = (morceau * filtre).sum()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.imshow(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
+      "exercice": {
+        "entrees": {
+          "chiffre": 0
+        },
+        "attendus": {
+          "sortie": [
+            [
+              2.0625,
+              1.6875,
+              -0.875,
+              -0.1875,
+              -0.375,
+              -1.6875
+            ],
+            [
+              2.5,
+              0.625,
+              -1.875,
+              1.0625,
+              0.6875,
+              -2.125
+            ],
+            [
+              2.1875,
+              -0.625,
+              -2.1875,
+              1.625,
+              1.5,
+              -1.75
+            ],
+            [
+              1.9375,
+              -0.8125,
+              -1.875,
+              1.8125,
+              1.375,
+              -1.8125
+            ],
+            [
+              2.0625,
+              -0.375,
+              -1.375,
+              1.75,
+              0.25,
+              -2.0625
+            ],
+            [
+              1.9375,
+              0.75,
+              -0.625,
+              0.375,
+              -0.875,
+              -1.5
+            ]
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "chiffre": 3
+            },
+            "attendus": {
+              "sortie": [
+                [
+                  1.3125,
+                  1.5,
+                  1.25,
+                  -1.8125,
+                  -2.5625,
+                  -0.3125
+                ],
+                [
+                  1.0,
+                  1.5,
+                  1.4375,
+                  -1.8125,
+                  -2.4375,
+                  -0.3125
+                ],
+                [
+                  0.1875,
+                  1.6875,
+                  2.0625,
+                  -1.0,
+                  -2.1875,
+                  -0.8125
+                ],
+                [
+                  0.125,
+                  1.0,
+                  1.375,
+                  0.4375,
+                  -0.9375,
+                  -1.4375
+                ],
+                [
+                  0.5,
+                  0.3125,
+                  0.625,
+                  1.9375,
+                  0.0,
+                  -2.25
+                ],
+                [
+                  0.9375,
+                  1.0625,
+                  0.25,
+                  1.0,
+                  -0.125,
+                  -2.0625
+                ]
+              ]
+            }
+          }
+        ],
+        "affiche": [],
+        "erreurs": [],
+        "bravo": "Réparé : le morceau doit avoir la même taille que le filtre, 3 × 3."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais ses bords sont 9 fois trop faibles. Trouve pourquoi.",
+      "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + 3, j:j + 3]\n        sortie[i, j] = (morceau * filtre).mean()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.imshow(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
+      "exercice": {
+        "entrees": {
+          "chiffre": 0
+        },
+        "attendus": {
+          "sortie": [
+            [
+              2.0625,
+              1.6875,
+              -0.875,
+              -0.1875,
+              -0.375,
+              -1.6875
+            ],
+            [
+              2.5,
+              0.625,
+              -1.875,
+              1.0625,
+              0.6875,
+              -2.125
+            ],
+            [
+              2.1875,
+              -0.625,
+              -2.1875,
+              1.625,
+              1.5,
+              -1.75
+            ],
+            [
+              1.9375,
+              -0.8125,
+              -1.875,
+              1.8125,
+              1.375,
+              -1.8125
+            ],
+            [
+              2.0625,
+              -0.375,
+              -1.375,
+              1.75,
+              0.25,
+              -2.0625
+            ],
+            [
+              1.9375,
+              0.75,
+              -0.625,
+              0.375,
+              -0.875,
+              -1.5
+            ]
+          ]
+        },
+        "autres": [
+          {
+            "entrees": {
+              "chiffre": 3
+            },
+            "attendus": {
+              "sortie": [
+                [
+                  1.3125,
+                  1.5,
+                  1.25,
+                  -1.8125,
+                  -2.5625,
+                  -0.3125
+                ],
+                [
+                  1.0,
+                  1.5,
+                  1.4375,
+                  -1.8125,
+                  -2.4375,
+                  -0.3125
+                ],
+                [
+                  0.1875,
+                  1.6875,
+                  2.0625,
+                  -1.0,
+                  -2.1875,
+                  -0.8125
+                ],
+                [
+                  0.125,
+                  1.0,
+                  1.375,
+                  0.4375,
+                  -0.9375,
+                  -1.4375
+                ],
+                [
+                  0.5,
+                  0.3125,
+                  0.625,
+                  1.9375,
+                  0.0,
+                  -2.25
+                ],
+                [
+                  0.9375,
+                  1.0625,
+                  0.25,
+                  1.0,
+                  -0.125,
+                  -2.0625
+                ]
+              ]
+            }
+          }
+        ],
+        "affiche": [],
+        "erreurs": [
+          {
+            "nom": "sortie",
+            "valeur": [
+              [
+                0.22916666666666666,
+                0.1875,
+                -0.09722222222222222,
+                -0.020833333333333332,
+                -0.041666666666666664,
+                -0.1875
+              ],
+              [
+                0.2777777777777778,
+                0.06944444444444445,
+                -0.20833333333333334,
+                0.11805555555555555,
+                0.0763888888888889,
+                -0.2361111111111111
+              ],
+              [
+                0.24305555555555555,
+                -0.06944444444444445,
+                -0.24305555555555555,
+                0.18055555555555555,
+                0.16666666666666666,
+                -0.19444444444444445
+              ],
+              [
+                0.2152777777777778,
+                -0.09027777777777778,
+                -0.20833333333333334,
+                0.2013888888888889,
+                0.1527777777777778,
+                -0.2013888888888889
+              ],
+              [
+                0.22916666666666666,
+                -0.041666666666666664,
+                -0.1527777777777778,
+                0.19444444444444445,
+                0.027777777777777776,
+                -0.22916666666666666
+              ],
+              [
+                0.2152777777777778,
+                0.08333333333333333,
+                -0.06944444444444445,
+                0.041666666666666664,
+                -0.09722222222222222,
+                -0.16666666666666666
+              ]
+            ],
+            "message": "Les valeurs sont 9 fois trop petites : une convolution fait la somme des 9 produits, pas leur moyenne."
+          }
+        ],
+        "bravo": "Réparé : une convolution additionne les produits."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Trouve les bords horizontaux. Avec la même image (chiffre = 0), utilise filtre_h = np.array([[-1, -1, -1], [0, 0, 0], [1, 1, 1]]) : il compare le bas au haut. Range la convolution dans sortie_h, un tableau 6 × 6, et affiche-la arrondie avec sortie_h.round(1).",
+    "indices": [
+      "sortie_h = np.zeros((6, 6))",
+      "Les deux mêmes boucles.",
+      "sortie_h[i, j] = (image[i:i + 3, j:j + 3] * filtre_h).sum()"
+    ],
+    "exercice": {
+      "entrees": {
+        "chiffre": 0
+      },
+      "attendus": {
+        "sortie_h": [
+          [
+            0.8125,
+            0.125,
+            -0.625,
+            -0.625,
+            0.5625,
+            1.125
+          ],
+          [
+            0.1875,
+            -0.75,
+            -1.625,
+            -2.0,
+            -0.875,
+            -0.25
+          ],
+          [
+            -0.3125,
+            -0.4375,
+            -0.5625,
+            -0.25,
+            -0.125,
+            -0.125
+          ],
+          [
+            -0.0625,
+            -0.0625,
+            0.0,
+            0.3125,
+            0.25,
+            0.1875
+          ],
+          [
+            0.1875,
+            0.5,
+            1.3125,
+            1.125,
+            0.3125,
+            -0.3125
+          ],
+          [
+            -0.5625,
+            0.25,
+            1.0625,
+            0.625,
+            -0.625,
+            -1.1875
+          ]
+        ]
+      },
+      "autres": [
+        {
+          "entrees": {
+            "chiffre": 7
+          },
+          "attendus": {
+            "sortie_h": [
+              [
+                -0.4375,
+                -0.9375,
+                -1.25,
+                -1.0,
+                -1.375,
+                -1.125
+              ],
+              [
+                0.3125,
+                0.375,
+                0.8125,
+                1.0,
+                0.5625,
+                -0.125
+              ],
+              [
+                0.8125,
+                1.75,
+                2.0625,
+                0.8125,
+                -0.1875,
+                -0.625
+              ],
+              [
+                -0.75,
+                -0.25,
+                -0.625,
+                -1.0625,
+                -1.9375,
+                -1.3125
+              ],
+              [
+                -0.25,
+                -0.25,
+                -1.0,
+                -1.125,
+                -1.125,
+                -0.25
+              ],
+              [
+                0.8125,
+                0.125,
+                -0.1875,
+                -1.0,
+                -0.3125,
+                0.0
+              ]
+            ]
+          }
+        }
+      ],
+      "affiche": [],
+      "erreurs": [],
+      "bravo": "C'est juste : le même calcul, avec un autre filtre, trouve d'autres formes. Un CNN en apprend des dizaines."
+    }
+  }
+}

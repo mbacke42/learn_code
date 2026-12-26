@@ -36,6 +36,16 @@
       "decimales": 1,
       "ligne": 10,
       "aide": "Taille des corrections à chaque tour"
+    },
+    {
+      "nom": "tours",
+      "avant": "range(",
+      "min": 1,
+      "max": 12,
+      "pas": 1,
+      "decimales": 0,
+      "ligne": 10,
+      "aide": "Nombre de tours d'apprentissage"
     }
   ],
   "explications": {
@@ -440,5 +450,6 @@
       ],
       "bravo": "C'est juste : tu as écrit un neurone qui apprend, sans aucune bibliothèque."
     }
-  }
+  },
+  "objectif": "Modifie w1, w2, b, taux (ou les curseurs) et vois le neurone apprendre en direct."
 }

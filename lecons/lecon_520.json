@@ -1,0 +1,596 @@
+{
+  "id": 520,
+  "module": "Réseaux de neurones",
+  "etape": 4,
+  "numero": 3,
+  "titre": "Quand le réseau apprend-il par cœur ?",
+  "intro": "Un gros réseau entraîné longtemps sur peu de données finit par retenir chaque exemple, bruit compris : la perte d'entraînement tend vers 0, mais la perte sur des données nouvelles remonte. C'est le sur-apprentissage. On le voit en comparant loss et val_loss : tant qu'elles baissent ensemble, le réseau apprend ; quand val_loss remonte, il apprend par cœur.",
+  "deja": "La validation pendant l'entraînement (517).",
+  "nouveau": "Le sous- et le sur-apprentissage, lus sur les courbes loss et val_loss ; la meilleure epoch.",
+  "objectif": "Regarde la courbe du bas : loss descend jusqu'à 0.03, mais val_loss est au plus bas à l'epoch 10, puis remonte jusqu'à 1.52. Passe n de 150 à 400 : l'écart se réduit.",
+  "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nn = 150\nX_train, y_train = X_train[:n], y_train[:n]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(64, activation=\"relu\"))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_data=(X_val, y_val))\npertes = historique.history[\"loss\"]\nval_pertes = historique.history[\"val_loss\"]\nmeilleure = int(np.argmin(val_pertes)) + 1\necart = val_pertes[-1] - pertes[-1]\nprint(meilleure, pertes[-1], val_pertes[-1])",
+  "curseurs": [
+    {
+      "nom": "n",
+      "avant": "n = ",
+      "min": 50,
+      "max": 450,
+      "pas": 50,
+      "decimales": 0,
+      "ligne": 12,
+      "aide": "Le nombre de patientes pour l'entraînement"
+    },
+    {
+      "nom": "epochs",
+      "avant": "epochs=",
+      "min": 10,
+      "max": 200,
+      "pas": 10,
+      "decimales": 0,
+      "ligne": 23,
+      "aide": "Le nombre de passages"
+    }
+  ],
+  "notes_curseur": {
+    "n": [
+      [
+        150,
+        "Peu de patientes : le réseau a de quoi toutes les retenir. val_loss remonte vite."
+      ],
+      [
+        450,
+        "Plus de patientes : plus difficile de tout retenir. Avec 400, l'écart passe d'environ 1.49 à 1.11."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour trouver la meilleure epoch"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "3": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "4": {
+      "fr": "Importe le découpage.",
+      "morceaux": [
+        [
+          "train_test_split",
+          "ici pour faire entraînement et validation"
+        ]
+      ],
+      "sans": "le découpage plante."
+    },
+    "5": {
+      "fr": "Importe le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler",
+          "leçon 513"
+        ]
+      ],
+      "sans": "la normalisation plante."
+    },
+    "7": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "le même réseau à chaque fois"
+        ]
+      ],
+      "sans": "les courbes changent à chaque exécution."
+    },
+    "8": {
+      "fr": "Lit le diabète.",
+      "morceaux": [
+        [
+          "diabete.csv",
+          "768 patientes"
+        ]
+      ],
+      "sans": "pas de données."
+    },
+    "9": {
+      "fr": "Les mesures.",
+      "morceaux": [
+        [
+          "X",
+          "8 colonnes"
+        ]
+      ],
+      "sans": "X n'existe pas."
+    },
+    "10": {
+      "fr": "La réponse.",
+      "morceaux": [
+        [
+          "y",
+          "0 ou 1"
+        ]
+      ],
+      "sans": "y n'existe pas."
+    },
+    "11": {
+      "fr": "Garde 40 % des patientes pour la validation.",
+      "morceaux": [
+        [
+          "X_val",
+          "le réseau ne corrige jamais ses poids avec elles"
+        ]
+      ],
+      "sans": "pas de val_loss."
+    },
+    "12": {
+      "fr": "Le nombre de patientes pour apprendre.",
+      "morceaux": [
+        [
+          "150",
+          "peu : de quoi apprendre par cœur"
+        ]
+      ],
+      "sans": "n n'existe pas."
+    },
+    "13": {
+      "fr": "Ne garde que les n premières.",
+      "morceaux": [
+        [
+          "[:n]",
+          "les n premières lignes"
+        ]
+      ],
+      "sans": "le réseau aurait 460 patientes."
+    },
+    "14": {
+      "fr": "Le normaliseur.",
+      "morceaux": [
+        [
+          "StandardScaler()",
+          "appris sur l'entraînement"
+        ]
+      ],
+      "sans": "scaler n'existe pas."
+    },
+    "15": {
+      "fr": "Apprend et transforme l'entraînement.",
+      "morceaux": [
+        [
+          "fit_transform",
+          "X_train seulement"
+        ]
+      ],
+      "sans": "données brutes."
+    },
+    "16": {
+      "fr": "Transforme la validation.",
+      "morceaux": [
+        [
+          "transform",
+          "sans apprendre"
+        ]
+      ],
+      "sans": "validation brute."
+    },
+    "17": {
+      "fr": "Un gros réseau pour si peu de données.",
+      "morceaux": [
+        [
+          "Sequential",
+          "comme avant"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "18": {
+      "fr": "8 entrées.",
+      "morceaux": [
+        [
+          "shape=(8,)",
+          "8 mesures"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "19": {
+      "fr": "64 neurones cachés.",
+      "morceaux": [
+        [
+          "64",
+          "beaucoup de poids : de quoi retenir chaque patiente"
+        ]
+      ],
+      "sans": "le réseau serait plus petit."
+    },
+    "20": {
+      "fr": "32 neurones cachés.",
+      "morceaux": [
+        [
+          "32",
+          "une deuxième grosse couche"
+        ]
+      ],
+      "sans": "une seule couche cachée."
+    },
+    "21": {
+      "fr": "La sortie.",
+      "morceaux": [
+        [
+          "sigmoid",
+          "une probabilité"
+        ]
+      ],
+      "sans": "pas de réponse."
+    },
+    "22": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "adam",
+          "l'optimiseur par défaut"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "23": {
+      "fr": "Entraîne longtemps, en surveillant la validation.",
+      "morceaux": [
+        [
+          "epochs=150",
+          "beaucoup"
+        ],
+        [
+          "validation_data=(X_val, y_val)",
+          "val_loss est calculée sur ces patientes"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "24": {
+      "fr": "La perte d'entraînement, epoch par epoch.",
+      "morceaux": [
+        [
+          "\"loss\"",
+          "150 valeurs"
+        ]
+      ],
+      "sans": "pertes n'existe pas."
+    },
+    "25": {
+      "fr": "La perte de validation, epoch par epoch.",
+      "morceaux": [
+        [
+          "\"val_loss\"",
+          "150 valeurs"
+        ]
+      ],
+      "sans": "val_pertes n'existe pas."
+    },
+    "26": {
+      "fr": "L'epoch où val_loss est la plus basse.",
+      "morceaux": [
+        [
+          "np.argmin",
+          "la position du plus petit"
+        ],
+        [
+          "+ 1",
+          "les epochs se comptent à partir de 1"
+        ]
+      ],
+      "sans": "meilleure n'existe pas."
+    },
+    "27": {
+      "fr": "L'écart final entre validation et entraînement.",
+      "morceaux": [
+        [
+          "val_pertes[-1] - pertes[-1]",
+          "grand écart : apprentissage par cœur"
+        ]
+      ],
+      "sans": "ecart n'existe pas."
+    },
+    "28": {
+      "fr": "Affiche la meilleure epoch et les deux pertes finales.",
+      "morceaux": [
+        [
+          "10",
+          "environ : après, val_loss remonte"
+        ]
+      ],
+      "sans": "tu ne vois pas le résultat."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "loss finit vers 0.03 et val_loss vers 1.52.",
+      "ligne": "print(meilleure, pertes[-1], val_pertes[-1])",
+      "question": "Que se passe-t-il ?",
+      "choix": [
+        [
+          "Le réseau a retenu les 150 patientes, mais se trompe sur les nouvelles",
+          "Oui : c'est le sur-apprentissage. Il a appris le bruit de ces patientes, pas la règle."
+        ],
+        [
+          "Le réseau est parfait",
+          "Non : seule la perte d'entraînement est basse."
+        ],
+        [
+          "Le réseau n'a pas assez appris",
+          "Non : ce serait le sous-apprentissage, avec loss et val_loss toutes deux hautes."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "loss et val_loss restent toutes les deux hautes et plates.",
+      "ligne": "historique = model.fit(...)",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Le sous-apprentissage : le réseau est trop petit, ou pas assez entraîné",
+          "Oui : on agrandit le réseau, on entraîne plus longtemps, ou on augmente le taux."
+        ],
+        [
+          "Le sur-apprentissage",
+          "Non : il faudrait une loss basse."
+        ],
+        [
+          "Aucun",
+          "Non : le réseau n'a rien appris."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "val_loss est au plus bas à l'epoch 10.",
+      "ligne": "meilleure = int(np.argmin(val_pertes)) + 1",
+      "question": "Quel réseau aurait-il fallu garder ?",
+      "choix": [
+        [
+          "Celui de l'epoch 10",
+          "Oui : c'est là qu'il marchait le mieux sur des données nouvelles. L'arrêt anticipé (522) le fait tout seul."
+        ],
+        [
+          "Celui de l'epoch 150",
+          "Non : il a appris par cœur."
+        ],
+        [
+          "Celui de l'epoch 1",
+          "Non : il n'avait encore rien appris."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On passe n de 150 à 400.",
+      "ligne": "n = 400",
+      "question": "Pourquoi l'écart se réduit-il ?",
+      "choix": [
+        [
+          "Retenir 400 patientes par cœur est plus difficile : le réseau doit trouver la règle",
+          "Oui : plus de données est souvent le meilleur remède. Sinon, on freine le réseau (521)."
+        ],
+        [
+          "Le réseau est plus gros",
+          "Non : il est identique."
+        ],
+        [
+          "La validation est plus facile",
+          "Non : elle n'a pas changé."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la mesure du sur-apprentissage.",
+    "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nn = 150\nX_train, y_train = X_train[:n], y_train[:n]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(64, activation=\"relu\"))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, ___=(X_val, y_val))\npertes = historique.history[\"loss\"]\nval_pertes = historique.history[\"___\"]\nmeilleure = int(np.___(val_pertes)) + 1\necart = val_pertes[-1] - pertes[-1]\nprint(meilleure, pertes[-1], val_pertes[-1])",
+    "trous": [
+      {
+        "ok": [
+          "validation_data"
+        ],
+        "indice": "Premier trou : donner soi-même les données de validation."
+      },
+      {
+        "ok": [
+          "val_loss"
+        ],
+        "indice": "Deuxième trou : la perte sur la validation."
+      },
+      {
+        "ok": [
+          "argmin"
+        ],
+        "indice": "Troisième trou : la position de la plus petite valeur."
+      }
+    ],
+    "bravo": "C'est juste : val_loss remonte bien après sa meilleure epoch."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code plante après l'entraînement. Répare-le.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nn = 150\nX_train, y_train = X_train[:n], y_train[:n]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(64, activation=\"relu\"))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_split=0)\npertes = historique.history[\"loss\"]\nval_pertes = historique.history[\"val_loss\"]\nmeilleure = int(np.argmin(val_pertes)) + 1\necart = val_pertes[-1] - pertes[-1]\nprint(meilleure, pertes[-1], val_pertes[-1])",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "ecart": [
+            0.74,
+            20.0
+          ],
+          "meilleure": [
+            1,
+            80
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_val",
+            "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+          ]
+        ],
+        "hors_bornes": {
+          "ecart": "L'écart entre val_loss et loss est trop petit : le réseau n'apprend pas assez par cœur. Garde 150 lignes, le gros réseau et 150 epochs."
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              64,
+              "relu"
+            ],
+            [
+              "Dense",
+              32,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "bravo": "Réparé : sans données de validation, Keras ne calcule pas val_loss, et l'historique n'en a pas."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais il ne montre presque pas de sur-apprentissage. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nn = 150\nX_train, y_train = X_train[:n], y_train[:n]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(2, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_data=(X_val, y_val))\npertes = historique.history[\"loss\"]\nval_pertes = historique.history[\"val_loss\"]\nmeilleure = int(np.argmin(val_pertes)) + 1\necart = val_pertes[-1] - pertes[-1]\nprint(meilleure, pertes[-1], val_pertes[-1])",
+      "exercice": {
+        "entrees": {},
+        "attendus": {},
+        "autres": [],
+        "erreurs": [],
+        "affiche": [],
+        "fichiers": [
+          "donnees/diabete.csv"
+        ],
+        "bornes": {
+          "ecart": [
+            0.74,
+            20.0
+          ],
+          "meilleure": [
+            1,
+            80
+          ]
+        },
+        "interdits": [
+          [
+            "fit_transform\\(\\s*X_val",
+            "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+          ]
+        ],
+        "hors_bornes": {
+          "ecart": "L'écart entre val_loss et loss est trop petit : le réseau n'apprend pas assez par cœur. Garde 150 lignes, le gros réseau et 150 epochs."
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              64,
+              "relu"
+            ],
+            [
+              "Dense",
+              32,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "sigmoid"
+            ]
+          ],
+          "perte": "binary_crossentropy"
+        },
+        "bravo": "Réparé : pour retenir 150 patientes par cœur, il faut beaucoup de poids. Avec 2 neurones, le réseau n'a pas la place."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Reprends le code de la leçon avec n = 400 patientes d'entraînement au lieu de 150, sans rien changer d'autre. Range l'écart final val_loss − loss dans ecart et affiche-le.",
+    "indices": [
+      "Le même code, avec n = 400.",
+      "ecart = val_pertes[-1] - pertes[-1]",
+      "print(ecart)"
+    ],
+    "exercice": {
+      "entrees": {},
+      "attendus": {},
+      "autres": [],
+      "erreurs": [],
+      "affiche": [
+        "ecart"
+      ],
+      "fichiers": [
+        "donnees/diabete.csv"
+      ],
+      "bornes": {
+        "ecart": [
+          0.0,
+          1.46
+        ]
+      },
+      "requis": [
+        [
+          "n\\s*=\\s*400",
+          "Prends n = 400 patientes d'entraînement."
+        ]
+      ],
+      "bravo": "C'est juste : l'écart tombe vers 1.11, contre 1.49 avec 150 patientes. Plus de données, moins de par-cœur.",
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            64,
+            "relu"
+          ],
+          [
+            "Dense",
+            32,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "sigmoid"
+          ]
+        ],
+        "perte": "binary_crossentropy"
+      }
+    }
+  }
+}

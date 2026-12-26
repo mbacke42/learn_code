@@ -1,0 +1,615 @@
+{
+  "id": 531,
+  "module": "Réseaux de neurones",
+  "etape": 7,
+  "numero": 1,
+  "titre": "Comment prévoir la suite d'une série ?",
+  "intro": "Pour prévoir les colis de demain, on regarde les jours d'avant. On découpe la série en fenêtres : les 14 derniers jours sont les entrées, le jour suivant est la réponse. On coupe dans le temps, sans mélanger : on apprend sur le passé, on teste sur la suite. Et avant tout réseau, on calcule une référence simple, ici le même jour de la semaine passée : un réseau qui ne la bat pas ne sert à rien.",
+  "deja": "La régression avec Keras (516) et la normalisation.",
+  "nouveau": "Les fenêtres glissantes, le découpage dans le temps, le modèle de référence et l'erreur absolue moyenne d'une prévision.",
+  "objectif": "La référence (même jour, semaine passée) se trompe de 10.7 colis en moyenne, la veille de 37.1, et le réseau de 9.1. Le dessin montre les 60 derniers jours : réel et prévu.",
+  "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
+  "curseurs": [
+    {
+      "nom": "fenetre",
+      "avant": "fenetre = ",
+      "min": 7,
+      "max": 42,
+      "pas": 7,
+      "decimales": 0,
+      "ligne": 8,
+      "aide": "Le nombre de jours que le réseau regarde"
+    }
+  ],
+  "notes_curseur": {
+    "fenetre": [
+      [
+        7,
+        "7 jours : juste une semaine. La référence reste le même jour de la semaine passée."
+      ],
+      [
+        42,
+        "Plus de jours : le réseau voit plusieurs semaines, mais il a aussi plus de poids à apprendre et un peu moins de fenêtres."
+      ]
+    ]
+  },
+  "explications": {
+    "1": {
+      "fr": "Importe Keras.",
+      "morceaux": [
+        [
+          "keras",
+          "le réseau"
+        ]
+      ],
+      "sans": "keras n'existe pas."
+    },
+    "2": {
+      "fr": "Importe NumPy.",
+      "morceaux": [
+        [
+          "np",
+          "pour les fenêtres et les erreurs"
+        ]
+      ],
+      "sans": "np n'existe pas."
+    },
+    "3": {
+      "fr": "Importe pandas.",
+      "morceaux": [
+        [
+          "pd",
+          "pour lire le fichier"
+        ]
+      ],
+      "sans": "pd n'existe pas."
+    },
+    "4": {
+      "fr": "Importe matplotlib.",
+      "morceaux": [
+        [
+          "plt",
+          "pour dessiner la prévision"
+        ]
+      ],
+      "sans": "pas de dessin."
+    },
+    "6": {
+      "fr": "Fixe le hasard.",
+      "morceaux": [
+        [
+          "1",
+          "le même réseau à chaque fois"
+        ]
+      ],
+      "sans": "l'erreur change à chaque exécution."
+    },
+    "7": {
+      "fr": "Les colis de chaque jour, sur deux ans.",
+      "morceaux": [
+        [
+          "demande.csv",
+          "730 jours, inventés"
+        ],
+        [
+          ".astype(float)",
+          "des nombres à virgule, pour les calculs"
+        ]
+      ],
+      "sans": "pas de série."
+    },
+    "8": {
+      "fr": "Le nombre de jours regardés.",
+      "morceaux": [
+        [
+          "14",
+          "deux semaines"
+        ]
+      ],
+      "sans": "fenetre n'existe pas."
+    },
+    "9": {
+      "fr": "Les fenêtres : 14 jours de suite, à chaque position.",
+      "morceaux": [
+        [
+          "serie[i:i + fenetre]",
+          "du jour i au jour i + 13"
+        ],
+        [
+          "716",
+          "fenêtres en tout"
+        ]
+      ],
+      "sans": "pas d'entrées."
+    },
+    "10": {
+      "fr": "La réponse de chaque fenêtre : le jour qui la suit.",
+      "morceaux": [
+        [
+          "serie[fenetre:]",
+          "à partir du 15e jour"
+        ]
+      ],
+      "sans": "pas de réponses."
+    },
+    "11": {
+      "fr": "80 % des fenêtres pour apprendre.",
+      "morceaux": [
+        [
+          "int(...)",
+          "un nombre entier de fenêtres"
+        ]
+      ],
+      "sans": "coupe n'existe pas."
+    },
+    "12": {
+      "fr": "Coupe dans le temps : le passé pour apprendre, la suite pour tester.",
+      "morceaux": [
+        [
+          "X[:coupe]",
+          "les premières fenêtres"
+        ],
+        [
+          "X[coupe:]",
+          "les dernières, jamais vues"
+        ]
+      ],
+      "sans": "pas de test."
+    },
+    "13": {
+      "fr": "La référence : prévoir le même jour de la semaine passée.",
+      "morceaux": [
+        [
+          "X_test[:, -7]",
+          "le jour situé 7 jours avant la réponse"
+        ],
+        [
+          "np.abs",
+          "l'écart, sans son signe"
+        ]
+      ],
+      "sans": "on ne sait pas si le réseau fait mieux que rien."
+    },
+    "14": {
+      "fr": "La moyenne et l'écart-type de l'entraînement.",
+      "morceaux": [
+        [
+          "X_train",
+          "jamais le test"
+        ]
+      ],
+      "sans": "pas de normalisation."
+    },
+    "15": {
+      "fr": "Le réseau.",
+      "morceaux": [
+        [
+          "Sequential",
+          "un réseau dense, pour commencer"
+        ]
+      ],
+      "sans": "model n'existe pas."
+    },
+    "16": {
+      "fr": "14 entrées : les 14 jours.",
+      "morceaux": [
+        [
+          "shape=(fenetre,)",
+          "un nombre par jour"
+        ]
+      ],
+      "sans": "Keras ne connaît pas la taille."
+    },
+    "17": {
+      "fr": "32 neurones cachés.",
+      "morceaux": [
+        [
+          "relu",
+          "couche cachée"
+        ]
+      ],
+      "sans": "pas de couche cachée."
+    },
+    "18": {
+      "fr": "La sortie : un nombre, sans activation.",
+      "morceaux": [
+        [
+          "Dense(1)",
+          "les colis de demain"
+        ]
+      ],
+      "sans": "pas de prévision."
+    },
+    "19": {
+      "fr": "Prépare l'entraînement.",
+      "morceaux": [
+        [
+          "mean_squared_error",
+          "une régression"
+        ]
+      ],
+      "sans": "fit refuse."
+    },
+    "20": {
+      "fr": "Entraîne sur les fenêtres normalisées.",
+      "morceaux": [
+        [
+          "(X_train - moyenne) / ecart",
+          "les entrées autour de 0"
+        ],
+        [
+          "(y_train - moyenne) / ecart",
+          "les réponses aussi"
+        ]
+      ],
+      "sans": "pas d'apprentissage."
+    },
+    "21": {
+      "fr": "Prévoit le test, puis revient en colis.",
+      "morceaux": [
+        [
+          "* ecart + moyenne",
+          "défait la normalisation"
+        ]
+      ],
+      "sans": "prevus n'existe pas."
+    },
+    "22": {
+      "fr": "L'erreur moyenne du réseau, en colis.",
+      "morceaux": [
+        [
+          "np.abs(prevus - y_test)",
+          "l'écart de chaque jour"
+        ]
+      ],
+      "sans": "pas de comparaison."
+    },
+    "23": {
+      "fr": "Affiche la référence et le réseau.",
+      "morceaux": [
+        [
+          "10.7",
+          "environ, pour la référence"
+        ],
+        [
+          "9.1",
+          "environ, pour le réseau"
+        ]
+      ],
+      "sans": "tu ne vois pas la comparaison."
+    },
+    "24": {
+      "fr": "Dessine les 60 derniers jours réels.",
+      "morceaux": [
+        [
+          "[-60:]",
+          "les deux derniers mois"
+        ]
+      ],
+      "sans": "pas de courbe réelle."
+    },
+    "25": {
+      "fr": "Dessine les prévisions des mêmes jours.",
+      "morceaux": [
+        [
+          "label",
+          "le nom dans la légende"
+        ]
+      ],
+      "sans": "pas de courbe prévue."
+    },
+    "26": {
+      "fr": "Ajoute la légende.",
+      "morceaux": [
+        [
+          "legend",
+          "réel et prévu"
+        ]
+      ],
+      "sans": "on ne sait pas quelle courbe est laquelle."
+    },
+    "27": {
+      "fr": "Affiche le dessin.",
+      "morceaux": [
+        [
+          "show",
+          "dans la page"
+        ]
+      ],
+      "sans": "le dessin reste caché."
+    }
+  },
+  "deviner": [
+    {
+      "avant": "La série a 730 jours, et la fenêtre fait 14 jours.",
+      "ligne": "X = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])",
+      "question": "Combien de fenêtres obtient-on ?",
+      "choix": [
+        [
+          "716",
+          "Oui : 730 − 14. La dernière fenêtre doit encore avoir un jour après elle pour la réponse."
+        ],
+        [
+          "730",
+          "Non : les 14 premiers jours n'ont pas assez de passé."
+        ],
+        [
+          "52",
+          "Non : les fenêtres se chevauchent, elles avancent d'un jour à la fois."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "On mélange les fenêtres avec train_test_split avant de couper.",
+      "ligne": "train_test_split(X, y, test_size=0.2)",
+      "question": "Quel est le problème ?",
+      "choix": [
+        [
+          "Le réseau apprendrait sur des jours qui suivent ceux du test : il verrait l'avenir",
+          "Oui : une fenêtre de test et une fenêtre d'entraînement se chevauchent presque. Le score serait trop beau."
+        ],
+        [
+          "Aucun",
+          "Non : en série, on coupe dans le temps."
+        ],
+        [
+          "Le test serait trop petit",
+          "Non : la taille ne change pas."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "La veille donne une erreur de 37.1, le même jour de la semaine passée 10.7.",
+      "ligne": "reference = np.mean(np.abs(X_test[:, -7] - y_test))",
+      "question": "Pourquoi la semaine passée est-elle bien meilleure ?",
+      "choix": [
+        [
+          "La demande suit un rythme de semaine : un lundi ressemble au lundi d'avant, pas au dimanche",
+          "Oui : la meilleure référence dépend de la série. On en essaie toujours plusieurs."
+        ],
+        [
+          "Parce que 7 est plus grand que 1",
+          "Non : c'est le rythme de la semaine qui compte."
+        ],
+        [
+          "Par hasard",
+          "Non : l'écart est trop grand pour un hasard."
+        ]
+      ],
+      "bon": 0
+    },
+    {
+      "avant": "Le réseau se trompe de 9.1 colis en moyenne, la référence de 10.7.",
+      "ligne": "print(reference, erreur)",
+      "question": "Que conclure ?",
+      "choix": [
+        [
+          "Le réseau apporte un peu, et il fallait la référence pour le savoir",
+          "Oui : sans référence, une erreur de 9 colis ne dit rien. Avec, on sait qu'on gagne environ 15 %."
+        ],
+        [
+          "Le réseau est inutile",
+          "Non : il fait mieux que la référence."
+        ],
+        [
+          "Le réseau est parfait",
+          "Non : il se trompe encore de plusieurs colis par jour."
+        ]
+      ],
+      "bon": 0
+    }
+  ],
+  "completer": {
+    "consigne": "Complète la préparation de la série.",
+    "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + ___] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:___], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, ___] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
+    "trous": [
+      {
+        "ok": [
+          "fenetre"
+        ],
+        "indice": "Premier trou : chaque fenêtre contient fenetre jours."
+      },
+      {
+        "ok": [
+          "coupe"
+        ],
+        "indice": "Deuxième trou : on coupe à la même place que pour y."
+      },
+      {
+        "ok": [
+          "-7"
+        ],
+        "indice": "Troisième trou : le même jour de la semaine passée, 7 jours avant la réponse."
+      }
+    ],
+    "bravo": "C'est juste : des fenêtres, un découpage dans le temps et une référence."
+  },
+  "reparer": [
+    {
+      "consigne": "Ce code tourne, et son erreur est même très basse. Pourtant, il triche. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=1)\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
+      "exercice": {
+        "entrees": {
+          "fenetre": 14
+        },
+        "attendus": {
+          "reference": 10.70138888888889
+        },
+        "autres": [],
+        "affiche": [
+          "reference",
+          "erreur"
+        ],
+        "fichiers": [
+          "donnees/demande.csv"
+        ],
+        "bornes": {
+          "erreur": [
+            0.0,
+            11.7
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              32,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "linear"
+            ]
+          ],
+          "perte": "mean_squared_error"
+        },
+        "interdits": [
+          [
+            "train_test_split",
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          ],
+          [
+            "(X_test|X|serie)\\.(mean|std)\\(\\)",
+            "La moyenne et l'écart-type doivent venir de l'entraînement seulement : X_train.mean() et X_train.std()."
+          ]
+        ],
+        "erreurs": [
+          {
+            "nom": "reference",
+            "valeur": 37.09722222222222,
+            "message": "La référence vaut 37.1 : elle prend la veille (X_test[:, -1]). Ici, le meilleur repère est le même jour de la semaine passée : X_test[:, -7]."
+          }
+        ],
+        "hors_bornes": {
+          "erreur": "Le réseau ne fait pas mieux que la référence. Vérifie la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
+        },
+        "bravo": "Réparé : une série se coupe dans le temps. Le test doit venir après l'entraînement."
+      }
+    },
+    {
+      "consigne": "Celui-ci tourne, mais sa référence est bien trop facile à battre. Trouve pourquoi.",
+      "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -1] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
+      "exercice": {
+        "entrees": {
+          "fenetre": 14
+        },
+        "attendus": {
+          "reference": 10.70138888888889
+        },
+        "autres": [],
+        "affiche": [
+          "reference",
+          "erreur"
+        ],
+        "fichiers": [
+          "donnees/demande.csv"
+        ],
+        "bornes": {
+          "erreur": [
+            0.0,
+            11.7
+          ]
+        },
+        "keras": {
+          "couches": [
+            [
+              "Dense",
+              32,
+              "relu"
+            ],
+            [
+              "Dense",
+              1,
+              "linear"
+            ]
+          ],
+          "perte": "mean_squared_error"
+        },
+        "interdits": [
+          [
+            "train_test_split",
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          ],
+          [
+            "(X_test|X|serie)\\.(mean|std)\\(\\)",
+            "La moyenne et l'écart-type doivent venir de l'entraînement seulement : X_train.mean() et X_train.std()."
+          ]
+        ],
+        "erreurs": [
+          {
+            "nom": "reference",
+            "valeur": 37.09722222222222,
+            "message": "La référence vaut 37.1 : elle prend la veille (X_test[:, -1]). Ici, le meilleur repère est le même jour de la semaine passée : X_test[:, -7]."
+          }
+        ],
+        "hors_bornes": {
+          "erreur": "Le réseau ne fait pas mieux que la référence. Vérifie la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
+        },
+        "bravo": "Réparé : la référence doit être la meilleure règle simple, sinon le réseau a l'air meilleur qu'il n'est."
+      }
+    }
+  ],
+  "ecrire": {
+    "consigne": "Essaie une fenêtre de 28 jours. Reprends le code de la leçon avec fenetre = 28, sans le dessin. Range la référence dans reference et l'erreur du réseau dans erreur, puis affiche-les.",
+    "indices": [
+      "fenetre = 28",
+      "La référence reste X_test[:, -7] : 7 jours avant la réponse.",
+      "print(reference, erreur)"
+    ],
+    "exercice": {
+      "entrees": {
+        "fenetre": 28
+      },
+      "attendus": {
+        "reference": 10.801418439716311
+      },
+      "autres": [],
+      "affiche": [
+        "reference",
+        "erreur"
+      ],
+      "fichiers": [
+        "donnees/demande.csv"
+      ],
+      "bornes": {
+        "erreur": [
+          0.0,
+          11.8
+        ]
+      },
+      "keras": {
+        "couches": [
+          [
+            "Dense",
+            32,
+            "relu"
+          ],
+          [
+            "Dense",
+            1,
+            "linear"
+          ]
+        ],
+        "perte": "mean_squared_error"
+      },
+      "interdits": [
+        [
+          "train_test_split",
+          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+        ],
+        [
+          "(X_test|X|serie)\\.(mean|std)\\(\\)",
+          "La moyenne et l'écart-type doivent venir de l'entraînement seulement : X_train.mean() et X_train.std()."
+        ]
+      ],
+      "erreurs": [],
+      "hors_bornes": {
+        "erreur": "Le réseau ne fait pas mieux que la référence. Vérifie la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
+      },
+      "bravo": "C'est juste : avec 28 jours, environ 8.7 colis d'erreur, contre 10.8 pour la référence. (Avec 14 jours : 9.1.)"
+    }
+  }
+}
