@@ -1,0 +1,304 @@
+{
+ "id": 619,
+ "module": "Ingénierie d'IA",
+ "etape": 3,
+ "numero": 3,
+ "titre": "Pour classer des réclamations, faut-il un LLM ou un modèle classique ?",
+ "etapes_max": 6000,
+ "curseurs": [
+  {
+   "nom": "n_par_categorie",
+   "min": 1,
+   "max": 30,
+   "pas": 1,
+   "decimales": 0,
+   "ligne": 8,
+   "aide": "Le nombre de réclamations étiquetées par catégorie pour entraîner le modèle classique."
+  }
+ ],
+ "intro": "Un LLM n'est pas toujours le bon outil. Un modèle classique (TF-IDF et régression logistique, vus en Machine learning) est gratuit, rapide et prévisible, mais il lui faut des exemples étiquetés. Un LLM classe sans aucun exemple, mais chaque appel coûte. Tu vas les mettre face à face sur les mêmes 50 réclamations de test, et trouver à partir de combien d'exemples le modèle classique gagne. C'est la question que pose un ingénieur en IA avant chaque projet.",
+ "deja": "train_test_split, la régression logistique, TfidfVectorizer, et le prompt précis.",
+ "nouveau": "Comparer honnêtement un modèle classique et un LLM : même jeu de test, exactitude, coût, et nombre d'exemples nécessaires.",
+ "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nprint(len(petit), \"exemples pour le modèle classique :\", exact_ml)\nprint(\"LLM, sans aucun exemple :\", exact_llm)",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA de l'appli.",
+   "morceaux": [],
+   "sans": "ia.LLM n'existe pas."
+  },
+  "2": {
+   "fr": "pandas.",
+   "morceaux": [],
+   "sans": "pd.read_csv n'existe pas."
+  },
+  "3": {
+   "fr": "TF-IDF transforme un texte en nombres : un poids par mot, d'autant plus grand que le mot est rare dans les autres textes.",
+   "morceaux": [
+    [
+     "TfidfVectorizer",
+     "texte → vecteur de poids des mots"
+    ]
+   ],
+   "sans": "le modèle classique ne pourrait pas lire du texte."
+  },
+  "4": {
+   "fr": "La régression logistique, comme dans le module Machine learning, avec 5 classes.",
+   "morceaux": [],
+   "sans": "il n'y aurait pas de modèle classique."
+  },
+  "5": {
+   "fr": "Pour séparer les données d'entraînement et de test.",
+   "morceaux": [],
+   "sans": "train_test_split n'existe pas."
+  },
+  "6": {
+   "fr": "Les 200 réclamations.",
+   "morceaux": [],
+   "sans": "il n'y a rien à classer."
+  },
+  "7": {
+   "fr": "50 réclamations de test, mises de côté, avec la même proportion de chaque catégorie. Les deux modèles seront notés sur elles : la comparaison est honnête.",
+   "morceaux": [
+    [
+     "stratify=…",
+     "10 de chaque catégorie"
+    ],
+    [
+     "random_state=0",
+     "toujours le même tirage"
+    ]
+   ],
+   "sans": "les deux modèles ne seraient pas notés sur les mêmes messages."
+  },
+  "8": {
+   "fr": "Combien de réclamations étiquetées on donne au modèle classique, par catégorie. Déplace le curseur.",
+   "morceaux": [],
+   "sans": "on ne pourrait pas faire varier les exemples."
+  },
+  "9": {
+   "fr": "Les n premières réclamations de chaque catégorie de train.",
+   "morceaux": [
+    [
+     ".groupby(…).head(n)",
+     "n lignes par groupe"
+    ]
+   ],
+   "sans": "le modèle classique n'aurait rien pour apprendre."
+  },
+  "10": {
+   "fr": "Le TF-IDF, encore vide.",
+   "morceaux": [],
+   "sans": "les textes resteraient du texte."
+  },
+  "11": {
+   "fr": "Apprend le vocabulaire sur les exemples, les transforme en nombres, et entraîne la régression logistique.",
+   "morceaux": [
+    [
+     "fit_transform",
+     "apprend le vocabulaire et transforme"
+    ],
+    [
+     ".fit(X, y)",
+     "entraîne"
+    ]
+   ],
+   "sans": "il n'y aurait pas de modèle."
+  },
+  "12": {
+   "fr": "L'exactitude du modèle classique sur les 50 réclamations de test.",
+   "morceaux": [
+    [
+     "vec.transform",
+     "transforme avec le vocabulaire déjà appris, sans rien réapprendre"
+    ]
+   ],
+   "sans": "tu ne pourrais pas comparer."
+  },
+  "13": {
+   "fr": "Le modèle de langage.",
+   "morceaux": [],
+   "sans": "il n'y a pas de LLM."
+  },
+  "14": {
+   "fr": "Le classement par le LLM : le prompt précis de la leçon 605, sans aucun exemple.",
+   "morceaux": [],
+   "sans": "le LLM ne pourrait pas classer."
+  },
+  "15": {
+   "fr": "La consigne, la liste fermée et le format.",
+   "morceaux": [],
+   "sans": "le modèle répondrait à sa façon."
+  },
+  "16": {
+   "fr": "Le texte de la réponse.",
+   "morceaux": [],
+   "sans": "la fonction ne renverrait rien."
+  },
+  "17": {
+   "fr": "Le LLM classe les 50 réclamations de test.",
+   "morceaux": [],
+   "sans": "il n'y aurait pas de prédictions."
+  },
+  "18": {
+   "fr": "Son exactitude, sur les mêmes réclamations.",
+   "morceaux": [
+    [
+     "pd.Series(…, index=test.index)",
+     "aligne les prédictions sur les lignes de test"
+    ]
+   ],
+   "sans": "tu ne pourrais pas comparer."
+  },
+  "19": {
+   "fr": "Avec 10 exemples, le modèle classique se trompe beaucoup.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le score du modèle classique."
+  },
+  "20": {
+   "fr": "Le LLM fait 9 sur 10 sans aucun exemple. Monte le curseur : entre 10 et 30 exemples par catégorie, le modèle classique le rattrape, puis le dépasse, gratuitement.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le score du LLM."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le modèle classique n'a que 2 exemples par catégorie.",
+   "ligne": "exact_ml",
+   "question": "Que peut-on attendre ?",
+   "choix": [
+    [
+     "Un score faible : il n'a vu presque aucun mot de chaque catégorie",
+     "Oui : avec 10 phrases, la plupart des mots des réclamations de test lui sont inconnus."
+    ],
+    [
+     "Un score parfait",
+     "Non : il n'a pas assez appris."
+    ],
+    [
+     "Le même score que le LLM",
+     "Non : le LLM a appris le français sur des milliards de textes, le modèle classique seulement sur 10 phrases."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On a 150 réclamations étiquetées, et on doit en classer 10 000 par mois.",
+   "ligne": "LogisticRegression … ou llm.repondre …",
+   "question": "Quel choix est le plus raisonnable ?",
+   "choix": [
+    [
+     "Le modèle classique, s'il atteint la même exactitude : gratuit, rapide, toujours la même réponse",
+     "Oui : quand on a des étiquettes et que le modèle classique suffit, le LLM n'apporte que des coûts."
+    ],
+    [
+     "Toujours le LLM : c'est plus moderne",
+     "Non : on choisit selon l'exactitude, le coût et la fiabilité, pas la mode."
+    ],
+    [
+     "Aucun des deux",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Les deux modèles sont notés sur les 50 mêmes réclamations, jamais vues à l'entraînement.",
+   "ligne": "train_test_split(…, test_size=50, …)",
+   "question": "Pourquoi est-ce indispensable ?",
+   "choix": [
+    [
+     "Pour que la comparaison soit honnête : mêmes questions, et aucune triche par des exemples déjà vus",
+     "Oui : noter le modèle classique sur ses propres exemples d'entraînement le ferait paraître parfait."
+    ],
+    [
+     "Pour aller plus vite",
+     "Non."
+    ],
+    [
+     "Ce n'est pas indispensable",
+     "Non : c'est la base de toute évaluation."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : l'entraînement du modèle classique, puis la transformation des textes de test.",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).___(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.___(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nprint(len(petit), \"exemples pour le modèle classique :\", exact_ml)\nprint(\"LLM, sans aucun exemple :\", exact_llm)",
+  "trous": [
+   {
+    "ok": [
+     "fit"
+    ],
+    "indice": "Premier trou : la méthode qui entraîne un modèle."
+   },
+   {
+    "ok": [
+     "transform"
+    ],
+    "indice": "Deuxième trou : sur le test, on transforme sans rien réapprendre."
+   }
+  ],
+  "bravo": "C'est juste."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code plante sur le calcul de exact_ml. Lis l'erreur : le modèle reçoit du texte au lieu de nombres.",
+   "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(test[\"texte\"]) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nprint(len(petit), \"exemples pour le modèle classique :\", exact_ml)\nprint(\"LLM, sans aucun exemple :\", exact_llm)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "exact_ml": 0.42,
+     "exact_llm": 0.9
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : les textes de test doivent passer par le même TF-IDF, avec vec.transform.",
+    "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nprint(len(petit), \"exemples pour le modèle classique :\", exact_ml)\nprint(\"LLM, sans aucun exemple :\", exact_llm)"
+   }
+  },
+  {
+   "consigne": "Ce code annonce un modèle classique parfait, ce qui est trop beau. Regarde sur quelles réclamations il est noté.",
+   "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(petit[\"texte\"])) == petit[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nprint(len(petit), \"exemples pour le modèle classique :\", exact_ml)\nprint(\"LLM, sans aucun exemple :\", exact_llm)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "exact_ml": 0.42,
+     "exact_llm": 0.9
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : noté sur ses propres exemples d'entraînement, n'importe quel modèle paraît parfait. On note toujours sur le test.",
+    "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nprint(len(petit), \"exemples pour le modèle classique :\", exact_ml)\nprint(\"LLM, sans aucun exemple :\", exact_llm)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Entraîne le modèle classique sur tout train (150 réclamations) au lieu de quelques-unes, et range son exactitude sur test dans exact_ml_complet. Affiche-la.",
+  "indices": [
+   "Garde les lignes 1 à 7 de la leçon.",
+   "fit_transform(train[\"texte\"]) et train[\"categorie\"]",
+   "Note-le sur test, avec vec.transform."
+  ],
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(train[\"texte\"]), train[\"categorie\"])\nexact_ml_complet = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nprint(exact_ml_complet)",
+   "resultats": [
+    "exact_ml_complet"
+   ],
+   "aides": {
+    "exact_ml_complet": "Entraîne sur train en entier, note sur test."
+   },
+   "bravo": "C'est juste : avec 150 exemples, le modèle classique fait mieux que le LLM, gratuitement. Avec peu d'étiquettes, le LLM gagne ; avec beaucoup, le modèle classique.",
+   "contient": [
+    [
+     "train[",
+     "Entraîne sur train en entier."
+    ]
+   ],
+   "marge": 1e-06
+  }
+ }
+}

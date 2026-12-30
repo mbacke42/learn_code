@@ -1,0 +1,162 @@
+[
+ {
+  "titre": "Des morceaux plus petits",
+  "consigne": "Découpe toutes les procédures en morceaux d'au plus 20 mots, dans une liste morceaux, et range leur nombre dans nb_morceaux. Affiche-le.",
+  "indice": "morceaux += decouper(texte, taille=20) dans une boucle sur ia.lire_procedures().values()",
+  "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux = []\nfor texte in ia.lire_procedures().values():\n    morceaux += decouper(texte, taille=20)\nnb_morceaux = len(morceaux)\nprint(nb_morceaux)",
+  "pourquoi": "Des morceaux plus petits sont plus précis, mais une idée risque de tenir sur deux morceaux.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_morceaux": 29
+   },
+   "autres": [],
+   "affiche": [
+    "nb_morceaux"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "La bonne procédure",
+  "consigne": "Range dans meilleure_source la source du passage le plus proche de « À quelle heure ouvre le dépôt de Tagnon ? ». Affiche-la.",
+  "indice": "chercher(question, k=1)[0][0] : le premier passage, puis sa source.",
+  "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nmeilleure_source = chercher(\"À quelle heure ouvre le dépôt de Tagnon ?\", k=1)[0][0]\nprint(meilleure_source)",
+  "pourquoi": "La source sert à citer : l'utilisateur peut vérifier dans le document.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "meilleure_source": "depots"
+   },
+   "autres": [],
+   "affiche": [
+    "meilleure_source"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Des morceaux qui se chevauchent",
+  "consigne": "Écris decouper_chevauchant(texte, taille) : comme decouper (sans retirer de titre), mais chaque nouveau morceau commence par la dernière phrase du morceau précédent.",
+  "indice": "Au lieu de courant = [], écris courant = [courant[-1]].",
+  "code": null,
+  "solution": "import re\ndef decouper_chevauchant(texte, taille=40):\n    phrases = re.split(r\"(?<=[.!?])\\s+\", texte.strip())\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = [courant[-1]]\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nprint(decouper_chevauchant(\"Un deux. Trois quatre. Cinq six.\", 4))",
+  "pourquoi": "Le chevauchement évite qu'une idée sur deux phrases soit coupée entre deux morceaux, au prix de quelques morceaux en plus.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste.",
+   "appels": [
+    {
+     "appel": "decouper_chevauchant(\"Un deux. Trois quatre. Cinq six.\", 4)",
+     "attendu": [
+      "Un deux. Trois quatre.",
+      "Trois quatre. Cinq six."
+     ]
+    },
+    {
+     "appel": "decouper_chevauchant(\"A b c. D e. F g h. I.\", 5)",
+     "attendu": [
+      "A b c. D e.",
+      "D e. F g h.",
+      "F g h. I."
+     ]
+    },
+    {
+     "appel": "decouper_chevauchant(\"Une seule phrase ici.\", 40)",
+     "attendu": [
+      "Une seule phrase ici."
+     ]
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Des mots ou des morceaux de mots ?",
+  "consigne": "Pour « Je transporte des produits inflammables, quel papier faut-il ? », range dans source_mots la source du meilleur passage avec le TF-IDF de la leçon. Puis refais vec et X avec TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(3, 5)) (des morceaux de 3 à 5 lettres), et range dans source_lettres la nouvelle source. Affiche les deux.",
+  "indice": "Refais vec = … et X = vec.fit_transform(morceaux) : chercher utilise les nouvelles variables.",
+  "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nquestion = \"Je transporte des produits inflammables, quel papier faut-il ?\"\nsource_mots = chercher(question, k=1)[0][0]\nvec = TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(3, 5))\nX = vec.fit_transform(morceaux)\nsource_lettres = chercher(question, k=1)[0][0]\nprint(source_mots, source_lettres)",
+  "pourquoi": "Avec les mots entiers, « inflammables » (au pluriel) ne correspond à rien, et la recherche part vers la procédure froid. Les morceaux de lettres retrouvent « inflammable » dans « inflammables » : la bonne procédure. La base de l'appli (ia.BaseVectorielle) utilise ce réglage.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "source_mots": "froid",
+    "source_lettres": "dangereux"
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "La bonne taille de morceau",
+  "consigne": "Pour des tailles de 15, 40 puis 100 mots : redécoupe les procédures, refais le TF-IDF, calcule le rappel à 1 (la part des 7 questions dont le meilleur passage contient l'attendu) et ajoute-le à rappels ; ajoute aussi à longueurs le nombre moyen de mots par morceau. Affiche les deux listes.",
+  "indice": "Une boucle sur les tailles, qui contient la boucle sur les questions.",
+  "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nimport json\njeu = [cas for cas in json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\")) if cas[\"attendu\"] != \"Je ne sais pas\"]\nrappels, longueurs = [], []\nfor taille in [15, 40, 100]:\n    morceaux = []\n    for texte in ia.lire_procedures().values():\n        morceaux += decouper(texte, taille)\n    vec = TfidfVectorizer()\n    X = vec.fit_transform(morceaux)\n    trouves = 0\n    for cas in jeu:\n        scores = (X @ vec.transform([cas[\"question\"]]).T).toarray().ravel()\n        trouves += cas[\"attendu\"] in morceaux[scores.argmax()]\n    rappels.append(trouves / len(jeu))\n    longueurs.append(sum(len(m.split()) for m in morceaux) / len(morceaux))\nprint(rappels, longueurs)",
+  "pourquoi": "Le rappel est parfait dans les trois cas : sur ces petits documents, la bonne procédure est toujours trouvée. Mais à 100 mots, chaque passage envoyé au modèle est cinq fois plus long, donc plus cher, pour la même réponse. On choisit la taille en mesurant les deux.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "rappels": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "longueurs": [
+     15.633333333333333,
+     27.58823529411765,
+     78.16666666666667
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Une question sans réponse",
+  "consigne": "Range dans score_bon le score du meilleur passage pour « À quelle heure ouvre le dépôt de Tagnon ? », et dans score_parking celui pour « Quel est le prix d'un abonnement au parking du dépôt ? » (cette information n'existe dans aucune procédure). Affiche les deux.",
+  "indice": "chercher(question, k=1)[0][1] : le score du premier passage.",
+  "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nscore_bon = chercher(\"À quelle heure ouvre le dépôt de Tagnon ?\", k=1)[0][1]\nscore_parking = chercher(\"Quel est le prix d'un abonnement au parking du dépôt ?\", k=1)[0][1]\nprint(score_bon, score_parking)",
+  "pourquoi": "Surprise : la question sans réponse obtient un score aussi haut, parce que « prix », « dépôt » et « abonnement » ressemblent à des mots des procédures. Un score de recherche ne dit pas si la réponse est là. C'est au prompt de faire dire « Je ne sais pas » au modèle.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nscore_bon = chercher(\"À quelle heure ouvre le dépôt de Tagnon ?\", k=1)[0][1]\nscore_parking = chercher(\"Quel est le prix d'un abonnement au parking du dépôt ?\", k=1)[0][1]\nprint(score_bon, score_parking)",
+   "resultats": [
+    "score_bon",
+    "score_parking"
+   ],
+   "aides": {
+    "score_bon": "Le score du premier passage pour Tagnon.",
+    "score_parking": "Le score du premier passage pour le parking."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 6,
+  "niveau": "Moyen"
+ }
+]

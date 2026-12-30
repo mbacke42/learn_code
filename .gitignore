@@ -4,3 +4,4 @@ progression.json
 resultats/
 sauvegarde/
 .DS_Store
+.env

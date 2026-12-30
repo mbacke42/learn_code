@@ -1,0 +1,47 @@
+[
+ {
+  "titre": "Une faute dans le message",
+  "consigne": "Le dernier commit s'appelle « Afiche la taille ». Corrige son message en « Affiche la taille », sans créer de nouveau commit.",
+  "indice": "git commit --amend -m \"…\"",
+  "solution": "git commit --amend -m \"Affiche la taille\"",
+  "pourquoi": "--amend remplace le dernier commit : l'historique a toujours 5 commits, avec le bon message.",
+  "exercice": {
+   "git": true,
+   "solution": "git commit --amend -m \"Affiche la taille\"",
+   "bravo": "Juste : le message est corrigé.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\necho \"print(df.shape)\" >> analyse.py\ngit commit -am \"Afiche la taille\"",
+   "messages": [
+    null,
+    null,
+    null,
+    null,
+    "^Affiche la taille$"
+   ]
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le fichier oublié",
+  "consigne": "Tu as fait le commit « Affiche la taille », mais oublié d'y mettre ta modification de README.md. Ajoute-la à ce même commit, sans changer son message.",
+  "indice": "git add README.md, puis git commit --amend --no-edit",
+  "solution": "git add README.md\ngit commit --amend --no-edit",
+  "pourquoi": "--no-edit garde le message. Le commit contient maintenant les deux fichiers.",
+  "exercice": {
+   "git": true,
+   "solution": "git add README.md\ngit commit --amend --no-edit",
+   "bravo": "Juste : un seul commit, complet.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\necho \"print(df.shape)\" >> analyse.py\ngit commit -am \"Affiche la taille\"\necho \"## Résultats\" >> README.md",
+   "pieges": [
+    [
+     "git add README.md\ngit commit -m \"Ajoute README\"",
+     "Tu as créé un nouveau commit : il fallait compléter le dernier, avec --amend."
+    ]
+   ]
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

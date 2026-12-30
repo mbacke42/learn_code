@@ -1,0 +1,37 @@
+[
+ {
+  "titre": "Une branche sans y aller",
+  "consigne": "Crée la branche graphique, sans quitter main, puis affiche la liste des branches.",
+  "indice": "git branch graphique, puis git branch",
+  "solution": "git branch graphique\ngit branch",
+  "pourquoi": "git branch nom crée la branche sans y aller ; git switch -c crée et y va.",
+  "exercice": {
+   "git": true,
+   "solution": "git branch graphique\ngit branch",
+   "bravo": "Juste : deux branches, et tu es toujours sur main.",
+   "sortie": [
+    "^\\* main"
+   ],
+   "sortie_aide": "Termine par git branch."
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Une idée abandonnée",
+  "consigne": "La branche vieille-idee ne sert plus. Supprime-la, puis affiche la liste des branches.",
+  "indice": "git branch -d vieille-idee",
+  "solution": "git branch -d vieille-idee\ngit branch",
+  "pourquoi": "-d supprime une branche déjà fusionnée (ou vide) : Git protège les commits qui seraient perdus.",
+  "exercice": {
+   "git": true,
+   "solution": "git branch -d vieille-idee\ngit branch",
+   "bravo": "Juste : il ne reste que main.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit branch vieille-idee"
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "titre": "Deux serveurs",
+  "consigne": "Lance deux serveurs nginx : a sur le port 8081 de ton ordinateur, b sur le 8082. Teste les deux avec curl.",
+  "indice": "-p 8081:80 et -p 8082:80 : le port du conteneur reste 80.",
+  "code": null,
+  "solution": "docker run -d --name a -p 8081:80 nginx\ndocker run -d --name b -p 8082:80 nginx\ncurl http://localhost:8081\ncurl http://localhost:8082",
+  "pourquoi": "Deux conteneurs peuvent écouter sur le même port à l'intérieur : chacun est isolé. Ce sont les ports de ton ordinateur qui doivent être différents.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name a -p 8081:80 nginx\ndocker run -d --name b -p 8082:80 nginx\ncurl http://localhost:8081\ncurl http://localhost:8082",
+   "bravo": "Juste.",
+   "curl": true
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Jupyter sur un autre port",
+  "consigne": "Le port 8888 de ton ordinateur est déjà pris par un autre programme. Lance jupyter/scipy-notebook sous le nom labo, joignable sur le port 9999 de ton ordinateur, puis teste-le.",
+  "indice": "Seul le premier nombre change : -p 9999:8888.",
+  "code": null,
+  "solution": "docker run -d --name labo -p 9999:8888 jupyter/scipy-notebook\ncurl http://localhost:9999",
+  "pourquoi": "Jupyter écoute toujours sur 8888 dans le conteneur ; c'est le port de ton ordinateur qu'on choisit.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name labo -p 9999:8888 jupyter/scipy-notebook\ncurl http://localhost:9999",
+   "bravo": "Juste.",
+   "curl": true
+  },
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

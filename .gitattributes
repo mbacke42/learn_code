@@ -1,0 +1,6 @@
+# Les fins de ligne restent justes, quel que soit le système de celui qui récupère le projet
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.parquet binary
+*.png binary

@@ -1,0 +1,334 @@
+{
+ "id": 601,
+ "module": "Ingénierie d'IA",
+ "etape": 1,
+ "numero": 1,
+ "titre": "Comment un tokeniseur découpe-t-il le texte ?",
+ "intro": "Un LLM ne lit ni lettres ni mots : il lit des tokens. Pour les fabriquer, l'algorithme BPE part des lettres et fusionne, encore et encore, la paire de voisins la plus fréquente dans les textes. Tu vas coder toi-même ce comptage de paires, puis regarder le résultat de 600 fusions sur une vraie phrase. Les tokens comptent : c'est ainsi qu'on paie un modèle.",
+ "deja": "Les boucles for, zip, les dictionnaires et len.",
+ "nouveau": "Le comptage des paires voisines (le cœur de BPE), Counter, most_common, et le nombre de tokens d'un texte.",
+ "code": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] += 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")",
+ "explications": {
+  "1": {
+   "fr": "Charge la petite bibliothèque d'IA de l'appli : ici, pour son tokeniseur déjà entraîné.",
+   "morceaux": [
+    [
+     "import ia",
+     "tokeniseur, vecteurs, modèle simulé…"
+    ]
+   ],
+   "sans": "ia.Tokeniseur n'existe pas."
+  },
+  "2": {
+   "fr": "Counter est un dictionnaire qui compte : une clé absente vaut 0, donc on peut ajouter 1 sans vérifier.",
+   "morceaux": [
+    [
+     "Counter()",
+     "un dictionnaire de comptes, qui commence à 0"
+    ]
+   ],
+   "sans": "il faudrait tester à la main si chaque paire existe déjà."
+  },
+  "3": {
+   "fr": "Un tout petit « corpus » : les textes sur lesquels le tokeniseur apprend. « colis » revient trois fois.",
+   "morceaux": [],
+   "sans": "il n'y a rien à compter."
+  },
+  "4": {
+   "fr": "Le compteur des paires de lettres voisines, vide au départ.",
+   "morceaux": [],
+   "sans": "tu ne peux pas compter."
+  },
+  "5": {
+   "fr": "Parcourt chaque mot du corpus.",
+   "morceaux": [
+    [
+     "for mot in mots:",
+     "un tour par mot, doublons compris"
+    ]
+   ],
+   "sans": "on ne regarderait aucun mot."
+  },
+  "6": {
+   "fr": "zip(mot, mot[1:]) associe chaque lettre à la suivante : c-o, o-l, l-i, i-s.",
+   "morceaux": [
+    [
+     "mot[1:]",
+     "le mot sans sa première lettre"
+    ],
+    [
+     "zip(…, …)",
+     "avance dans les deux en même temps"
+    ]
+   ],
+   "sans": "tu ne verrais pas les paires de voisins."
+  },
+  "7": {
+   "fr": "Ajoute 1 au compte de la paire. a + b colle les deux lettres : « l » + « i » donne « li ».",
+   "morceaux": [
+    [
+     "+= 1",
+     "ajoute 1 au compte"
+    ]
+   ],
+   "sans": "rien ne serait compté."
+  },
+  "8": {
+   "fr": "La paire la plus fréquente, et son nombre : « li », 5 fois (3 dans colis, 2 dans client). C'est elle que BPE fusionne en premier.",
+   "morceaux": [
+    [
+     "most_common(1)",
+     "la liste du 1er plus fréquent : [(paire, nombre)]"
+    ],
+    [
+     "[0]",
+     "le premier élément de cette liste"
+    ],
+    [
+     "meilleure, nb =",
+     "range la paire et le nombre dans deux variables"
+    ]
+   ],
+   "sans": "tu ne saurais pas quoi fusionner."
+  },
+  "9": {
+   "fr": "Les 3 paires les plus fréquentes.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le classement."
+  },
+  "10": {
+   "fr": "Affiche la première fusion. Un vrai tokeniseur recommence : il remplace l, i par li partout, recompte, refusionne… des milliers de fois.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le résultat."
+  },
+  "11": {
+   "fr": "Le tokeniseur de l'appli : 600 fusions apprises sur les textes de l'entreprise.",
+   "morceaux": [
+    [
+     "ia.Tokeniseur()",
+     "un vrai BPE, en petit"
+    ]
+   ],
+   "sans": "tu ne peux pas découper la phrase."
+  },
+  "12": {
+   "fr": "Découpe une vraie phrase. « ▁ » marque un début de mot. « colis » et « retard », fréquents, tiennent en un token ; « surgelé », plus rare, est coupé en morceaux.",
+   "morceaux": [
+    [
+     "tok.decouper(…)",
+     "la liste des tokens"
+    ]
+   ],
+   "sans": "tu ne vois pas comment le modèle lit la phrase."
+  },
+  "13": {
+   "fr": "Affiche les tokens.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le découpage."
+  },
+  "14": {
+   "fr": "14 tokens pour 7 mots : la ponctuation et les mots rares en ajoutent. On paie au token, pas au mot.",
+   "morceaux": [],
+   "sans": "tu ne vois pas la différence."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le corpus contient 3 fois « colis » et 2 fois « client ».",
+   "ligne": "meilleure, nb = paires.most_common(1)[0]",
+   "question": "Quelle paire sera fusionnée en premier ?",
+   "choix": [
+    [
+     "« co », la première paire de colis",
+     "Non : « co » n'apparaît que 3 fois. BPE choisit la paire la plus fréquente dans tout le corpus."
+    ],
+    [
+     "« li », présente dans les deux mots",
+     "Oui : 3 fois dans colis et 2 fois dans client, 5 fois en tout."
+    ],
+    [
+     "« ca », la première du dernier mot",
+     "Non : une seule fois."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "« surgelé » est rare dans les textes de l'entreprise.",
+   "ligne": "tok.decouper(\"surgelé\")",
+   "question": "Combien de tokens donne-t-il ?",
+   "choix": [
+    [
+     "Un seul : c'est un mot",
+     "Non : seuls les mots fréquents finissent en un token, car leurs paires ont été fusionnées très tôt."
+    ],
+    [
+     "Plusieurs morceaux : ▁sur, g, el, é",
+     "Oui : le tokeniseur assemble un mot rare avec des morceaux plus petits qu'il connaît."
+    ],
+    [
+     "Aucun : le modèle ignore ce mot",
+     "Non : au pire, on découpe lettre par lettre. Un tokeniseur ne bloque jamais."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un modèle facture 0,003 € pour 1 000 tokens.",
+   "ligne": "len(morceaux)",
+   "question": "Pourquoi compter en tokens plutôt qu'en mots ?",
+   "choix": [
+    [
+     "Parce que le prix, la vitesse et la taille maximale d'une demande se comptent en tokens",
+     "Oui : la fenêtre de contexte, la facture et le temps de réponse dépendent du nombre de tokens."
+    ],
+    [
+     "Parce qu'un token est toujours un mot",
+     "Non : ici, 14 tokens pour 7 mots."
+    ],
+    [
+     "Pour rien : seuls les mots comptent",
+     "Non : le modèle ne voit jamais de mots, seulement des numéros de tokens."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque pour associer chaque lettre à sa voisine, puis trouver la paire la plus fréquente.",
+  "code": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[___:]):\n        paires[a + b] += 1\nmeilleure, nb = paires.___(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")",
+  "trous": [
+   {
+    "ok": [
+     "1"
+    ],
+    "indice": "Premier trou : le mot décalé d'une lettre commence à la position…"
+   },
+   {
+    "ok": [
+     "most_common"
+    ],
+    "indice": "Deuxième trou : la méthode de Counter qui donne les plus fréquents."
+   }
+  ],
+  "bravo": "C'est juste : c'est exactement le premier pas de l'entraînement d'un tokeniseur BPE."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais il annonce la mauvaise fusion, avec 1 seule fois. Regarde la ligne qui compte.",
+   "code": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] = 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "meilleure": "li",
+     "nb": 5
+    },
+    "autres": [],
+    "affiche": [
+     "meilleure"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : = 1 remettait le compte à 1 à chaque fois ; += 1 l'augmente.",
+    "solution": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] += 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")"
+   }
+  },
+  {
+   "consigne": "Ce code ne plante pas, mais ses « paires » sont des lettres doublées : cc, oo, ll… Trouve l'oubli.",
+   "code": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot):\n        paires[a + b] += 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "meilleure": "li",
+     "nb": 5
+    },
+    "autres": [],
+    "affiche": [
+     "meilleure"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : sans [1:], chaque lettre était associée à elle-même au lieu de sa voisine.",
+    "solution": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] += 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")"
+   }
+  },
+  {
+   "consigne": "Ce code plante au moment de découper la phrase. Lis l'erreur.",
+   "code": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] += 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "morceaux": [
+      "▁le",
+      "▁colis",
+      "▁sur",
+      "g",
+      "el",
+      "é",
+      "▁est",
+      "▁ar",
+      "r",
+      "iv",
+      "é",
+      "▁en",
+      "▁retard",
+      "."
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans parenthèses, tok était la recette du tokeniseur, pas un tokeniseur prêt à servir.",
+    "solution": "import ia\nfrom collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\npaires = Counter()\nfor mot in mots:\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] += 1\nmeilleure, nb = paires.most_common(1)[0]\nprint(paires.most_common(3))\nprint(\"première fusion :\", meilleure, nb, \"fois\")\ntok = ia.Tokeniseur()\nmorceaux = tok.decouper(\"Le colis surgelé est arrivé en retard.\")\nprint(morceaux)\nprint(len(morceaux), \"tokens pour 7 mots\")"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une fonction compter_paires(mots) qui reçoit une liste de mots et renvoie un dictionnaire : pour chaque paire de lettres voisines (comme « li »), le nombre de fois qu'elle apparaît dans tous les mots.",
+  "indices": [
+   "Reprends les lignes 4 à 7 de la leçon, dans une fonction.",
+   "Le paramètre s'appelle mots : n'utilise pas la liste de la leçon.",
+   "Termine par return dict(paires)."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ta fonction est le premier pas de l'entraînement d'un tokeniseur.",
+   "appels": [
+    {
+     "appel": "compter_paires([\"ab\", \"ab\", \"bc\"])",
+     "attendu": {
+      "ab": 2,
+      "bc": 1
+     }
+    },
+    {
+     "appel": "compter_paires([\"colis\"])",
+     "attendu": {
+      "co": 1,
+      "ol": 1,
+      "li": 1,
+      "is": 1
+     }
+    },
+    {
+     "appel": "compter_paires([\"camion\", \"client\"])",
+     "attendu": {
+      "ca": 1,
+      "am": 1,
+      "mi": 1,
+      "io": 1,
+      "on": 1,
+      "cl": 1,
+      "li": 1,
+      "ie": 1,
+      "en": 1,
+      "nt": 1
+     }
+    }
+   ],
+   "solution": "from collections import Counter\ndef compter_paires(mots):\n    paires = Counter()\n    for mot in mots:\n        for a, b in zip(mot, mot[1:]):\n            paires[a + b] += 1\n    return dict(paires)\nprint(compter_paires([\"colis\", \"client\"]))"
+  }
+ }
+}

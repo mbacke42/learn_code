@@ -1,0 +1,315 @@
+{
+ "id": 604,
+ "module": "Ingénierie d'IA",
+ "etape": 2,
+ "numero": 2,
+ "titre": "Comment le modèle choisit-il le mot suivant ?",
+ "intro": "Après ses couches d'attention, un LLM donne un score, un logit, à chaque token possible. Il les transforme en probabilités avec la softmax, puis en choisit un. La température règle l'audace du choix. Tu vas coder ces probabilités, comparer le choix glouton et le tirage au hasard, et voir comment top-k et top-p évitent les mots absurdes.",
+ "deja": "La softmax de la leçon précédente, NumPy et les dictionnaires.",
+ "nouveau": "Les logits, la température, le choix glouton, le tirage au hasard, top-k et top-p.",
+ "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ntemperature = 1.0\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np = probabilites(logits, temperature)\nglouton = mots[p.argmax()]\nrng = np.random.default_rng(0)\ntire = rng.choice(mots, p=p)\nprint({m: round(float(x), 2) for m, x in zip(mots, p)})\nprint(\"glouton :\", glouton, \"| tiré au hasard :\", tire)",
+ "curseurs": [
+  {
+   "nom": "temperature",
+   "min": 0.1,
+   "max": 3,
+   "pas": 0.1,
+   "decimales": 1,
+   "ligne": 7,
+   "aide": "Basse : toujours le mot le plus probable. Haute : des mots plus surprenants."
+  }
+ ],
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA, pour son petit modèle de mots.",
+   "morceaux": [],
+   "sans": "ia.ModeleMots n'existe pas."
+  },
+  "2": {
+   "fr": "NumPy, pour les calculs.",
+   "morceaux": [],
+   "sans": "np.exp n'existe pas."
+  },
+  "3": {
+   "fr": "Un tout petit modèle de langue : il a compté quels mots suivent quels mots dans les textes de l'entreprise. Un vrai LLM calcule ses scores avec des milliards de poids et tout le texte précédent, mais la suite du calcul est la même.",
+   "morceaux": [
+    [
+     "ia.ModeleMots()",
+     "les scores du mot suivant"
+    ]
+   ],
+   "sans": "tu n'as pas de scores."
+  },
+  "4": {
+   "fr": "Les scores des 5 mots qui peuvent suivre « camion ».",
+   "morceaux": [
+    [
+     "mm.scores(\"camion\")",
+     "un dictionnaire {mot suivant: logit}"
+    ]
+   ],
+   "sans": "il n'y a rien à choisir."
+  },
+  "5": {
+   "fr": "Les mots candidats, dans l'ordre.",
+   "morceaux": [
+    [
+     "list(dictionnaire)",
+     "la liste de ses clés"
+    ]
+   ],
+   "sans": "tu ne pourrais pas retrouver le mot choisi."
+  },
+  "6": {
+   "fr": "Leurs logits, dans un tableau NumPy.",
+   "morceaux": [],
+   "sans": "on ne pourrait pas calculer dessus."
+  },
+  "7": {
+   "fr": "La température. Déplace le curseur pour voir son effet.",
+   "morceaux": [],
+   "sans": "tu ne pourrais pas régler l'audace du modèle."
+  },
+  "8": {
+   "fr": "Transforme des logits en probabilités, selon la température.",
+   "morceaux": [],
+   "sans": "tu ne pourrais pas choisir."
+  },
+  "9": {
+   "fr": "Divise les logits par la température : une température basse écarte les scores, une haute les rapproche.",
+   "morceaux": [],
+   "sans": "la température ne servirait à rien."
+  },
+  "10": {
+   "fr": "L'exponentielle, après avoir retiré le maximum, comme dans la softmax de la leçon précédente.",
+   "morceaux": [],
+   "sans": "les probabilités ne seraient pas positives."
+  },
+  "11": {
+   "fr": "Divise par la somme : les probabilités font 1.",
+   "morceaux": [],
+   "sans": "elles ne feraient pas 1."
+  },
+  "12": {
+   "fr": "Les probabilités des 5 mots.",
+   "morceaux": [],
+   "sans": "il n'y a rien à tirer."
+  },
+  "13": {
+   "fr": "Le choix glouton : toujours le plus probable. C'est ce que fait un modèle à température 0.",
+   "morceaux": [
+    [
+     "p.argmax()",
+     "la position de la plus grande probabilité"
+    ]
+   ],
+   "sans": "tu ne verrais pas le choix le plus sûr."
+  },
+  "14": {
+   "fr": "Un générateur de hasard, avec une graine fixe pour retrouver le même tirage.",
+   "morceaux": [
+    [
+     "default_rng(0)",
+     "la graine 0"
+    ]
+   ],
+   "sans": "on ne pourrait pas tirer au hasard."
+  },
+  "15": {
+   "fr": "Le tirage : chaque mot a sa chance, selon sa probabilité. C'est ce que fait un modèle à température positive.",
+   "morceaux": [
+    [
+     "rng.choice(mots, p=p)",
+     "tire un mot selon les probabilités p"
+    ]
+   ],
+   "sans": "le modèle écrirait toujours la même chose."
+  },
+  "16": {
+   "fr": "Les probabilités, lisibles.",
+   "morceaux": [],
+   "sans": "tu ne les vois pas."
+  },
+  "17": {
+   "fr": "Le choix glouton et le tirage.",
+   "morceaux": [],
+   "sans": "tu ne vois pas les choix."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "La température passe de 1 à 0,2.",
+   "ligne": "z = logits / temperature",
+   "question": "Que devient la probabilité du mot le plus probable ?",
+   "choix": [
+    [
+     "Elle augmente, presque jusqu'à 1",
+     "Oui : diviser par 0,2 multiplie les écarts par 5. Le modèle devient prévisible."
+    ],
+    [
+     "Elle baisse",
+     "Non : c'est l'effet d'une température haute."
+    ],
+    [
+     "Elle ne change pas",
+     "Non : la température change toutes les probabilités, sauf si tous les scores sont égaux."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Un assistant doit extraire un numéro de colis d'un e-mail.",
+   "ligne": "temperature = …",
+   "question": "Quelle température choisir ?",
+   "choix": [
+    [
+     "Basse (0 à 0,3)",
+     "Oui : on veut la même réponse exacte à chaque fois."
+    ],
+    [
+     "Haute (1,5 et plus)",
+     "Non : le modèle pourrait inventer des chiffres."
+    ],
+    [
+     "Ça n'a aucune importance",
+     "Non : la température change ce que le modèle écrit."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "À température 3, le modèle peut tirer un mot très improbable.",
+   "ligne": "rng.choice(mots, p=p)",
+   "question": "Comment l'éviter sans tout rendre prévisible ?",
+   "choix": [
+    [
+     "Ne garder que les mots les plus probables avant de tirer (top-k, top-p)",
+     "Oui : on coupe la longue traîne des mots absurdes, et on tire parmi les bons."
+    ],
+    [
+     "Tirer deux fois et garder le meilleur",
+     "Non : ça ne change pas le risque d'un mot absurde."
+    ],
+    [
+     "Mettre la température à 0",
+     "Non : le modèle deviendrait totalement prévisible."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : la division par la température, puis le choix glouton.",
+  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ntemperature = 1.0\ndef probabilites(logits, temperature):\n    z = logits / ___\n    e = np.exp(z - z.max())\n    return e / e.sum()\np = probabilites(logits, temperature)\nglouton = mots[p.___()]\nrng = np.random.default_rng(0)\ntire = rng.choice(mots, p=p)\nprint({m: round(float(x), 2) for m, x in zip(mots, p)})\nprint(\"glouton :\", glouton, \"| tiré au hasard :\", tire)",
+  "trous": [
+   {
+    "ok": [
+     "temperature"
+    ],
+    "indice": "Premier trou : le réglage de l'audace."
+   },
+   {
+    "ok": [
+     "argmax"
+    ],
+    "indice": "Deuxième trou : la position de la plus grande probabilité."
+   }
+  ],
+  "bravo": "C'est juste : tu sais ce que fait le réglage « temperature » de toutes les API de LLM."
+ },
+ "reparer": [
+  {
+   "consigne": "Avec des logits 1 000 fois plus grands, ce code affiche « overflow » puis plante : les probabilités contiennent nan. Répare la fonction, sans toucher aux logits.",
+   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values())) * 1000\ntemperature = 1.0\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z)\n    return e / e.sum()\np = probabilites(logits, temperature)\nglouton = mots[p.argmax()]\nrng = np.random.default_rng(0)\ntire = rng.choice(mots, p=p)\nprint({m: round(float(x), 2) for m, x in zip(mots, p)})\nprint(\"glouton :\", glouton, \"| tiré au hasard :\", tire)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "p": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "glouton": "arrive"
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : exp(3197) dépasse ce qu'un ordinateur sait écrire. En retirant le maximum, le plus grand exposant vaut 0 : le résultat est identique, sans débordement.",
+    "requis": [
+     [
+      "\\* *1000",
+      "Garde les logits multipliés par 1000."
+     ]
+    ],
+    "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values())) * 1000\ntemperature = 1.0\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np = probabilites(logits, temperature)\nglouton = mots[p.argmax()]\nrng = np.random.default_rng(0)\ntire = rng.choice(mots, p=p)\nprint({m: round(float(x), 2) for m, x in zip(mots, p)})\nprint(\"glouton :\", glouton, \"| tiré au hasard :\", tire)"
+   }
+  },
+  {
+   "consigne": "Ce code plante dans la fonction. Lis l'erreur.",
+   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ntemperature = 1.0\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum\np = probabilites(logits, temperature)\nglouton = mots[p.argmax()]\nrng = np.random.default_rng(0)\ntire = rng.choice(mots, p=p)\nprint({m: round(float(x), 2) for m, x in zip(mots, p)})\nprint(\"glouton :\", glouton, \"| tiré au hasard :\", tire)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "p": [
+      0.5292833648568062,
+      0.17653584609902045,
+      0.17653584609902045,
+      0.05882247147257645,
+      0.05882247147257645
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans parenthèses, e.sum est la méthode elle-même, pas la somme.",
+    "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ntemperature = 1.0\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np = probabilites(logits, temperature)\nglouton = mots[p.argmax()]\nrng = np.random.default_rng(0)\ntire = rng.choice(mots, p=p)\nprint({m: round(float(x), 2) for m, x in zip(mots, p)})\nprint(\"glouton :\", glouton, \"| tiré au hasard :\", tire)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une fonction top_k(p, k) qui reçoit un tableau de probabilités et renvoie un tableau de même taille : les k plus grandes probabilités sont gardées, les autres mises à 0, puis le tout est divisé par sa somme pour refaire 1.",
+  "indices": [
+   "np.argsort(p)[::-1][:k] donne les positions des k plus grandes.",
+   "np.zeros_like(p) crée un tableau de zéros de même taille.",
+   "Termine par return garde / garde.sum()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : c'est le réglage top_k des API de LLM.",
+   "appels": [
+    {
+     "appel": "top_k(np.array([0.5, 0.3, 0.2]), 2)",
+     "attendu": [
+      0.625,
+      0.37499999999999994,
+      0.0
+     ]
+    },
+    {
+     "appel": "top_k(np.array([0.1, 0.6, 0.3]), 1)",
+     "attendu": [
+      0.0,
+      1.0,
+      0.0
+     ]
+    },
+    {
+     "appel": "top_k(np.array([0.25, 0.25, 0.4, 0.1]), 3)",
+     "attendu": [
+      0.2777777777777778,
+      0.2777777777777778,
+      0.4444444444444445,
+      0.0
+     ]
+    }
+   ],
+   "solution": "import numpy as np\ndef top_k(p, k):\n    garde = np.zeros_like(p)\n    meilleurs = np.argsort(p)[::-1][:k]\n    garde[meilleurs] = p[meilleurs]\n    return garde / garde.sum()\nprint(top_k(np.array([0.5, 0.3, 0.2]), 2))"
+  }
+ }
+}

@@ -1,0 +1,156 @@
+"""Fiches du lexique : SQL et Spark."""
+
+
+def r(x, n=1):
+    return f"{round(x, n):.{n}f}".replace(".", ",")
+
+
+ventes = [10, 14, 9, 15]
+cumul = [sum(ventes[:i + 1]) for i in range(4)]
+assert cumul == [10, 24, 33, 48]
+lag = [None] + ventes[:-1]
+diff = [None] + [b - a for a, b in zip(ventes, ventes[1:])]
+assert diff == [None, 4, -5, 6]
+mm = [None, None] + [sum(ventes[i - 2:i + 1]) / 3 for i in range(2, 4)]
+assert [round(x, 1) for x in mm[2:]] == [11.0, 12.7]
+
+notes = [30, 25, 25, 20]
+def rangs(v):
+    rn = list(range(1, len(v) + 1))
+    rk = [1 + sum(x > y for x in v) for y in v]
+    dr = [1 + len({x for x in v if x > y}) for y in v]
+    return rn, rk, dr
+rn, rk, dr = rangs(notes)
+assert rk == [1, 2, 2, 4] and dr == [1, 2, 2, 3]
+
+part_lignes, part_n = 1_000_000, 8
+assert part_lignes // part_n == 125_000
+
+FICHES = [
+    {"id": "select_sql", "terme": "SELECT (requête SQL)", "theme": "SQL et Spark",
+     "variantes": ["SQL", "requête", "requêtes"], "sensible": ["SQL"], "code": ["SELECT", "FROM", "ORDER BY", "LIMIT", "DISTINCT", "AS"],
+     "definition": "Le langage pour interroger une base de données. SELECT choisit les colonnes, FROM la table, ORDER BY trie et LIMIT coupe le résultat.",
+     "utilite": "Les données d'une entreprise (commandes, tournées, factures) vivent presque toujours dans une base. Savoir écrire une requête évite d'attendre un export et permet d'aller chercher exactement ce qu'il faut.",
+     "exemple": "SELECT ville, retard\nFROM livraisons\nORDER BY retard DESC\nLIMIT 5\n→ les 5 livraisons les plus en retard.\nOrdre réel d'exécution : FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.",
+     "confondre": [["dataframe", "Une requête SQL et un enchaînement pandas répondent aux mêmes questions."]],
+     "voir": [401]},
+    {"id": "where_sql", "terme": "WHERE", "theme": "SQL et Spark",
+     "variantes": ["WHERE"], "sensible": ["WHERE"], "code": ["WHERE", "BETWEEN", "LIKE", "IN", "IS NULL"],
+     "definition": "La clause qui garde seulement les lignes qui remplissent une condition, avant tout regroupement.",
+     "utilite": "Restreindre aux livraisons d'une ville, d'une période ou d'un client avant de calculer. Plus on filtre tôt, plus la requête est rapide.",
+     "exemple": "SELECT * FROM livraisons\nWHERE ville = 'Reims' AND retard > 10",
+     "confondre": [["having", "WHERE filtre les lignes avant le regroupement ; HAVING filtre les groupes après."], ["filtre", "En pandas : df[(df.ville == \"Reims\") & (df.retard > 10)]."]],
+     "voir": [401]},
+    {"id": "group_by_sql", "terme": "GROUP BY", "theme": "SQL et Spark",
+     "variantes": ["GROUP BY", "groupBy"], "sensible": ["GROUP BY", "groupBy"], "code": ["GROUP BY", "groupBy", "COUNT", "SUM", "AVG", "MIN", "MAX"],
+     "definition": "Regrouper les lignes qui ont la même valeur dans une colonne, et calculer un résultat par groupe (COUNT, SUM, AVG…).",
+     "utilite": "Toutes les questions « par » : nombre de livraisons par chauffeur, chiffre d'affaires par client, retard moyen par ville.",
+     "exemple": "SELECT ville, COUNT(*) AS nb, AVG(retard) AS retard_moyen\nFROM livraisons\nGROUP BY ville",
+     "confondre": [["groupby", "En pandas : groupby ; en Spark : groupBy et agg."], ["having", "Pour garder certains groupes seulement, on ajoute HAVING."]],
+     "voir": [402, 306]},
+    {"id": "having", "terme": "HAVING", "theme": "SQL et Spark",
+     "variantes": ["HAVING"], "sensible": ["HAVING"], "code": ["HAVING"],
+     "definition": "Filtrer les groupes eux-mêmes, après le GROUP BY, à partir d'un résultat calculé.",
+     "utilite": "Garder seulement les villes qui ont plus de 50 livraisons, ou les clients dont le retard moyen dépasse 15 minutes.",
+     "exemple": "SELECT ville, AVG(retard)\nFROM livraisons\nGROUP BY ville\nHAVING COUNT(*) >= 50",
+     "confondre": [["where_sql", "WHERE ne connaît pas encore les groupes : WHERE COUNT(*) > 50 est une erreur."]],
+     "voir": [402]},
+    {"id": "left_join", "terme": "LEFT JOIN", "theme": "SQL et Spark",
+     "variantes": ["LEFT JOIN", "sans correspondance"], "sensible": ["LEFT JOIN"], "code": ["LEFT JOIN", "INNER JOIN", "ON"],
+     "definition": "Une jointure qui garde toutes les lignes de la table de gauche, même celles qui n'ont pas de correspondance à droite (leurs colonnes de droite sont alors vides).",
+     "utilite": "Trouver ce qui manque : les clients qui n'ont rien commandé, les camions sans aucune tournée ce mois-ci.",
+     "exemple": "SELECT c.nom, COUNT(l.id)\nFROM clients c LEFT JOIN livraisons l ON l.client_id = c.id\nGROUP BY c.nom\n→ les clients sans livraison apparaissent avec 0.\nCOUNT(*) les compterait 1 : il faut compter une colonne de droite.",
+     "confondre": [["jointure", "Une jointure simple (INNER) fait disparaître ces lignes sans correspondance."]],
+     "voir": [403]},
+    {"id": "cte", "terme": "WITH (requête nommée)", "theme": "SQL et Spark",
+     "variantes": ["WITH", "CTE", "sous-requête", "sous-requêtes"], "sensible": ["WITH", "CTE"], "code": ["WITH"],
+     "definition": "Donner un nom à un résultat intermédiaire avec WITH, puis l'utiliser comme une table. Une sous-requête est une requête placée à l'intérieur d'une autre.",
+     "utilite": "Découper une question difficile en étapes lisibles, comme on découperait un calcul en variables : d'abord le retard moyen par chauffeur, puis les chauffeurs au-dessus de la moyenne générale.",
+     "exemple": "WITH par_chauffeur AS (\n  SELECT chauffeur_id, AVG(retard) AS r FROM livraisons GROUP BY chauffeur_id)\nSELECT * FROM par_chauffeur\nWHERE r > (SELECT AVG(retard) FROM livraisons)",
+     "confondre": [["variable", "WITH joue le rôle d'une variable dans une requête."]],
+     "voir": [404]},
+    {"id": "fenetre_sql", "terme": "Fonction de fenêtre (OVER)", "theme": "SQL et Spark",
+     "variantes": ["fonction de fenêtre", "fonctions de fenêtre", "OVER", "Window", "PARTITION BY"], "sensible": ["OVER", "Window", "PARTITION BY"], "code": ["OVER", "PARTITION BY", "Window", "partitionBy", "orderBy", "rowsBetween"],
+     "definition": "Un calcul fait pour chaque ligne en regardant d'autres lignes de son groupe (PARTITION BY), dans un ordre donné (ORDER BY), sans réduire le nombre de lignes.",
+     "utilite": "Classer les livraisons de chaque chauffeur, faire un cumul jour après jour, comparer chaque jour à la veille. Un GROUP BY ne peut pas faire ça, car il écrase les lignes.",
+     "exemple": f"Ventes de 4 jours : {ventes}\nSUM(ventes) OVER (ORDER BY jour) → cumul {cumul}\nLes 4 lignes restent là, chacune avec son cumul.",
+     "confondre": [["group_by_sql", "GROUP BY : une ligne par groupe. OVER : toutes les lignes, avec un calcul sur leur groupe."]],
+     "voir": [405, 311, 312]},
+    {"id": "classement", "terme": "row_number, rank, dense_rank", "theme": "SQL et Spark",
+     "variantes": ["row_number", "dense_rank", "rank", "classer", "les N premiers"], "sensible": ["row_number", "dense_rank", "rank"], "code": ["row_number", "rank", "dense_rank", "ROW_NUMBER", "RANK", "DENSE_RANK"],
+     "definition": "Trois fonctions de fenêtre qui numérotent les lignes dans chaque groupe. Elles diffèrent seulement en cas d'égalité.",
+     "utilite": "Garder les 3 plus gros clients de chaque ville, la dernière livraison de chaque colis, le meilleur chauffeur de chaque dépôt.",
+     "exemple": f"Notes : {notes}\nrow_number → {rn}   (toujours 1, 2, 3, 4)\nrank       → {rk}   (égalité, puis on saute un rang)\ndense_rank → {dr}   (égalité, sans trou)",
+     "confondre": [["fenetre_sql", "Ce sont des fonctions de fenêtre : elles s'écrivent avec OVER (ou Window en Spark)."]],
+     "voir": [405, 311]},
+    {"id": "lag", "terme": "lag (ligne précédente)", "theme": "SQL et Spark",
+     "variantes": ["lag", "LAG", "lead", "ligne précédente", "ligne d'avant"], "sensible": ["lag", "LAG", "lead"], "code": ["lag", "lead", "LAG", "LEAD", "shift"],
+     "definition": "Une fonction de fenêtre qui donne, sur chaque ligne, la valeur de la ligne précédente dans l'ordre choisi (lead donne la suivante).",
+     "utilite": "Comparer chaque jour à la veille, calculer le temps écoulé depuis la livraison précédente du même camion, repérer une hausse soudaine.",
+     "exemple": f"Ventes : {ventes}\nlag(ventes) → {lag}\nventes − lag → {diff}",
+     "confondre": [["moyenne_mobile", "lag regarde une seule ligne avant ; une moyenne mobile en regarde plusieurs."]],
+     "voir": [405, 312]},
+    {"id": "moyenne_mobile", "terme": "Cumul et moyenne mobile", "theme": "SQL et Spark",
+     "variantes": ["moyenne mobile", "cumul", "cumuler", "rowsBetween"], "sensible": ["rowsBetween"], "code": ["rowsBetween", "rolling", "cumsum", "ROWS BETWEEN"],
+     "definition": "Un cumul additionne depuis le début ; une moyenne mobile fait la moyenne des n dernières lignes, et avance avec elles.",
+     "utilite": "Lisser une série bruitée (la demande de chaque jour) pour voir sa tendance, ou suivre un total depuis le début du mois.",
+     "exemple": f"Ventes : {ventes}\nCumul : {cumul}\nMoyenne mobile sur 3 jours : —, —, {r(mm[2])}, {r(mm[3])}",
+     "confondre": [["lag", "lag prend une seule valeur passée."]],
+     "voir": [405, 312]},
+    {"id": "spark", "terme": "Spark (PySpark)", "theme": "SQL et Spark",
+     "variantes": ["Spark", "PySpark", "SparkSession"], "sensible": ["Spark", "PySpark", "SparkSession"], "code": ["spark", "SparkSession", "pyspark", "F", "col", "withColumn", "when", "cast"],
+     "definition": "Un moteur qui répartit les données et les calculs sur plusieurs cœurs ou plusieurs machines. PySpark permet de l'utiliser depuis Python, avec des DataFrames proches de pandas.",
+     "utilite": "Traiter des données trop grosses pour un seul ordinateur : des années de relevés GPS de toute une flotte, des milliards de lignes de commandes. Pour un petit fichier, pandas reste plus simple et plus rapide.",
+     "exemple": "df = spark.read.csv(\"livraisons/\", header=True, inferSchema=True)\ndf.withColumn(\"heures\", F.col(\"minutes\") / 60)\n  .groupBy(\"ville\").agg(F.avg(\"heures\"))\n  .show()",
+     "confondre": [["dataframe", "Même idée de tableau qu'en pandas, mais réparti et calculé seulement au moment d'une action."], ["transformation_action", "Rien ne se calcule avant une action."]],
+     "voir": [301, 302]},
+    {"id": "transformation_action", "terme": "Transformation et action (évaluation paresseuse)", "theme": "SQL et Spark",
+     "variantes": ["transformation", "transformations", "action", "actions", "paresseuse", "paresseux"], "code": ["show", "collect", "count", "take", "explain", "filter", "select"],
+     "definition": "En Spark, une transformation (filter, select, withColumn, groupBy) est seulement notée dans un plan. Le calcul ne se lance qu'à une action (show, count, collect, write).",
+     "utilite": "Spark peut ainsi optimiser tout le plan d'un coup, par exemple filtrer avant de joindre. Mais un count() oublié au milieu d'un traitement relance tout le calcul.",
+     "exemple": "en_retard = df.filter(F.col(\"retard\") > 10)   → instantané : rien n'est calculé\nen_retard.count()                          → maintenant Spark lit et filtre les données",
+     "confondre": [["cache", "cache() évite de tout recalculer à chaque action."]],
+     "voir": [302]},
+    {"id": "partition", "terme": "Partition", "theme": "SQL et Spark",
+     "variantes": ["partition", "partitions"], "code": ["repartition", "coalesce", "getNumPartitions", "partitionBy"],
+     "definition": "Un morceau des données, traité par un cœur. Spark découpe chaque DataFrame en partitions qui sont calculées en parallèle.",
+     "utilite": "Trop peu de partitions : des cœurs restent sans rien faire. Trop : Spark perd son temps à organiser des milliers de petites tâches. On vise en général 2 à 4 partitions par cœur.",
+     "exemple": f"{part_lignes:_} lignes en {part_n} partitions : {part_lignes // part_n:_} lignes par partition, traitées par 8 cœurs en même temps.\ncoalesce(1) avant d'écrire donne un seul fichier.".replace("_", " "),
+     "confondre": [["fenetre_sql", "PARTITION BY d'une fonction de fenêtre désigne des groupes, pas ce découpage physique."], ["shuffle", "Un groupBy ou une jointure redistribue les lignes entre partitions."]],
+     "voir": [301, 309]},
+    {"id": "shuffle", "terme": "Shuffle (redistribution)", "theme": "SQL et Spark",
+     "variantes": ["shuffle", "voyager"], "sensible": ["shuffle"], "code": [],
+     "definition": "Le moment où Spark déplace des lignes d'une partition à une autre, pour réunir celles qui ont la même clé (lors d'un groupBy, d'une jointure, d'un tri).",
+     "utilite": "C'est l'opération la plus coûteuse de Spark : les données passent par le réseau ou le disque. Réduire les shuffles est la première piste pour accélérer un traitement.",
+     "exemple": "groupBy(\"ville\") : toutes les lignes de Reims, éparpillées dans 8 partitions, doivent se retrouver dans la même.\nexplain() montre un « Exchange » à cet endroit : c'est le shuffle.",
+     "confondre": [["broadcast", "Le broadcast évite le shuffle d'une jointure quand une table est petite."]],
+     "voir": [306, 307]},
+    {"id": "broadcast", "terme": "Broadcast (jointure diffusée)", "theme": "SQL et Spark",
+     "variantes": ["broadcast"], "sensible": ["broadcast"], "code": ["broadcast"],
+     "definition": "Envoyer une copie complète d'une petite table à chaque partition, pour joindre sans déplacer la grosse table.",
+     "utilite": "Joindre 100 millions de livraisons avec une table de 40 dépôts : on diffuse les 40 dépôts au lieu de redistribuer les 100 millions de lignes.",
+     "exemple": "livraisons.join(F.broadcast(depots), \"depot_id\")\nexplain() montre BroadcastHashJoin au lieu de SortMergeJoin.",
+     "confondre": [["shuffle", "Sans broadcast, une jointure entre deux tables provoque en général un shuffle des deux côtés."]],
+     "voir": [307]},
+    {"id": "spark_sql", "terme": "SQL dans Spark (vue temporaire)", "theme": "SQL et Spark",
+     "variantes": ["createOrReplaceTempView", "vue temporaire", "nom de table"], "sensible": ["createOrReplaceTempView"], "code": ["createOrReplaceTempView", "sql"],
+     "definition": "Donner un nom de table à un DataFrame Spark, puis l'interroger avec une requête SQL écrite en texte.",
+     "utilite": "Réutiliser ce qu'on sait en SQL, ou partager une requête avec une équipe qui ne fait pas de Python. Le plan de calcul est le même qu'avec les fonctions PySpark.",
+     "exemple": "df.createOrReplaceTempView(\"livraisons\")\nspark.sql(\"SELECT ville, AVG(retard) FROM livraisons GROUP BY ville\").show()",
+     "confondre": [["select_sql", "C'est le même SQL que sur une base de données."]],
+     "voir": [308]},
+    {"id": "cache", "terme": "cache (garder en mémoire)", "theme": "SQL et Spark",
+     "variantes": ["cache", "garder en mémoire", "persist"], "sensible": ["cache", "persist"], "code": ["cache", "persist", "unpersist"],
+     "definition": "Demander à Spark de garder un résultat en mémoire après son premier calcul, au lieu de le recalculer à chaque action.",
+     "utilite": "Utile quand on réutilise plusieurs fois le même tableau nettoyé (pour plusieurs comptages ou plusieurs jointures). Inutile pour un résultat qu'on n'utilise qu'une fois, et ça consomme de la mémoire.",
+     "exemple": "propre = df.filter(...).withColumn(...).cache()\npropre.count()   → calcule et garde en mémoire\npropre.groupBy(\"ville\").count().show()   → part du résultat gardé, sans tout relire",
+     "confondre": [["transformation_action", "cache() est lui-même paresseux : il ne garde rien avant la première action."]],
+     "voir": [309]},
+    {"id": "parquet", "terme": "Format Parquet", "theme": "SQL et Spark",
+     "variantes": ["Parquet"], "sensible": ["Parquet"], "code": ["parquet", "write", "mode"],
+     "definition": "Un format de fichier qui range les données colonne par colonne, compressées, avec leurs types.",
+     "utilite": "Beaucoup plus petit et plus rapide à lire qu'un CSV, surtout quand on ne lit que quelques colonnes. Les types (dates, nombres) sont conservés : pas de reconversion à chaque lecture.",
+     "exemple": "resultat.write.mode(\"overwrite\").parquet(\"sorties/retards_par_ville\")\nverif = spark.read.parquet(\"sorties/retards_par_ville\")\nOn relit et on compare le nombre de lignes pour vérifier.",
+     "confondre": [["csv", "Un CSV est du texte : il ne garde pas les types et se lit plus lentement."]],
+     "voir": [310]},
+]

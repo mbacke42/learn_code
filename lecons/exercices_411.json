@@ -1,0 +1,57 @@
+[
+ {
+  "titre": "Deux conteneurs, une image",
+  "consigne": "Lance deux conteneurs à partir de hello-world, appelés un et deux.\nAffiche ensuite les images, puis tous les conteneurs.",
+  "indice": "Deux docker run avec --name, puis docker images et docker ps -a.",
+  "solution": "docker run --name un hello-world\ndocker run --name deux hello-world\ndocker images\ndocker ps -a",
+  "pourquoi": "Une seule image dans docker images, mais deux conteneurs dans docker ps -a : un modèle, deux copies.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run --name un hello-world\ndocker run --name deux hello-world\ndocker images\ndocker ps -a",
+   "bravo": "Juste : une image, deux conteneurs.",
+   "sortie": [
+    "REPOSITORY",
+    "deux"
+   ],
+   "sortie_aide": "Affiche les images, puis tous les conteneurs."
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Télécharger sans lancer",
+  "consigne": "Télécharge l'image python:3.12-slim sans lancer de conteneur, puis affiche les images.",
+  "indice": "La commande qui télécharge une image : docker pull.",
+  "solution": "docker pull python:3.12-slim\ndocker images",
+  "pourquoi": "docker pull prépare l'image à l'avance. docker run le fait aussi tout seul si l'image manque.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker pull python:3.12-slim\ndocker images",
+   "bravo": "Juste : l'image est là, aucun conteneur n'a été créé.",
+   "images": true,
+   "sortie": [
+    "REPOSITORY"
+   ],
+   "sortie_aide": "Termine en affichant les images."
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "La version de Python",
+  "consigne": "Avec l'image python:3.12-slim, lance un conteneur appelé version qui affiche la version de Python.\nUn outil en plus : ce qui est écrit après le nom de l'image est la commande lancée dans le conteneur. Ici : python --version.",
+  "indice": "docker run --name version python:3.12-slim python --version",
+  "solution": "docker run --name version python:3.12-slim python --version",
+  "pourquoi": "Le conteneur lance python --version, affiche Python 3.12.8, et s'arrête : son travail est fini.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run --name version python:3.12-slim python --version",
+   "bravo": "Juste : Python 3.12, sans rien installer sur ton ordinateur."
+  },
+  "code": null,
+  "n": 3,
+  "niveau": "Défi"
+ }
+]

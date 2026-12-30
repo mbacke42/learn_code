@@ -1,0 +1,221 @@
+{
+ "module": "Ingénierie de données",
+ "etape": 3,
+ "langage": "docker",
+ "attente": "Docker construit l'image…",
+ "id": 424,
+ "numero": 4,
+ "titre": "Comment garder l'image légère ?",
+ "sujet": ".dockerignore, image slim, COPY ciblé",
+ "docker": {
+  "fichiers": {
+   "Dockerfile": {
+    "texte": "FROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nRUN pip install --no-cache-dir -r requirements.txt\nCMD [\"python\", \"rapport.py\"]\n"
+   },
+   "requirements.txt": {
+    "texte": "pandas==2.2.3\n"
+   },
+   "rapport.py": {
+    "texte": "import pandas as pd\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nprint(df.groupby(\"ville\")[\"retard\"].mean().round(1))\n"
+   },
+   "donnees/livraisons.csv": {
+    "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\nTagnon,6\n"
+   },
+   ".venv/lib/python3.12/site-packages/pandas/__init__.py": {
+    "texte": "",
+    "taille": 850
+   },
+   "donnees/brut/gps_2026.csv": {
+    "texte": "",
+    "taille": 320
+   },
+   "notes.ipynb": {
+    "texte": "",
+    "taille": 4
+   }
+  }
+ },
+ "intro": "docker build envoie tout le dossier du projet à Docker : l'environnement virtuel .venv, les gros fichiers bruts, les notebooks… Avec COPY . ., tout finit dans l'image. Un fichier .dockerignore dit ce qu'il ne faut jamais envoyer, comme .gitignore pour Git.",
+ "deja": "docker build et le cache (leçon 423).",
+ "nouveau": "Le contexte de build, le fichier .dockerignore, et la différence entre python:3.12 et python:3.12-slim.",
+ "code": "docker build -t rapport .\ncat > .dockerignore <<'EOF'\n.venv/\ndonnees/brut/\n*.ipynb\nEOF\ndocker build -t rapport .\ndocker images",
+ "explications": {
+  "1": {
+   "fr": "Le Dockerfile fait COPY . . : tout le dossier est envoyé, puis copié, .venv (850 Mo) et les relevés GPS bruts (320 Mo) compris. L'image dépasse 1 Go.",
+   "morceaux": [
+    [
+     "transferring context",
+     "ce que docker build envoie à Docker"
+    ],
+    [
+     "COPY . .",
+     "tout ce qui a été envoyé entre dans l'image"
+    ]
+   ],
+   "sans": "on ne voit pas le problème."
+  },
+  "2": {
+   "fr": "On écrit .dockerignore : une règle par ligne, jusqu'à EOF.",
+   "morceaux": [
+    [
+     "cat > .dockerignore <<'EOF'",
+     "écrit les lignes suivantes dans le fichier"
+    ],
+    [
+     ".venv/",
+     "l'environnement virtuel : l'image installe ses propres bibliothèques"
+    ],
+    [
+     "*.ipynb",
+     "tous les notebooks"
+    ]
+   ],
+   "sans": "tout le dossier reste envoyé."
+  },
+  "7": {
+   "fr": "Le dossier envoyé ne pèse plus que quelques ko, et l'image retrouve une taille normale.",
+   "morceaux": [
+    [
+     "à retenir",
+     "ce qui est ignoré n'est jamais envoyé, donc jamais copié"
+    ]
+   ],
+   "sans": "l'image reste énorme."
+  },
+  "8": {
+   "fr": "Les deux versions de l'image : la nouvelle a remplacé l'ancienne sous le nom rapport.",
+   "morceaux": [
+    [
+     "SIZE",
+     "la taille sur le disque"
+    ]
+   ],
+   "sans": "tu ne compares pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Deux images de départ possibles.",
+   "ligne": "FROM python:3.12\nFROM python:3.12-slim",
+   "question": "Laquelle choisir pour un programme de data ?",
+   "choix": [
+    [
+     "python:3.12",
+     "Pas en général : environ 1 Go, avec des outils de compilation dont tu n'as pas besoin."
+    ],
+    [
+     "python:3.12-slim",
+     "Oui : environ 125 Mo, et pip installe pandas ou scikit-learn sans problème."
+    ],
+    [
+     "C'est pareil",
+     "Non : huit fois plus lourd."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le dossier contient .venv/ (850 Mo). Le Dockerfile fait COPY . .",
+   "ligne": "docker build -t rapport .",
+   "question": "Sans .dockerignore, que devient .venv ?",
+   "choix": [
+    [
+     "Il est ignoré automatiquement",
+     "Non : Docker ne devine rien."
+    ],
+    [
+     "Il est copié dans l'image",
+     "Oui : 850 Mo de plus, et des bibliothèques compilées pour ton ordinateur, inutiles sous Linux."
+    ],
+    [
+     "La construction échoue",
+     "Non : elle réussit, mais l'image est énorme."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Dans .dockerignore :",
+   "ligne": "donnees/",
+   "question": "Le Dockerfile fait COPY donnees/ donnees/. Que se passe-t-il ?",
+   "choix": [
+    [
+     "Le dossier est copié quand même",
+     "Non : ce qui est ignoré n'est jamais envoyé."
+    ],
+    [
+     "Une erreur : donnees n'est pas trouvé",
+     "Oui : il faut ignorer seulement ce qui est inutile, ici donnees/brut/."
+    ],
+    [
+     "Seuls les petits fichiers sont copiés",
+     "Non : la règle ne regarde pas la taille."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Exclus l'environnement virtuel, puis reconstruis et affiche les images.",
+  "code": "cat > .dockerignore <<'EOF'\n___\ndonnees/brut/\nEOF\ndocker build -t rapport .\ndocker ___",
+  "trous": [
+   {
+    "ok": [
+     ".venv/",
+     ".venv",
+     ".venv/*"
+    ],
+    "indice": "Premier trou : le dossier de l'environnement virtuel."
+   },
+   {
+    "ok": [
+     "images"
+    ],
+    "indice": "Deuxième trou : la liste des images."
+   }
+  ],
+  "bravo": "C'est juste : l'image retrouve sa taille normale."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce Dockerfile part de l'image complète de Python. Allège-le sans rien changer d'autre.",
+   "code": "FROM python:3.12\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/livraisons.csv donnees/\nCMD [\"python\", \"rapport.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/livraisons.csv donnees/\nCMD [\"python\", \"rapport.py\"]",
+    "bravo": "Réparé : environ 900 Mo de moins.",
+    "mode": "dockerfile",
+    "tag": "rapport",
+    "lancer": [
+     "docker run --rm rapport"
+    ]
+   }
+  },
+  {
+   "consigne": "Ce .dockerignore va trop loin : la construction échoue. Il faut garder donnees/livraisons.csv, mais pas les fichiers bruts.",
+   "code": "cat > .dockerignore <<'EOF'\n.venv/\ndonnees/\nEOF\ncat > Dockerfile <<'EOF'\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\nEOF\ndocker build -t rapport .",
+   "exercice": {
+    "docker": true,
+    "solution": "cat > .dockerignore <<'EOF'\n.venv/\ndonnees/brut/\nEOF\ncat > Dockerfile <<'EOF'\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\nEOF\ndocker build -t rapport .",
+    "bravo": "Réparé : on n'ignore que ce qui est inutile."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Crée un .dockerignore qui exclut .venv/, donnees/brut/ et tous les notebooks (*.ipynb).\nConstruis ensuite l'image sous le nom rapport:leger, et affiche les images.",
+  "indices": [
+   "cat > .dockerignore <<'EOF'",
+   "une règle par ligne, puis EOF seul sur sa ligne",
+   "docker build -t rapport:leger . puis docker images"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "cat > .dockerignore <<'EOF'\n.venv/\ndonnees/brut/\n*.ipynb\nEOF\ndocker build -t rapport:leger .\ndocker images",
+   "bravo": "C'est juste : l'image ne contient que l'utile.",
+   "sortie": [
+    "REPOSITORY"
+   ],
+   "sortie_aide": "Termine par docker images."
+  }
+ }
+}

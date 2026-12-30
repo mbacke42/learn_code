@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Apprendre Python</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=20261228c">
+</head><body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="row" style="gap:8px;flex:none">
+      <button id="btn-sidebar" class="text-btn" type="button" title="Afficher/masquer les modules (⌘B)" aria-label="Afficher ou masquer les modules">☰</button>
+      <a class="brand" href="#parcours">Apprendre Python</a>
+    </div>
+    <nav class="win-tabs" id="win-tabs" aria-label="Fenêtres ouvertes"></nav>
+    <div class="row" style="gap:8px;flex:none">
+      <input id="recherche" class="search-input" type="search" placeholder="Rechercher une leçon…" aria-label="Rechercher une leçon">
+      <button id="btn-theme" class="text-btn" type="button">Sombre</button>
+    </div>
+  </div>
+</header>
+
+<main id="app-main">
+  <p id="panne" class="banner-err" role="alert" hidden></p>
+
+  <!-- ======================= PARCOURS (STYLE docs.marimo.io) ======================= -->
+  <section id="v-parcours" class="docs-wrap" hidden>
+    <div class="docs-layout" id="docs-layout">
+      <aside class="docs-sidebar" id="left-sidebar" aria-label="Modules">
+        <div class="docs-side-label">Modules</div>
+        <nav id="sidebar-tree" class="docs-tree"></nav>
+      </aside>
+
+      <div class="docs-center">
+        <div id="breadcrumb" class="docs-crumb"></div>
+        <div class="docs-mod-head">
+          <div class="row" style="justify-content:space-between;align-items:baseline">
+            <h1 id="mod-title"></h1>
+            <span id="mod-prog" class="soft petit" style="font-family:var(--mono)"></span>
+          </div>
+          <p id="mod-desc" class="soft petit"></p>
+        </div>
+        <div id="suite" class="admonition"></div>
+        <div id="list" class="docs-stages"></div>
+      </div>
+
+      <aside class="docs-toc" aria-label="Sur cette page">
+        <div class="docs-side-label">Sur cette page</div>
+        <ul id="right-toc" class="docs-toc-list"></ul>
+        <div class="docs-toc-filter">
+          <div class="docs-side-label" style="margin-bottom:6px">Filtre rapide</div>
+          <div id="filtres" class="docs-filtres" role="tablist" aria-label="Filtrer les leçons"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================= LEÇON : CAHIER EN 2 COLONNES ======================= -->
+  <section id="v-lecon" class="cockpit-page" hidden>
+    <div class="lesson-bar">
+      <div class="lesson-bar-left">
+        <button type="button" class="text-btn" id="crumb-back">← Parcours</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <h1 id="titre"></h1>
+        <span id="crumb" class="soft petit hide-sm"></span>
+      </div>
+      <div class="stepper-wrap"><div class="stepper" id="tabs" role="tablist" aria-label="Étapes"></div></div>
+      <div class="lesson-bar-right">
+        <button id="btn-reperes" class="text-btn" type="button" aria-expanded="false" aria-controls="reperes">Repères</button>
+        <button id="btn-tables" class="text-btn" type="button" hidden>Tables SQL</button>
+        <button id="btn-prev-lecon" class="step-arrow" type="button" aria-label="Leçon précédente" title="Leçon précédente">‹</button>
+        <button id="btn-next-lecon" class="step-arrow" type="button" aria-label="Leçon suivante" title="Leçon suivante">›</button>
+      </div>
+    </div>
+
+    <div id="reperes" class="drawer" hidden></div>
+    <div id="tables-panel" class="drawer" hidden></div>
+
+    <div class="t cockpit-body" id="comprendre"></div>
+    <div class="t narrow-card" id="deviner" hidden></div>
+    <div class="t narrow-card" id="completer" hidden></div>
+    <div class="t cockpit-body" id="reparer" hidden></div>
+    <div class="t cockpit-body" id="ecrire" hidden></div>
+    <div class="t cockpit-body exos-wrap" id="exos" hidden></div>
+  </section>
+
+  <!-- ======================= BAC À SABLE ======================= -->
+  <section id="v-moncode" class="cockpit-page" hidden>
+    <div class="lesson-bar">
+      <div class="lesson-bar-left">
+        <h1>Bac à sable</h1>
+        <span id="libre-mode" class="soft petit hide-sm">Python ou SQL (détecté automatiquement)</span>
+      </div>
+      <div class="snip-links" role="group" aria-label="Exemples rapides">
+        <span class="soft petit hide-sm">Exemples :</span>
+        <button type="button" class="text-btn" data-snip="for">Boucle for</button>
+        <button type="button" class="text-btn" data-snip="neurone">1 neurone</button>
+        <button type="button" class="text-btn" data-snip="pandas">Pandas CSV</button>
+        <button type="button" class="text-btn" data-snip="sql">SQL</button>
+      </div>
+      <div class="lesson-bar-right">
+        <button type="button" id="libre-clear" class="text-btn">Effacer</button>
+      </div>
+    </div>
+    <div id="libre-mount" class="cockpit-body"></div>
+  </section>
+</main>
+
+<script src="/static/app.js?v=20261228c"></script>
+</body></html>

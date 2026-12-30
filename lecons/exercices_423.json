@@ -1,0 +1,62 @@
+[
+ {
+  "titre": "Tout refaire",
+  "consigne": "Construis l'image rapport, puis reconstruis-la en refaisant toutes les couches.",
+  "indice": "docker build --no-cache -t rapport .",
+  "code": null,
+  "solution": "docker build -t rapport .\ndocker build --no-cache -t rapport .",
+  "pourquoi": "--no-cache ignore le cache : utile quand l'image de départ a reçu des correctifs de sécurité.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t rapport .\ndocker build --no-cache -t rapport .",
+   "bravo": "Juste : la deuxième construction est aussi longue que la première.",
+   "requis": [
+    [
+     "--no-cache",
+     "Reconstruis avec --no-cache."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Deux versions de l'image",
+  "consigne": "Construis rapport:v1. Ajoute print('v2') à rapport.py, puis construis rapport:v2. Affiche les images.",
+  "indice": "L'étiquette se met après deux-points : -t rapport:v1.",
+  "code": null,
+  "solution": "docker build -t rapport:v1 .\necho \"print('v2')\" >> rapport.py\ndocker build -t rapport:v2 .\ndocker images",
+  "pourquoi": "Les étiquettes gardent plusieurs versions côte à côte : on peut revenir à v1 si v2 pose problème.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t rapport:v1 .\necho \"print('v2')\" >> rapport.py\ndocker build -t rapport:v2 .\ndocker images",
+   "bravo": "Juste : deux versions de la même image.",
+   "images": true,
+   "sortie": [
+    "REPOSITORY"
+   ],
+   "sortie_aide": "Termine par docker images."
+  },
+  "n": 2,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "L'histoire de l'image",
+  "consigne": "Construis l'image rapport, puis affiche ses couches avec docker history.",
+  "indice": "docker history rapport",
+  "code": null,
+  "solution": "docker build -t rapport .\ndocker history rapport",
+  "pourquoi": "docker history montre chaque couche et sa taille : la plus lourde est presque toujours celle de pip.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t rapport .\ndocker history rapport",
+   "bravo": "Juste.",
+   "sortie": [
+    "CREATED BY"
+   ],
+   "sortie_aide": "Termine par docker history rapport."
+  },
+  "n": 3,
+  "niveau": "Défi"
+ }
+]

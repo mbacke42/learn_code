@@ -1,0 +1,65 @@
+[
+ {
+  "titre": "Une image qui donne sa version",
+  "consigne": "Écris une image qui, au démarrage, affiche la version de Python : python:3.12-slim, et CMD [\"python\", \"--version\"].\nPas besoin de WORKDIR ni de COPY.",
+  "indice": "Deux lignes : FROM, puis CMD [\"python\", \"--version\"].",
+  "code": null,
+  "solution": "FROM python:3.12-slim\nCMD [\"python\", \"--version\"]",
+  "pourquoi": "Un Dockerfile peut être très court : sans COPY, l'image est celle de départ, avec une autre commande de démarrage.",
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.12-slim\nCMD [\"python\", \"--version\"]",
+   "bravo": "Juste : Python 3.12.8.",
+   "tag": "version",
+   "lancer": [
+    "docker run --rm version"
+   ],
+   "mode": "dockerfile"
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Une variable dans l'image",
+  "consigne": "ville.py affiche la variable VILLE. Écris l'image qui le lance (dossier /app), en fixant VILLE=Reims avec ENV.",
+  "indice": "ENV VILLE=Reims, avant CMD.",
+  "code": null,
+  "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY ville.py .\nENV VILLE=Reims\nCMD [\"python\", \"ville.py\"]",
+  "pourquoi": "ENV fixe une valeur par défaut, présente dans chaque conteneur. Au lancement, docker run -e VILLE=Tagnon la remplace.",
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY ville.py .\nENV VILLE=Reims\nCMD [\"python\", \"ville.py\"]",
+   "bravo": "Juste : Livraisons du jour à Reims.",
+   "tag": "ville",
+   "lancer": [
+    "docker run --rm ville"
+   ],
+   "mode": "dockerfile",
+   "sortie": [
+    "Reims"
+   ]
+  },
+  "n": 2,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Une autre version de Python",
+  "consigne": "Même image que dans la leçon (retards.py, dossier /app), mais avec Python 3.11 slim.",
+  "indice": "Seule la ligne FROM change : python:3.11-slim.",
+  "code": null,
+  "solution": "FROM python:3.11-slim\nWORKDIR /app\nCOPY retards.py .\nCMD [\"python\", \"retards.py\"]",
+  "pourquoi": "L'étiquette fixe la version : tant que tu ne la changes pas, tout le monde a exactement le même Python.",
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.11-slim\nWORKDIR /app\nCOPY retards.py .\nCMD [\"python\", \"retards.py\"]",
+   "bravo": "Juste.",
+   "tag": "retards",
+   "lancer": [
+    "docker run --rm retards"
+   ],
+   "mode": "dockerfile"
+  },
+  "n": 3,
+  "niveau": "Défi"
+ }
+]

@@ -565,64 +565,9 @@
     "conseil": "les bases de Pandas (Fondements, étape 3)"
   },
   {
-    "id": 271,
-    "module": "Machine learning",
-    "etape": 7,
-    "etape_titre": "Réseaux de neurones",
-    "but": "Tu sauras régler un réseau.",
-    "numero": 1,
-    "titre": "Que fait un seul neurone ?",
-    "sujet": "Un neurone",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
-  },
-  {
-    "id": 272,
-    "module": "Machine learning",
-    "etape": 7,
-    "etape_titre": "Réseaux de neurones",
-    "but": "Tu sauras régler un réseau.",
-    "numero": 2,
-    "titre": "À quoi servent les couches ?",
-    "sujet": "Les couches",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
-  },
-  {
-    "id": 273,
-    "module": "Machine learning",
-    "etape": 7,
-    "etape_titre": "Réseaux de neurones",
-    "but": "Tu sauras régler un réseau.",
-    "numero": 3,
-    "titre": "À quelle vitesse faut-il apprendre ?",
-    "sujet": "Taux d'apprentissage et epochs",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
-  },
-  {
-    "id": 274,
-    "module": "Machine learning",
-    "etape": 7,
-    "etape_titre": "Réseaux de neurones",
-    "but": "Tu sauras régler un réseau.",
-    "numero": 4,
-    "titre": "Quand le réseau apprend-il par cœur ?",
-    "sujet": "Surapprentissage",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
-  },
-  {
-    "id": 275,
-    "module": "Machine learning",
-    "etape": 7,
-    "etape_titre": "Réseaux de neurones",
-    "but": "Tu sauras régler un réseau.",
-    "numero": 5,
-    "titre": "Mini-projet : régler un réseau",
-    "sujet": "Mini-projet",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
-  },
-  {
     "id": 281,
     "module": "Machine learning",
-    "etape": 8,
+    "etape": 7,
     "etape_titre": "Avancé",
     "but": "Tu sauras estimer un modèle quand une information est cachée.",
     "numero": 1,
@@ -634,7 +579,7 @@
   {
     "id": 282,
     "module": "Machine learning",
-    "etape": 8,
+    "etape": 7,
     "etape_titre": "Avancé",
     "but": "Tu sauras estimer un modèle quand une information est cachée.",
     "numero": 2,
@@ -1079,6 +1024,307 @@
     "sujet": "Mini-projet"
   },
   {
+    "id": 411,
+    "module": "Ingénierie de données",
+    "etape": 2,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 1,
+    "titre": "À quoi sert Docker ?",
+    "sujet": "image, conteneur, docker run, docker ps",
+    "conseil": "l'étape SQL juste avant n'est pas obligatoire"
+  },
+  {
+    "id": 412,
+    "module": "Ingénierie de données",
+    "etape": 2,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 2,
+    "titre": "Comment lancer un programme qui tourne en continu ?",
+    "sujet": "docker run -d, docker stop, docker start"
+  },
+  {
+    "id": 413,
+    "module": "Ingénierie de données",
+    "etape": 2,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 3,
+    "titre": "Comment faire le ménage ?",
+    "sujet": "docker rm, docker rm -f, docker rmi, --rm"
+  },
+  {
+    "id": 414,
+    "module": "Ingénierie de données",
+    "etape": 2,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 4,
+    "titre": "Comment savoir pourquoi un conteneur s'arrête ?",
+    "sujet": "docker logs, code de sortie"
+  },
+  {
+    "id": 421,
+    "module": "Ingénierie de données",
+    "etape": 3,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 1,
+    "titre": "Comment fabriquer sa propre image ?",
+    "sujet": "Dockerfile : FROM, WORKDIR, COPY, CMD"
+  },
+  {
+    "id": 422,
+    "module": "Ingénierie de données",
+    "etape": 3,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 2,
+    "titre": "Comment installer des bibliothèques dans l'image ?",
+    "sujet": "RUN pip install, requirements.txt"
+  },
+  {
+    "id": 423,
+    "module": "Ingénierie de données",
+    "etape": 3,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 3,
+    "titre": "Pourquoi l'ordre des lignes compte ?",
+    "sujet": "couches, cache de construction"
+  },
+  {
+    "id": 424,
+    "module": "Ingénierie de données",
+    "etape": 3,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 4,
+    "titre": "Comment garder l'image légère ?",
+    "sujet": ".dockerignore, image slim"
+  },
+  {
+    "id": 431,
+    "module": "Ingénierie de données",
+    "etape": 4,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 1,
+    "titre": "Comment joindre un programme qui tourne dans un conteneur ?",
+    "sujet": "ports : -p, curl"
+  },
+  {
+    "id": 432,
+    "module": "Ingénierie de données",
+    "etape": 4,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 2,
+    "titre": "Comment régler un conteneur sans refaire l'image ?",
+    "sujet": "variables : -e, ENV"
+  },
+  {
+    "id": 433,
+    "module": "Ingénierie de données",
+    "etape": 4,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 3,
+    "titre": "Comment garder les données quand le conteneur disparaît ?",
+    "sujet": "volumes : -v nom:/chemin"
+  },
+  {
+    "id": 434,
+    "module": "Ingénierie de données",
+    "etape": 4,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 4,
+    "titre": "Comment échanger des fichiers avec un conteneur ?",
+    "sujet": "dossier monté, docker exec"
+  },
+  {
+    "id": 441,
+    "module": "Ingénierie de données",
+    "etape": 5,
+    "etape_titre": "Docker : mettre un modèle en service",
+    "but": "Tu sauras transformer un modèle entraîné en une API que n'importe qui peut lancer avec deux commandes.",
+    "numero": 1,
+    "titre": "Projet : mettre ton modèle de retard en Docker",
+    "sujet": "Projet"
+  },
+  {
+    "id": 451,
+    "module": "Ingénierie de données",
+    "etape": 6,
+    "etape_titre": "Docker Compose : plusieurs services ensemble",
+    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "numero": 1,
+    "titre": "Comment lancer plusieurs conteneurs d'un coup ?",
+    "sujet": "compose.yaml, docker compose up"
+  },
+  {
+    "id": 452,
+    "module": "Ingénierie de données",
+    "etape": 6,
+    "etape_titre": "Docker Compose : plusieurs services ensemble",
+    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "numero": 2,
+    "titre": "Comment les conteneurs se parlent-ils ?",
+    "sujet": "réseau du projet, nom du service"
+  },
+  {
+    "id": 453,
+    "module": "Ingénierie de données",
+    "etape": 6,
+    "etape_titre": "Docker Compose : plusieurs services ensemble",
+    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "numero": 3,
+    "titre": "Comment arrêter et nettoyer un projet Compose ?",
+    "sujet": "stop, down, down -v"
+  },
+  {
+    "id": 461,
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "Docker : bonnes pratiques",
+    "but": "Tu sauras écrire des images propres et sûres, et assembler un pipeline complet.",
+    "numero": 1,
+    "titre": "Comment écrire une image propre et sûre ?",
+    "sujet": "secrets, utilisateur, versions"
+  },
+  {
+    "id": 462,
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "Docker : bonnes pratiques",
+    "but": "Tu sauras écrire des images propres et sûres, et assembler un pipeline complet.",
+    "numero": 2,
+    "titre": "Mini-projet : un pipeline ETL avec Compose",
+    "sujet": "Mini-projet"
+  },
+  {
+    "id": 471,
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 1,
+    "titre": "À quoi sert Git ?",
+    "sujet": "dépôt, git init, git status"
+  },
+  {
+    "id": 472,
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 2,
+    "titre": "Comment enregistrer une version ?",
+    "sujet": "git add, git commit, les trois zones"
+  },
+  {
+    "id": 473,
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 3,
+    "titre": "Comment choisir ce qui part dans le commit ?",
+    "sujet": "fichiers modifiés, git commit -a"
+  },
+  {
+    "id": 474,
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 4,
+    "titre": "Comment relire l'historique ?",
+    "sujet": "git log, git show, HEAD~1"
+  },
+  {
+    "id": 481,
+    "module": "Ingénierie de données",
+    "etape": 9,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 1,
+    "titre": "Qu'est-ce qui a changé depuis le dernier commit ?",
+    "sujet": "git diff, git diff --staged"
+  },
+  {
+    "id": 482,
+    "module": "Ingénierie de données",
+    "etape": 9,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 2,
+    "titre": "Comment annuler une modification ?",
+    "sujet": "git restore, git restore --staged"
+  },
+  {
+    "id": 483,
+    "module": "Ingénierie de données",
+    "etape": 9,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 3,
+    "titre": "Comment défaire un commit déjà enregistré ?",
+    "sujet": "git revert, git commit --amend"
+  },
+  {
+    "id": 484,
+    "module": "Ingénierie de données",
+    "etape": 9,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 4,
+    "titre": "Comment dire à Git d'ignorer des fichiers ?",
+    "sujet": ".gitignore"
+  },
+  {
+    "id": 491,
+    "module": "Ingénierie de données",
+    "etape": 10,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 1,
+    "titre": "Comment essayer une idée sans casser main ?",
+    "sujet": "git branch, git switch -c"
+  },
+  {
+    "id": 492,
+    "module": "Ingénierie de données",
+    "etape": 10,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 2,
+    "titre": "Comment rapatrier une branche dans main ?",
+    "sujet": "git merge, commit de fusion"
+  },
+  {
+    "id": 493,
+    "module": "Ingénierie de données",
+    "etape": 10,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 3,
+    "titre": "Que faire en cas de conflit ?",
+    "sujet": "conflit de fusion, marques <<<<<<<"
+  },
+  {
+    "id": 494,
+    "module": "Ingénierie de données",
+    "etape": 10,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 4,
+    "titre": "Comment travailler à plusieurs avec GitHub ?",
+    "sujet": "git remote, push, clone, pull"
+  },
+  {
     "id": 301,
     "module": "PySpark",
     "etape": 1,
@@ -1209,5 +1455,236 @@
     "titre": "Mini-projet : une chaîne de traitement",
     "sujet": "Mini-projet",
     "conseil": "les Fondements"
+  },
+  {
+    "id": 601,
+    "module": "Ingénierie d'IA",
+    "etape": 1,
+    "etape_titre": "Comment un LLM lit le texte",
+    "but": "Tu sauras ce que reçoit vraiment un modèle : des tokens, puis des vecteurs, et tu sauras chercher par le sens.",
+    "numero": 1,
+    "titre": "Comment un tokeniseur découpe-t-il le texte ?",
+    "sujet": "Tokens, BPE, coût d'un appel",
+    "conseil": "les Fondements (boucles, dictionnaires)"
+  },
+  {
+    "id": 602,
+    "module": "Ingénierie d'IA",
+    "etape": 1,
+    "etape_titre": "Comment un LLM lit le texte",
+    "but": "Tu sauras ce que reçoit vraiment un modèle : des tokens, puis des vecteurs, et tu sauras chercher par le sens.",
+    "numero": 2,
+    "titre": "Comment mesurer que deux mots ont le même sens ?",
+    "sujet": "Embeddings, similarité cosinus, plus proches voisins",
+    "conseil": "les bases de NumPy (Fondements)"
+  },
+  {
+    "id": 617,
+    "module": "Ingénierie d'IA",
+    "etape": 1,
+    "etape_titre": "Comment un LLM lit le texte",
+    "but": "Tu sauras ce que reçoit vraiment un modèle : des tokens, puis des vecteurs, et tu sauras chercher par le sens.",
+    "numero": 3,
+    "titre": "Comment représenter une phrase entière ?",
+    "sujet": "Vecteur d'une phrase, recherche dans des réclamations",
+    "conseil": "la leçon précédente et pandas"
+  },
+  {
+    "id": 603,
+    "module": "Ingénierie d'IA",
+    "etape": 2,
+    "etape_titre": "L'attention et la génération",
+    "but": "Tu coderas l'attention d'un Transformer et la boucle qui écrit une phrase, token après token.",
+    "numero": 1,
+    "titre": "Comment le modèle relie-t-il les mots entre eux ?",
+    "sujet": "Attention, Q K V, softmax, masque",
+    "conseil": "les bases de NumPy (Fondements)"
+  },
+  {
+    "id": 604,
+    "module": "Ingénierie d'IA",
+    "etape": 2,
+    "etape_titre": "L'attention et la génération",
+    "but": "Tu coderas l'attention d'un Transformer et la boucle qui écrit une phrase, token après token.",
+    "numero": 2,
+    "titre": "Comment le modèle choisit-il le mot suivant ?",
+    "sujet": "Logits, softmax, température, top-k, top-p",
+    "conseil": "la leçon précédente"
+  },
+  {
+    "id": 618,
+    "module": "Ingénierie d'IA",
+    "etape": 2,
+    "etape_titre": "L'attention et la génération",
+    "but": "Tu coderas l'attention d'un Transformer et la boucle qui écrit une phrase, token après token.",
+    "numero": 3,
+    "titre": "Comment un LLM écrit-il une phrase entière ?",
+    "sujet": "Génération token par token, boucle, glouton contre tirage",
+    "conseil": "les deux leçons précédentes"
+  },
+  {
+    "id": 605,
+    "module": "Ingénierie d'IA",
+    "etape": 3,
+    "etape_titre": "Parler à un modèle",
+    "but": "Tu sauras écrire un prompt précis, lire une réponse en JSON sans te faire piéger, et dire quand un LLM bat un modèle classique.",
+    "numero": 1,
+    "titre": "Pourquoi un prompt précis donne-t-il une meilleure réponse ?",
+    "sujet": "Gabarit de prompt, consignes, exemples (few-shot)",
+    "conseil": "l'étape 1 du module"
+  },
+  {
+    "id": 606,
+    "module": "Ingénierie d'IA",
+    "etape": 3,
+    "etape_titre": "Parler à un modèle",
+    "but": "Tu sauras écrire un prompt précis, lire une réponse en JSON sans te faire piéger, et dire quand un LLM bat un modèle classique.",
+    "numero": 2,
+    "titre": "Comment obtenir une réponse que le code peut utiliser ?",
+    "sujet": "JSON, extraction, validation, try/except",
+    "conseil": "la leçon précédente"
+  },
+  {
+    "id": 619,
+    "module": "Ingénierie d'IA",
+    "etape": 3,
+    "etape_titre": "Parler à un modèle",
+    "but": "Tu sauras écrire un prompt précis, lire une réponse en JSON sans te faire piéger, et dire quand un LLM bat un modèle classique.",
+    "numero": 3,
+    "titre": "Pour classer des réclamations, faut-il un LLM ou un modèle classique ?",
+    "sujet": "TF-IDF et régression logistique contre LLM, exactitude et coût",
+    "conseil": "la leçon précédente et le module Machine learning"
+  },
+  {
+    "id": 607,
+    "module": "Ingénierie d'IA",
+    "etape": 4,
+    "etape_titre": "Le RAG",
+    "but": "Tu coderas toi-même la recherche dans les documents et le prompt qui fait répondre le modèle avec ses sources.",
+    "numero": 1,
+    "titre": "Comment retrouver les bons passages dans ses documents ?",
+    "sujet": "Découpage, TF-IDF, recherche top-k, rappel",
+    "conseil": "l'étape 1 du module et le TF-IDF de la leçon 619"
+  },
+  {
+    "id": 608,
+    "module": "Ingénierie d'IA",
+    "etape": 4,
+    "etape_titre": "Le RAG",
+    "but": "Tu coderas toi-même la recherche dans les documents et le prompt qui fait répondre le modèle avec ses sources.",
+    "numero": 2,
+    "titre": "Comment faire répondre le modèle avec ses sources ?",
+    "sujet": "Prompt RAG, citations, « je ne sais pas »",
+    "conseil": "la leçon précédente"
+  },
+  {
+    "id": 609,
+    "module": "Ingénierie d'IA",
+    "etape": 4,
+    "etape_titre": "Le RAG",
+    "but": "Tu coderas toi-même la recherche dans les documents et le prompt qui fait répondre le modèle avec ses sources.",
+    "numero": 3,
+    "titre": "Mini-projet : un assistant sur les procédures",
+    "sujet": "RAG complet, fait main, et mesuré",
+    "conseil": "les deux leçons précédentes"
+  },
+  {
+    "id": 610,
+    "module": "Ingénierie d'IA",
+    "etape": 5,
+    "etape_titre": "Les agents",
+    "but": "Tu coderas l'aiguillage des outils, la boucle d'un agent, et les garde-fous qui l'empêchent de rien casser.",
+    "numero": 1,
+    "titre": "Comment un modèle utilise-t-il un outil ?",
+    "sujet": "Appel d'outil, schéma, exécution par ton code",
+    "conseil": "l'étape 3 du module"
+  },
+  {
+    "id": 611,
+    "module": "Ingénierie d'IA",
+    "etape": 5,
+    "etape_titre": "Les agents",
+    "but": "Tu coderas l'aiguillage des outils, la boucle d'un agent, et les garde-fous qui l'empêchent de rien casser.",
+    "numero": 2,
+    "titre": "Comment faire tourner la boucle d'un agent ?",
+    "sujet": "Boucle d'agent, historique, journal, nombre de tours",
+    "conseil": "la leçon précédente et le SQL (Ingénierie de données)"
+  },
+  {
+    "id": 620,
+    "module": "Ingénierie d'IA",
+    "etape": 5,
+    "etape_titre": "Les agents",
+    "but": "Tu coderas l'aiguillage des outils, la boucle d'un agent, et les garde-fous qui l'empêchent de rien casser.",
+    "numero": 3,
+    "titre": "Comment empêcher un agent de faire des bêtises ?",
+    "sujet": "Garde-fous : lecture seule, liste blanche, budget, validation humaine",
+    "conseil": "la leçon précédente"
+  },
+  {
+    "id": 612,
+    "module": "Ingénierie d'IA",
+    "etape": 5,
+    "etape_titre": "Les agents",
+    "but": "Tu coderas l'aiguillage des outils, la boucle d'un agent, et les garde-fous qui l'empêchent de rien casser.",
+    "numero": 4,
+    "titre": "Mini-projet : un agent SQL qui ne peut rien casser",
+    "sujet": "Agent complet, garde-fous, preuve par les chiffres",
+    "conseil": "les trois leçons précédentes"
+  },
+  {
+    "id": 613,
+    "module": "Ingénierie d'IA",
+    "etape": 6,
+    "etape_titre": "Évaluer",
+    "but": "Tu sauras noter un assistant sur un jeu de test, et comparer deux versions avec des chiffres honnêtes.",
+    "numero": 1,
+    "titre": "Comment savoir si mon assistant répond juste ?",
+    "sujet": "Jeu de test, juste, abstention, invention",
+    "conseil": "l'étape 4 du module"
+  },
+  {
+    "id": 614,
+    "module": "Ingénierie d'IA",
+    "etape": 6,
+    "etape_titre": "Évaluer",
+    "but": "Tu sauras noter un assistant sur un jeu de test, et comparer deux versions avec des chiffres honnêtes.",
+    "numero": 2,
+    "titre": "Comment comparer deux versions de mon assistant ?",
+    "sujet": "Test A/B, régressions, rappel par catégorie, intervalle bootstrap",
+    "conseil": "la leçon précédente et la leçon 619"
+  },
+  {
+    "id": 615,
+    "module": "Ingénierie d'IA",
+    "etape": 7,
+    "etape_titre": "Mettre en production",
+    "but": "Tu sauras réduire le coût, résister aux pannes du service et protéger ton assistant des injections de prompt.",
+    "numero": 1,
+    "titre": "Combien coûte mon assistant, et comment le rendre moins cher ?",
+    "sujet": "Coût, latence, cache, choix du modèle",
+    "conseil": "l'étape 3 du module"
+  },
+  {
+    "id": 621,
+    "module": "Ingénierie d'IA",
+    "etape": 7,
+    "etape_titre": "Mettre en production",
+    "but": "Tu sauras réduire le coût, résister aux pannes du service et protéger ton assistant des injections de prompt.",
+    "numero": 2,
+    "titre": "Que faire quand le modèle ne répond pas ?",
+    "sujet": "Pannes, nouvelles tentatives, attente exponentielle, solution de secours",
+    "conseil": "la leçon précédente"
+  },
+  {
+    "id": 616,
+    "module": "Ingénierie d'IA",
+    "etape": 7,
+    "etape_titre": "Mettre en production",
+    "but": "Tu sauras réduire le coût, résister aux pannes du service et protéger ton assistant des injections de prompt.",
+    "numero": 3,
+    "titre": "Comment protéger mon assistant d'une injection de prompt ?",
+    "sujet": "Injection de prompt, séparation et échappement, détection, filtrage",
+    "conseil": "la leçon précédente"
   }
 ]

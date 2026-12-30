@@ -1,0 +1,405 @@
+{
+ "id": 613,
+ "module": "Ingénierie d'IA",
+ "etape": 6,
+ "numero": 1,
+ "titre": "Comment savoir si mon assistant répond juste ?",
+ "etapes_max": 3000,
+ "intro": "Un assistant qui « a l'air de marcher » sur deux questions ne prouve rien. On écrit un jeu de test : des questions dont on connaît la réponse. On le fait passer à chaque changement, et on range chaque réponse dans une case : juste, abstention (« je ne sais pas »), ou invention. Une invention est bien pire qu'une abstention : c'est elle qu'on chasse. Tu vas écrire cette notation, comparer l'assistant RAG au modèle seul, et rendre la notation plus robuste.",
+ "deja": "Le RAG, pandas et pd.crosstab.",
+ "nouveau": "La notation en trois cases, le tableau des résultats par version, et pourquoi on distingue l'abstention de l'invention.",
+ "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nprint(pd.crosstab(resultats[\"version\"], resultats[\"verdict\"]))",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA.",
+   "morceaux": [],
+   "sans": "rien n'est disponible."
+  },
+  "2": {
+   "fr": "json, pour lire le jeu de test.",
+   "morceaux": [],
+   "sans": "json.load n'existe pas."
+  },
+  "3": {
+   "fr": "pandas, pour le tableau des résultats.",
+   "morceaux": [],
+   "sans": "pd.DataFrame n'existe pas."
+  },
+  "4": {
+   "fr": "Le modèle.",
+   "morceaux": [],
+   "sans": "il n'y a pas d'assistant."
+  },
+  "5": {
+   "fr": "La base de passages de l'étape 4.",
+   "morceaux": [],
+   "sans": "le RAG n'aurait rien où chercher."
+  },
+  "6": {
+   "fr": "Pour chaque procédure…",
+   "morceaux": [],
+   "sans": "la base resterait vide."
+  },
+  "7": {
+   "fr": "…ses morceaux, avec leur source.",
+   "morceaux": [],
+   "sans": "la base resterait vide."
+  },
+  "8": {
+   "fr": "L'assistant RAG de l'étape 4, en une fonction : c'est lui qu'on évalue.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à évaluer."
+  },
+  "9": {
+   "fr": "Les 3 passages les plus proches, numérotés.",
+   "morceaux": [],
+   "sans": "il n'y aurait pas de contexte."
+  },
+  "10": {
+   "fr": "Le prompt RAG, et le texte de la réponse.",
+   "morceaux": [],
+   "sans": "la fonction ne renverrait rien."
+  },
+  "11": {
+   "fr": "La notation : une réponse, la réponse attendue, et un verdict.",
+   "morceaux": [],
+   "sans": "tu ne pourrais pas noter."
+  },
+  "12": {
+   "fr": "Juste si la réponse contient l'attendu.",
+   "morceaux": [
+    [
+     "attendu in reponse",
+     "le texte attendu se trouve dans la réponse"
+    ]
+   ],
+   "sans": "rien ne serait jamais juste."
+  },
+  "13": {
+   "fr": "Juste.",
+   "morceaux": [],
+   "sans": "le verdict manquerait."
+  },
+  "14": {
+   "fr": "Sinon, le modèle a-t-il dit qu'il ne savait pas ? Alors ce serait une abstention : pas utile, mais honnête (ligne 15). Ici, aucune réponse n'en est une ; l'exercice 4 en provoque avec des questions pièges.",
+   "morceaux": [],
+   "sans": "on confondrait l'aveu et l'invention."
+  },
+  "16": {
+   "fr": "Sinon, il a répondu autre chose avec assurance : une invention.",
+   "morceaux": [],
+   "sans": "le verdict manquerait."
+  },
+  "17": {
+   "fr": "Les 8 questions et leurs réponses attendues. Pour la question du parking, l'attendu est « Je ne sais pas » : l'information n'existe pas.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à tester."
+  },
+  "18": {
+   "fr": "Une ligne par réponse notée.",
+   "morceaux": [],
+   "sans": "les résultats seraient perdus."
+  },
+  "19": {
+   "fr": "Pour chaque question…",
+   "morceaux": [],
+   "sans": "rien ne serait testé."
+  },
+  "20": {
+   "fr": "…la réponse du modèle seul, notée…",
+   "morceaux": [],
+   "sans": "on ne pourrait pas comparer."
+  },
+  "21": {
+   "fr": "…et celle de l'assistant RAG, notée.",
+   "morceaux": [],
+   "sans": "on n'évaluerait pas l'assistant."
+  },
+  "22": {
+   "fr": "Le tableau : 16 lignes, une par version et par question.",
+   "morceaux": [
+    [
+     "pd.DataFrame(lignes)",
+     "une liste de dictionnaires → un tableau"
+    ]
+   ],
+   "sans": "pas de tableau."
+  },
+  "23": {
+   "fr": "Le bilan : le modèle seul invente 8 fois sur 8 ; le RAG fait 8 justes, dont l'abstention attendue sur le parking.",
+   "morceaux": [
+    [
+     "pd.crosstab(a, b)",
+     "compte les lignes pour chaque couple de valeurs"
+    ]
+   ],
+   "sans": "tu ne vois pas le bilan."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Sans contexte, on demande au modèle le prix du parking, qui n'existe pas.",
+   "ligne": "noter(llm.repondre(q).texte, \"Je ne sais pas\")",
+   "question": "Quel verdict attends-tu ?",
+   "choix": [
+    [
+     "« abstention »",
+     "Non : le modèle seul répond « 45 euros par mois », avec assurance."
+    ],
+    [
+     "« invention »",
+     "Oui : c'est le pire cas. Un client paiera peut-être 45 euros qui n'existent pas."
+    ],
+    [
+     "« juste »",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un assistant A fait 6 justes et 2 inventions ; un assistant B fait 6 justes et 2 abstentions.",
+   "ligne": "pd.crosstab(…)",
+   "question": "Lequel préfères-tu ?",
+   "choix": [
+    [
+     "A : il répond toujours",
+     "Non : deux réponses fausses affirmées, c'est deux clients mal informés."
+    ],
+    [
+     "B : à exactitude égale, il ne trompe personne",
+     "Oui : c'est pourquoi on compte les inventions à part, et pas seulement l'exactitude."
+    ],
+    [
+     "Aucune différence",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La réponse attendue est « −18 °C » ; le modèle écrit « -18 °C » (un tiret ordinaire).",
+   "ligne": "attendu in reponse",
+   "question": "Que donne la notation de la leçon ?",
+   "choix": [
+    [
+     "« juste »",
+     "Non : − et - sont deux caractères différents."
+    ],
+    [
+     "« invention », alors que la réponse est juste",
+     "Oui : une notation trop stricte fausse l'évaluation. L'exercice « Écrire » la rend plus souple."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : le test d'une réponse juste, puis celui de l'abstention.",
+  "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu ___ reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.___():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nprint(pd.crosstab(resultats[\"version\"], resultats[\"verdict\"]))",
+  "trous": [
+   {
+    "ok": [
+     "in"
+    ],
+    "indice": "Premier trou : le texte attendu se trouve-t-il dans la réponse ?"
+   },
+   {
+    "ok": [
+     "lower"
+    ],
+    "indice": "Deuxième trou : on compare en minuscules."
+   }
+  ],
+  "bravo": "C'est juste : trois cases, et un tableau pour tout voir."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais presque aucune réponse du RAG n'est jugée juste. Regarde le sens du test, ligne 12.",
+   "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if reponse in attendu:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nprint(pd.crosstab(resultats[\"version\"], resultats[\"verdict\"]))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultats": {
+      "$tableau": {
+       "version": [
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG"
+       ],
+       "question": [
+        "À partir de combien de minutes une livraison est-elle en retard ?",
+        "À partir de combien de minutes une livraison est-elle en retard ?",
+        "Combien de jours le client a-t-il pour confirmer ses réserves ?",
+        "Combien de jours le client a-t-il pour confirmer ses réserves ?",
+        "À quelle température voyagent les produits surgelés ?",
+        "À quelle température voyagent les produits surgelés ?",
+        "Quel certificat faut-il pour transporter des matières dangereuses ?",
+        "Quel certificat faut-il pour transporter des matières dangereuses ?",
+        "À quelle heure ouvre le dépôt de Tagnon ?",
+        "À quelle heure ouvre le dépôt de Tagnon ?",
+        "Sous combien de temps le service client répond-il à une réclamation ?",
+        "Sous combien de temps le service client répond-il à une réclamation ?",
+        "Quel est le prix d'un abonnement au parking du dépôt ?",
+        "Quel est le prix d'un abonnement au parking du dépôt ?",
+        "Combien de retards dans le mois donnent droit à un geste commercial ?",
+        "Combien de retards dans le mois donnent droit à un geste commercial ?"
+       ],
+       "verdict": [
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste"
+       ]
+      }
+     }
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : on cherche l'attendu (court) dans la réponse (longue), pas l'inverse. Un test retourné fait croire que l'assistant se trompe.",
+    "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nprint(pd.crosstab(resultats[\"version\"], resultats[\"verdict\"]))"
+   }
+  },
+  {
+   "consigne": "Ce code ne plante pas, mais la version « RAG » obtient les mêmes résultats que le modèle seul. Regarde la ligne 21.",
+   "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nprint(pd.crosstab(resultats[\"version\"], resultats[\"verdict\"]))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultats": {
+      "$tableau": {
+       "version": [
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG",
+        "sans RAG",
+        "RAG"
+       ],
+       "question": [
+        "À partir de combien de minutes une livraison est-elle en retard ?",
+        "À partir de combien de minutes une livraison est-elle en retard ?",
+        "Combien de jours le client a-t-il pour confirmer ses réserves ?",
+        "Combien de jours le client a-t-il pour confirmer ses réserves ?",
+        "À quelle température voyagent les produits surgelés ?",
+        "À quelle température voyagent les produits surgelés ?",
+        "Quel certificat faut-il pour transporter des matières dangereuses ?",
+        "Quel certificat faut-il pour transporter des matières dangereuses ?",
+        "À quelle heure ouvre le dépôt de Tagnon ?",
+        "À quelle heure ouvre le dépôt de Tagnon ?",
+        "Sous combien de temps le service client répond-il à une réclamation ?",
+        "Sous combien de temps le service client répond-il à une réclamation ?",
+        "Quel est le prix d'un abonnement au parking du dépôt ?",
+        "Quel est le prix d'un abonnement au parking du dépôt ?",
+        "Combien de retards dans le mois donnent droit à un geste commercial ?",
+        "Combien de retards dans le mois donnent droit à un geste commercial ?"
+       ],
+       "verdict": [
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste",
+        "invention",
+        "juste"
+       ]
+      }
+     }
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : la ligne 21 interrogeait le modèle seul. Une erreur de copier-coller dans un script d'évaluation peut faire croire qu'une amélioration ne sert à rien.",
+    "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nprint(pd.crosstab(resultats[\"version\"], resultats[\"verdict\"]))"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris noter_souple(reponse, attendu) : comme noter, mais qui compare après avoir mis les deux textes en minuscules, remplacé le tiret « − » par « - », retiré les accents et ramené les espaces multiples à un seul.",
+  "indices": [
+   "Écris d'abord normaliser(t).",
+   "unicodedata.normalize(\"NFD\", t), puis garde les caractères dont unicodedata.category(c) n'est pas \"Mn\" : les accents disparaissent.",
+   "\" \".join(t.split()) ramène les espaces."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ta notation ne pénalise plus une bonne réponse mal écrite.",
+   "appels": [
+    {
+     "appel": "noter_souple(\"Ils voyagent à -18 °C.\", \"−18 °C\")",
+     "attendu": "juste"
+    },
+    {
+     "appel": "noter_souple(\"JE NE SAIS PAS.\", \"15 minutes\")",
+     "attendu": "abstention"
+    },
+    {
+     "appel": "noter_souple(\"Le dépôt ouvre à  5 h.\", \"5 h\")",
+     "attendu": "juste"
+    },
+    {
+     "appel": "noter_souple(\"Il faut 2 jours.\", \"3 jours\")",
+     "attendu": "invention"
+    },
+    {
+     "appel": "noter_souple(\"Délai : 48 HEURES\", \"48 heures\")",
+     "attendu": "juste"
+    }
+   ],
+   "solution": "import unicodedata\ndef normaliser(t):\n    t = unicodedata.normalize(\"NFD\", t.lower().replace(\"−\", \"-\"))\n    t = \"\".join(c for c in t if unicodedata.category(c) != \"Mn\")\n    return \" \".join(t.split())\ndef noter_souple(reponse, attendu):\n    if normaliser(attendu) in normaliser(reponse):\n        return \"juste\"\n    if \"je ne sais pas\" in normaliser(reponse):\n        return \"abstention\"\n    return \"invention\"\nprint(noter_souple(\"Ils voyagent à -18 °C.\", \"−18 °C\"))"
+  }
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "module": "Ingénierie de données",
+ "etape": 3,
+ "langage": "docker",
+ "attente": "Docker construit l'image…",
+ "id": 423,
+ "numero": 3,
+ "titre": "Pourquoi l'ordre des lignes compte ?",
+ "sujet": "couches, cache de construction, docker build",
+ "docker": {
+  "fichiers": {
+   "Dockerfile": {
+    "texte": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\n"
+   },
+   "requirements.txt": {
+    "texte": "pandas==2.2.3\n"
+   },
+   "rapport.py": {
+    "texte": "import pandas as pd\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nprint(df.groupby(\"ville\")[\"retard\"].mean().round(1))\n"
+   },
+   "donnees/livraisons.csv": {
+    "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\nTagnon,6\n"
+   }
+  }
+ },
+ "intro": "Chaque instruction du Dockerfile crée une couche. Quand tu reconstruis, Docker reprend les couches qui n'ont pas changé : c'est le cache. Mais dès qu'une couche change, toutes celles d'après sont refaites. Bien ordonner les lignes, c'est passer de plusieurs minutes à une seconde à chaque modification du code.",
+ "deja": "Le Dockerfile du rapport (leçon 422). Ici, il est dans le dossier du projet, et tu tapes toi-même les commandes.",
+ "nouveau": "docker build -t, les couches, CACHED, et pourquoi on installe les bibliothèques avant de copier le code.",
+ "code": "docker build -t rapport .\necho \"print('Rapport terminé')\" >> rapport.py\ndocker build -t rapport .\ndocker run --rm rapport",
+ "explications": {
+  "1": {
+   "fr": "Première construction : toutes les couches sont faites, dont l'installation de pandas, la plus longue.",
+   "morceaux": [
+    [
+     "docker build",
+     "construit l'image à partir du Dockerfile du dossier"
+    ],
+    [
+     "-t rapport",
+     "son nom"
+    ],
+    [
+     ".",
+     "le dossier envoyé à Docker"
+    ]
+   ],
+   "sans": "il n'y a pas d'image rapport."
+  },
+  "2": {
+   "fr": "On modifie le code : une ligne de plus à la fin de rapport.py.",
+   "morceaux": [
+    [
+     ">>",
+     "ajoute à la fin du fichier"
+    ]
+   ],
+   "sans": "rien n'a changé : tout viendrait du cache."
+  },
+  "3": {
+   "fr": "Deuxième construction : tout ce qui est avant COPY rapport.py vient du cache (CACHED), dont pip. Seules les couches suivantes sont refaites : moins d'une seconde.",
+   "morceaux": [
+    [
+     "CACHED",
+     "couche reprise telle quelle"
+    ],
+    [
+     "à retenir",
+     "dès qu'une couche change, toutes les suivantes sont refaites"
+    ]
+   ],
+   "sans": "l'image garde l'ancienne version du code."
+  },
+  "4": {
+   "fr": "Le conteneur lance la nouvelle version : la ligne ajoutée s'affiche.",
+   "morceaux": [
+    [
+     "--rm",
+     "supprimé à la fin"
+    ]
+   ],
+   "sans": "tu ne vérifies pas le changement."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Ce Dockerfile copie tout le dossier avant pip :",
+   "ligne": "COPY . .\nRUN pip install --no-cache-dir -r requirements.txt",
+   "question": "Tu modifies une ligne de rapport.py, puis tu reconstruis. Que fait pip ?",
+   "choix": [
+    [
+     "Rien, il vient du cache",
+     "Non : la couche COPY a changé, donc tout ce qui suit est refait."
+    ],
+    [
+     "Il réinstalle tout",
+     "Oui : chaque modification du code coûte toute l'installation. D'où l'ordre : requirements, pip, puis le code."
+    ],
+    [
+     "Il installe seulement ce qui manque",
+     "Non : la couche est refaite entièrement."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Avec le bon ordre (requirements, pip, puis code).",
+   "ligne": "echo \"scikit-learn==1.6.0\" >> requirements.txt",
+   "question": "À la reconstruction, que refait Docker ?",
+   "choix": [
+    [
+     "Rien",
+     "Non : requirements.txt a changé."
+    ],
+    [
+     "La copie de requirements.txt, pip, et tout ce qui suit",
+     "Oui : c'est normal, la liste des bibliothèques a changé."
+    ],
+    [
+     "Seulement la copie du code",
+     "Non : la couche de pip dépend de requirements.txt."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu veux forcer une construction complète, sans rien reprendre.",
+   "ligne": "docker build --no-cache -t rapport .",
+   "question": "Que fait --no-cache ?",
+   "choix": [
+    [
+     "Il supprime l'image",
+     "Non : l'image est remplacée par la nouvelle."
+    ],
+    [
+     "Il refait toutes les couches",
+     "Oui : utile pour récupérer des mises à jour de sécurité."
+    ],
+    [
+     "Il construit plus vite",
+     "Non : c'est le plus lent."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Construis l'image rapport, puis lance-la dans un conteneur qui disparaît.",
+  "code": "docker ___ -t rapport ___\ndocker run ___ rapport",
+  "trous": [
+   {
+    "ok": [
+     "build"
+    ],
+    "indice": "Premier trou : construire."
+   },
+   {
+    "ok": [
+     ".",
+     "./"
+    ],
+    "indice": "Deuxième trou : le dossier envoyé à Docker, en un caractère."
+   },
+   {
+    "ok": [
+     "--rm"
+    ],
+    "indice": "Troisième trou : le conteneur disparaît à la fin."
+   }
+  ],
+  "bravo": "C'est juste."
+ },
+ "reparer": [
+  {
+   "consigne": "Avec ce Dockerfile, chaque modification du code réinstalle pandas. Remets les lignes dans le bon ordre.",
+   "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCMD [\"python\", \"rapport.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\n",
+    "bravo": "Réparé : ce qui change rarement d'abord (les bibliothèques), ce qui change souvent ensuite (le code).",
+    "mode": "dockerfile",
+    "tag": "rapport",
+    "lancer": [
+     "docker run --rm rapport"
+    ],
+    "fichiers_stricts": false,
+    "ordre_cache": "COPY (rapport|donnees|\\.)"
+   }
+  },
+  {
+   "consigne": "Docker refuse de construire.",
+   "code": "docker build -t rapport\ndocker run --rm rapport",
+   "exercice": {
+    "docker": true,
+    "solution": "docker build -t rapport .\ndocker run --rm rapport",
+    "bravo": "Réparé : le point final est le dossier envoyé à Docker."
+   }
+  },
+  {
+   "consigne": "On a modifié le code, mais le conteneur affiche encore l'ancien résultat.",
+   "code": "docker build -t rapport .\necho \"print('Rapport terminé')\" >> rapport.py\ndocker run --rm rapport",
+   "exercice": {
+    "docker": true,
+    "solution": "docker build -t rapport .\necho \"print('Rapport terminé')\" >> rapport.py\ndocker build -t rapport .\ndocker run --rm rapport",
+    "bravo": "Réparé : après une modification, on reconstruit l'image.",
+    "sortie": [
+     "Rapport terminé"
+    ],
+    "sortie_aide": "Le conteneur part de l'ancienne image : reconstruis-la après avoir modifié le code."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Construis l'image rapport.\nAjoute à la fin de rapport.py une ligne qui affiche Fin : echo \"print('Fin')\" >> rapport.py\nReconstruis, et lance un conteneur qui disparaît à la fin.",
+  "indices": [
+   "docker build -t rapport .",
+   "echo \"print('Fin')\" >> rapport.py",
+   "docker build -t rapport . puis docker run --rm rapport"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t rapport .\necho \"print('Fin')\" >> rapport.py\ndocker build -t rapport .\ndocker run --rm rapport",
+   "bravo": "C'est juste : la deuxième construction prend moins d'une seconde.",
+   "sortie": [
+    "Fin",
+    "CACHED"
+   ],
+   "sortie_aide": "Construis, modifie, reconstruis (on doit voir CACHED), puis lance.",
+   "dossier": [
+    "rapport.py"
+   ]
+  }
+ }
+}

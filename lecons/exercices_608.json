@@ -1,0 +1,132 @@
+[
+ {
+  "titre": "Avec et sans le RAG",
+  "consigne": "Pose la question de la leçon au modèle seul (sans_rag), puis avec prompt_rag et les 3 meilleurs passages (avec_rag). Range dans juste_sans et juste_avec le test « \"3 jours\" in … » pour chaque réponse. Affiche les réponses.",
+  "indice": "llm.repondre(question).texte pour le modèle seul.",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n",
+  "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\nsans_rag = llm.repondre(question).texte\navec_rag = llm.repondre(prompt_rag(question, base.chercher(question, k=3))).texte\njuste_sans = \"3 jours\" in sans_rag\njuste_avec = \"3 jours\" in avec_rag\nprint(sans_rag)\nprint(avec_rag)",
+  "pourquoi": "Sans contexte, le modèle invente « 7 jours » avec assurance. Avec le contexte, il répond juste et cite.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "juste_sans": false,
+    "juste_avec": true
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : faux sans le RAG, juste avec."
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Savoir dire « je ne sais pas »",
+  "consigne": "Pose avec prompt_rag la question « Quel est le prix d'un abonnement au parking du dépôt ? ». Range la réponse (le texte) dans reponse et affiche-la.",
+  "indice": "Comme la leçon, avec une autre question.",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n",
+  "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Quel est le prix d'un abonnement au parking du dépôt ?\"\nreponse = llm.repondre(prompt_rag(question, base.chercher(question, k=3))).texte\nprint(reponse)",
+  "pourquoi": "Le prix n'est dans aucune procédure : le modèle s'abstient, comme le demande le prompt.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "reponse": "Je ne sais pas."
+   },
+   "autres": [],
+   "affiche": [
+    "reponse"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le modèle a-t-il vraiment lu sa source ?",
+  "consigne": "Reprends la leçon. Retire la citation de la réponse (phrase = re.sub(r\"\\s*\\[\\d+\\]\", \"\", reponse)) et range dans citation_ok le test : phrase se trouve-t-elle mot pour mot dans le passage cité ?",
+  "indice": "phrase in passages[citations[0] - 1][\"texte\"]",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\n",
+  "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nphrase = re.sub(r\"\\s*\\[\\d+\\]\", \"\", reponse)\ncitation_ok = phrase in passages[citations[0] - 1][\"texte\"]\nprint(phrase, citation_ok)",
+  "pourquoi": "Vérifier automatiquement que la réponse vient bien du passage cité, c'est un garde-fou simple contre les citations inventées.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "citation_ok": true
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : la citation est fidèle."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Plus de passages, plus de tokens",
+  "consigne": "Pour k = 1, 3 puis 6 passages, interroge le modèle avec prompt_rag et ajoute à jetons le nombre de tokens d'entrée (.jetons_entree). Affiche jetons.",
+  "indice": "Une boucle for k in [1, 3, 6] ; garde la réponse complète, pas seulement .texte.",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n",
+  "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\njetons = []\nfor k in [1, 3, 6]:\n    r = llm.repondre(prompt_rag(question, base.chercher(question, k=k)))\n    jetons.append(r.jetons_entree)\nprint(jetons)",
+  "pourquoi": "Chaque passage ajouté se paie à chaque question. On choisit k en mesurant : assez pour trouver la réponse, pas plus.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "jetons": [
+     177,
+     271,
+     432
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Un seuil avant d'appeler le modèle",
+  "consigne": "Écris repondre_prudent(question) : si le score du meilleur passage est sous seuil = 0.25, elle renvoie (\"Je ne sais pas.\", False) sans appeler le modèle ; sinon (le texte de la réponse RAG, True). Sur les 8 questions de donnees/ia/jeu_test.json, range dans nb_appels le nombre d'appels au modèle et dans justes le nombre de réponses qui contiennent l'attendu.",
+  "indice": "passages[0][\"score\"] < seuil ; sum(appel for _, appel in resultats)",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n",
+  "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nimport json\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nseuil = 0.25\ndef repondre_prudent(question):\n    passages = base.chercher(question, k=3)\n    if passages[0][\"score\"] < seuil:\n        return \"Je ne sais pas.\", False\n    return llm.repondre(prompt_rag(question, passages)).texte, True\nresultats = [repondre_prudent(cas[\"question\"]) for cas in jeu]\nnb_appels = sum(appel for _, appel in resultats)\njustes = sum(cas[\"attendu\"] in r for cas, (r, _) in zip(jeu, resultats))\nprint(nb_appels, justes)",
+  "pourquoi": "Le seuil évite l'appel pour la question du parking, sans perdre de bonne réponse. À 0,3, il refuserait aussi la question sur Tagnon (score 0,297) : on le règle en mesurant sur le jeu de test.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_appels": 7,
+    "justes": 8
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Sans la règle « je ne sais pas »",
+  "consigne": "Écris prompt_risque(question, passages) : le prompt RAG, mais avec seulement « Réponds avec le contexte. Cite ta source entre crochets. » comme consigne. Pose la question du parking et range la réponse dans reponse.",
+  "indice": "Recopie prompt_rag et retire la phrase « Si la réponse n'y est pas… ».",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n",
+  "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\ndef prompt_risque(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds avec le contexte. Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Quel est le prix d'un abonnement au parking du dépôt ?\"\nreponse = llm.repondre(prompt_risque(question, base.chercher(question, k=3))).texte\nprint(reponse)",
+  "pourquoi": "Sans la règle, le modèle répond avec le passage le plus proche, qui parle d'autre chose. Chaque règle du prompt RAG a une raison d'être.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "reponse": "Le dépôt de Reims est ouvert du lundi au vendredi de 6 h à 20 h, et le samedi de 7 h à 13 h. [1]"
+   },
+   "autres": [],
+   "affiche": [
+    "reponse"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : il répond à côté."
+  },
+  "n": 6,
+  "niveau": "Moyen"
+ }
+]

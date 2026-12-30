@@ -1,0 +1,148 @@
+[
+ {
+  "titre": "La facture du mois",
+  "consigne": "Range dans cout_test le coût total des appels au LLM pour les 50 réclamations de test (la somme des .cout), puis dans cout_mois le coût pour 10 000 réclamations. Affiche les deux.",
+  "indice": "cout_test / len(test) * 10000",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\n",
+  "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\ncout_test = sum(llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {t}\").cout for t in test[\"texte\"])\ncout_mois = cout_test / len(test) * 10000\nprint(cout_test, cout_mois)",
+  "pourquoi": "Quelques euros par mois ici, avec des prix fictifs. Avec un gros modèle et des prompts longs, cela peut monter à des centaines : le calcul se fait toujours avant de lancer.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\ncout_test = sum(llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {t}\").cout for t in test[\"texte\"])\ncout_mois = cout_test / len(test) * 10000\nprint(cout_test, cout_mois)",
+   "resultats": [
+    "cout_test",
+    "cout_mois"
+   ],
+   "aides": {
+    "cout_test": "Additionne le .cout des 50 réponses.",
+    "cout_mois": "Le coût moyen d'un appel, multiplié par 10 000."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "La courbe d'apprentissage",
+  "consigne": "Pour n = 1, 2, 5, 10 puis 30 exemples par catégorie, entraîne un nouveau TF-IDF et une nouvelle régression logistique, et ajoute à courbe l'exactitude sur test (en float). Affiche courbe.",
+  "indice": "Une boucle for n in [1, 2, 5, 10, 30] qui reprend les lignes 9 à 12.",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\n",
+  "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\ncourbe = []\nfor n in [1, 2, 5, 10, 30]:\n    petit = train.groupby(\"categorie\").head(n)\n    vec = TfidfVectorizer()\n    modele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\n    courbe.append(float((modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()))\nprint(courbe)",
+  "pourquoi": "Le LLM fait 0,9 sans exemple. Le modèle classique est à 0,86 avec 10 exemples par catégorie et à 1 avec 30. Avec peu d'étiquettes, le LLM est le meilleur choix ; avec quelques dizaines par catégorie, le modèle classique.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "courbe": [
+     0.34,
+     0.42,
+     0.72,
+     0.86,
+     1.0
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 2,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Où se trompe le LLM ?",
+  "consigne": "Range dans resultat un tableau avec les colonnes vraie (la vraie catégorie) et llm (sa prédiction), puis dans nb_erreurs_llm le nombre de lignes où elles diffèrent, et dans confusion la table pd.crosstab(resultat[\"vraie\"], resultat[\"llm\"]). Affiche-les.",
+  "indice": "pd.DataFrame({\"vraie\": test[\"categorie\"], \"llm\": predites})",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\n",
+  "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\nresultat = pd.DataFrame({\"vraie\": test[\"categorie\"], \"llm\": predites})\nerreurs = resultat[resultat[\"vraie\"] != resultat[\"llm\"]]\nnb_erreurs_llm = len(erreurs)\nconfusion = pd.crosstab(resultat[\"vraie\"], resultat[\"llm\"])\nprint(confusion)\nprint(nb_erreurs_llm)",
+  "pourquoi": "Toutes les erreurs tombent dans la colonne « retard » : le piège du mot « livraison » de la leçon 605. La matrice de confusion montre le problème d'un coup d'œil.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_erreurs_llm": 5
+   },
+   "autres": [],
+   "affiche": [
+    "nb_erreurs_llm"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Trois exemples bien choisis",
+  "consigne": "Cherche dans train les réclamations mal classées par classer, et garde les 3 premières (pieges). Écris classer_exemples(texte), qui ajoute ces 3 exemples au prompt (une ligne « Réclamation : <texte> -> <catégorie> » chacun, après « Exemples : »). Range dans exact_few son exactitude sur test.",
+  "indice": "train[[classer(t) != c for t, c in zip(train[\"texte\"], train[\"categorie\"])]].head(3)",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\n",
+  "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\npieges = train[[classer(t) != c for t, c in zip(train[\"texte\"], train[\"categorie\"])]].head(3)\nlignes = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in zip(pieges[\"texte\"], pieges[\"categorie\"]))\ndef classer_exemples(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nExemples :\\n{lignes}\\n\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\nexact_few = (pd.Series([classer_exemples(t) for t in test[\"texte\"]], index=test.index) == test[\"categorie\"]).mean()\nprint(exact_few)",
+  "pourquoi": "Les exemples viennent de train, jamais de test : sinon la note serait truquée. Trois exemples ciblés corrigent le piège.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\npieges = train[[classer(t) != c for t, c in zip(train[\"texte\"], train[\"categorie\"])]].head(3)\nlignes = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in zip(pieges[\"texte\"], pieges[\"categorie\"]))\ndef classer_exemples(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nExemples :\\n{lignes}\\n\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\nexact_few = (pd.Series([classer_exemples(t) for t in test[\"texte\"]], index=test.index) == test[\"categorie\"]).mean()\nprint(exact_few)",
+   "resultats": [
+    "exact_few"
+   ],
+   "aides": {
+    "exact_few": "Prends les 3 premières erreurs de train comme exemples, puis note sur test."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 4,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Le meilleur des deux",
+  "consigne": "Entraîne un modèle classique sur 10 exemples par catégorie (modele2, vec2). Pour chaque réclamation de test : si sa plus grande probabilité (predict_proba) est d'au moins 0,3, garde sa réponse ; sinon, demande au LLM (classer) et compte l'appel. Range dans exact_hybride l'exactitude et dans nb_appels le nombre d'appels au LLM.",
+  "indice": "modele2.classes_[p.argmax()] donne la classe la plus probable.",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\n",
+  "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\ngrand = train.groupby(\"categorie\").head(10)\nvec2 = TfidfVectorizer()\nmodele2 = LogisticRegression(max_iter=1000).fit(vec2.fit_transform(grand[\"texte\"]), grand[\"categorie\"])\nprobas = modele2.predict_proba(vec2.transform(test[\"texte\"]))\nchoix = []\nnb_appels = 0\nfor texte, p in zip(test[\"texte\"], probas):\n    if p.max() >= 0.3:\n        choix.append(modele2.classes_[p.argmax()])\n    else:\n        choix.append(classer(texte))\n        nb_appels += 1\nexact_hybride = (pd.Series(choix, index=test.index) == test[\"categorie\"]).mean()\nprint(exact_hybride, nb_appels)",
+  "pourquoi": "Le système hybride fait mieux que chacun des deux seuls (0,86 et 0,9), avec moins de la moitié des appels au LLM : le modèle classique, gratuit, traite les cas sûrs ; le LLM, payant, les cas douteux. C'est très courant en entreprise.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\ngrand = train.groupby(\"categorie\").head(10)\nvec2 = TfidfVectorizer()\nmodele2 = LogisticRegression(max_iter=1000).fit(vec2.fit_transform(grand[\"texte\"]), grand[\"categorie\"])\nprobas = modele2.predict_proba(vec2.transform(test[\"texte\"]))\nchoix = []\nnb_appels = 0\nfor texte, p in zip(test[\"texte\"], probas):\n    if p.max() >= 0.3:\n        choix.append(modele2.classes_[p.argmax()])\n    else:\n        choix.append(classer(texte))\n        nb_appels += 1\nexact_hybride = (pd.Series(choix, index=test.index) == test[\"categorie\"]).mean()\nprint(exact_hybride, nb_appels)",
+   "resultats": [
+    "exact_hybride",
+    "nb_appels"
+   ],
+   "aides": {
+    "exact_hybride": "Compare les choix aux vraies catégories de test.",
+    "nb_appels": "Compte les appels au LLM."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Le temps de réponse",
+  "consigne": "Une réponse du LLM a aussi .duree, en secondes. Range dans duree_totale la somme des durées des 50 appels de test, et dans duree_moyenne la durée moyenne. Affiche les deux.",
+  "indice": "sum(llm.repondre(…).duree for t in test[\"texte\"])",
+  "code": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\n",
+  "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\ndurees = [llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {t}\").duree for t in test[\"texte\"]]\nduree_totale = sum(durees)\nduree_moyenne = duree_totale / len(durees)\nprint(duree_totale, duree_moyenne)",
+  "pourquoi": "Le modèle classique classe les 50 en quelques millisecondes ; le LLM met de l'ordre de la seconde par appel. Pour un tri en direct, c'est un critère aussi important que l'exactitude.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nn_par_categorie = 2\npetit = train.groupby(\"categorie\").head(n_par_categorie)\nvec = TfidfVectorizer()\nmodele = LogisticRegression(max_iter=1000).fit(vec.fit_transform(petit[\"texte\"]), petit[\"categorie\"])\nexact_ml = (modele.predict(vec.transform(test[\"texte\"])) == test[\"categorie\"]).mean()\nllm = ia.LLM()\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\"\n    return llm.repondre(prompt).texte\npredites = [classer(t) for t in test[\"texte\"]]\nexact_llm = (pd.Series(predites, index=test.index) == test[\"categorie\"]).mean()\ndurees = [llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {t}\").duree for t in test[\"texte\"]]\nduree_totale = sum(durees)\nduree_moyenne = duree_totale / len(durees)\nprint(duree_totale, duree_moyenne)",
+   "resultats": [
+    "duree_totale",
+    "duree_moyenne"
+   ],
+   "aides": {
+    "duree_totale": "Additionne les .duree.",
+    "duree_moyenne": "Divise par le nombre d'appels."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 6,
+  "niveau": "Facile"
+ }
+]

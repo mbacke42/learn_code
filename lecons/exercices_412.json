@@ -1,0 +1,61 @@
+[
+ {
+  "titre": "Deux serveurs",
+  "consigne": "Lance deux serveurs nginx en arrière-plan, appelés a et b.\nArrête seulement a, puis affiche les conteneurs en marche.",
+  "indice": "docker stop a, puis docker ps.",
+  "solution": "docker run -d --name a nginx\ndocker run -d --name b nginx\ndocker stop a\ndocker ps",
+  "pourquoi": "Deux conteneurs de la même image sont indépendants : arrêter l'un ne touche pas l'autre.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name a nginx\ndocker run -d --name b nginx\ndocker stop a\ndocker ps",
+   "bravo": "Juste : b tourne toujours.",
+   "sortie": [
+    "CONTAINER ID"
+   ],
+   "sortie_aide": "Termine par la liste des conteneurs en marche."
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Redémarrer",
+  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé web, puis redémarre-le en une seule commande.",
+  "indice": "docker restart = stop puis start.",
+  "solution": "docker run -d --name web nginx\ndocker restart web",
+  "pourquoi": "docker restart sert après un changement de configuration : le programme relit ses réglages en démarrant.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name web nginx\ndocker restart web",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "docker restart web",
+     "Utilise une seule commande : docker restart."
+    ]
+   ]
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un programme qui attend",
+  "consigne": "Avec python:3.12-slim, lance en arrière-plan un conteneur appelé veille qui exécute sleep infinity (il attend, sans fin).\nAffiche ensuite les conteneurs en marche.",
+  "indice": "La commande se place après le nom de l'image : … python:3.12-slim sleep infinity",
+  "solution": "docker run -d --name veille python:3.12-slim sleep infinity\ndocker ps",
+  "pourquoi": "Un conteneur Python s'arrête dès que son programme est fini. sleep infinity le garde en vie : pratique pour entrer dedans avec docker exec.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name veille python:3.12-slim sleep infinity\ndocker ps",
+   "bravo": "Juste : veille tourne tant qu'on ne l'arrête pas.",
+   "sortie": [
+    "veille"
+   ],
+   "sortie_aide": "Termine par docker ps."
+  },
+  "code": null,
+  "n": 3,
+  "niveau": "Défi"
+ }
+]

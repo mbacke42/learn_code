@@ -4,7 +4,7 @@
   "etape": 1,
   "numero": 1,
   "titre": "Pourquoi Spark ?",
-  "intro": "Un fichier de 500 Go ne tient pas dans la mémoire d'un ordinateur. Spark coupe les données en morceaux, les partitions, et plusieurs ouvriers y travaillent en même temps. Ici, tout tourne sur ton Mac, avec dix lignes : le code serait le même avec dix milliards.",
+  "intro": "Un fichier de 500 Go ne tient pas dans la mémoire d'un ordinateur. Spark coupe les données en morceaux, les partitions, et plusieurs ouvriers y travaillent en même temps. Ici, tout tourne sur ton ordinateur, avec dix lignes : le code serait le même avec dix milliards.",
   "deja": "Lire un fichier avec Pandas, filtrer et créer une colonne.",
   "nouveau": "Démarrer Spark, lire un dossier entier, et voir comment les lignes sont réparties.",
   "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.printSchema()\ncolis.show()\nnombre = colis.count()\nmorceaux = colis.rdd.getNumPartitions()\nprint(nombre, morceaux)",

@@ -1,0 +1,201 @@
+id,texte,categorie
+1,"Madame, Monsieur, le bon de livraison ne mentionne pas que le paquet contient un produit explosif.",dangereux
+2,"Bonjour, le bon de livraison ne mentionne pas que le paquet contient un produit explosif. Je suis très déçu.",dangereux
+3,"Bonjour, aérosols inflammables livrés en plein soleil sur le quai, c'est dangereux.",dangereux
+4,"Le paquet est arrivé cassé, impossible de vendre la marchandise. Je suis très déçu.",colis_abime
+5,Le remboursement du transport annulé n'apparaît pas sur mon compte. C'est urgent.,facture
+6,"Madame, Monsieur, des bidons inflammables ont été chargés à côté de produits alimentaires. Cordialement.",dangereux
+7,"Madame, Monsieur, le prix facturé ne correspond pas au devis, je demande un remboursement. Merci de faire le nécessaire.",facture
+8,"Bonjour, le carton était écrasé à la livraison, j'ai fait des réserves sur le bon. Cordialement.",colis_abime
+9,"Votre chauffeur a livré un colis abîmé, je refuse la livraison. Cordialement.",colis_abime
+10,La température de la livraison surgelée n'était pas respectée à l'arrivée. Merci de me rappeler.,froid
+11,"Madame, Monsieur, le groupe frigo de la remorque s'est arrêté, toute la marchandise surgelée est perdue. C'est urgent.",froid
+12,"Bonjour, fuite d'un produit inflammable dans la remorque, le chauffeur a dû s'arrêter. Merci de faire le nécessaire.",dangereux
+13,"Bonjour, le colis était abîmé à la livraison, j'ai fait des réserves sur le bon. Cordialement.",colis_abime
+14,"Le suivi indique « en cours de livraison » depuis hier, aucune nouvelle du paquet. Merci de me rappeler.",retard
+15,"Bonjour, la palette est arrivée renversée, un colis complètement cassé. Je suis très déçu.",colis_abime
+16,"Bonjour, livraison de produits surgelés laissée sur le quai pendant une heure, au soleil. Je suis très déçu.",froid
+17,"Bonsoir, mes yaourts ont voyagé hors réfrigérateur, la température était trop haute. Cordialement.",froid
+18,"La palette est arrivée renversée, un carton complètement écrasé.",colis_abime
+19,Trois heures d'attente pour une livraison promise avant 10 h. Merci de faire le nécessaire.,retard
+20,"Bonsoir, le remboursement du transport annulé n'apparaît pas sur mon compte. Merci de me rappeler.",facture
+21,"Madame, Monsieur, le remboursement du transport annulé n'apparaît pas sur mon compte.",facture
+22,"Bonjour, le relevé de température montre une rupture du froid pendant deux heures.",froid
+23,"Bonjour, le carton a été abîmé pendant le transport, il faut le reprendre.",colis_abime
+24,"Votre livreur a livré un paquet écrasé, je refuse la livraison. Cordialement.",colis_abime
+25,"Bonjour, fuite d'un produit inflammable dans la remorque, le livreur a dû s'arrêter. C'est urgent.",dangereux
+26,"Bonjour, fuite d'un produit inflammable dans la remorque, le chauffeur a dû s'arrêter.",dangereux
+27,"Bonjour, le relevé de température montre une rupture du froid pendant deux heures. Je suis très déçu.",froid
+28,"Livraison prévue à 9 h, il est midi : quel retard ! Merci de faire le nécessaire.",retard
+29,"Bonjour, je conteste la facture n° 4521, la livraison n'a jamais eu lieu. Je suis très déçu.",facture
+30,"Le prix facturé ne correspond pas au devis, je demande un remboursement. Merci de me rappeler.",facture
+31,"Bonsoir, je conteste la facture n° 4521, la livraison n'a jamais eu lieu.",facture
+32,"Bonjour, le groupe frigo de la remorque s'est arrêté, toute la marchandise surgelée est perdue.",froid
+33,"Bonjour, la facture de janvier compte deux fois la même livraison.",facture
+34,"Bonjour, à la réception, la sonde indiquait une température de 8 °C pour du surgelé.",froid
+35,"Bonjour, le frigo du camion était en panne, la température est montée à 12 °C. Merci de faire le nécessaire.",froid
+36,"Bonjour, des bidons inflammables ont été chargés à côté de produits alimentaires. Je suis très déçu.",dangereux
+37,"Mes yaourts ont voyagé hors réfrigérateur, la température était trop haute. Merci de faire le nécessaire.",froid
+38,"Madame, Monsieur, un colis inflammable a été livré sans étiquette de danger.",dangereux
+39,"Bonsoir, mon colis devait arriver ce matin et le chauffeur n'est toujours pas passé. C'est urgent.",retard
+40,"Bonjour, mes yaourts ont voyagé hors réfrigérateur, la température était trop haute. C'est urgent.",froid
+41,Le bon de livraison ne mentionne pas que le paquet contient un produit explosif. C'est urgent.,dangereux
+42,"Bonjour, un colis écrasé à l'arrivée au dépôt de Tagnon, photos en pièce jointe. Merci de faire le nécessaire.",colis_abime
+43,"Bonsoir, erreur sur la facture : on m'applique le tarif express alors que j'ai payé le standard.",facture
+44,Pourquoi le prix de la tournée a-t-il augmenté de 15 % sans prévenir ? C'est urgent.,facture
+45,"Bonsoir, j'ai reçu mon paquet abîmé et mouillé, que dois-je faire ? Je suis très déçu.",colis_abime
+46,"Votre livreur a livré un colis abîmé, je refuse la livraison.",colis_abime
+47,"Bonjour, les produits surgelés sont arrivés décongelés, la chaîne du froid a été rompue. Merci de me rappeler.",froid
+48,"Madame, Monsieur, la palette est arrivée renversée, un colis complètement abîmé. Merci de faire le nécessaire.",colis_abime
+49,J'attends toujours le remboursement promis pour le colis perdu. Merci de faire le nécessaire.,facture
+50,Le bon de livraison ne mentionne pas que le colis contient un produit explosif.,dangereux
+51,"Bonsoir, le prix facturé ne correspond pas au devis, je demande un remboursement. Cordialement.",facture
+52,"Bonjour, à la réception, la sonde indiquait une température de 8 °C pour du surgelé. Merci de faire le nécessaire.",froid
+53,"Le paquet est arrivé abîmé, impossible de vendre la marchandise.",colis_abime
+54,"Je conteste la facture n° 4521, la livraison n'a jamais eu lieu. Merci de faire le nécessaire.",facture
+55,"Bonjour, le chauffeur a appelé : bouchon sur l'A4, la livraison aura du retard.",retard
+56,"Bonjour, le colis est arrivé écrasé, impossible de vendre la marchandise. Cordialement.",colis_abime
+57,"Madame, Monsieur, la température de la livraison surgelée n'était pas respectée à l'arrivée. Merci de faire le nécessaire.",froid
+58,"Le groupe réfrigérateur de la remorque s'est arrêté, toute la marchandise surgelée est perdue.",froid
+59,"Bonjour, pourquoi le prix de la tournée a-t-il augmenté de 15 % sans prévenir ? C'est urgent.",facture
+60,"Bonjour, fuite d'un produit inflammable dans la remorque, le chauffeur a dû s'arrêter. C'est urgent.",dangereux
+61,"Bonjour, livraison de produits frais laissée sur le quai pendant une heure, au soleil.",froid
+62,"Bonsoir, des bidons inflammables ont été chargés à côté de produits alimentaires.",dangereux
+63,"Madame, Monsieur, le bon de livraison ne mentionne pas que le colis contient un produit explosif. Merci de faire le nécessaire.",dangereux
+64,"Madame, Monsieur, le paquet est arrivé abîmé, impossible de vendre la marchandise. Je suis très déçu.",colis_abime
+65,"Le réfrigérateur du camion était en panne, la température est montée à 12 °C. Cordialement.",froid
+66,"Bonsoir, un paquet inflammable a été livré sans étiquette de danger.",dangereux
+67,"Bonjour, le remboursement du transport annulé n'apparaît pas sur mon compte. Merci de me rappeler.",facture
+68,"Encore un retard sur la tournée de Reims, c'est la deuxième fois cette semaine. C'est urgent.",retard
+69,"Bonjour, la température de la livraison surgelée n'était pas respectée à l'arrivée. Merci de faire le nécessaire.",froid
+70,Le camion transportait des produits explosifs sans les panneaux orange. C'est urgent.,dangereux
+71,"Les produits frais sont arrivés décongelés, la chaîne du froid a été rompue. Merci de me rappeler.",froid
+72,"Bonjour, j'attends toujours le remboursement promis pour le colis perdu.",facture
+73,"Aérosols inflammables livrés en plein soleil sur le quai, c'est dangereux. Je suis très déçu.",dangereux
+74,"Bonjour, le prix facturé ne correspond pas au devis, je demande un remboursement. Merci de faire le nécessaire.",facture
+75,"Bonsoir, trois heures d'attente pour une livraison promise avant 10 h. Je suis très déçu.",retard
+76,"Deux paquet sur cinq sont arrivés abîmé, le reste est intact. Merci de me rappeler.",colis_abime
+77,Le livreur n'avait pas la formation pour transporter des produits inflammables. Je suis très déçu.,dangereux
+78,"Bonsoir, trois heures d'attente pour une livraison promise avant 10 h. Cordialement.",retard
+79,"Bonjour, les produits surgelés sont arrivés décongelés, la chaîne du froid a été rompue. Je suis très déçu.",froid
+80,"Madame, Monsieur, erreur sur la facture : on m'applique le tarif express alors que j'ai payé le standard. Cordialement.",facture
+81,"Le carton a été abîmé pendant le transport, il faut le reprendre.",colis_abime
+82,Erreur sur la facture : on m'applique le tarif express alors que j'ai payé le standard. C'est urgent.,facture
+83,"Madame, Monsieur, le chauffeur a appelé : embouteillage sur l'A4, la livraison aura du retard. Cordialement.",retard
+84,"Madame, Monsieur, pourquoi le prix de la tournée a-t-il augmenté de 15 % sans prévenir ? C'est urgent.",facture
+85,"Bonjour, le chauffeur a appelé : embouteillage sur l'A4, la livraison aura du retard. Cordialement.",retard
+86,"Madame, Monsieur, livraison prévue à 9 h, il est midi : quel retard ! C'est urgent.",retard
+87,J'attends toujours le remboursement promis pour le colis perdu. Je suis très déçu.,facture
+88,"Madame, Monsieur, deux paquet sur cinq sont arrivés cassé, le reste est intact.",colis_abime
+89,"Bonjour, votre livreur a livré un colis écrasé, je refuse la livraison. Merci de me rappeler.",colis_abime
+90,"La palette est arrivée renversée, un carton complètement cassé. Cordialement.",colis_abime
+91,"Bonjour, le livreur a appelé : embouteillage sur l'A4, la livraison aura du retard. Cordialement.",retard
+92,Un colis inflammable a été livré sans étiquette de danger. Cordialement.,dangereux
+93,"Bonsoir, le remboursement du transport annulé n'apparaît pas sur mon compte. Cordialement.",facture
+94,"Bonsoir, votre chauffeur est arrivé avec quatre heures de retard, mon magasin était fermé. Je suis très déçu.",retard
+95,"Le livreur a appelé : embouteillage sur l'A4, la livraison aura du retard. C'est urgent.",retard
+96,"Bonjour, pourquoi le prix de la tournée a-t-il augmenté de 15 % sans prévenir ? Merci de me rappeler.",facture
+97,"Bonsoir, je conteste la facture n° 4521, la livraison n'a jamais eu lieu. Je suis très déçu.",facture
+98,"Bonjour, votre dépôt a stocké nos produits explosifs avec des produits ordinaires. Cordialement.",dangereux
+99,"Bonsoir, aérosols inflammables livrés en plein soleil sur le quai, c'est dangereux.",dangereux
+100,"Deux colis sur cinq sont arrivés cassé, le reste est intact. Je suis très déçu.",colis_abime
+101,"Madame, Monsieur, un paquet inflammable a été livré sans étiquette de danger. Merci de me rappeler.",dangereux
+102,"Madame, Monsieur, la température de la livraison surgelée n'était pas respectée à l'arrivée.",froid
+103,"Bonjour, livraison de produits frais laissée sur le quai pendant une heure, au soleil. Cordialement.",froid
+104,"Bonjour, je conteste la facture n° 4521, la livraison n'a jamais eu lieu. C'est urgent.",facture
+105,"Le chauffeur est resté bloqué dans un embouteillage, mon colis arrive demain : inacceptable.",retard
+106,"Bonsoir, trois heures d'attente pour une livraison promise avant 10 h. Merci de me rappeler.",retard
+107,"Madame, Monsieur, je conteste la facture n° 4521, la livraison n'a jamais eu lieu.",facture
+108,"Bonjour, votre dépôt a stocké nos produits explosifs avec des produits ordinaires. Je suis très déçu.",dangereux
+109,"Madame, Monsieur, la température de la livraison surgelée n'était pas respectée à l'arrivée. Merci de me rappeler.",froid
+110,"Fuite d'un produit inflammable dans la remorque, le livreur a dû s'arrêter.",dangereux
+111,"Madame, Monsieur, le prix facturé ne correspond pas au devis, je demande un remboursement. C'est urgent.",facture
+112,"Bonsoir, la température de la livraison surgelée n'était pas respectée à l'arrivée. Je suis très déçu.",froid
+113,Le bon de livraison ne mentionne pas que le paquet contient un produit explosif. Cordialement.,dangereux
+114,"Bonjour, la facture de janvier compte deux fois la même livraison. C'est urgent.",facture
+115,"Bonjour, le livreur a appelé : bouchon sur l'A4, la livraison aura du retard. C'est urgent.",retard
+116,Mon colis devait arriver ce matin et le camion n'est toujours pas passé.,retard
+117,"Bonsoir, votre livreur a livré un colis écrasé, je refuse la livraison. Merci de me rappeler.",colis_abime
+118,"Votre livreur a livré un paquet cassé, je refuse la livraison. Cordialement.",colis_abime
+119,"Bonsoir, votre livreur est arrivé avec quatre heures de retard, mon magasin était fermé. Merci de faire le nécessaire.",retard
+120,"Aérosols inflammables livrés en plein soleil sur le quai, c'est dangereux. C'est urgent.",dangereux
+121,"Bonjour, un colis cassé à l'arrivée au dépôt de Tagnon, photos en pièce jointe.",colis_abime
+122,"Madame, Monsieur, encore un retard sur la tournée de Reims, c'est la deuxième fois cette semaine. Cordialement.",retard
+123,"Bonjour, deux paquet sur cinq sont arrivés abîmé, le reste est intact. Merci de me rappeler.",colis_abime
+124,"Bonjour, le chauffeur est resté bloqué dans un embouteillage, mon paquet arrive demain : inacceptable. Cordialement.",retard
+125,"Bonjour, votre chauffeur a livré un paquet écrasé, je refuse la livraison.",colis_abime
+126,"Madame, Monsieur, la palette est arrivée renversée, un colis complètement cassé.",colis_abime
+127,"Bonsoir, trois heures d'attente pour une livraison promise avant 10 h.",retard
+128,"Bonjour, le carton a été abîmé pendant le transport, il faut le reprendre. C'est urgent.",colis_abime
+129,"Bonsoir, le groupe frigo de la remorque s'est arrêté, toute la marchandise surgelée est perdue.",froid
+130,"Bonjour, le groupe réfrigérateur de la remorque s'est arrêté, toute la marchandise surgelée est perdue. Cordialement.",froid
+131,"Livraison prévue à 9 h, il est midi : quel retard ! C'est urgent.",retard
+132,"Aérosols inflammables livrés en plein soleil sur le quai, c'est dangereux.",dangereux
+133,"Bonjour, la facture indique un supplément carburant que le contrat ne prévoit pas. Merci de me rappeler.",facture
+134,"Le chauffeur a appelé : bouchon sur l'A4, la livraison aura du retard.",retard
+135,"Bonsoir, le livreur a appelé : bouchon sur l'A4, la livraison aura du retard. C'est urgent.",retard
+136,"Un colis abîmé à l'arrivée au dépôt de Tagnon, photos en pièce jointe. Merci de faire le nécessaire.",colis_abime
+137,"Bonjour, encore un retard sur la tournée de Reims, c'est la deuxième fois cette semaine. Cordialement.",retard
+138,La facture indique un supplément carburant que le contrat ne prévoit pas.,facture
+139,"Madame, Monsieur, j'ai reçu mon paquet abîmé et mouillé, que dois-je faire ?",colis_abime
+140,"Madame, Monsieur, fuite d'un produit inflammable dans la remorque, le chauffeur a dû s'arrêter. Merci de me rappeler.",dangereux
+141,"Bonjour, le colis est arrivé écrasé, impossible de vendre la marchandise.",colis_abime
+142,"Bonjour, le prix facturé ne correspond pas au devis, je demande un remboursement.",facture
+143,"Madame, Monsieur, votre chauffeur est arrivé avec quatre heures de retard, mon magasin était fermé. Je suis très déçu.",retard
+144,Le chauffeur transportait des produits explosifs sans les panneaux orange.,dangereux
+145,Trois heures d'attente pour une livraison promise avant 10 h.,retard
+146,"Bonsoir, un carton écrasé à l'arrivée au dépôt de Tagnon, photos en pièce jointe.",colis_abime
+147,"Madame, Monsieur, les produits frais sont arrivés décongelés, la chaîne du froid a été rompue.",froid
+148,Le bon de livraison ne mentionne pas que le colis contient un produit explosif. Merci de me rappeler.,dangereux
+149,"Bonjour, livraison de produits surgelés laissée sur le quai pendant une heure, au soleil. C'est urgent.",froid
+150,"Bonjour, trois heures d'attente pour une livraison promise avant 10 h.",retard
+151,"Madame, Monsieur, le frigo du camion était en panne, la température est montée à 12 °C.",froid
+152,"Le prix facturé ne correspond pas au devis, je demande un remboursement. Je suis très déçu.",facture
+153,Le relevé de température montre une rupture du froid pendant deux heures.,froid
+154,"Bonjour, mon colis devait arriver ce matin et le chauffeur n'est toujours pas passé. Je suis très déçu.",retard
+155,"Madame, Monsieur, le frigo du camion était en panne, la température est montée à 12 °C. C'est urgent.",froid
+156,"Bonjour, un colis inflammable a été livré sans étiquette de danger. Merci de me rappeler.",dangereux
+157,Le chauffeur n'avait pas la formation pour transporter des produits inflammables. C'est urgent.,dangereux
+158,"Bonsoir, le prix facturé ne correspond pas au devis, je demande un remboursement.",facture
+159,"Madame, Monsieur, livraison prévue à 9 h, il est midi : quel retard ! Merci de me rappeler.",retard
+160,"Bonjour, un colis inflammable a été livré sans étiquette de danger. Je suis très déçu.",dangereux
+161,"Bonjour, mon colis devait arriver ce matin et le camion n'est toujours pas passé.",retard
+162,"Les produits frais sont arrivés décongelés, la chaîne du froid a été rompue. Je suis très déçu.",froid
+163,"Bonjour, à la réception, la sonde indiquait une température de 8 °C pour du surgelé. Merci de me rappeler.",froid
+164,"Madame, Monsieur, je conteste la facture n° 4521, la livraison n'a jamais eu lieu. Merci de faire le nécessaire.",facture
+165,"Bonsoir, votre livreur a livré un colis abîmé, je refuse la livraison. Cordialement.",colis_abime
+166,Des bidons inflammables ont été chargés à côté de produits alimentaires. Je suis très déçu.,dangereux
+167,La facture de janvier compte deux fois la même livraison. Je suis très déçu.,facture
+168,"Bonsoir, trois heures d'attente pour une livraison promise avant 10 h. C'est urgent.",retard
+169,"Madame, Monsieur, le relevé de température montre une rupture du froid pendant deux heures. C'est urgent.",froid
+170,"Bonjour, erreur sur la facture : on m'applique le tarif express alors que j'ai payé le standard. Merci de me rappeler.",facture
+171,"Bonjour, livraison prévue à 9 h, il est midi : quel retard ! C'est urgent.",retard
+172,"Bonsoir, le bon de livraison ne mentionne pas que le paquet contient un produit explosif. Je suis très déçu.",dangereux
+173,"Bonjour, livraison prévue à 9 h, il est midi : quel retard ! Merci de faire le nécessaire.",retard
+174,"Deux colis sur cinq sont arrivés cassé, le reste est intact. Merci de faire le nécessaire.",colis_abime
+175,"Bonjour, livraison de produits surgelés laissée sur le quai pendant une heure, au soleil. Cordialement.",froid
+176,"À la réception, la sonde indiquait une température de 8 °C pour du surgelé. Je suis très déçu.",froid
+177,"Votre livreur a livré un colis cassé, je refuse la livraison. Cordialement.",colis_abime
+178,Erreur sur la facture : on m'applique le tarif express alors que j'ai payé le standard.,facture
+179,"Le frigo du camion était en panne, la température est montée à 12 °C.",froid
+180,"Bonjour, le frigo du chauffeur était en panne, la température est montée à 12 °C. C'est urgent.",froid
+181,"Bonjour, à la réception, la sonde indiquait une température de 8 °C pour du surgelé. Cordialement.",froid
+182,"Bonjour, deux paquet sur cinq sont arrivés abîmé, le reste est intact. Cordialement.",colis_abime
+183,"Le camion est resté bloqué dans un embouteillage, mon paquet arrive demain : inacceptable. Cordialement.",retard
+184,"Bonsoir, aérosols inflammables livrés en plein soleil sur le quai, c'est dangereux. C'est urgent.",dangereux
+185,Un paquet inflammable a été livré sans étiquette de danger. Merci de me rappeler.,dangereux
+186,"Votre chauffeur est arrivé avec quatre heures de retard, mon magasin était fermé.",retard
+187,"Le colis a été abîmé pendant le transport, il faut le reprendre.",colis_abime
+188,"Madame, Monsieur, le groupe réfrigérateur de la remorque s'est arrêté, toute la marchandise surgelée est perdue. Merci de faire le nécessaire.",froid
+189,"Le suivi indique « en cours de livraison » depuis hier, aucune nouvelle du colis. C'est urgent.",retard
+190,"Bonjour, trois heures d'attente pour une livraison promise avant 10 h. Merci de me rappeler.",retard
+191,La facture de janvier compte deux fois la même livraison.,facture
+192,"Bonsoir, un paquet inflammable a été livré sans étiquette de danger. Cordialement.",dangereux
+193,"Bonjour, votre chauffeur est arrivé avec quatre heures de retard, mon magasin était fermé. C'est urgent.",retard
+194,"Bonjour, le paquet est arrivé cassé, impossible de vendre la marchandise. Je suis très déçu.",colis_abime
+195,"Madame, Monsieur, pourquoi le prix de la tournée a-t-il augmenté de 15 % sans prévenir ? Je suis très déçu.",facture
+196,"Madame, Monsieur, la palette est arrivée renversée, un carton complètement abîmé.",colis_abime
+197,"Bonsoir, le camion transportait des produits explosifs sans les panneaux orange. Merci de faire le nécessaire.",dangereux
+198,"Bonsoir, fuite d'un produit inflammable dans la remorque, le chauffeur a dû s'arrêter. Cordialement.",dangereux
+199,"Bonsoir, la palette est arrivée renversée, un carton complètement abîmé. Je suis très déçu.",colis_abime
+200,"Bonjour, la facture de janvier compte deux fois la même livraison. Merci de faire le nécessaire.",facture

@@ -5,7 +5,7 @@
   "numero": 3,
   "titre": "D'où vient la correction des poids ?",
   "intro": "L'exemple chiffré de ton cours : 2 entrées, 2 neurones cachés, 1 sortie. On propage de gauche à droite, on mesure l'erreur, puis on la fait remonter de droite à gauche. Chaque neurone reçoit un delta : sa part de responsabilité dans l'erreur. C'est la rétropropagation.",
-  "deja": "La sigmoïde (leçon 271), la perte et la descente de gradient.",
+  "deja": "La perte (leçon 506) et la descente de gradient (leçon 507). La sigmoïde est présentée ici, ligne 4.",
   "nouveau": "La rétropropagation, avec la règle de la chaîne : les deltas de la couche cachée viennent du delta de la sortie.",
   "objectif": "Avance pas à pas : les valeurs avancent vers la droite, puis les deltas (en orange) remontent vers la gauche, et les poids corrigés passent en rose.",
   "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * sortie * (1 - sortie)\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
@@ -132,7 +132,7 @@
       "sans": "il faudrait recopier la formule cinq fois."
     },
     "4": {
-      "fr": "Écrase la somme entre 0 et 1.",
+      "fr": "La sigmoïde écrase n'importe quelle somme entre 0 et 1. Sa pente se calcule avec sa propre valeur : s × (1 − s).",
       "morceaux": [
         [
           "1 / (1 + exp(-z))",

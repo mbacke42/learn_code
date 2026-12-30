@@ -1,0 +1,229 @@
+{
+ "id": 473,
+ "module": "Ingénierie de données",
+ "etape": 8,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Premier état du projet\""
+ },
+ "numero": 3,
+ "titre": "Comment choisir ce qui part dans le commit ?",
+ "sujet": "fichiers modifiés, git add, git commit -a",
+ "intro": "Une fois un fichier suivi, Git remarque chaque modification : git status le dit « modified ». Mais rien ne part dans un commit sans passer par la zone d'attente. C'est utile : tu as changé deux choses sans rapport ? Tu en mets une dans la zone d'attente, tu fais un commit, puis l'autre. Chaque commit raconte une seule idée.",
+ "deja": "git add et git commit. Le dépôt a déjà un commit, « Premier état du projet », avec README.md et analyse.py.",
+ "nouveau": "Les fichiers modifiés, choisir ce qu'on ajoute, et git commit -a pour les fichiers déjà suivis.",
+ "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Projet de l'équipe data\" >> README.md\ngit status\ngit add analyse.py\ngit commit -m \"Lit les données\"\ngit status\ngit commit -am \"Présente l'équipe\"",
+ "explications": {
+  "1": {
+   "fr": "Une ligne de plus à la fin de analyse.py.",
+   "morceaux": [
+    [
+     ">>",
+     "ajoute à la fin du fichier"
+    ]
+   ],
+   "sans": "analyse.py ne change pas."
+  },
+  "2": {
+   "fr": "Et une ligne de plus dans README.md : deux changements sans rapport.",
+   "morceaux": [
+    [
+     ">>",
+     "ajoute à la fin du fichier"
+    ]
+   ],
+   "sans": "README.md ne change pas."
+  },
+  "3": {
+   "fr": "Les deux fichiers sont « modified » : différents de leur dernière photo. Ils ne sont pas encore dans la zone d'attente (« not staged »).",
+   "morceaux": [
+    [
+     "modified",
+     "changé depuis le dernier commit"
+    ],
+    [
+     "Changes not staged for commit",
+     "modifié, mais pas encore ajouté"
+    ]
+   ],
+   "sans": "tu ne vois pas ce qui a changé."
+  },
+  "4": {
+   "fr": "Seul analyse.py passe dans la zone d'attente. README.md reste modifié, en dehors.",
+   "morceaux": [
+    [
+     "git add fichier",
+     "choisis ce qui part dans le prochain commit"
+    ]
+   ],
+   "sans": "les deux changements partiraient ensemble."
+  },
+  "5": {
+   "fr": "Le commit enregistre la nouvelle version de analyse.py. README.md, lui, garde dans cette photo son ancienne version.",
+   "morceaux": [
+    [
+     "un commit, une idée",
+     "ici : lire les données"
+    ]
+   ],
+   "sans": "rien n'est enregistré."
+  },
+  "6": {
+   "fr": "Il reste README.md modifié, pas encore enregistré.",
+   "morceaux": [
+    [
+     "git status",
+     "ce qui diffère du dernier commit"
+    ]
+   ],
+   "sans": "tu oublies peut-être un changement."
+  },
+  "7": {
+   "fr": "git commit -a ajoute tout seul les fichiers déjà suivis et modifiés, puis fait le commit : un raccourci pour git add + git commit. -am, c'est -a et -m collés.",
+   "morceaux": [
+    [
+     "-a",
+     "ajoute d'abord les fichiers déjà suivis et modifiés"
+    ],
+    [
+     "-am \"…\"",
+     "-a et -m ensemble"
+    ],
+    [
+     "à savoir",
+     "-a n'ajoute jamais un fichier nouveau (non suivi)"
+    ]
+   ],
+   "sans": "le changement du README n'est enregistré nulle part."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "analyse.py est suivi. On ajoute une ligne, git add, puis une deuxième ligne.",
+   "ligne": "echo \"a\" >> analyse.py\ngit add analyse.py\necho \"b\" >> analyse.py\ngit commit -m \"…\"",
+   "question": "Qu'est-ce qui part dans le commit ?",
+   "choix": [
+    [
+     "Les deux lignes",
+     "Non : git add a photographié le fichier au moment où tu l'as tapé."
+    ],
+    [
+     "Seulement la ligne a",
+     "Oui : la zone d'attente garde la version du moment du git add. Pour la ligne b, il faut refaire git add."
+    ],
+    [
+     "Rien",
+     "Non : la ligne a était dans la zone d'attente."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "requirements.txt vient d'être créé : Git ne l'a jamais vu.",
+   "ligne": "git commit -am \"Ajoute requirements\"",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Il est ajouté et enregistré",
+     "Non : -a ne prend que les fichiers déjà suivis."
+    ],
+    [
+     "Git refuse : rien à enregistrer",
+     "Oui : un fichier nouveau doit passer par git add."
+    ],
+    [
+     "Git le supprime",
+     "Non, jamais."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu as corrigé un bug dans analyse.py et ajouté une phrase au README.",
+   "ligne": "deux changements sans rapport",
+   "question": "Combien de commits, idéalement ?",
+   "choix": [
+    [
+     "Un seul, pour aller vite",
+     "Possible, mais l'historique mélange deux idées."
+    ],
+    [
+     "Deux : un par idée",
+     "Oui : si le correctif pose problème, on pourra l'annuler seul."
+    ],
+    [
+     "Aucun",
+     "Non : on perdrait le correctif."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Ajoute une ligne à analyse.py, mets-le dans la zone d'attente, puis fais le commit avec le message « Lit les données ».",
+  "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit ___ analyse.py\ngit commit ___ \"Lit les données\"",
+  "trous": [
+   {
+    "ok": [
+     "add"
+    ],
+    "indice": "Premier trou : la commande qui met dans la zone d'attente."
+   },
+   {
+    "ok": [
+     "-m"
+    ],
+    "indice": "Deuxième trou : l'option qui donne le message."
+   }
+  ],
+  "bravo": "C'est juste."
+ },
+ "reparer": [
+  {
+   "consigne": "Le commit devait contenir les deux nouvelles lignes de analyse.py. Il n'en a qu'une.",
+   "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit add analyse.py\necho \"print(df.head())\" >> analyse.py\ngit commit -m \"Lit et affiche les données\"",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"print(df.head())\" >> analyse.py\ngit add analyse.py\ngit commit -m \"Lit et affiche les données\"",
+    "bravo": "Réparé : git add photographie le fichier au moment où tu le tapes. Ajoute après ta dernière modification.",
+    "photos_libres": false
+   }
+  },
+  {
+   "consigne": "On veut enregistrer le nouveau fichier requirements.txt. Git ne trouve rien à enregistrer.",
+   "code": "echo \"pandas\" > requirements.txt\ngit commit -am \"Liste les bibliothèques\"",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"pandas\" > requirements.txt\ngit add requirements.txt\ngit commit -m \"Liste les bibliothèques\"",
+    "bravo": "Réparé : -a ne prend que les fichiers déjà suivis ; un nouveau fichier passe par git add."
+   }
+  },
+  {
+   "consigne": "On voulait deux commits : d'abord analyse.py (« Lit les données »), puis README.md (« Présente l'équipe »). Tout est parti dans un seul.",
+   "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Projet de l'équipe data\" >> README.md\ngit commit -am \"Lit les données\"",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Projet de l'équipe data\" >> README.md\ngit add analyse.py\ngit commit -m \"Lit les données\"\ngit commit -am \"Présente l'équipe\"",
+    "bravo": "Réparé : -a prend tous les fichiers suivis. Pour séparer, on ajoute d'abord un seul fichier."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Ajoute à analyse.py la ligne print(df['retard'].mean()) et à README.md la ligne Le script calcule le retard moyen.\nPuis fais deux commits : d'abord analyse.py « Calcule le retard moyen », ensuite README.md « Explique le calcul ».",
+  "indices": [
+   "Deux echo … >> …, puis git add analyse.py et un premier commit.",
+   "Le README est déjà suivi : git commit -am suffit pour le deuxième."
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "echo \"print(df['retard'].mean())\" >> analyse.py\necho \"Le script calcule le retard moyen.\" >> README.md\ngit add analyse.py\ngit commit -m \"Calcule le retard moyen\"\ngit commit -am \"Explique le calcul\"",
+   "bravo": "C'est juste : deux changements, deux commits, chacun avec son idée.",
+   "messages": [
+    "",
+    "moyen",
+    "explique"
+   ]
+  }
+ }
+}

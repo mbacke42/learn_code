@@ -1,0 +1,273 @@
+{
+ "module": "Ingénierie de données",
+ "etape": 3,
+ "langage": "docker",
+ "attente": "Docker construit l'image…",
+ "id": 422,
+ "numero": 2,
+ "titre": "Comment installer des bibliothèques dans l'image ?",
+ "sujet": "RUN pip install, requirements.txt",
+ "docker": {
+  "mode": "dockerfile",
+  "fichiers": {
+   "requirements.txt": {
+    "texte": "pandas==2.2.3\n"
+   },
+   "rapport.py": {
+    "texte": "import pandas as pd\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nprint(df.groupby(\"ville\")[\"retard\"].mean().round(1))\n"
+   },
+   "donnees/livraisons.csv": {
+    "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\nTagnon,6\n"
+   },
+   "stats.py": {
+    "texte": "import numpy as np\nprint(\"écart-type :\", round(float(np.std([12, 0, 25, 8])), 2))\n"
+   }
+  },
+  "tag": "rapport",
+  "lancer": [
+   "docker run --rm rapport"
+  ]
+ },
+ "intro": "Un vrai programme de data utilise pandas, scikit-learn ou numpy. L'image python:3.12-slim ne les contient pas : on les installe pendant la construction, avec RUN pip install, à partir d'un requirements.txt où chaque version est figée.",
+ "deja": "FROM, WORKDIR, COPY, CMD (leçon 421).",
+ "nouveau": "RUN, qui s'exécute pendant la construction ; installer les bibliothèques de requirements.txt ; copier un dossier de données.",
+ "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+ "explications": {
+  "1": {
+   "fr": "Python 3.12, version légère.",
+   "morceaux": [
+    [
+     "FROM",
+     "l'image de départ"
+    ]
+   ],
+   "sans": "Docker refuse le Dockerfile."
+  },
+  "2": {
+   "fr": "Le dossier de travail : /app.",
+   "morceaux": [
+    [
+     "WORKDIR",
+     "le dossier de la suite"
+    ]
+   ],
+   "sans": "tout est copié à la racine."
+  },
+  "3": {
+   "fr": "On copie d'abord la liste des bibliothèques, seule.",
+   "morceaux": [
+    [
+     "requirements.txt",
+     "une bibliothèque par ligne, avec sa version : pandas==2.2.3"
+    ]
+   ],
+   "sans": "pip ne trouve pas requirements.txt dans l'image."
+  },
+  "4": {
+   "fr": "pip installe pandas et ce dont il a besoin (numpy…). Cela se fait une fois, pendant la construction, et reste dans l'image.",
+   "morceaux": [
+    [
+     "RUN",
+     "une commande lancée au build"
+    ],
+    [
+     "-r requirements.txt",
+     "installe tout ce qui est listé"
+    ],
+    [
+     "--no-cache-dir",
+     "pip ne garde pas ses fichiers temporaires : l'image est plus légère"
+    ]
+   ],
+   "sans": "au lancement : ModuleNotFoundError: No module named 'pandas'."
+  },
+  "5": {
+   "fr": "Le code du rapport.",
+   "morceaux": [
+    [
+     "COPY rapport.py .",
+     "le code, copié après l'installation"
+    ]
+   ],
+   "sans": "python ne trouve pas rapport.py."
+  },
+  "6": {
+   "fr": "Le dossier de données, avec tout ce qu'il contient.",
+   "morceaux": [
+    [
+     "COPY donnees/ donnees/",
+     "un dossier entier"
+    ]
+   ],
+   "sans": "pandas ne trouve pas donnees/livraisons.csv."
+  },
+  "7": {
+   "fr": "Au démarrage : le rapport des retards moyens par ville.",
+   "morceaux": [
+    [
+     "CMD",
+     "la commande de démarrage"
+    ]
+   ],
+   "sans": "le conteneur lance python seul, qui s'arrête."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "RUN pip install … et CMD [\"python\", …] sont dans le même Dockerfile.",
+   "ligne": "RUN pip install --no-cache-dir -r requirements.txt",
+   "question": "Quand pip s'exécute-t-il ?",
+   "choix": [
+    [
+     "Pendant la construction de l'image",
+     "Oui : une seule fois ; chaque conteneur trouve pandas déjà installé."
+    ],
+    [
+     "À chaque démarrage",
+     "Non : c'est CMD qui s'exécute au démarrage."
+    ],
+    [
+     "Quand on tape docker pull",
+     "Non : pull télécharge une image existante."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On veut installer scikit-learn.",
+   "ligne": "RUN pip install sklearn",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Ça marche",
+     "Non : le paquet pip ne s'appelle pas sklearn."
+    ],
+    [
+     "Une erreur : le paquet s'appelle scikit-learn",
+     "Oui : on importe sklearn, mais on installe scikit-learn."
+    ],
+    [
+     "Ça installe une vieille version",
+     "Non : pip refuse ce nom."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On oublie la ligne RUN pip install. La construction réussit.",
+   "ligne": "docker run --rm rapport",
+   "question": "Que fait le conteneur ?",
+   "choix": [
+    [
+     "Il affiche le rapport",
+     "Non : pandas n'est pas dans l'image."
+    ],
+    [
+     "Il s'arrête : ModuleNotFoundError",
+     "Oui : l'image ne contient que ce que le Dockerfile y met."
+    ],
+    [
+     "Il installe pandas tout seul",
+     "Non : rien ne s'installe tout seul."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Dans requirements.txt :",
+   "ligne": "pandas==2.2.3",
+   "question": "Pourquoi écrire la version ?",
+   "choix": [
+    [
+     "Pour que tout le monde ait la même",
+     "Oui : sans version, une construction dans six mois prendra la dernière, qui peut casser ton code."
+    ],
+    [
+     "C'est obligatoire pour pip",
+     "Non : pandas tout court marche aussi."
+    ],
+    [
+     "Pour aller plus vite",
+     "Non : la vitesse est la même."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Complète l'installation des bibliothèques.",
+  "code": "FROM python:3.12-slim\nWORKDIR /app\n___ requirements.txt .\n___ pip install --no-cache-dir ___ requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+  "trous": [
+   {
+    "ok": [
+     "COPY"
+    ],
+    "indice": "Premier trou : mettre le fichier dans l'image."
+   },
+   {
+    "ok": [
+     "RUN"
+    ],
+    "indice": "Deuxième trou : lancer une commande pendant la construction."
+   },
+   {
+    "ok": [
+     "-r",
+     "--requirement"
+    ],
+    "indice": "Troisième trou : l'option de pip qui lit une liste dans un fichier."
+   }
+  ],
+  "bravo": "C'est juste : Paris 30, Reims 16, Tagnon 5."
+ },
+ "reparer": [
+  {
+   "consigne": "pip ne trouve pas requirements.txt pendant la construction.",
+   "code": "FROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY requirements.txt .\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\n",
+    "bravo": "Réparé : on copie requirements.txt avant de demander à pip de le lire.",
+    "fichiers_stricts": false
+   }
+  },
+  {
+   "consigne": "La construction réussit, mais le conteneur s'arrête aussitôt. Lis le message dans la sortie.",
+   "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\n",
+    "bravo": "Réparé : l'image ne contient que ce que le Dockerfile y installe.",
+    "fichiers_stricts": false
+   }
+  },
+  {
+   "consigne": "pip refuse d'installer. Lis l'erreur.",
+   "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirement.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\n",
+    "bravo": "Réparé : le nom du fichier doit être exactement le même.",
+    "fichiers_stricts": false
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris le Dockerfile complet du rapport, de mémoire :\nPython 3.12 slim, dossier /app ;\ncopie requirements.txt puis installe-le avec pip (sans garder le cache) ;\ncopie rapport.py et le dossier donnees/ ;\nau démarrage, lance python rapport.py.",
+  "indices": [
+   "COPY requirements.txt . puis RUN pip install --no-cache-dir -r requirements.txt",
+   "COPY rapport.py . et COPY donnees/ donnees/",
+   "CMD [\"python\", \"rapport.py\"]"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]\n",
+   "bravo": "C'est juste : une image de data complète.",
+   "fichiers_stricts": false,
+   "sortie": [
+    "Paris"
+   ],
+   "de_memoire": true
+  }
+ }
+}

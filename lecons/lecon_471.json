@@ -1,0 +1,240 @@
+{
+ "id": 471,
+ "module": "Ingénierie de données",
+ "etape": 8,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {},
+ "numero": 1,
+ "titre": "À quoi sert Git ?",
+ "sujet": "dépôt, git init, git status",
+ "intro": "Un projet de data change tout le temps : tu corriges le nettoyage, tu essaies un autre modèle, tu casses quelque chose qui marchait hier. Git garde l'historique du projet sous forme de photos, les commits. Tu peux revenir à n'importe quelle version, savoir qui a changé quoi et quand, et travailler à plusieurs sans écraser le travail des autres. Ici, c'est le vrai Git, dans un dossier à part : tes vrais fichiers ne sont jamais touchés.",
+ "deja": "Rien. Tu tapes des commandes, une par ligne, comme dans un terminal. echo \"texte\" > fichier écrit un fichier.",
+ "nouveau": "git --version, git init, le dossier caché .git, git status et les fichiers non suivis.",
+ "code": "git --version\ngit init\nls -a\necho \"# Retards de livraison\" > README.md\ngit status",
+ "explications": {
+  "1": {
+   "fr": "Git répond avec son numéro de version : il est bien installé. C'est la première chose à vérifier sur un nouvel ordinateur.",
+   "morceaux": [
+    [
+     "git --version",
+     "vérifie que Git est installé"
+    ]
+   ],
+   "sans": "tu ne sais pas si Git est là."
+  },
+  "2": {
+   "fr": "Le dossier ~/projet devient un dépôt Git. Git y crée un dossier caché, .git, où il rangera tout l'historique. Pour l'instant, il ne garde encore aucun fichier.",
+   "morceaux": [
+    [
+     "git init",
+     "transforme le dossier en dépôt Git, une seule fois par projet"
+    ],
+    [
+     "dépôt",
+     "un dossier dont Git garde l'historique"
+    ]
+   ],
+   "sans": "le dossier reste un dossier ordinaire : Git refuse toutes les autres commandes."
+  },
+  "3": {
+   "fr": "ls -a montre aussi les fichiers cachés (ceux dont le nom commence par un point) : le dossier .git est là. On n'y touche jamais à la main : ce sont les commandes git qui s'en occupent.",
+   "morceaux": [
+    [
+     "ls -a",
+     "liste tous les fichiers, même cachés"
+    ],
+    [
+     ".git",
+     "l'historique ; le supprimer efface tout l'historique"
+    ]
+   ],
+   "sans": "tu ne vois pas où Git range ses affaires."
+  },
+  "4": {
+   "fr": "Écrit un premier fichier dans le dossier : README.md, la présentation du projet. Git ne le garde pas encore tout seul.",
+   "morceaux": [
+    [
+     "echo \"…\" > fichier",
+     "écrit le texte dans le fichier"
+    ],
+    [
+     "README.md",
+     "le fichier qui présente un projet"
+    ]
+   ],
+   "sans": "le dossier est vide."
+  },
+  "5": {
+   "fr": "git status dit où en sont les fichiers. README.md est « Untracked » : non suivi. Git le voit, mais ne le garde pas encore. Il faudra le lui donner.",
+   "morceaux": [
+    [
+     "git status",
+     "où en sont les fichiers : la commande à taper tout le temps"
+    ],
+    [
+     "Untracked",
+     "non suivi : pas encore dans Git"
+    ],
+    [
+     "No commits yet",
+     "aucune photo pour l'instant"
+    ]
+   ],
+   "sans": "tu ne sais pas ce que Git voit."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Juste après git init, dans un dossier qui contenait déjà deux fichiers.",
+   "ligne": "git init",
+   "question": "Combien de ces fichiers Git garde-t-il ?",
+   "choix": [
+    [
+     "Aucun",
+     "Oui : git init crée seulement le dépôt. C'est à toi de dire quels fichiers garder."
+    ],
+    [
+     "Les deux",
+     "Non : Git ne garde que ce que tu lui donnes."
+    ],
+    [
+     "Le plus récent",
+     "Non : il ne choisit jamais tout seul."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Git a besoin d'un endroit pour ranger toutes les versions.",
+   "ligne": "ls -a",
+   "question": "Où les range-t-il ?",
+   "choix": [
+    [
+     "Sur un serveur, sur internet",
+     "Non : tout est sur ton ordinateur. GitHub, c'est en plus, pour partager."
+    ],
+    [
+     "Dans le dossier caché .git",
+     "Oui : tout l'historique est là, dans le projet lui-même."
+    ],
+    [
+     "Dans chaque fichier",
+     "Non : tes fichiers restent normaux."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "git status affiche README.md sous « Untracked files ».",
+   "ligne": "git status",
+   "question": "Qu'est-ce que ça veut dire ?",
+   "choix": [
+    [
+     "Le fichier est cassé",
+     "Non : il va très bien."
+    ],
+    [
+     "Git le voit, mais ne le garde pas encore",
+     "Oui : il n'est dans aucune photo pour l'instant."
+    ],
+    [
+     "Git l'a déjà enregistré",
+     "Non : « untracked » veut dire « non suivi »."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Quelqu'un supprime le dossier .git d'un projet.",
+   "ligne": "rm -r .git",
+   "question": "Que devient le projet ?",
+   "choix": [
+    [
+     "Tout est perdu, même les fichiers",
+     "Non : tes fichiers restent dans le dossier."
+    ],
+    [
+     "Rien ne change",
+     "Non : quelque chose disparaît."
+    ],
+    [
+     "Les fichiers restent, mais tout l'historique est perdu",
+     "Oui : c'est pour ça qu'on ne touche jamais à .git à la main."
+    ]
+   ],
+   "bon": 2
+  }
+ ],
+ "completer": {
+  "consigne": "Transforme le dossier en dépôt, écris le fichier notes.txt, puis demande à Git où en sont les fichiers.",
+  "code": "git ___\necho \"à faire : nettoyer les dates\" > notes.txt\ngit ___",
+  "trous": [
+   {
+    "ok": [
+     "init"
+    ],
+    "indice": "Premier trou : la commande qui crée le dépôt."
+   },
+   {
+    "ok": [
+     "status"
+    ],
+    "indice": "Deuxième trou : la commande qui dit où en sont les fichiers."
+   }
+  ],
+  "bravo": "C'est juste : notes.txt est là, non suivi."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut créer le dépôt. Git ne connaît pas cette commande.",
+   "code": "git int",
+   "exercice": {
+    "git": true,
+    "solution": "git init",
+    "bravo": "Réparé : git init, avec un i. Git propose souvent la bonne commande quand tu te trompes."
+   }
+  },
+  {
+   "consigne": "On veut savoir où en est README.md. Git répond que ce n'est pas un dépôt.",
+   "code": "echo \"# Retards de livraison\" > README.md\ngit status",
+   "exercice": {
+    "git": true,
+    "solution": "git init\necho \"# Retards de livraison\" > README.md\ngit status",
+    "bravo": "Réparé : avant toute commande git, le dossier doit devenir un dépôt avec git init.",
+    "sortie": [
+     "Untracked files"
+    ]
+   }
+  },
+  {
+   "consigne": "On veut vérifier que Git a bien créé son dossier caché. ls ne le montre pas.",
+   "code": "git init\nls",
+   "exercice": {
+    "git": true,
+    "solution": "git init\nls -a",
+    "bravo": "Réparé : ls -a montre aussi les fichiers cachés, comme .git.",
+    "sortie": [
+     "\\.\\.\\s+\\.git/"
+    ],
+    "sortie_aide": "La liste ne montre pas .git. Quelle option de ls montre les fichiers cachés ?"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Crée un dépôt, écris un fichier analyse.py qui contient print(\"retards\"), puis vérifie avec git status que Git le voit, non suivi.",
+  "indices": [
+   "git init, puis echo 'print(\"retards\")' > analyse.py",
+   "Pour finir : la commande qui dit où en sont les fichiers."
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git init\necho 'print(\"retards\")' > analyse.py\ngit status",
+   "bravo": "C'est juste : ton premier dépôt, et un fichier que Git voit sans encore le garder.",
+   "sortie": [
+    "Untracked files"
+   ],
+   "sortie_aide": "Termine par la commande qui montre où en sont les fichiers."
+  }
+ }
+}

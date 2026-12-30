@@ -1,0 +1,20 @@
+[
+ {
+  "titre": "Voir ses fichiers depuis le conteneur",
+  "consigne": "Construis export, lance-le en arrière-plan sous le nom atelier avec ton dossier donnees monté sur /app/donnees et la commande sleep infinity.\nAffiche ensuite, depuis le conteneur, le fichier donnees/livraisons.csv.",
+  "indice": "docker exec atelier cat donnees/livraisons.csv",
+  "code": null,
+  "solution": "docker build -t export .\ndocker run -d --name atelier -v ./donnees:/app/donnees export sleep infinity\ndocker exec atelier cat donnees/livraisons.csv",
+  "pourquoi": "Le conteneur voit exactement ton fichier : si tu le modifies sur ton ordinateur, le conteneur voit la modification aussitôt.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t export .\ndocker run -d --name atelier -v ./donnees:/app/donnees export sleep infinity\ndocker exec atelier cat donnees/livraisons.csv",
+   "bravo": "Juste.",
+   "sortie": [
+    "Reims,12"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ }
+]

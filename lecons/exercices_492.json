@@ -1,0 +1,38 @@
+[
+ {
+  "titre": "Garder la trace de la fusion",
+  "consigne": "Rapatrie la branche rapport dans main en forçant un commit de fusion, même si une avance rapide serait possible. Garde le message proposé.",
+  "indice": "git merge --no-ff --no-edit rapport",
+  "solution": "git merge --no-ff --no-edit rapport",
+  "pourquoi": "--no-ff garde dans l'historique la trace qu'il y a eu une branche : certaines équipes l'imposent.",
+  "exercice": {
+   "git": true,
+   "solution": "git merge --no-ff --no-edit rapport",
+   "bravo": "Juste : un commit de fusion, avec deux parents.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c rapport\necho \"## Résultats : 12 minutes de retard en moyenne\" >> README.md\ngit commit -am \"Ajoute les résultats au README\"\ngit switch main"
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Fusionner, puis voir le dessin",
+  "consigne": "Rapatrie essai-mediane dans main (tu es sur main), puis affiche l'historique dessiné des 3 derniers commits.",
+  "indice": "git merge essai-mediane, puis git log --oneline --graph -n 3",
+  "solution": "git merge essai-mediane\ngit log --oneline --graph -n 3",
+  "pourquoi": "Ici, main n'avait pas bougé : avance rapide, et le dessin reste une ligne droite.",
+  "exercice": {
+   "git": true,
+   "solution": "git merge essai-mediane\ngit log --oneline --graph -n 3",
+   "bravo": "Juste : une avance rapide.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c essai-mediane\necho \"print(df['retard'].median())\" >> analyse.py\ngit commit -am \"Essaie la médiane\"\ngit switch main",
+   "sortie": [
+    "Essaie la médiane"
+   ],
+   "sortie_aide": "Termine par git log --oneline --graph -n 3."
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

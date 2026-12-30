@@ -1,0 +1,34 @@
+[
+ {
+  "titre": "Le collègue modifie le README",
+  "consigne": "Ton projet est déjà sur GitHub (origin). Joue le collègue : clone le dépôt dans ~/collegue, ajoute au README la ligne Relu par Karim, enregistre avec le message « Relecture », envoie. Puis reviens dans ~/projet et récupère son travail.",
+  "indice": "cd .., git clone … collegue, cd collegue, echo … >> README.md, git commit -am, git push, cd ../projet, git pull.",
+  "solution": "cd ..\ngit clone https://github.com/awa/retards.git collegue\ncd collegue\necho \"Relu par Karim\" >> README.md\ngit commit -am \"Relecture\"\ngit push\ncd ../projet\ngit pull",
+  "pourquoi": "Chaque copie est un dépôt complet ; GitHub sert de point de rendez-vous.",
+  "exercice": {
+   "git": true,
+   "solution": "cd ..\ngit clone https://github.com/awa/retards.git collegue\ncd collegue\necho \"Relu par Karim\" >> README.md\ngit commit -am \"Relecture\"\ngit push\ncd ../projet\ngit pull",
+   "bravo": "Juste : le commit « Relecture » est arrivé dans ton projet.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit remote add origin https://github.com/awa/retards.git\ngit push -u origin main"
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Partager une branche",
+  "consigne": "Ton projet est déjà sur GitHub. Crée la branche essai, ajoute à analyse.py la ligne print(df.describe()), enregistre avec le message « Décrit les données », puis envoie la branche essai sur GitHub en la reliant.",
+  "indice": "git switch -c essai, echo … >> analyse.py, git commit -am …, git push -u origin essai",
+  "solution": "git switch -c essai\necho \"print(df.describe())\" >> analyse.py\ngit commit -am \"Décrit les données\"\ngit push -u origin essai",
+  "pourquoi": "Envoyer une branche permet à un collègue de relire ton essai avant de le fusionner (sur GitHub, c'est une pull request).",
+  "exercice": {
+   "git": true,
+   "solution": "git switch -c essai\necho \"print(df.describe())\" >> analyse.py\ngit commit -am \"Décrit les données\"\ngit push -u origin essai",
+   "bravo": "Juste : la branche essai est sur GitHub, prête à être relue.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit remote add origin https://github.com/awa/retards.git\ngit push -u origin main"
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

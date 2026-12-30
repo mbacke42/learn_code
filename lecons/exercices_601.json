@@ -1,0 +1,256 @@
+[
+ {
+  "titre": "Combien coûte une question ?",
+  "consigne": "Un client demande « Où est mon colis ? » et le modèle répond « Votre colis arrivera demain avant midi. ». Compte les tokens de la question dans jetons_question, ceux de la réponse dans jetons_reponse, puis calcule cout : 0,003 € pour 1 000 tokens en entrée (la question) et 0,015 € pour 1 000 tokens en sortie (la réponse). Affiche les trois.",
+  "indice": "cout = jetons_question * 0.003 / 1000 + jetons_reponse * 0.015 / 1000",
+  "code": null,
+  "solution": "import ia\ntok = ia.Tokeniseur()\njetons_question = len(tok.decouper(\"Où est mon colis ?\"))\njetons_reponse = len(tok.decouper(\"Votre colis arrivera demain avant midi.\"))\ncout = jetons_question * 0.003 / 1000 + jetons_reponse * 0.015 / 1000\nprint(jetons_question, jetons_reponse, cout)",
+  "pourquoi": "La réponse coûte plus que la question : elle est plus longue, et la sortie coûte 5 fois plus cher. C'est vrai chez tous les fournisseurs.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\ntok = ia.Tokeniseur()\njetons_question = len(tok.decouper(\"Où est mon colis ?\"))\njetons_reponse = len(tok.decouper(\"Votre colis arrivera demain avant midi.\"))\ncout = jetons_question * 0.003 / 1000 + jetons_reponse * 0.015 / 1000\nprint(jetons_question, jetons_reponse, cout)",
+   "resultats": [
+    "jetons_question",
+    "jetons_reponse",
+    "cout"
+   ],
+   "aides": {
+    "jetons_question": "Découpe exactement « Où est mon colis ? », avec le point d'interrogation.",
+    "jetons_reponse": "Découpe exactement la réponse, avec son point final.",
+    "cout": "La sortie coûte 0.015 pour 1 000 tokens."
+   },
+   "bravo": "C'est juste.",
+   "contient": [
+    [
+     "Tokeniseur",
+     "Compte avec le tokeniseur : tok = ia.Tokeniseur()."
+    ]
+   ],
+   "marge": 1e-06
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Tokens par mot",
+  "consigne": "Pour la procédure « dangereux » (texte = ia.lire_procedures()[\"dangereux\"]), calcule ratio : le nombre de tokens divisé par le nombre de mots. Affiche-le.",
+  "indice": "len(tok.decouper(texte)) / len(texte.split())",
+  "code": null,
+  "solution": "import ia\ntok = ia.Tokeniseur()\ntexte = ia.lire_procedures()[\"dangereux\"]\nratio = len(tok.decouper(texte)) / len(texte.split())\nprint(ratio)",
+  "pourquoi": "Ce rapport sert à estimer un coût avant d'appeler le modèle. Sur ce texte technique, il dépasse 2 tokens par mot.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\ntok = ia.Tokeniseur()\ntexte = ia.lire_procedures()[\"dangereux\"]\nratio = len(tok.decouper(texte)) / len(texte.split())\nprint(ratio)",
+   "resultats": [
+    "ratio"
+   ],
+   "aides": {
+    "ratio": "Divise le nombre de tokens par le nombre de mots du même texte."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 0.001
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Tenir compte des fréquences",
+  "consigne": "Les vrais corpus donnent chaque mot avec son nombre d'apparitions. Avec freq = {\"colis\": 3, \"client\": 2, \"camion\": 1}, compte les paires en ajoutant à chaque fois le nombre d'apparitions du mot (et non 1). Range la paire la plus fréquente dans meilleure et son compte dans nb, puis affiche-les.",
+  "indice": "for mot, n in freq.items(): … paires[a + b] += n",
+  "code": "from collections import Counter\nfreq = {\"colis\": 3, \"client\": 2, \"camion\": 1}\n",
+  "solution": "from collections import Counter\nfreq = {\"colis\": 3, \"client\": 2, \"camion\": 1}\npaires = Counter()\nfor mot, n in freq.items():\n    for a, b in zip(mot, mot[1:]):\n        paires[a + b] += n\nmeilleure, nb = paires.most_common(1)[0]\nprint(meilleure, nb)",
+  "pourquoi": "Compter avec les fréquences évite de répéter les mots : c'est ainsi qu'on traite des milliards de mots.",
+  "exercice": {
+   "entrees": {
+    "freq": {
+     "colis": 3,
+     "client": 2,
+     "camion": 1
+    }
+   },
+   "attendus": {
+    "meilleure": "li",
+    "nb": 5
+   },
+   "autres": [
+    {
+     "entrees": {
+      "freq": {
+       "camion": 5,
+       "colis": 1,
+       "client": 1
+      }
+     },
+     "attendus": {
+      "meilleure": "ca",
+      "nb": 5
+     }
+    }
+   ],
+   "affiche": [
+    "meilleure"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le mot le plus découpé",
+  "consigne": "Parmi mots = [\"livraison\", \"surgelé\", \"remboursement\", \"inflammable\", \"camion\"], trouve celui qui donne le plus de tokens avec le tokeniseur de l'appli. Range-le dans plus_coupe et affiche-le.",
+  "indice": "max(mots, key=lambda m: len(tok.decouper(m))), ou une boucle qui garde le meilleur.",
+  "code": "import ia\ntok = ia.Tokeniseur()\nmots = [\"livraison\", \"surgelé\", \"remboursement\", \"inflammable\", \"camion\"]\n",
+  "solution": "import ia\ntok = ia.Tokeniseur()\nmots = [\"livraison\", \"surgelé\", \"remboursement\", \"inflammable\", \"camion\"]\nplus_coupe = max(mots, key=lambda m: len(tok.decouper(m)))\nprint(plus_coupe)",
+  "pourquoi": "Les mots rares coûtent plus cher et sont plus difficiles pour le modèle : il doit les reconstituer à partir de morceaux.",
+  "exercice": {
+   "entrees": {
+    "mots": [
+     "livraison",
+     "surgelé",
+     "remboursement",
+     "inflammable",
+     "camion"
+    ]
+   },
+   "attendus": {
+    "plus_coupe": "inflammable"
+   },
+   "autres": [
+    {
+     "entrees": {
+      "mots": [
+       "colis",
+       "réfrigérateur",
+       "retard"
+      ]
+     },
+     "attendus": {
+      "plus_coupe": "réfrigérateur"
+     }
+    }
+   ],
+   "affiche": [
+    "plus_coupe"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Écrire la fusion",
+  "consigne": "Écris fusionner(morceaux, paire) : morceaux est une liste de morceaux de mot (comme [\"c\", \"o\", \"l\", \"i\", \"s\"]) et paire un couple (comme (\"l\", \"i\")). La fonction renvoie la liste où chaque paire de voisins égale à paire est collée en un seul morceau : [\"c\", \"o\", \"li\", \"s\"].",
+  "indice": "Avance avec un indice i dans une boucle while. Si morceaux[i] et morceaux[i + 1] forment la paire, ajoute les deux collés et avance de 2 ; sinon, ajoute morceaux[i] et avance de 1.",
+  "code": null,
+  "solution": "def fusionner(morceaux, paire):\n    sortie, i = [], 0\n    while i < len(morceaux):\n        if i + 1 < len(morceaux) and (morceaux[i], morceaux[i + 1]) == paire:\n            sortie.append(morceaux[i] + morceaux[i + 1])\n            i += 2\n        else:\n            sortie.append(morceaux[i])\n            i += 1\n    return sortie\nprint(fusionner([\"c\", \"o\", \"l\", \"i\", \"s\"], (\"l\", \"i\")))",
+  "pourquoi": "C'est l'autre moitié de BPE : compter, fusionner, recommencer. Attention au dernier morceau, qui n'a pas de voisin.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste, y compris pour « aaa » (on colle les deux premiers, le dernier reste seul).",
+   "appels": [
+    {
+     "appel": "fusionner([\"c\", \"o\", \"l\", \"i\", \"s\"], (\"l\", \"i\"))",
+     "attendu": [
+      "c",
+      "o",
+      "li",
+      "s"
+     ]
+    },
+    {
+     "appel": "fusionner([\"a\", \"a\", \"a\"], (\"a\", \"a\"))",
+     "attendu": [
+      "aa",
+      "a"
+     ]
+    },
+    {
+     "appel": "fusionner([\"x\"], (\"x\", \"y\"))",
+     "attendu": [
+      "x"
+     ]
+    },
+    {
+     "appel": "fusionner([\"▁\", \"c\", \"l\", \"i\", \"e\", \"n\", \"t\"], (\"c\", \"l\"))",
+     "attendu": [
+      "▁",
+      "cl",
+      "i",
+      "e",
+      "n",
+      "t"
+     ]
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Trois fusions de suite",
+  "consigne": "Le code de départ te donne le corpus, ses morceaux (une liste de lettres par mot) et fusionner. Répète 3 fois : compte les paires voisines dans les morceaux, prends la plus fréquente (avec most_common), ajoute à regles les deux morceaux collés, et fusionne-la dans tous les mots. Affiche regles.",
+  "indice": "Dans la boucle, compte les paires (a, b) des listes de morceaux, pas des mots d'origine : les morceaux grandissent à chaque tour.",
+  "code": "from collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\nmorceaux = [list(m) for m in mots]\ndef fusionner(morceaux, paire):\n    sortie, i = [], 0\n    while i < len(morceaux):\n        if i + 1 < len(morceaux) and (morceaux[i], morceaux[i + 1]) == paire:\n            sortie.append(morceaux[i] + morceaux[i + 1])\n            i += 2\n        else:\n            sortie.append(morceaux[i])\n            i += 1\n    return sortie\nregles = []\n",
+  "solution": "from collections import Counter\nmots = [\"colis\", \"colis\", \"colis\", \"client\", \"client\", \"camion\"]\nmorceaux = [list(m) for m in mots]\ndef fusionner(morceaux, paire):\n    sortie, i = [], 0\n    while i < len(morceaux):\n        if i + 1 < len(morceaux) and (morceaux[i], morceaux[i + 1]) == paire:\n            sortie.append(morceaux[i] + morceaux[i + 1])\n            i += 2\n        else:\n            sortie.append(morceaux[i])\n            i += 1\n    return sortie\nregles = []\nfor _ in range(3):\n    paires = Counter()\n    for m in morceaux:\n        for a, b in zip(m, m[1:]):\n            paires[(a, b)] += 1\n    meilleure = paires.most_common(1)[0][0]\n    regles.append(meilleure[0] + meilleure[1])\n    morceaux = [fusionner(m, meilleure) for m in morceaux]\nprint(regles)\nprint(morceaux[0], morceaux[3])",
+  "pourquoi": "Tu viens d'entraîner un vrai tokeniseur BPE, en petit. Celui de l'appli fait la même chose 600 fois ; ceux des vrais modèles, environ 100 000 fois.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "regles": [
+     "li",
+     "co",
+     "coli"
+    ],
+    "morceaux": [
+     [
+      "coli",
+      "s"
+     ],
+     [
+      "coli",
+      "s"
+     ],
+     [
+      "coli",
+      "s"
+     ],
+     [
+      "c",
+      "li",
+      "e",
+      "n",
+      "t"
+     ],
+     [
+      "c",
+      "li",
+      "e",
+      "n",
+      "t"
+     ],
+     [
+      "c",
+      "a",
+      "m",
+      "i",
+      "o",
+      "n"
+     ]
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : après trois fusions, « colis » n'est plus qu'un morceau ou presque."
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

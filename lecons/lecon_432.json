@@ -1,0 +1,222 @@
+{
+ "module": "Ingénierie de données",
+ "etape": 4,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 432,
+ "numero": 2,
+ "titre": "Comment régler un conteneur sans refaire l'image ?",
+ "sujet": "variables d'environnement : -e, ENV",
+ "docker": {
+  "fichiers": {
+   "Dockerfile": {
+    "texte": "FROM python:3.12-slim\nWORKDIR /app\nCOPY alertes.py .\nENV SEUIL=15\nCMD [\"python\", \"alertes.py\"]\n"
+   },
+   "alertes.py": {
+    "texte": "import os\n\nseuil = int(os.environ.get(\"SEUIL\", \"15\"))\nretards = [12, 0, 25, 8, 40]\nprint(f\"Seuil {seuil} min :\", [r for r in retards if r > seuil])\n"
+   }
+  }
+ },
+ "intro": "Le même programme doit souvent tourner avec des réglages différents : un seuil d'alerte, le nom d'une base, un mot de passe. On ne refait pas l'image pour ça : on passe des variables d'environnement au lancement, avec -e. Le programme les lit avec os.environ.",
+ "deja": "docker build et ENV (étape 3), docker run et exec (étape 2).",
+ "nouveau": "Passer une variable avec -e, remplacer une valeur par défaut fixée par ENV, et régler une base PostgreSQL.",
+ "code": "docker build -t alertes .\ndocker run --rm alertes\ndocker run --rm -e SEUIL=5 alertes\ndocker run -d --name base -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=livraisons postgres:16\ndocker exec base psql -U postgres -c \"SELECT 1 + 1 AS deux\"",
+ "explications": {
+  "1": {
+   "fr": "L'image alertes : alertes.py lit la variable SEUIL, et le Dockerfile fixe SEUIL=15 par défaut avec ENV.",
+   "morceaux": [
+    [
+     "ENV SEUIL=15",
+     "la valeur par défaut, dans l'image"
+    ]
+   ],
+   "sans": "il n'y a pas d'image alertes."
+  },
+  "2": {
+   "fr": "Sans réglage : le seuil vaut 15, la valeur de l'image.",
+   "morceaux": [
+    [
+     "os.environ",
+     "le dictionnaire des variables, côté Python"
+    ]
+   ],
+   "sans": "tu ne vois pas la valeur par défaut."
+  },
+  "3": {
+   "fr": "Même image, autre réglage : -e SEUIL=5 remplace la valeur par défaut, pour ce conteneur seulement.",
+   "morceaux": [
+    [
+     "-e SEUIL=5",
+     "une variable d'environnement donnée au lancement"
+    ],
+    [
+     "à retenir",
+     "-e gagne toujours contre ENV"
+    ]
+   ],
+   "sans": "le seuil reste 15."
+  },
+  "4": {
+   "fr": "PostgreSQL lit ses réglages dans des variables : le mot de passe du compte postgres et le nom d'une base à créer.",
+   "morceaux": [
+    [
+     "POSTGRES_PASSWORD",
+     "obligatoire : sans lui, le conteneur s'arrête"
+    ],
+    [
+     "POSTGRES_DB",
+     "crée une base de ce nom au premier démarrage"
+    ]
+   ],
+   "sans": "pas de base de données."
+  },
+  "5": {
+   "fr": "On pose une question à la base, depuis l'intérieur du conteneur, avec psql.",
+   "morceaux": [
+    [
+     "docker exec base psql",
+     "le client de PostgreSQL, déjà dans l'image"
+    ],
+    [
+     "-c",
+     "la requête à exécuter"
+    ]
+   ],
+   "sans": "tu ne vérifies pas que la base répond."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le Dockerfile contient ENV SEUIL=15.",
+   "ligne": "docker run --rm -e SEUIL=5 alertes",
+   "question": "Quel seuil le programme voit-il ?",
+   "choix": [
+    [
+     "15",
+     "Non : -e remplace la valeur de l'image."
+    ],
+    [
+     "5",
+     "Oui : -e gagne, pour ce conteneur seulement."
+    ],
+    [
+     "Une erreur",
+     "Non : remplacer une variable est permis."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On lance PostgreSQL sans aucune variable.",
+   "ligne": "docker run -d --name base postgres:16",
+   "question": "Que devient le conteneur ?",
+   "choix": [
+    [
+     "Il tourne, sans mot de passe",
+     "Non : l'image refuse de démarrer sans mot de passe."
+    ],
+    [
+     "Il s'arrête, code 1",
+     "Oui : docker logs base explique qu'il faut POSTGRES_PASSWORD."
+    ],
+    [
+     "Il attend qu'on tape le mot de passe",
+     "Non : un conteneur en arrière-plan ne demande rien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On écrit le mot de passe dans le Dockerfile :",
+   "ligne": "ENV POSTGRES_PASSWORD=secret",
+   "question": "Quel est le problème ?",
+   "choix": [
+    [
+     "Aucun",
+     "Non : il est gravé dans l'image."
+    ],
+    [
+     "N'importe qui ayant l'image peut le lire",
+     "Oui : docker history ou docker inspect le montrent. Un secret se passe au lancement, jamais dans l'image."
+    ],
+    [
+     "Ça ne marche pas",
+     "Si, ça marche : c'est bien le danger."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Lance alertes avec un seuil de 20.",
+  "code": "docker build -t alertes .\ndocker run --rm ___ ___=20 alertes",
+  "trous": [
+   {
+    "ok": [
+     "-e",
+     "--env"
+    ],
+    "indice": "Premier trou : l'option des variables."
+   },
+   {
+    "ok": [
+     "SEUIL"
+    ],
+    "indice": "Deuxième trou : le nom exact de la variable, en majuscules."
+   }
+  ],
+  "bravo": "C'est juste : Seuil 20 min : [25, 40]."
+ },
+ "reparer": [
+  {
+   "consigne": "La base s'arrête juste après son lancement. Lis ses messages, puis corrige le lancement.",
+   "code": "docker run -d --name base postgres:16\ndocker logs base",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker logs base",
+    "bravo": "Réparé : PostgreSQL a besoin d'un mot de passe.",
+    "valeurs": false
+   }
+  },
+  {
+   "consigne": "On veut un seuil de 5, mais le programme garde 15. Les noms de variables respectent les majuscules.",
+   "code": "docker build -t alertes .\ndocker run --rm -e seuil=5 alertes",
+   "exercice": {
+    "docker": true,
+    "solution": "docker build -t alertes .\ndocker run --rm -e SEUIL=5 alertes",
+    "bravo": "Réparé : SEUIL et seuil sont deux variables différentes.",
+    "sortie": [
+     "Seuil 5 min"
+    ],
+    "sortie_aide": "Le programme affiche encore Seuil 15 : il lit SEUIL, en majuscules."
+   }
+  },
+  {
+   "consigne": "Docker refuse de lancer alertes.",
+   "code": "docker build -t alertes .\ndocker run --rm alertes -e SEUIL=5",
+   "exercice": {
+    "docker": true,
+    "solution": "docker build -t alertes .\ndocker run --rm -e SEUIL=5 alertes",
+    "bravo": "Réparé : -e est une option de docker run, avant le nom de l'image.",
+    "sortie": [
+     "Seuil 5 min"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Construis l'image alertes et lance-la avec un seuil de 10, dans un conteneur qui disparaît.\nLance ensuite une base PostgreSQL 16 en arrière-plan, appelée stock, avec le mot de passe motdepasse et une base nommée livraisons.",
+  "indices": [
+   "docker run --rm -e SEUIL=10 alertes",
+   "docker run -d --name stock -e POSTGRES_PASSWORD=motdepasse -e POSTGRES_DB=livraisons postgres:16"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t alertes .\ndocker run --rm -e SEUIL=10 alertes\ndocker run -d --name stock -e POSTGRES_PASSWORD=motdepasse -e POSTGRES_DB=livraisons postgres:16",
+   "bravo": "C'est juste : deux programmes réglés au lancement.",
+   "sortie": [
+    "Seuil 10 min"
+   ]
+  }
+ }
+}

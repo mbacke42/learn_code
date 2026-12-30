@@ -1,0 +1,199 @@
+{
+ "id": 491,
+ "module": "Ingénierie de données",
+ "etape": 10,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\""
+ },
+ "numero": 1,
+ "titre": "Comment essayer une idée sans casser main ?",
+ "sujet": "git branch, git switch -c",
+ "intro": "Tu veux essayer la médiane à la place de la moyenne, sans toucher à la version qui marche. Une branche est une ligne d'histoire à part : tu y fais tes commits, et main ne bouge pas. Si l'idée est bonne, tu la rapatries (leçon suivante) ; sinon, tu supprimes la branche.",
+ "deja": "git commit, git log et git diff.",
+ "nouveau": "git branch, git switch -c pour créer une branche et y aller, git switch pour changer de branche.",
+ "code": "git branch\ngit switch -c essai-mediane\necho \"print(df['retard'].median())\" >> analyse.py\ngit commit -am \"Essaie la médiane\"\ngit log --oneline -n 2\ngit switch main\ncat analyse.py\ngit branch",
+ "explications": {
+  "1": {
+   "fr": "La liste des branches : il n'y a que main, et l'étoile dit que tu es dessus.",
+   "morceaux": [
+    [
+     "git branch",
+     "la liste des branches"
+    ],
+    [
+     "*",
+     "la branche où tu es"
+    ]
+   ],
+   "sans": "tu ne sais pas où tu es."
+  },
+  "2": {
+   "fr": "Crée la branche essai-mediane et va dessus. Elle part du même commit que main.",
+   "morceaux": [
+    [
+     "git switch -c nom",
+     "crée une branche et y va"
+    ],
+    [
+     "branche",
+     "une étiquette qui avance avec tes commits"
+    ]
+   ],
+   "sans": "tes essais iraient directement dans main."
+  },
+  "3": {
+   "fr": "Un essai : calculer la médiane.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à essayer."
+  },
+  "4": {
+   "fr": "Le commit va dans essai-mediane. main, elle, n'a pas bougé.",
+   "morceaux": [],
+   "sans": "l'essai ne serait pas enregistré."
+  },
+  "5": {
+   "fr": "Les 2 derniers commits de la branche : l'essai est au-dessus.",
+   "morceaux": [],
+   "sans": "tu ne vois pas où est ton commit."
+  },
+  "6": {
+   "fr": "Revient sur main. Git remet tes fichiers comme dans main.",
+   "morceaux": [
+    [
+     "git switch main",
+     "change de branche"
+    ]
+   ],
+   "sans": "tu resterais sur l'essai."
+  },
+  "7": {
+   "fr": "Sur main, la ligne de la médiane n'existe pas : elle n'est que dans la branche.",
+   "morceaux": [],
+   "sans": "tu ne verrais pas que les branches sont séparées."
+  },
+  "8": {
+   "fr": "Deux branches, et l'étoile sur main.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas où tu es."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Tu es sur essai-mediane et tu fais un commit.",
+   "ligne": "git commit -am \"Essaie la médiane\"",
+   "question": "Où va ce commit ?",
+   "choix": [
+    [
+     "Dans main",
+     "Non : il va dans la branche où tu es."
+    ],
+    [
+     "Dans essai-mediane seulement",
+     "Oui : main reste comme avant. C'est tout l'intérêt."
+    ],
+    [
+     "Dans les deux",
+     "Non : les branches avancent séparément."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu reviens sur main.",
+   "ligne": "git switch main\ncat analyse.py",
+   "question": "La ligne de la médiane est-elle dans analyse.py ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : Git a remis le fichier comme dans main."
+    ],
+    [
+     "Non : Git change les fichiers de ton dossier quand tu changes de branche",
+     "Oui : ton dossier montre toujours la branche où tu es. Le commit de l'essai n'est pas perdu, il est dans sa branche."
+    ],
+    [
+     "Le fichier a disparu",
+     "Non : il est là, dans sa version de main."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu as modifié analyse.py sans faire de commit, et tu tapes git switch main.",
+   "ligne": "git switch main",
+   "question": "Que peut-il se passer ?",
+   "choix": [
+    [
+     "Git refuse, pour ne pas écraser ta modification, si elle entre en conflit avec main",
+     "Oui : fais un commit (ou git stash) avant de changer de branche."
+    ],
+    [
+     "Ta modification est perdue",
+     "Non : Git refuse plutôt de la perdre."
+    ],
+    [
+     "Rien de spécial, jamais",
+     "Pas toujours : si le fichier diffère entre les deux branches, Git refuse."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : créer la branche, puis revenir sur main.",
+  "code": "git branch\ngit switch ___ essai-mediane\necho \"print(df['retard'].median())\" >> analyse.py\ngit commit -am \"Essaie la médiane\"\ngit log --oneline -n 2\ngit ___ main\ncat analyse.py\ngit branch",
+  "trous": [
+   {
+    "ok": [
+     "-c"
+    ],
+    "indice": "Premier trou : l'option qui crée la branche (c pour create)."
+   },
+   {
+    "ok": [
+     "switch"
+    ],
+    "indice": "Deuxième trou : la commande qui change de branche."
+   }
+  ],
+  "bravo": "C'est juste : tu peux essayer toutes les idées que tu veux sans risque pour main."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code refuse d'aller sur la branche : elle n'existe pas encore.",
+   "code": "git branch\ngit switch essai-mediane\necho \"print(df['retard'].median())\" >> analyse.py\ngit commit -am \"Essaie la médiane\"\ngit log --oneline -n 2\ngit switch main\ncat analyse.py\ngit branch",
+   "exercice": {
+    "git": true,
+    "solution": "git branch\ngit switch -c essai-mediane\necho \"print(df['retard'].median())\" >> analyse.py\ngit commit -am \"Essaie la médiane\"\ngit log --oneline -n 2\ngit switch main\ncat analyse.py\ngit branch",
+    "bravo": "Réparé : git switch va sur une branche existante ; git switch -c la crée d'abord."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Crée une branche nettoyage et va dessus. Ajoute à analyse.py la ligne df = df.dropna() et enregistre-la avec le message « Enlève les lignes vides ». Puis reviens sur main.",
+  "indices": [
+   "git switch -c nettoyage",
+   "echo \"df = df.dropna()\" >> analyse.py, puis git commit -am \"…\"",
+   "git switch main"
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git switch -c nettoyage\necho \"df = df.dropna()\" >> analyse.py\ngit commit -am \"Enlève les lignes vides\"\ngit switch main",
+   "bravo": "C'est juste : ton nettoyage attend dans sa branche, et main n'a pas bougé.",
+   "requis": [
+    [
+     "dropna",
+     "Ajoute la ligne df = df.dropna()."
+    ]
+   ],
+   "pieges": [
+    [
+     "git switch -c nettoyage\necho \"df = df.dropna()\" >> analyse.py\ngit commit -am \"Enlève les lignes vides\"",
+     "Tu es resté sur nettoyage : reviens sur main avec git switch main."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "module": "Ingénierie de données",
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 453,
+ "etape": 6,
+ "numero": 3,
+ "titre": "Comment arrêter et nettoyer un projet Compose ?",
+ "sujet": "docker compose stop, down, down -v",
+ "docker": {
+  "fichiers": {
+   "compose.yaml": {
+    "texte": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:\n"
+   }
+  }
+ },
+ "intro": "Compose sait aussi arrêter, relancer et supprimer tout un projet en une commande. Il faut juste bien choisir : stop met en pause, down supprime les conteneurs mais garde les données, down -v supprime aussi les volumes, donc les données.",
+ "deja": "compose.yaml et docker compose up (leçons 451 et 452).",
+ "nouveau": "docker compose stop, start, down et down -v, et ce que chacun garde ou supprime.",
+ "code": "docker compose up -d\ndocker compose exec base psql -U postgres -c \"CREATE TABLE t (x INT)\"\ndocker compose stop\ndocker compose start\ndocker compose down\ndocker compose up -d\ndocker compose exec base psql -U postgres -c \"SELECT * FROM t\"\ndocker compose down -v\ndocker volume ls",
+ "explications": {
+  "1": {
+   "fr": "Le projet démarre : réseau, volume, base et tableau.",
+   "morceaux": [
+    [
+     "up -d",
+     "tout, en arrière-plan"
+    ]
+   ],
+   "sans": "rien ne tourne."
+  },
+  "2": {
+   "fr": "Une table dans la base, par le nom du service.",
+   "morceaux": [
+    [
+     "exec base",
+     "le service, pas le nom du conteneur"
+    ]
+   ],
+   "sans": "il n'y a rien à garder."
+  },
+  "3": {
+   "fr": "Tout s'arrête. Les conteneurs restent, avec leurs données.",
+   "morceaux": [
+    [
+     "stop",
+     "pause : rien n'est supprimé"
+    ]
+   ],
+   "sans": "tout continue de tourner."
+  },
+  "4": {
+   "fr": "Tout repart, tel quel.",
+   "morceaux": [
+    [
+     "start",
+     "relance les conteneurs existants"
+    ]
+   ],
+   "sans": "tout reste arrêté."
+  },
+  "5": {
+   "fr": "Conteneurs et réseau supprimés. Le volume, lui, est gardé.",
+   "morceaux": [
+    [
+     "down",
+     "supprime conteneurs et réseau, garde les volumes"
+    ]
+   ],
+   "sans": "les conteneurs restent."
+  },
+  "6": {
+   "fr": "De nouveaux conteneurs, branchés sur le même volume.",
+   "morceaux": [
+    [
+     "up",
+     "recrée ce qui manque"
+    ]
+   ],
+   "sans": "rien ne tourne."
+  },
+  "7": {
+   "fr": "La table est toujours là : les données ont survécu à down.",
+   "morceaux": [
+    [
+     "(0 rows)",
+     "la table existe, vide"
+    ]
+   ],
+   "sans": "tu ne vérifies pas."
+  },
+  "8": {
+   "fr": "Cette fois, les volumes sont supprimés aussi : les données sont perdues pour de bon.",
+   "morceaux": [
+    [
+     "-v",
+     "à manier avec précaution"
+    ]
+   ],
+   "sans": "le volume reste."
+  },
+  "9": {
+   "fr": "Il n'y a plus de volume du projet.",
+   "morceaux": [
+    [
+     "docker volume ls",
+     "pour vérifier"
+    ]
+   ],
+   "sans": "tu ne vérifies pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Tu veux libérer la mémoire de ton ordinateur ce soir, et reprendre demain avec les mêmes données.",
+   "ligne": "docker compose ___",
+   "question": "Quelle commande ?",
+   "choix": [
+    [
+     "stop",
+     "Oui : ou down, qui garde aussi les volumes. Demain : up -d."
+    ],
+    [
+     "down -v",
+     "Non : tu perdrais les données."
+    ],
+    [
+     "rm -f",
+     "Non : ce n'est pas une commande compose."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Tu as fait docker compose down.",
+   "ligne": "docker compose up -d",
+   "question": "Les données de la base sont-elles là ?",
+   "choix": [
+    [
+     "Oui, elles sont dans le volume",
+     "Oui : down ne touche pas aux volumes."
+    ],
+    [
+     "Non, down a tout supprimé",
+     "Non : il faut -v pour supprimer les volumes."
+    ],
+    [
+     "Seulement si on fait start",
+     "Non : up recrée et rebranche le volume."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Le service s'appelle base, le conteneur projet-base-1.",
+   "ligne": "docker compose exec … psql",
+   "question": "Que faut-il écrire après exec ?",
+   "choix": [
+    [
+     "base",
+     "Oui : avec Compose, on parle en noms de services."
+    ],
+    [
+     "projet-base-1",
+     "Non : c'est le nom pour docker exec, sans compose."
+    ],
+    [
+     "postgres",
+     "Non : c'est l'image."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Lance le projet, puis supprime tout, volumes compris.",
+  "code": "docker compose ___ -d\ndocker compose ___ -v",
+  "trous": [
+   {
+    "ok": [
+     "up"
+    ],
+    "indice": "Premier trou : lancer."
+   },
+   {
+    "ok": [
+     "down"
+    ],
+    "indice": "Deuxième trou : supprimer."
+   }
+  ],
+  "bravo": "C'est juste."
+ },
+ "reparer": [
+  {
+   "consigne": "Après la relance, la table a disparu. On voulait garder les données.",
+   "code": "docker compose up -d\ndocker compose exec base psql -U postgres -c \"CREATE TABLE t (x INT)\"\ndocker compose down -v\ndocker compose up -d\ndocker compose exec base psql -U postgres -c \"SELECT * FROM t\"",
+   "exercice": {
+    "docker": true,
+    "solution": "docker compose up -d\ndocker compose exec base psql -U postgres -c \"CREATE TABLE t (x INT)\"\ndocker compose down\ndocker compose up -d\ndocker compose exec base psql -U postgres -c \"SELECT * FROM t\"",
+    "bravo": "Réparé : down garde les volumes ; -v les supprime.",
+    "sortie": [
+     "(0 rows)"
+    ],
+    "sortie_aide": "La table t n'existe plus : down -v a supprimé le volume, et les données avec lui.",
+    "sans_sortie": [
+     "ERROR"
+    ],
+    "sans_sortie_aide": "La table t n'existe plus : down -v a supprimé le volume.",
+    "valeurs": false
+   }
+  },
+  {
+   "consigne": "Docker Compose ne trouve pas le service.",
+   "code": "docker compose up -d\ndocker compose exec projet-base-1 psql -U postgres -c \"SELECT 1 AS un\"",
+   "exercice": {
+    "docker": true,
+    "solution": "docker compose up -d\ndocker compose exec base psql -U postgres -c \"SELECT 1 AS un\"",
+    "bravo": "Réparé : docker compose exec attend le nom du service.",
+    "valeurs": false
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lance le projet en arrière-plan, affiche les messages du service base, puis supprime conteneurs et réseau en gardant les données. Vérifie avec la liste des volumes.",
+  "indices": [
+   "docker compose logs base",
+   "docker compose down, sans -v",
+   "docker volume ls"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker compose up -d\ndocker compose logs base\ndocker compose down\ndocker volume ls",
+   "bravo": "C'est juste : le volume projet_donnees est toujours là.",
+   "volumes_attendus": true,
+   "sortie": [
+    "projet_donnees"
+   ],
+   "valeurs": false
+  }
+ }
+}

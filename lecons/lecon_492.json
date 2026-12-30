@@ -1,0 +1,178 @@
+{
+ "id": 492,
+ "module": "Ingénierie de données",
+ "etape": 10,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c essai-mediane\necho \"print(df['retard'].median())\" >> analyse.py\ngit commit -am \"Essaie la médiane\"\ngit switch main"
+ },
+ "numero": 2,
+ "titre": "Comment rapatrier une branche dans main ?",
+ "sujet": "git merge, commit de fusion",
+ "intro": "L'essai de la médiane est concluant : on le rapatrie dans main avec git merge. Si main n'a pas bougé entre-temps, Git avance simplement l'étiquette (une avance rapide). Si main a aussi avancé, Git crée un commit de fusion, qui a deux parents : un sur chaque branche.",
+ "deja": "Les branches, git switch et git log. La branche essai-mediane existe déjà, avec un commit, et tu es sur main.",
+ "nouveau": "git merge, l'avance rapide, le commit de fusion, et git branch -d.",
+ "code": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit merge --no-edit essai-mediane\ngit log --oneline --graph -n 4\ngit branch -d essai-mediane\ngit branch",
+ "explications": {
+  "1": {
+   "fr": "Pendant ce temps, main avance aussi : on complète le README.",
+   "morceaux": [],
+   "sans": "il n'y aurait pas de travail des deux côtés."
+  },
+  "2": {
+   "fr": "Un commit sur main. Les deux branches ont maintenant chacune un commit que l'autre n'a pas.",
+   "morceaux": [],
+   "sans": "la fusion serait une simple avance rapide."
+  },
+  "3": {
+   "fr": "Rapatrie essai-mediane dans main. Les deux branches ont avancé et touchent des fichiers différents : Git les combine et crée un commit de fusion.",
+   "morceaux": [
+    [
+     "git merge branche",
+     "rapatrie la branche dans celle où tu es"
+    ],
+    [
+     "--no-edit",
+     "garde le message proposé"
+    ],
+    [
+     "commit de fusion",
+     "un commit à deux parents"
+    ]
+   ],
+   "sans": "l'essai resterait dans sa branche."
+  },
+  "4": {
+   "fr": "Le dessin de l'historique : les deux lignes se rejoignent au commit de fusion.",
+   "morceaux": [
+    [
+     "--graph",
+     "dessine les branches"
+    ]
+   ],
+   "sans": "tu ne vois pas la fusion."
+  },
+  "5": {
+   "fr": "La branche a servi : on la supprime. Ses commits restent dans main.",
+   "morceaux": [
+    [
+     "git branch -d",
+     "supprime une branche déjà fusionnée"
+    ]
+   ],
+   "sans": "les branches finies s'accumuleraient."
+  },
+  "6": {
+   "fr": "Il ne reste que main, qui contient tout.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas le résultat."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Les deux branches ont avancé, chacune sur un fichier différent.",
+   "ligne": "git merge --no-edit essai-mediane",
+   "question": "Que fait Git ?",
+   "choix": [
+    [
+     "Il refuse",
+     "Non : les changements ne se gênent pas."
+    ],
+    [
+     "Il crée un commit de fusion, avec deux parents",
+     "Oui : il combine automatiquement les deux histoires."
+    ],
+    [
+     "Il garde seulement la version de main",
+     "Non : il garde les changements des deux."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Imagine que main n'ait pas bougé depuis la création de la branche.",
+   "ligne": "git merge essai-mediane",
+   "question": "Que fait Git ?",
+   "choix": [
+    [
+     "Une avance rapide : main avance jusqu'au dernier commit de la branche, sans commit de fusion",
+     "Oui : « Fast-forward ». L'historique reste une ligne droite."
+    ],
+    [
+     "Un commit de fusion",
+     "Non : il n'y a rien à combiner."
+    ],
+    [
+     "Un conflit",
+     "Non : aucun changement ne s'oppose."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Tu tapes git branch -d sur une branche qui n'a pas été fusionnée.",
+   "ligne": "git branch -d essai",
+   "question": "Que fait Git ?",
+   "choix": [
+    [
+     "Il la supprime",
+     "Non : ses commits seraient perdus."
+    ],
+    [
+     "Il refuse : la branche a des commits qui ne sont nulle part ailleurs",
+     "Oui : -d protège ton travail. -D force la suppression, si tu es vraiment sûr."
+    ],
+    [
+     "Il la fusionne d'abord",
+     "Non : il ne fusionne jamais tout seul."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : rapatrier la branche, puis la supprimer.",
+  "code": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit ___ --no-edit essai-mediane\ngit log --oneline --graph -n 4\ngit branch ___ essai-mediane\ngit branch",
+  "trous": [
+   {
+    "ok": [
+     "merge"
+    ],
+    "indice": "Premier trou : la commande qui rapatrie une branche."
+   },
+   {
+    "ok": [
+     "-d"
+    ],
+    "indice": "Deuxième trou : l'option qui supprime une branche."
+   }
+  ],
+  "bravo": "C'est juste : brancher, essayer, rapatrier, supprimer. C'est le travail quotidien avec Git."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code refuse de supprimer la branche. Lis l'erreur : qu'a-t-on oublié de faire avant ?",
+   "code": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit branch -d essai-mediane\ngit merge --no-edit essai-mediane\ngit branch",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit merge --no-edit essai-mediane\ngit log --oneline --graph -n 4\ngit branch -d essai-mediane\ngit branch",
+    "bravo": "Réparé : on fusionne d'abord, on supprime ensuite. Git refusait de supprimer des commits qui n'étaient nulle part ailleurs."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "La branche rapport ajoute les résultats au README. Rapatrie-la dans main, puis supprime-la.",
+  "indices": [
+   "Tu es déjà sur main.",
+   "git merge rapport",
+   "git branch -d rapport"
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git merge rapport\ngit branch -d rapport",
+   "bravo": "C'est juste : une avance rapide, puisque main n'avait pas bougé.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c rapport\necho \"## Résultats : 12 minutes de retard en moyenne\" >> README.md\ngit commit -am \"Ajoute les résultats au README\"\ngit switch main"
+  }
+ }
+}

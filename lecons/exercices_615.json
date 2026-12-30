@@ -1,0 +1,146 @@
+[
+ {
+  "titre": "Le taux de réussite du cache",
+  "consigne": "Range dans taux la part des 100 questions servies par le cache (coût nul). Affiche-le.",
+  "indice": "sum(c == 0.0 for c in couts) / len(journee)",
+  "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\n",
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\ntaux = sum(c == 0.0 for c in couts) / len(journee)\nprint(taux)",
+  "pourquoi": "92 % des questions servies gratuitement. Dans une vraie entreprise, c'est souvent moins (les questions varient plus), mais rarement nul.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\ntaux = sum(c == 0.0 for c in couts) / len(journee)\nprint(taux)",
+   "resultats": [
+    "taux"
+   ],
+   "aides": {
+    "taux": "Compte les coûts nuls, divise par 100."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "La facture du mois",
+  "consigne": "Avec 2 000 questions par jour et 30 jours, range dans mois_avec et mois_sans le coût mensuel avec et sans cache, à partir du coût moyen d'une question mesuré sur la journée. Affiche les deux.",
+  "indice": "sum(couts) / len(journee) * 2000 * 30",
+  "code": null,
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\nsans_cache = sum(llm.repondre(q).cout for q in journee)\npar_question_avec = sum(couts) / len(journee)\npar_question_sans = sans_cache / len(journee)\nmois_avec = par_question_avec * 2000 * 30\nmois_sans = par_question_sans * 2000 * 30\nprint(mois_avec, mois_sans)",
+  "pourquoi": "Le calcul se fait avant de lancer : c'est lui qui dit si le projet est rentable.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\nsans_cache = sum(llm.repondre(q).cout for q in journee)\npar_question_avec = sum(couts) / len(journee)\npar_question_sans = sans_cache / len(journee)\nmois_avec = par_question_avec * 2000 * 30\nmois_sans = par_question_sans * 2000 * 30\nprint(mois_avec, mois_sans)",
+   "resultats": [
+    "mois_avec",
+    "mois_sans"
+   ],
+   "aides": {
+    "mois_avec": "Le coût moyen avec cache × 2000 × 30.",
+    "mois_sans": "Le coût moyen sans cache × 2000 × 30."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Un petit modèle",
+  "consigne": "Crée petit = ia.LLM(prix_entree=0.0005, prix_sortie=0.0025), un modèle 6 fois moins cher. Range dans cout_grand et cout_petit le coût de la journée sans cache avec chaque modèle, et dans rapport cout_grand / cout_petit. Affiche-les.",
+  "indice": "sum(petit.repondre(q).cout for q in journee)",
+  "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\n",
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\npetit = ia.LLM(prix_entree=0.0005, prix_sortie=0.0025)\ncout_grand = sum(llm.repondre(q).cout for q in journee)\ncout_petit = sum(petit.repondre(q).cout for q in journee)\nrapport = cout_grand / cout_petit\nprint(cout_grand, cout_petit, rapport)",
+  "pourquoi": "Un petit modèle suffit souvent pour des tâches simples (classer, extraire). On réserve le grand aux questions difficiles, et on vérifie avec le jeu de test que la qualité tient.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\npetit = ia.LLM(prix_entree=0.0005, prix_sortie=0.0025)\ncout_grand = sum(llm.repondre(q).cout for q in journee)\ncout_petit = sum(petit.repondre(q).cout for q in journee)\nrapport = cout_grand / cout_petit\nprint(cout_grand, cout_petit, rapport)",
+   "resultats": [
+    "cout_grand",
+    "cout_petit",
+    "rapport"
+   ],
+   "aides": {
+    "cout_grand": "Le coût de la journée avec llm.",
+    "cout_petit": "Avec petit.",
+    "rapport": "cout_grand / cout_petit"
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le temps d'attente",
+  "consigne": "Modifie demander pour qu'elle renvoie la durée (r.duree, et 0.0 pour une réponse du cache) au lieu du coût. Range dans duree_avec la durée totale de la journée avec le cache, et dans duree_sans la durée sans cache.",
+  "indice": "Remplace r.cout par r.duree dans demander.",
+  "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\n",
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.duree\nduree_avec = sum(demander(q)[1] for q in journee)\nduree_sans = sum(llm.repondre(q).duree for q in journee)\nprint(duree_avec, duree_sans)",
+  "pourquoi": "Le cache fait aussi gagner du temps : une réponse servie du cache est instantanée. Pour l'utilisateur, c'est souvent le gain le plus visible.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.duree\nduree_avec = sum(demander(q)[1] for q in journee)\nduree_sans = sum(llm.repondre(q).duree for q in journee)\nprint(duree_avec, duree_sans)",
+   "resultats": [
+    "duree_avec",
+    "duree_sans"
+   ],
+   "aides": {
+    "duree_avec": "La somme des durées, 0 pour le cache.",
+    "duree_sans": "La somme des .duree sans cache."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Un cache de taille limitée",
+  "consigne": "La mémoire n'est pas infinie. Fais un cache qui garde au plus 3 questions : quand il est plein, il oublie la plus ancienne (une liste ordre garde l'ordre d'arrivée). Sur les 100 questions (sans normaliser), range dans nb_appels le nombre d'appels au modèle.",
+  "indice": "Si q n'est pas en cache : appel, nb_appels += 1, ordre.append(q), et si len(ordre) > 3 : del cache[ordre.pop(0)].",
+  "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\n",
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\nordre = []\ntaille_max = 3\nnb_appels = 0\nfor q in journee:\n    if q in cache:\n        continue\n    cache[q] = llm.repondre(q).texte\n    nb_appels += 1\n    ordre.append(q)\n    if len(ordre) > taille_max:\n        del cache[ordre.pop(0)]\nprint(nb_appels)",
+  "pourquoi": "Avec 3 places pour 8 questions, le cache rate souvent. C'est le réglage classique : plus de mémoire, ou une meilleure règle (garder les questions les plus fréquentes, plutôt que les plus récentes).",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\nordre = []\ntaille_max = 3\nnb_appels = 0\nfor q in journee:\n    if q in cache:\n        continue\n    cache[q] = llm.repondre(q).texte\n    nb_appels += 1\n    ordre.append(q)\n    if len(ordre) > taille_max:\n        del cache[ordre.pop(0)]\nprint(nb_appels)",
+   "resultats": [
+    "nb_appels"
+   ],
+   "aides": {
+    "nb_appels": "Compte les appels au modèle."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Normaliser, ça rapporte",
+  "consigne": "Dans variantes (dans le code de départ), une question sur trois est écrite en majuscules et sans point d'interrogation. Range dans nb_appels_brut le nombre de clés différentes sans normalisation (set(variantes)), et dans nb_appels_normalise après normalisation (minuscules, \\W+ remplacé par un espace, strip).",
+  "indice": "set(re.sub(r\"\\W+\", \" \", q.lower()).strip() for q in variantes)",
+  "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\nvariantes = [q if i % 3 else q.upper().rstrip(\" ?\") for i, q in enumerate(journee)]\n",
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\nvariantes = [q if i % 3 else q.upper().rstrip(\" ?\") for i, q in enumerate(journee)]\nbrut = set(variantes)\nnormalise = set(re.sub(r\"\\W+\", \" \", q.lower()).strip() for q in variantes)\nnb_appels_brut = len(brut)\nnb_appels_normalise = len(normalise)\nprint(nb_appels_brut, nb_appels_normalise)",
+  "pourquoi": "Sans normalisation, deux fois plus d'appels payés pour les mêmes questions.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_appels_brut": 16,
+    "nb_appels_normalise": 8
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 6,
+  "niveau": "Facile"
+ }
+]

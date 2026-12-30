@@ -1,0 +1,42 @@
+{
+ "id": 441,
+ "module": "Ingénierie de données",
+ "etape": 5,
+ "numero": 1,
+ "type": "projet",
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "titre": "Projet : mettre ton modèle de retard en Docker",
+ "intro": "Le dépôt veut une petite application qui donne, pour une livraison, la probabilité qu'elle soit en retard. Tu vas faire tout le chemin d'un modèle mis en service : l'entraîner et l'enregistrer, l'emballer dans une API FastAPI, écrire son Dockerfile, le lancer, le tester, puis réparer la version d'un collègue. Les missions Python tournent pour de vrai ; la dernière réponse de ton API vient vraiment de ton modèle. Pour le refaire avec le vrai Docker, le dossier projets/retards-api de l'appli contient les mêmes fichiers et les commandes.",
+ "deja": "La régression logistique (Machine learning, étape 1), et les étapes Docker 2 à 4.",
+ "nouveau": "Enregistrer un modèle avec joblib, écrire une API avec FastAPI, et la mettre dans une image Docker que n'importe qui peut lancer.",
+ "docker": {
+  "fichiers": {
+   "entrainer.py": {
+    "texte": "import joblib\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nmodele = LogisticRegression()\nmodele.fit(X, y)\njoblib.dump(modele, \"modele.joblib\")\nprint(\"modèle enregistré, justesse sur les données :\", round(modele.score(X, y), 3))\n"
+   },
+   "donnees/retards.csv": {
+    "texte": "ville,distance,trafic,retard\nReims,157,41,0\nLyon,113,36,0\nReims,113,7,0\nLyon,98,48,0\nLille,215,35,1\nLille,145,9,0\nParis,148,59,0\nLille,13,46,0\nParis,129,39,0\nReims,306,40,1\nLille,146,32,0\nReims,166,47,0\nLille,268,99,1\nParis,159,35,0\nParis,84,31,0\nReims,149,32,0\nReims,12,53,0\nReims,116,43,0\nReims,154,34,1\nLyon,118,56,0\nParis,119,19,0\nParis,186,94,1\nParis,217,70,1\nLyon,179,38,0\nLille,224,66,1\nLyon,291,52,1\nLille,140,40,0\nReims,128,72,1\nReims,282,54,1\nLille,200,65,1\nLyon,89,20,0\nLille,284,47,1\nReims,38,38,0\nLyon,156,71,1\nLille,159,62,0\nReims,154,28,0\nLyon,202,47,0\nLille,145,71,1\nLille,112,19,0\nLille,129,60,1\nParis,200,45,1\nLyon,257,30,0\nLille,192,17,0\nParis,138,53,0\nReims,152,47,0\nLyon,110,45,0\nParis,193,31,0\nReims,284,62,1\nReims,76,18,0\nLyon,250,46,1\nLille,138,48,1\nParis,223,50,1\nParis,64,30,0\nLille,152,75,1\nReims,86,40,0\nLyon,232,33,1\nLyon,138,42,0\nReims,202,49,1\nLyon,143,47,0\nLille,192,68,0\nParis,174,51,0\nParis,26,69,0\nParis,241,50,1\nLille,175,32,0\nReims,156,57,1\nLyon,300,50,1\nParis,136,35,0\nLyon,202,39,0\nLyon,179,63,1\nReims,107,63,1\nLyon,198,16,0\nParis,220,53,1\nParis,137,55,0\nLille,95,24,0\nParis,266,72,1\nLyon,282,57,1\nLyon,171,37,1\nReims,69,38,0\nLyon,224,41,0\nReims,36,43,0\nReims,226,64,1\nParis,211,14,0\nParis,198,78,1\nParis,346,23,1\nParis,155,66,1\nReims,152,68,1\nLille,232,36,1\nParis,233,94,1\nLyon,163,53,0\nLille,135,62,0\nLille,44,53,0\nLille,45,50,0\nReims,303,28,0\nReims,227,87,1\nReims,234,69,1\nLyon,117,41,1\nLyon,244,46,1\nLille,76,41,0\nParis,85,71,1\nReims,220,67,1\nReims,95,44,0\nLille,291,49,1\nLyon,143,60,1\nReims,188,66,1\nLille,179,31,0\nLyon,70,68,0\nParis,32,39,0\nLille,129,79,1\nParis,142,50,0\nParis,231,52,1\nReims,230,84,1\nLyon,122,39,0\nLyon,175,2,0\nLille,279,48,1\nParis,95,20,0\nLyon,215,49,1\nReims,227,62,1\nParis,161,64,1\nLyon,198,69,1\nParis,60,36,0\nLyon,96,81,0\nParis,126,25,0\nLille,119,36,0\nParis,134,79,1\nLyon,115,71,0\nParis,220,40,0\nLyon,128,51,0\nParis,270,62,1\nReims,184,51,0\nReims,299,48,1\nParis,59,67,0\nLyon,188,48,1\nLille,163,28,0\nLyon,186,35,0\nParis,224,13,0\nLille,159,68,1\nLyon,204,25,0\nLille,203,20,1\nParis,87,75,1\nLyon,264,41,1\nParis,283,57,1\nLille,170,53,1\nLille,245,59,1\nReims,131,41,0\nParis,78,64,0\nReims,189,41,0\nParis,109,33,0\nReims,103,65,0\nParis,183,51,0\nLyon,264,13,0\nReims,54,35,0\nLyon,236,72,1\nReims,227,85,1\nReims,83,66,0\nParis,313,58,1\nLille,231,59,0\nLyon,174,75,0\nLille,207,56,1\nLille,163,5,0\nParis,250,70,1\nLyon,133,62,0\nReims,114,87,1\nLille,74,48,0\nLyon,180,59,1\nLille,158,58,1\nLyon,192,37,0\nParis,114,9,0\nLille,30,53,0\nReims,227,49,1\nReims,88,47,0\nReims,126,28,0\nLille,187,2,0\nReims,82,58,0\nParis,204,30,0\nLille,178,77,1\nLyon,247,56,1\nLille,245,41,1\nParis,270,54,1\nLyon,140,13,0\nLyon,87,41,0\nLyon,93,37,0\nLille,106,39,0\nLille,50,38,0\nReims,181,34,0\nParis,198,37,0\nReims,257,84,1\nLyon,147,70,0\nLille,13,50,0\nReims,171,72,1\nLyon,185,76,1\nLille,262,63,1\nLille,183,74,1\nParis,254,80,1\nReims,302,29,1\nLyon,43,31,0\nLyon,183,65,1\nReims,262,31,1\nLille,214,63,1\nLyon,75,36,0\nReims,184,39,0\n"
+   },
+   "modele.joblib": {
+    "genere": "modele_retards",
+    "taille": 0.001
+   },
+   "api.py": {
+    "texte": "import joblib\nimport pandas as pd\nfrom fastapi import FastAPI\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    x = pd.DataFrame([[distance, trafic]], columns=[\"distance\", \"trafic\"])\n    proba = modele.predict_proba(x)[0, 1]\n    return {\"distance\": distance, \"trafic\": trafic, \"proba_retard\": round(float(proba), 3)}\n"
+   },
+   "requirements.txt": {
+    "texte": "fastapi==0.115.6\nuvicorn==0.34.0\npandas==2.2.3\nscikit-learn==1.6.0\njoblib==1.4.2\n"
+   }
+  }
+ },
+ "ecrire": {
+  "consigne": "Fais les cinq missions dans l'ordre.",
+  "indices": [],
+  "exercice": {
+   "docker": true,
+   "solution": "docker ps",
+   "bravo": "Bravo."
+  }
+ }
+}

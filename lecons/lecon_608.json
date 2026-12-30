@@ -1,0 +1,284 @@
+{
+ "id": 608,
+ "module": "Ingénierie d'IA",
+ "etape": 4,
+ "numero": 2,
+ "titre": "Comment faire répondre le modèle avec ses sources ?",
+ "intro": "Tu sais retrouver les bons passages. Il reste à les donner au modèle avec des règles claires : répondre seulement avec le contexte, citer le passage utilisé, et dire « Je ne sais pas » quand la réponse n'y est pas. Tu vas écrire ce prompt, lire la citation dans la réponse pour retrouver le document d'origine, et vérifier que le modèle n'invente rien. Ici, la recherche est celle de la bibliothèque, qui fait ce que tu as codé à la leçon précédente.",
+ "deja": "La recherche de la leçon précédente, les f-strings et re.",
+ "nouveau": "Le prompt RAG, les passages numérotés, la lecture des citations, et le refus de répondre hors du contexte.",
+ "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA.",
+   "morceaux": [],
+   "sans": "ia.LLM n'existe pas."
+  },
+  "2": {
+   "fr": "re, pour lire les citations [1], [2]…",
+   "morceaux": [],
+   "sans": "re.findall n'existe pas."
+  },
+  "3": {
+   "fr": "Le modèle.",
+   "morceaux": [],
+   "sans": "il n'y a personne à qui parler."
+  },
+  "4": {
+   "fr": "Une base de passages : la même idée que ta recherche de la leçon 607, déjà prête.",
+   "morceaux": [
+    [
+     "ia.BaseVectorielle()",
+     "découpage + TF-IDF sur des morceaux de lettres + top-k"
+    ]
+   ],
+   "sans": "il n'y aurait rien où chercher."
+  },
+  "5": {
+   "fr": "Pour chaque procédure…",
+   "morceaux": [],
+   "sans": "la base resterait vide."
+  },
+  "6": {
+   "fr": "…on découpe et on range, avec le nom du document comme source.",
+   "morceaux": [
+    [
+     "base.ajouter(morceaux, source)",
+     "range les morceaux"
+    ]
+   ],
+   "sans": "la base serait vide."
+  },
+  "7": {
+   "fr": "Le gabarit du prompt RAG.",
+   "morceaux": [],
+   "sans": "tu recopierais le prompt à chaque question."
+  },
+  "8": {
+   "fr": "Les passages, numérotés [1], [2], [3], un par ligne. Les numéros permettent au modèle de citer.",
+   "morceaux": [
+    [
+     "enumerate(passages)",
+     "chaque passage avec sa position, à partir de 0"
+    ],
+    [
+     "i + 1",
+     "on numérote à partir de 1"
+    ]
+   ],
+   "sans": "le modèle ne pourrait pas dire quel passage il a utilisé."
+  },
+  "9": {
+   "fr": "Trois règles : seulement le contexte, « Je ne sais pas » sinon, et citer la source. Puis le contexte, puis la question.",
+   "morceaux": [],
+   "sans": "le modèle répondrait de mémoire, et pourrait inventer."
+  },
+  "10": {
+   "fr": "La question d'un chauffeur.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à demander."
+  },
+  "11": {
+   "fr": "Les 3 passages les plus proches.",
+   "morceaux": [
+    [
+     "base.chercher(question, k=3)",
+     "une liste de {texte, source, score}"
+    ]
+   ],
+   "sans": "il n'y aurait pas de contexte."
+  },
+  "12": {
+   "fr": "La réponse, avec le numéro du passage utilisé entre crochets.",
+   "morceaux": [],
+   "sans": "tu n'as pas de réponse."
+  },
+  "13": {
+   "fr": "Les numéros cités dans la réponse, en nombres.",
+   "morceaux": [
+    [
+     "re.findall(r\"\\[(\\d+)\\]\", …)",
+     "les chiffres entre crochets"
+    ],
+    [
+     "int(n)",
+     "texte → nombre"
+    ]
+   ],
+   "sans": "tu ne pourrais pas retrouver la source."
+  },
+  "14": {
+   "fr": "Le document d'origine du premier passage cité. Attention au décalage : [1] est le passage 0 de la liste.",
+   "morceaux": [
+    [
+     "citations[0] - 1",
+     "le numéro cité, moins 1"
+    ]
+   ],
+   "sans": "tu ne pourrais pas montrer d'où vient la réponse."
+  },
+  "15": {
+   "fr": "« Le client dispose de 3 jours ouvrables… [1] » : la réponse exacte, avec sa citation.",
+   "morceaux": [],
+   "sans": "tu ne vois pas la réponse."
+  },
+  "16": {
+   "fr": "La procédure colis_abime : l'utilisateur peut aller vérifier.",
+   "morceaux": [],
+   "sans": "tu ne vois pas la source."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Sans contexte, on demande au modèle le délai pour confirmer des réserves.",
+   "ligne": "llm.repondre(question)",
+   "question": "Que répond-il ?",
+   "choix": [
+    [
+     "« Je ne sais pas »",
+     "Non : un modèle seul répond presque toujours quelque chose de plausible."
+    ],
+    [
+     "Un délai plausible, affirmé avec assurance… et faux",
+     "Oui : 7 jours au lieu de 3. C'est une hallucination : le modèle complète avec ce qui semble probable."
+    ],
+    [
+     "Le bon délai : 3 jours",
+     "Non : il ne connaît pas les procédures de ton entreprise."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La question porte sur le prix du parking, absent des procédures.",
+   "ligne": "prompt_rag(question, passages)",
+   "question": "Que doit répondre un bon assistant ?",
+   "choix": [
+    [
+     "« Je ne sais pas »",
+     "Oui : c'est la consigne du prompt. Mieux vaut un aveu qu'une invention, surtout pour un prix ou une règle."
+    ],
+    [
+     "Un prix moyen",
+     "Non : ce serait inventer."
+    ],
+    [
+     "Le passage le plus proche, même s'il parle d'autre chose",
+     "Non : il ne répond pas à la question."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "La réponse cite [1].",
+   "ligne": "passages[citations[0] - 1]",
+   "question": "Pourquoi retirer 1 ?",
+   "choix": [
+    [
+     "Parce que le prompt numérote à partir de 1, et Python à partir de 0",
+     "Oui : [1] désigne passages[0]. Oublier ce décalage donne la mauvaise source, sans aucune erreur."
+    ],
+    [
+     "Pour prendre le passage précédent",
+     "Non."
+    ],
+    [
+     "Ce n'est pas nécessaire",
+     "Non : sans le − 1, la source est décalée."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : la numérotation des passages, puis la position du passage cité dans la liste.",
+  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + ___}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - ___][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
+  "trous": [
+   {
+    "ok": [
+     "1"
+    ],
+    "indice": "Premier trou : on numérote à partir de 1 pour le modèle."
+   },
+   {
+    "ok": [
+     "1"
+    ],
+    "indice": "Deuxième trou : on revient à la numérotation de Python, qui commence à 0."
+   }
+  ],
+  "bravo": "C'est juste : numéroter pour le modèle, décaler pour Python."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais il annonce la mauvaise source. Regarde la ligne 14.",
+   "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0]][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "source": "colis_abime"
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : [1] désigne le premier passage, passages[0]. Sans le − 1, la source était celle du passage suivant.",
+    "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nprint(reponse)\nprint(\"source :\", source)"
+   }
+  },
+  {
+   "consigne": "Ce code plante sur la ligne 14 : la réponse ne contient aucune citation. Compare le prompt à celui de la leçon.",
+   "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ».\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "source": "colis_abime"
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans la consigne « Cite ta source », le modèle ne met pas de numéro, et citations est vide.",
+    "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nprint(reponse)\nprint(\"source :\", source)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une fonction repondre(question) qui cherche les 3 passages les plus proches, interroge le modèle avec prompt_rag, et renvoie un dictionnaire {\"reponse\": le texte, \"source\": la source du premier passage cité, ou None s'il n'y a aucune citation}.",
+  "indices": [
+   "Reprends les lignes 11 à 14 de la leçon, dans la fonction.",
+   "… if citations else None",
+   "return {\"reponse\": texte, \"source\": source}"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ton assistant répond, cite, et sait se taire.",
+   "appels": [
+    {
+     "appel": "repondre(\"À quelle heure ouvre le dépôt de Tagnon ?\")",
+     "attendu": {
+      "reponse": "Le dépôt de Tagnon est ouvert du lundi au samedi de 5 h à 22 h. [1]",
+      "source": "depots"
+     }
+    },
+    {
+     "appel": "repondre(\"Quel est le prix d'un abonnement au parking du dépôt ?\")",
+     "attendu": {
+      "reponse": "Je ne sais pas.",
+      "source": null
+     }
+    },
+    {
+     "appel": "repondre(\"Quel certificat faut-il pour transporter des matières dangereuses ?\")",
+     "attendu": {
+      "reponse": "Le transport de matières dangereuses suit la réglementation ADR. [1]",
+      "source": "dangereux"
+     }
+    }
+   ],
+   "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\ndef repondre(question):\n    passages = base.chercher(question, k=3)\n    texte = llm.repondre(prompt_rag(question, passages)).texte\n    citations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", texte)]\n    source = passages[citations[0] - 1][\"source\"] if citations else None\n    return {\"reponse\": texte, \"source\": source}\nprint(repondre(\"À quelle heure ouvre le dépôt de Tagnon ?\"))"
+  }
+ }
+}

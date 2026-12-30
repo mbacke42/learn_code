@@ -1,0 +1,70 @@
+[
+ {
+  "titre": "Le dernier commit",
+  "consigne": "Affiche le détail du dernier commit.",
+  "indice": "git show, avec ou sans HEAD.",
+  "solution": "git show",
+  "pourquoi": "Sans rien d'autre, git show montre HEAD : le dernier commit.",
+  "exercice": {
+   "git": true,
+   "solution": "git show",
+   "bravo": "Juste : son message et sa ligne ajoutée.",
+   "sortie": [
+    "^\\+print\\(df\\['retard'\\]\\.mean\\(\\)\\)"
+   ],
+   "sortie_aide": "Affiche le détail du dernier commit, avec git show."
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Qui a touché au script ?",
+  "consigne": "Affiche, une ligne par commit, l'historique du seul fichier analyse.py.",
+  "indice": "git log --oneline -- analyse.py",
+  "solution": "git log --oneline -- analyse.py",
+  "pourquoi": "Les quatre commits l'ont touché ; avec README.md, il n'y en aurait qu'un.",
+  "exercice": {
+   "git": true,
+   "solution": "git log --oneline -- analyse.py",
+   "bravo": "Juste : quatre commits ont changé le script.",
+   "sortie": [
+    "Lit les données"
+   ],
+   "requis": [
+    [
+     "--\\s+analyse\\.py|log.*analyse\\.py",
+     "Limite l'historique au fichier analyse.py."
+    ]
+   ]
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Retrouver le nettoyage",
+  "consigne": "Affiche le détail du commit qui enlève les retards négatifs, sans écrire son hash : compte depuis HEAD.",
+  "indice": "C'est l'avant-dernier : HEAD~1.",
+  "solution": "git show HEAD~1",
+  "pourquoi": "HEAD~1 désigne le parent de HEAD : un nom qui marche dans n'importe quel dépôt.",
+  "exercice": {
+   "git": true,
+   "solution": "git show HEAD~1",
+   "bravo": "Juste : la ligne df = df[df['retard'] >= 0] est celle qu'il a ajoutée.",
+   "sortie": [
+    "^\\+df = df\\[df\\['retard'\\] >= 0\\]"
+   ],
+   "sortie_aide": "Ce n'est pas le bon commit : compte depuis HEAD.",
+   "requis": [
+    [
+     "HEAD~1|HEAD\\^",
+     "Désigne le commit en comptant depuis HEAD (HEAD~1)."
+    ]
+   ]
+  },
+  "code": null,
+  "n": 3,
+  "niveau": "Défi"
+ }
+]

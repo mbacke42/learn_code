@@ -1,0 +1,150 @@
+[
+ {
+  "titre": "Du JSON pur",
+  "consigne": "Ajoute « uniquement » dans le prompt (« Réponds uniquement en JSON avec les clés categorie et urgent. »). Lis alors la réponse directement avec json.loads, et range la catégorie dans categorie. Affiche-la.",
+  "indice": "Avec « uniquement », la réponse est du JSON pur : json.loads(brut) marche.",
+  "code": null,
+  "solution": "import ia\nimport json\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndonnees = json.loads(brut)\ncategorie = donnees[\"categorie\"]\nprint(brut, categorie)",
+  "pourquoi": "Mieux vaut demander un format strict ET garder extraire_json : un vrai modèle respecte la consigne presque toujours, pas toujours.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "categorie": "colis_abime"
+   },
+   "autres": [],
+   "affiche": [
+    "categorie"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Les clés choisies par le modèle",
+  "consigne": "Avec le code de départ, mais un prompt qui dit seulement « Réponds en JSON. », range dans cles la liste des clés du JSON extrait. Affiche-la.",
+  "indice": "list(donnees) donne la liste des clés d'un dictionnaire.",
+  "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\n",
+  "solution": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\ndonnees = extraire_json(brut)\ncles = list(donnees)\nprint(cles)",
+  "pourquoi": "Le modèle a choisi « Catégorie » et « Urgence », avec une majuscule et un accent, et « oui » au lieu de True. Nomme toujours les clés et leur type dans le prompt.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "cles": [
+     "Catégorie",
+     "Urgence"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Les urgences du jour",
+  "consigne": "Écris classer(texte), qui renvoie le dictionnaire extrait de la réponse JSON, et applique-la aux 200 réclamations (donnees/ia/reclamations.csv). Range dans nb_urgents le nombre de réclamations urgentes. Affiche-le.",
+  "indice": "sum(r[\"urgent\"] for r in resultats) : True compte pour 1.",
+  "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\nimport pandas as pd\n",
+  "solution": "import ia\nimport json\nimport re\nllm = ia.LLM()\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\nimport pandas as pd\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\n    return extraire_json(llm.repondre(prompt).texte)\nresultats = [classer(t) for t in df[\"texte\"]]\nnb_urgents = sum(r[\"urgent\"] for r in resultats)\nprint(nb_urgents)",
+  "pourquoi": "Un tri automatique des urgences : c'est une des premières choses qu'une entreprise demande à un LLM.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_urgents": 48
+   },
+   "autres": [],
+   "affiche": [
+    "nb_urgents"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Classer sans se faire piéger",
+  "consigne": "Avec extraire_json et valider (dans le code de départ), écris classer_sur(texte) : elle demande du JSON (clés categorie et urgent), puis renvoie la catégorie si la réponse est lisible et valide, et \"a_verifier\" sinon.",
+  "indice": "if d is None or valider(d): return \"a_verifier\" ; une liste non vide compte comme vraie.",
+  "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef valider(d):\n    problemes = []\n    if not isinstance(d, dict):\n        return [\"pas un dictionnaire\"]\n    for cle in (\"categorie\", \"urgent\"):\n        if cle not in d:\n            problemes.append(\"il manque \" + cle)\n    if \"categorie\" in d and d[\"categorie\"] not in CATEGORIES:\n        problemes.append(\"catégorie inconnue\")\n    if \"urgent\" in d and not isinstance(d[\"urgent\"], bool):\n        problemes.append(\"urgent n'est pas vrai ou faux\")\n    return problemes\n",
+  "solution": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef valider(d):\n    problemes = []\n    if not isinstance(d, dict):\n        return [\"pas un dictionnaire\"]\n    for cle in (\"categorie\", \"urgent\"):\n        if cle not in d:\n            problemes.append(\"il manque \" + cle)\n    if \"categorie\" in d and d[\"categorie\"] not in CATEGORIES:\n        problemes.append(\"catégorie inconnue\")\n    if \"urgent\" in d and not isinstance(d[\"urgent\"], bool):\n        problemes.append(\"urgent n'est pas vrai ou faux\")\n    return problemes\ndef classer_sur(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\n    d = extraire_json(llm.repondre(prompt).texte)\n    if d is None or valider(d):\n        return \"a_verifier\"\n    return d[\"categorie\"]\nprint(classer_sur(\"Bonjour, quels sont vos horaires ?\"))",
+  "pourquoi": "« a_verifier » envoie le message à une personne. Un bon système avec un LLM sait dire quand il ne sait pas.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste.",
+   "appels": [
+    {
+     "appel": "classer_sur(\"Bonjour, quels sont vos horaires ?\")",
+     "attendu": "a_verifier"
+    },
+    {
+     "appel": "classer_sur(\"Le frigo du camion est en panne\")",
+     "attendu": "froid"
+    },
+    {
+     "appel": "classer_sur(\"La facture compte deux fois la livraison\")",
+     "attendu": "facture"
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "La répartition des réclamations",
+  "consigne": "Sur les 200 réclamations, avec classer (comme dans l'exercice 3), range dans repartition un dictionnaire {catégorie: nombre de réclamations}, selon le modèle. Affiche-le.",
+  "indice": "pd.Series([r[\"categorie\"] for r in resultats]).value_counts().to_dict()",
+  "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\nimport pandas as pd\n",
+  "solution": "import ia\nimport json\nimport re\nllm = ia.LLM()\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\nimport pandas as pd\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ndef classer(texte):\n    prompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\n    return extraire_json(llm.repondre(prompt).texte)\nresultats = [classer(t) for t in df[\"texte\"]]\nrepartition = pd.Series([r[\"categorie\"] for r in resultats]).value_counts().to_dict()\nprint(repartition)",
+  "pourquoi": "Compare avec les vraies catégories (40 chacune) : « retard » est trop grand, à cause du piège du mot « livraison » vu à la leçon précédente.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "repartition": {
+     "retard": 63,
+     "facture": 40,
+     "froid": 35,
+     "dangereux": 31,
+     "colis_abime": 31
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Ce que coûte le JSON",
+  "consigne": "Pour la même réclamation, demande une fois la catégorie seule (« Réponds uniquement par la catégorie. ») et une fois le JSON pur. Range dans surcout la différence de tokens de sortie (JSON − catégorie seule). Affiche-le.",
+  "indice": "Une réponse a .jetons_sortie.",
+  "code": null,
+  "solution": "import ia\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nmot = llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\")\njs = llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\")\nsurcout = js.jetons_sortie - mot.jetons_sortie\nprint(mot.jetons_sortie, js.jetons_sortie, surcout)",
+  "pourquoi": "Le JSON coûte quelques tokens de sortie en plus, les plus chers. Ne demande que les champs dont tu as vraiment besoin.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nmot = llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\")\njs = llm.repondre(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\")\nsurcout = js.jetons_sortie - mot.jetons_sortie\nprint(mot.jetons_sortie, js.jetons_sortie, surcout)",
+   "resultats": [
+    "surcout"
+   ],
+   "aides": {
+    "surcout": "js.jetons_sortie - mot.jetons_sortie"
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 6,
+  "niveau": "Facile"
+ }
+]

@@ -1,0 +1,413 @@
+{
+ "id": 607,
+ "module": "Ingénierie d'IA",
+ "etape": 4,
+ "numero": 1,
+ "titre": "Comment retrouver les bons passages dans ses documents ?",
+ "etapes_max": 3000,
+ "intro": "Un modèle ne connaît pas les procédures de ton entreprise. Le RAG les lui donne : avant chaque question, on cherche les passages utiles et on les met dans le prompt. Tu vas coder la recherche toi-même : découper les documents en morceaux de quelques phrases, les transformer en vecteurs TF-IDF, et retrouver les k plus proches d'une question. Puis tu mesureras si la bonne réponse est bien dans ce que tu retrouves.",
+ "deja": "Le TF-IDF (leçon 619), la similarité cosinus (leçon 602) et les expressions régulières.",
+ "nouveau": "Le découpage en morceaux sans couper les phrases, la recherche des k passages les plus proches, et le rappel d'une recherche.",
+ "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA, pour lire les procédures de l'entreprise.",
+   "morceaux": [],
+   "sans": "ia.lire_procedures n'existe pas."
+  },
+  "2": {
+   "fr": "re, pour couper le texte en phrases.",
+   "morceaux": [],
+   "sans": "re.split n'existe pas."
+  },
+  "3": {
+   "fr": "NumPy, pour trier les scores.",
+   "morceaux": [],
+   "sans": "np.argsort n'existe pas."
+  },
+  "4": {
+   "fr": "Le TF-IDF de la leçon 619.",
+   "morceaux": [],
+   "sans": "les passages resteraient du texte."
+  },
+  "5": {
+   "fr": "Découpe un document en morceaux d'au plus taille mots, sans jamais couper une phrase.",
+   "morceaux": [
+    [
+     "taille=40",
+     "40 mots par défaut"
+    ]
+   ],
+   "sans": "tu ne pourrais pas découper."
+  },
+  "6": {
+   "fr": "Retire la ligne de titre (« # Colis abîmé ») et les espaces autour.",
+   "morceaux": [
+    [
+     "re.sub(r\"^#.*\\n\", \"\", …)",
+     "remplace la première ligne qui commence par # par rien"
+    ]
+   ],
+   "sans": "le titre serait collé à la première phrase."
+  },
+  "7": {
+   "fr": "Coupe le texte après chaque point, point d'exclamation ou d'interrogation suivi d'un espace.",
+   "morceaux": [
+    [
+     "(?<=[.!?])",
+     "juste après un signe de fin de phrase"
+    ],
+    [
+     "\\s+",
+     "un ou plusieurs espaces ou retours à la ligne"
+    ]
+   ],
+   "sans": "il n'y aurait pas de phrases."
+  },
+  "8": {
+   "fr": "Les morceaux terminés, et le morceau en cours de remplissage.",
+   "morceaux": [],
+   "sans": "on ne saurait pas où ranger les phrases."
+  },
+  "9": {
+   "fr": "Phrase par phrase.",
+   "morceaux": [],
+   "sans": "rien ne serait parcouru."
+  },
+  "10": {
+   "fr": "Si ajouter cette phrase dépasse la taille, le morceau en cours est fini.",
+   "morceaux": [
+    [
+     "len(\" \".join(…).split())",
+     "le nombre de mots"
+    ]
+   ],
+   "sans": "les morceaux grandiraient sans fin."
+  },
+  "11": {
+   "fr": "On range le morceau terminé…",
+   "morceaux": [],
+   "sans": "les morceaux pleins seraient perdus."
+  },
+  "12": {
+   "fr": "…et on en commence un nouveau.",
+   "morceaux": [],
+   "sans": "les phrases s'accumuleraient dans le même morceau."
+  },
+  "13": {
+   "fr": "La phrase rejoint le morceau en cours.",
+   "morceaux": [],
+   "sans": "aucune phrase ne serait gardée."
+  },
+  "14": {
+   "fr": "Le dernier morceau, à moitié rempli, est rangé aussi.",
+   "morceaux": [],
+   "sans": "la fin de chaque document serait perdue."
+  },
+  "15": {
+   "fr": "La liste des morceaux du document.",
+   "morceaux": [],
+   "sans": "la fonction ne renverrait rien."
+  },
+  "16": {
+   "fr": "Tous les morceaux de toutes les procédures, et le nom du document de chacun : la source, pour citer plus tard.",
+   "morceaux": [],
+   "sans": "tu ne saurais pas d'où vient un passage."
+  },
+  "17": {
+   "fr": "Les 6 procédures : {nom: texte}.",
+   "morceaux": [],
+   "sans": "il n'y a rien à découper."
+  },
+  "18": {
+   "fr": "Chaque morceau du document…",
+   "morceaux": [],
+   "sans": "on ne découperait rien."
+  },
+  "19": {
+   "fr": "…rejoint la liste.",
+   "morceaux": [],
+   "sans": "les morceaux seraient perdus."
+  },
+  "20": {
+   "fr": "…avec sa source.",
+   "morceaux": [],
+   "sans": "on ne pourrait pas citer."
+  },
+  "21": {
+   "fr": "Le TF-IDF des morceaux.",
+   "morceaux": [],
+   "sans": "pas de vecteurs."
+  },
+  "22": {
+   "fr": "Une ligne par morceau, une colonne par mot du vocabulaire. Les lignes sont déjà de longueur 1 : le produit scalaire est directement la similarité cosinus.",
+   "morceaux": [
+    [
+     "fit_transform",
+     "apprend le vocabulaire et transforme"
+    ]
+   ],
+   "sans": "il n'y aurait rien où chercher."
+  },
+  "23": {
+   "fr": "Cherche les k morceaux les plus proches d'une question.",
+   "morceaux": [],
+   "sans": "tu ne pourrais pas chercher."
+  },
+  "24": {
+   "fr": "La similarité entre la question et chacun des morceaux, en une multiplication.",
+   "morceaux": [
+    [
+     "X @ q.T",
+     "tous les produits scalaires d'un coup"
+    ],
+    [
+     ".toarray().ravel()",
+     "une simple liste de nombres"
+    ]
+   ],
+   "sans": "tu n'aurais pas de scores."
+  },
+  "25": {
+   "fr": "Les positions des k meilleurs scores.",
+   "morceaux": [
+    [
+     "np.argsort(-scores)",
+     "les positions, du plus grand score au plus petit"
+    ],
+    [
+     "[:k]",
+     "les k premières"
+    ]
+   ],
+   "sans": "les morceaux ne seraient pas classés."
+  },
+  "26": {
+   "fr": "Pour chacun : sa source, son score, son texte.",
+   "morceaux": [],
+   "sans": "la fonction ne renverrait rien."
+  },
+  "27": {
+   "fr": "Une question de chauffeur.",
+   "morceaux": [],
+   "sans": "tu ne verrais pas la recherche."
+  },
+  "28": {
+   "fr": "Pour chaque passage trouvé…",
+   "morceaux": [],
+   "sans": "rien ne serait affiché."
+  },
+  "29": {
+   "fr": "…sa source, son score et son début. Le premier vient de la procédure colis_abime et contient la réponse : 3 jours ouvrables.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le résultat."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "On découpe les procédures en morceaux de 40 mots environ.",
+   "ligne": "decouper(texte, taille=40)",
+   "question": "Pourquoi ne pas mettre chaque procédure entière dans le prompt ?",
+   "choix": [
+    [
+     "Parce qu'une recherche plus fine trouve le bon passage, et qu'un prompt plus court coûte moins cher",
+     "Oui : avec des milliers de pages, on ne peut pas tout envoyer ; et un morceau ciblé aide le modèle à ne pas se perdre."
+    ],
+    [
+     "Parce que le modèle ne lit pas les longs textes",
+     "Non : il les lit, mais ça coûte et ça dilue l'information."
+    ],
+    [
+     "Pour rien",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Un morceau ne coupe jamais une phrase.",
+   "ligne": "if courant and len(…) > taille:",
+   "question": "Pourquoi est-ce important ?",
+   "choix": [
+    [
+     "Parce qu'une phrase coupée en deux perd son sens, et la réponse peut être dans la moitié qu'on ne retrouve pas",
+     "Oui : « le client dispose de » d'un côté, « 3 jours » de l'autre, et la recherche ne retrouve ni l'un ni l'autre correctement."
+    ],
+    [
+     "Pour faire des morceaux de même taille",
+     "Non : justement, ils n'ont pas tous la même taille."
+    ],
+    [
+     "Ce n'est pas important",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Le chauffeur demande « mon paquet est cassé » ; la procédure dit « colis abîmé ».",
+   "ligne": "chercher(question)",
+   "question": "Le TF-IDF sur les mots trouve-t-il la procédure ?",
+   "choix": [
+    [
+     "Pas forcément : aucun mot n'est en commun",
+     "Oui : le TF-IDF compare des mots identiques. Les morceaux de mots (exercice 4) ou les embeddings de l'étape 1 aident pour ça."
+    ],
+    [
+     "Toujours : il comprend le sens",
+     "Non : il ne compare que des mots écrits pareil."
+    ],
+    [
+     "Jamais",
+     "Non : d'autres mots de la question peuvent suffire."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : le tri des scores, du plus grand au plus petit, puis la limite à k passages.",
+  "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(___scores)[:___]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])",
+  "trous": [
+   {
+    "ok": [
+     "-"
+    ],
+    "indice": "Premier trou : argsort trie du plus petit au plus grand ; pour l'inverse, on trie l'opposé des scores."
+   },
+   {
+    "ok": [
+     "k"
+    ],
+    "indice": "Deuxième trou : combien de passages on garde."
+   }
+  ],
+  "bravo": "C'est juste : c'est le cœur de toute base vectorielle."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais il manque la fin de chaque procédure : le dernier morceau disparaît. Regarde la fin de decouper.",
+   "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultats": [
+      [
+       "colis_abime",
+       0.461,
+       "Si un colis est abîmé, le client écrit des réserves précises sur le bon de livraison, par exemple « carton écrasé, contenu non vérifié ». Le client dispose de 3 jours ouvrables pour confirmer ses réserves par courrier recommandé."
+      ],
+      [
+       "froid",
+       0.185,
+       "Si la température dépasse 8 °C pour des produits frais, la marchandise est bloquée et le service qualité décide de son sort. Le relevé de température est remis au client avec le bon de livraison."
+      ],
+      [
+       "depots",
+       0.126,
+       "Le dépôt de Reims est fermé le dimanche et les jours fériés. Les retours de marchandise sont acceptés au dépôt jusqu'à 18 h."
+      ]
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : après la boucle, le morceau en cours n'a pas encore été rangé. Il faut l'ajouter avant de renvoyer la liste.",
+    "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])"
+   }
+  },
+  {
+   "consigne": "Ce code ne plante pas, mais il renvoie les passages les moins proches de la question. Regarde le tri.",
+   "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultats": [
+      [
+       "colis_abime",
+       0.461,
+       "Si un colis est abîmé, le client écrit des réserves précises sur le bon de livraison, par exemple « carton écrasé, contenu non vérifié ». Le client dispose de 3 jours ouvrables pour confirmer ses réserves par courrier recommandé."
+      ],
+      [
+       "froid",
+       0.185,
+       "Si la température dépasse 8 °C pour des produits frais, la marchandise est bloquée et le service qualité décide de son sort. Le relevé de température est remis au client avec le bon de livraison."
+      ],
+      [
+       "depots",
+       0.126,
+       "Le dépôt de Reims est fermé le dimanche et les jours fériés. Les retours de marchandise sont acceptés au dépôt jusqu'à 18 h."
+      ]
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : np.argsort trie par ordre croissant ; -scores donne les plus grands scores en premier.",
+    "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])"
+   }
+  },
+  {
+   "consigne": "Ce code plante dans chercher. Lis l'erreur : la question est transformée avec un vocabulaire réappris.",
+   "code": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.fit_transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultats": [
+      [
+       "colis_abime",
+       0.461,
+       "Si un colis est abîmé, le client écrit des réserves précises sur le bon de livraison, par exemple « carton écrasé, contenu non vérifié ». Le client dispose de 3 jours ouvrables pour confirmer ses réserves par courrier recommandé."
+      ],
+      [
+       "froid",
+       0.185,
+       "Si la température dépasse 8 °C pour des produits frais, la marchandise est bloquée et le service qualité décide de son sort. Le relevé de température est remis au client avec le bon de livraison."
+      ],
+      [
+       "depots",
+       0.126,
+       "Le dépôt de Reims est fermé le dimanche et les jours fériés. Les retours de marchandise sont acceptés au dépôt jusqu'à 18 h."
+      ]
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : fit_transform réapprend un vocabulaire avec la seule question, de taille différente. Pour une question, on transforme avec le vocabulaire des morceaux : vec.transform.",
+    "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nresultats = chercher(\"Combien de jours pour confirmer des réserves ?\")\nfor source, score, passage in resultats:\n    print(source, score, passage[:70])"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Mesure ta recherche. Charge les questions de donnees/ia/jeu_test.json (clés \"question\" et \"attendu\"), sans celles dont l'attendu est « Je ne sais pas ». Écris rappel(k) : la part de ces questions pour lesquelles l'un des k passages trouvés contient le texte attendu.",
+  "indices": [
+   "json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))",
+   "any(cas[\"attendu\"] in p for p in passages)",
+   "Divise le nombre de questions trouvées par le nombre de questions."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : si la bonne réponse n'est pas dans ce qu'on retrouve, aucun prompt ne la fera apparaître. On mesure donc la recherche à part.",
+   "appels": [
+    {
+     "appel": "rappel(1)",
+     "attendu": 1.0
+    },
+    {
+     "appel": "rappel(3)",
+     "attendu": 1.0
+    },
+    {
+     "appel": "rappel(5)",
+     "attendu": 1.0
+    }
+   ],
+   "solution": "import ia\nimport re\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer()\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    ordre = np.argsort(-scores)[:k]\n    return [(sources[i], round(float(scores[i]), 3), morceaux[i]) for i in ordre]\nimport json\njeu = [cas for cas in json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\")) if cas[\"attendu\"] != \"Je ne sais pas\"]\ndef rappel(k):\n    trouves = 0\n    for cas in jeu:\n        passages = [p for _, _, p in chercher(cas[\"question\"], k)]\n        if any(cas[\"attendu\"] in p for p in passages):\n            trouves += 1\n    return trouves / len(jeu)\nprint(rappel(1), rappel(3))"
+  }
+ }
+}

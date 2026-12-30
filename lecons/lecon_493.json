@@ -1,0 +1,196 @@
+{
+ "id": 493,
+ "module": "Ingénierie de données",
+ "etape": 10,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c seuil\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] >= 5]\nprint(df['retard'].mean())\nEOF\ngit commit -am \"Seuil de 5 minutes\"\ngit switch main\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] > 0]\nprint(df['retard'].mean())\nEOF\ngit commit -am \"Garde seulement les retards positifs\""
+ },
+ "numero": 3,
+ "titre": "Que faire en cas de conflit ?",
+ "sujet": "conflit de fusion, marques <<<<<<<",
+ "intro": "Sur main, quelqu'un a changé le filtre en « retard > 0 » ; sur la branche seuil, toi en « retard >= 5 ». Même ligne, deux versions : Git ne peut pas choisir à ta place. C'est un conflit. Il marque les deux versions dans le fichier ; tu gardes la bonne, tu enlèves les marques, puis git add et git commit terminent la fusion.",
+ "deja": "git merge et les branches. Les branches main et seuil ont changé la même ligne de analyse.py.",
+ "nouveau": "Lire un conflit, le résoudre, et terminer la fusion. git merge --abort pour tout annuler.",
+ "code": "git merge seuil\ngit status\ncat analyse.py\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] >= 5]\nprint(df['retard'].mean())\nEOF\ngit add analyse.py\ngit commit -m \"Fusionne le seuil de 5 minutes\"\ngit log --oneline --graph -n 4",
+ "explications": {
+  "1": {
+   "fr": "La fusion s'arrête : CONFLICT dans analyse.py. Git a combiné tout ce qu'il pouvait, sauf cette ligne.",
+   "morceaux": [
+    [
+     "CONFLICT",
+     "deux branches ont changé la même ligne"
+    ]
+   ],
+   "sans": "il n'y aurait rien à résoudre."
+  },
+  "2": {
+   "fr": "analyse.py est « both modified » : en conflit. La fusion attend ta décision.",
+   "morceaux": [
+    [
+     "Unmerged paths",
+     "les fichiers en conflit"
+    ],
+    [
+     "both modified",
+     "changé des deux côtés"
+    ]
+   ],
+   "sans": "tu ne sais pas quel fichier régler."
+  },
+  "3": {
+   "fr": "Le fichier contient les deux versions, entre des marques : celle de main (HEAD) au-dessus de =======, celle de seuil en dessous.",
+   "morceaux": [
+    [
+     "<<<<<<< HEAD",
+     "début de ta version actuelle (main)"
+    ],
+    [
+     "=======",
+     "la séparation"
+    ],
+    [
+     ">>>>>>> seuil",
+     "fin de la version de la branche"
+    ]
+   ],
+   "sans": "tu ne vois pas les deux versions."
+  },
+  "4": {
+   "fr": "Tu réécris le fichier tel qu'il doit être : ici, on garde le seuil de 5 minutes, et les marques disparaissent. Dans un éditeur, tu supprimerais simplement les lignes en trop.",
+   "morceaux": [
+    [
+     "cat > fichier <<'EOF'",
+     "écrit tout le fichier, jusqu'à la ligne EOF"
+    ]
+   ],
+   "sans": "le fichier garderait les marques, et le script ne tournerait plus."
+  },
+  "10": {
+   "fr": "git add dit à Git : « ce conflit est réglé ».",
+   "morceaux": [
+    [
+     "git add",
+     "marque le fichier comme résolu"
+    ]
+   ],
+   "sans": "Git considérerait que le conflit est toujours là."
+  },
+  "11": {
+   "fr": "Le commit termine la fusion. Il a deux parents.",
+   "morceaux": [],
+   "sans": "la fusion resterait en cours."
+  },
+  "12": {
+   "fr": "Le dessin : les deux lignes se rejoignent au commit de fusion.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le résultat."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Git affiche CONFLICT (content): Merge conflict in analyse.py.",
+   "ligne": "git merge seuil",
+   "question": "Que devient le reste de la fusion ?",
+   "choix": [
+    [
+     "Tout est annulé",
+     "Non : Git a déjà combiné tout ce qui ne posait pas de problème."
+    ],
+    [
+     "Tout est fusionné, sauf les lignes en conflit, que Git te laisse choisir",
+     "Oui : la fusion est en pause, en attente de ta décision."
+    ],
+    [
+     "Git choisit la version la plus récente",
+     "Non : Git ne choisit jamais à ta place."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le fichier contient <<<<<<< HEAD, =======, >>>>>>> seuil.",
+   "ligne": "cat analyse.py",
+   "question": "Que faut-il faire de ces marques ?",
+   "choix": [
+    [
+     "Les laisser : Git les enlèvera",
+     "Non : elles resteraient dans le fichier, et le script planterait."
+    ],
+    [
+     "Les enlever, en gardant la version voulue (ou un mélange des deux)",
+     "Oui : tu décides du résultat, puis tu supprimes les trois marques."
+    ],
+    [
+     "Supprimer tout le fichier",
+     "Non : seules les marques et la version écartée disparaissent."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le conflit te paraît trop compliqué, tu veux revenir à avant la fusion.",
+   "ligne": "git merge --abort",
+   "question": "Est-ce possible ?",
+   "choix": [
+    [
+     "Oui : git merge --abort remet tout comme avant le git merge",
+     "Oui : rien n'est perdu, tu peux réessayer plus tard."
+    ],
+    [
+     "Non, il faut finir",
+     "Non : --abort existe justement pour ça."
+    ],
+    [
+     "Seulement en supprimant la branche",
+     "Non : la branche n'est pas touchée."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque pour terminer la fusion après avoir réglé le fichier.",
+  "code": "git merge seuil\ngit status\ncat analyse.py\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] >= 5]\nprint(df['retard'].mean())\nEOF\ngit ___ analyse.py\ngit ___ -m \"Fusionne le seuil de 5 minutes\"\ngit log --oneline --graph -n 4",
+  "trous": [
+   {
+    "ok": [
+     "add"
+    ],
+    "indice": "Premier trou : la commande qui marque le fichier comme résolu."
+   },
+   {
+    "ok": [
+     "commit"
+    ],
+    "indice": "Deuxième trou : la commande qui termine la fusion."
+   }
+  ],
+  "bravo": "C'est juste : un conflit n'est pas une erreur, c'est Git qui te demande de choisir."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code refuse de terminer la fusion. Lis l'erreur : il manque une étape entre la réécriture du fichier et le commit.",
+   "code": "git merge seuil\ngit status\ncat analyse.py\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] >= 5]\nprint(df['retard'].mean())\nEOF\ngit commit -m \"Fusionne le seuil de 5 minutes\"\ngit log --oneline --graph -n 4",
+   "exercice": {
+    "git": true,
+    "solution": "git merge seuil\ngit status\ncat analyse.py\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] >= 5]\nprint(df['retard'].mean())\nEOF\ngit add analyse.py\ngit commit -m \"Fusionne le seuil de 5 minutes\"\ngit log --oneline --graph -n 4",
+    "bravo": "Réparé : après avoir réglé le fichier, git add dit à Git que le conflit est résolu. Sans lui, Git refuse de terminer la fusion."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Même conflit, mais cette fois on garde la version de main : df = df[df['retard'] > 0]. Lance la fusion, réécris analyse.py sans marques avec cette version, puis termine la fusion avec le message « Garde les retards positifs ».",
+  "indices": [
+   "git merge seuil",
+   "cat > analyse.py <<'EOF' … EOF, avec les quatre lignes du script et > 0 sur la troisième.",
+   "git add analyse.py, puis git commit -m \"Garde les retards positifs\""
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git merge seuil\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] > 0]\nprint(df['retard'].mean())\nEOF\ngit add analyse.py\ngit commit -m \"Garde les retards positifs\"",
+   "bravo": "C'est juste : le conflit est réglé, et la fusion garde le choix de main."
+  }
+ }
+}

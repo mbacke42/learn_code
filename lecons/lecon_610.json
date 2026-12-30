@@ -1,0 +1,299 @@
+{
+ "id": 610,
+ "module": "Ingénierie d'IA",
+ "etape": 5,
+ "numero": 1,
+ "titre": "Comment un modèle utilise-t-il un outil ?",
+ "intro": "Le modèle ne sait pas où en est la livraison 104 : l'information est dans ta base. On lui décrit un outil : son nom, ce qu'il fait, ses paramètres. Quand il en a besoin, il ne l'exécute pas : il répond « appelle tel outil avec tels arguments ». C'est ton code qui exécute la fonction, puis qui renvoie le résultat au modèle. Tu vas écrire toi-même la description, l'aiguillage vers la bonne fonction, et les vérifications.",
+ "deja": "Les fonctions, les dictionnaires, et l'argument **dictionnaire.",
+ "nouveau": "Le schéma d'un outil, l'appel demandé par le modèle, l'exécution par ton code, et le retour du résultat.",
+ "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nmessages = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nreponse = llm.repondre(messages=messages, outils=[schema])\nappel = reponse.outil\nresultat = OUTILS[appel[\"nom\"]](**appel[\"arguments\"])\nmessages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": appel})\nmessages.append({\"role\": \"outil\", \"content\": str(resultat)})\nfinale = llm.repondre(messages=messages, outils=[schema]).texte\nprint(appel)\nprint(resultat)\nprint(finale)",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA.",
+   "morceaux": [],
+   "sans": "ia.LLM n'existe pas."
+  },
+  "2": {
+   "fr": "L'outil : une fonction Python ordinaire.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à appeler."
+  },
+  "3": {
+   "fr": "Une fausse base : trois livraisons et leur statut.",
+   "morceaux": [],
+   "sans": "la fonction ne saurait rien."
+  },
+  "4": {
+   "fr": "Renvoie un dictionnaire, ou « inconnue » si le numéro n'existe pas.",
+   "morceaux": [
+    [
+     "statuts.get(numero, \"inconnue\")",
+     "la valeur, ou « inconnue » si la clé manque"
+    ]
+   ],
+   "sans": "la fonction ne renverrait rien."
+  },
+  "5": {
+   "fr": "La description de l'outil pour le modèle : un nom, une phrase qui dit à quoi il sert, et ses paramètres avec leur type. Le modèle choisit ses outils en lisant ces descriptions : elles comptent autant qu'un prompt.",
+   "morceaux": [
+    [
+     "\"description\"",
+     "quand l'utiliser"
+    ],
+    [
+     "\"parametres\"",
+     "ce qu'il faut lui donner"
+    ]
+   ],
+   "sans": "le modèle ne saurait pas que l'outil existe."
+  },
+  "6": {
+   "fr": "L'aiguillage : le nom que donne le modèle → ta vraie fonction. Le modèle ne peut appeler que ce que ce dictionnaire contient.",
+   "morceaux": [],
+   "sans": "tu ne pourrais pas passer du nom à la fonction."
+  },
+  "7": {
+   "fr": "Le modèle.",
+   "morceaux": [],
+   "sans": "il n'y a personne à qui parler."
+  },
+  "8": {
+   "fr": "La conversation : une liste de messages, ici la question.",
+   "morceaux": [
+    [
+     "\"role\": \"user\"",
+     "un message de l'utilisateur"
+    ]
+   ],
+   "sans": "il n'y aurait pas de question."
+  },
+  "9": {
+   "fr": "On envoie la question et la liste des outils disponibles.",
+   "morceaux": [
+    [
+     "outils=[schema]",
+     "les outils que le modèle peut demander"
+    ]
+   ],
+   "sans": "le modèle répondrait sans pouvoir consulter la base."
+  },
+  "10": {
+   "fr": "Sa réponse n'est pas un texte, c'est une demande : {nom: statut_livraison, arguments: {numero: 104}}.",
+   "morceaux": [
+    [
+     "reponse.outil",
+     "l'outil demandé, ou None"
+    ]
+   ],
+   "sans": "tu ne saurais pas ce qu'il demande."
+  },
+  "11": {
+   "fr": "Ton code exécute la fonction choisie, avec les arguments du modèle.",
+   "morceaux": [
+    [
+     "OUTILS[appel[\"nom\"]]",
+     "la fonction qui correspond au nom"
+    ],
+    [
+     "**appel[\"arguments\"]",
+     "transforme {numero: 104} en numero=104"
+    ]
+   ],
+   "sans": "l'outil ne serait jamais exécuté : le modèle, lui, ne peut pas le faire."
+  },
+  "12": {
+   "fr": "On ajoute à la conversation la demande du modèle…",
+   "morceaux": [
+    [
+     "\"role\": \"assistant\"",
+     "ce qu'a dit le modèle"
+    ]
+   ],
+   "sans": "le modèle oublierait ce qu'il a demandé."
+  },
+  "13": {
+   "fr": "…puis le résultat de l'outil.",
+   "morceaux": [
+    [
+     "\"role\": \"outil\"",
+     "le résultat de l'outil, en texte"
+    ]
+   ],
+   "sans": "le modèle ne connaîtrait pas le résultat."
+  },
+  "14": {
+   "fr": "Deuxième appel : le modèle lit le résultat et rédige sa réponse.",
+   "morceaux": [],
+   "sans": "l'utilisateur n'aurait pas de réponse en français."
+  },
+  "15": {
+   "fr": "La demande du modèle.",
+   "morceaux": [],
+   "sans": "tu ne la vois pas."
+  },
+  "16": {
+   "fr": "Ce qu'a renvoyé ta fonction.",
+   "morceaux": [],
+   "sans": "tu ne le vois pas."
+  },
+  "17": {
+   "fr": "La réponse finale, écrite à partir du résultat.",
+   "morceaux": [],
+   "sans": "tu ne vois pas la réponse."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le modèle a besoin du statut de la livraison 104.",
+   "ligne": "reponse = llm.repondre(…, outils=[schema])",
+   "question": "Qui exécute statut_livraison ?",
+   "choix": [
+    [
+     "Le modèle, sur ses serveurs",
+     "Non : il n'a pas accès à ton code ni à ta base."
+    ],
+    [
+     "Ton code, ligne 11, avec les arguments que le modèle propose",
+     "Oui : le modèle demande, ton code décide et exécute. C'est là que tu peux tout vérifier."
+    ],
+    [
+     "Personne : le modèle devine le statut",
+     "Non : c'est justement pour ne pas deviner qu'on lui donne un outil."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La description dit « Donne le statut d'une livraison à partir de son numéro ».",
+   "ligne": "schema = {…}",
+   "question": "À quoi sert-elle ?",
+   "choix": [
+    [
+     "Au modèle, pour choisir le bon outil et savoir quoi lui donner",
+     "Oui : une description vague, et le modèle choisit mal ou invente des arguments."
+    ],
+    [
+     "À Python, pour exécuter la fonction",
+     "Non : Python n'en a pas besoin."
+    ],
+    [
+     "À rien, c'est un commentaire",
+     "Non : c'est ce que le modèle lit."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Le modèle demande {\"nom\": \"supprimer_tout\"}, un outil qui n'existe pas.",
+   "ligne": "OUTILS[appel[\"nom\"]]",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "La fonction est créée",
+     "Non."
+    ],
+    [
+     "Une KeyError : seuls les outils du dictionnaire peuvent être appelés",
+     "Oui : c'est une protection. L'exercice « Écrire » la rend plus polie, avec un message d'erreur pour le modèle."
+    ],
+    [
+     "Le modèle exécute l'outil lui-même",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : l'aiguillage vers la fonction, puis le déballage des arguments.",
+  "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nmessages = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nreponse = llm.repondre(messages=messages, outils=[schema])\nappel = reponse.outil\nresultat = ___[appel[\"nom\"]](___appel[\"arguments\"])\nmessages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": appel})\nmessages.append({\"role\": \"outil\", \"content\": str(resultat)})\nfinale = llm.repondre(messages=messages, outils=[schema]).texte\nprint(appel)\nprint(resultat)\nprint(finale)",
+  "trous": [
+   {
+    "ok": [
+     "OUTILS"
+    ],
+    "indice": "Premier trou : le dictionnaire nom → fonction."
+   },
+   {
+    "ok": [
+     "**"
+    ],
+    "indice": "Deuxième trou : ce qui transforme un dictionnaire en arguments nommés."
+   }
+  ],
+  "bravo": "C'est juste : c'est le « function calling » de toutes les API de LLM."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code plante au moment d'exécuter l'outil. Lis l'erreur : la fonction reçoit un dictionnaire au lieu d'un numéro.",
+   "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nmessages = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nreponse = llm.repondre(messages=messages, outils=[schema])\nappel = reponse.outil\nresultat = OUTILS[appel[\"nom\"]](appel[\"arguments\"])\nmessages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": appel})\nmessages.append({\"role\": \"outil\", \"content\": str(resultat)})\nfinale = llm.repondre(messages=messages, outils=[schema]).texte\nprint(appel)\nprint(resultat)\nprint(finale)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultat": {
+      "numero": 104,
+      "statut": "en route"
+     }
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans **, la fonction reçoit tout le dictionnaire comme numéro. ** le déballe en numero=104.",
+    "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nmessages = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nreponse = llm.repondre(messages=messages, outils=[schema])\nappel = reponse.outil\nresultat = OUTILS[appel[\"nom\"]](**appel[\"arguments\"])\nmessages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": appel})\nmessages.append({\"role\": \"outil\", \"content\": str(resultat)})\nfinale = llm.repondre(messages=messages, outils=[schema]).texte\nprint(appel)\nprint(resultat)\nprint(finale)"
+   }
+  },
+  {
+   "consigne": "Ce code ne plante pas, mais la réponse finale ne parle pas du statut. Il manque une étape dans la conversation.",
+   "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nmessages = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nreponse = llm.repondre(messages=messages, outils=[schema])\nappel = reponse.outil\nresultat = OUTILS[appel[\"nom\"]](**appel[\"arguments\"])\nmessages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": appel})\nfinale = llm.repondre(messages=messages, outils=[schema]).texte\nprint(appel)\nprint(resultat)\nprint(finale)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "finale": "D'après l'outil : numero = 104, statut = en route."
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans le message « outil », le modèle ne connaît pas le résultat et ne peut pas répondre.",
+    "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nmessages = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nreponse = llm.repondre(messages=messages, outils=[schema])\nappel = reponse.outil\nresultat = OUTILS[appel[\"nom\"]](**appel[\"arguments\"])\nmessages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": appel})\nmessages.append({\"role\": \"outil\", \"content\": str(resultat)})\nfinale = llm.repondre(messages=messages, outils=[schema]).texte\nprint(appel)\nprint(resultat)\nprint(finale)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris executer_appel(appel) qui exécute un appel demandé par le modèle, sans jamais planter : si l'outil n'est pas dans OUTILS, elle renvoie {\"erreur\": \"outil inconnu : <nom>\"} ; si les arguments ne conviennent pas à la fonction (TypeError), {\"erreur\": \"arguments invalides\"} ; sinon le résultat de la fonction. Recopie d'abord statut_livraison, schema et OUTILS.",
+  "indices": [
+   "if appel[\"nom\"] not in OUTILS: …",
+   "try: return OUTILS[…](**appel[\"arguments\"]) except TypeError: …"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : un modèle qui se trompe d'outil ou d'argument reçoit un message clair au lieu de faire planter ton programme.",
+   "appels": [
+    {
+     "appel": "executer_appel({\"nom\": \"statut_livraison\", \"arguments\": {\"numero\": 104}})",
+     "attendu": {
+      "numero": 104,
+      "statut": "en route"
+     }
+    },
+    {
+     "appel": "executer_appel({\"nom\": \"supprimer_tout\", \"arguments\": {}})",
+     "attendu": {
+      "erreur": "outil inconnu : supprimer_tout"
+     }
+    },
+    {
+     "appel": "executer_appel({\"nom\": \"statut_livraison\", \"arguments\": {\"num\": 104}})",
+     "attendu": {
+      "erreur": "arguments invalides"
+     }
+    }
+   ],
+   "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\ndef executer_appel(appel):\n    if appel[\"nom\"] not in OUTILS:\n        return {\"erreur\": \"outil inconnu : \" + appel[\"nom\"]}\n    try:\n        return OUTILS[appel[\"nom\"]](**appel[\"arguments\"])\n    except TypeError:\n        return {\"erreur\": \"arguments invalides\"}\nprint(executer_appel({\"nom\": \"statut_livraison\", \"arguments\": {\"numero\": 104}}))"
+  }
+ }
+}

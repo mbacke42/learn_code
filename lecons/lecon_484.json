@@ -1,0 +1,218 @@
+{
+ "id": 484,
+ "module": "Ingénierie de données",
+ "etape": 9,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Premier état du projet\""
+ },
+ "numero": 4,
+ "titre": "Comment dire à Git d'ignorer des fichiers ?",
+ "sujet": ".gitignore",
+ "intro": "Un projet data contient des fichiers qui n'ont rien à faire dans Git : les données (lourdes, parfois personnelles), le cache de Python, et surtout les secrets, comme une clé d'API. Le fichier .gitignore liste ce que Git doit ignorer : ces fichiers n'apparaissent plus dans git status, et git add . ne les prend plus.",
+ "deja": "git status, git add et git commit.",
+ "nouveau": "Le fichier .gitignore, ses motifs (*.csv, dossier/), et pourquoi on n'enregistre jamais un secret.",
+ "code": "echo \"id,retard\" > donnees.csv\nmkdir __pycache__\necho \"cache\" > __pycache__/analyse.pyc\necho \"CLE_API=abc123\" > .env\ngit status\necho \".env\" > .gitignore\necho \"__pycache__/\" >> .gitignore\necho \"*.csv\" >> .gitignore\ngit status\ngit add .gitignore\ngit commit -m \"Ignore les données, le cache et les secrets\"",
+ "explications": {
+  "1": {
+   "fr": "Un fichier de données.",
+   "morceaux": [],
+   "sans": "il n'y aurait pas de données à ignorer."
+  },
+  "2": {
+   "fr": "Le dossier de cache que Python crée tout seul.",
+   "morceaux": [],
+   "sans": "il n'y aurait pas de cache à ignorer."
+  },
+  "3": {
+   "fr": "Un fichier de cache, à l'intérieur.",
+   "morceaux": [],
+   "sans": "le dossier resterait vide, et Git ignore les dossiers vides."
+  },
+  "4": {
+   "fr": "Un fichier de secrets : une clé d'API. Il ne doit jamais partir sur Git.",
+   "morceaux": [
+    [
+     ".env",
+     "le fichier habituel des variables secrètes"
+    ]
+   ],
+   "sans": "il n'y aurait pas de secret à protéger."
+  },
+  "5": {
+   "fr": "Trois éléments non suivis, que Git propose d'ajouter. Un git add . les prendrait tous, y compris la clé.",
+   "morceaux": [],
+   "sans": "tu ne verrais pas le danger."
+  },
+  "6": {
+   "fr": "Crée .gitignore avec une première règle : ignorer .env.",
+   "morceaux": [
+    [
+     ".gitignore",
+     "la liste de ce que Git doit ignorer, une règle par ligne"
+    ]
+   ],
+   "sans": "le fichier de secrets resterait visible."
+  },
+  "7": {
+   "fr": "Ignore tout le dossier de cache.",
+   "morceaux": [
+    [
+     "__pycache__/",
+     "le / final désigne un dossier"
+    ]
+   ],
+   "sans": "le cache resterait visible."
+  },
+  "8": {
+   "fr": "Ignore tous les fichiers .csv.",
+   "morceaux": [
+    [
+     "*.csv",
+     "* veut dire « n'importe quel nom »"
+    ]
+   ],
+   "sans": "les données resteraient visibles."
+  },
+  "9": {
+   "fr": "Seul .gitignore reste visible : les données, le cache et la clé ont disparu de la liste.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas que les règles marchent."
+  },
+  "10": {
+   "fr": "On enregistre .gitignore lui-même : toute l'équipe aura les mêmes règles.",
+   "morceaux": [],
+   "sans": "les collègues n'auraient pas les règles."
+  },
+  "11": {
+   "fr": "Le commit qui enregistre les règles.",
+   "morceaux": [],
+   "sans": "les règles ne seraient pas partagées."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le dossier contient .env, avec une clé d'API.",
+   "ligne": "echo \".env\" > .gitignore",
+   "question": "Pourquoi l'ignorer ?",
+   "choix": [
+    [
+     "Parce qu'un dépôt partagé, ou publié sur GitHub, donnerait la clé à tout le monde",
+     "Oui : des robots fouillent GitHub à la recherche de clés. Une clé publiée doit être considérée comme volée et changée."
+    ],
+    [
+     "Parce qu'il est trop gros",
+     "Non : c'est une question de sécurité, pas de taille."
+    ],
+    [
+     "Pour aller plus vite",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "La règle *.csv est dans .gitignore.",
+   "ligne": "echo \"*.csv\" >> .gitignore",
+   "question": "Quels fichiers sont ignorés ?",
+   "choix": [
+    [
+     "Seulement un fichier appelé *.csv",
+     "Non : * remplace n'importe quel nom."
+    ],
+    [
+     "Tous les fichiers qui finissent par .csv, dans tous les dossiers",
+     "Oui : donnees.csv, sortie/resultats.csv… Pour un dossier seulement, on écrit par exemple donnees/*.csv."
+    ],
+    [
+     "Tous les fichiers",
+     "Non : seulement ceux qui finissent par .csv."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "donnees.csv a déjà été enregistré dans un commit, avant d'écrire la règle *.csv.",
+   "ligne": ".gitignore",
+   "question": "Git l'ignore-t-il maintenant ?",
+   "choix": [
+    [
+     "Oui, tout de suite",
+     "Non : .gitignore ne concerne que les fichiers non suivis."
+    ],
+    [
+     "Non : un fichier déjà suivi le reste ; il faut d'abord git rm --cached donnees.csv",
+     "Oui : --cached arrête le suivi sans supprimer le fichier de ton dossier."
+    ],
+    [
+     "Git le supprime",
+     "Non : Git ne supprime jamais un fichier à cause de .gitignore."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : la première règle, puis l'ajout de .gitignore.",
+  "code": "echo \"id,retard\" > donnees.csv\nmkdir __pycache__\necho \"cache\" > __pycache__/analyse.pyc\necho \"CLE_API=abc123\" > .env\ngit status\necho \"___\" > .gitignore\necho \"__pycache__/\" >> .gitignore\necho \"*.csv\" >> .gitignore\ngit status\ngit ___ .gitignore\ngit commit -m \"Ignore les données, le cache et les secrets\"",
+  "trous": [
+   {
+    "ok": [
+     ".env"
+    ],
+    "indice": "Premier trou : le fichier de secrets."
+   },
+   {
+    "ok": [
+     "add"
+    ],
+    "indice": "Deuxième trou : on prépare .gitignore pour le commit."
+   }
+  ],
+  "bravo": "C'est juste : ce .gitignore va dans presque tous les projets data."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais les données, le cache et la clé restent visibles. Regarde le nom du fichier de règles.",
+   "code": "echo \"id,retard\" > donnees.csv\nmkdir __pycache__\necho \"cache\" > __pycache__/analyse.pyc\necho \"CLE_API=abc123\" > .env\ngit status\necho \".env\" > gitignore\necho \"__pycache__/\" >> gitignore\necho \"*.csv\" >> gitignore\ngit status\ngit add gitignore\ngit commit -m \"Ignore les données, le cache et les secrets\"",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"id,retard\" > donnees.csv\nmkdir __pycache__\necho \"cache\" > __pycache__/analyse.pyc\necho \"CLE_API=abc123\" > .env\ngit status\necho \".env\" > .gitignore\necho \"__pycache__/\" >> .gitignore\necho \"*.csv\" >> .gitignore\ngit status\ngit add .gitignore\ngit commit -m \"Ignore les données, le cache et les secrets\"",
+    "bravo": "Réparé : le fichier doit s'appeler exactement .gitignore, avec le point au début. Sans lui, Git ne le lit pas."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Le projet produit un journal rapport.log et un dossier sortie/ plein de graphiques. Écris un .gitignore qui ignore tous les fichiers .log et le dossier sortie, puis enregistre-le avec le message « Ignore les journaux et les sorties ».",
+  "indices": [
+   "Deux règles : *.log et sortie/",
+   "echo \"*.log\" > .gitignore, puis echo \"sortie/\" >> .gitignore",
+   "git add .gitignore, puis git commit -m \"…\""
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "echo \"*.log\" > .gitignore\necho \"sortie/\" >> .gitignore\ngit add .gitignore\ngit commit -m \"Ignore les journaux et les sorties\"",
+   "bravo": "C'est juste : les journaux et les sorties ne viendront plus encombrer le dépôt.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Premier état du projet\"\necho \"démarrage\" > rapport.log\nmkdir sortie\necho \"image\" > sortie/graphique.png",
+   "requis": [
+    [
+     "\\*\\.log",
+     "Ignore tous les journaux avec la règle *.log."
+    ],
+    [
+     "sortie/?",
+     "Ignore le dossier sortie."
+    ]
+   ],
+   "contenu_libre": [
+    ".gitignore"
+   ],
+   "photos_libres": true,
+   "messages": [
+    null,
+    "journaux"
+   ]
+  }
+ }
+}

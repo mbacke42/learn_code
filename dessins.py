@@ -21,6 +21,7 @@ class Journal:
         self.groupes = False     # vrai si le code cherche des groupes, sans réponse connue
         self.moyens = None       # centres de K-means, pour les comparer à ceux de K-medoids
         self.vus = []            # les lignes sur lesquelles on a demandé des prédictions
+        self.predit_avant = None # ligne d'une prédiction faite avant un nouveau fit : elle vient d'un ancien modèle
         self.scenes = []
         self.derniere = None
         self.keras = None        # le dernier entraînement Keras : le modèle et son historique
@@ -224,14 +225,25 @@ def _note_split(j, a, k, r):
         j.fit = j.predict = j.erreur = None
 
 
+def _ligne_eleve():
+    """La ligne du code de l'élève en cours d'exécution."""
+    f = sys._getframe()
+    while f is not None and f.f_code.co_filename != "<lecon>":
+        f = f.f_back
+    return f.f_lineno if f is not None else None
+
+
 def _note_fit(j, a, k, r):
+    if j.predict is not None:     # on réentraîne après avoir prédit : ces prédictions viennent de l'ancien modèle
+        j.predit_avant = {"predict": j.predict.get("ligne"), "fit": _ligne_eleve()}
     j.fit = {"modele": a[0], "X": _arg(a, k, 1, "X"), "y": _arg(a, k, 2, "y")}
     j.predict = j.erreur = None
 
 
 def _note_predict(j, a, k, r):
-    j.predict = {"X": _arg(a, k, 1, "X"), "r": r}
+    j.predict = {"X": _arg(a, k, 1, "X"), "r": r, "ligne": _ligne_eleve()}
     j.vus.append(index(j.predict["X"]))
+    j.predit_avant = None
 
 
 def _note_proba(j, a, k, r):
@@ -249,7 +261,7 @@ def _note_mesure(nom):
         if j.predict is not None and nom not in ("mean_absolute_error", "mean_squared_error", "r2_score"):
             p = _arg(a, k, 1, "y_pred")
             if len(p) == len(j.predict["X"]):
-                j.predict = {"X": j.predict["X"], "r": p}      # les vraies réponses du modèle, seuil compris
+                j.predict = {**j.predict, "r": p}      # les vraies réponses du modèle, seuil compris
         if getattr(r, "ndim", 0) == 0:
             j.erreur = {"nom": nom, "v": float(r)}
     return noter

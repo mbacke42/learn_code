@@ -1,0 +1,244 @@
+{
+ "module": "Ingénierie de données",
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 451,
+ "etape": 6,
+ "numero": 1,
+ "titre": "Comment lancer plusieurs conteneurs d'un coup ?",
+ "sujet": "compose.yaml, docker compose up",
+ "docker": {
+  "mode": "compose",
+  "lancer": [
+   "docker compose up -d",
+   "docker compose ps",
+   "curl http://localhost:3000"
+  ]
+ },
+ "intro": "Un vrai projet de data, c'est souvent plusieurs programmes : une base de données, un outil de tableaux de bord, une API, un traitement. Plutôt que d'enchaîner les docker run avec toutes leurs options, on les décrit une fois dans compose.yaml, et une seule commande lance tout. Ici, l'appli lance pour toi docker compose up -d, puis docker compose ps et un curl.",
+ "deja": "docker run avec -p, -e et -v (étape 4).",
+ "nouveau": "Écrire un compose.yaml : un bloc par service, avec image, environment, ports, volumes et depends_on, et les volumes déclarés tout en bas.",
+ "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:",
+ "explications": {
+  "16": {
+   "fr": "Le volume déclaré tout en bas est créé en premier. Son vrai nom est préfixé par celui du projet : projet_donnees.",
+   "morceaux": [
+    [
+     "volumes:",
+     "en bas, sans espace devant : les volumes nommés du projet"
+    ],
+    [
+     "donnees:",
+     "déclaré ici, utilisé plus haut"
+    ]
+   ],
+   "sans": "Compose refuse : le service base utilise un volume non déclaré."
+  },
+  "2": {
+   "fr": "Le service base : PostgreSQL, avec son mot de passe, une base livraisons et son volume. C'est l'équivalent d'un docker run -d -e … -v … postgres:16.",
+   "morceaux": [
+    [
+     "base:",
+     "le nom du service, décalé de deux espaces"
+    ],
+    [
+     "environment:",
+     "les -e"
+    ],
+    [
+     "volumes:",
+     "les -v, sous forme de liste avec des tirets"
+    ]
+   ],
+   "sans": "il n'y a pas de base."
+  },
+  "9": {
+   "fr": "Le service tableau : Metabase, joignable sur le port 3000 de ton ordinateur, lancé après base.",
+   "morceaux": [
+    [
+     "ports:",
+     "les -p, entre guillemets"
+    ],
+    [
+     "depends_on:",
+     "démarre après ces services"
+    ]
+   ],
+   "sans": "pas de tableau de bord."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le dossier du projet s'appelle projet.",
+   "ligne": "services:\n  base:\n    image: postgres:16",
+   "question": "Comment s'appelle le conteneur du service base ?",
+   "choix": [
+    [
+     "base",
+     "Non : Compose préfixe par le nom du projet."
+    ],
+    [
+     "projet-base-1",
+     "Oui : projet, puis le service, puis un numéro. container_name: permet de choisir."
+    ],
+    [
+     "postgres",
+     "Non : c'est le nom de l'image."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "tableau contient depends_on: [base].",
+   "ligne": "docker compose up -d",
+   "question": "Que garantit depends_on ?",
+   "choix": [
+    [
+     "Que base démarre avant tableau",
+     "Oui : mais seulement démarré, pas forcément prêt à répondre."
+    ],
+    [
+     "Que base est prête à répondre",
+     "Pas tout à fait : pour ça, il faut un healthcheck et condition: service_healthy."
+    ],
+    [
+     "Que tableau s'arrête si base s'arrête",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Tout tourne déjà. On relance sans rien changer.",
+   "ligne": "docker compose up -d",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Tout est recréé",
+     "Non : Compose compare avec ce qui tourne."
+    ],
+    [
+     "Rien : les conteneurs sont déjà là (Running)",
+     "Oui : Compose ne recrée que ce qui a changé."
+    ],
+    [
+     "Une erreur : les noms sont pris",
+     "Non : c'est docker run qui fait ça, pas Compose."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Une ligne de compose.yaml est décalée avec une tabulation.",
+   "ligne": "services:\n\tbase:",
+   "question": "Que fait Compose ?",
+   "choix": [
+    [
+     "Il corrige tout seul",
+     "Non."
+    ],
+    [
+     "Il refuse le fichier",
+     "Oui : YAML n'accepte que des espaces, et l'indentation a un sens."
+    ],
+    [
+     "Il ignore la ligne",
+     "Non : il refuse tout le fichier."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le projet : une base, et un tableau de bord sur le port 3000 lancé après elle.",
+  "code": "services:\n  base:\n    ___: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n  tableau:\n    image: metabase/metabase\n    ___:\n      - \"3000:3000\"\n    ___:\n      - base",
+  "trous": [
+   {
+    "ok": [
+     "image"
+    ],
+    "indice": "Premier trou : l'image à lancer."
+   },
+   {
+    "ok": [
+     "ports"
+    ],
+    "indice": "Deuxième trou : les ports publiés."
+   },
+   {
+    "ok": [
+     "depends_on"
+    ],
+    "indice": "Troisième trou : démarrer après un autre service."
+   }
+  ],
+  "bravo": "C'est juste : deux services, une commande."
+ },
+ "reparer": [
+  {
+   "consigne": "Compose refuse ce fichier. Lis l'erreur : un volume utilisé doit être déclaré.",
+   "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base",
+   "exercice": {
+    "docker": true,
+    "solution": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:\n",
+    "bravo": "Réparé : les volumes nommés se déclarent tout en bas.",
+    "mode": "compose",
+    "lancer": [
+     "docker compose up -d"
+    ],
+    "volumes_attendus": true,
+    "valeurs": false
+   }
+  },
+  {
+   "consigne": "Metabase écoute sur le port 3000 dans son conteneur, mais curl ne reçoit rien sur le port 3000 de ton ordinateur.",
+   "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:8080\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:",
+   "exercice": {
+    "docker": true,
+    "solution": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:\n",
+    "bravo": "Réparé : comme pour -p, l'ordre est ordinateur:conteneur.",
+    "mode": "compose",
+    "lancer": [
+     "docker compose up -d",
+     "curl http://localhost:3000"
+    ],
+    "curl": true,
+    "valeurs": false
+   }
+  },
+  {
+   "consigne": "Compose refuse ce fichier : l'indentation du service tableau est fausse.",
+   "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n  image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:",
+   "exercice": {
+    "docker": true,
+    "solution": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:\n",
+    "bravo": "Réparé : en YAML, l'indentation dit ce qui appartient à quoi.",
+    "mode": "compose",
+    "lancer": [
+     "docker compose up -d"
+    ],
+    "valeurs": false
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris un compose.yaml avec deux services :\ndb : postgres:16, mot de passe secret (POSTGRES_PASSWORD), ses données dans un volume nommé pgdata ;\nnotebook : jupyter/scipy-notebook, joignable sur le port 8888, lancé après db.\nN'oublie pas de déclarer le volume.",
+  "indices": [
+   "services:, puis db: et notebook: décalés de deux espaces",
+   "volumes:\n      - pgdata:/var/lib/postgresql/data",
+   "tout en bas : volumes:\n  pgdata:"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n  notebook:\n    image: jupyter/scipy-notebook\n    ports:\n      - \"8888:8888\"\n    depends_on:\n      - db\n\nvolumes:\n  pgdata:\n",
+   "bravo": "C'est juste : un poste de data complet en une commande.",
+   "mode": "compose",
+   "lancer": [
+    "docker compose up -d",
+    "docker compose ps"
+   ],
+   "volumes_attendus": true,
+   "valeurs": false
+  }
+ }
+}

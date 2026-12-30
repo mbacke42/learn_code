@@ -13,6 +13,8 @@ import webbrowser
 from pathlib import Path
 
 import moteur_sql
+import moteur_docker
+import moteur_git
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
@@ -73,6 +75,9 @@ def lire(chemin):
     return json.loads(chemin.read_text(encoding="utf-8"))
 
 
+BUTS = json.loads((ICI / "lecons" / "buts.json").read_text(encoding="utf-8")) if (ICI / "lecons" / "buts.json").exists() else {}
+
+
 def lire_lecon(n):
     chemin = ICI / "lecons" / f"lecon_{n:02d}.json"
     if not chemin.exists():
@@ -120,8 +125,11 @@ class OuvrierSpark:
     def arreter(self):
         if self.p and self.p.poll() is None:
             try:
-                os.killpg(self.p.pid, signal.SIGKILL)      # emporte aussi le programme Java
-            except (ProcessLookupError, PermissionError, AttributeError):
+                if os.name == "nt":                         # Windows : taskkill /T emporte aussi le programme Java
+                    subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.p.pid)], capture_output=True)
+                else:
+                    os.killpg(self.p.pid, signal.SIGKILL)  # emporte aussi le programme Java
+            except (ProcessLookupError, PermissionError, AttributeError, OSError):
                 self.p.kill()
         self.p = None
 
@@ -156,6 +164,17 @@ def lancer(demande):
         return {"steps": [], "lignes": {}, "trop": False, "sortie": "",
                 "erreur": {"type": "Arrêt", "ligne": None, "fr": t, "msg": ""},
                 "verdict": {"ok": False, "t": t} if demande.get("exercice") else None}
+    ex = demande.get("exercice") or {}
+    if moteur_docker.est_docker(demande["code"]) or moteur_git.est_git(demande["code"]) or ex.get("docker") or ex.get("git") or demande.get("docker") or "git" in demande:
+        temps = SECONDES_ML                # Docker simulé, Git dans un dossier à part : aucun ouvrier à réveiller, même si une commande parle de Spark ou de Keras
+        try:
+            p = subprocess.run([sys.executable, "-I", str(ICI / "moteur.py")], input=json.dumps(demande),
+                               capture_output=True, text=True, encoding="utf-8", timeout=temps, cwd=ICI)
+            return json.loads(p.stdout.strip().split("\n")[-1])
+        except subprocess.TimeoutExpired:
+            return souci(f"Les commandes tournaient encore après {temps} secondes, je les ai arrêtées.")
+        except ValueError:
+            return souci("Le programme s'est arrêté brutalement. Relis tes commandes et relance.")
     temps = SECONDES_ML if any(m in demande["code"] for m in ("sklearn", "pandas", "numpy", "xgboost", "shap", "kmedoids", "umap", "matplotlib")) else SECONDES
     if "keras" in demande["code"] and "pyspark" not in demande["code"]:
         try:
@@ -215,10 +234,20 @@ def parcours():
     return liste
 
 
+@app.get("/api/lexique")
+def lexique():
+    """Les fiches du lexique : définition, utilité, exemple chiffré, notions voisines et leçons où les voir."""
+    f = ICI / "lecons" / "lexique.json"
+    return lire(f) if f.exists() else []
+
+
 @app.get("/api/lecon/{n}")
 def lecon(n: int):
     """La leçon, avec ses exercices et ceux que tu as déjà réussis."""
     l = lire_lecon(n)
+    but = BUTS.get(str(n))
+    if but:
+        l["but"] = but                                 # « Le but » : la phrase, les étapes et le schéma de l'état final
     if l.get("langage") == "sql":
         l["tables"] = moteur_sql.tables()
     return {**l, "exercices": lire_exercices(n), "exos": lire_progression().get(str(n), {}).get("exos", {})}
@@ -229,7 +258,12 @@ def executer(c: Code):
     demande = {"code": c.code}
     if c.lecon is not None:
         try:
-            demande.update(limite(lire_lecon(c.lecon)))
+            l = lire_lecon(c.lecon)
+            demande.update(limite(l))
+            if l.get("docker"):
+                demande["docker"] = l["docker"]       # le dossier du projet et les commandes de lancement des leçons Docker
+            if "git" in l:
+                demande["git"] = l["git"]             # ce qui est déjà en place au début d'une leçon Git
         except Exception:
             pass
     return lancer(demande)
@@ -252,7 +286,7 @@ def corriger(e: Exercice):
         ex = lire_exercices(e.lecon)[e.numero]["exercice"]
     else:
         raise HTTPException(404, "Exercice inconnu.")
-    return lancer({"code": e.code, "exercice": ex, **limite(l)})
+    return lancer({"code": e.code, "exercice": ex, **limite(l), **({"docker": l["docker"]} if l.get("docker") else {}), **({"git": l["git"]} if "git" in l else {})})
 
 
 @app.post("/api/etape")

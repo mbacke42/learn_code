@@ -1,0 +1,38 @@
+[
+ {
+  "titre": "Garder les deux",
+  "consigne": "Les branches main et auteur ont chacune ajouté une ligne Auteur à la fin du README. Fusionne auteur, et règle le conflit en gardant une seule ligne : Auteurs : Awa et Karim. Termine la fusion avec le message « Ajoute les deux auteurs ».",
+  "indice": "Après git merge auteur, réécris README.md avec ses deux lignes : # Retards de livraison, puis Auteurs : Awa et Karim.",
+  "solution": "git merge auteur\ncat > README.md <<'EOF'\n# Retards de livraison\nAuteurs : Awa et Karim\nEOF\ngit add README.md\ngit commit -m \"Ajoute les deux auteurs\"",
+  "pourquoi": "Résoudre un conflit, ce n'est pas toujours choisir un camp : souvent, on combine les deux.",
+  "exercice": {
+   "git": true,
+   "solution": "git merge auteur\ncat > README.md <<'EOF'\n# Retards de livraison\nAuteurs : Awa et Karim\nEOF\ngit add README.md\ngit commit -m \"Ajoute les deux auteurs\"",
+   "bravo": "Juste : les deux contributions sont gardées.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c auteur\necho \"Auteur : Awa\" >> README.md\ngit commit -am \"Ajoute Awa comme autrice\"\ngit switch main\necho \"Auteur : Karim\" >> README.md\ngit commit -am \"Ajoute Karim comme auteur\""
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Revenir en arrière",
+  "consigne": "Lance la fusion de seuil, constate le conflit, puis annule toute la fusion pour revenir à l'état d'avant. Termine par git status.",
+  "indice": "git merge seuil, puis git merge --abort, puis git status",
+  "solution": "git merge seuil\ngit merge --abort\ngit status",
+  "pourquoi": "--abort remet tout comme avant : utile quand le conflit demande d'en parler d'abord avec l'équipe.",
+  "exercice": {
+   "git": true,
+   "solution": "git merge seuil\ngit merge --abort\ngit status",
+   "bravo": "Juste : retour à l'état d'avant la fusion.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"\ngit switch -c seuil\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] >= 5]\nprint(df['retard'].mean())\nEOF\ngit commit -am \"Seuil de 5 minutes\"\ngit switch main\ncat > analyse.py <<'EOF'\nimport pandas as pd\ndf = pd.read_csv('retards.csv')\ndf = df[df['retard'] > 0]\nprint(df['retard'].mean())\nEOF\ngit commit -am \"Garde seulement les retards positifs\"",
+   "sortie": [
+    "nothing to commit"
+   ],
+   "sortie_aide": "Termine par git status."
+  },
+  "code": "git merge seuil\n",
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

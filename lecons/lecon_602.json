@@ -1,0 +1,325 @@
+{
+ "id": 602,
+ "module": "Ingénierie d'IA",
+ "etape": 1,
+ "numero": 2,
+ "titre": "Comment mesurer que deux mots ont le même sens ?",
+ "intro": "Après les tokens, le modèle remplace chaque morceau par un vecteur : l'embedding. Des mots de sens proche ont des vecteurs qui pointent dans la même direction. Tu vas coder la similarité cosinus, qui mesure cet angle, puis classer tous les mots du plus proche au plus lointain. C'est exactement ce que fait la recherche d'un RAG.",
+ "deja": "Les tableaux NumPy, @, les fonctions et les dictionnaires.",
+ "nouveau": "L'embedding, la similarité cosinus, et la recherche des plus proches voisins.",
+ "code": "import ia\nimport numpy as np\ncolis = ia.vecteur(\"colis\")\npaquet = ia.vecteur(\"paquet\")\nfacture = ia.vecteur(\"facture\")\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\nprint(ia.DIMENSIONS)\nprint(colis)\nprint(round(cosinus(colis, paquet), 3), round(cosinus(colis, facture), 3))\nscores = {m: cosinus(colis, ia.vecteur(m)) for m in ia.mots_connus()}\nvoisins = sorted(scores, key=scores.get, reverse=True)\nprint(voisins[:4])",
+ "explications": {
+  "1": {
+   "fr": "Charge la bibliothèque d'IA de l'appli : ici, pour ses vecteurs de démonstration.",
+   "morceaux": [],
+   "sans": "ia.vecteur n'existe pas."
+  },
+  "2": {
+   "fr": "Charge NumPy pour calculer sur les vecteurs.",
+   "morceaux": [],
+   "sans": "np.linalg.norm n'existe pas."
+  },
+  "3": {
+   "fr": "Le vecteur de « colis » : 8 nombres, un par dimension de sens. Dans un vrai modèle, il y en a des centaines, sans nom, appris pendant l'entraînement.",
+   "morceaux": [
+    [
+     "ia.vecteur(…)",
+     "un embedding de démonstration, sur 8 dimensions nommées"
+    ]
+   ],
+   "sans": "tu n'as rien à comparer."
+  },
+  "4": {
+   "fr": "Le vecteur de « paquet », un mot de sens très proche.",
+   "morceaux": [],
+   "sans": "tu n'as pas de mot proche."
+  },
+  "5": {
+   "fr": "Le vecteur de « facture », un mot d'un autre domaine.",
+   "morceaux": [],
+   "sans": "tu n'as pas de mot éloigné."
+  },
+  "6": {
+   "fr": "La similarité cosinus : le produit scalaire, divisé par la longueur des deux vecteurs.",
+   "morceaux": [
+    [
+     "def cosinus(u, v):",
+     "une fonction qui reçoit deux vecteurs"
+    ]
+   ],
+   "sans": "tu ne peux pas mesurer la ressemblance."
+  },
+  "7": {
+   "fr": "Le résultat va de −1 à 1. 1 : même direction, même sens. 0 : aucun rapport.",
+   "morceaux": [
+    [
+     "u @ v",
+     "le produit scalaire : la somme des produits case par case"
+    ],
+    [
+     "np.linalg.norm(u)",
+     "la longueur du vecteur"
+    ]
+   ],
+   "sans": "la fonction ne renvoie rien."
+  },
+  "8": {
+   "fr": "Le nom des 8 dimensions.",
+   "morceaux": [],
+   "sans": "tu ne sais pas ce que veut dire chaque nombre."
+  },
+  "9": {
+   "fr": "Le vecteur de « colis » : fort sur la dimension colis, un peu sur transport et client.",
+   "morceaux": [],
+   "sans": "tu ne vois pas à quoi ressemble un embedding."
+  },
+  "10": {
+   "fr": "0,995 entre colis et paquet, 0,199 entre colis et facture.",
+   "morceaux": [
+    [
+     "round(…, 3)",
+     "arrondit à 3 chiffres"
+    ]
+   ],
+   "sans": "tu ne vois pas le résultat."
+  },
+  "11": {
+   "fr": "La similarité entre « colis » et chacun des 26 mots connus, dans un dictionnaire {mot: score}.",
+   "morceaux": [
+    [
+     "{m: … for m in …}",
+     "construit un dictionnaire en une ligne"
+    ]
+   ],
+   "sans": "tu ne peux pas classer les mots."
+  },
+  "12": {
+   "fr": "Trie les mots du plus proche au plus lointain.",
+   "morceaux": [
+    [
+     "key=scores.get",
+     "trie selon le score de chaque mot"
+    ],
+    [
+     "reverse=True",
+     "du plus grand au plus petit"
+    ]
+   ],
+   "sans": "les mots resteraient dans l'ordre alphabétique."
+  },
+  "13": {
+   "fr": "Les 4 plus proches : colis lui-même, puis paquet, carton… Un moteur de recherche par le sens fait exactement ça, avec des documents à la place des mots.",
+   "morceaux": [
+    [
+     "voisins[:4]",
+     "les 4 premiers"
+    ]
+   ],
+   "sans": "tu ne vois pas le classement."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "« colis » et « paquet » veulent presque dire la même chose.",
+   "ligne": "cosinus(colis, paquet)",
+   "question": "Quelle valeur attends-tu ?",
+   "choix": [
+    [
+     "Proche de 1",
+     "Oui : 0,995. Les deux vecteurs pointent presque dans la même direction."
+    ],
+    [
+     "Proche de 0",
+     "Non : 0 voudrait dire aucun rapport."
+    ],
+    [
+     "Proche de −1",
+     "Non : −1 voudrait dire des sens opposés."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "La formule divise par la longueur des deux vecteurs.",
+   "ligne": "u @ v / (np.linalg.norm(u) * np.linalg.norm(v))",
+   "question": "À quoi sert la division ?",
+   "choix": [
+    [
+     "À ne garder que la direction : un vecteur deux fois plus long ne change pas le résultat",
+     "Oui : on compare des sens, pas des longueurs. Un long document et une courte question restent comparables."
+    ],
+    [
+     "À aller plus vite",
+     "Non : elle ajoute même un calcul."
+    ],
+    [
+     "À rien : u @ v suffit",
+     "Non : sans elle, les vecteurs longs paraîtraient toujours plus proches."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Un client écrit « mon carton est cassé » ; la procédure s'intitule « colis abîmé ».",
+   "ligne": "voisins = sorted(scores, …)",
+   "question": "Pourquoi une recherche par embeddings la trouve-t-elle ?",
+   "choix": [
+    [
+     "Parce qu'elle compare le sens : cassé et abîmé ont des vecteurs proches",
+     "Oui : une recherche par mots-clés raterait, car aucun mot n'est en commun."
+    ],
+    [
+     "Parce qu'elle corrige l'orthographe",
+     "Non : ce n'est pas son rôle."
+    ],
+    [
+     "Parce qu'elle compte les lettres communes",
+     "Non : « cassé » et « abîmé » n'ont presque aucune lettre en commun."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis la formule de la similarité cosinus, puis le tri du plus proche au plus lointain.",
+  "code": "import ia\nimport numpy as np\ncolis = ia.vecteur(\"colis\")\npaquet = ia.vecteur(\"paquet\")\nfacture = ia.vecteur(\"facture\")\ndef cosinus(u, v):\n    return u ___ v / (np.linalg.norm(u) * np.linalg.norm(v))\nprint(ia.DIMENSIONS)\nprint(colis)\nprint(round(cosinus(colis, paquet), 3), round(cosinus(colis, facture), 3))\nscores = {m: cosinus(colis, ia.vecteur(m)) for m in ia.mots_connus()}\nvoisins = sorted(scores, key=scores.get, reverse=___)\nprint(voisins[:4])",
+  "trous": [
+   {
+    "ok": [
+     "@"
+    ],
+    "indice": "Premier trou : l'opérateur du produit scalaire de NumPy."
+   },
+   {
+    "ok": [
+     "True"
+    ],
+    "indice": "Deuxième trou : on veut les plus grands scores en premier."
+   }
+  ],
+  "bravo": "C'est juste : c'est la formule de toutes les recherches par embeddings."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais ses similarités dépassent 1. Il manque une partie de la formule.",
+   "code": "import ia\nimport numpy as np\ncolis = ia.vecteur(\"colis\")\npaquet = ia.vecteur(\"paquet\")\nfacture = ia.vecteur(\"facture\")\ndef cosinus(u, v):\n    return u @ v\nprint(ia.DIMENSIONS)\nprint(colis)\nprint(round(cosinus(colis, paquet), 3), round(cosinus(colis, facture), 3))\nscores = {m: cosinus(colis, ia.vecteur(m)) for m in ia.mots_connus()}\nvoisins = sorted(scores, key=scores.get, reverse=True)\nprint(voisins[:4])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "voisins": [
+      "colis",
+      "paquet",
+      "carton",
+      "livraison",
+      "dépôt",
+      "tournée",
+      "camion",
+      "écrasé",
+      "chauffeur",
+      "client",
+      "abîmé",
+      "surgelé",
+      "cassé",
+      "trajet",
+      "réclamation",
+      "retard",
+      "facture",
+      "remboursement",
+      "frigo",
+      "bouchon",
+      "embouteillage",
+      "inflammable",
+      "explosif",
+      "attente",
+      "prix",
+      "température"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans la division par les longueurs, on mesure aussi la taille des vecteurs, pas seulement leur direction.",
+    "requis": [
+     [
+      "norm",
+      "Divise par la longueur des deux vecteurs, avec np.linalg.norm."
+     ]
+    ],
+    "solution": "import ia\nimport numpy as np\ncolis = ia.vecteur(\"colis\")\npaquet = ia.vecteur(\"paquet\")\nfacture = ia.vecteur(\"facture\")\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\nprint(ia.DIMENSIONS)\nprint(colis)\nprint(round(cosinus(colis, paquet), 3), round(cosinus(colis, facture), 3))\nscores = {m: cosinus(colis, ia.vecteur(m)) for m in ia.mots_connus()}\nvoisins = sorted(scores, key=scores.get, reverse=True)\nprint(voisins[:4])"
+   }
+  },
+  {
+   "consigne": "Ce code ne plante pas, mais il affiche les mots les plus éloignés de « colis ». Regarde le tri.",
+   "code": "import ia\nimport numpy as np\ncolis = ia.vecteur(\"colis\")\npaquet = ia.vecteur(\"paquet\")\nfacture = ia.vecteur(\"facture\")\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\nprint(ia.DIMENSIONS)\nprint(colis)\nprint(round(cosinus(colis, paquet), 3), round(cosinus(colis, facture), 3))\nscores = {m: cosinus(colis, ia.vecteur(m)) for m in ia.mots_connus()}\nvoisins = sorted(scores, key=scores.get, reverse=False)\nprint(voisins[:4])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "voisins": [
+      "colis",
+      "paquet",
+      "carton",
+      "livraison",
+      "dépôt",
+      "tournée",
+      "camion",
+      "écrasé",
+      "chauffeur",
+      "client",
+      "abîmé",
+      "surgelé",
+      "cassé",
+      "trajet",
+      "réclamation",
+      "retard",
+      "facture",
+      "remboursement",
+      "frigo",
+      "bouchon",
+      "embouteillage",
+      "inflammable",
+      "explosif",
+      "attente",
+      "prix",
+      "température"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans reverse=True, sorted range du plus petit au plus grand score.",
+    "solution": "import ia\nimport numpy as np\ncolis = ia.vecteur(\"colis\")\npaquet = ia.vecteur(\"paquet\")\nfacture = ia.vecteur(\"facture\")\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\nprint(ia.DIMENSIONS)\nprint(colis)\nprint(round(cosinus(colis, paquet), 3), round(cosinus(colis, facture), 3))\nscores = {m: cosinus(colis, ia.vecteur(m)) for m in ia.mots_connus()}\nvoisins = sorted(scores, key=scores.get, reverse=True)\nprint(voisins[:4])"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une fonction plus_proche(mot, candidats) qui renvoie, parmi la liste candidats, le mot dont le vecteur est le plus proche de celui de mot (selon la similarité cosinus).",
+  "indices": [
+   "Recopie d'abord la fonction cosinus de la leçon.",
+   "Calcule le score de chaque candidat et garde le meilleur.",
+   "max(candidats, key=lambda c: cosinus(v, ia.vecteur(c)))"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : tu viens d'écrire un petit moteur de recherche par le sens.",
+   "appels": [
+    {
+     "appel": "plus_proche(\"cassé\", [\"camion\", \"abîmé\", \"facture\"])",
+     "attendu": "abîmé"
+    },
+    {
+     "appel": "plus_proche(\"bouchon\", [\"retard\", \"colis\", \"prix\"])",
+     "attendu": "retard"
+    },
+    {
+     "appel": "plus_proche(\"frigo\", [\"explosif\", \"surgelé\", \"client\"])",
+     "attendu": "surgelé"
+    }
+   ],
+   "solution": "import ia\nimport numpy as np\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\ndef plus_proche(mot, candidats):\n    v = ia.vecteur(mot)\n    return max(candidats, key=lambda c: cosinus(v, ia.vecteur(c)))\nprint(plus_proche(\"cassé\", [\"camion\", \"abîmé\", \"facture\"]))"
+  }
+ }
+}

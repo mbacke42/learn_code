@@ -1,0 +1,158 @@
+[
+ {
+  "titre": "Les mots connus",
+  "consigne": "Pour phrase = \"Le chauffeur a livré un colis cassé\", range dans connus la liste des mots de la phrase, en minuscules, qui ont un vecteur. Affiche-la.",
+  "indice": "re.findall(r\"\\w+\", phrase.lower()), puis garde ceux qui sont dans ia.mots_connus().",
+  "code": "import ia\nimport re\nphrase = \"Le chauffeur a livré un colis cassé\"\n",
+  "solution": "import ia\nimport re\nphrase = \"Le chauffeur a livré un colis cassé\"\nconnus = [m for m in re.findall(r\"\\w+\", phrase.lower()) if m in ia.mots_connus()]\nprint(connus)",
+  "pourquoi": "Seuls ces mots comptent dans le vecteur de la phrase : tous les autres sont ignorés.",
+  "exercice": {
+   "entrees": {
+    "phrase": "Le chauffeur a livré un colis cassé"
+   },
+   "attendus": {
+    "connus": [
+     "chauffeur",
+     "colis",
+     "cassé"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {
+      "phrase": "Facture et remboursement du paquet"
+     },
+     "attendus": {
+      "connus": [
+       "facture",
+       "remboursement",
+       "paquet"
+      ]
+     }
+    }
+   ],
+   "affiche": [
+    "connus"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "L'ordre ne compte pas",
+  "consigne": "Avec cosinus et vecteur_phrase (déjà dans le code de départ), calcule sim_ordre entre « le colis est arrivé en retard » et « en retard, le colis est arrivé », puis sim_negation entre « le colis est cassé » et « le colis n'est pas cassé ». Affiche les deux.",
+  "indice": "Deux appels à cosinus, chacun avec deux vecteur_phrase.",
+  "code": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\nsim_ordre = cosinus(vecteur_phrase(\"le colis est arrivé en retard\"), vecteur_phrase(\"en retard, le colis est arrivé\"))\nsim_negation = cosinus(vecteur_phrase(\"le colis est cassé\"), vecteur_phrase(\"le colis n'est pas cassé\"))\nprint(sim_ordre, sim_negation)",
+  "pourquoi": "Les deux valent 1 : la moyenne oublie l'ordre et la négation. Pour un assistant, « pas cassé » et « cassé », c'est le contraire. Les Transformers règlent ça grâce à l'attention.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\nsim_ordre = cosinus(vecteur_phrase(\"le colis est arrivé en retard\"), vecteur_phrase(\"en retard, le colis est arrivé\"))\nsim_negation = cosinus(vecteur_phrase(\"le colis est cassé\"), vecteur_phrase(\"le colis n'est pas cassé\"))\nprint(sim_ordre, sim_negation)",
+   "resultats": [
+    "sim_ordre",
+    "sim_negation"
+   ],
+   "aides": {
+    "sim_ordre": "Compare les deux phrases sur le retard.",
+    "sim_negation": "Compare les deux phrases sur le colis cassé."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le score moyen par catégorie",
+  "consigne": "Reprends la leçon jusqu'à la colonne score. Calcule ensuite, avec groupby, le score moyen de chaque catégorie, et range la catégorie dont la moyenne est la plus haute dans meilleure_categorie. Affiche-la.",
+  "indice": "df.groupby(\"categorie\")[\"score\"].mean(), puis .idxmax()",
+  "code": null,
+  "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nmoyennes = df.groupby(\"categorie\")[\"score\"].mean()\nmeilleure_categorie = moyennes.idxmax()\nprint(moyennes)\nprint(meilleure_categorie)",
+  "pourquoi": "Comparer à toute une catégorie plutôt qu'au seul message le plus proche résiste mieux à un message mal classé.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "meilleure_categorie": "colis_abime"
+   },
+   "autres": [],
+   "affiche": [
+    "meilleure_categorie"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Les pluriels oubliés",
+  "consigne": "Certains messages n'ont aucun mot connu, à cause des pluriels : « inflammables », « surgelés ». Écris mots_connus_de(texte), qui garde un mot s'il est connu, ou bien, s'il finit par s et que le mot sans son s est connu, garde le mot sans s. Parmi les réclamations de la catégorie « dangereux », range dans nb_vides le nombre de celles qui n'ont toujours aucun mot connu. Affiche-le.",
+  "indice": "m[:-1] enlève la dernière lettre. sum(len(mots_connus_de(t)) == 0 for t in dangereux[\"texte\"]) compte les vides.",
+  "code": null,
+  "solution": "import ia\nimport re\nimport pandas as pd\ndef mots_connus_de(texte):\n    connus = []\n    for m in re.findall(r\"\\w+\", texte.lower()):\n        if m in ia.mots_connus():\n            connus.append(m)\n        elif m.endswith(\"s\") and m[:-1] in ia.mots_connus():\n            connus.append(m[:-1])\n    return connus\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ndangereux = df[df[\"categorie\"] == \"dangereux\"]\nnb_vides = sum(len(mots_connus_de(t)) == 0 for t in dangereux[\"texte\"])\nprint(nb_vides)",
+  "pourquoi": "C'est une normalisation, très simplifiée. Les vrais modèles n'en ont pas besoin : leurs tokens découpent « inflammables » en « inflammable » + « s ».",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_vides": 0
+   },
+   "autres": [],
+   "affiche": [
+    "nb_vides"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : il en reste beaucoup moins."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le centre de chaque catégorie",
+  "consigne": "Classe toutes les réclamations d'un coup. Calcule X, la matrice des vecteurs des 200 réclamations ; puis le centre de chaque catégorie (la moyenne de ses lignes), les catégories triées par ordre alphabétique. Chaque réclamation reçoit la catégorie du centre le plus proche (cosinus). Range dans precision la part de réclamations bien classées et affiche-la.",
+  "indice": "Normalise les lignes de X et des centres, puis (Xn @ Cn.T).argmax(axis=1) donne le centre le plus proche de chaque ligne. Attention aux lignes nulles : divise par np.maximum(longueur, 1e-12).",
+  "code": null,
+  "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nX = np.array([vecteur_phrase(t) for t in df[\"texte\"]])\ncategories = sorted(df[\"categorie\"].unique())\ncentres = np.array([X[(df[\"categorie\"] == c).to_numpy()].mean(axis=0) for c in categories])\nXn = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)\nCn = centres / np.linalg.norm(centres, axis=1, keepdims=True)\npredites = [categories[i] for i in (Xn @ Cn.T).argmax(axis=1)]\nprecision = (np.array(predites) == df[\"categorie\"].to_numpy()).mean()\nprint(precision)",
+  "pourquoi": "C'est un classeur « au plus proche centre », sans apprentissage. On le comparera plus tard à une régression logistique et à un LLM, sur le même fichier.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nX = np.array([vecteur_phrase(t) for t in df[\"texte\"]])\ncategories = sorted(df[\"categorie\"].unique())\ncentres = np.array([X[(df[\"categorie\"] == c).to_numpy()].mean(axis=0) for c in categories])\nXn = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)\nCn = centres / np.linalg.norm(centres, axis=1, keepdims=True)\npredites = [categories[i] for i in (Xn @ Cn.T).argmax(axis=1)]\nprecision = (np.array(predites) == df[\"categorie\"].to_numpy()).mean()\nprint(precision)",
+   "resultats": [
+    "precision"
+   ],
+   "aides": {
+    "precision": "La moyenne de (prédiction == vraie catégorie)."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Un message hors sujet",
+  "consigne": "Avec la fonction categorie de l'exercice « Écrire » (dans le code de départ), regarde ce qu'elle répond pour « Bonjour, je voudrais des renseignements ». Range sa réponse dans reponse, puis range dans score_max le meilleur score de similarité obtenu pour ce message. Affiche les deux.",
+  "indice": "score_max : max(cosinus(vecteur_phrase(texte), vecteur_phrase(t)) for t in df[\"texte\"])",
+  "code": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ndef categorie(texte):\n    q = vecteur_phrase(texte)\n    scores = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\n    return df[\"categorie\"].iloc[int(np.argmax(scores))]\n",
+  "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ndef categorie(texte):\n    q = vecteur_phrase(texte)\n    scores = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\n    return df[\"categorie\"].iloc[int(np.argmax(scores))]\ntexte = \"Bonjour, je voudrais des renseignements\"\nreponse = categorie(texte)\nscore_max = max(cosinus(vecteur_phrase(texte), vecteur_phrase(t)) for t in df[\"texte\"])\nprint(reponse, score_max)",
+  "pourquoi": "Le classeur répond quand même une catégorie, au hasard du fichier, avec un score de 0. Un vrai système fixe un seuil : en dessous, il répond « je ne sais pas » ou passe la main à une personne.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "reponse": "dangereux",
+    "score_max": 0.0
+   },
+   "autres": [],
+   "affiche": [
+    "reponse"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : un score de 0 veut dire « aucune idée »."
+  },
+  "n": 6,
+  "niveau": "Moyen"
+ }
+]

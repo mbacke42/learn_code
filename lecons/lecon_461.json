@@ -1,0 +1,255 @@
+{
+ "module": "Ingénierie de données",
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 461,
+ "etape": 7,
+ "numero": 1,
+ "titre": "Comment écrire une image propre et sûre ?",
+ "sujet": "pas de secret dans l'image, utilisateur non root, versions figées",
+ "docker": {
+  "mode": "dockerfile",
+  "fichiers": {
+   "requirements.txt": {
+    "texte": "pandas==2.2.3\n"
+   },
+   "export.py": {
+    "texte": "import pandas as pd\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nresume = df.groupby(\"ville\")[\"retard\"].mean().round(1)\nresume.to_csv(\"sorties/resume.csv\")\nprint(\"Résumé écrit :\", len(resume), \"villes\")\n"
+   },
+   "donnees/livraisons.csv": {
+    "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\n"
+   }
+  },
+  "tag": "propre",
+  "lancer": [
+   "docker run --rm -v ./donnees:/app/donnees -v ./sorties:/app/sorties propre",
+   "docker run --rm propre whoami"
+  ]
+ },
+ "intro": "Une image part sur des serveurs, chez des collègues, parfois sur Docker Hub. Trois règles évitent les mauvaises surprises : aucun mot de passe dans l'image, un programme qui ne tourne pas en root, et des versions figées partout (image de départ et bibliothèques).",
+ "deja": "Tout le Dockerfile (étape 3) et les variables -e (étape 4).",
+ "nouveau": "Créer un utilisateur avec RUN useradd et USER, garder les secrets hors de l'image, et figer les versions.",
+ "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]",
+ "explications": {
+  "1": {
+   "fr": "Une version précise, jamais latest : la même image de départ dans six mois.",
+   "morceaux": [
+    [
+     "3.12-slim",
+     "une étiquette fixe"
+    ],
+    [
+     "latest",
+     "change sans prévenir"
+    ]
+   ],
+   "sans": "Docker refuse le Dockerfile."
+  },
+  "2": {
+   "fr": "Le dossier de travail.",
+   "morceaux": [
+    [
+     "WORKDIR",
+     "/app"
+    ]
+   ],
+   "sans": "tout est à la racine."
+  },
+  "3": {
+   "fr": "La liste des bibliothèques, avec leurs versions.",
+   "morceaux": [
+    [
+     "pandas==2.2.3",
+     "une version exacte"
+    ]
+   ],
+   "sans": "pip ne sait pas quoi installer."
+  },
+  "4": {
+   "fr": "L'installation, sans garder le cache de pip.",
+   "morceaux": [
+    [
+     "--no-cache-dir",
+     "quelques dizaines de Mo en moins"
+    ]
+   ],
+   "sans": "pandas manque."
+  },
+  "5": {
+   "fr": "Le code.",
+   "morceaux": [
+    [
+     "COPY",
+     "après pip, pour le cache"
+    ]
+   ],
+   "sans": "rien à lancer."
+  },
+  "6": {
+   "fr": "On crée un utilisateur ordinaire, appli, pendant la construction.",
+   "morceaux": [
+    [
+     "useradd --create-home",
+     "un compte avec son dossier"
+    ]
+   ],
+   "sans": "il n'y a que root."
+  },
+  "7": {
+   "fr": "La suite, et le conteneur, tournent sous appli, plus sous root : si le programme a une faille, l'attaquant a beaucoup moins de droits.",
+   "morceaux": [
+    [
+     "USER",
+     "change l'utilisateur"
+    ]
+   ],
+   "sans": "le programme tourne en root, avec tous les droits."
+  },
+  "8": {
+   "fr": "Le programme. Les mots de passe éventuels arrivent au lancement, avec -e, jamais dans le Dockerfile.",
+   "morceaux": [
+    [
+     "CMD",
+     "la commande de démarrage"
+    ]
+   ],
+   "sans": "le conteneur ne fait rien."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "On écrit dans le Dockerfile :",
+   "ligne": "ENV DB_PASSWORD=motdepasse",
+   "question": "Qui peut lire ce mot de passe ?",
+   "choix": [
+    [
+     "Personne",
+     "Non : il est gravé dans l'image."
+    ],
+    [
+     "Toute personne qui a l'image",
+     "Oui : docker history et docker inspect l'affichent. On le passe au lancement : -e DB_PASSWORD=…"
+    ],
+    [
+     "Seulement root",
+     "Non : n'importe qui ayant l'image."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Sans aucune ligne USER.",
+   "ligne": "docker run --rm propre whoami",
+   "question": "Sous quel utilisateur tourne le programme ?",
+   "choix": [
+    [
+     "root",
+     "Oui : par défaut, un conteneur tourne en root. D'où RUN useradd et USER."
+    ],
+    [
+     "ton utilisateur de l'ordinateur",
+     "Non : le conteneur ne connaît pas tes comptes."
+    ],
+    [
+     "personne",
+     "Non : il y a toujours un utilisateur."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Deux façons d'écrire l'image de départ.",
+   "ligne": "FROM python:latest\nFROM python:3.12-slim",
+   "question": "Pourquoi éviter latest ?",
+   "choix": [
+    [
+     "Elle est plus lente",
+     "Non."
+    ],
+    [
+     "Elle peut changer de version du jour au lendemain",
+     "Oui : un jour, latest passe à une nouvelle version de Python, et ton image ne se construit plus pareil."
+    ],
+    [
+     "Elle n'existe pas",
+     "Si, elle existe."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Fais tourner le programme sous l'utilisateur appli.",
+  "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN ___ --create-home appli\n___ appli\nCMD [\"python\", \"export.py\"]",
+  "trous": [
+   {
+    "ok": [
+     "useradd",
+     "adduser"
+    ],
+    "indice": "Premier trou : la commande qui crée un utilisateur."
+   },
+   {
+    "ok": [
+     "USER"
+    ],
+    "indice": "Deuxième trou : l'instruction qui change d'utilisateur."
+   }
+  ],
+  "bravo": "C'est juste : whoami répond appli."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce Dockerfile contient un mot de passe. Enlève-le : il sera passé au lancement.",
+   "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nENV DB_PASSWORD=secret\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]\n",
+    "bravo": "Réparé : l'image ne contient plus aucun secret.",
+    "fichiers_stricts": false,
+    "interdits": [
+     [
+      "PASSWORD",
+      "Il reste un mot de passe dans le Dockerfile : supprime la ligne ENV. Il sera passé au lancement avec -e."
+     ]
+    ]
+   }
+  },
+  {
+   "consigne": "Le programme tourne en root. Ajoute un utilisateur appli et utilise-le.",
+   "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nCMD [\"python\", \"export.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]\n",
+    "bravo": "Réparé : le conteneur ne tourne plus en root.",
+    "user": true,
+    "fichiers_stricts": false
+   }
+  },
+  {
+   "consigne": "Cette image part de python:latest. Fige la version : python:3.12-slim.",
+   "code": "FROM python:latest\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]",
+   "exercice": {
+    "docker": true,
+    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]\n",
+    "bravo": "Réparé : une étiquette fixe.",
+    "fichiers_stricts": false
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris de mémoire le Dockerfile propre de l'export :\npython:3.12-slim, /app, requirements.txt installé sans cache, export.py ;\nun utilisateur appli créé avec useradd --create-home, et utilisé ;\nau démarrage : python export.py.",
+  "indices": [
+   "RUN useradd --create-home appli",
+   "USER appli, avant CMD"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]\n",
+   "bravo": "C'est juste : une image propre, légère et sûre.",
+   "user": true,
+   "fichiers_stricts": false,
+   "de_memoire": true
+  }
+ }
+}

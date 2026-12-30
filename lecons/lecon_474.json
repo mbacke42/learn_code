@@ -1,0 +1,239 @@
+{
+ "id": 474,
+ "module": "Ingénierie de données",
+ "etape": 8,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\""
+ },
+ "numero": 4,
+ "titre": "Comment relire l'historique ?",
+ "sujet": "git log, --oneline, git show, HEAD~1",
+ "intro": "L'historique, c'est la liste des commits, du plus récent au plus ancien. Chacun a un identifiant unique (son hash), un auteur, une date et un message. git log le montre ; git show montre le détail d'un commit, ligne par ligne. HEAD désigne le commit où tu es ; HEAD~1 celui d'avant, HEAD~2 encore avant.",
+ "deja": "git add et git commit. Le dépôt a déjà quatre commits : le README et le script, la lecture des données, le nettoyage, le calcul.",
+ "nouveau": "git log, git log --oneline, -n, git show, HEAD et HEAD~1, et l'historique d'un seul fichier.",
+ "code": "git log\ngit log --oneline\ngit log --oneline -n 2\ngit show HEAD~1\ngit log --oneline -- README.md",
+ "explications": {
+  "1": {
+   "fr": "L'historique complet, du plus récent au plus ancien : pour chaque commit, son hash (40 caractères), l'auteur, la date et le message. (HEAD -> main) marque où tu es.",
+   "morceaux": [
+    [
+     "git log",
+     "l'historique des commits"
+    ],
+    [
+     "commit 4f…",
+     "l'identifiant unique du commit"
+    ],
+    [
+     "HEAD -> main",
+     "tu es sur la branche main, au dernier commit"
+    ]
+   ],
+   "sans": "tu ne vois pas ce qui s'est passé dans le projet."
+  },
+  "2": {
+   "fr": "La version courte : une ligne par commit, le hash raccourci à 7 caractères puis le message. C'est celle qu'on tape le plus souvent.",
+   "morceaux": [
+    [
+     "--oneline",
+     "une ligne par commit"
+    ],
+    [
+     "7 caractères",
+     "assez pour désigner un commit sans ambiguïté"
+    ]
+   ],
+   "sans": "l'historique prend toute la place."
+  },
+  "3": {
+   "fr": "Seulement les deux derniers commits.",
+   "morceaux": [
+    [
+     "-n 2",
+     "limite le nombre de commits montrés"
+    ]
+   ],
+   "sans": "sur un vrai projet, des centaines de lignes défilent."
+  },
+  "4": {
+   "fr": "Le détail de l'avant-dernier commit : son message, puis la différence qu'il a apportée. La ligne qui commence par + a été ajoutée par ce commit.",
+   "morceaux": [
+    [
+     "git show",
+     "le détail d'un commit"
+    ],
+    [
+     "HEAD~1",
+     "le commit d'avant HEAD ; HEAD~2, deux avant"
+    ],
+    [
+     "+ ligne",
+     "ajoutée par ce commit ; - ligne : enlevée"
+    ]
+   ],
+   "sans": "tu sais qu'un commit existe, mais pas ce qu'il a changé."
+  },
+  "5": {
+   "fr": "L'historique d'un seul fichier : seulement les commits qui ont changé README.md. Ici, un seul : celui qui l'a créé.",
+   "morceaux": [
+    [
+     "-- fichier",
+     "seulement les commits qui touchent ce fichier"
+    ]
+   ],
+   "sans": "tu cherches à la main qui a modifié un fichier."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le dépôt a quatre commits.",
+   "ligne": "git log --oneline",
+   "question": "Lequel est affiché en premier ?",
+   "choix": [
+    [
+     "Le plus ancien",
+     "Non : git log commence par le plus récent."
+    ],
+    [
+     "Le plus récent",
+     "Oui : le haut de la liste, c'est le présent."
+    ],
+    [
+     "Au hasard",
+     "Non : toujours du plus récent au plus ancien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "HEAD est le commit « Calcule le retard moyen ».",
+   "ligne": "git show HEAD~2",
+   "question": "Quel commit montre-t-il ?",
+   "choix": [
+    [
+     "Calcule le retard moyen",
+     "Non : c'est HEAD lui-même."
+    ],
+    [
+     "Enlève les retards négatifs",
+     "Non : c'est HEAD~1."
+    ],
+    [
+     "Lit les données",
+     "Oui : deux commits avant HEAD."
+    ]
+   ],
+   "bon": 2
+  },
+  {
+   "avant": "Deux collègues ont un commit chacun, avec le même message « Corrige ».",
+   "ligne": "commit a3f9c1e Corrige\ncommit 77b0e42 Corrige",
+   "question": "Comment Git les distingue-t-il ?",
+   "choix": [
+    [
+     "Il ne peut pas",
+     "Si : chaque commit a son identifiant."
+    ],
+    [
+     "Par leur hash, unique",
+     "Oui : il est calculé à partir du contenu, de l'auteur, de la date et du parent."
+    ],
+    [
+     "Par l'heure seulement",
+     "Non : deux commits peuvent avoir la même heure."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Dans six mois, tu cherches quand le nettoyage a changé.",
+   "ligne": "fix / modif / test2",
+   "question": "Pourquoi ces messages posent-ils problème ?",
+   "choix": [
+    [
+     "Ils sont trop courts pour Git",
+     "Non : Git accepte tout."
+    ],
+    [
+     "Ils ne disent pas ce qui a changé",
+     "Oui : « Enlève les retards négatifs » se retrouve en une seconde."
+    ],
+    [
+     "Ils sont en anglais",
+     "Non : la langue n'est pas le problème."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Affiche l'historique en une ligne par commit, puis le détail du dernier commit.",
+  "code": "git log ___\ngit ___ HEAD",
+  "trous": [
+   {
+    "ok": [
+     "--oneline"
+    ],
+    "indice": "Premier trou : l'option qui met un commit par ligne."
+   },
+   {
+    "ok": [
+     "show"
+    ],
+    "indice": "Deuxième trou : la commande qui montre le détail d'un commit."
+   }
+  ],
+  "bravo": "C'est juste."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut l'historique en une ligne par commit. Git ne connaît pas l'option.",
+   "code": "git log --online",
+   "exercice": {
+    "git": true,
+    "solution": "git log --oneline",
+    "bravo": "Réparé : --oneline, « une ligne ».",
+    "sortie": [
+     "^[0-9a-f]{7} (\\([^)]*\\) )?Calcule le retard moyen"
+    ]
+   }
+  },
+  {
+   "consigne": "On veut le détail du commit d'avant. Git ne trouve pas ce qu'on lui donne.",
+   "code": "git show HEAD-1",
+   "exercice": {
+    "git": true,
+    "solution": "git show HEAD~1",
+    "bravo": "Réparé : le commit d'avant s'écrit HEAD~1, avec un tilde.",
+    "sortie": [
+     "Enlève les retards négatifs"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Affiche les 3 derniers commits, une ligne chacun, puis le détail du tout premier commit du dépôt (trois avant HEAD).",
+  "indices": [
+   "git log --oneline -n 3",
+   "Trois avant HEAD : HEAD~3."
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git log --oneline -n 3\ngit show HEAD~3",
+   "bravo": "C'est juste : tu sais remonter le temps dans l'historique.",
+   "sortie": [
+    "^[0-9a-f]{7} (\\([^)]*\\) )?Calcule le retard moyen",
+    "^\\+# Retards de livraison"
+   ],
+   "sortie_aide": "Il manque le détail du premier commit : celui qui crée README.md.",
+   "requis": [
+    [
+     "-n\\s*3|-3\\b",
+     "Limite l'historique aux 3 derniers commits."
+    ]
+   ]
+  }
+ }
+}

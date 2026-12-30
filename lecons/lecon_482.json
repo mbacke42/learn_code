@@ -1,0 +1,199 @@
+{
+ "id": 482,
+ "module": "Ingénierie de données",
+ "etape": 9,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Premier état du projet\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\""
+ },
+ "numero": 2,
+ "titre": "Comment annuler une modification ?",
+ "sujet": "git restore, git restore --staged",
+ "intro": "Tu as cassé un fichier, ou mis dans la zone d'attente quelque chose que tu ne voulais pas enregistrer. git restore remet un fichier comme il était au dernier commit. git restore --staged le retire de la zone d'attente, sans toucher à ton travail.",
+ "deja": "git diff, git add et git status.",
+ "nouveau": "git restore pour annuler une modification, git restore --staged pour vider la zone d'attente.",
+ "code": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit restore analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --staged brouillon.txt\ngit status",
+ "explications": {
+  "1": {
+   "fr": "Une erreur : cette ligne supprimerait la colonne retard, celle qu'on veut justement étudier.",
+   "morceaux": [],
+   "sans": "il n'y a rien à annuler."
+  },
+  "2": {
+   "fr": "analyse.py est « modified » : il diffère du dernier commit.",
+   "morceaux": [
+    [
+     "modified",
+     "modifié depuis le dernier commit"
+    ]
+   ],
+   "sans": "tu ne vois pas ce qui a changé."
+  },
+  "3": {
+   "fr": "Remet analyse.py exactement comme dans le dernier commit. La ligne fautive disparaît.",
+   "morceaux": [
+    [
+     "git restore fichier",
+     "annule les modifications pas encore enregistrées"
+    ]
+   ],
+   "sans": "la ligne fautive resterait dans le script."
+  },
+  "4": {
+   "fr": "Le script a retrouvé ses deux lignes.",
+   "morceaux": [
+    [
+     "cat",
+     "affiche le contenu du fichier"
+    ]
+   ],
+   "sans": "tu ne vérifies pas le résultat."
+  },
+  "5": {
+   "fr": "Un fichier de notes personnelles, qu'on ne veut pas dans le projet.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à retirer de la zone d'attente."
+  },
+  "6": {
+   "fr": "git add . met tout dans la zone d'attente, y compris le brouillon : c'est l'erreur classique.",
+   "morceaux": [
+    [
+     "git add .",
+     "ajoute tout le dossier"
+    ]
+   ],
+   "sans": "tu ne verrais pas le piège de git add ."
+  },
+  "7": {
+   "fr": "Retire brouillon.txt de la zone d'attente. Le fichier reste dans ton dossier, intact.",
+   "morceaux": [
+    [
+     "git restore --staged",
+     "sort de la zone d'attente, sans rien effacer"
+    ]
+   ],
+   "sans": "le brouillon partirait dans le prochain commit."
+  },
+  "8": {
+   "fr": "brouillon.txt est de nouveau non suivi, et la zone d'attente est vide.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas que la zone d'attente est propre."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "analyse.py contient une ligne que tu n'as jamais enregistrée.",
+   "ligne": "git restore analyse.py",
+   "question": "Que devient cette ligne ?",
+   "choix": [
+    [
+     "Elle est perdue pour de bon",
+     "Oui : elle n'était dans aucun commit, Git ne peut pas la retrouver. git restore est une des rares commandes qui effacent ton travail."
+    ],
+    [
+     "Elle part dans un commit",
+     "Non : git restore ne crée aucun commit."
+    ],
+    [
+     "Elle est mise de côté",
+     "Non : pour mettre de côté, c'est git stash."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "brouillon.txt est dans la zone d'attente.",
+   "ligne": "git restore --staged brouillon.txt",
+   "question": "Que devient le fichier ?",
+   "choix": [
+    [
+     "Il est supprimé",
+     "Non : --staged ne touche qu'à la zone d'attente."
+    ],
+    [
+     "Il reste dans ton dossier, mais ne partira pas dans le commit",
+     "Oui : ton travail est intact, seule la préparation du commit change."
+    ],
+    [
+     "Il est enregistré",
+     "Non : rien n'est enregistré sans commit."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu as écrasé README.md avec echo \"oups\" > README.md.",
+   "ligne": "git restore README.md",
+   "question": "Peux-tu le récupérer ?",
+   "choix": [
+    [
+     "Oui, comme il était au dernier commit",
+     "Oui : la version enregistrée est dans le dépôt. Ce que tu n'avais pas enregistré, en revanche, est perdu."
+    ],
+    [
+     "Non, jamais",
+     "Non : le dernier commit en garde une copie."
+    ],
+    [
+     "Seulement s'il était sur GitHub",
+     "Non : le dépôt local suffit."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque pour annuler la modification, puis vider la zone d'attente.",
+  "code": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit ___ analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --___ brouillon.txt\ngit status",
+  "trous": [
+   {
+    "ok": [
+     "restore"
+    ],
+    "indice": "Premier trou : la commande qui remet un fichier comme au dernier commit."
+   },
+   {
+    "ok": [
+     "staged"
+    ],
+    "indice": "Deuxième trou : l'option qui agit seulement sur la zone d'attente."
+   }
+  ],
+  "bravo": "C'est juste : tu sais revenir en arrière avant d'enregistrer."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais la ligne fautive est toujours dans analyse.py à la fin. Regarde la ligne 3.",
+   "code": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit restore --staged analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --staged brouillon.txt\ngit status",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit restore analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --staged brouillon.txt\ngit status",
+    "bravo": "Réparé : --staged ne s'occupe que de la zone d'attente. Pour annuler la modification du fichier lui-même, c'est git restore tout court."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écrase README.md par erreur avec echo \"oups\" > README.md, affiche-le avec cat, puis récupère la dernière version enregistrée et affiche-la de nouveau.",
+  "indices": [
+   "echo \"oups\" > README.md, puis cat README.md",
+   "git restore README.md",
+   "Termine par cat README.md."
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "echo \"oups\" > README.md\ncat README.md\ngit restore README.md\ncat README.md",
+   "bravo": "C'est juste : la version enregistrée t'a sauvé.",
+   "sortie": [
+    "^# Retards de livraison"
+   ],
+   "sortie_aide": "Affiche README.md à la fin, avec cat.",
+   "requis": [
+    [
+     "git restore README\\.md",
+     "Récupère le fichier avec git restore README.md."
+    ]
+   ]
+  }
+ }
+}

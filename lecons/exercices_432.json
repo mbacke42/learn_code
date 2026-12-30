@@ -1,0 +1,41 @@
+[
+ {
+  "titre": "Trois seuils",
+  "consigne": "Construis alertes, puis lance-la trois fois, avec les seuils 0, 10 et 30, dans des conteneurs qui disparaissent.",
+  "indice": "Trois docker run --rm -e SEUIL=… alertes",
+  "code": null,
+  "solution": "docker build -t alertes .\ndocker run --rm -e SEUIL=0 alertes\ndocker run --rm -e SEUIL=10 alertes\ndocker run --rm -e SEUIL=30 alertes",
+  "pourquoi": "Une seule image, trois réglages : c'est tout l'intérêt des variables d'environnement.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t alertes .\ndocker run --rm -e SEUIL=0 alertes\ndocker run --rm -e SEUIL=10 alertes\ndocker run --rm -e SEUIL=30 alertes",
+   "bravo": "Juste.",
+   "sortie": [
+    "Seuil 0 min",
+    "Seuil 10 min",
+    "Seuil 30 min"
+   ],
+   "sortie_aide": "Il faut les trois résultats : seuils 0, 10 et 30."
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Voir les variables d'un conteneur",
+  "consigne": "Lance en arrière-plan une base PostgreSQL 16 appelée base, avec le mot de passe secret.\nAffiche ensuite ses variables d'environnement avec docker exec base env.",
+  "indice": "docker exec base env",
+  "code": null,
+  "solution": "docker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base env",
+  "pourquoi": "Toute personne qui peut lancer docker exec voit les variables, mot de passe compris : sur un serveur partagé, on utilise des secrets Docker ou un coffre-fort.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base env",
+   "bravo": "Juste : le mot de passe est visible en clair.",
+   "sortie": [
+    "POSTGRES_PASSWORD=secret"
+   ]
+  },
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

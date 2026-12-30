@@ -1,0 +1,62 @@
+[
+ {
+  "titre": "Seulement le script",
+  "consigne": "Enregistre seulement analyse.py, avec le message « Ajoute l'analyse ». README.md doit rester non suivi.",
+  "indice": "git add avec le nom du fichier, pas le point.",
+  "solution": "git add analyse.py\ngit commit -m \"Ajoute l'analyse\"",
+  "pourquoi": "git add fichier choisit précisément ce qui part dans la photo ; git add . prendrait tout.",
+  "exercice": {
+   "git": true,
+   "solution": "git add analyse.py\ngit commit -m \"Ajoute l'analyse\"",
+   "bravo": "Juste : un commit avec analyse.py seulement.",
+   "pieges": [
+    [
+     "git add .\ngit commit -m \"Ajoute l'analyse\"",
+     "Ton commit contient aussi README.md : git add . ajoute tout. Nomme seulement analyse.py."
+    ]
+   ]
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Un nouveau fichier",
+  "consigne": "Écris un fichier requirements.txt qui contient pandas.\nEnregistre les trois fichiers dans un seul commit « Premier état du projet », puis vérifie avec git status.",
+  "indice": "echo pandas > requirements.txt, git add ., git commit -m …, git status.",
+  "solution": "echo \"pandas\" > requirements.txt\ngit add .\ngit commit -m \"Premier état du projet\"\ngit status",
+  "pourquoi": "requirements.txt liste les bibliothèques du projet : il fait partie du code, on le garde dans Git.",
+  "exercice": {
+   "git": true,
+   "solution": "echo \"pandas\" > requirements.txt\ngit add .\ngit commit -m \"Premier état du projet\"\ngit status",
+   "bravo": "Juste : trois fichiers dans la première photo.",
+   "sortie": [
+    "working tree clean"
+   ],
+   "sortie_aide": "Termine par git status."
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Trois commits, un par fichier",
+  "consigne": "Écris requirements.txt (pandas). Puis fais trois commits, un par fichier, dans cet ordre :\nREADME.md « Ajoute le README », analyse.py « Ajoute l'analyse », requirements.txt « Liste les bibliothèques ».",
+  "indice": "Un git add fichier, puis un git commit -m, trois fois.",
+  "solution": "echo \"pandas\" > requirements.txt\ngit add README.md\ngit commit -m \"Ajoute le README\"\ngit add analyse.py\ngit commit -m \"Ajoute l'analyse\"\ngit add requirements.txt\ngit commit -m \"Liste les bibliothèques\"",
+  "pourquoi": "Un commit par idée : l'historique raconte le projet étape par étape, et chaque étape peut être retrouvée ou annulée seule.",
+  "exercice": {
+   "git": true,
+   "solution": "echo \"pandas\" > requirements.txt\ngit add README.md\ngit commit -m \"Ajoute le README\"\ngit add analyse.py\ngit commit -m \"Ajoute l'analyse\"\ngit add requirements.txt\ngit commit -m \"Liste les bibliothèques\"",
+   "bravo": "Juste : trois photos, chacune avec un fichier de plus.",
+   "messages": [
+    "readme",
+    "analyse",
+    "biblioth"
+   ]
+  },
+  "code": null,
+  "n": 3,
+  "niveau": "Défi"
+ }
+]

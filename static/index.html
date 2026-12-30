@@ -3,21 +3,26 @@
 <title>Apprendre Python</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/static/katex/katex.min.css">
 <link rel="stylesheet" href="/static/style.css">
 </head><body>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#parcours" aria-label="Apprendre Python, accueil">
       <span class="brand-mark" aria-hidden="true">Py</span>
-      <span class="brand-text"><b>Apprendre Python</b></span>
+      <span class="brand-text">Apprendre Python</span>
     </a>
-    <nav class="nav-pills" id="nav" aria-label="Écrans">
-      <button data-v="parcours">Parcours <span id="nav-revoir" class="nav-badge" hidden></span></button>
-      <button data-v="lecon">Leçon</button>
-      <button data-v="moncode">Mon code</button>
+    <nav class="onglets" id="nav" aria-label="Onglets">
+      <button data-v="parcours" class="onglet">Parcours <span id="nav-revoir" class="nav-badge" hidden></span></button>
+      <button data-v="cours" class="onglet">Cours</button>
+      <button data-v="simulateurs" class="onglet">Simulateurs</button>
+      <button data-v="aide" class="onglet">Aide-mémoire</button>
+      <span class="onglets-sep" aria-hidden="true"></span>
+      <div id="onglets-lecons" class="onglets-lecons"></div>
+      <button data-v="moncode" class="onglet">Bac à sable</button>
     </nav>
     <div class="topbar-actions">
+      <button data-v="lexique" id="btn-lexique" class="outil-btn" type="button" title="Le lexique : chaque notion expliquée">Lexique</button>
       <button id="btn-theme" class="icon-btn" type="button" aria-label="Changer de thème" title="Changer de thème (clair / sombre)">◐</button>
       <button id="btn-shortcuts" class="icon-btn" type="button" aria-label="Raccourcis clavier" title="Raccourcis clavier (?)">?</button>
     </div>
@@ -28,23 +33,40 @@
   <p id="panne" class="card err" role="alert" hidden></p>
 
   <!-- ======================= PARCOURS ======================= -->
-  <section id="v-parcours" class="stack page-wrap" hidden>
-    <div id="suite" class="hero card"></div>
-    <div id="kpis" class="kpis"></div>
-    <div class="stack" style="gap:10px">
-      <div class="section-head">
-        <h2>Tes modules</h2>
-        <span class="soft petit">Clique sur un module pour voir ses leçons</span>
-      </div>
-      <div id="modules-grid" class="modules-grid" role="tablist" aria-label="Modules"></div>
+  <section id="v-parcours" class="docs" hidden>
+    <aside class="docs-side" aria-label="Modules">
+      <div class="docs-label">Modules</div>
+      <nav id="modules-grid" class="docs-modules" aria-label="Modules"></nav>
+      <div id="docs-stats" class="docs-stats"></div>
+    </aside>
+    <div class="docs-centre">
+      <div id="mod-tete" class="docs-tete"></div>
+      <div id="list" class="docs-liste"></div>
     </div>
-    <div class="card catalog">
-      <div class="catalog-bar">
-        <div class="row filter-pills" id="filtres" role="tablist" aria-label="Filtrer les leçons"></div>
-        <input id="recherche" class="search-input" type="search" placeholder="Chercher (ex : neurone, SHAP, SQL…)" aria-label="Rechercher une leçon">
-      </div>
-      <div id="list"></div>
-    </div>
+    <aside class="docs-toc" aria-label="Sur cette page">
+      <label class="docs-label" for="recherche">Chercher</label>
+      <input id="recherche" class="search-input" type="search" placeholder="neurone, SHAP, git…">
+      <div class="docs-label">Sur cette page</div>
+      <ul id="toc" class="toc"></ul>
+      <div class="docs-label">Filtrer</div>
+      <div class="toc-filtres" id="filtres" role="tablist" aria-label="Filtrer les leçons"></div>
+    </aside>
+  </section>
+
+  <!-- ======================= COURS, SIMULATEURS, AIDE-MÉMOIRE : même mise en page ======================= -->
+  <section id="v-cours" class="docs" hidden>
+    <aside class="docs-side" aria-label="Chapitres"><nav id="cours-nav" class="docs-modules"></nav></aside>
+    <article id="cours-page" class="docs-centre docs-texte"></article>
+    <aside class="docs-toc" aria-label="Dans ce chapitre" id="cours-toc"></aside>
+  </section>
+  <section id="v-simulateurs" class="docs" hidden>
+    <aside class="docs-side" aria-label="Simulateurs"><nav id="simu-nav" class="docs-modules"></nav></aside>
+    <div id="simu-page" class="docs-centre docs-texte"></div>
+    <aside class="docs-toc" id="simu-toc"></aside>
+  </section>
+  <section id="v-aide" class="docs docs-large" hidden>
+    <aside class="docs-side" aria-label="Aide-mémoire"><nav id="aide-nav" class="docs-modules"></nav></aside>
+    <div id="aide-page" class="docs-centre"></div>
   </section>
 
   <!-- ======================= LEÇON : COCKPIT ZÉRO SCROLL ======================= -->
@@ -99,7 +121,26 @@
     </div>
     <div id="libre-mount" class="cockpit-body"></div>
   </section>
+  <!-- ======================= LEXIQUE ======================= -->
+  <section id="v-lexique" class="stack page-wrap" hidden>
+    <div class="section-head">
+      <h2>Lexique</h2>
+      <span class="soft petit">Chaque notion : sa définition, à quoi elle sert concrètement, un exemple chiffré</span>
+    </div>
+    <div class="card catalog">
+      <div class="catalog-bar">
+        <div class="row filter-pills" id="lex-themes" role="tablist" aria-label="Filtrer par thème"></div>
+        <input id="lex-recherche" class="search-input" type="search" placeholder="Chercher une notion (ex : RMSE, epoch…)" aria-label="Chercher une notion">
+      </div>
+      <p id="lex-compte" class="soft petit lex-compte"></p>
+      <div id="lex-liste" class="lex-grille"></div>
+    </div>
+  </section>
 </main>
+
+<div id="lex-bulle" class="lex-bulle" role="tooltip" hidden></div>
+<div id="lex-puce" class="lex-puce" hidden></div>
+<div id="lex-modal" class="modal-backdrop" hidden></div>
 
 <div id="modal-shortcuts" class="modal-backdrop" hidden>
   <div class="card modal-box stack" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
@@ -114,9 +155,12 @@
       <div><span>Indenter / désindenter</span><kbd>Tab / ⇧ Tab</kbd></div>
       <div><span>Ouvrir / fermer cette aide</span><kbd>?</kbd></div>
       <div><span>Fermer une fenêtre</span><kbd>Échap</kbd></div>
+      <div><span>Voir la fiche d'un mot souligné</span><kbd>Clic / Entrée</kbd></div>
     </div>
   </div>
 </div>
 
+<script src="/static/katex/katex.min.js"></script>
 <script src="/static/app.js"></script>
+<script src="/static/rubriques.js"></script>
 </body></html>

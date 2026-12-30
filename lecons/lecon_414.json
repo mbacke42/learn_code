@@ -1,0 +1,204 @@
+{
+ "id": 414,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "numero": 4,
+ "titre": "Comment savoir pourquoi un conteneur s'arrête ?",
+ "sujet": "docker logs, code de sortie, commande après l'image",
+ "intro": "Un conteneur lancé avec -d n'affiche rien dans ton terminal. S'il s'arrête tout seul, il faut savoir pourquoi : son code de sortie dit si tout s'est bien passé, et docker logs montre tout ce que son programme a écrit.",
+ "deja": "docker run, -d, ps -a et rm (leçons 411 à 413).",
+ "nouveau": "Lancer une commande précise dans un conteneur, lire le code de sortie dans docker ps -a, et lire les messages avec docker logs.",
+ "code": "docker run --name calcul python:3.12-slim python -c \"print(sum([12, 0, 25, 8]) / 4)\"\ndocker logs calcul\ndocker run --name panne python:3.12-slim python -c \"print(45 / 0)\"\ndocker ps -a\ndocker logs panne",
+ "explications": {
+  "1": {
+   "fr": "Le conteneur lance la commande écrite après l'image : Python calcule la moyenne des retards, l'affiche, et s'arrête.",
+   "morceaux": [
+    [
+     "python:3.12-slim",
+     "l'image : Python 3.12, version légère"
+    ],
+    [
+     "python -c \"…\"",
+     "la commande lancée dans le conteneur, à la place de celle par défaut"
+    ]
+   ],
+   "sans": "le calcul n'est pas fait."
+  },
+  "2": {
+   "fr": "Les messages du programme sont gardés, même après son arrêt : on relit 11.25.",
+   "morceaux": [
+    [
+     "docker logs",
+     "tout ce que le programme a affiché"
+    ]
+   ],
+   "sans": "avec -d, tu ne verrais jamais le résultat."
+  },
+  "3": {
+   "fr": "Ce calcul divise par zéro : Python s'arrête avec une erreur, et le conteneur aussi.",
+   "morceaux": [
+    [
+     "45 / 0",
+     "impossible : ZeroDivisionError"
+    ]
+   ],
+   "sans": "il n'y a pas de panne à étudier."
+  },
+  "4": {
+   "fr": "calcul est Exited (0) : tout s'est bien passé. panne est Exited (1) : son programme a échoué.",
+   "morceaux": [
+    [
+     "Exited (0)",
+     "succès"
+    ],
+    [
+     "Exited (1)",
+     "échec ; le nombre vient du programme"
+    ]
+   ],
+   "sans": "tu ne sais pas lequel a échoué."
+  },
+  "5": {
+   "fr": "Les messages de panne montrent l'erreur de Python : division par zéro. C'est le premier réflexe quand un conteneur s'arrête tout seul.",
+   "morceaux": [
+    [
+     "docker logs panne",
+     "le message d'erreur"
+    ]
+   ],
+   "sans": "tu ne sais pas pourquoi il s'est arrêté."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Dans docker ps -a, un conteneur affiche :",
+   "ligne": "Exited (1) 5 seconds ago",
+   "question": "Qu'est-ce que ça veut dire ?",
+   "choix": [
+    [
+     "Il s'est arrêté normalement",
+     "Non : normalement, c'est Exited (0)."
+    ],
+    [
+     "Son programme a échoué",
+     "Oui : un code autre que 0 veut dire une erreur. Lis docker logs."
+    ],
+    [
+     "Il tourne depuis 1 seconde",
+     "Non : Exited veut dire arrêté."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un conteneur lancé avec -d s'est arrêté.",
+   "ligne": "docker run -d --name calcul python:3.12-slim python script.py",
+   "question": "Où lire son message d'erreur ?",
+   "choix": [
+    [
+     "docker ps -a",
+     "Non : il ne donne que le code de sortie."
+    ],
+    [
+     "docker logs calcul",
+     "Oui : tout ce que le programme a écrit, erreur comprise."
+    ],
+    [
+     "Nulle part, c'est perdu",
+     "Non : Docker garde les messages tant que le conteneur existe."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Sans commande après l'image.",
+   "ligne": "docker run python:3.12-slim",
+   "question": "Que fait ce conteneur ?",
+   "choix": [
+    [
+     "Il ouvre Python et attend",
+     "Non : sans terminal (-it), Python n'a rien à lire."
+    ],
+    [
+     "Il s'arrête aussitôt",
+     "Oui : son programme, Python, se termine tout de suite. Code 0."
+    ],
+    [
+     "Il plante",
+     "Non : ce n'est pas une erreur."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Fais calculer 2 × 21 dans un conteneur appelé calcul, puis relis ses messages.",
+  "code": "docker run --name calcul python:3.12-slim ___ -c \"print(2 * 21)\"\ndocker ___ calcul",
+  "trous": [
+   {
+    "ok": [
+     "python",
+     "python3"
+    ],
+    "indice": "Premier trou : le programme à lancer dans le conteneur."
+   },
+   {
+    "ok": [
+     "logs"
+    ],
+    "indice": "Deuxième trou : les messages du conteneur."
+   }
+  ],
+  "bravo": "C'est juste : 42."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut lire le message d'erreur du conteneur panne. Docker ne trouve pas le conteneur.",
+   "code": "docker run --name panne python:3.12-slim python -c \"print(45 / 0)\"\ndocker logs python",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run --name panne python:3.12-slim python -c \"print(45 / 0)\"\ndocker logs panne",
+    "bravo": "Réparé : docker logs attend le nom du conteneur.",
+    "sortie": [
+     "ZeroDivisionError"
+    ],
+    "sortie_aide": "Affiche les messages du conteneur panne."
+   }
+  },
+  {
+   "consigne": "Le conteneur doit calculer 45 / 4. Docker refuse de le lancer.",
+   "code": "docker run --name calcul python:3.12-slim -c \"print(45 / 4)\"",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run --name calcul python:3.12-slim python -c \"print(45 / 4)\"",
+    "bravo": "Réparé : après l'image vient le programme (python), puis ses options (-c)."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Avec python:3.12-slim, lance un conteneur appelé moyenne qui calcule et affiche la moyenne de 30, 16 et 5.\nAffiche ensuite ses messages avec la commande prévue pour ça.",
+  "indices": [
+   "La moyenne : (30 + 16 + 5) / 3",
+   "docker run --name moyenne python:3.12-slim python -c \"print(…)\"",
+   "docker logs moyenne"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker run --name moyenne python:3.12-slim python -c \"print((30 + 16 + 5) / 3)\"\ndocker logs moyenne",
+   "bravo": "C'est juste : 17.0, relu dans les messages du conteneur.",
+   "cmd": false,
+   "requis": [
+    [
+     "docker logs moyenne",
+     "Affiche ensuite les messages du conteneur avec docker logs."
+    ]
+   ],
+   "sortie": [
+    "17.0"
+   ],
+   "sortie_aide": "Le calcul doit afficher 17.0 : la moyenne de 30, 16 et 5."
+  }
+ }
+}

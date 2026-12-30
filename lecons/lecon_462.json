@@ -1,0 +1,61 @@
+{
+ "module": "Ingénierie de données",
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 462,
+ "etape": 7,
+ "numero": 2,
+ "type": "projet",
+ "titre": "Mini-projet : un pipeline ETL avec Compose",
+ "sujet": "Mini-projet",
+ "docker": {
+  "mode": "compose",
+  "fichiers": {
+   "Dockerfile": {
+    "texte": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY etl.py .\nCMD [\"python\", \"etl.py\"]\n"
+   },
+   "requirements.txt": {
+    "texte": "pandas==2.2.3\npsycopg2-binary==2.9.10\n"
+   },
+   "etl.py": {
+    "texte": "import os\nimport pandas as pd\nimport psycopg2\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nresume = df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\nconnexion = psycopg2.connect(host=os.environ[\"DB_HOST\"], user=\"postgres\",\n                             password=os.environ[\"DB_PASSWORD\"], dbname=\"livraisons\")\nwith connexion:\n    with connexion.cursor() as cur:\n        cur.execute(\"CREATE TABLE IF NOT EXISTS retards_par_ville (ville TEXT, retard_moyen DOUBLE PRECISION)\")\n        cur.executemany(\"INSERT INTO retards_par_ville VALUES (%s, %s)\", list(resume.itertuples(index=False, name=None)))\nprint(\"chargé :\", len(resume), \"villes\")\n"
+   },
+   "donnees/livraisons.csv": {
+    "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\n"
+   }
+  },
+  "lancer": [
+   "docker compose up -d --build",
+   "docker compose logs etl",
+   "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+  ]
+ },
+ "intro": "Le dépôt de Reims veut chaque matin, dans sa base, le retard moyen par ville. Le traitement etl.py, son Dockerfile et les données sont prêts (bouton « Fichiers du projet ») : il te reste à écrire le compose.yaml qui fait tourner le tout, et à vérifier le résultat dans la base.",
+ "deja": "Toutes les étapes Docker, surtout Compose (étape 6).",
+ "nouveau": "Assembler un pipeline complet, de mémoire.",
+ "ecrire": {
+  "consigne": "Écris le compose.yaml du pipeline. L'appli lancera docker compose up -d --build, affichera les messages de etl, puis la table retards_par_ville.\nService db : postgres:16 ; mot de passe secret ; base livraisons ; données dans un volume pg.\nService etl : construit depuis le dossier ; DB_HOST et DB_PASSWORD ; ton dossier ./donnees monté sur /app/donnees ; démarre après db.\nEt le volume, déclaré.",
+  "indices": [
+   "Deux blocs sous services:, décalés de deux espaces : db: et etl:",
+   "etl : build: . ; environment: DB_HOST: db ; volumes: - ./donnees:/app/donnees ; depends_on: - db",
+   "Tout en bas : volumes:, puis pg: décalé de deux espaces"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+   "bravo": "Mini-projet réussi : chaque matin, une seule commande charge la base.",
+   "mode": "compose",
+   "lancer": [
+    "docker compose up -d --build",
+    "docker compose logs etl",
+    "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+   ],
+   "sortie": [
+    "chargé : 3 villes",
+    "Tagnon"
+   ],
+   "sortie_aide": "La table n'est pas remplie : lis les messages de etl dans la sortie.",
+   "valeurs": false
+  }
+ }
+}

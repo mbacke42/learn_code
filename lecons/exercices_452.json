@@ -1,0 +1,24 @@
+[
+ {
+  "titre": "Ouvrir la base à ton ordinateur",
+  "consigne": "Reprends le pipeline et publie le port 5432 de db sur le port 5433 de ton ordinateur (le 5432 est peut-être déjà pris par un PostgreSQL installé).",
+  "indice": "Sous db : ports:\n      - \"5433:5432\"",
+  "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+  "solution": "services:\n  db:\n    image: postgres:16\n    ports:\n      - \"5433:5432\"\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+  "pourquoi": "Depuis ton ordinateur, un outil comme DBeaver se branche alors sur localhost:5433. Les autres services, eux, continuent d'utiliser db:5432.",
+  "exercice": {
+   "docker": true,
+   "solution": "services:\n  db:\n    image: postgres:16\n    ports:\n      - \"5433:5432\"\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+   "bravo": "Juste.",
+   "mode": "compose",
+   "lancer": [
+    "docker compose up -d --build",
+    "docker compose logs etl",
+    "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+   ],
+   "valeurs": false
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ }
+]

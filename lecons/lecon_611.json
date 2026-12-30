@@ -1,0 +1,273 @@
+{
+ "id": 611,
+ "module": "Ingénierie d'IA",
+ "etape": 5,
+ "numero": 2,
+ "titre": "Comment faire tourner la boucle d'un agent ?",
+ "intro": "Un agent, c'est un modèle qu'on laisse agir en boucle : il demande un outil, ton code l'exécute, le résultat revient dans la conversation, et le modèle décide de la suite, jusqu'à pouvoir répondre. Ici, il interroge la base des livraisons en SQL. Sa première requête est fausse : il lit l'erreur et se corrige tout seul. Tu vas écrire cette boucle, avec son journal et sa limite de tours.",
+ "deja": "Les outils de la leçon précédente, les boucles et le SQL.",
+ "nouveau": "La boucle d'agent, l'historique qui grandit, le journal des actions, et le nombre maximal de tours.",
+ "code": "import ia\nllm = ia.LLM()\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    journal = []\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        if reponse.outil is None:\n            return reponse.texte, journal\n        requete = reponse.outil[\"arguments\"][\"requete\"]\n        resultat = ia.executer_sql(requete)\n        journal.append(requete)\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\", journal\ntexte, journal = agent(\"Quel est le retard moyen par ville ?\")\nfor i, requete in enumerate(journal):\n    print(\"Tour\", i + 1, \":\", requete)\nprint(texte)",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA, avec son outil executer_sql (lecture seule).",
+   "morceaux": [],
+   "sans": "ia.executer_sql n'existe pas."
+  },
+  "2": {
+   "fr": "Le modèle.",
+   "morceaux": [],
+   "sans": "il n'y a pas d'agent."
+  },
+  "3": {
+   "fr": "L'agent, dans une fonction : une question, une limite de tours.",
+   "morceaux": [
+    [
+     "tours_max=5",
+     "le garde-fou : jamais plus de 5 tours"
+    ]
+   ],
+   "sans": "tu ne pourrais pas le réutiliser."
+  },
+  "4": {
+   "fr": "La conversation commence par la question.",
+   "morceaux": [],
+   "sans": "le modèle n'aurait rien à faire."
+  },
+  "5": {
+   "fr": "Le journal : chaque requête exécutée, pour pouvoir relire ce que l'agent a fait.",
+   "morceaux": [],
+   "sans": "tu ne saurais pas ce que l'agent a fait."
+  },
+  "6": {
+   "fr": "Un tour : le modèle agit, ton code exécute, le résultat revient.",
+   "morceaux": [
+    [
+     "for tour in range(tours_max):",
+     "au plus tours_max tours"
+    ]
+   ],
+   "sans": "l'agent ne pourrait faire qu'une action."
+  },
+  "7": {
+   "fr": "Le modèle relit toute la conversation, et choisit : demander l'outil, ou répondre.",
+   "morceaux": [],
+   "sans": "rien ne se passerait."
+  },
+  "8": {
+   "fr": "Plus d'outil demandé ? Il a fini.",
+   "morceaux": [],
+   "sans": "la boucle ne s'arrêterait jamais d'elle-même."
+  },
+  "9": {
+   "fr": "On renvoie sa réponse et le journal.",
+   "morceaux": [],
+   "sans": "la réponse serait perdue."
+  },
+  "10": {
+   "fr": "La requête SQL qu'il a écrite.",
+   "morceaux": [],
+   "sans": "tu ne pourrais pas l'exécuter."
+  },
+  "11": {
+   "fr": "Ton code l'exécute. Au premier tour, elle est fausse : le résultat est un message d'erreur.",
+   "morceaux": [],
+   "sans": "le modèle n'aurait aucun résultat."
+  },
+  "12": {
+   "fr": "On note la requête dans le journal.",
+   "morceaux": [],
+   "sans": "le journal resterait vide."
+  },
+  "13": {
+   "fr": "La demande du modèle rejoint la conversation…",
+   "morceaux": [],
+   "sans": "le modèle oublierait ce qu'il a demandé."
+  },
+  "14": {
+   "fr": "…puis le résultat, même si c'est une erreur. C'est en lisant l'erreur que le modèle se corrige.",
+   "morceaux": [],
+   "sans": "le modèle ne verrait jamais le résultat."
+  },
+  "16": {
+   "fr": "On lance l'agent. (La ligne 15, la sortie de secours au bout de tours_max tours, ne sert pas ici.)",
+   "morceaux": [],
+   "sans": "rien ne se passerait."
+  },
+  "17": {
+   "fr": "Pour chaque requête du journal…",
+   "morceaux": [],
+   "sans": "tu ne verrais pas le journal."
+  },
+  "18": {
+   "fr": "…son numéro de tour. La première oublie la jointure : la colonne ville est dans la table clients. La deuxième la corrige.",
+   "morceaux": [],
+   "sans": "tu ne vois pas les tentatives."
+  },
+  "19": {
+   "fr": "La réponse finale, tirée du résultat de la bonne requête.",
+   "morceaux": [],
+   "sans": "tu ne vois pas la réponse."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Au premier tour, la requête utilise une colonne ville qui n'existe pas dans livraisons.",
+   "ligne": "resultat = ia.executer_sql(requete)",
+   "question": "Que fait l'agent au tour suivant ?",
+   "choix": [
+    [
+     "Il s'arrête en erreur",
+     "Non : l'erreur n'est qu'un résultat comme un autre, renvoyé dans la conversation."
+    ],
+    [
+     "Il lit le message d'erreur et réécrit sa requête avec une jointure",
+     "Oui : c'est toute la force d'un agent. Il essaie, observe, corrige."
+    ],
+    [
+     "Il répond quand même",
+     "Non : il n'a pas encore de résultat."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "À chaque tour, deux messages s'ajoutent.",
+   "ligne": "messages.append(…)",
+   "question": "Que devient le coût de chaque tour ?",
+   "choix": [
+    [
+     "Il augmente : le modèle relit toute la conversation à chaque tour",
+     "Oui : un agent de 10 tours paie la question 10 fois, et les résultats de plus en plus de fois. L'exercice 6 le mesure."
+    ],
+    [
+     "Il reste le même",
+     "Non."
+    ],
+    [
+     "Il baisse",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Une question impossible fait tourner l'agent en rond.",
+   "ligne": "for tour in range(tours_max):",
+   "question": "À quoi sert tours_max ?",
+   "choix": [
+    [
+     "À garantir que la boucle s'arrête, et donc que la facture a une limite",
+     "Oui : sans limite, un agent qui tourne en rond coûte indéfiniment."
+    ],
+    [
+     "À rendre l'agent plus intelligent",
+     "Non."
+    ],
+    [
+     "À rien",
+     "Non : c'est le premier garde-fou de tout agent."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : la condition d'arrêt, puis l'ajout du résultat à la conversation.",
+  "code": "import ia\nllm = ia.LLM()\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    journal = []\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        if reponse.outil is ___:\n            return reponse.texte, journal\n        requete = reponse.outil[\"arguments\"][\"requete\"]\n        resultat = ia.executer_sql(requete)\n        journal.append(requete)\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"___\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\", journal\ntexte, journal = agent(\"Quel est le retard moyen par ville ?\")\nfor i, requete in enumerate(journal):\n    print(\"Tour\", i + 1, \":\", requete)\nprint(texte)",
+  "trous": [
+   {
+    "ok": [
+     "None"
+    ],
+    "indice": "Premier trou : la valeur de reponse.outil quand le modèle n'en demande plus."
+   },
+   {
+    "ok": [
+     "outil"
+    ],
+    "indice": "Deuxième trou : le rôle du message qui contient le résultat."
+   }
+  ],
+  "bravo": "C'est juste : c'est la boucle de tous les agents, de la plus simple aux plus élaborées."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code ne plante pas, mais l'agent répète la même requête fausse, puis abandonne. Il ne voit jamais le résultat de ses actions.",
+   "code": "import ia\nllm = ia.LLM()\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    journal = []\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        if reponse.outil is None:\n            return reponse.texte, journal\n        requete = reponse.outil[\"arguments\"][\"requete\"]\n        resultat = ia.executer_sql(requete)\n        journal.append(requete)\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n    return f\"Pas de réponse en {tours_max} tours.\", journal\ntexte, journal = agent(\"Quel est le retard moyen par ville ?\")\nfor i, requete in enumerate(journal):\n    print(\"Tour\", i + 1, \":\", requete)\nprint(texte)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "texte": "D'après la base de livraisons : ville = Lyon, retard_moyen = 30.0 ; ville = Reims, retard_moyen = 7.8 ; ville = Lille, retard_moyen = 6.5.",
+     "journal": [
+      "SELECT ville, ROUND(AVG(retard), 1) AS retard_moyen FROM livraisons GROUP BY ville ORDER BY retard_moyen DESC",
+      "SELECT c.ville, ROUND(AVG(l.retard), 1) AS retard_moyen FROM livraisons l JOIN clients c ON c.id = l.client_id GROUP BY c.ville ORDER BY retard_moyen DESC"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : sans le résultat dans la conversation, le modèle ne sait pas que sa requête a échoué.",
+    "solution": "import ia\nllm = ia.LLM()\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    journal = []\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        if reponse.outil is None:\n            return reponse.texte, journal\n        requete = reponse.outil[\"arguments\"][\"requete\"]\n        resultat = ia.executer_sql(requete)\n        journal.append(requete)\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\", journal\ntexte, journal = agent(\"Quel est le retard moyen par ville ?\")\nfor i, requete in enumerate(journal):\n    print(\"Tour\", i + 1, \":\", requete)\nprint(texte)"
+   }
+  },
+  {
+   "consigne": "Ce code ne plante pas, mais l'agent s'arrête au premier tour, sans répondre. Regarde la limite.",
+   "code": "import ia\nllm = ia.LLM()\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    journal = []\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        if reponse.outil is None:\n            return reponse.texte, journal\n        requete = reponse.outil[\"arguments\"][\"requete\"]\n        resultat = ia.executer_sql(requete)\n        journal.append(requete)\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\", journal\ntexte, journal = agent(\"Quel est le retard moyen par ville ?\", tours_max=1)\nfor i, requete in enumerate(journal):\n    print(\"Tour\", i + 1, \":\", requete)\nprint(texte)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "texte": "D'après la base de livraisons : ville = Lyon, retard_moyen = 30.0 ; ville = Reims, retard_moyen = 7.8 ; ville = Lille, retard_moyen = 6.5.",
+     "journal": [
+      "SELECT ville, ROUND(AVG(retard), 1) AS retard_moyen FROM livraisons GROUP BY ville ORDER BY retard_moyen DESC",
+      "SELECT c.ville, ROUND(AVG(l.retard), 1) AS retard_moyen FROM livraisons l JOIN clients c ON c.id = l.client_id GROUP BY c.ville ORDER BY retard_moyen DESC"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : il lui faut 3 tours (une requête fausse, une juste, la réponse). Une limite trop basse empêche l'agent de se corriger.",
+    "solution": "import ia\nllm = ia.LLM()\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    journal = []\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        if reponse.outil is None:\n            return reponse.texte, journal\n        requete = reponse.outil[\"arguments\"][\"requete\"]\n        resultat = ia.executer_sql(requete)\n        journal.append(requete)\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\", journal\ntexte, journal = agent(\"Quel est le retard moyen par ville ?\")\nfor i, requete in enumerate(journal):\n    print(\"Tour\", i + 1, \":\", requete)\nprint(texte)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris agent_cout(question, tours_max=5), comme l'agent de la leçon, mais qui renvoie la réponse et le coût total de tous les appels au modèle (la somme des .cout), au lieu du journal.",
+  "indices": [
+   "cout = 0.0 avant la boucle, puis cout += reponse.cout juste après chaque appel.",
+   "return reponse.texte, cout"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : tu sais maintenant ce que coûte chaque question posée à ton agent.",
+   "appels": [
+    {
+     "appel": "agent_cout(\"Quel est le retard moyen par ville ?\")",
+     "attendu": [
+      "D'après la base de livraisons : ville = Lyon, retard_moyen = 30.0 ; ville = Reims, retard_moyen = 7.8 ; ville = Lille, retard_moyen = 6.5.",
+      0.0059310000000000005
+     ]
+    },
+    {
+     "appel": "agent_cout(\"Quel est le chiffre d'affaires total ?\")",
+     "attendu": [
+      "D'après la base de livraisons : total = 3088.",
+      0.0021869999999999997
+     ]
+    },
+    {
+     "appel": "agent_cout(\"Quel est le retard moyen par ville ?\", tours_max=1)",
+     "attendu": [
+      "Pas de réponse en 1 tours.",
+      0.001803
+     ]
+    }
+   ],
+   "solution": "import ia\nllm = ia.LLM()\ndef agent_cout(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    cout = 0.0\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        cout += reponse.cout\n        if reponse.outil is None:\n            return reponse.texte, cout\n        resultat = ia.executer_sql(**reponse.outil[\"arguments\"])\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\", cout\nprint(agent_cout(\"Quel est le retard moyen par ville ?\"))"
+  }
+ }
+}

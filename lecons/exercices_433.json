@@ -1,0 +1,21 @@
+[
+ {
+  "titre": "Lister et nettoyer",
+  "consigne": "Crée deux volumes, essai1 et essai2, affiche la liste des volumes, puis supprime essai1.",
+  "indice": "docker volume create, docker volume ls, docker volume rm.",
+  "code": null,
+  "solution": "docker volume create essai1\ndocker volume create essai2\ndocker volume ls\ndocker volume rm essai1",
+  "pourquoi": "Les volumes ne disparaissent jamais tout seuls : de temps en temps, docker volume ls permet de faire le ménage.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker volume create essai1\ndocker volume create essai2\ndocker volume ls\ndocker volume rm essai1",
+   "bravo": "Juste.",
+   "volumes_attendus": true,
+   "sortie": [
+    "VOLUME NAME"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ }
+]

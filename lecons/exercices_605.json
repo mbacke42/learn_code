@@ -1,0 +1,140 @@
+[
+ {
+  "titre": "Le prix de la précision",
+  "consigne": "Pour la première réclamation, range dans r_vague et r_precis les réponses complètes (sans .texte) aux deux prompts, puis dans ecart la différence de tokens d'entrée (r_precis.jetons_entree − r_vague.jetons_entree). Affiche-les.",
+  "indice": "Une réponse a .jetons_entree, .jetons_sortie et .cout.",
+  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\n",
+  "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\nr_vague = llm.repondre(prompt_vague(df[\"texte\"][0]))\nr_precis = llm.repondre(prompt_precis(df[\"texte\"][0]))\necart = r_precis.jetons_entree - r_vague.jetons_entree\nprint(r_vague.jetons_entree, r_precis.jetons_entree, ecart)",
+  "pourquoi": "Une consigne précise coûte quelques tokens de plus à chaque appel ; une réponse inutilisable coûte bien plus cher.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\nr_vague = llm.repondre(prompt_vague(df[\"texte\"][0]))\nr_precis = llm.repondre(prompt_precis(df[\"texte\"][0]))\necart = r_precis.jetons_entree - r_vague.jetons_entree\nprint(r_vague.jetons_entree, r_precis.jetons_entree, ecart)",
+   "resultats": [
+    "ecart"
+   ],
+   "aides": {
+    "ecart": "Fais la différence des jetons_entree des deux réponses."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Sans « uniquement »",
+  "consigne": "Écris prompt_bavard(texte) : le prompt précis, mais sans la phrase sur le format. Range la réponse (le texte) pour la première réclamation dans reponse, et dans est_categorie le test reponse in CATEGORIES. Affiche les deux.",
+  "indice": "Recopie prompt_precis et enlève la deuxième ligne de consigne.",
+  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\n",
+  "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\ndef prompt_bavard(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéclamation : {texte}\"\nreponse = llm.repondre(prompt_bavard(df[\"texte\"][0])).texte\nest_categorie = reponse in CATEGORIES\nprint(reponse, est_categorie)",
+  "pourquoi": "La bonne catégorie est dans la phrase, mais la phrase n'est pas une catégorie. Ton code devrait la chercher dedans, ce qui est fragile : mieux vaut exiger le format.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "reponse": "La catégorie de cette réclamation est : retard. Le client semble mécontent et attend une réponse rapide.",
+    "est_categorie": false
+   },
+   "autres": [],
+   "affiche": [
+    "reponse"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : est_categorie vaut False."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Sur les 200 réclamations",
+  "consigne": "Enlève .head(20) pour garder les 200 réclamations. Range dans predites la réponse du prompt précis pour chacune, puis dans exactitude la part de bonnes réponses. Affiche-la.",
+  "indice": "sum(p == c for p, c in zip(predites, df[\"categorie\"])) / len(df)",
+  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\n",
+  "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\npredites = [llm.repondre(prompt_precis(t)).texte for t in df[\"texte\"]]\nexactitude = sum(p == c for p, c in zip(predites, df[\"categorie\"])) / len(df)\nprint(exactitude)",
+  "pourquoi": "Mesurer sur 200 messages, pas sur 3 essais à la main : c'est la seule façon de savoir si un prompt est bon.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\npredites = [llm.repondre(prompt_precis(t)).texte for t in df[\"texte\"]]\nexactitude = sum(p == c for p, c in zip(predites, df[\"categorie\"])) / len(df)\nprint(exactitude)",
+   "resultats": [
+    "exactitude"
+   ],
+   "aides": {
+    "exactitude": "Divise le nombre de bonnes réponses par 200."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Lire les erreurs",
+  "consigne": "Sur les 200 réclamations, ajoute une colonne predite (la réponse du prompt précis). Range dans erreurs les lignes où predite diffère de categorie, dans nb_erreurs leur nombre, et dans piege la catégorie que le modèle répond le plus souvent à tort. Affiche-les, avec quelques textes d'erreurs.",
+  "indice": "erreurs[\"predite\"].value_counts().idxmax()",
+  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\n",
+  "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\ndf[\"predite\"] = [llm.repondre(prompt_precis(t)).texte for t in df[\"texte\"]]\nerreurs = df[df[\"predite\"] != df[\"categorie\"]]\nnb_erreurs = len(erreurs)\npiege = erreurs[\"predite\"].value_counts().idxmax()\nprint(nb_erreurs, piege)\nprint(erreurs[[\"texte\", \"categorie\"]].head())",
+  "pourquoi": "Lis les textes : ils contiennent tous « livraison » ou « livré ». Le modèle s'accroche à ce mot et répond « retard ». Lire les erreurs, c'est le travail principal quand on améliore un prompt.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_erreurs": 23,
+    "piege": "retard"
+   },
+   "autres": [],
+   "affiche": [
+    "piege"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Des exemples ciblés",
+  "consigne": "Écris prompt_exemples(texte, exemples) : le prompt précis, suivi d'une ligne « Exemples : », puis une ligne « Réclamation : <texte> -> <catégorie> » par exemple, puis la réclamation à classer. Prends comme exemples les 3 premières erreurs de l'exercice précédent (avec leur vraie catégorie), et range dans exactitude_exemples la part de bonnes réponses sur les 200. Affiche-la.",
+  "indice": "exemples = list(zip(erreurs[\"texte\"][:3], erreurs[\"categorie\"][:3]))",
+  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\n",
+  "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\ndef prompt_exemples(texte, exemples):\n    lignes = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in exemples)\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie.\\nExemples :\\n{lignes}\\n\\nRéclamation : {texte}\"\ndf[\"predite\"] = [llm.repondre(prompt_precis(t)).texte for t in df[\"texte\"]]\nerreurs = df[df[\"predite\"] != df[\"categorie\"]]\nexemples = list(zip(erreurs[\"texte\"][:3], erreurs[\"categorie\"][:3]))\npredites = [llm.repondre(prompt_exemples(t, exemples)).texte for t in df[\"texte\"]]\nexactitude_exemples = sum(p == c for p, c in zip(predites, df[\"categorie\"])) / len(df)\nprint(exactitude_exemples)",
+  "pourquoi": "De 0,885 à 0,97 avec trois exemples bien choisis, pris parmi les erreurs. C'est le « few-shot prompting ». Attention : ici, on note sur les mêmes 200 messages ; la leçon 619 refait la mesure honnêtement, sur des messages mis de côté.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\ndef prompt_exemples(texte, exemples):\n    lignes = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in exemples)\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie.\\nExemples :\\n{lignes}\\n\\nRéclamation : {texte}\"\ndf[\"predite\"] = [llm.repondre(prompt_precis(t)).texte for t in df[\"texte\"]]\nerreurs = df[df[\"predite\"] != df[\"categorie\"]]\nexemples = list(zip(erreurs[\"texte\"][:3], erreurs[\"categorie\"][:3]))\npredites = [llm.repondre(prompt_exemples(t, exemples)).texte for t in df[\"texte\"]]\nexactitude_exemples = sum(p == c for p, c in zip(predites, df[\"categorie\"])) / len(df)\nprint(exactitude_exemples)",
+   "resultats": [
+    "exactitude_exemples"
+   ],
+   "aides": {
+    "exactitude_exemples": "Mets les 3 premières erreurs en exemples, puis mesure sur les 200."
+   },
+   "bravo": "C'est juste : presque tous les pièges sont corrigés.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Un message hors sujet",
+  "consigne": "Classe avec le prompt précis le message « Bonjour, quels sont vos horaires d'ouverture ? ». Range la réponse dans reponse, et dans est_permise le test reponse in CATEGORIES. Affiche les deux.",
+  "indice": "llm.repondre(prompt_precis(\"…\")).texte",
+  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\n",
+  "solution": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\nreponse = llm.repondre(prompt_precis(\"Bonjour, quels sont vos horaires d'ouverture ?\")).texte\nest_permise = reponse in CATEGORIES\nprint(reponse, est_permise)",
+  "pourquoi": "Le modèle répond « autre », qui n'est pas dans ta liste : même avec une liste fermée, un LLM peut en sortir. Ton code doit toujours vérifier la réponse, c'est la leçon suivante.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "reponse": "autre",
+    "est_permise": false
+   },
+   "autres": [],
+   "affiche": [
+    "reponse"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : est_permise vaut False."
+  },
+  "n": 6,
+  "niveau": "Facile"
+ }
+]

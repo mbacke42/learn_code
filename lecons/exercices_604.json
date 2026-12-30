@@ -1,0 +1,179 @@
+[
+ {
+  "titre": "Froid ou chaud",
+  "consigne": "Avec la fonction probabilites (dans le code de départ), range dans p_bas la probabilité du premier mot à température 0,2, et dans p_haut la même à température 2. Affiche les deux.",
+  "indice": "probabilites(logits, 0.2)[0]",
+  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\n",
+  "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np_bas = probabilites(logits, 0.2)[0]\np_haut = probabilites(logits, 2.0)[0]\nprint(p_bas, p_haut)",
+  "pourquoi": "À 0,2, le premier mot est presque sûr. À 2, les autres mots ont leur chance.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np_bas = probabilites(logits, 0.2)[0]\np_haut = probabilites(logits, 2.0)[0]\nprint(p_bas, p_haut)",
+   "resultats": [
+    "p_bas",
+    "p_haut"
+   ],
+   "aides": {
+    "p_bas": "Température 0.2.",
+    "p_haut": "Température 2.0."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Presque zéro",
+  "consigne": "Calcule p_max, la plus grande probabilité à température 0,01. Affiche-la.",
+  "indice": "probabilites(logits, 0.01).max()",
+  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\n",
+  "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np_max = probabilites(logits, 0.01).max()\nprint(p_max)",
+  "pourquoi": "À température presque nulle, le tirage devient le choix glouton. Les API acceptent 0, ce qui veut dire : toujours le plus probable.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np_max = probabilites(logits, 0.01).max()\nprint(p_max)",
+   "resultats": [
+    "p_max"
+   ],
+   "aides": {
+    "p_max": "Le maximum des probabilités à 0.01."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Mesurer l'incertitude",
+  "consigne": "L'entropie mesure l'incertitude d'un choix : −Σ p × log(p). Écris entropie(p), puis calcule h_bas à température 0,5 et h_haut à température 2. Affiche les deux.",
+  "indice": "-(p * np.log(p)).sum()",
+  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\n",
+  "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef entropie(p):\n    return -(p * np.log(p)).sum()\nh_bas = entropie(probabilites(logits, 0.5))\nh_haut = entropie(probabilites(logits, 2.0))\nprint(h_bas, h_haut)",
+  "pourquoi": "Plus la température est haute, plus l'entropie l'est aussi : le modèle hésite davantage. C'est la même entropie que celle de la perte des réseaux de neurones.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef entropie(p):\n    return -(p * np.log(p)).sum()\nh_bas = entropie(probabilites(logits, 0.5))\nh_haut = entropie(probabilites(logits, 2.0))\nprint(h_bas, h_haut)",
+   "resultats": [
+    "h_bas",
+    "h_haut"
+   ],
+   "aides": {
+    "h_bas": "L'entropie à 0.5.",
+    "h_haut": "L'entropie à 2.0."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Mille tirages",
+  "consigne": "À température 1, tire 1 000 mots d'un coup (rng = np.random.default_rng(0), puis rng.choice(mots, size=1000, p=p)). Range dans part la proportion de tirages égaux au premier mot, et affiche-la à côté de sa probabilité.",
+  "indice": "(tirages == mots[0]).mean()",
+  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\n",
+  "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np = probabilites(logits, 1.0)\nrng = np.random.default_rng(0)\ntirages = rng.choice(mots, size=1000, p=p)\npart = (tirages == mots[0]).mean()\nprint(part, p[0])",
+  "pourquoi": "La proportion est proche de la probabilité, sans être égale : c'est le hasard. Deux appels au même modèle peuvent donc répondre différemment.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\np = probabilites(logits, 1.0)\nrng = np.random.default_rng(0)\ntirages = rng.choice(mots, size=1000, p=p)\npart = (tirages == mots[0]).mean()\nprint(part, p[0])",
+   "resultats": [
+    "part"
+   ],
+   "aides": {
+    "part": "La part de tirages égaux à mots[0]."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 0.05
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Top-p",
+  "consigne": "Le top-p garde les mots les plus probables jusqu'à ce que leurs probabilités cumulées atteignent le seuil. Avec seuil = 0.8 et la température 1, range dans gardes la liste de ces mots, du plus probable au moins probable. Affiche-la.",
+  "indice": "np.argsort(p)[::-1] trie les positions ; np.cumsum fait le cumul. Garde les mots tant que le cumul est sous le seuil, plus celui qui le franchit.",
+  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\nseuil = 0.8\n",
+  "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\nscores = mm.scores(\"camion\")\nmots = list(scores)\nlogits = np.array(list(scores.values()))\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\nseuil = 0.8\np = probabilites(logits, 1.0)\nordre = np.argsort(p)[::-1]\ncumul = np.cumsum(p[ordre])\nn = int((cumul < seuil).sum()) + 1\ngardes = [mots[i] for i in ordre[:n]]\nprint(gardes)",
+  "pourquoi": "Le top-p s'adapte : si le modèle est sûr, il garde un mot ; s'il hésite, il en garde plusieurs. C'est le réglage top_p des API.",
+  "exercice": {
+   "entrees": {
+    "seuil": 0.8
+   },
+   "attendus": {
+    "gardes": [
+     "arrive",
+     "part",
+     "tombe"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {
+      "seuil": 0.5
+     },
+     "attendus": {
+      "gardes": [
+       "arrive"
+      ]
+     }
+    }
+   ],
+   "affiche": [
+    "gardes"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste."
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Les probabilités sans NumPy",
+  "consigne": "Sans NumPy, avec le module math : écris probas(scores, temperature), qui reçoit un dictionnaire {mot: logit} et renvoie un dictionnaire {mot: probabilité}.",
+  "indice": "m = max(scores.values()), puis math.exp((s - m) / temperature) pour chaque mot, et divise par la somme.",
+  "code": null,
+  "solution": "import math\ndef probas(scores, temperature):\n    m = max(scores.values())\n    e = {mot: math.exp((s - m) / temperature) for mot, s in scores.items()}\n    total = sum(e.values())\n    return {mot: x / total for mot, x in e.items()}\nprint(probas({\"arrive\": 3.0, \"part\": 2.0}, 1.0))",
+  "pourquoi": "Retirer le maximum avant l'exponentielle reste indispensable, même sans NumPy.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste, même avec des logits de 1 000.",
+   "appels": [
+    {
+     "appel": "probas({\"arrive\": 3.0, \"part\": 2.0}, 1.0)",
+     "attendu": {
+      "arrive": 0.7310585786300049,
+      "part": 0.2689414213699951
+     }
+    },
+    {
+     "appel": "probas({\"a\": 1000.0, \"b\": 999.0, \"c\": 990.0}, 1.0)",
+     "attendu": {
+      "a": 0.7310343155951328,
+      "b": 0.26893249549828524,
+      "c": 3.318890658198521e-05
+     }
+    },
+    {
+     "appel": "probas({\"x\": 1.0, \"y\": 1.0}, 0.5)",
+     "attendu": {
+      "x": 0.5,
+      "y": 0.5
+     }
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Moyen"
+ }
+]

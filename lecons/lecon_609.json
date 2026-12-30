@@ -1,0 +1,67 @@
+{
+ "id": 609,
+ "module": "Ingénierie d'IA",
+ "etape": 4,
+ "numero": 3,
+ "titre": "Mini-projet : un assistant sur les procédures",
+ "type": "projet",
+ "etapes_max": 6000,
+ "intro": "Tu assembles ton propre assistant RAG, sans la base toute faite de la bibliothèque : ton découpage et ta recherche de la leçon 607, ton prompt de la leçon 608. Puis tu prouves avec le jeu de test qu'il fait mieux que le modèle seul.",
+ "deja": "Le découpage, la recherche TF-IDF et le prompt RAG.",
+ "nouveau": "Assembler un RAG complet, de bout en bout, et le mesurer.",
+ "ecrire": {
+  "titre": "À toi de jouer",
+  "consigne": "Sans ia.BaseVectorielle : découpe les procédures (ia.lire_procedures()), fais leur TF-IDF, et écris une fonction repondre(question) qui cherche les 3 passages les plus proches, construit le prompt RAG (passages numérotés, « Je ne sais pas », citation) et renvoie le texte de la réponse du modèle. Puis, sur les 8 questions de donnees/ia/jeu_test.json, calcule exactitude_rag (la part des réponses de ta fonction qui contiennent l'attendu) et exactitude_sans (la même chose avec llm.repondre(question), sans contexte). Affiche les deux.",
+  "objectifs": [
+   [
+    "repondre",
+    "La fonction repondre(question), avec ta propre recherche"
+   ],
+   [
+    "exactitude_rag",
+    "La part de bonnes réponses avec ton RAG"
+   ],
+   [
+    "exactitude_sans",
+    "La part de bonnes réponses sans le RAG"
+   ]
+  ],
+  "indices": [
+   "Reprends decouper et chercher de la leçon 607, et prompt_rag de la leçon 608.",
+   "Si une réponse t'échappe, essaie les morceaux de lettres : TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(3, 5)).",
+   "Une réponse est juste si cas[\"attendu\"] in reponse ; sum(…) compte les True."
+  ],
+  "solution": "import ia\nimport re\nimport json\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nllm = ia.LLM()\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(3, 5))\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    return [morceaux[i] for i in np.argsort(-scores)[:k]]\ndef repondre(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p}\" for i, p in enumerate(chercher(question)))\n    prompt = f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n    return llm.repondre(prompt).texte\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\njustes_rag = sum(cas[\"attendu\"] in repondre(cas[\"question\"]) for cas in jeu)\njustes_sans = sum(cas[\"attendu\"] in llm.repondre(cas[\"question\"]).texte for cas in jeu)\nexactitude_rag = justes_rag / len(jeu)\nexactitude_sans = justes_sans / len(jeu)\nprint(exactitude_rag, exactitude_sans)",
+  "depart": "import ia",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "exactitude_rag": 1.0,
+    "exactitude_sans": 0.0
+   },
+   "autres": [],
+   "affiche": [
+    "exactitude_rag"
+   ],
+   "erreurs": [],
+   "bravo": "Bravo, l'étape du RAG est terminée : avec ton assistant fait main, le modèle passe de 0 bonne réponse sur 8 à 8 sur 8, et il dit « Je ne sais pas » quand la réponse n'existe pas.",
+   "requis": [
+    [
+     "def repondre\\(",
+     "Écris une fonction repondre(question)."
+    ],
+    [
+     "TfidfVectorizer",
+     "Fais ta propre recherche, avec TfidfVectorizer."
+    ]
+   ],
+   "interdits": [
+    [
+     "BaseVectorielle",
+     "Ici, pas de base toute faite : découpe et cherche toi-même, comme à la leçon 607."
+    ]
+   ],
+   "solution": "import ia\nimport re\nimport json\nimport numpy as np\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nllm = ia.LLM()\ndef decouper(texte, taille=40):\n    corps = re.sub(r\"^#.*\\n\", \"\", texte.strip())\n    phrases = re.split(r\"(?<=[.!?])\\s+\", corps)\n    morceaux, courant = [], []\n    for p in phrases:\n        if courant and len(\" \".join(courant + [p]).split()) > taille:\n            morceaux.append(\" \".join(courant))\n            courant = []\n        courant.append(p)\n    morceaux.append(\" \".join(courant))\n    return morceaux\nmorceaux, sources = [], []\nfor nom, texte in ia.lire_procedures().items():\n    for m in decouper(texte):\n        morceaux.append(m)\n        sources.append(nom)\nvec = TfidfVectorizer(analyzer=\"char_wb\", ngram_range=(3, 5))\nX = vec.fit_transform(morceaux)\ndef chercher(question, k=3):\n    scores = (X @ vec.transform([question]).T).toarray().ravel()\n    return [morceaux[i] for i in np.argsort(-scores)[:k]]\ndef repondre(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p}\" for i, p in enumerate(chercher(question)))\n    prompt = f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\n    return llm.repondre(prompt).texte\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\njustes_rag = sum(cas[\"attendu\"] in repondre(cas[\"question\"]) for cas in jeu)\njustes_sans = sum(cas[\"attendu\"] in llm.repondre(cas[\"question\"]).texte for cas in jeu)\nexactitude_rag = justes_rag / len(jeu)\nexactitude_sans = justes_sans / len(jeu)\nprint(exactitude_rag, exactitude_sans)"
+  }
+ }
+}

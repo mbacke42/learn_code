@@ -15,7 +15,7 @@ async function api(chemin, corps) {
   try {
     r = await fetch("/api/" + chemin, corps ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) } : {});
   } catch (e) {
-    $("panne").textContent = "L'application est arrêtée. Relance « bash lancer.sh » dans le terminal de VS Code, puis réessaie.";
+    $("panne").textContent = "L'application est arrêtée. Relance-la (« bash lancer.sh » sur Mac et Linux, « lancer.bat » sous Windows), puis réessaie.";
     $("panne").hidden = false;
     throw e;
   }
@@ -66,6 +66,19 @@ function renduVariables(s, p, D, trace, compact) {
   const neuf = (n) => !p || p.fn !== s.fn || JSON.stringify(p.vars[n]) !== JSON.stringify(s.vars[n]);
   let noms = Object.keys(s.vars);
   if (s.scene != null || s.tamis || s.image != null) noms = [...noms.filter(neuf), ...noms.filter((n) => !neuf(n))];
+  if (trace.git && s.tamis && s.tamis.t === "git") {            /* Git : chaque fichier et son état */
+    const x = s.tamis, ET = { non_suivi: "non suivi", modifie: "modifié", propre: "enregistré", supprime: "supprimé", ignore: "ignoré", conflit: "en conflit", hors: "hors dépôt" };
+    const att = new Set(x.attente.map((d) => d.nom));
+    const liste = x.dossier.map((d) => `<div class="var-chip ${d.neuf ? "neuf" : ""}"><span class="vn">${esc(d.nom)}</span><span class="vv">${esc(ET[d.etat] || d.etat)}${att.has(d.nom) ? " · prêt" : ""}</span></div>`);
+    if (x.commits.length) liste.push(`<div class="var-chip"><span class="vn">commits</span><span class="vv">${x.commits.length}</span></div>`);
+    return liste.length ? `<div class="vars-chips">${liste.join("")}</div>` : '<p class="soft petit">Le dossier est vide pour l\'instant.</p>';
+  }
+  if (trace.docker && s.tamis && s.tamis.t === "docker") {      /* Docker : ce qui existe sur la machine à cette étape */
+    const x = s.tamis, puce = (n, v, neuf) => `<div class="var-chip ${neuf ? "neuf" : ""}"><span class="vn">${esc(n)}</span><span class="vv">${esc(v)}</span></div>`;
+    const etat = (c) => (c.etat === "running" ? "en marche" : c.etat === "created" ? "créé" : `arrêté (${c.code})`);
+    const liste = [...x.conteneurs.map((c) => puce(c.nom, etat(c), c.neuf || c.change)), ...x.images.map((i) => puce(i.nom, "image " + i.taille, i.neuf)), ...x.volumes.map((v) => puce(v.nom, "volume", v.neuf))];
+    return liste.length ? `<div class="vars-chips">${liste.join("")}</div>` : '<p class="soft petit">Rien sur la machine pour l\'instant.</p>';
+  }
   if (!noms.length) return trace.sql ? "" : '<p class="soft petit">Aucune variable pour l\'instant.</p>';
 
   const chips = [];
@@ -127,6 +140,7 @@ function peindreScene(stageEl, trace, s, p, D, lignes, filmRef, memEl) {
   if (memEl) memEl.innerHTML = aDessin ? vars : "";
   let formule = "";
   if (s.tamis && s.tamis.genre === "fenetre") glisser(stageEl.querySelector(".scene"), s.tamis);
+  if (s.tamis && s.tamis.t === "docker") animerDocker(stageEl, s.tamis, filmRef);
   if (D && D.logique) formule = dessinLogique(stageEl.querySelector(".logique"), D.logique, s, trace.steps.slice(0, trace.steps.indexOf(s) + 1));
   if (D && D.descente) dessinDescente(stageEl.querySelector(".descente"), D.descente, s, trace.steps.slice(0, trace.steps.indexOf(s) + 1));
   if (D && D.reseau) dessinReseau(stageEl.querySelector(".reseau"), D.reseau, s, trace.steps.slice(0, trace.steps.indexOf(s) + 1));
@@ -162,8 +176,16 @@ function peindreScene(stageEl, trace, s, p, D, lignes, filmRef, memEl) {
 }
 
 /* Sortie écran : un tableau (colonnes alignées par des espaces) ne se replie pas, il défile */
-function ecrireSortie(pre, texte) {
-  pre.textContent = texte;
+function ecrireSortie(pre, texte, nouveau) {
+  /* commandes (Git, Docker) : ce qu'a écrit la commande en cours ressort, l'ancien est grisé, et on fait défiler jusqu'à lui */
+  const n = nouveau ? nouveau.replace(/\n$/, "") : "";
+  if (n && texte.endsWith(n) && texte.length > n.length) {
+    pre.innerHTML = `<span class="ancien">${esc(texte.slice(0, texte.length - n.length))}</span><span class="recent">${esc(n)}</span>`;
+    requestAnimationFrame(() => { const r = pre.querySelector(".recent"); if (r) pre.scrollTop = Math.max(0, r.offsetTop - pre.offsetTop - 4); });
+  } else {
+    pre.textContent = texte;
+    if (nouveau !== undefined) pre.scrollTop = 0;
+  }
   pre.classList.toggle("tableau", texte.split("\n").filter((x) => /\S {2,}\S/.test(x)).length >= 2);
 }
 
@@ -576,7 +598,10 @@ function brancherTransport(root, S, onStep, tete) {
 /* ---------- Coloration syntaxique (Python & SQL), sur le texte brut puis échappée ---------- */
 const MOTS_PY = new Set("from import as def return for in while if elif else and or not True False None range len print round sum min max float int str list dict lambda with class try except is pass break continue".split(" "));
 const MOTS_SQL = new Set("SELECT FROM WHERE JOIN LEFT RIGHT INNER FULL ON GROUP BY HAVING ORDER ASC DESC LIMIT WITH AS OVER PARTITION ROUND AVG SUM COUNT MIN MAX AND OR NOT IS NULL IN DISTINCT CASE WHEN THEN ELSE END QUALIFY UNION ALL".split(" "));
+const MOTS_DOCKER = new Set("docker curl run ps stop start restart rm rmi logs exec images pull volume create ls build compose up down push tag inspect network kill history network FROM WORKDIR COPY ADD RUN CMD ENTRYPOINT ENV EXPOSE ARG USER LABEL VOLUME AS services image ports environment volumes depends_on command networks container_name working_dir restart".split(" "));
 function colorerLigne(ligne, estSql) {
+  if (estSql === "docker") return colorerDocker(ligne);
+  if (estSql === "git") return colorerDocker(ligne, MOTS_GIT);
   const re = estSql
     ? /(--.*$)|('(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g
     : /(#.*$)|('(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)/g;
@@ -593,6 +618,33 @@ function colorerLigne(ligne, estSql) {
   }
   return out + esc(ligne.slice(i));
 }
+
+const MOTS_GIT = new Set("git init status add commit log diff show restore reset revert rm mv branch switch checkout merge tag stash clone remote push pull fetch config blame ls-files rebase cherry-pick reflog clean echo cat ls mkdir cd touch pwd origin main HEAD".split(" "));
+function colorerDocker(ligne, MOTS = MOTS_DOCKER) {
+  const re = /(#.*$)|('(?:[^'\\]|\\.)*'?|"(?:[^"\\]|\\.)*"?)|((?:^|(?<=\s))--?[A-Za-z][\w-]*)|(\b\d+(?::\d+)?\b)|([A-Za-z_][\w.\/:-]*)/g;
+  let out = "", i = 0, m;
+  while ((m = re.exec(ligne))) {
+    out += esc(ligne.slice(i, m.index));
+    const t = esc(m[0]);
+    if (m[1]) out += `<span class="syn-cm">${t}</span>`;
+    else if (m[2]) out += `<span class="syn-str">${t}</span>`;
+    else if (m[3]) out += `<span class="syn-opt">${t}</span>`;
+    else if (m[4]) out += `<span class="syn-num">${t}</span>`;
+    else if (MOTS.has(m[0]) || (m[0].endsWith(":") && MOTS.has(m[0].slice(0, -1)))) out += m[0].endsWith(":") ? `<span class="syn-kw">${esc(m[0].slice(0, -1))}</span>:` : `<span class="syn-kw">${t}</span>`;
+    else out += t;
+    i = re.lastIndex;
+  }
+  return out + esc(ligne.slice(i));
+}
+const estDockerfile = (code) => /^(?:\s*(?:#.*)?\n)*\s*(FROM|ARG)\s/.test(code || "");
+/* le nom du fichier montré dans l'éditeur d'une leçon Docker : Dockerfile, ou une suite de commandes */
+const estCompose = (code) => /^(?:\s*(?:#.*)?\n)*\s*(services|version|name)\s*:/.test(code || "");
+const fichierDocker = (L, code, ex) => {
+  const mode = (ex && ex.mode) || (L.docker && L.docker.mode);
+  return mode === "dockerfile" || (!mode && estDockerfile(code)) ? "Dockerfile" : mode === "compose" || (!mode && estCompose(code)) ? "compose.yaml" : "commandes.sh";
+};
+const estCodeDocker = (code) => estDockerfile(code) || estCompose(code) || /^(?:\s*(?:#.*)?\n)*\s*(docker|curl|cat\s*>)/.test(code);
+const estCodeGit = (code) => /^(?:\s*(?:#.*)?\n)*\s*git\b/.test(code || "");
 
 /* Le code coloré et surligné derrière la zone de saisie ; la gouttière suit les lignes repliées. */
 function peindreOverlay(code, gutter, mirror, opt = {}) {
@@ -634,6 +686,7 @@ function detecterNeurone(code) {
   return null;
 }
 function detecterCurseurs(code) {
+  if (estCodeDocker(code) || estCodeGit(code)) return [];
   if (!detecterNeurone(code)) return curseursDuCode(code, /^\s*(select|with)\b/i.test(code));
   const c = [];
   if (/^\s*taux\s*=\s*-?[\d.]+/m.test(code)) c.push({ nom: "taux", avant: "taux = ", min: 0.5, max: 8, pas: 0.5, decimales: 1, aide: "Taille des corrections à chaque tour" });
@@ -785,6 +838,29 @@ function construireProgression(r, S, lignes, boucle, neur, suivre) {
     const E = t.sc.etapes, val = E.map((e) => { const m = e.t.match(/(\d+)\s*%/); return m ? +m[1] / 100 : null; });
     return { mode: "scene", kScene: t.k, titre: "Information gardée", aide: "clique un point", labels: E.map((_, i) => `${i + 1}`), series: [{ nom: "information", v: val, c: "var(--hot)" }], pct: true, pied: (i) => E[i].t };
   }
+  /* 4 bis. Docker : conteneurs en marche après chaque commande */
+  if (r.git && S.length > 1) {                       /* Git : les commits du dépôt après chaque commande */
+    const n = S.map((s) => (s.tamis && s.tamis.commits ? s.tamis.commits.length : 0));
+    return { mode: "etapes", titre: "Commits dans le dépôt après chaque commande", aide: "clique une barre", barres: n, labels: S.map((s) => s.partie || `L${s.l}`), k: S.map((_, k) => k),
+             pied: (i) => `ligne ${S[i].l}, ${S[i].partie === "fichier" ? "fichier modifié" : ["cat", "ls", "cd", "mkdir", "rm", "mv", "pwd"].includes(S[i].partie) ? S[i].partie : "git " + S[i].partie} : ${n[i]} commit${n[i] > 1 ? "s" : ""}` };
+  }
+  if (r.docker && S.length > 1) {
+    const B = (s) => s.tamis && s.tamis.build;
+    if (S.some((s) => B(s) && !B(s).fini)) {          /* Dockerfile : la taille de l'image après chaque instruction */
+      let der = 0;
+      const n = S.map((s) => (B(s) ? (der = Math.round(B(s).mo_n)) : der));
+      return { mode: "etapes", titre: "Taille de l'image (Mo) après chaque ligne", aide: "clique une barre", barres: n, labels: S.map((s) => (B(s) && !B(s).fini ? s.partie : "run")), k: S.map((_, k) => k),
+               pied: (i) => `ligne ${S[i].l} : ${n[i]} Mo${B(S[i]) && B(S[i]).couches.length && B(S[i]).couches[B(S[i]).couches.length - 1].cache ? " (couche reprise du cache)" : ""}` };
+    }
+    if (S.some((s) => s.partie === "build" && B(s))) {   /* commandes : le temps de chaque construction, pour voir le cache */
+      const n = S.map((s) => (s.partie === "build" && B(s) ? Math.max(0.1, +(+B(s).secondes).toFixed(1)) : 0));
+      return { mode: "etapes", titre: "Temps de chaque construction (secondes)", aide: "clique une barre", barres: n, labels: S.map((s) => s.partie || `L${s.l}`), k: S.map((_, k) => k),
+               pied: (i) => (n[i] ? `ligne ${S[i].l}, docker build : ${String(n[i]).replace(".", ",")} s${n[i] < 1 ? " grâce au cache" : ""}` : `ligne ${S[i].l} : pas de construction`) };
+    }
+    const enMarche = S.map((s) => (s.tamis && s.tamis.conteneurs ? s.tamis.conteneurs.filter((c) => c.etat === "running").length : 0));
+    const tous = Math.max(...enMarche) === 0, n = tous ? S.map((s) => (s.tamis && s.tamis.conteneurs ? s.tamis.conteneurs.length : 0)) : enMarche;
+    return { mode: "etapes", titre: tous ? "Conteneurs sur la machine après chaque commande" : "Conteneurs en marche après chaque commande", aide: "clique une barre", barres: n, labels: S.map((s) => s.partie || `L${s.l}`), k: S.map((_, k) => k), pied: (i) => `ligne ${S[i].l}, ${S[i].partie === "curl" ? "curl" : "docker " + S[i].partie} : ${n[i]} ${tous ? "conteneur" + (n[i] > 1 ? "s" : "") : "en marche"}` };
+  }
   /* 4. SQL : lignes gardées à chaque clause */
   if (r.sql && S.length > 1) {
     const n = S.map((s) => { const x = s.tamis || {}; if (x.genre === "filtre") return +x.garde; if (x.genre === "paquets" && x.paquets && x.paquets.some((p) => p.garde !== undefined)) return x.paquets.filter((p) => p.garde).length; return x.n !== undefined ? +x.n : null; });
@@ -926,6 +1002,88 @@ function curseursDuCode(code, estSql) {
   return c;
 }
 
+/* « Le but » : en haut d'une leçon Docker ou Git, ce qu'on cherche à obtenir, les étapes (cochées quand la ligne a tourné)
+   et le schéma de l'état final. Les données viennent de lecons/buts.json. */
+const enCode = (t) => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>");
+let butReplie = (() => { try { return localStorage.getItem("ap-but") === "1"; } catch (e) { return false; } })();
+function htmlBut(b) {
+  return `<section class="but-card ${butReplie ? "replie" : ""}" aria-label="Le but de la leçon">
+    <div class="but-txt">
+      <div class="but-tete"><span class="badge badge-pri">Le but</span><b class="but-phrase">${enCode(b.phrase)}</b>
+        <button type="button" class="btn-soft btn-xs but-plier">${butReplie ? "Voir le schéma" : "Masquer"}</button></div>
+      ${b.explication ? `<p class="soft petit but-expl">${enCode(b.explication)}</p>` : ""}
+      <ol class="but-etapes">${b.etapes.map((e, i) => `<li data-i="${i}"><b class="n">${i + 1}</b><span class="long">${enCode(e.texte)}</span><span class="court">${enCode(e.court || e.texte)}</span></li>`).join("")}</ol>
+    </div>
+    <div class="but-droite"><p class="soft petit but-legende">À la fin, si tout va bien :</p><div class="but-schema"><p class="soft petit">Le schéma arrive…</p></div></div>
+  </section>`;
+}
+function brancherBut(el) {
+  const c = el.querySelector(".but-card");
+  if (!c) return;
+  c.querySelector(".but-plier").onclick = (ev) => {
+    butReplie = !c.classList.toggle("replie") ? false : true;
+    ev.target.textContent = butReplie ? "Voir le schéma" : "Masquer";
+    try { localStorage.setItem("ap-but", butReplie ? "1" : "0"); } catch (e) {}
+    if (typeof refit === "function") refit();
+  };
+}
+/* une étape est faite quand une ligne qui la contient a tourné (et que la condition éventuelle est vraie à ce moment-là) */
+function etapeButFaite(e, S, k, err) {
+  if (e.exo != null) return !!(L && L.exos && L.exos[e.exo] === "ok");
+  if (err && e.ligne != null && err.ligne === e.ligne) return false;
+  for (let j = 0; j <= k && j < S.length; j++) {
+    const s = S[j], t = s.tamis || {};
+    if (e.ligne != null && !(s.l <= e.ligne && e.ligne <= (s.fin || s.l))) continue;
+    if (e.sortie && !(s.out || "").includes(e.sortie)) continue;
+    const cs = t.conteneurs || [];
+    if (e.port && !cs.some((c) => c.etat === "running" && c.ports.some(([h]) => h === e.port))) continue;
+    if (e.curl && !(t.curl && t.curl.ok)) continue;
+    if (e.conteneur && !cs.some((c) => c.nom === e.conteneur || c.service === e.conteneur)) continue;
+    if (e.image && !(t.images || []).some((i) => i.nom === e.image)) continue;
+    if (e.volume && !(t.volumes || []).some((v) => v.nom === e.volume)) continue;
+    if (e.commits && !((t.commits || []).length >= e.commits)) continue;
+    return true;
+  }
+  return false;
+}
+/* projets : le schéma est l'état final de la solution de référence (b.schema = {partie, numero}), jamais celui du code en cours */
+async function schemaProjet(el, b) {
+  if (!b.schema) return;
+  const { partie, numero } = b.schema;
+  const x = partie === "ecrire" ? L.ecrire.exercice : (L.exercices[numero] || {});
+  const code = x.solution || (x.exercice || {}).solution;
+  if (!code) return;
+  try { schemaBut(el, b, await api("corriger", { code, lecon: L.id, partie, numero })); } catch (e) { /* le schéma reste vide */ }
+}
+function majButExos(el, b) {
+  el.querySelectorAll(".but-etapes li").forEach((li, i) => {
+    const f = etapeButFaite(b.etapes[i], [], 0, null);
+    li.classList.toggle("fait", f); li.querySelector("b.n").textContent = f ? "✓" : i + 1;
+  });
+}
+function majBut(el, b, S, k, r, stageEl) {
+  const err = r.erreur, faits = b.etapes.map((e) => etapeButFaite(e, S, k, err));
+  el.querySelectorAll(".but-etapes li").forEach((li, i) => li.classList.toggle("fait", faits[i]));
+  el.querySelectorAll(".but-etapes li b.n").forEach((n, i) => { n.textContent = faits[i] ? "✓" : i + 1; });
+  if (stageEl) stageEl.insertAdjacentHTML("afterbegin", `<div class="but-mini" aria-label="Étapes du but">${b.etapes.map((e, i) => `<span class="${faits[i] ? "fait" : ""}">${faits[i] ? "✓" : i + 1} ${esc(e.court || e.texte.replace(/`/g, ""))}</span>`).join("")}</div>`);
+}
+/* le schéma du but : l'état de la machine (ou du dépôt) à la fin du code de départ */
+function schemaBut(el, b, r) {
+  const z = el.querySelector(".but-schema"), S = r.steps || [];
+  if (!z || !S.length || z.dataset.fait) return;
+  let s = S[S.length - 1];
+  if (b.schema_ligne) s = S.filter((x) => x.l <= b.schema_ligne && b.schema_ligne <= (x.fin || x.l)).pop() || s;
+  const t = s.tamis;
+  if (!t) return;
+  z.dataset.fait = "1";
+  if (t.t === "docker") {
+    const curl = S.slice(0, S.indexOf(s) + 1).map((x) => x.tamis && x.tamis.curl).filter((c) => c && c.ok).pop();
+    z.innerHTML = svgDocker({ ...t, supprimes: [], curl: null }, { but: true, curl, label: "L'état final visé" }).svg;
+  } else if (t.t === "git") {
+    z.innerHTML = `<div class="but-git">${t.commits && t.commits.length ? grapheGit(t.commits, t.tete, t.detache, { tete_h: t.tete_h }) + htmlGithub(t) : htmlGit(t)}</div>`;
+  }
+}
+
 /* ---------- Le cockpit : un seul code (modifiable et surligné), le dessin et la mémoire en face ---------- */
 let directActif = (() => { try { return localStorage.getItem("ap-direct") !== "0"; } catch (e) { return true; } })();
 function editeurCockpit(el, cfg) {
@@ -933,7 +1091,7 @@ function editeurCockpit(el, cfg) {
   /* PySpark : chaque exécution occupe Spark quelques secondes, donc pas de relance à chaque touche (sauf si on coche Direct) */
   const avecSpark = /pyspark|keras/.test(cfg.code || "");
   let direct = avecSpark ? false : directActif;
-  el.innerHTML = `<div class="cockpit-grid">
+  el.innerHTML = (cfg.but ? htmlBut(cfg.but) : "") + `<div class="cockpit-grid">
     <div class="pane pane-left">
       ${cfg.consigne ? `<div class="mission-strip">
         <div class="mission-head"><b>${esc(cfg.titre)}</b>${cfg.indices ? '<button type="button" class="btn-soft btn-xs indice">Indice</button>' : ""}</div>
@@ -948,7 +1106,7 @@ function editeurCockpit(el, cfg) {
       <div class="note-curseur" hidden></div>` : ""}
       <div class="card code-pane">
         <div class="pane-head">
-          <span class="editor-title"><span class="dot"></span><span>${esc(cfg.fichier || (estSql ? "requete.sql" : "mon_code.py"))}</span><span class="soft" style="font-weight:400">· éditable &amp; surligné</span></span>
+          <span class="editor-title"><span class="dot"></span><span>${esc(cfg.fichier || (estSql ? "requete.sql" : cfg.lang === "docker" || cfg.lang === "git" ? "commandes.sh" : "mon_code.py"))}</span><span class="soft" style="font-weight:400">· éditable &amp; surligné</span></span>
           <div class="row" style="gap:6px">
             <span class="count soft">—</span>
             ${cfg.code ? '<button type="button" class="btn-soft btn-xs remettre" title="Remettre le code de départ">↺</button>' : ""}
@@ -1015,6 +1173,7 @@ function editeurCockpit(el, cfg) {
     </div>
   </div>`;
 
+  brancherBut(el);
   const q = (s) => el.querySelector(s);
   brancherPoignees(el);
   const instance = {};
@@ -1044,7 +1203,7 @@ function editeurCockpit(el, cfg) {
   ta.value = cfg.code || "";
   try { const d = cfg.cle && localStorage.getItem(cfg.cle); if (d !== null && d !== "" && d !== undefined) ta.value = d; } catch (e) { /* sans mémoire */ }
   if (cfg.vide) ta.value = "";
-  const estSqlActuel = () => estSql || /^\s*(select\b|with\s+)/i.test(ta.value);
+  const estSqlActuel = () => (cfg.lang === "git" || estCodeGit(ta.value) ? "git" : cfg.lang === "docker" || estCodeDocker(ta.value) ? "docker" : estSql || /^\s*(select\b|with\s+)/i.test(ta.value));
   const synchro = () => { mirror.scrollTop = ta.scrollTop; mirror.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop; };
   const redessinerEditeur = (active = 0, fin = active, err = 0) => { peindreOverlay(ta.value, gutter, mirror, { active, fin, err, estSql: estSqlActuel() }); synchro(); };
   const montrerLigne = () => {
@@ -1143,12 +1302,13 @@ function editeurCockpit(el, cfg) {
     el.querySelectorAll(".buts li").forEach((x) => { const ok = !!(r.objectifs || {})[x.dataset.o]; x.classList.toggle("ok", ok); x.querySelector(".coche").textContent = ok ? "✓" : ""; });
     if (r.verdict) q(".apres").innerHTML = "";
     const err = r.erreur;
+    errEl.classList.remove("perime");
     errEl.hidden = !err;
-    errEl.innerHTML = err ? `<b>${r.sql ? "La base refuse la requête" : "Python s'est arrêté"}${err.ligne ? " · ligne " + err.ligne : ""} :</b> ${esc(err.fr)}${err.brut ? `<pre>${esc(err.brut)}</pre>` : err.msg ? ` <code>${esc(err.type)}: ${esc(err.msg)}</code>` : ""}` : "";
+    errEl.innerHTML = err ? `<b>${r.sql ? "La base refuse la requête" : r.docker ? "Docker refuse la commande" : r.git ? "Commande refusée" : "Python s'est arrêté"}${err.ligne ? " · ligne " + err.ligne : ""} :</b> ${esc(err.fr)}${err.brut ? `<pre>${esc(err.brut)}</pre>` : err.msg ? ` <code>${esc(err.type)}: ${esc(err.msg)}</code>` : ""}` : "";
     if (cfg.curseursAuto && !(cfg.curseurs && cfg.curseurs.length)) construireCurseurs(detecterCurseurs(code)); else syncCurseurs();
 
     const S = r.steps || [], lignes = code.split("\n");
-    const neur = cfg.dessin && cfg.dessin.neurone ? cfg.dessin.neurone : !r.sql ? detecterNeurone(code) : null;
+    const neur = cfg.dessin && cfg.dessin.neurone ? cfg.dessin.neurone : !r.sql && !r.docker && !r.git ? detecterNeurone(code) : null;
     const D = neur ? { ...(cfg.dessin || {}), neurone: neur } : cfg.dessin || null;
     const expl = cfg.explications && code === (cfg.codeOrigine || "").replace(/\s+$/, "") ? cfg.explications : null;
     const boucle = trouverBoucle(S, lignes, neur, D && D.boucle);
@@ -1170,7 +1330,7 @@ function editeurCockpit(el, cfg) {
     q(".curve-aide").textContent = prog ? prog.aide : "clique un point";
     q(".stage-card").classList.toggle("avec-progression", !!(prog && prog.mode === "scene"));
     q(".stage-titre").textContent = neur ? "Le neurone en direct" : "Ce que fait le code en direct";
-    q(".legende").innerHTML = neur ? '<span><i class="lg lg-pos"></i>poids +</span><span><i class="lg lg-neg"></i>poids −</span><span><i class="lg lg-ok"></i>cible</span>' : `<span>${r.sql ? "SQL" : `${S.length} étape${S.length > 1 ? "s" : ""}`}</span>`;
+    q(".legende").innerHTML = neur ? '<span><i class="lg lg-pos"></i>poids +</span><span><i class="lg lg-neg"></i>poids −</span><span><i class="lg lg-ok"></i>cible</span>' : `<span>${r.sql ? "SQL" : `${S.length} ${r.docker || r.git ? "commande" : "étape"}${S.length > 1 ? "s" : ""}`}</span>`;
     q(".formule").textContent = "";
 
     if (!S.length) {
@@ -1195,13 +1355,14 @@ function editeurCockpit(el, cfg) {
       const tb = q(".tour-badge");
       tb.hidden = !boucle;
       if (boucle) tb.textContent = boucle.tourA[k] ? `tour ${boucle.tourA[k]}/${boucle.total}` : s.l < boucle.debut ? "init" : "fin";
-      const x = (expl || {})[s.cle || s.l] || (r.sql ? s : r.lignes[s.l]) || { fr: "", morceaux: [] };
+      const x = (expl || {})[s.cle || s.l] || (r.sql || r.docker || r.git ? s : r.lignes[s.l]) || { fr: "", morceaux: [] };
       expEl.innerHTML = `<div class="exp-strip-head"><b class="fr">${esc(s.note || x.fr)}</b><span class="badge badge-pri">${s.fin && s.fin !== s.l ? `L${s.l}–${s.fin}` : `L${s.l}`}</span></div>`
         + (s.calc ? `<p class="calc-mini">${esc(s.calc)}</p>` : "")
         + ((x.morceaux || []).length ? `<dl>${x.morceaux.map((q2) => `<dt>${esc(q2[0])}</dt><dd>${esc(q2[1])}</dd>`).join("")}</dl>` : "")
         + (x.sans ? `<p class="sans"><b>Sans cette ligne :</b> ${esc(x.sans)}</p>` : "");
-      ecrireSortie(outEl, s.out ? s.out.replace(/\n$/, "") : "—");
+      ecrireSortie(outEl, s.out ? s.out.replace(/\n$/, "") : "—", r.git || r.docker ? s.nouveau || "" : undefined);
       const res = peindreScene(stageEl, r, s, p, D, lignes, filmRef, q(".mem-slot"));
+      if (cfg.but) { if (!cfg.but.schema) schemaBut(el, cfg.but, r); majBut(el, cfg.but, S, k, r, stageEl); }
       q(".formule").textContent = res.formule || "";
       q(".mem-card").hidden = !res.aDessin || !q(".mem-slot").innerHTML.trim();
       bentoVeut = !!(res.aDessin || tours.length || prog) && !(q(".curve-card").hidden && q(".mem-card").hidden);
@@ -1251,12 +1412,21 @@ function editeurCockpit(el, cfg) {
     ctrl.aller(k0);
   };
 
+  /* le code a changé depuis la dernière exécution : le verdict et l'erreur affichés ne le concernent plus */
+  const perimer = () => {
+    const nom = btn.textContent.replace(/[⌘↵]/g, "").trim() || "Exécuter";
+    [errEl, m].forEach((x) => {
+      if (x.hidden || !x.textContent.trim() || x.classList.contains("perime")) return;
+      x.classList.add("perime");
+      x.insertAdjacentHTML("afterbegin", `<span class="perime-note">Ce message vient de l'exécution précédente. Clique sur « ${esc(nom)} » pour relancer ton code.</span>`);
+    });
+  };
   ta.addEventListener("input", () => {
     try { if (cfg.cle) localStorage.setItem(cfg.cle, ta.value); } catch (e) { /* sans mémoire */ }
     kAvantMaj();
     syncCurseurs();
     redessinerEditeur();
-    if (libre && direct) planifier(); else if (lastTrace) { if (ctrl) ctrl.stop(); lastTrace = null; transportActif(false); }
+    if (libre && direct) planifier(); else { perimer(); if (lastTrace) { if (ctrl) ctrl.stop(); lastTrace = null; transportActif(false); } }
   });
   ta.addEventListener("scroll", synchro);
   let sortir = false;
@@ -1425,11 +1595,248 @@ function htmlSpark(t) {
 }
 
 /* ---------- Tableaux ---------- */
+/* Docker : le dessin de la maquette validée. Toi dehors, le mur de ton ordinateur, les portes (ports) percées dans le mur,
+   les conteneurs derrière, puis les images et les volumes. svgDocker renvoie le SVG et les positions utiles à l'animation. */
+function svgDocker(t, opts = {}) {
+  const W = 680, MUR = 160, CX = 400, CW = 266, coupe = (x, n) => (x.length > n ? x.slice(0, n - 1) + "…" : x);
+  const tx = (x, y, s, c = "", a = "") => `<text x="${x}" y="${y}" class="${c}"${a}>${esc(s)}</text>`;
+  const reseau = t.conteneurs.find((c) => c.reseau);
+  let y = reseau ? 74 : 52, corps = "", portes = "", fonds = "";
+  const geo = { portes: {}, cports: {}, mur: MUR };
+  const boites = [];
+  const liste = t.conteneurs.length ? t.conteneurs : [];
+  liste.forEach((c) => {
+    const lignes = opts.but ? [] : [["mono soft", "image " + coupe(c.image, 24)]];     /* le schéma du but garde l'essentiel */
+    if (c.cmd && !opts.but) lignes.push(["mono soft", "lance : " + coupe(c.cmd, 23)]);
+    if (c.service) lignes.push(["soft", `les autres le joignent par « ${coupe(c.service, 10)} »`]);
+    if (c.env.length && !opts.but) lignes.push(["mono soft", coupe(c.env.map(([k, v]) => `${k}=${v}`).join(" "), 30)]);
+    c.volumes.forEach(([s, d, g]) => lignes.push([g === "volume" ? "mono vio" : "mono soft", coupe(`${g === "volume" ? "volume" : "dossier"} ${s} → ${d}`, 30)]));
+    const sourd = c.etat === "running" ? c.ports.filter(([, p]) => !c.ecoute.includes(p)) : [];
+    if (sourd.length) lignes.push(["hot b", c.local && c.local.length ? "n'écoute que sur 127.0.0.1 : injoignable" : `rien n'écoute sur ${sourd.map((x) => x[1]).join(", ")}`]);
+    const nbp = Math.max(1, c.ports.length || (c.ecoute.length ? 1 : 0));
+    const h = Math.max(62 + lignes.length * 16, 30 + nbp * 32);
+    boites.push({ c, y, h, lignes });
+    y += h + 18;
+  });
+  t.supprimes.forEach((n) => { boites.push({ parti: n, y, h: 34 }); y += 34 + 14; });
+  const seul = !boites.length;      /* aucun conteneur : on ne dessine que la machine et ses images */
+  if (seul) y = 46;
+  const bas = y - 18;
+  const toiY = seul ? 80 : Math.max(84, Math.min(bas - 40, (boites[0].y + bas) / 2));
+  geo.toi = [82, toiY - 10];
+  if (reseau) {
+    const b0 = boites[0], bn = boites.filter((b) => b.c && b.c.reseau).pop() || b0;
+    fonds += `<rect x="${CX - 40}" y="${b0.y - 30}" width="${W - CX + 24}" height="${bn.y + bn.h - b0.y + 40}" rx="14" class="dks-res"/>`
+      + tx(CX - 28, b0.y - 14, `réseau ${coupe(reseau.reseau, 18)} : on se joint par le nom`, "vio petit b");
+  }
+  boites.forEach((b) => {
+    if (b.parti) { corps += `<g class="dks-parti"><rect x="${CX}" y="${b.y}" width="${CW}" height="${b.h}" rx="10" class="dks-vide"/>${tx(CX + 14, b.y + 21, `« ${b.parti} » supprimé`, "soft")}</g>`; return; }
+    const c = b.c, marche = c.etat === "running", neuf = c.neuf || c.change;
+    const etat = marche ? "en marche" : c.etat === "created" ? "créé, jamais démarré" : `arrêté · code ${c.code}${c.code ? " (échec)" : ""}`;
+    corps += `<g class="${c.neuf ? "dks-apparait" : ""}"><rect x="${CX}" y="${b.y}" width="${CW}" height="${b.h}" rx="12" class="dks-boite ${neuf ? "neuf" : ""} ${marche ? "" : "arrete"}"/>
+      <circle cx="${CX + 40}" cy="${b.y + 20}" r="5" class="${marche ? "dks-ok" : c.code ? "dks-ko" : "dks-gris"}"/>
+      ${tx(CX + 52, b.y + 25, coupe(`conteneur « ${c.service || c.nom} »`, 30), "b")}
+      ${tx(CX + 40, b.y + 44, etat, marche ? "okt petit" : c.code ? "hot petit" : "soft petit")}
+      ${b.lignes.map(([cl, s], i) => tx(CX + 40, b.y + 62 + i * 16, s, cl + " petit")).join("")}</g>`;
+    if (opts.liste && marche) corps += `<rect x="${CX - 6}" y="${b.y - 6}" width="${CW + 12}" height="${b.h + 12}" rx="15" class="dks-ps"/>`;
+    /* ses portes à lui, sur son bord gauche, et les portes du mur qui y mènent */
+    const pp = c.ports.length ? c.ports : c.ecoute.length ? [[null, c.ecoute[0]]] : [];
+    pp.forEach(([h, p], i) => {
+      const py = b.y + 26 + i * 32 + (pp.length === 1 ? Math.max(0, b.h / 2 - 26) : 0);
+      geo.cports[c.nom + ":" + p] = [CX, py];
+      if (h != null && marche) {
+        geo.portes[h] = { y: py, x: CX - 30, vers: c.nom };
+        portes += `<g class="${c.neuf ? "dks-apparait" : ""}"><line x1="${MUR + 30}" y1="${py}" x2="${CX - 26}" y2="${py}" class="dks-lien"/>
+          <rect x="${MUR - 30}" y="${py - 14}" width="60" height="28" rx="7" class="dks-porte"/>${tx(MUR, py + 5, String(h), "mono b bleu", ' text-anchor="middle"')}
+          ${tx((MUR + CX) / 2, py - 18, `-p ${h}:${p}`, "mono petit bleu", ' text-anchor="middle"')}</g>`;
+      } else if (h != null) {
+        portes += `<rect x="${MUR - 30}" y="${py - 14}" width="60" height="28" rx="7" class="dks-porte ferme"/>${tx(MUR, py + 5, String(h), "mono soft", ' text-anchor="middle"')}${tx(MUR + 38, py + 4, "fermée : il est arrêté", "soft petit")}`;
+      } else if (marche && !opts.but) portes += tx(MUR + 16, py - 2, "pas de porte dans le mur :", "soft petit") + tx(MUR + 16, py + 12, "injoignable de dehors", "soft petit");
+      corps += `<rect x="${CX - 26}" y="${py - 12}" width="52" height="24" rx="6" class="dks-cport ${marche ? "" : "ferme"}"/>${tx(CX, py + 5, ":" + p, "mono b petit bleu", ' text-anchor="middle"')}`;
+    });
+  });
+  /* les images (les modèles figés) et les volumes (les données qui restent) */
+  let bloc = "";
+  const rangee = (titre, items, dessin) => {
+    if (!items.length) return;
+    y += 6; bloc += tx(MUR + 22, y + 8, titre, "soft petit b");
+    y += 18;
+    items.forEach((it, i) => {
+      const col = i % 3, x = MUR + 22 + col * 160;
+      if (i && !col) y += 50;
+      bloc += dessin(it, x, y);
+    });
+    y += 50;
+  };
+  rangee("IMAGES · les modèles figés", opts.but && t.conteneurs.length ? [] : t.images, (i, x, yy) => `<g class="${i.neuf ? "dks-apparait" : ""}"><rect x="${x}" y="${yy}" width="148" height="38" rx="8" class="dks-img ${i.neuf || (opts.but && i.faite) ? "neuf" : ""}"/>${tx(x + 10, yy + 16, coupe(i.nom, 17), "mono b petit")}${tx(x + 10, yy + 31, i.taille + (i.faite ? " · construite" : ""), "soft petit")}</g>`);
+  const yVol = {};
+  rangee("VOLUMES · les données qui restent", t.volumes, (v, x, yy) => {
+    yVol[v.nom] = [x + 74, yy];
+    return `<g class="${v.neuf ? "dks-apparait" : ""}"><path d="M${x} ${yy + 6} a74 6 0 0 0 148 0 v28 a74 6 0 0 1 -148 0 z" class="dks-vol ${v.neuf ? "neuf" : ""}"/><ellipse cx="${x + 74}" cy="${yy + 6}" rx="74" ry="6" class="dks-vol"/>${tx(x + 10, yy + 26, coupe(v.nom, 17), "mono b petit")}${v.fichiers && v.fichiers.length ? tx(x + 10, yy + 40, coupe(v.fichiers.join(", "), 22), "soft petit") : ""}</g>`;
+  });
+  let voie = 0;      /* le fil d'un conteneur vers son volume passe à droite des boîtes, sans les traverser */
+  boites.forEach((b) => b.c && b.c.volumes.forEach(([s, , g]) => {
+    if (g !== "volume" || !yVol[s]) return;
+    const [vx, vy] = yVol[s], xv = W - 13 + (voie++ % 2) * 4;
+    fonds += `<path d="M${CX + CW} ${b.y + 30} H${xv} V${vy + 20} H${vx + 74}" class="dks-fil"/>`;
+  }));
+  const H = seul ? y + 14 : Math.max(y + 14, toiY + 130);
+  geo.H = H;
+  const fond = `<rect x="${MUR}" y="12" width="${W - MUR - 8}" height="${H - 24}" rx="16" class="dks-cadre"/>
+    <rect x="${MUR - 5}" y="12" width="10" height="${H - 24}" rx="4" class="dks-mur"/>
+    ${tx(MUR + 22, 34, "TON ORDINATEUR", "soft petit b")}${tx(W - 22, 34, seul ? (opts.but ? "docker run en fera un conteneur" : "aucun conteneur pour l'instant") : "le mur : rien n'entre sans une porte", "soft petit", ' text-anchor="end"')}`;
+  const toi = `<circle cx="52" cy="${toiY - 34}" r="15" class="dks-trait"/><path d="M27 ${toiY + 16} Q52 ${toiY - 14} 77 ${toiY + 16}" class="dks-trait"/>
+    ${tx(52, toiY + 38, "Toi", "b", ' text-anchor="middle"')}${tx(52, toiY + 54, "navigateur, curl", "soft petit", ' text-anchor="middle"')}`;
+  let extra = "";
+  if (opts.but && opts.curl && geo.portes[opts.curl.port]) {     /* le schéma du but : l'aller et le retour, figés */
+    const d = geo.portes[opts.curl.port], [x0, y0] = geo.toi;
+    extra = `<polyline points="${x0},${y0} ${MUR - 34},${d.y - 9} ${CX - 28},${d.y - 9}" class="dks-aller"/><polyline points="${CX - 28},${d.y + 9} ${MUR - 34},${d.y + 9} ${x0},${y0 + 10}" class="dks-retour"/>`
+      + tx(8, toiY + 78, "① ta demande part", "hot petit b") + tx(8, toiY + 93, `vers la porte ${opts.curl.port}`, "hot petit") + tx(8, toiY + 112, "② la réponse revient", "okt petit b");
+  }
+  return { geo, svg: `<svg class="dks" data-geo="${esc(JSON.stringify(geo))}" viewBox="${seul ? `${MUR - 8} 0 ${W - MUR + 8}` : `0 0 ${W}`} ${H}" role="img" aria-label="${esc(opts.label || "Ton ordinateur : les portes du mur, les conteneurs, les images et les volumes")}">${fond}${fonds}${seul ? "" : toi}${corps}${portes}${bloc}${extra}<g class="dks-anim"></g></svg>` };
+}
+
+/* curl : la demande part de toi, passe par la porte du mur, arrive au port du conteneur, et revient (ou s'écrase) */
+function animerDocker(racine, t, filmRef) {
+  const svg = racine.querySelector("svg.dks"), c = t.curl;
+  if (!svg || !c || !svg.dataset.geo) return;
+  const g = svg.querySelector(".dks-anim"), geo = JSON.parse(svg.dataset.geo), MUR = geo.mur, [x0, y0] = geo.toi, NS = "http://www.w3.org/2000/svg";
+  const nouv = (n, a) => { const e = document.createElementNS(NS, n); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); g.appendChild(e); return e; };
+  const ecrit = (x, yy, s, cl) => { const e = nouv("text", { x, y: yy, class: cl }); e.textContent = s; return e; };
+  const d = geo.portes[c.port], cp = d ? geo.cports[d.vers + ":" + (c.cport || "")] || [d.x + 30, d.y] : null;
+  const aller = d ? [[x0, y0], [MUR - 34, d.y - 9], [cp[0] - 28, cp[1] - 9]] : [[x0, y0], [MUR - 46, y0]];
+  const retour = d && c.ok ? [[cp[0] - 28, cp[1] + 9], [MUR - 34, d.y + 9], [x0, y0 + 10]] : [];
+  nouv("polyline", { points: aller.map((p) => p.join(",")).join(" "), class: "dks-aller" });
+  { const e = ecrit(52, y0 - 46, "curl :" + c.port, "mono petit hot b"); e.setAttribute("text-anchor", "middle"); }
+  const fin = () => {
+    point.remove();
+    const yb = Math.min(geo.H - 50, y0 + 74);
+    if (d && c.ok) {
+      nouv("polyline", { points: retour.map((p) => p.join(",")).join(" "), class: "dks-retour" });
+      nouv("rect", { x: 6, y: yb, width: 146, height: 40, rx: 9, class: "dks-recu dks-apparait" });
+      ecrit(14, yb + 16, c.statut ? `Réponse ${c.statut}` : "La réponse est revenue", "okt petit b");
+      ecrit(14, yb + 31, `de « ${c.vers} »`, "petit");
+    } else {
+      const [xx, yy] = d ? [cp[0] - 30, cp[1]] : [MUR - 46, y0];
+      nouv("path", { d: `M${xx - 10} ${yy - 10} l20 20 M${xx + 10} ${yy - 10} l-20 20`, class: "dks-croix" });
+      nouv("rect", { x: 6, y: yb, width: 146, height: 40, rx: 9, class: "dks-refus dks-apparait" });
+      ecrit(14, yb + 16, d ? "Pas de réponse :" : "Refusé :", "hot petit b");
+      ecrit(14, yb + 31, d ? "rien n'écoute derrière" : `aucune porte ${c.port}`, "petit");
+    }
+  };
+  const chemin = aller.concat(retour), L = [];
+  let total = 0;
+  for (let i = 1; i < chemin.length; i++) { const l = Math.hypot(chemin[i][0] - chemin[i - 1][0], chemin[i][1] - chemin[i - 1][1]); L.push(l); total += l; }
+  const point = nouv("circle", { r: 7, class: "dks-point", cx: x0, cy: y0 });
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) { fin(); return; }
+  const duree = retour.length ? 2200 : 1100, t0 = performance.now(), nAller = aller.length - 1;
+  const image = (tt) => {
+    if (!svg.isConnected) return;
+    const p = Math.min(1, (tt - t0) / duree);
+    let reste = p * total, i = 0;
+    while (i < L.length - 1 && reste > L[i]) { reste -= L[i]; i++; }
+    const a = chemin[i], b = chemin[i + 1], f = Math.min(1, reste / L[i]);
+    point.setAttribute("cx", a[0] + (b[0] - a[0]) * f); point.setAttribute("cy", a[1] + (b[1] - a[1]) * f);
+    point.classList.toggle("retour", i >= nAller);
+    if (p < 1) filmRef.id = requestAnimationFrame(image); else fin();
+  };
+  filmRef.id = requestAnimationFrame(image);
+}
+
+/* Docker : ton ordinateur, ses ports, les images (modèles figés) et les conteneurs (ce qui tourne) */
+function htmlDocker(t) {
+  const curl = t.curl;
+  /* la construction : une ligne par instruction du Dockerfile, avec sa couche, sa taille et le cache */
+  const B = t.build;
+  const build = B ? `<div class="dk-build">
+      <div class="dk-entete"><b>Construction de l'image ${esc(B.tag)}</b><span class="soft petit">${B.mo ? esc(B.mo) : ""}${B.secondes != null ? ` · ${String(B.secondes).replace(".", ",")} s` : ""}${B.ctx ? ` · dossier envoyé : ${esc(B.ctx)}` : ""}</span></div>
+      <ol class="dk-couches">${B.couches.map((c, i) => `<li class="${c.meta ? "meta" : c.cache ? "cache" : "faite"} ${B.en_cours === i ? "focus" : ""}">
+        <span class="dk-l">L${c.ligne}</span><code>${esc(c.texte.length > 70 ? c.texte.slice(0, 68) + "…" : c.texte)}</code>
+        <span class="dk-quoi">${c.meta ? "réglage, pas de couche" : c.cache ? "CACHED" : `${esc(c.mo || "0 o")}${c.secondes >= 1 ? ` · ${Math.round(c.secondes)} s` : ""}`}</span>
+        ${c.paquets && c.paquets.length && !c.cache ? `<span class="dk-paq">${c.paquets.map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ol>
+      ${B.fs && B.fs.length ? `<p class="dk-fs"><span class="soft">Dans l'image :</span> ${B.fs.map((f) => `<code>${esc(f)}</code>`).join(" ")}${B.cmd ? ` <span class="soft">· au démarrage :</span> <code>${esc(B.cmd)}</code>` : ""}</p>` : ""}
+    </div>` : "";
+  const dossier = t.dossier ? `<div class="dk-dossier"><span class="soft petit">Ton dossier :</span>${t.dossier.map((f) => `<span class="dk-fic ${f.neuf ? "neuf" : ""}">${esc(f.nom)}${f.taille ? ` <small>${esc(f.taille)}</small>` : ""}</span>`).join("")}</div>` : "";
+  return `<div class="dk">${build}${dossier}
+    <div class="dk-dessin">${svgDocker(t, { liste: t.liste }).svg}</div>
+    ${curl ? `<p class="dk-curl ${curl.ok ? "ok" : "ko"}">${curl.ok ? "✓" : "✗"} curl ${esc(curl.url)} : ${curl.statut ? `statut ${curl.statut} de l'API « ${esc(curl.vers)} »` : curl.ok ? `réponse du conteneur « ${esc(curl.vers)} »` : curl.vers ? `le port mène à « ${esc(curl.vers)} », mais pas de réponse` : "personne ne répond"}</p>` : ""}
+  </div>`;
+}
+
+/* Git : les trois zones (ton dossier → zone d'attente → dépôt), le graphe des commits, et le faux GitHub */
+const ETATS_GIT = { non_suivi: ["non suivi", "Git le voit, mais ne le garde pas encore"], modifie: ["modifié", "changé depuis le dernier commit"], propre: ["enregistré", "identique au dernier commit"],
+  supprime: ["supprimé", "effacé de ton dossier"], ignore: ["ignoré", "dans .gitignore : Git ne le regarde pas"], conflit: ["en conflit", "à régler à la main"], hors: ["", ""] };
+function grapheGit(cs, tete, detache, opts = {}) {
+  if (!cs.length) return '<p class="soft petit">Aucun commit pour l\'instant : la première photo viendra avec git commit.</p>';
+  const H = 26, W = 18, voies = Math.max(...cs.map((c) => c.voie || 0)) + 1, N = cs.length, x0 = 12;
+  const y = (c) => 14 + (N - 1 - c.x) * H, xv = (v) => x0 + v * W, par = Object.fromEntries(cs.map((c) => [c.h, c]));
+  const col = (v) => `var(--g${(v || 0) % 8})`;
+  let traits = "", points = "", textes = "";
+  cs.forEach((c) => (c.parents || []).forEach((ph, k) => {
+    const p = par[ph];
+    if (!p) return;
+    const v = k === 0 ? c.voie : p.voie, x1 = xv(c.voie), y1 = y(c), x2 = xv(p.voie), y2 = y(p);
+    traits += x1 === x2 ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col(c.voie)}" stroke-width="2"/>`
+      : `<path d="M${x1} ${y1} C ${x1} ${y1 + H * 0.6}, ${x2} ${y2 - H * 0.6}, ${x2} ${y2}" fill="none" stroke="${col(k === 0 ? c.voie : c.voie)}" stroke-width="2"/>`;
+  }));
+  const tx = xv(voies) + 6;
+  cs.forEach((c) => {
+    const ici = !opts.distant && c.h === opts.tete_h;
+    points += `<circle cx="${xv(c.voie)}" cy="${y(c)}" r="${ici ? 6.5 : 5}" fill="${c.parents && c.parents.length > 1 ? "var(--card)" : col(c.voie)}" stroke="${col(c.voie)}" stroke-width="2.5"${c.neuf ? ' class="gt-neuf"' : ""}/>`;
+    const etiq = (c.etiquettes || []).map((e) => {
+      const tetei = !opts.distant && ((e === tete && !detache) || (e === "HEAD" && detache));
+      return `<span class="gt-etiq ${e.includes("/") ? "loin" : ""} ${tetei ? "tete" : ""}">${tetei && e !== "HEAD" ? "HEAD → " : ""}${esc(e)}</span>`;
+    }).concat((c.tags || []).map((g) => `<span class="gt-etiq tag">${esc(g)}</span>`)).join("");
+    textes += `<div class="gt-ligne ${c.neuf ? "neuf" : ""} ${ici ? "ici" : ""}" style="top:${y(c) - 10}px;left:${tx}px"><code>${esc(c.h)}</code>${etiq}<span class="gt-msg">${esc(c.msg)}</span></div>`;
+  });
+  const haut = 14 + (N - 1) * H + 14;
+  return `<div class="gt-graphe" style="height:${haut}px"><svg width="${tx}" height="${haut}" aria-hidden="true">${traits}${points}</svg>${textes}</div>`;
+}
+function htmlGit(t) {
+  const att = Object.fromEntries(t.attente.map((d) => [d.nom, d]));
+  const neufsPhoto = new Set(t.photo_neufs || []);
+  const fic = (d) => `<span class="gt-fic ${d.etat} ${d.neuf ? "neuf" : ""}" title="${esc((ETATS_GIT[d.etat] || ["", ""])[1])}">${esc(d.nom)}${d.etat !== "propre" && d.etat !== "hors" ? ` <small>${esc((ETATS_GIT[d.etat] || [d.etat])[0])}</small>` : ""}</span>`;
+  if (!t.depot) {
+    return `<div class="gt" role="img" aria-label="Ton dossier, pas encore un dépôt Git"><div class="gt-cadre">
+      <div class="gt-entete"><b>${esc(t.cwd)}</b><span class="soft petit">pas encore un dépôt Git : git init le transforme</span></div>
+      <div class="gt-zone seul"><div class="gt-sous">Ton dossier</div><div class="gt-fics">${t.dossier.map(fic).join("") || '<span class="soft petit">vide</span>'}</div></div>
+    </div>${htmlGithub(t)}</div>`;
+  }
+  const nb = t.commits.length;
+  const bandeau = t.conflits.length ? `<p class="gt-alerte">Fusion en cours : conflit dans ${t.conflits.map(esc).join(", ")}. Garde la bonne version dans le fichier, enlève les marques &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt;, puis git add et git commit.</p>`
+    : t.fusion ? '<p class="gt-alerte">Fusion en cours : termine-la avec git commit.</p>' : "";
+  const suivi = t.tete && t.suivis && t.suivis[t.tete] ? ` · reliée à ${esc(t.suivis[t.tete])}` : "";
+  return `<div class="gt" role="img" aria-label="Les trois zones de Git et le graphe des commits">
+    <div class="gt-cadre">
+      <div class="gt-entete"><b>Dépôt ${esc(t.depot)}</b><span class="soft petit">${t.detache ? `HEAD détachée sur ${esc(t.tete_h)}` : `branche ${esc(t.tete || "main")}${suivi}`} · ${nb} commit${nb > 1 ? "s" : ""}</span></div>
+      ${bandeau}
+      <div class="gt-zones">
+        <div class="gt-zone"><div class="gt-sous">Ton dossier <span class="soft">ce que tu modifies</span></div>
+          <div class="gt-fics">${t.dossier.map(fic).join("") || '<span class="soft petit">vide</span>'}</div></div>
+        <div class="gt-fleche" aria-hidden="true"><span>git add</span>→</div>
+        <div class="gt-zone attente"><div class="gt-sous">Zone d'attente <span class="soft">le prochain commit</span></div>
+          <div class="gt-fics">${t.attente.map((d) => `<span class="gt-fic pret ${d.neuf ? "neuf" : ""}">${esc(d.nom)} <small>${esc(d.quoi)}</small></span>`).join("") || `<span class="soft petit">${(t.sortis || []).length ? "vidée par le commit" : "vide"}</span>`}</div></div>
+        <div class="gt-fleche" aria-hidden="true"><span>git commit</span>→</div>
+        <div class="gt-zone depot"><div class="gt-sous">Dépôt <span class="soft">${nb ? `la photo de ${esc(t.tete_h)}` : "aucune photo"}</span></div>
+          <div class="gt-fics">${t.photo.map((n) => `<span class="gt-fic photo ${neufsPhoto.has(n) ? "neuf" : ""}">${esc(n)}</span>`).join("") || '<span class="soft petit">vide</span>'}</div></div>
+      </div>
+      <div class="gt-sous gt-sous-g">Historique <span class="soft">le plus récent en haut</span></div>
+      ${grapheGit(t.commits, t.tete, t.detache, { tete_h: t.tete_h })}
+    </div>${htmlGithub(t)}</div>`;
+}
+function htmlGithub(t) {
+  if (!t.github || !t.github.length) return "";
+  return t.github.map((g) => `<div class="gt-cadre gt-gh"><div class="gt-entete"><b>GitHub · ${esc(g.nom)}</b><span class="soft petit">${Object.keys(g.branches).length ? `${Object.keys(g.branches).length} branche${Object.keys(g.branches).length > 1 ? "s" : ""} · ${g.commits.length} commit${g.commits.length > 1 ? "s" : ""}` : "dépôt vide, en attente du premier git push"}</span></div>
+    ${g.commits.length ? grapheGit(g.commits.map((c, i) => ({ ...c, x: i, voie: 0 })), null, false, { distant: true }) : ""}</div>`).join("");
+}
+
 function htmlTamis(t) {
   if (t.t === "calcul") return `<div class="tab calcul"><table><caption>Toutes les cases en même temps</caption><tbody>${t.lignes.map((l) => `<tr><td>${esc(l[0])}</td><td class="soft">${esc(t.op)}</td><td>${esc(l[1])}</td><td class="soft">→</td><td class="${l[2] === "False" ? "" : "pris"}">${esc(l[2])}</td></tr>`).join("")}</tbody></table></div>`;
   if (t.t === "groupes") return `<p class="name soft">${esc(t.nom)}, rangé par ${esc(t.cle)} : ${esc(t.calcul)} de ${esc(t.col)}</p><div class="paquets">${t.groupes.map((g, i) => `<div class="paquet" style="--c:var(--g${i % 8})"><b>${esc(g[0])}</b><span class="vals">${g[1].map((x) => `<i class="${x === "NaN" ? "trou" : ""}">${esc(x)}</i>`).join("")}</span><span class="soft">→</span><strong>${esc(g[2])}</strong></div>`).join("")}</div>`;
   if (t.t === "spark") return htmlSpark(t);
   if (t.t === "sql") return htmlSql(t);
+  if (t.t === "docker") return htmlDocker(t);
+  if (t.t === "git") return htmlGit(t);
   if (t.t === "jointure") {
     const cles = [...new Set([...t.gauche.rows.map((r) => r[t.gauche.cols.indexOf(t.cle)]), ...t.droite.rows.map((r) => r[t.droite.cols.indexOf(t.cle)])])];
     const tab = (x, titre) => { const c = x.cols.indexOf(t.cle); return `<div class="tab"><table><caption>${esc(titre)}</caption><thead><tr>${x.cols.map((n) => `<th>${esc(n)}</th>`).join("")}</tr></thead><tbody>${x.rows.map((r, i) => `<tr class="${x.trouve && !x.trouve[i] ? "seul" : ""}">${r.map((v, k) => `<td class="${v === "NaN" ? "trou" : ""}">${k === c ? `<span class="cle" style="--c:var(--g${cles.indexOf(v) % 8})">${esc(v)}</span>` : esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
@@ -1757,7 +2164,7 @@ function onglets() {
 function choisir(i) {
   if (actifLecteur) actifLecteur.stop();
   actif = i; onglets();
-  document.querySelectorAll(".t").forEach((t, j) => { t.hidden = j !== i; });
+  document.querySelectorAll("#v-lecon > .t").forEach((t, j) => { t.hidden = j !== i; });
 }
 const suite = (i) => `<button class="suite btn-pri">Passer à « ${NOMS[i]} » →</button>`;
 const brancher = (el, i) => { const b = el.querySelector(".suite"); if (b) b.onclick = () => { choisir(i); }; };
@@ -1766,8 +2173,9 @@ const brancher = (el, i) => { const b = el.querySelector(".suite"); if (b) b.onc
 async function etapeComprendre() {
   const d = L.dessin ? { ...L.dessin, ligneAjout: L.dessin.total ? L.code.split("\n").findIndex((l) => l.trim().startsWith(L.dessin.total + " = " + L.dessin.total)) + 1 : 0 } : null;
   editeurCockpit($("comprendre"), {
-    id: "comprendre-code", lang: L.langage, code: L.code, codeOrigine: L.code, fichier: L.langage === "sql" ? "exemple.sql" : "exemple.py",
-    objectif: L.objectif || "Modifie le code ou les curseurs : le dessin et la mémoire suivent en direct.",
+    id: "comprendre-code", lang: L.langage, code: L.code, codeOrigine: L.code, fichier: L.langage === "sql" ? "exemple.sql" : L.langage === "docker" ? fichierDocker(L, L.code) : L.langage === "git" ? "commandes.sh" : "exemple.py",
+    but: L.but,
+    objectif: L.objectif || (L.langage === "git" ? "Modifie les commandes : les trois zones, le graphe des commits et la sortie suivent en direct." : L.langage === "docker" ? "Modifie les commandes : le dessin de la machine et la sortie suivent en direct." : "Modifie le code ou les curseurs : le dessin et la mémoire suivent en direct."),
     direct: true, curseurs: L.curseurs || [], curseursAuto: !(L.curseurs && L.curseurs.length), notes: L.notes_curseur, dessin: d, explications: L.explications, plante: L.plante,
     attente: L.attente || "Python exécute le code…", btnLabel: "Exécuter", autorun: true,
     run: (code) => api("executer", { code, lecon: L.id }),
@@ -1782,7 +2190,7 @@ function etapeDeviner() {
     const q = L.deviner[n];
     el.innerHTML = `<div class="row" style="justify-content:space-between"><span class="badge badge-pri">Question ${n + 1} sur ${L.deviner.length}</span><span class="soft petit">${L.deviner.map((_, i) => (i === n ? "●" : "○")).join(" ")}</span></div>
       <h2>${esc(q.question)}</h2><p class="soft">${esc(q.avant)}</p>
-      <div class="code-static">${q.ligne.includes("\n") ? q.ligne.split("\n").map((l) => `<div>${colorerLigne(l, L.langage === "sql")}</div>`).join("") : `<div class="on">${colorerLigne(q.ligne, L.langage === "sql")}</div>`}</div>
+      <div class="code-static">${q.ligne.includes("\n") ? q.ligne.split("\n").map((l) => `<div>${colorerLigne(l, L.langage === "docker" || L.langage === "git" ? L.langage : L.langage === "sql")}</div>`).join("") : `<div class="on">${colorerLigne(q.ligne, L.langage === "docker" || L.langage === "git" ? L.langage : L.langage === "sql")}</div>`}</div>
       <div class="row">${q.choix.map((c, i) => `<button class="choix" data-i="${i}" aria-pressed="false">${esc(c[0])}</button>`).join("")}</div>
       <p class="msg verdict-box" role="status"></p><div class="row apres"></div>`;
     el.querySelectorAll(".choix").forEach((b) => {
@@ -1821,7 +2229,7 @@ function etapeCompleter() {
     const r = await api("executer", { code, lecon: L.id });
     if (r.erreur) {
       m.className = "msg verdict-box non";
-      m.textContent = `Tes réponses sont les bonnes, mais ${r.sql ? "la base refuse la requête" : "Python s'arrête"}${r.erreur.ligne ? " ligne " + r.erreur.ligne : ""} : ${r.erreur.fr}`;
+      m.textContent = `Tes réponses sont les bonnes, mais ${r.sql ? "la base refuse la requête" : r.docker ? "Docker refuse une commande" : r.git ? "une commande est refusée" : "Python s'arrête"}${r.erreur.ligne ? " ligne " + r.erreur.ligne : ""} : ${r.erreur.fr}`;
       return;
     }
     montrerResultat(el, r, code);
@@ -1839,19 +2247,19 @@ function montrerResultat(el, r, code) {
   el.querySelector(".completer-grid").classList.add("avec-resultat");
   box.hidden = false;
   ecrireSortie(box.querySelector(".out-slot"), r.sortie ? r.sortie.replace(/\n$/, "") : "—");
-  box.querySelector(".res-info").textContent = r.sql ? "requête exécutée" : `${S.length} étape${S.length > 1 ? "s" : ""} exécutée${S.length > 1 ? "s" : ""}`;
+  box.querySelector(".res-info").textContent = r.sql ? "requête exécutée" : `${S.length} ${r.docker || r.git ? "commande" : "étape"}${S.length > 1 ? "s" : ""} exécutée${S.length > 1 ? "s" : ""}`;
   const slot = box.querySelector(".res-dessin");
   if (!S.length) { slot.innerHTML = ""; return; }
   let k = S.length - 1;
   for (let j = S.length - 1; j >= 0; j--) if (S[j].scene != null || S[j].tamis) { k = j; break; }
-  const neur = !r.sql ? detecterNeurone(code) : null;
+  const neur = !r.sql && !r.docker && !r.git ? detecterNeurone(code) : null;
   peindreScene(slot, r, S[k], k ? S[k - 1] : null, neur ? { neurone: neur } : null, lignes, { id: 0 }, null);
 }
 
 function etapeReparer() {
   const el = $("reparer"); let n = 0;
   const montrer = () => editeurCockpit(el, {
-    id: "reparer" + n, lang: L.langage, titre: `Répare ce code (${n + 1} sur ${L.reparer.length})`,
+    id: "reparer" + n, lang: L.langage, fichier: L.langage === "docker" ? fichierDocker(L, L.reparer[n].code, L.reparer[n].exercice) : L.langage === "git" ? "commandes.sh" : undefined, titre: `Répare ce code (${n + 1} sur ${L.reparer.length})`,
     consigne: L.reparer[n].consigne, code: L.reparer[n].code, cle: `ap-${L.id}-reparer-${n}`, btnLabel: "Vérifier", debut: "fin",
     run: (code) => api("corriger", { code, lecon: L.id, partie: "reparer", numero: n }),
     ok: async (a) => {
@@ -1864,10 +2272,12 @@ function etapeReparer() {
 
 function etapeEcrire() {
   const x = L.ecrire;
+  setTimeout(() => { const b = $("ecrire").querySelector(".but-card"); if (b && L.but) schemaProjet($("ecrire"), L.but); }, 0);
   editeurCockpit($("ecrire"), {
-    id: "ecrirecode", lang: L.langage, titre: x.titre || (aRevoir ? "Révision : réécris-le de mémoire" : "À toi, depuis une page vide"),
+    id: "ecrirecode", lang: L.langage, fichier: L.langage === "docker" ? fichierDocker(L, "", L.ecrire.exercice) : L.langage === "git" ? "commandes.sh" : undefined, titre: x.titre || (aRevoir ? "Révision : réécris-le de mémoire" : "À toi, depuis une page vide"),
     consigne: x.consigne, indices: x.indices, code: x.code, objectifs: x.objectifs, cle: `ap-${L.id}-ecrire`, vide: aRevoir, btnLabel: "Vérifier", debut: "fin",
     dessin: x.suivre ? { suivre: x.suivre } : undefined,
+    but: L.type === "projet" && L.but && !L.but.etapes.some((e) => e.exo != null) ? L.but : undefined,
     run: (code) => api("corriger", { code, lecon: L.id, partie: "ecrire", numero: 0 }),
     ok: async (a) => {
       await reussir(4);
@@ -1884,7 +2294,9 @@ function etapeExos() {
   if (!X.length) { $("exos").innerHTML = ""; return; }
   const libre = X.findIndex((x, i) => L.exos[i] !== "ok");
   exo = libre < 0 ? 0 : libre;
-  $("exos").innerHTML = '<div class="exos-bar" id="exoliste"></div><div id="exoun" class="cockpit-body"></div>';
+  const but = L.type === "projet" && L.but && L.but.etapes.some((e) => e.exo != null) ? L.but : null;
+  $("exos").innerHTML = (but ? htmlBut(but) : "") + '<div class="exos-bar" id="exoliste"></div><div id="exoun" class="cockpit-body"></div>';
+  if (but) { brancherBut($("exos")); majButExos($("exos"), but); schemaProjet($("exos"), but); }
   ouvrirExo(exo);
 }
 function listeExos() {
@@ -1895,11 +2307,11 @@ function listeExos() {
 function ouvrirExo(i) {
   const x = L.exercices[i], el = $("exoun"), dernier = i === L.exercices.length - 1;
   exo = i; listeExos();
-  const noter = async (reussi) => { L.exos = await api("exo", { lecon: L.id, numero: i, reussi }); listeExos(); onglets(); if (L.type === "projet" && L.exercices.every((_, z) => L.exos[z] === "ok")) await reussir(4); };
+  const noter = async (reussi) => { L.exos = await api("exo", { lecon: L.id, numero: i, reussi }); listeExos(); onglets(); if (L.but && $("exos").querySelector(".but-card")) majButExos($("exos"), L.but); if (L.type === "projet" && L.exercices.every((_, z) => L.exos[z] === "ok")) await reussir(4); };
   const solution = () => `<div class="card solution"><p><b>Une solution</b></p><pre class="brut">${esc(x.solution)}</pre><p class="soft petit">${esc(x.pourquoi)}</p></div>`;
   const suivant = (a) => { const b = a.querySelector(".exosuiv"); if (b) b.onclick = () => ouvrirExo(i + 1); };
   editeurCockpit(el, {
-    id: "exocode", lang: L.langage, titre: `${x.n}. ${x.titre}`, consigne: x.consigne, indices: x.indice ? [x.indice] : null, code: x.code, cle: `ap-${L.id}-exo${i}`, btnLabel: "Vérifier", debut: "fin",
+    id: "exocode", lang: x.langage || L.langage, fichier: x.fichier || ((x.langage || L.langage) === "docker" ? fichierDocker(L, x.code || "", x.exercice) : (x.langage || L.langage) === "git" ? "commandes.sh" : undefined), titre: `${x.n}. ${x.titre}`, consigne: x.consigne, indices: x.indice ? [x.indice] : null, code: x.code, cle: `ap-${L.id}-exo${i}`, btnLabel: "Vérifier", debut: "fin",
     run: (code) => api("corriger", { code, lecon: L.id, partie: "exos", numero: i }),
     ok: async (a) => {
       await noter(true);
@@ -1918,7 +2330,50 @@ function ouvrirExo(i) {
 /* ---------- Écrans ---------- */
 const aFaire = (p, module) => p.find((l) => l.a_revoir) || p.find((l) => l.a_son_tour && l.module === module) || p.find((l) => l.a_son_tour);
 let debut = null;
+/* ---------- Onglets : les leçons ouvertes, comme dans VS Code ---------- */
+let ONGLETS = [];
+try { ONGLETS = JSON.parse(localStorage.getItem("ap-onglets") || "[]").filter((x) => x && x.id); } catch (e) { ONGLETS = []; }
+function garderOnglets() { try { localStorage.setItem("ap-onglets", JSON.stringify(ONGLETS)); } catch (e) { /* sans mémoire */ } }
+function ajouterOnglet(l) {
+  if (!ONGLETS.some((x) => x.id === l.id)) {
+    ONGLETS.push({ id: l.id, titre: l.titre });
+    while (ONGLETS.length > 6) ONGLETS.splice(ONGLETS.findIndex((x) => x.id !== l.id), 1);   // 6 au plus : le plus ancien s'en va
+    garderOnglets();
+  }
+  rendreOnglets();
+}
+function fermerOnglet(id) {
+  const i = ONGLETS.findIndex((x) => x.id === id);
+  if (i < 0) return;
+  ONGLETS.splice(i, 1);
+  garderOnglets();
+  const vue = location.hash.slice(1) || "parcours";
+  if (vue === "lecon" && L && L.id === id) {
+    const voisin = ONGLETS[Math.min(i, ONGLETS.length - 1)], x = voisin && parcoursCache.find((y) => y.id === voisin.id);
+    if (x) lancerLecon(x); else aller("parcours");
+  }
+  rendreOnglets();
+}
+function rendreOnglets() {
+  const vue = location.hash.slice(1) || "parcours", ici = vue === "lecon" ? (L ? L.id : debut && debut[0]) : null;
+  $("onglets-lecons").innerHTML = ONGLETS.map((x) => `<button type="button" class="onglet onglet-lecon" data-onglet="${x.id}" title="${esc(x.titre)}"${x.id === ici ? ' aria-current="page"' : ""}>
+      <span class="onglet-ico" aria-hidden="true">▤</span><span class="onglet-titre">${esc(x.titre)}</span>
+      <span class="onglet-fermer" role="button" tabindex="0" data-fermer="${x.id}" aria-label="Fermer l'onglet ${esc(x.titre)}">×</span></button>`).join("");
+  $("onglets-lecons").querySelectorAll("[data-onglet]").forEach((b) => {
+    b.onclick = (e) => {
+      if (e.target.closest("[data-fermer]")) { fermerOnglet(+b.dataset.onglet); return; }
+      const x = parcoursCache.find((y) => y.id === +b.dataset.onglet);
+      if (x) lancerLecon(x); else api("parcours").then((p) => { parcoursCache = p; const y = p.find((z) => z.id === +b.dataset.onglet); if (y) lancerLecon(y); });
+    };
+    b.onauxclick = (e) => { if (e.button === 1) { e.preventDefault(); fermerOnglet(+b.dataset.onglet); } };   // clic molette : ferme, comme dans un navigateur
+  });
+  $("onglets-lecons").querySelectorAll("[data-fermer]").forEach((x) => {
+    x.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); fermerOnglet(+x.dataset.fermer); } };
+  });
+}
+
 function lancerLecon(l) {
+  ajouterOnglet(l);
   derniereLecon = l.id;
   retourParcours = true;
   etapeOuverte[l.module] = l.etape;
@@ -1954,7 +2409,13 @@ async function ouvrirLecon() {
   $("reperes").innerHTML = `<div class="repere-box"><b>En bref</b><span class="soft">${esc(L.intro)}</span></div><div class="repere-box"><b>Tu sais déjà</b><span class="soft">${esc(L.deja)}</span></div><div class="repere-box"><b>Tu vas apprendre</b><span class="soft">${esc(L.nouveau)}</span></div>`;
   $("reperes").hidden = true;
   $("btn-reperes").setAttribute("aria-expanded", "false");
-  if (L.tables) {
+  $("btn-tables").textContent = L.docker && L.docker.fichiers ? "Fichiers du projet ▾" : "Tables ▾";
+  $("btn-tables").title = L.docker && L.docker.fichiers ? "Afficher les fichiers du projet" : "Afficher les tables SQL";
+  if (L.docker && L.docker.fichiers) {
+    $("btn-tables").hidden = false;
+    $("tables-panel").innerHTML = `<p class="soft petit">Le dossier du projet, sur ton ordinateur : c'est lui que docker build envoie à Docker.</p><div class="dk-projet">${Object.entries(L.docker.fichiers).map(([n, f]) => `<div class="dk-pfic"><b>${esc(n)}</b>${f.genere ? '<p class="soft petit">fichier binaire : le modèle entraîné, enregistré avec joblib</p>' : `<pre class="code-static">${f.texte.split("\n").map((l) => (n === "Dockerfile" || n.endsWith(".py") ? colorerLigne(l, n === "Dockerfile" ? "docker" : false) : esc(l))).join("\n")}</pre>`}</div>`).join("")}</div>`;
+    $("tables-panel").hidden = true;
+  } else if (L.tables) {
     $("btn-tables").hidden = false;
     $("tables-panel").innerHTML = `<div class="jointure">${L.tables.map((t) => `<div class="tab"><table><caption><b>${esc(t.nom)}</b> · ${t.rows.length} lignes</caption><thead><tr>${t.cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((v) => `<td${v === "NULL" ? ' class="trou"' : ""}>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`).join("")}</div>`;
     $("tables-panel").hidden = true;
@@ -1972,114 +2433,124 @@ async function ouvrirLecon() {
 
 const jour = (d) => new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 const MOD_COLORS = ["var(--g0)", "var(--g1)", "var(--g3)", "var(--g2)"];
-function renderParcoursListe(p, s) {
+/* Les icônes au trait de Lucide (licence ISC), une par module */
+const ICONES = {
+  "file-code": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/>',
+  "chart-scatter": '<circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="18.5" cy="5.5" r=".5" fill="currentColor"/><circle cx="11.5" cy="11.5" r=".5" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".5" fill="currentColor"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/>',
+  "network": '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+  "database": '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+  "zap": '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>',
+  "book-open": '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  "sigma": '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>',
+  "brain": '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/>',
+  "sliders": '<path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/>',
+  "file-text": '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  "git-branch": '<path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>',
+  "box": '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/>',
+  "table": '<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
+  "ruler": '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',
+  "line-chart": '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+};
+const icone = (n, c, t = 18) => `<svg aria-hidden="true" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:${c || "currentColor"}">${ICONES[n] || ""}</svg>`;
+const MOD_INFO = {
+  "Fondements Python pour la data": ["file-code", "var(--g0)", "Les bases du langage, puis pandas pour lire, nettoyer et résumer un tableau de livraisons."],
+  "Machine learning": ["chart-scatter", "var(--g1)", "Prédire, classer, expliquer un modèle : on part des données de livraison, et chaque ligne de code montre ce qu'elle change."],
+  "Réseaux de neurones": ["network", "var(--g3)", "Un neurone calculé à la main, puis des couches, l'entraînement, et Keras pour aller plus vite."],
+  "Ingénierie de données": ["database", "var(--g2)", "SQL, Docker et Git : ce qu'il faut pour qu'un projet data tourne ailleurs que sur ton ordinateur."],
+  "PySpark": ["zap", "var(--g0)", "Les mêmes calculs que pandas, sur des données trop grosses pour un seul ordinateur."],
+  "Ingénierie d'IA": ["brain", "var(--g3)", "Tokens, attention, prompts, RAG, agents, évaluation et production : construire des assistants avec un LLM, et prouver qu'ils marchent."],
+};
+const infoModule = (m, i) => MOD_INFO[m] || ["book-open", MOD_COLORS[i % 4], ""];
+const etatLecon = (l) => l.a_revoir ? ["revoir", "À revoir"] : l.statut === "faite" ? ["faite", "Terminée"] : l.statut === "ouverte" ? (l.etapes.length ? ["encours", "En cours"] : ["afaire", "À faire"]) : l.statut === "verrouillee" ? ["verrou", "Verrouillée"] : ["avenir", "À venir"];
+let observateurToc = null;
+function renderParcoursListe(p) {
   const q = ($("recherche").value || "").trim().toLowerCase();
-  const filtres = [["all", "Toutes"], ["revoir", `À revoir (${p.filter((l) => l.a_revoir).length})`], ["ouverte", "En cours"], ["faite", "Terminées"]];
-  $("filtres").innerHTML = filtres.map(([id, lbl]) => `<button type="button" role="tab" data-f="${id}" aria-selected="${filtreStatut === id}">${lbl}</button>`).join("");
-  $("filtres").querySelectorAll("button").forEach((b) => { b.onclick = () => { filtreStatut = b.dataset.f; renderParcoursListe(p, s); }; });
-
   const mods = [...new Set(p.map((l) => l.module))];
   if (!mods.includes(filtreModule)) {
-    const reprise = p.find((l) => l.id === derniereLecon) || s || p.find((l) => l.statut === "ouverte") || p[0];
+    const reprise = p.find((l) => l.id === derniereLecon) || aFaire(p) || p.find((l) => l.statut === "ouverte") || p[0];
     filtreModule = reprise.module;
   }
+  /* à gauche : les modules, avec leur icône */
   $("modules-grid").innerHTML = mods.map((m, i) => {
-    const ls = p.filter((l) => l.module === m), f = ls.filter((l) => l.faite).length, dis = ls.filter((l) => l.existe).length || 1;
-    const rev = ls.filter((l) => l.a_revoir).length;
-    return `<button type="button" role="tab" aria-selected="${filtreModule === m && !q}" class="mod-card ${filtreModule === m && !q ? "active" : ""}" style="--c:${MOD_COLORS[i % 4]}" data-m="${esc(m)}">
-      <div class="mod-top"><span class="mod-dot"></span><span class="soft petit">${f} / ${ls.length}${rev ? ` · <b style="color:var(--warn)">${rev} à revoir</b>` : ""}</span></div>
-      <b>${esc(m)}</b>
-      <span class="soft petit">${ls[0].conseil ? "Conseillé après " + esc(ls[0].conseil) : "Point de départ idéal"}</span>
-      <div class="av"><span style="width:${(f / dis) * 100}%"></span></div>
-    </button>`;
+    const ls = p.filter((l) => l.module === m), f = ls.filter((l) => l.faite).length, [ic, c] = infoModule(m, i);
+    const ici = filtreModule === m && !q;
+    return `<button type="button" class="docs-mod" data-m="${esc(m)}"${ici ? ' aria-current="true"' : ""}>${icone(ic, c)}<span class="nm">${esc(m)}</span><span class="n">${f}/${ls.length}</span></button>`;
   }).join("");
+  if (typeof centrerActif === "function") centrerActif($("modules-grid"));
   $("modules-grid").querySelectorAll("button").forEach((b) => {
-    b.onclick = () => {
-      filtreModule = b.dataset.m;
-      if ($("recherche").value) $("recherche").value = "";
-      renderParcoursListe(p, s);
-      $("filtres").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
-    };
+    b.onclick = () => { filtreModule = b.dataset.m; $("recherche").value = ""; filtreStatut = "all"; renderParcoursListe(p); scrollTo(0, 0); };
   });
+  const faits = p.filter((l) => l.faite).length, rev = p.filter((l) => l.a_revoir).length, exo = p.reduce((a, l) => a + (l.exercices_faits || 0), 0);
+  $("docs-stats").innerHTML = `<span>${faits} leçon${faits > 1 ? "s" : ""} sur ${p.length} maîtrisée${faits > 1 ? "s" : ""}</span>${rev ? `<span class="warn">${rev} à revoir aujourd'hui</span>` : '<span>Rien à revoir aujourd\'hui</span>'}<span>${exo} exercice${exo > 1 ? "s" : ""} réussi${exo > 1 ? "s" : ""}</span>`;
+
+  /* à droite : les filtres */
+  const filtres = [["all", "Toutes"], ["revoir", `À revoir (${p.filter((l) => l.a_revoir && (q || l.module === filtreModule)).length})`], ["ouverte", "En cours"], ["faite", "Terminées"]];
+  $("filtres").innerHTML = filtres.map(([id, lbl]) => `<button type="button" role="tab" data-f="${id}" aria-selected="${filtreStatut === id}">${lbl}</button>`).join("");
+  $("filtres").querySelectorAll("button").forEach((b) => { b.onclick = () => { filtreStatut = b.dataset.f; renderParcoursListe(p); }; });
+
+  /* au centre : la page du module */
+  const iM = mods.indexOf(filtreModule), lsM = p.filter((l) => l.module === filtreModule), [, cM, lead] = infoModule(filtreModule, iM);
+  const etsM = [...new Set(lsM.map((l) => l.etape))];
+  const rep = lsM.find((l) => l.a_revoir) || lsM.find((l) => l.a_son_tour) || lsM.find((l) => l.statut === "ouverte" && !l.faite);
+  $("mod-tete").innerHTML = q
+    ? `<div class="crumb">Recherche dans tous les modules</div><h1>« ${esc($("recherche").value.trim())} »</h1>`
+    : `<div class="crumb">Parcours <span>/</span> Module ${iM + 1} sur ${mods.length}</div><h1>${esc(filtreModule)}</h1>
+       ${lead ? `<p class="lead">${esc(lead)}</p>` : ""}
+       <p class="meta">${lsM.length} leçons · ${etsM.filter(Boolean).length} étapes · ${lsM[0] && lsM[0].conseil ? "conseillé après " + esc(lsM[0].conseil) : "point de départ idéal"}</p>
+       ${rep ? `<div class="reprendre"><div><div class="k ${rep.a_revoir ? "warn" : ""}">${rep.a_revoir ? "À revoir aujourd'hui" : rep.etapes.length ? "En cours" : "Ta prochaine leçon"}</div><div class="reprendre-t">${tit(rep.titre)}</div><div class="soft petit">${esc(rep.sujet)}${rep.etape ? ` · étape ${rep.etape}` : ""}</div></div><button type="button" class="go" data-l="${rep.id}">${rep.a_revoir ? "Réviser maintenant" : rep.etapes.length ? "Continuer" : "Commencer"}</button></div>` : ""}`;
 
   const filtrer = (l) => {
-    if (!q && l.module !== filtreModule) return false;      // une recherche parcourt tous les modules
+    if (!q && l.module !== filtreModule) return false;
     if (filtreStatut === "revoir" && !l.a_revoir) return false;
-    if (filtreStatut === "ouverte" && l.statut !== "ouverte") return false;
+    if (filtreStatut === "ouverte" && !(l.statut === "ouverte" && l.etapes.length)) return false;
     if (filtreStatut === "faite" && l.statut !== "faite") return false;
     if (q && !(l.titre + " " + l.sujet + " " + l.module + " " + (l.etape_titre || "")).toLowerCase().includes(q)) return false;
     return true;
   };
-  const ligne = (l) => {
-    const n = l.etapes.length, projet = l.sujet === "Mini-projet" || l.sujet === "Projet";
-    const info = (n && n < 5 && !projet ? ` · ${n}/5 étapes` : "") + (l.exercices ? ` · ${l.exercices_faits}/${l.exercices} exos` : "") + (l.prochaine && !l.a_revoir ? ` · à revoir ${jour(l.prochaine)}` : "");
-    const badge = (l.a_revoir ? ' <span class="badge badge-warn">À revoir</span>' : "") + (l.approfondissement ? ' <span class="badge badge-appro" title="Facultative : la suite du parcours ne l\'attend pas">Approfondissement</span>' : "");
-    const b = l.a_revoir ? `<button class="revoir-btn" data-l="${l.id}">Réviser</button>` : { faite: `<button data-l="${l.id}">Refaire</button>`, ouverte: `<button class="go" data-l="${l.id}">Ouvrir</button>`, verrouillee: `<button class="quand" data-l="${l.id}">Ouvrir quand même</button>`, avenir: '<span class="st soft">À venir</span>' }[l.statut];
-    return `<li class="${l.statut}" data-id="${l.id}"><span class="rond">${l.statut === "faite" ? "✓" : l.numero}</span><div><b>${tit(l.titre)}</b>${badge}<br><span class="soft petit">${esc(l.sujet)}${info}${l.statut === "verrouillee" ? " · verrouillée" : ""}</span></div>${b}</li>`;
+  const ligne = (l, k) => {
+    const [cls, txt] = etatLecon(l), info = (l.exercices ? ` · ${l.exercices_faits}/${l.exercices} exercices` : "") + (l.prochaine && !l.a_revoir && l.faite ? ` · à revoir ${jour(l.prochaine)}` : "");
+    const appro = l.approfondissement ? ' <span class="badge badge-appro" title="Facultative : la suite du parcours ne l\'attend pas">Approfondissement</span>' : "";
+    return `<li><button type="button" class="lecon-ligne ${cls}" data-l="${l.id}" data-id="${l.id}"${l.statut === "avenir" ? " disabled" : ""}><span class="num">${String(k + 1).padStart(2, "0")}</span><span class="tt"><b>${tit(l.titre)}</b>${appro}<span>${esc(l.sujet)}${info}</span></span><span class="st">${txt}</span></button></li>`;
   };
-  const html = mods.map((m, i) => {
+  const sections = [];
+  mods.forEach((m) => {
     const ls = p.filter((l) => l.module === m && filtrer(l));
-    if (!ls.length) return "";
-    const allM = p.filter((l) => l.module === m), f = allM.filter((l) => l.faite).length;
-    const ets = [...new Set(ls.map((l) => l.etape))], mien = allM.find((l) => l.a_son_tour);
-    const ici = etapeOuverte[m] ?? (ls.find((l) => l.id === derniereLecon) || ls.find((l) => s && l.id === s.id) || ls.find((l) => l.a_son_tour) || ls.find((l) => l.statut === "ouverte") || ls[0]).etape;
-    const forceOpen = filtreStatut !== "all" || q;
-    return `<div class="mod-group">
-      <div class="mod-group-head">
-        <h2><span class="mod-dot" style="--c:${MOD_COLORS[i % 4]}"></span>${esc(m)}</h2>
-        <div class="row"><span class="soft petit">${f} sur ${allM.length} faites</span>${mien && (!s || mien.id !== s.id) ? `<button class="btn-soft btn-xs" data-l="${mien.id}">${mien.etapes.length ? "Continuer" : "Commencer"}</button>` : ""}</div>
-      </div>
-      ${ets.map((e) => {
-        const x = ls.filter((l) => l.etape === e), o = `<ol class="liste">${x.map(ligne).join("")}</ol>`;
-        return e ? `<details data-m="${esc(m)}" data-e="${e}" ${forceOpen || e === ici ? "open" : ""}><summary><b>Étape ${e} : ${esc(x[0].etape_titre)}</b><span class="soft">${x.filter((l) => l.faite).length} sur ${x.length}</span></summary><p class="soft petit">${esc(x[0].but)}</p>${o}</details>` : o;
-      }).join("")}
-    </div>`;
-  }).filter(Boolean).join("");
-  const vide = q ? `Aucune leçon ne parle de « ${esc(q)} ».` : `Aucune leçon ${{ revoir: "à revoir", ouverte: "en cours", faite: "terminée" }[filtreStatut] || ""} dans ${esc(filtreModule)} pour l'instant.`;
-  $("list").innerHTML = html || `<p class="soft petit" style="padding:28px;text-align:center">${vide}</p>`;
-  document.querySelectorAll("[data-l]").forEach((b) => { b.onclick = () => { const l = p.find((x) => x.id === +b.dataset.l); lancerLecon(l); }; });
-  /* Une seule étape ouverte à la fois (sauf filtres et recherche, qui montrent des listes courtes) */
-  if (filtreStatut === "all" && !q) {
-    $("list").querySelectorAll("details[data-e]").forEach((d) => {
-      d.addEventListener("toggle", () => {
-        if (!d.open) return;
-        etapeOuverte[d.dataset.m] = +d.dataset.e;
-        $("list").querySelectorAll(`details[data-m="${CSS.escape(d.dataset.m)}"]`).forEach((x) => { if (x !== d) x.open = false; });
-      });
+    [...new Set(ls.map((l) => l.etape))].forEach((e) => {
+      const x = ls.filter((l) => l.etape === e), tous = p.filter((l) => l.module === m && l.etape === e);
+      sections.push({ id: `etape-${mods.indexOf(m)}-${e}`, m, e, titre: x[0].etape_titre, but: x[0].but, x, fait: tous.filter((l) => l.faite).length, total: tous.length });
     });
-  }
+  });
+  const vide = q ? `Aucune leçon ne parle de « ${esc(q)} ».` : `Aucune leçon ${{ revoir: "à revoir", ouverte: "en cours", faite: "terminée" }[filtreStatut] || ""} dans ce module pour l'instant.`;
+  $("list").innerHTML = sections.map((s) => `<section class="etape" id="${s.id}"><div class="etape-tete"><h2>${q ? esc(s.m) + " · " : ""}${s.e ? `${s.e}. ` : ""}${esc(s.titre || "")}</h2><span class="soft petit">${s.fait} sur ${s.total}</span></div>${s.but ? `<p class="soft">${esc(s.but)}</p>` : ""}<ol class="lecons">${s.x.map(ligne).join("")}</ol></section>`).join("") || `<p class="soft vide">${vide}</p>`;
+  document.querySelectorAll("#v-parcours [data-l]").forEach((b) => { b.onclick = () => { const l = p.find((x) => x.id === +b.dataset.l); if (l) lancerLecon(l); }; });
+
+  /* le sommaire : les étapes du module, l'étape à l'écran soulignée */
+  $("toc").innerHTML = q ? "" : sections.map((s) => `<li><a href="#parcours" data-toc="${s.id}"><span>${s.e ? s.e + ". " : ""}${esc(s.titre || "")}</span><span class="n">${s.fait}/${s.total}</span></a></li>`).join("");
+  $("toc").querySelectorAll("a").forEach((a) => {
+    a.onclick = (ev) => { ev.preventDefault(); const d = $(a.dataset.toc); if (d) d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  });
+  if (observateurToc) observateurToc.disconnect();
+  const marquer = (id) => $("toc").querySelectorAll("a").forEach((a) => a.classList.toggle("ici", a.dataset.toc === id));
+  if (sections.length) marquer(sections[0].id);
+  observateurToc = new IntersectionObserver((es) => { const v = es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]; if (v) marquer(v.target.id); }, { rootMargin: "-80px 0px -60% 0px" });
+  $("list").querySelectorAll("section.etape").forEach((s) => observateurToc.observe(s));
 }
 
 /* Au retour d'une leçon : on redescend jusqu'à elle, et on la montre un instant */
 function revenirALaLecon() {
   if (!retourParcours) return;
   retourParcours = false;
-  const li = $("list").querySelector(`li[data-id="${derniereLecon}"]`);
+  const li = $("list").querySelector(`[data-id="${derniereLecon}"]`);
   if (!li) return;
   li.scrollIntoView({ block: "center" });
   li.classList.add("vient-de");
   setTimeout(() => li.classList.remove("vient-de"), 1600);
 }
 async function ouvrirParcours() {
-  const p = await api("parcours"), s = aFaire(p);
+  const p = await api("parcours");
   parcoursCache = p;
   majBadgeRevoir(p);
-  const faits = p.filter((l) => l.faite).length, totalEx = p.filter((l) => l.existe).length;
-  const revCount = p.filter((l) => l.a_revoir).length;
-  const exoFaits = p.reduce((a, l) => a + (l.exercices_faits || 0), 0), exoTotal = p.reduce((a, l) => a + (l.exercices || 0), 0);
-  const prochain = p.find((l) => !l.faite && l.existe && (l.sujet === "Mini-projet" || l.sujet === "Projet"));
-
-  $("suite").innerHTML = s
-    ? `<div class="hero-body"><div class="row"><span class="badge ${s.a_revoir ? "badge-warn" : "badge-pri"}">${s.a_revoir ? "● À revoir aujourd'hui" : s.etapes.length ? "● En cours" : "Ta prochaine leçon"}</span><span class="soft petit">${esc(s.module)}${s.etape ? ` · Étape ${s.etape}` : ""}</span></div><h1>${tit(s.titre)}</h1><p class="soft">${esc(s.sujet)}${s.etapes.length ? ` · ${s.etapes.length}/5 étapes` : ""}</p></div><div class="hero-actions"><button class="go" id="continuer">${s.a_revoir ? "Réviser maintenant →" : s.etapes.length ? "Continuer →" : "Commencer →"}</button></div>`
-    : '<div class="hero-body"><h1>Tu es à jour</h1><p class="soft">Tu as fini toutes les leçons ouvertes.</p></div>';
-  if (s) $("continuer").onclick = () => lancerLecon(s);
-
-  $("kpis").innerHTML = `
-    <div class="card kpi"><span class="kpi-label">Leçons maîtrisées</span><div class="kpi-val"><strong>${faits}</strong><span>/ ${totalEx}</span></div><div class="av"><span style="width:${(faits / Math.max(1, totalEx)) * 100}%"></span></div></div>
-    <div class="card kpi"><span class="kpi-label">À revoir aujourd'hui</span><div class="kpi-val"><strong style="color:${revCount ? "var(--warn)" : "var(--ok)"}">${revCount}</strong><span>${revCount > 1 ? "leçons" : "leçon"}</span></div><span class="soft petit">${revCount ? "Révision espacée prête" : "Rien en retard"}</span></div>
-    <div class="card kpi"><span class="kpi-label">Exercices réussis</span><div class="kpi-val"><strong>${exoFaits}</strong><span>/ ${exoTotal}</span></div><div class="av" style="--c:var(--ok)"><span style="width:${(exoFaits / Math.max(1, exoTotal)) * 100}%"></span></div></div>
-    <div class="card kpi"><span class="kpi-label">Prochain projet</span><b style="font-size:13.5px">${prochain ? tit(prochain.titre) : "Tous terminés ✓"}</b><span class="soft petit">${prochain ? esc(prochain.module) : ""}</span></div>`;
-  renderParcoursListe(p, s);
+  renderParcoursListe(p);
   revenirALaLecon();
 }
 
@@ -2103,21 +2574,215 @@ document.querySelectorAll("[data-snip]").forEach((b) => {
   };
 });
 
+/* ---------- Lexique : chaque notion expliquée, là où on la rencontre ---------- */
+let LEX = [], lexMotifs = [], lexCode = {}, lexTheme = "tous";
+/* les textes où l'on souligne les notions ; jamais le code, les boutons ni les champs */
+const LEX_ZONES = "#reperes, .objectif-txt, .note-curseur, .mission-body, .exp-slot, #deviner h2, #deviner p, #completer p.soft, .verdict-box";
+const LEX_SAUF = "code, pre, button, input, textarea, svg, dt, .lex, .badge, .code-static, .mono, kbd";
+const echapperRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+async function chargerLexique() {
+  try { LEX = await api("lexique"); } catch (e) { return; }
+  lexMotifs = []; lexCode = {};
+  LEX.forEach((f) => {
+    f.variantes.forEach((v) => lexMotifs.push({ f, n: v.length,
+      re: new RegExp(`(?<![\\p{L}\\p{N}_])${echapperRe(v)}(?![\\p{L}\\p{N}_])`, (f.sensible || []).includes(v) ? "u" : "iu") }));
+    (f.code || []).forEach((c) => { (lexCode[c] = lexCode[c] || []).push(f); });
+  });
+  lexMotifs.sort((a, b) => b.n - a.n);
+  lexObs.disconnect();
+  document.querySelectorAll(LEX_ZONES).forEach(marquerLexique);
+  lexObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  if (location.hash === "#lexique") rendreLexique();
+}
+
+/* une notion marquée « seulement » (par exemple Docker) n'est soulignée que dans les leçons de ce langage :
+   « image » ou « volume » ont un autre sens ailleurs */
+const lexIci = (f) => !f.seulement || (L && L.langage === f.seulement && location.hash !== "#lexique");
+/* souligne la première apparition de chaque notion dans une zone de texte */
+function marquerLexique(zone) {
+  if (!lexMotifs.length || !zone || !zone.isConnected) return;
+  const vus = new Set([...zone.querySelectorAll(".lex")].map((s) => s.dataset.lex));
+  vus.max = zone.matches("#reperes") ? 10 : 4;   // pas plus de quelques mots soulignés par texte : il doit rester lisible
+  const marcheur = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (!n.nodeValue.trim() || n.parentElement.closest(LEX_SAUF) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  const textes = [];
+  while (marcheur.nextNode()) textes.push(marcheur.currentNode);
+  textes.forEach((t) => decouperLexique(t, vus));
+}
+function decouperLexique(t, vus) {
+  if (vus.size >= vus.max) return;
+  let mieux = null;
+  for (const m of lexMotifs) {
+    /* une notion propre au langage déjà soulignée reste candidate : elle cache la fiche générale du même mot (merge) */
+    if (!lexIci(m.f) || (vus.has(m.f.id) && !m.f.seulement)) continue;
+    const x = m.re.exec(t.nodeValue);
+    if (x && (!mieux || x.index < mieux.i || (x.index === mieux.i && x[0].length > mieux.n)
+              || (x.index === mieux.i && x[0].length === mieux.n && m.f.seulement && !mieux.f.seulement))) mieux = { i: x.index, n: x[0].length, f: m.f };
+  }
+  if (!mieux) return;
+  if (vus.has(mieux.f.id)) {                    // déjà soulignée dans ce texte : on passe ce mot
+    decouperLexique(t.splitText(mieux.i + mieux.n), vus);
+    return;
+  }
+  vus.add(mieux.f.id);
+  const mot = t.splitText(mieux.i), reste = mot.splitText(mieux.n);
+  const s = document.createElement("span");
+  s.className = "lex"; s.dataset.lex = mieux.f.id; s.tabIndex = 0; s.textContent = mot.nodeValue;
+  s.setAttribute("role", "button"); s.setAttribute("aria-label", `${mot.nodeValue} : voir la définition`);
+  mot.replaceWith(s);
+  decouperLexique(reste, vus);
+}
+const lexObs = new MutationObserver((muts) => {
+  if (lexSurvole && !lexSurvole.isConnected) cacherBulle();   // le mot survolé a disparu avec son texte
+  if (!lexMotifs.length) return;
+  const zones = new Set();
+  for (const m of muts) {
+    const el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+    if (!el || el.closest("#lex-bulle, #lex-modal, #lex-puce")) continue;
+    const z = el.closest(LEX_ZONES);
+    if (z) zones.add(z);
+    m.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1) return;
+      if (n.matches(LEX_ZONES)) zones.add(n);
+      n.querySelectorAll(LEX_ZONES).forEach((x) => zones.add(x));
+    });
+  }
+  if (!zones.size) return;
+  lexObs.disconnect();
+  zones.forEach(marquerLexique);
+  lexObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+});
+
+/* la bulle au survol */
+let lexSurvole = null;
+function montrerBulle(s) {
+  lexSurvole = s;
+  const f = LEX.find((x) => x.id === s.dataset.lex), b = $("lex-bulle");
+  if (!f) return;
+  b.innerHTML = `<b>${esc(f.terme)}</b><span>${esc(f.definition)}</span><em>Clique pour la fiche complète</em>`;
+  b.hidden = false;
+  const r = s.getBoundingClientRect(), h = b.offsetHeight, w = b.offsetWidth;
+  b.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + "px";
+  b.style.top = (r.bottom + h + 10 > innerHeight ? r.top - h - 6 : r.bottom + 6) + "px";
+}
+function cacherBulle() { $("lex-bulle").hidden = true; lexSurvole = null; }
+document.addEventListener("mouseover", (e) => { const s = e.target.closest?.(".lex"); if (s) montrerBulle(s); });
+document.addEventListener("mouseout", (e) => { if (e.target.closest?.(".lex")) cacherBulle(); });
+document.addEventListener("focusin", (e) => { if (e.target.classList?.contains("lex")) montrerBulle(e.target); });
+document.addEventListener("focusout", (e) => { if (e.target.classList?.contains("lex")) cacherBulle(); });
+
+/* la fiche complète */
+function ouvrirFiche(id) {
+  const f = LEX.find((x) => x.id === id);
+  if (!f) return;
+  cacherBulle(); cacherPuce();
+  const nom = (i) => { const g = LEX.find((x) => x.id === i); return g ? g.terme : i; };
+  const m = $("lex-modal");
+  m.innerHTML = `<div class="card modal-box lex-fiche stack" role="dialog" aria-modal="true" aria-labelledby="lex-titre">
+    <div class="lex-fiche-tete"><div><span class="badge">${esc(f.theme)}</span><h2 id="lex-titre">${esc(f.terme)}</h2></div><button type="button" class="icon-btn lex-fermer" aria-label="Fermer">✕</button></div>
+    <section><h3>Définition</h3><p>${esc(f.definition)}</p></section>
+    <section><h3>À quoi ça sert concrètement</h3><p>${esc(f.utilite)}</p></section>
+    <section><h3>Exemple chiffré</h3><pre class="lex-exemple">${esc(f.exemple)}</pre></section>
+    ${(f.confondre || []).length ? `<section><h3>À ne pas confondre</h3><ul class="lex-confondre">${f.confondre.map(([i, t]) => `<li><button type="button" class="lex-lien" data-voir="${esc(i)}">${esc(nom(i))}</button> ${esc(t)}</li>`).join("")}</ul></section>` : ""}
+    ${(f.lecons || []).length ? `<section><h3>Où la voir dans l'appli</h3><div class="lex-lecons">${f.lecons.map((l) => `<button type="button" class="btn-soft btn-xs" data-lecon="${l.id}">${l.id} · ${esc(l.titre)}</button>`).join("")}</div></section>` : ""}
+  </div>`;
+  m.hidden = false;
+  m.querySelector(".lex-fermer").onclick = fermerFiche;
+  m.querySelectorAll("[data-voir]").forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.voir); });
+  m.querySelectorAll("[data-lecon]").forEach((b) => {
+    b.onclick = async () => {
+      const p = parcoursCache.length ? parcoursCache : await api("parcours");
+      const l = p.find((x) => x.id === +b.dataset.lecon);
+      if (l) { fermerFiche(); lancerLecon(l); }
+    };
+  });
+  m.querySelector(".lex-fermer").focus();
+}
+function fermerFiche() { $("lex-modal").hidden = true; }
+document.addEventListener("click", (e) => { const s = e.target.closest?.(".lex"); if (s) { e.preventDefault(); ouvrirFiche(s.dataset.lex); } });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { fermerFiche(); cacherPuce(); cacherBulle(); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("lex")) { e.preventDefault(); ouvrirFiche(e.target.dataset.lex); }
+});
+$("lex-modal").addEventListener("click", (e) => { if (e.target === $("lex-modal")) fermerFiche(); });
+
+/* dans le code : un clic sur un mot connu (Dropout, fit, StandardScaler…) propose sa fiche */
+function motAutour(texte, i) {
+  let a = i, b = i;
+  while (a > 0 && /\w/.test(texte[a - 1])) a--;
+  while (b < texte.length && /\w/.test(texte[b])) b++;
+  return texte.slice(a, b);
+}
+function montrerPuce(f, x, y) {
+  const p = $("lex-puce");
+  p.innerHTML = `<button type="button">📖 ${esc(f.terme)} : la fiche</button>`;
+  p.hidden = false;
+  p.style.left = Math.min(innerWidth - p.offsetWidth - 8, x + 8) + "px";
+  p.style.top = Math.min(innerHeight - 40, y + 14) + "px";
+  p.firstChild.onclick = () => ouvrirFiche(f.id);
+}
+function cacherPuce() { $("lex-puce").hidden = true; }
+document.addEventListener("click", (e) => {
+  if (e.target.closest?.("#lex-puce")) return;
+  cacherPuce();
+  let mot = "";
+  if (e.target.tagName === "TEXTAREA" && e.target.selectionStart === e.target.selectionEnd) mot = motAutour(e.target.value, e.target.selectionStart);
+  else if (e.target.closest?.(".code-static") && e.target.tagName !== "INPUT") {
+    const r = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+    const pos = !r && document.caretPositionFromPoint ? document.caretPositionFromPoint(e.clientX, e.clientY) : null;
+    const n = r ? r.startContainer : pos && pos.offsetNode, o = r ? r.startOffset : pos && pos.offset;
+    if (n && n.nodeType === 3) mot = motAutour(n.nodeValue, o);
+  }
+  /* un même mot peut avoir une fiche propre au langage de la leçon (merge dans Git) et une fiche générale (merge de pandas) */
+  const choix = (mot && lexCode[mot] || []).filter(lexIci);
+  const f = choix.find((x) => x.seulement) || choix[0] || null;
+  if (f) montrerPuce(f, e.clientX, e.clientY);
+});
+document.addEventListener("input", cacherPuce);
+
+/* la page Lexique */
+function rendreLexique() {
+  const ORDRE = ["Python", "pandas", "Statistiques", "Machine learning", "Réseaux de neurones", "SQL et Spark", "Docker", "Git"];   // l'ordre du parcours
+  const rang = (t) => (ORDRE.includes(t) ? ORDRE.indexOf(t) : 99);
+  const themes = [...new Set(LEX.map((f) => f.theme))].sort((a, b) => rang(a) - rang(b) || a.localeCompare(b, "fr"));
+  if (lexTheme !== "tous" && !themes.includes(lexTheme)) lexTheme = "tous";
+  $("lex-themes").innerHTML = [["tous", "Toutes"], ...themes.map((t) => [t, t])].map(([id, lbl]) => `<button type="button" role="tab" data-t="${esc(id)}" aria-selected="${lexTheme === id}">${esc(lbl)}</button>`).join("");
+  $("lex-themes").querySelectorAll("button").forEach((b) => { b.onclick = () => { lexTheme = b.dataset.t; rendreLexique(); }; });
+  const q = $("lex-recherche").value.trim().toLowerCase();
+  const liste = LEX.filter((f) => (lexTheme === "tous" || f.theme === lexTheme)
+    && (!q || [f.terme, f.definition, ...f.variantes, ...(f.code || [])].some((t) => t.toLowerCase().includes(q))))
+    .sort((a, b) => a.terme.localeCompare(b.terme, "fr"));
+  $("lex-compte").textContent = `${liste.length} notion${liste.length > 1 ? "s" : ""}`;
+  $("lex-liste").innerHTML = liste.length ? liste.map((f) => `<button type="button" class="lex-carte" data-voir="${esc(f.id)}"><span class="badge">${esc(f.theme)}</span><b>${esc(f.terme)}</b><span class="soft">${esc(f.definition)}</span></button>`).join("")
+    : `<p class="soft">Aucune notion ne correspond. Essaie un autre mot.</p>`;
+  $("lex-liste").querySelectorAll("[data-voir]").forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.voir); });
+}
+$("lex-recherche").addEventListener("input", rendreLexique);
+addEventListener("hashchange", () => { cacherBulle(); cacherPuce(); fermerFiche(); });
+addEventListener("scroll", () => { cacherBulle(); cacherPuce(); }, true);
+chargerLexique();
+
 /* ---------- Navigation & événements globaux ---------- */
-const VUES = ["parcours", "lecon", "moncode"];
+const VUES = ["parcours", "cours", "simulateurs", "aide", "lecon", "moncode", "lexique"];
 function aller(v) { if (location.hash === "#" + v) montrerVue(); else location.hash = v; }
 async function montrerVue() {
   if (actifLecteur) actifLecteur.stop();
   const h = location.hash.slice(1), v = VUES.includes(h) ? h : "parcours";
   VUES.forEach((x) => { $("v-" + x).hidden = x !== v; });
-  document.querySelectorAll("#nav button").forEach((b) => (b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  document.querySelectorAll("#nav button[data-v], #btn-lexique").forEach((b) => (b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
+  rendreOnglets();
   scrollTo(0, 0);
+  if (v === "lexique") rendreLexique();
+  if (v === "cours" && window.ouvrirCours) ouvrirCours();
+  if (v === "simulateurs" && window.ouvrirSimulateurs) ouvrirSimulateurs();
+  if (v === "aide" && window.ouvrirAide) ouvrirAide();
   try { if (v === "parcours") await ouvrirParcours(); if (v === "lecon" && !L) await ouvrirLecon(); } catch (e) { if (e.message !== "api" && !(e instanceof TypeError)) throw e; }
 }
-document.querySelectorAll("#nav button").forEach((b) => { b.onclick = () => aller(b.dataset.v); });
+document.querySelectorAll("#nav button[data-v], #btn-lexique").forEach((b) => { b.onclick = () => aller(b.dataset.v); });
 $("crumb-back").onclick = () => aller("parcours");
 addEventListener("hashchange", montrerVue);
-$("recherche").addEventListener("input", () => parcoursCache.length && renderParcoursListe(parcoursCache, aFaire(parcoursCache)));
+$("recherche").addEventListener("input", () => parcoursCache.length && renderParcoursListe(parcoursCache));
 $("btn-reperes").onclick = () => { const h = !$("reperes").hidden; $("reperes").hidden = h; $("btn-reperes").setAttribute("aria-expanded", String(!h)); };
 $("btn-tables").onclick = () => { $("tables-panel").hidden = !$("tables-panel").hidden; };
 $("btn-shortcuts").onclick = () => { $("modal-shortcuts").hidden = false; };

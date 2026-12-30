@@ -1,0 +1,831 @@
+{
+ "411": {
+  "phrase": "Lancer un premier conteneur, puis voir ce qu'il laisse sur ta machine.",
+  "explication": "Une image est un modèle figé ; un conteneur est une copie lancée de ce modèle. hello-world écrit un message puis s'arrête.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "`docker run` télécharge l'image hello-world et lance un conteneur",
+    "court": "1er conteneur",
+    "image": "hello-world"
+   },
+   {
+    "ligne": 2,
+    "texte": "un deuxième conteneur, cette fois nommé `salut`",
+    "court": "salut",
+    "conteneur": "salut"
+   },
+   {
+    "ligne": 3,
+    "texte": "lister les images : le modèle n'est là qu'une fois",
+    "court": "images"
+   },
+   {
+    "ligne": 5,
+    "texte": "`docker ps -a` montre aussi les conteneurs arrêtés",
+    "court": "arrêtés visibles"
+   }
+  ]
+ },
+ "412": {
+  "phrase": "Garder un serveur web allumé en arrière-plan, l'arrêter puis le relancer.",
+  "explication": "Avec `-d`, le conteneur tourne sans bloquer ton terminal. stop le met en pause, start le relance : rien n'est perdu.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "`web` (nginx) démarre en arrière-plan",
+    "court": "web allumé",
+    "conteneur": "web"
+   },
+   {
+    "ligne": 3,
+    "texte": "l'arrêter avec `docker stop`",
+    "court": "arrêté"
+   },
+   {
+    "ligne": 6,
+    "texte": "le relancer avec `docker start`",
+    "court": "relancé"
+   },
+   {
+    "ligne": 7,
+    "texte": "vérifier qu'il tourne de nouveau",
+    "court": "vérifié"
+   }
+  ]
+ },
+ "413": {
+  "phrase": "Faire le ménage : supprimer conteneurs et image pour laisser la machine propre.",
+  "explication": "Un conteneur arrêté reste sur la machine tant qu'on ne le supprime pas. Une image ne part que si plus aucun conteneur ne l'utilise.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "supprimer un conteneur arrêté avec `docker rm`",
+    "court": "rm"
+   },
+   {
+    "ligne": 4,
+    "texte": "supprimer un conteneur en marche avec `rm -f`",
+    "court": "rm -f"
+   },
+   {
+    "ligne": 5,
+    "texte": "`--rm` : le conteneur se supprime tout seul à la fin",
+    "court": "--rm"
+   },
+   {
+    "ligne": 7,
+    "texte": "supprimer l'image avec `docker rmi`",
+    "court": "rmi"
+   }
+  ]
+ },
+ "414": {
+  "phrase": "Lire les messages d'un conteneur pour savoir s'il a réussi ou planté.",
+  "explication": "Un conteneur qui s'arrête garde ce qu'il a écrit. `docker logs` le relit, et le code de sortie dit si c'est un succès (0) ou un échec.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "un calcul qui réussit",
+    "court": "calcul ok",
+    "conteneur": "calcul"
+   },
+   {
+    "ligne": 2,
+    "texte": "lire son résultat avec `docker logs`",
+    "court": "logs"
+   },
+   {
+    "ligne": 3,
+    "texte": "un calcul qui plante (division par zéro)",
+    "court": "plantage",
+    "conteneur": "panne"
+   },
+   {
+    "ligne": 5,
+    "texte": "lire l'erreur pour comprendre",
+    "court": "erreur lue"
+   }
+  ]
+ },
+ "421": {
+  "phrase": "Écrire la recette (le Dockerfile) d'une image qui lance retards.py.",
+  "explication": "Chaque ligne du Dockerfile ajoute quelque chose à l'image. À la fin, l'image contient Python et ton script, prête à être lancée.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "partir d'une image qui a déjà Python",
+    "court": "base Python"
+   },
+   {
+    "ligne": 2,
+    "texte": "se placer dans le dossier `/app`",
+    "court": "/app"
+   },
+   {
+    "ligne": 3,
+    "texte": "copier le script dans l'image",
+    "court": "script copié"
+   },
+   {
+    "ligne": 4,
+    "texte": "dire quoi lancer au démarrage",
+    "court": "CMD"
+   }
+  ]
+ },
+ "422": {
+  "phrase": "Une image qui installe ses bibliothèques, puis copie le code et les données.",
+  "explication": "pip install tourne pendant la construction : l'image garde pandas & co, et chaque conteneur démarre prêt.",
+  "etapes": [
+   {
+    "ligne": 3,
+    "texte": "copier la liste des bibliothèques",
+    "court": "requirements"
+   },
+   {
+    "ligne": 4,
+    "texte": "les installer dans l'image",
+    "court": "pip install"
+   },
+   {
+    "ligne": 6,
+    "texte": "copier le code et les données",
+    "court": "code + données"
+   },
+   {
+    "ligne": 7,
+    "texte": "dire quoi lancer au démarrage",
+    "court": "CMD"
+   }
+  ]
+ },
+ "423": {
+  "phrase": "Voir que Docker réutilise (met en cache) les couches qui n'ont pas changé.",
+  "explication": "Docker refait une couche seulement si elle, ou une couche avant elle, a changé. D'où l'ordre : ce qui change souvent va en dernier.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "première construction : tout est fait",
+    "court": "1re construction"
+   },
+   {
+    "ligne": 2,
+    "texte": "modifier le script",
+    "court": "script modifié"
+   },
+   {
+    "ligne": 3,
+    "texte": "reconstruire : seules les couches après la copie du script sont refaites",
+    "court": "cache"
+   },
+   {
+    "ligne": 4,
+    "texte": "lancer l'image",
+    "court": "lancée"
+   }
+  ]
+ },
+ "424": {
+  "phrase": "Alléger l'image en laissant de côté les fichiers inutiles.",
+  "explication": "`.dockerignore` liste ce que Docker ne doit pas envoyer dans la construction : environnement, données brutes, notebooks.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "construire : l'image est lourde",
+    "court": "image lourde"
+   },
+   {
+    "ligne": 2,
+    "texte": "écrire `.dockerignore`",
+    "court": ".dockerignore"
+   },
+   {
+    "ligne": 7,
+    "texte": "reconstruire sans les fichiers inutiles",
+    "court": "reconstruite"
+   },
+   {
+    "ligne": 8,
+    "texte": "comparer la taille",
+    "court": "taille"
+   }
+  ]
+ },
+ "431": {
+  "phrase": "Ouvrir dans ton navigateur deux programmes qui tournent dans des conteneurs.",
+  "explication": "Le conteneur est derrière le mur de ton ordinateur. `-p 8080:80` perce la porte 8080 dans le mur et la relie à la porte 80 du conteneur.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "lancer `web` (nginx) et relier ta porte 8080 à sa porte 80",
+    "court": "web + porte 8080",
+    "port": 8080
+   },
+   {
+    "ligne": 3,
+    "texte": "frapper à la porte 8080 : la page du site revient",
+    "court": "page reçue",
+    "curl": true
+   },
+   {
+    "ligne": 4,
+    "texte": "lancer `notebook` (Jupyter) et relier ta porte 8888 à la sienne",
+    "court": "notebook + porte 8888",
+    "port": 8888
+   },
+   {
+    "ligne": 6,
+    "texte": "frapper à la porte 8888 : Jupyter répond",
+    "court": "Jupyter répond",
+    "curl": true
+   }
+  ]
+ },
+ "432": {
+  "phrase": "Régler un conteneur avec des variables (-e), sans refaire l'image.",
+  "explication": "La même image peut servir avec des réglages différents : `-e NOM=valeur` donne une variable d'environnement au programme.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "lancer avec le seuil par défaut",
+    "court": "défaut"
+   },
+   {
+    "ligne": 3,
+    "texte": "changer le seuil avec `-e SEUIL=5`",
+    "court": "-e SEUIL=5"
+   },
+   {
+    "ligne": 4,
+    "texte": "une base Postgres réglée par ses variables",
+    "court": "Postgres",
+    "conteneur": "base"
+   },
+   {
+    "ligne": 5,
+    "texte": "lui poser une question avec `docker exec`",
+    "court": "exec"
+   }
+  ]
+ },
+ "433": {
+  "phrase": "Garder une table même quand le conteneur de la base est supprimé.",
+  "explication": "Un volume est un rangement à part, géré par Docker. Le conteneur peut disparaître : les données restent dans le volume.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "créer le volume `donnees_pg`",
+    "court": "volume",
+    "volume": "donnees_pg"
+   },
+   {
+    "ligne": 2,
+    "texte": "lancer la base branchée sur ce volume",
+    "court": "base + volume",
+    "conteneur": "base"
+   },
+   {
+    "ligne": 4,
+    "texte": "créer et remplir la table",
+    "court": "table remplie"
+   },
+   {
+    "ligne": 5,
+    "texte": "supprimer le conteneur",
+    "court": "supprimé"
+   },
+   {
+    "ligne": 7,
+    "texte": "un nouveau conteneur sur le même volume retrouve la table",
+    "court": "table retrouvée"
+   }
+  ]
+ },
+ "434": {
+  "phrase": "Faire entrer tes données dans un conteneur et récupérer ses résultats.",
+  "explication": "`-v ./donnees:/app/donnees` partage un dossier de ton ordinateur avec le conteneur : ce que l'un écrit, l'autre le voit.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "lancer avec tes dossiers `donnees` et `sorties` branchés",
+    "court": "dossiers branchés"
+   },
+   {
+    "ligne": 3,
+    "texte": "lire le résultat sur ton ordinateur",
+    "court": "résultat lu"
+   },
+   {
+    "ligne": 4,
+    "texte": "un conteneur `atelier` qui reste allumé",
+    "court": "atelier",
+    "conteneur": "atelier"
+   },
+   {
+    "ligne": 5,
+    "texte": "regarder ce qu'il voit dedans",
+    "court": "vu dedans"
+   }
+  ]
+ },
+ "451": {
+  "phrase": "Décrire une base et un tableau de bord dans un fichier, puis tout lancer d'une commande.",
+  "explication": "compose.yaml remplace une suite de docker run : chaque service devient un conteneur, sur un réseau commun.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "le service `base` (Postgres)",
+    "court": "base",
+    "conteneur": "base"
+   },
+   {
+    "ligne": 9,
+    "texte": "le service `tableau` (Metabase) et sa porte 3000",
+    "court": "tableau",
+    "conteneur": "tableau"
+   },
+   {
+    "ligne": 16,
+    "texte": "un volume pour garder les données",
+    "court": "volume"
+   },
+   {
+    "ligne": 1,
+    "texte": "tout lancer, puis ouvrir le tableau sur la porte 3000",
+    "court": "tableau ouvert",
+    "curl": true
+   }
+  ]
+ },
+ "452": {
+  "phrase": "Faire parler l'ETL avec la base, en l'appelant par son nom de service.",
+  "explication": "Dans un projet Compose, les conteneurs partagent un réseau : l'ETL joint la base à l'adresse `db`, le nom de son service.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "le service `db` (Postgres) et son volume",
+    "court": "db",
+    "conteneur": "db"
+   },
+   {
+    "ligne": 10,
+    "texte": "le service `etl`, construit depuis ton Dockerfile",
+    "court": "etl construit",
+    "conteneur": "etl"
+   },
+   {
+    "ligne": 12,
+    "texte": "lui donner l'adresse de la base : `DB_HOST: db`",
+    "court": "DB_HOST: db"
+   },
+   {
+    "ligne": 1,
+    "texte": "lancer : l'ETL charge les données dans la base",
+    "court": "chargé"
+   }
+  ]
+ },
+ "453": {
+  "phrase": "Arrêter, relancer et nettoyer un projet Compose, en sachant ce qui reste.",
+  "explication": "stop met en pause. down supprime les conteneurs mais garde les volumes. down -v efface aussi les volumes, donc les données.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "lancer le projet",
+    "court": "lancé"
+   },
+   {
+    "ligne": 3,
+    "texte": "`stop` : en pause, rien n'est perdu",
+    "court": "stop"
+   },
+   {
+    "ligne": 5,
+    "texte": "`down` : conteneurs supprimés, volume gardé",
+    "court": "down"
+   },
+   {
+    "ligne": 7,
+    "texte": "relancer : la table est toujours là",
+    "court": "table gardée"
+   },
+   {
+    "ligne": 8,
+    "texte": "`down -v` : tout est effacé, volume compris",
+    "court": "down -v"
+   }
+  ],
+  "schema_ligne": 7
+ },
+ "461": {
+  "phrase": "Une image légère et qui ne tourne pas en administrateur (root).",
+  "explication": "Une image slim et sans cache pip pèse moins. Un utilisateur ordinaire limite les dégâts si le programme est attaqué.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "partir d'une image slim",
+    "court": "slim"
+   },
+   {
+    "ligne": 4,
+    "texte": "installer sans garder le cache",
+    "court": "sans cache"
+   },
+   {
+    "ligne": 6,
+    "texte": "créer un utilisateur ordinaire",
+    "court": "utilisateur"
+   },
+   {
+    "ligne": 7,
+    "texte": "passer à cet utilisateur",
+    "court": "USER"
+   },
+   {
+    "ligne": 8,
+    "texte": "dire quoi lancer",
+    "court": "CMD"
+   }
+  ]
+ },
+ "471": {
+  "phrase": "Transformer ton dossier en dépôt Git et voir ce que Git remarque.",
+  "explication": "`git init` crée le dossier caché `.git` : c'est là que Git rangera toutes les versions.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "vérifier que Git est installé",
+    "court": "version"
+   },
+   {
+    "ligne": 2,
+    "texte": "`git init` : le dossier devient un dépôt",
+    "court": "git init"
+   },
+   {
+    "ligne": 4,
+    "texte": "créer un premier fichier",
+    "court": "README"
+   },
+   {
+    "ligne": 5,
+    "texte": "`git status` le voit : non suivi",
+    "court": "status"
+   }
+  ]
+ },
+ "472": {
+  "phrase": "Enregistrer deux versions (deux commits) de ton projet.",
+  "explication": "Un commit est une photo du projet. git add choisit ce qui part dans la photo, git commit la prend.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "mettre README.md dans la zone d'attente",
+    "court": "add"
+   },
+   {
+    "ligne": 4,
+    "texte": "premier commit",
+    "court": "1er commit",
+    "commits": 1
+   },
+   {
+    "ligne": 6,
+    "texte": "préparer le script d'analyse",
+    "court": "add analyse.py"
+   },
+   {
+    "ligne": 7,
+    "texte": "deuxième commit",
+    "court": "2e commit",
+    "commits": 2
+   }
+  ]
+ },
+ "473": {
+  "phrase": "Mettre une seule modification dans un commit, puis l'autre dans un second.",
+  "explication": "Un commit = une idée. La zone d'attente permet de trier : on n'y met que ce qui va ensemble.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "modifier deux fichiers",
+    "court": "2 modifs"
+   },
+   {
+    "ligne": 4,
+    "texte": "ne préparer que `analyse.py`",
+    "court": "add analyse.py"
+   },
+   {
+    "ligne": 5,
+    "texte": "un commit pour la lecture des données",
+    "court": "commit 1"
+   },
+   {
+    "ligne": 7,
+    "texte": "`commit -am` pour le reste",
+    "court": "commit 2"
+   }
+  ]
+ },
+ "474": {
+  "phrase": "Relire l'historique de plusieurs façons.",
+  "explication": "git log raconte l'histoire du projet, du plus récent au plus ancien. On peut la résumer, la filtrer ou zoomer sur un commit.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "l'historique complet",
+    "court": "log"
+   },
+   {
+    "ligne": 2,
+    "texte": "une ligne par commit",
+    "court": "--oneline"
+   },
+   {
+    "ligne": 4,
+    "texte": "le détail d'un commit précis",
+    "court": "show"
+   },
+   {
+    "ligne": 5,
+    "texte": "l'historique d'un seul fichier",
+    "court": "un fichier"
+   }
+  ]
+ },
+ "481": {
+  "phrase": "Voir exactement ce qui a changé avant d'enregistrer.",
+  "explication": "git diff montre ce qui n'est pas encore prêt ; git diff --staged montre ce qui partira dans le prochain commit.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "modifier le script",
+    "court": "modif"
+   },
+   {
+    "ligne": 2,
+    "texte": "`git diff` : la modif pas encore préparée",
+    "court": "diff"
+   },
+   {
+    "ligne": 5,
+    "texte": "`git diff --staged` : ce qui partira",
+    "court": "--staged"
+   },
+   {
+    "ligne": 6,
+    "texte": "enregistrer",
+    "court": "commit"
+   }
+  ]
+ },
+ "482": {
+  "phrase": "Annuler une modification ratée, et sortir un fichier de la zone d'attente.",
+  "explication": "git restore remet un fichier comme au dernier commit. Avec --staged, il le retire seulement de la zone d'attente.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "une mauvaise ligne dans le script",
+    "court": "erreur"
+   },
+   {
+    "ligne": 3,
+    "texte": "`git restore` : retour à la dernière version",
+    "court": "restore"
+   },
+   {
+    "ligne": 6,
+    "texte": "tout préparer avec `git add .`",
+    "court": "add ."
+   },
+   {
+    "ligne": 7,
+    "texte": "retirer `brouillon.txt` de la zone d'attente",
+    "court": "--staged"
+   }
+  ]
+ },
+ "483": {
+  "phrase": "Défaire un commit sans effacer l'histoire, puis corriger un message.",
+  "explication": "git revert ajoute un commit qui fait l'inverse : l'historique reste vrai. --amend corrige le tout dernier commit.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "`git revert` : un commit qui défait le dernier",
+    "court": "revert"
+   },
+   {
+    "ligne": 5,
+    "texte": "un commit avec une faute dans le message",
+    "court": "faute"
+   },
+   {
+    "ligne": 6,
+    "texte": "`--amend` corrige le message",
+    "court": "--amend"
+   },
+   {
+    "ligne": 7,
+    "texte": "relire l'historique",
+    "court": "log"
+   }
+  ]
+ },
+ "484": {
+  "phrase": "Empêcher Git de suivre les données, le cache et les secrets.",
+  "explication": "Chaque ligne de .gitignore est un motif : les fichiers qui y correspondent deviennent invisibles pour Git.",
+  "etapes": [
+   {
+    "ligne": 4,
+    "texte": "des fichiers à ne pas partager (données, cache, `.env`)",
+    "court": "à cacher"
+   },
+   {
+    "ligne": 8,
+    "texte": "écrire `.gitignore`",
+    "court": ".gitignore"
+   },
+   {
+    "ligne": 9,
+    "texte": "`git status` ne les voit plus",
+    "court": "invisibles"
+   },
+   {
+    "ligne": 11,
+    "texte": "enregistrer `.gitignore`",
+    "court": "commit"
+   }
+  ]
+ },
+ "491": {
+  "phrase": "Essayer une idée sur une branche, sans toucher à main.",
+  "explication": "Une branche est une ligne d'histoire à part. Ce qu'on y enregistre ne change pas main tant qu'on ne fusionne pas.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "créer la branche `essai-mediane` et y aller",
+    "court": "branche"
+   },
+   {
+    "ligne": 4,
+    "texte": "un commit sur la branche",
+    "court": "commit"
+   },
+   {
+    "ligne": 6,
+    "texte": "revenir sur main",
+    "court": "main"
+   },
+   {
+    "ligne": 7,
+    "texte": "main n'a pas la médiane",
+    "court": "main intact"
+   }
+  ]
+ },
+ "492": {
+  "phrase": "Rapatrier la branche dans main, puis la supprimer.",
+  "explication": "git merge réunit deux histoires dans un commit de fusion. La branche n'est plus utile ensuite.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "un commit sur main pendant ce temps",
+    "court": "commit main"
+   },
+   {
+    "ligne": 3,
+    "texte": "fusionner `essai-mediane` dans main",
+    "court": "merge"
+   },
+   {
+    "ligne": 4,
+    "texte": "voir les deux lignes se rejoindre",
+    "court": "graphe"
+   },
+   {
+    "ligne": 5,
+    "texte": "supprimer la branche",
+    "court": "branche supprimée"
+   }
+  ]
+ },
+ "493": {
+  "phrase": "Régler un conflit de fusion à la main.",
+  "explication": "Quand deux branches changent la même ligne, Git ne choisit pas : il écrit les deux versions et te laisse trancher.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "fusionner : conflit",
+    "court": "conflit"
+   },
+   {
+    "ligne": 3,
+    "texte": "lire les marques <<<<<<< et >>>>>>>",
+    "court": "marques"
+   },
+   {
+    "ligne": 4,
+    "texte": "réécrire le fichier avec la bonne version",
+    "court": "réécrit"
+   },
+   {
+    "ligne": 11,
+    "texte": "terminer la fusion",
+    "court": "fusion finie"
+   }
+  ]
+ },
+ "494": {
+  "phrase": "Partager le dépôt sur GitHub et récupérer le travail d'une collègue.",
+  "explication": "GitHub garde une copie du dépôt. push envoie tes commits, clone fait une copie, pull récupère ceux des autres.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "envoyer le dépôt (`push`)",
+    "court": "push"
+   },
+   {
+    "ligne": 4,
+    "texte": "la collègue le copie (`clone`)",
+    "court": "clone"
+   },
+   {
+    "ligne": 8,
+    "texte": "elle envoie son commit",
+    "court": "son push"
+   },
+   {
+    "ligne": 10,
+    "texte": "tu le récupères (`pull`)",
+    "court": "pull"
+   }
+  ]
+ },
+ "441": {
+  "phrase": "Mettre ton modèle en service : une API dans un conteneur, qui répond depuis ton ordinateur.",
+  "explication": "Le modèle est entraîné une fois et enregistré. L'API le charge et répond. Docker emballe le tout, et la porte 8000 du mur mène à l'API.",
+  "etapes": [
+   {
+    "texte": "entraîner le modèle et l'enregistrer (`modele.joblib`)",
+    "court": "modèle",
+    "exo": 0
+   },
+   {
+    "texte": "écrire l'API qui le charge et répond à `/prevoir`",
+    "court": "API",
+    "exo": 1
+   },
+   {
+    "texte": "écrire le Dockerfile de l'API",
+    "court": "Dockerfile",
+    "exo": 2
+   },
+   {
+    "texte": "construire, lancer avec `-p 8000:8000`, tester avec curl",
+    "court": "en service",
+    "exo": 3
+   },
+   {
+    "texte": "réparer la version d'un collègue",
+    "court": "réparé",
+    "exo": 4
+   }
+  ],
+  "schema": {
+   "partie": "exos",
+   "numero": 3
+  }
+ },
+ "462": {
+  "phrase": "Un pipeline qui remplit la base d'une seule commande : docker compose up.",
+  "explication": "Deux services sur le même réseau : la base `db`, et `etl` qui lit tes données et les charge dans la base en l'appelant par son nom.",
+  "etapes": [
+   {
+    "texte": "le service `db` (Postgres) qui tourne",
+    "court": "db",
+    "conteneur": "db"
+   },
+   {
+    "texte": "le service `etl`, construit depuis le dossier",
+    "court": "etl",
+    "conteneur": "etl"
+   },
+   {
+    "texte": "un volume pour garder les données de la base",
+    "court": "volume",
+    "volume": "projet_pg"
+   },
+   {
+    "texte": "la table `retards_par_ville` est remplie",
+    "court": "table remplie",
+    "sortie": "Tagnon"
+   }
+  ],
+  "schema": {
+   "partie": "ecrire",
+   "numero": 0
+  }
+ }
+}

@@ -1,0 +1,369 @@
+{
+ "id": 617,
+ "module": "Ingénierie d'IA",
+ "etape": 1,
+ "numero": 3,
+ "titre": "Comment représenter une phrase entière ?",
+ "etapes_max": 6000,
+ "curseurs": [
+  {
+   "nom": "k",
+   "min": 1,
+   "max": 10,
+   "pas": 1,
+   "decimales": 0,
+   "ligne": 16,
+   "aide": "Le nombre de réclamations les plus proches à afficher."
+  }
+ ],
+ "intro": "Un assistant ne compare pas des mots, il compare des phrases : la question d'un client et 200 réclamations déjà classées. L'idée la plus simple : le vecteur d'une phrase est la moyenne des vecteurs de ses mots. Tu vas l'écrire, chercher les réclamations les plus proches d'un nouveau message, et découvrir ses limites. Ce sont elles qui ont mené aux Transformers.",
+ "deja": "La similarité cosinus, pandas, les listes en compréhension.",
+ "nouveau": "Le vecteur d'une phrase (la moyenne de ses mots), la recherche du message le plus proche, et le cas d'une phrase sans mot connu.",
+ "code": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nk = 3\nmeilleurs = df.sort_values(\"score\", ascending=False).head(k)\nprint(meilleurs[[\"texte\", \"categorie\", \"score\"]])\nprint(\"catégorie la plus proche :\", meilleurs[\"categorie\"].iloc[0])",
+ "explications": {
+  "1": {
+   "fr": "La bibliothèque d'IA de l'appli, pour les vecteurs.",
+   "morceaux": [],
+   "sans": "ia.vecteur n'existe pas."
+  },
+  "2": {
+   "fr": "re trouve les mots d'un texte, sans la ponctuation.",
+   "morceaux": [
+    [
+     "import re",
+     "les expressions régulières"
+    ]
+   ],
+   "sans": "re.findall n'existe pas."
+  },
+  "3": {
+   "fr": "NumPy, pour les moyennes de vecteurs.",
+   "morceaux": [],
+   "sans": "np.mean n'existe pas."
+  },
+  "4": {
+   "fr": "pandas, pour le fichier de réclamations.",
+   "morceaux": [],
+   "sans": "pd.read_csv n'existe pas."
+  },
+  "5": {
+   "fr": "La similarité cosinus de la leçon précédente, avec une protection.",
+   "morceaux": [],
+   "sans": "tu ne peux pas comparer deux phrases."
+  },
+  "6": {
+   "fr": "Le produit des deux longueurs. Il vaut 0 si l'un des vecteurs est nul.",
+   "morceaux": [],
+   "sans": "la protection ne pourrait rien tester."
+  },
+  "7": {
+   "fr": "Si l'un des vecteurs est nul, on renvoie 0 au lieu de diviser par 0.",
+   "morceaux": [
+    [
+     "… if n > 0 else 0.0",
+     "une condition en une ligne"
+    ]
+   ],
+   "sans": "une phrase sans mot connu donnerait nan, un résultat illisible."
+  },
+  "8": {
+   "fr": "La fonction qui transforme une phrase en vecteur.",
+   "morceaux": [],
+   "sans": "tu ne peux pas représenter une phrase."
+  },
+  "9": {
+   "fr": "Les mots de la phrase, en minuscules, qui ont un vecteur.",
+   "morceaux": [
+    [
+     "re.findall(r\"\\w+\", …)",
+     "la liste des mots, sans ponctuation"
+    ],
+    [
+     "if m in ia.mots_connus()",
+     "garde seulement les mots qui ont un vecteur"
+    ]
+   ],
+   "sans": "on chercherait un vecteur pour « mon » ou « est », qui n'en ont pas."
+  },
+  "10": {
+   "fr": "Si aucun mot n'est connu…",
+   "morceaux": [
+    [
+     "if not mots:",
+     "vrai quand la liste est vide"
+    ]
+   ],
+   "sans": "np.mean d'une liste vide planterait à moitié et donnerait nan."
+  },
+  "11": {
+   "fr": "…on renvoie un vecteur de zéros : la phrase ne ressemble à rien.",
+   "morceaux": [
+    [
+     "np.zeros(8)",
+     "8 zéros"
+    ]
+   ],
+   "sans": "le cas vide ne serait pas traité."
+  },
+  "12": {
+   "fr": "La moyenne des vecteurs des mots, case par case.",
+   "morceaux": [
+    [
+     "np.mean(…, axis=0)",
+     "la moyenne de chaque colonne : une dimension à la fois"
+    ]
+   ],
+   "sans": "la fonction ne renverrait rien."
+  },
+  "13": {
+   "fr": "Les 200 réclamations, avec leur catégorie : retard, colis_abime, froid, facture, dangereux.",
+   "morceaux": [],
+   "sans": "il n'y a rien où chercher."
+  },
+  "14": {
+   "fr": "Le vecteur du nouveau message.",
+   "morceaux": [],
+   "sans": "tu n'as rien à comparer."
+  },
+  "15": {
+   "fr": "La similarité entre le message et chacune des 200 réclamations, dans une nouvelle colonne.",
+   "morceaux": [
+    [
+     "[… for t in df[\"texte\"]]",
+     "un score par réclamation"
+    ]
+   ],
+   "sans": "tu ne peux pas classer les réclamations."
+  },
+  "16": {
+   "fr": "Le nombre de réclamations à montrer. Déplace le curseur.",
+   "morceaux": [],
+   "sans": "on ne saurait pas combien en garder."
+  },
+  "17": {
+   "fr": "Les k plus proches.",
+   "morceaux": [
+    [
+     "sort_values(…, ascending=False)",
+     "du plus grand score au plus petit"
+    ],
+    [
+     ".head(k)",
+     "les k premières lignes"
+    ]
+   ],
+   "sans": "tu ne vois pas les plus proches."
+  },
+  "18": {
+   "fr": "Elles parlent toutes de cartons et de colis abîmés, alors que le message ne contient ni « abîmé » ni « cassé ».",
+   "morceaux": [],
+   "sans": "tu ne vois pas le résultat."
+  },
+  "19": {
+   "fr": "La catégorie de la réclamation la plus proche : c'est déjà un classement automatique.",
+   "morceaux": [
+    [
+     ".iloc[0]",
+     "la première ligne"
+    ]
+   ],
+   "sans": "tu ne vois pas la catégorie proposée."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "« Mon carton est arrivé écrasé » : seuls « carton » et « écrasé » ont un vecteur.",
+   "ligne": "vecteur_phrase(\"Mon carton est arrivé écrasé\")",
+   "question": "Que vaut le vecteur de la phrase ?",
+   "choix": [
+    [
+     "La moyenne des vecteurs de « carton » et « écrasé »",
+     "Oui : les autres mots sont ignorés. Le vecteur est fort sur les dimensions colis et dégât."
+    ],
+    [
+     "La somme de tous les mots, même inconnus",
+     "Non : les mots sans vecteur ne peuvent pas compter."
+    ],
+    [
+     "Le vecteur de « carton », le premier mot connu",
+     "Non : on fait la moyenne de tous les mots connus."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "« le colis est cassé » et « le colis n'est pas cassé ».",
+   "ligne": "cosinus(vecteur_phrase(a), vecteur_phrase(b))",
+   "question": "Que vaut leur similarité ?",
+   "choix": [
+    [
+     "Proche de 0 : elles disent le contraire",
+     "Non : « n » et « pas » n'ont pas de vecteur, et la moyenne ignore l'ordre des mots."
+    ],
+    [
+     "Exactement 1",
+     "Oui : mêmes mots connus, même moyenne. C'est la grande limite de la moyenne : elle oublie l'ordre et la négation. L'attention, à l'étape suivante, corrige ça."
+    ],
+    [
+     "−1",
+     "Non : la moyenne ne sait pas représenter un contraire."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un message ne contient aucun mot connu, par exemple « Des bidons inflammables ont fui ».",
+   "ligne": "if not mots:",
+   "question": "Que se passerait-il sans les lignes 10 et 11 ?",
+   "choix": [
+    [
+     "np.mean d'une liste vide donnerait nan, et toutes les similarités aussi",
+     "Oui : nan (« pas un nombre ») se propage dans tous les calculs. Il faut toujours prévoir le cas vide."
+    ],
+    [
+     "Rien : la phrase serait ignorée",
+     "Non : elle aurait un vecteur illisible."
+    ],
+    [
+     "Python s'arrêterait toujours",
+     "Non : NumPy affiche un avertissement et continue avec nan, ce qui est plus traître."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : la moyenne case par case, puis le tri des scores.",
+  "code": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=___)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nk = 3\nmeilleurs = df.sort_values(\"score\", ascending=___).head(k)\nprint(meilleurs[[\"texte\", \"categorie\", \"score\"]])\nprint(\"catégorie la plus proche :\", meilleurs[\"categorie\"].iloc[0])",
+  "trous": [
+   {
+    "ok": [
+     "0"
+    ],
+    "indice": "Premier trou : on fait la moyenne de chaque dimension, donc le long des lignes : axis=…"
+   },
+   {
+    "ok": [
+     "False"
+    ],
+    "indice": "Deuxième trou : les plus grands scores d'abord."
+   }
+  ],
+  "bravo": "C'est juste : tu as un premier moteur de recherche sur tes propres messages."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code plante au calcul des scores : les vecteurs des phrases n'ont pas tous la même taille. Regarde la moyenne.",
+   "code": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=1)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nk = 3\nmeilleurs = df.sort_values(\"score\", ascending=False).head(k)\nprint(meilleurs[[\"texte\", \"categorie\", \"score\"]])\nprint(\"catégorie la plus proche :\", meilleurs[\"categorie\"].iloc[0])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "meilleurs": {
+      "$tableau": {
+       "id": [
+        18,
+        90,
+        81
+       ],
+       "texte": [
+        "La palette est arrivée renversée, un carton complètement écrasé.",
+        "La palette est arrivée renversée, un carton complètement cassé. Cordialement.",
+        "Le carton a été abîmé pendant le transport, il faut le reprendre."
+       ],
+       "categorie": [
+        "colis_abime",
+        "colis_abime",
+        "colis_abime"
+       ],
+       "score": [
+        1.0,
+        0.9868224433462675,
+        0.9863345756874319
+       ]
+      }
+     }
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : axis=1 faisait la moyenne de chaque vecteur (un seul nombre par mot), au lieu de la moyenne de chaque dimension.",
+    "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nk = 3\nmeilleurs = df.sort_values(\"score\", ascending=False).head(k)\nprint(meilleurs[[\"texte\", \"categorie\", \"score\"]])\nprint(\"catégorie la plus proche :\", meilleurs[\"categorie\"].iloc[0])"
+   }
+  },
+  {
+   "consigne": "Ce code affiche des avertissements et des scores nan pour certaines réclamations. Il manque la protection.",
+   "code": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nk = 3\nmeilleurs = df.sort_values(\"score\", ascending=False).head(k)\nprint(meilleurs[[\"texte\", \"categorie\", \"score\"]])\nprint(\"catégorie la plus proche :\", meilleurs[\"categorie\"].iloc[0])",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "meilleurs": {
+      "$tableau": {
+       "id": [
+        18,
+        90,
+        81
+       ],
+       "texte": [
+        "La palette est arrivée renversée, un carton complètement écrasé.",
+        "La palette est arrivée renversée, un carton complètement cassé. Cordialement.",
+        "Le carton a été abîmé pendant le transport, il faut le reprendre."
+       ],
+       "categorie": [
+        "colis_abime",
+        "colis_abime",
+        "colis_abime"
+       ],
+       "score": [
+        1.0,
+        0.9868224433462675,
+        0.9863345756874319
+       ]
+      }
+     }
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : une phrase sans mot connu a un vecteur nul, de longueur 0. Il faut tester ce cas avant de diviser.",
+    "requis": [
+     [
+      "if .*> *0|if .*== *0|if not",
+      "Teste si le produit des longueurs vaut 0 avant de diviser."
+     ]
+    ],
+    "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\nq = vecteur_phrase(\"Mon carton est arrivé écrasé\")\ndf[\"score\"] = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\nk = 3\nmeilleurs = df.sort_values(\"score\", ascending=False).head(k)\nprint(meilleurs[[\"texte\", \"categorie\", \"score\"]])\nprint(\"catégorie la plus proche :\", meilleurs[\"categorie\"].iloc[0])"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une fonction categorie(texte) qui renvoie la catégorie de la réclamation la plus proche de texte. Recopie d'abord cosinus et vecteur_phrase, et lis le fichier une seule fois, en dehors de la fonction.",
+  "indices": [
+   "Dans la fonction : le vecteur de texte, puis un score par réclamation.",
+   "np.argmax(scores) donne la position du meilleur score.",
+   "df[\"categorie\"].iloc[position]"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ton premier classeur de réclamations, sans aucun entraînement. C'est un k-NN avec k = 1.",
+   "appels": [
+    {
+     "appel": "categorie(\"Le frigo est tombé en panne\")",
+     "attendu": "froid"
+    },
+    {
+     "appel": "categorie(\"Le prix de la facture est faux\")",
+     "attendu": "facture"
+    },
+    {
+     "appel": "categorie(\"Un paquet inflammable dans le camion\")",
+     "attendu": "dangereux"
+    }
+   ],
+   "solution": "import ia\nimport re\nimport numpy as np\nimport pandas as pd\ndef cosinus(u, v):\n    n = np.linalg.norm(u) * np.linalg.norm(v)\n    return u @ v / n if n > 0 else 0.0\ndef vecteur_phrase(texte):\n    mots = [m for m in re.findall(r\"\\w+\", texte.lower()) if m in ia.mots_connus()]\n    if not mots:\n        return np.zeros(len(ia.DIMENSIONS))\n    return np.mean([ia.vecteur(m) for m in mots], axis=0)\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ndef categorie(texte):\n    q = vecteur_phrase(texte)\n    scores = [cosinus(q, vecteur_phrase(t)) for t in df[\"texte\"]]\n    return df[\"categorie\"].iloc[int(np.argmax(scores))]\nprint(categorie(\"Le frigo est tombé en panne\"))"
+  }
+ }
+}

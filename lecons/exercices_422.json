@@ -1,0 +1,53 @@
+[
+ {
+  "titre": "Sans requirements.txt",
+  "consigne": "Écris l'image du rapport sans utiliser requirements.txt : installe pandas==2.2.3 directement dans la ligne RUN.",
+  "indice": "RUN pip install --no-cache-dir pandas==2.2.3",
+  "code": null,
+  "solution": "FROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir pandas==2.2.3\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+  "pourquoi": "Ça marche pour une ou deux bibliothèques. Avec requirements.txt, la liste est partagée entre ton ordinateur et l'image.",
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir pandas==2.2.3\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
+   "bravo": "Juste.",
+   "mode": "dockerfile",
+   "requis": [
+    [
+     "pandas==2\\.2\\.3",
+     "Installe pandas==2.2.3, avec sa version."
+    ]
+   ],
+   "interdits": [
+    [
+     "requirements",
+     "Ici, sans requirements.txt : écris le paquet directement après pip install."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "L'écart-type",
+  "consigne": "stats.py calcule un écart-type avec numpy. Écris son image : dossier /app, installe numpy==2.2.1 (sans cache), copie stats.py et lance-le.",
+  "indice": "RUN pip install --no-cache-dir numpy==2.2.1",
+  "code": null,
+  "solution": "FROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir numpy==2.2.1\nCOPY stats.py .\nCMD [\"python\", \"stats.py\"]",
+  "pourquoi": "Chaque image n'installe que ce dont son programme a besoin : celle-ci n'a pas pandas, elle est plus légère.",
+  "exercice": {
+   "docker": true,
+   "solution": "FROM python:3.12-slim\nWORKDIR /app\nRUN pip install --no-cache-dir numpy==2.2.1\nCOPY stats.py .\nCMD [\"python\", \"stats.py\"]",
+   "bravo": "Juste : écart-type 9.3.",
+   "mode": "dockerfile",
+   "tag": "stats",
+   "lancer": [
+    "docker run --rm stats"
+   ],
+   "sortie": [
+    "écart-type"
+   ]
+  },
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

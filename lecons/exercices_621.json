@@ -1,0 +1,140 @@
+[
+ {
+  "titre": "Le taux de pannes",
+  "consigne": "Sans réessayer, appelle 100 fois le modèle du code de départ, compte les ErreurService dans pannes, et range pannes / 100 dans taux.",
+  "indice": "try: llm.repondre(…) except ia.ErreurService: pannes += 1",
+  "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=1)\n",
+  "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=1)\npannes = 0\nfor _ in range(100):\n    try:\n        llm.repondre(\"Résume en une phrase : le camion est arrivé.\")\n    except ia.ErreurService:\n        pannes += 1\ntaux = pannes / 100\nprint(taux)",
+  "pourquoi": "Environ un tiers ici, pour un réglage à 0,4 : sur 100 appels, le hasard fait varier le chiffre. Sans nouvelles tentatives, un client sur trois recevrait une erreur.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=1)\npannes = 0\nfor _ in range(100):\n    try:\n        llm.repondre(\"Résume en une phrase : le camion est arrivé.\")\n    except ia.ErreurService:\n        pannes += 1\ntaux = pannes / 100\nprint(taux)",
+   "resultats": [
+    "taux"
+   ],
+   "aides": {
+    "taux": "Compte les erreurs sur 100 appels."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Avec quatre essais",
+  "consigne": "Avec demander (dans le code de départ), pose 100 fois la question, et range dans part la part des réponses obtenues (celles qui ne sont pas « Service indisponible, réessaie plus tard. »).",
+  "indice": "sum(demander(…)[0] != \"Service indisponible, réessaie plus tard.\" for _ in range(100)) / 100",
+  "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\n",
+  "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nreussies = sum(demander(\"Résume en une phrase : le camion est arrivé.\")[0] != \"Service indisponible, réessaie plus tard.\" for _ in range(100))\npart = reussies / 100\nprint(part)",
+  "pourquoi": "Avec 4 essais, la probabilité d'échouer quatre fois de suite est 0,4⁴, soit 2,6 % : presque tout passe.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nreussies = sum(demander(\"Résume en une phrase : le camion est arrivé.\")[0] != \"Service indisponible, réessaie plus tard.\" for _ in range(100))\npart = reussies / 100\nprint(part)",
+   "resultats": [
+    "part"
+   ],
+   "aides": {
+    "part": "La part des réponses obtenues."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 2,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le prix de la patience",
+  "consigne": "Range dans attente_totale la somme des attentes (le troisième élément renvoyé par demander) pour 100 questions.",
+  "indice": "sum(demander(…)[2] for _ in range(100))",
+  "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\n",
+  "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nattente_totale = sum(demander(\"Résume en une phrase : le camion est arrivé.\")[2] for _ in range(100))\nprint(attente_totale)",
+  "pourquoi": "Réessayer a un coût : du temps. Pour un tri de nuit, peu importe ; pour un client qui attend au téléphone, on réessaie moins et on passe vite au secours.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nattente_totale = sum(demander(\"Résume en une phrase : le camion est arrivé.\")[2] for _ in range(100))\nprint(attente_totale)",
+   "resultats": [
+    "attente_totale"
+   ],
+   "aides": {
+    "attente_totale": "La somme des attentes."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "La solution de secours",
+  "consigne": "Écris classer(texte), qui demande la catégorie d'une réclamation avec demander et au plus 2 essais, et renvoie \"a_verifier\" si le service reste indisponible. Classe les 50 premières réclamations, et range dans nb_secours le nombre de \"a_verifier\".",
+  "indice": "demander(prompt, essais_max=2) ; predites.count(\"a_verifier\")",
+  "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\n",
+  "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nimport pandas as pd\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(50)\ndef classer(texte):\n    reponse, essais, attente = demander(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\", essais_max=2)\n    if reponse == \"Service indisponible, réessaie plus tard.\":\n        return \"a_verifier\"\n    return reponse\npredites = [classer(t) for t in df[\"texte\"]]\nnb_secours = predites.count(\"a_verifier\")\nprint(nb_secours)",
+  "pourquoi": "Ces réclamations ne sont pas perdues : une personne les reprendra. On aurait aussi pu les donner au modèle classique de la leçon 619.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause * 2 ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nimport pandas as pd\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(50)\ndef classer(texte):\n    reponse, essais, attente = demander(f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\\nRéclamation : {texte}\", essais_max=2)\n    if reponse == \"Service indisponible, réessaie plus tard.\":\n        return \"a_verifier\"\n    return reponse\npredites = [classer(t) for t in df[\"texte\"]]\nnb_secours = predites.count(\"a_verifier\")\nprint(nb_secours)",
+   "resultats": [
+    "nb_secours"
+   ],
+   "aides": {
+    "nb_secours": "Compte les \"a_verifier\"."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le disjoncteur",
+  "consigne": "Avec un service très instable (ia.LLM(pannes=0.6, graine=3)), pose 30 fois la question, sans réessayer. Après 3 échecs de suite, on arrête d'appeler le service pendant les 5 questions suivantes (réponse « indisponible » sans appel), puis on réessaie. Range dans appels le nombre d'appels réellement faits.",
+  "indice": "Deux compteurs : echecs_suite (remis à 0 après un succès) et repos (le nombre de questions à sauter).",
+  "code": null,
+  "solution": "import ia\nllm = ia.LLM(pannes=0.6, graine=3)\nechecs_suite = 0\nrepos = 0\nappels = 0\nreponses = []\nfor _ in range(30):\n    if repos > 0:\n        repos -= 1\n        reponses.append(\"indisponible\")\n        continue\n    appels += 1\n    try:\n        reponses.append(llm.repondre(\"Résume en une phrase : le camion est arrivé.\").texte)\n        echecs_suite = 0\n    except ia.ErreurService:\n        echecs_suite += 1\n        reponses.append(\"indisponible\")\n        if echecs_suite >= 3:\n            repos = 5\n            echecs_suite = 0\nprint(appels, reponses.count(\"indisponible\"))",
+  "pourquoi": "Le disjoncteur évite de marteler un service en panne : on économise des appels voués à l'échec, et le service a le temps de revenir.",
+  "exercice": {
+   "calcul": true,
+   "solution": "import ia\nllm = ia.LLM(pannes=0.6, graine=3)\nechecs_suite = 0\nrepos = 0\nappels = 0\nreponses = []\nfor _ in range(30):\n    if repos > 0:\n        repos -= 1\n        reponses.append(\"indisponible\")\n        continue\n    appels += 1\n    try:\n        reponses.append(llm.repondre(\"Résume en une phrase : le camion est arrivé.\").texte)\n        echecs_suite = 0\n    except ia.ErreurService:\n        echecs_suite += 1\n        reponses.append(\"indisponible\")\n        if echecs_suite >= 3:\n            repos = 5\n            echecs_suite = 0\nprint(appels, reponses.count(\"indisponible\"))",
+   "resultats": [
+    "appels"
+   ],
+   "aides": {
+    "appels": "Compte seulement les appels faits."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Combien d'essais faut-il ?",
+  "consigne": "Avec 40 % de pannes, la probabilité qu'un appel échoue k fois de suite vaut 0,4 à la puissance k. Range dans k_min le plus petit nombre d'essais pour que cette probabilité passe sous 1 %.",
+  "indice": "Une boucle while 0.4 ** k >= 0.01: k += 1",
+  "code": null,
+  "solution": "k_min = 1\nwhile 0.4 ** k_min >= 0.01:\n    k_min += 1\nprint(k_min)",
+  "pourquoi": "6 essais : au-delà, on gagne très peu, et l'utilisateur attend de plus en plus. Le nombre d'essais se calcule, il ne se devine pas.",
+  "exercice": {
+   "calcul": true,
+   "solution": "k_min = 1\nwhile 0.4 ** k_min >= 0.01:\n    k_min += 1\nprint(k_min)",
+   "resultats": [
+    "k_min"
+   ],
+   "aides": {
+    "k_min": "Le plus petit k tel que 0.4 ** k < 0.01."
+   },
+   "bravo": "C'est juste.",
+   "contient": [],
+   "marge": 1e-06
+  },
+  "n": 6,
+  "niveau": "Facile"
+ }
+]

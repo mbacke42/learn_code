@@ -1,0 +1,254 @@
+{
+ "id": 472,
+ "module": "Ingénierie de données",
+ "etape": 8,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py"
+ },
+ "numero": 2,
+ "titre": "Comment enregistrer une version ?",
+ "sujet": "git add, git commit, les trois zones",
+ "intro": "Enregistrer une version se fait en deux temps. git add met un fichier dans la zone d'attente : « celui-là, je veux le garder ». git commit prend une photo de tout ce qui est dans la zone d'attente, avec un message qui dit ce que tu as fait. Le dessin montre les trois zones : ton dossier, la zone d'attente, et le dépôt, où les photos s'accumulent.",
+ "deja": "git init et git status. Le dépôt est déjà créé, avec README.md et analyse.py, encore non suivis.",
+ "nouveau": "git add, git commit -m, la zone d'attente, et ce que veut dire un commit.",
+ "code": "git status\ngit add README.md\ngit status\ngit commit -m \"Ajoute le README\"\ngit status\ngit add analyse.py\ngit commit -m \"Ajoute le script d'analyse\"",
+ "explications": {
+  "1": {
+   "fr": "Le point de départ : deux fichiers non suivis, aucun commit.",
+   "morceaux": [
+    [
+     "git status",
+     "où en sont les fichiers"
+    ]
+   ],
+   "sans": "tu pars sans savoir où tu en es."
+  },
+  "2": {
+   "fr": "README.md passe dans la zone d'attente. Il est toujours dans ton dossier, mais Git sait maintenant que tu veux le mettre dans la prochaine photo.",
+   "morceaux": [
+    [
+     "git add fichier",
+     "met le fichier dans la zone d'attente"
+    ],
+    [
+     "zone d'attente",
+     "ce qui partira dans le prochain commit (en anglais : staging area, ou index)"
+    ]
+   ],
+   "sans": "la zone d'attente est vide : git commit n'aurait rien à enregistrer."
+  },
+  "3": {
+   "fr": "git status range maintenant README.md sous « Changes to be committed » : prêt pour le commit. analyse.py, lui, est toujours non suivi.",
+   "morceaux": [
+    [
+     "Changes to be committed",
+     "dans la zone d'attente"
+    ],
+    [
+     "new file",
+     "un fichier que Git ne connaissait pas"
+    ]
+   ],
+   "sans": "tu ne vérifies pas ce qui va partir."
+  },
+  "4": {
+   "fr": "Le premier commit : une photo de la zone d'attente, avec son message. Il reçoit un identifiant unique (son hash, ici 7 caractères). La branche main naît avec lui.",
+   "morceaux": [
+    [
+     "git commit",
+     "enregistre une photo dans l'historique"
+    ],
+    [
+     "-m \"…\"",
+     "le message : ce que tu as fait, en quelques mots"
+    ],
+    [
+     "root-commit",
+     "le tout premier commit du dépôt"
+    ]
+   ],
+   "sans": "rien n'est enregistré : si tu casses README.md, aucune version à retrouver."
+  },
+  "5": {
+   "fr": "Après le commit, la zone d'attente est vide. README.md n'apparaît plus : il est identique à sa photo, donc rien à signaler. Seul analyse.py reste non suivi.",
+   "morceaux": [
+    [
+     "git status",
+     "ne montre que ce qui diffère du dernier commit"
+    ]
+   ],
+   "sans": "tu ne vois pas que analyse.py n'est toujours pas gardé."
+  },
+  "6": {
+   "fr": "analyse.py passe à son tour dans la zone d'attente.",
+   "morceaux": [
+    [
+     "git add",
+     "met dans la zone d'attente"
+    ]
+   ],
+   "sans": "analyse.py reste hors de Git."
+  },
+  "7": {
+   "fr": "Le deuxième commit. Sa photo contient les deux fichiers : un commit garde tout le projet tel qu'il est, pas seulement ce qui vient de changer.",
+   "morceaux": [
+    [
+     "commit",
+     "une photo de tout le projet, avec un message, un auteur et une date"
+    ]
+   ],
+   "sans": "analyse.py n'est dans aucune photo."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "README.md est non suivi.",
+   "ligne": "git add README.md",
+   "question": "Où est README.md après cette commande ?",
+   "choix": [
+    [
+     "Seulement dans le dépôt",
+     "Non : rien n'est enregistré tant qu'il n'y a pas de commit."
+    ],
+    [
+     "Dans ton dossier, et dans la zone d'attente",
+     "Oui : git add ne déplace rien, il prépare le prochain commit."
+    ],
+    [
+     "Plus nulle part",
+     "Non : ton fichier ne bouge pas."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On vient de faire un commit.",
+   "ligne": "git status",
+   "question": "Que contient la zone d'attente ?",
+   "choix": [
+    [
+     "Rien : le commit l'a vidée",
+     "Oui : tout ce qui y était est parti dans la photo."
+    ],
+    [
+     "Les mêmes fichiers qu'avant",
+     "Non : ils sont partis dans le commit."
+    ],
+    [
+     "Tous les fichiers du dossier",
+     "Non : seulement ce que tu y mettras avec git add."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "analyse.py n'a jamais été ajouté.",
+   "ligne": "git commit -m \"Ajoute le script\"",
+   "question": "Que répond Git ?",
+   "choix": [
+    [
+     "Il enregistre analyse.py quand même",
+     "Non : git commit n'enregistre que la zone d'attente."
+    ],
+    [
+     "Il refuse : rien dans la zone d'attente",
+     "Oui : il faut d'abord git add analyse.py."
+    ],
+    [
+     "Il supprime analyse.py",
+     "Non : Git ne touche pas à tes fichiers."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un commit a toujours un message.",
+   "ligne": "git commit -m \"…\"",
+   "question": "À quoi sert-il surtout ?",
+   "choix": [
+    [
+     "À rien, Git l'ignore",
+     "Non : c'est ce qu'on lit dans l'historique."
+    ],
+    [
+     "À nommer le fichier",
+     "Non : le fichier garde son nom."
+    ],
+    [
+     "À dire, dans six mois, ce qui a changé et pourquoi",
+     "Oui : à toi et à tes collègues. « Corrige les dates » vaut mieux que « modif »."
+    ]
+   ],
+   "bon": 2
+  }
+ ],
+ "completer": {
+  "consigne": "Mets analyse.py dans la zone d'attente, puis enregistre-le avec le message « Ajoute l'analyse ».",
+  "code": "git ___ analyse.py\ngit ___ -m \"Ajoute l'analyse\"",
+  "trous": [
+   {
+    "ok": [
+     "add"
+    ],
+    "indice": "Premier trou : la commande qui met un fichier dans la zone d'attente."
+   },
+   {
+    "ok": [
+     "commit"
+    ],
+    "indice": "Deuxième trou : la commande qui prend la photo."
+   }
+  ],
+  "bravo": "C'est juste : un commit qui contient analyse.py."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut enregistrer le README. Git refuse le commit.",
+   "code": "git commit -m \"Ajoute le README\"",
+   "exercice": {
+    "git": true,
+    "solution": "git add README.md\ngit commit -m \"Ajoute le README\"",
+    "bravo": "Réparé : d'abord git add, pour mettre le fichier dans la zone d'attente, puis git commit."
+   }
+  },
+  {
+   "consigne": "Git abandonne le commit. Lis ce qui manque.",
+   "code": "git add README.md\ngit commit",
+   "exercice": {
+    "git": true,
+    "solution": "git add README.md\ngit commit -m \"Ajoute le README\"",
+    "bravo": "Réparé : sans -m, Git ouvre un éditeur pour le message ; ici, on le donne directement avec -m."
+   }
+  },
+  {
+   "consigne": "On voulait deux commits : le README, puis le script. Le deuxième est refusé.",
+   "code": "git add .\ngit commit -m \"Ajoute le README\"\ngit commit -m \"Ajoute le script d'analyse\"",
+   "exercice": {
+    "git": true,
+    "solution": "git add README.md\ngit commit -m \"Ajoute le README\"\ngit add analyse.py\ngit commit -m \"Ajoute le script d'analyse\"",
+    "bravo": "Réparé : git add . mettait tout dans le premier commit. Pour deux commits, on ajoute un fichier à la fois."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Enregistre README.md et analyse.py dans un seul commit, avec le message « Premier état du projet ».\nVérifie ensuite avec git status que tout est enregistré.",
+  "indices": [
+   "git add . ajoute tout ce qui a changé dans le dossier.",
+   "Puis git commit -m \"…\", et git status."
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git add .\ngit commit -m \"Premier état du projet\"\ngit status",
+   "bravo": "C'est juste : une seule photo, avec les deux fichiers. git status dit « nothing to commit, working tree clean ».",
+   "messages": [
+    "premier [ée]tat"
+   ],
+   "sortie": [
+    "working tree clean"
+   ],
+   "sortie_aide": "Termine par git status, pour vérifier que tout est enregistré."
+  }
+ }
+}

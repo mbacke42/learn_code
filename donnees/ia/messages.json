@@ -1,0 +1,6 @@
+[
+ {"texte": "Bonjour, je voudrais faire livrer 3 colis à Reims le 12 janvier. C'est urgent, merci !", "ville": "Reims", "date": "12 janvier", "colis": 3, "urgent": true},
+ {"texte": "Pouvez-vous livrer 1 colis à Lille le 4 février ? Rien ne presse.", "ville": "Lille", "date": "4 février", "colis": 1, "urgent": false},
+ {"texte": "Commande de 12 colis pour Lyon, à livrer le 20 mars. Merci de faire vite, c'est urgent.", "ville": "Lyon", "date": "20 mars", "colis": 12, "urgent": true},
+ {"texte": "Bonjour, 5 colis à destination de Tagnon pour le 2 avril.", "ville": "Tagnon", "date": "2 avril", "colis": 5, "urgent": false}
+]

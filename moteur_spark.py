@@ -298,7 +298,9 @@ def erreur(e):
     """L'explication en français des erreurs propres à Spark, ou rien."""
     m, t = str(e), type(e).__name__
     if "JAVA_GATEWAY_EXITED" in m or "Java gateway process exited" in m:
-        return "Spark n'a pas pu démarrer Java. Arrête l'application, relance « bash lancer.sh », et si ça continue, copie ce message à Claude."
+        return "Spark n'a pas pu démarrer Java. Arrête l'application, relance-la (lancer.sh ou lancer.bat), et si ça continue, copie ce message à Claude."
+    if "winutils" in m or "HADOOP_HOME" in m or ("NativeIO$Windows" in m):
+        return "Sous Windows, Spark a besoin d'un petit outil en plus (winutils) pour écrire des fichiers. Le plus simple : lance l'application avec Docker (voir le LISEZMOI), où tout est prêt. Lire et calculer marche sans."
     if "UNRESOLVED_COLUMN" in m:
         return "Cette colonne n'existe pas. Le message propose les noms les plus proches. Spark vérifie les noms tout de suite, même s'il n'a encore rien calculé."
     if "ORDER_SPEC" in m or "requires window to be ordered" in m:

@@ -1,0 +1,254 @@
+{
+ "id": 413,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "numero": 3,
+ "titre": "Comment faire le ménage ?",
+ "sujet": "docker rm, docker rm -f, docker rmi, --rm",
+ "intro": "Chaque docker run crée un conteneur, qui reste là même arrêté. Au bout d'une journée d'essais, il y en a des dizaines, et les images prennent des gigaoctets. Il faut savoir supprimer, dans le bon ordre.",
+ "deja": "docker run, -d, stop, start, ps -a (leçons 411 et 412).",
+ "nouveau": "Supprimer un conteneur, forcer sa suppression, supprimer une image, et faire disparaître un conteneur tout seul avec --rm.",
+ "code": "docker run --name essai hello-world\ndocker rm essai\ndocker run -d --name web nginx\ndocker rm -f web\ndocker run --rm hello-world\ndocker ps -a\ndocker rmi hello-world\ndocker images",
+ "explications": {
+  "1": {
+   "fr": "Un conteneur de test, qui s'arrête aussitôt.",
+   "morceaux": [
+    [
+     "essai",
+     "il reste là, arrêté"
+    ]
+   ],
+   "sans": "il n'y a rien à supprimer."
+  },
+  "2": {
+   "fr": "essai est supprimé. L'image hello-world, elle, reste.",
+   "morceaux": [
+    [
+     "docker rm",
+     "supprime un conteneur arrêté"
+    ],
+    [
+     "à savoir",
+     "ce qui avait été écrit dans le conteneur disparaît"
+    ]
+   ],
+   "sans": "essai reste dans docker ps -a."
+  },
+  "3": {
+   "fr": "Un serveur nginx qui tourne.",
+   "morceaux": [
+    [
+     "-d",
+     "en arrière-plan"
+    ]
+   ],
+   "sans": "il n'y a rien à forcer."
+  },
+  "4": {
+   "fr": "-f arrête puis supprime web, en une seule commande.",
+   "morceaux": [
+    [
+     "-f",
+     "force : arrête d'abord le conteneur"
+    ]
+   ],
+   "sans": "web continue de tourner."
+  },
+  "5": {
+   "fr": "--rm supprime le conteneur dès qu'il s'arrête : rien ne reste.",
+   "morceaux": [
+    [
+     "--rm",
+     "parfait pour un calcul qu'on lance une fois"
+    ]
+   ],
+   "sans": "un conteneur de plus attendrait, arrêté."
+  },
+  "6": {
+   "fr": "La liste de tous les conteneurs est vide.",
+   "morceaux": [
+    [
+     "docker ps -a",
+     "tous, même arrêtés"
+    ]
+   ],
+   "sans": "tu ne vérifies pas que le ménage est fait."
+  },
+  "7": {
+   "fr": "L'image hello-world est supprimée du disque. C'est possible parce qu'aucun conteneur n'en est fait.",
+   "morceaux": [
+    [
+     "docker rmi",
+     "remove image"
+    ]
+   ],
+   "sans": "l'image reste sur le disque."
+  },
+  "8": {
+   "fr": "Il ne reste que nginx.",
+   "morceaux": [
+    [
+     "docker images",
+     "les images restantes"
+    ]
+   ],
+   "sans": "tu ne vérifies pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "web tourne.",
+   "ligne": "docker rm web",
+   "question": "Que répond Docker ?",
+   "choix": [
+    [
+     "Il supprime web",
+     "Non : Docker protège un conteneur en marche."
+    ],
+    [
+     "Une erreur : il faut l'arrêter d'abord",
+     "Oui : docker stop web puis docker rm web, ou docker rm -f web."
+    ],
+    [
+     "Il l'arrête sans le supprimer",
+     "Non : rm ne s'arrête pas à moitié."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un conteneur arrêté est fait à partir de nginx.",
+   "ligne": "docker rmi nginx",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "L'image est supprimée",
+     "Non : même arrêté, le conteneur a besoin de son image."
+    ],
+    [
+     "Une erreur : un conteneur utilise l'image",
+     "Oui : on supprime d'abord le conteneur, puis l'image."
+    ],
+    [
+     "Le conteneur et l'image sont supprimés",
+     "Non : Docker ne supprime jamais un conteneur sans qu'on le demande."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On supprime le conteneur web avec docker rm.",
+   "ligne": "docker rm web",
+   "question": "Et l'image nginx ?",
+   "choix": [
+    [
+     "Elle est supprimée aussi",
+     "Non : l'image est le modèle, elle reste."
+    ],
+    [
+     "Elle reste",
+     "Oui : un prochain docker run partira d'elle, sans téléchargement."
+    ],
+    [
+     "Elle est abîmée",
+     "Non : une image ne change jamais."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Supprime le serveur web qui tourne en une seule commande, supprime l'image nginx, puis lance hello-world sans laisser de conteneur derrière.",
+  "code": "docker run -d --name web nginx\ndocker ___ ___ web\ndocker ___ nginx\ndocker run ___ hello-world",
+  "trous": [
+   {
+    "ok": [
+     "rm"
+    ],
+    "indice": "Premier trou : supprimer un conteneur."
+   },
+   {
+    "ok": [
+     "-f",
+     "--force"
+    ],
+    "indice": "Deuxième trou : forcer, car web tourne."
+   },
+   {
+    "ok": [
+     "rmi"
+    ],
+    "indice": "Troisième trou : supprimer une image."
+   },
+   {
+    "ok": [
+     "--rm"
+    ],
+    "indice": "Quatrième trou : supprimer le conteneur dès qu'il s'arrête."
+   }
+  ],
+  "bravo": "C'est juste : plus de conteneur, plus de nginx."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut supprimer le serveur web. Docker refuse.",
+   "code": "docker run -d --name web nginx\ndocker rm web",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name web nginx\ndocker rm -f web",
+    "bravo": "Réparé : un conteneur en marche se supprime avec -f, ou après docker stop."
+   }
+  },
+  {
+   "consigne": "On veut supprimer l'image hello-world. Docker refuse.",
+   "code": "docker run --name essai hello-world\ndocker rmi hello-world",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run --name essai hello-world\ndocker rm essai\ndocker rmi hello-world",
+    "bravo": "Réparé : d'abord le conteneur, ensuite l'image.",
+    "images": true
+   }
+  },
+  {
+   "consigne": "Ce calcul laisse un conteneur arrêté derrière lui. On veut qu'il disparaisse tout seul.",
+   "code": "docker run python:3.12-slim python -c \"print(2 + 2)\"\ndocker ps -a",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run --rm python:3.12-slim python -c \"print(2 + 2)\"\ndocker ps -a",
+    "bravo": "Réparé : --rm supprime le conteneur dès que son calcul est fini.",
+    "requis": [
+     [
+      "--rm",
+      "Il reste un conteneur arrêté. Quelle option le supprime dès qu'il s'arrête ?"
+     ]
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé web.\nSupprime-le en une seule commande, sans l'arrêter avant.\nSupprime ensuite l'image nginx, et affiche les images pour vérifier.",
+  "indices": [
+   "docker run -d --name web nginx",
+   "docker rm -f web",
+   "docker rmi nginx, puis docker images"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name web nginx\ndocker rm -f web\ndocker rmi nginx\ndocker images",
+   "bravo": "C'est juste : la machine est propre.",
+   "images": true,
+   "interdits": [
+    [
+     "docker stop",
+     "Supprime-le en une seule commande, sans docker stop : une option de docker rm le permet."
+    ]
+   ],
+   "sortie": [
+    "REPOSITORY"
+   ],
+   "sortie_aide": "Termine en affichant les images."
+  }
+ }
+}

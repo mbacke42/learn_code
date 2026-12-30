@@ -1,0 +1,42 @@
+[
+ {
+  "titre": "Un seul service",
+  "consigne": "Écris un compose.yaml avec un seul service, web : nginx, joignable sur le port 8080 de ton ordinateur (nginx écoute sur 80).",
+  "indice": "ports:\n      - \"8080:80\"",
+  "code": null,
+  "solution": "services:\n  web:\n    image: nginx\n    ports:\n      - \"8080:80\"\n",
+  "pourquoi": "Même pour un seul conteneur, compose.yaml garde la commande complète dans un fichier : plus besoin de se souvenir des options.",
+  "exercice": {
+   "docker": true,
+   "solution": "services:\n  web:\n    image: nginx\n    ports:\n      - \"8080:80\"\n",
+   "bravo": "Juste.",
+   "mode": "compose",
+   "lancer": [
+    "docker compose up -d",
+    "curl http://localhost:8080"
+   ],
+   "curl": true
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Choisir le nom du conteneur",
+  "consigne": "Écris un compose.yaml avec un service base (postgres:16, mot de passe secret), dont le conteneur s'appelle entrepot grâce à container_name.",
+  "indice": "container_name: entrepot, au même niveau que image.",
+  "code": null,
+  "solution": "services:\n  base:\n    image: postgres:16\n    container_name: entrepot\n    environment:\n      POSTGRES_PASSWORD: secret\n",
+  "pourquoi": "container_name évite le nom projet-base-1, mais empêche de lancer deux fois le même projet sur un même ordinateur.",
+  "exercice": {
+   "docker": true,
+   "solution": "services:\n  base:\n    image: postgres:16\n    container_name: entrepot\n    environment:\n      POSTGRES_PASSWORD: secret\n",
+   "bravo": "Juste.",
+   "mode": "compose",
+   "lancer": [
+    "docker compose up -d"
+   ]
+  },
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

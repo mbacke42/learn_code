@@ -1,0 +1,124 @@
+{
+ "procedures": {
+  "colis_abime": "# Colis abîmé\n\nLe chauffeur vérifie l'état de chaque colis au moment du chargement et au moment de la livraison.\nSi un colis est abîmé, le client écrit des réserves précises sur le bon de livraison, par exemple « carton écrasé, contenu non vérifié ».\nLe client dispose de 3 jours ouvrables pour confirmer ses réserves par courrier recommandé.\nSans réserves écrites sur le bon de livraison, aucune indemnisation n'est possible.\nLe chauffeur prend une photo du colis abîmé et l'envoie au service qualité depuis son terminal.\n",
+  "dangereux": "# Matières dangereuses\n\nLe transport de matières dangereuses suit la réglementation ADR.\nSeuls les chauffeurs titulaires du certificat ADR peuvent transporter ces marchandises.\nLe camion porte des panneaux orange à l'avant et à l'arrière pendant tout le trajet.\nLe chauffeur garde à bord les consignes écrites de sécurité et un extincteur de 6 kg minimum.\nIl est interdit de fumer à moins de 25 mètres du camion pendant le chargement et le déchargement.\n",
+  "depots": "# Horaires des dépôts\n\nLe dépôt de Reims est ouvert du lundi au vendredi de 6 h à 20 h, et le samedi de 7 h à 13 h.\nLe dépôt de Tagnon est ouvert du lundi au samedi de 5 h à 22 h.\nLes camions doivent être chargés au plus tard 30 minutes avant leur départ en tournée.\nLe dépôt de Reims est fermé le dimanche et les jours fériés.\nLes retours de marchandise sont acceptés au dépôt jusqu'à 18 h.\n",
+  "froid": "# Chaîne du froid\n\nLes produits frais voyagent entre 0 et 4 °C, les produits surgelés à −18 °C ou moins.\nLe chauffeur relève la température de la caisse frigorifique au départ et toutes les 2 heures.\nSi la température dépasse 8 °C pour des produits frais, la marchandise est bloquée et le service qualité décide de son sort.\nLe relevé de température est remis au client avec le bon de livraison.\nUne caisse frigorifique est nettoyée et désinfectée une fois par semaine.\n",
+  "reclamation": "# Réclamation d'un client\n\nUne réclamation est enregistrée dans l'outil de suivi le jour même où elle arrive.\nLe service client répond à chaque réclamation sous 48 heures ouvrées.\nUne réclamation qui concerne une somme de plus de 500 euros est transmise au responsable d'agence.\nLe client est informé par courriel de chaque étape du traitement.\nUne réclamation est close quand le client a confirmé que la solution lui convient.\n",
+  "retard": "# Livraison en retard\n\nUne livraison est considérée en retard au-delà de 15 minutes après le créneau annoncé au client.\nLe chauffeur prévient le client par SMS dès qu'il prévoit un retard de plus de 15 minutes.\nAu-delà de 2 heures de retard, le client peut refuser la livraison sans frais.\nChaque retard de plus de 30 minutes est noté dans le rapport de tournée avec sa cause : trafic, météo, panne ou chargement.\nUn client qui subit trois retards dans le même mois reçoit un geste commercial de 10 % sur sa facture suivante.\n"
+ },
+ "traces": [
+  {
+   "question": "Quel est le retard moyen par ville ?",
+   "etapes": [
+    {
+     "qui": "question",
+     "texte": "Quel est le retard moyen par ville ?"
+    },
+    {
+     "qui": "outil",
+     "texte": "SELECT ville, ROUND(AVG(retard), 1) AS retard_moyen FROM livraisons GROUP BY ville ORDER BY retard_moyen DESC",
+     "jetons": 217,
+     "cout": 0.001803
+    },
+    {
+     "qui": "resultat",
+     "texte": "{\"erreur\": \"Binder Error: Referenced column \\\"ville\\\" not found in FROM clause!\"}",
+     "erreur": true
+    },
+    {
+     "qui": "outil",
+     "texte": "SELECT c.ville, ROUND(AVG(l.retard), 1) AS retard_moyen FROM livraisons l JOIN clients c ON c.id = l.client_id GROUP BY c.ville ORDER BY retard_moyen DESC",
+     "jetons": 294,
+     "cout": 0.002334
+    },
+    {
+     "qui": "resultat",
+     "texte": "[{\"ville\": \"Lyon\", \"retard_moyen\": 30.0}, {\"ville\": \"Reims\", \"retard_moyen\": 7.8}, {\"ville\": \"Lille\", \"retard_moyen\": 6.5}]",
+     "erreur": false
+    },
+    {
+     "qui": "final",
+     "texte": "D'après la base de livraisons : ville = Lyon, retard_moyen = 30.0 ; ville = Reims, retard_moyen = 7.8 ; ville = Lille, retard_moyen = 6.5.",
+     "jetons": 322,
+     "cout": 0.001794
+    }
+   ]
+  },
+  {
+   "question": "Combien de livraisons ont eu du retard ?",
+   "etapes": [
+    {
+     "qui": "question",
+     "texte": "Combien de livraisons ont eu du retard ?"
+    },
+    {
+     "qui": "outil",
+     "texte": "SELECT COUNT(*) AS nombre FROM livraisons WHERE retard > 0",
+     "jetons": 195,
+     "cout": 0.001449
+    },
+    {
+     "qui": "resultat",
+     "texte": "[{\"nombre\": 11}]",
+     "erreur": false
+    },
+    {
+     "qui": "final",
+     "texte": "D'après la base de livraisons : nombre = 11.",
+     "jetons": 160,
+     "cout": 0.000756
+    }
+   ]
+  },
+  {
+   "question": "Quelle est la météo à Paris ?",
+   "etapes": [
+    {
+     "qui": "question",
+     "texte": "Quelle est la météo à Paris ?"
+    },
+    {
+     "qui": "final",
+     "texte": "Je ne peux pas répondre à cette question avec les outils dont je dispose.",
+     "jetons": 160,
+     "cout": 0.000948
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "question": "À partir de combien de minutes une livraison est-elle en retard ?",
+   "attendu": "15 minutes"
+  },
+  {
+   "question": "Combien de jours le client a-t-il pour confirmer ses réserves ?",
+   "attendu": "3 jours"
+  },
+  {
+   "question": "À quelle température voyagent les produits surgelés ?",
+   "attendu": "−18 °C"
+  },
+  {
+   "question": "Quel certificat faut-il pour transporter des matières dangereuses ?",
+   "attendu": "ADR"
+  },
+  {
+   "question": "À quelle heure ouvre le dépôt de Tagnon ?",
+   "attendu": "5 h"
+  },
+  {
+   "question": "Sous combien de temps le service client répond-il à une réclamation ?",
+   "attendu": "48 heures"
+  },
+  {
+   "question": "Quel est le prix d'un abonnement au parking du dépôt ?",
+   "attendu": "Je ne sais pas"
+  },
+  {
+   "question": "Combien de retards dans le mois donnent droit à un geste commercial ?",
+   "attendu": "trois retards"
+  }
+ ]
+}

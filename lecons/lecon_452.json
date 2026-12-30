@@ -1,0 +1,256 @@
+{
+ "module": "Ingénierie de données",
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 452,
+ "etape": 6,
+ "numero": 2,
+ "titre": "Comment les conteneurs se parlent-ils ?",
+ "sujet": "le réseau du projet, le nom du service comme adresse",
+ "docker": {
+  "mode": "compose",
+  "fichiers": {
+   "Dockerfile": {
+    "texte": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY etl.py .\nCMD [\"python\", \"etl.py\"]\n"
+   },
+   "requirements.txt": {
+    "texte": "pandas==2.2.3\npsycopg2-binary==2.9.10\n"
+   },
+   "etl.py": {
+    "texte": "import os\nimport pandas as pd\nimport psycopg2\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nresume = df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\nconnexion = psycopg2.connect(host=os.environ[\"DB_HOST\"], user=\"postgres\",\n                             password=os.environ[\"DB_PASSWORD\"], dbname=\"livraisons\")\nwith connexion:\n    with connexion.cursor() as cur:\n        cur.execute(\"CREATE TABLE IF NOT EXISTS retards_par_ville (ville TEXT, retard_moyen DOUBLE PRECISION)\")\n        cur.executemany(\"INSERT INTO retards_par_ville VALUES (%s, %s)\", list(resume.itertuples(index=False, name=None)))\nprint(\"chargé :\", len(resume), \"villes\")\n"
+   },
+   "donnees/livraisons.csv": {
+    "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\n"
+   }
+  },
+  "lancer": [
+   "docker compose up -d --build",
+   "docker compose logs etl",
+   "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+  ]
+ },
+ "intro": "Compose branche tous les services d'un projet sur un même réseau privé. Sur ce réseau, chaque service est joignable par son nom : depuis le traitement etl, la base s'appelle db. Ici, etl lit un fichier de livraisons, calcule le retard moyen par ville et l'écrit dans PostgreSQL : un petit pipeline ETL.",
+ "deja": "compose.yaml (leçon 451), Dockerfile et requirements (étape 3).",
+ "nouveau": "Joindre un service par son nom, construire une image avec build:, passer l'adresse de la base par une variable, et vérifier le résultat dans la base.",
+ "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:",
+ "explications": {
+  "19": {
+   "fr": "Le volume de la base : ses données survivent au projet.",
+   "morceaux": [
+    [
+     "pg:",
+     "le volume, déclaré"
+    ]
+   ],
+   "sans": "Compose refuse le fichier."
+  },
+  "2": {
+   "fr": "La base db : sur le réseau du projet, son adresse est simplement db.",
+   "morceaux": [
+    [
+     "db:",
+     "le nom du service est aussi son adresse sur le réseau"
+    ]
+   ],
+   "sans": "etl n'a nulle part où écrire."
+  },
+  "9": {
+   "fr": "etl est construit à partir du Dockerfile du dossier (build: .). Il reçoit l'adresse de la base par une variable, lit tes données montées, se connecte à db, écrit la table, puis s'arrête : son travail est fini.",
+   "morceaux": [
+    [
+     "build: .",
+     "construit l'image avec le Dockerfile du dossier"
+    ],
+    [
+     "DB_HOST: db",
+     "l'adresse de la base, pour le code Python"
+    ],
+    [
+     "depends_on",
+     "etl démarre après db"
+    ]
+   ],
+   "sans": "les données ne sont pas chargées."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Dans etl.py, on se connecte à la base.",
+   "ligne": "psycopg2.connect(host=…)",
+   "question": "Quelle adresse donner, depuis le conteneur etl ?",
+   "choix": [
+    [
+     "localhost",
+     "Non : dans un conteneur, localhost, c'est le conteneur lui-même. La base n'y est pas."
+    ],
+    [
+     "db",
+     "Oui : le nom du service, sur le réseau du projet."
+    ],
+    [
+     "L'adresse de ton ordinateur",
+     "Non : c'est inutile, et ça ne marche pas partout."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "db n'a pas de ports: dans compose.yaml.",
+   "ligne": "db:\n    image: postgres:16",
+   "question": "Peut-on joindre la base depuis ton ordinateur ?",
+   "choix": [
+    [
+     "Oui, sur localhost:5432",
+     "Non : sans ports:, elle n'est joignable que sur le réseau du projet."
+    ],
+    [
+     "Non, seulement depuis les autres services",
+     "Oui : c'est même plus sûr. Ajoute ports: [\"5432:5432\"] pour y brancher un outil depuis ton ordinateur."
+    ],
+    [
+     "Oui, sur db:5432",
+     "Non : ton ordinateur ne connaît pas le nom db."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "etl a fini : il a chargé ses lignes.",
+   "ligne": "docker compose ps -a",
+   "question": "Que montre la colonne STATUS pour etl ?",
+   "choix": [
+    [
+     "Up",
+     "Non : son programme est terminé."
+    ],
+    [
+     "Exited (0)",
+     "Oui : un traitement qui finit normalement s'arrête avec le code 0."
+    ],
+    [
+     "Restarting",
+     "Non : il n'a pas planté."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le service etl : l'adresse de la base, le dossier de données, et l'ordre de démarrage.",
+  "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n  etl:\n    build: .\n    environment:\n      DB_HOST: ___\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:___\n    depends_on:\n      - ___",
+  "trous": [
+   {
+    "ok": [
+     "db"
+    ],
+    "indice": "Premier trou : le nom du service de la base."
+   },
+   {
+    "ok": [
+     "/app/donnees"
+    ],
+    "indice": "Deuxième trou : où etl.py lit ses données dans le conteneur (WORKDIR /app)."
+   },
+   {
+    "ok": [
+     "db"
+    ],
+    "indice": "Troisième trou : le service à démarrer d'abord."
+   }
+  ],
+  "bravo": "C'est juste : chargé : 3 villes."
+ },
+ "reparer": [
+  {
+   "consigne": "etl s'arrête avec une erreur de connexion. Lis ses messages : dans un conteneur, localhost, c'est lui-même.",
+   "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: localhost\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:",
+   "exercice": {
+    "docker": true,
+    "solution": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+    "bravo": "Réparé : entre services, on utilise le nom du service.",
+    "mode": "compose",
+    "lancer": [
+     "docker compose up -d --build",
+     "docker compose logs etl",
+     "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+    ],
+    "sortie": [
+     "chargé : 3 villes"
+    ],
+    "sortie_aide": "etl n'a pas pu se connecter : lis docker compose logs etl.",
+    "valeurs": false
+   }
+  },
+  {
+   "consigne": "etl démarre avant la base, et échoue. Fais-le démarrer après db.",
+   "code": "services:\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n\nvolumes:\n  pg:",
+   "exercice": {
+    "docker": true,
+    "solution": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+    "bravo": "Réparé : depends_on fixe l'ordre de démarrage.",
+    "mode": "compose",
+    "lancer": [
+     "docker compose up -d --build",
+     "docker compose logs etl",
+     "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+    ],
+    "sortie": [
+     "chargé : 3 villes"
+    ],
+    "sortie_aide": "etl a démarré avant la base : ajoute depends_on: [db] à etl.",
+    "valeurs": false,
+    "requis": [
+     [
+      "depends_on",
+      "Ajoute depends_on au service etl."
+     ]
+    ]
+   }
+  },
+  {
+   "consigne": "etl est refusé par la base. Compare les deux mots de passe.",
+   "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: Secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:",
+   "exercice": {
+    "docker": true,
+    "solution": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+    "bravo": "Réparé : le mot de passe doit être exactement le même, majuscules comprises.",
+    "mode": "compose",
+    "lancer": [
+     "docker compose up -d --build",
+     "docker compose logs etl",
+     "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+    ],
+    "sortie": [
+     "chargé : 3 villes"
+    ],
+    "sortie_aide": "La base refuse le mot de passe : lis docker compose logs etl.",
+    "valeurs": false
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris de mémoire le compose.yaml du pipeline :\ndb : postgres:16, mot de passe secret, base livraisons, données dans le volume pg ;\netl : construit depuis le dossier, avec DB_HOST et DB_PASSWORD, le dossier ./donnees monté sur /app/donnees, lancé après db.\nDéclare le volume.",
+  "indices": [
+   "build: . pour etl",
+   "DB_HOST: db",
+   "tout en bas : volumes:\n  pg:"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:\n",
+   "bravo": "C'est juste : un pipeline ETL complet.",
+   "mode": "compose",
+   "lancer": [
+    "docker compose up -d --build",
+    "docker compose logs etl",
+    "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
+   ],
+   "sortie": [
+    "chargé : 3 villes",
+    "Tagnon"
+   ],
+   "valeurs": false,
+   "de_memoire": true
+  }
+ }
+}

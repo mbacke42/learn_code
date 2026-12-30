@@ -1,0 +1,198 @@
+{
+ "id": 483,
+ "module": "Ingénierie de données",
+ "etape": 9,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\""
+ },
+ "numero": 3,
+ "titre": "Comment défaire un commit déjà enregistré ?",
+ "sujet": "git revert, git commit --amend",
+ "intro": "Un commit est enregistré, et il était faux. Deux outils. git revert crée un nouveau commit qui fait exactement l'inverse : l'historique reste intact, c'est sans danger même si le commit est déjà partagé. git commit --amend corrige le dernier commit (son message, un fichier oublié), mais seulement s'il n'est pas encore partagé.",
+ "deja": "git log, git show et HEAD~1.",
+ "nouveau": "git revert pour annuler un commit proprement, git commit --amend pour corriger le dernier.",
+ "code": "git log --oneline\ngit revert --no-edit HEAD\ncat analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraison\"\ngit commit --amend -m \"Compte les livraisons\"\ngit log --oneline -n 3",
+ "explications": {
+  "1": {
+   "fr": "L'historique : 4 commits, le dernier calcule la moyenne.",
+   "morceaux": [
+    [
+     "git log --oneline",
+     "un commit par ligne"
+    ]
+   ],
+   "sans": "tu ne sais pas quel commit annuler."
+  },
+  "2": {
+   "fr": "Crée un nouveau commit, « Revert … », qui retire la ligne ajoutée par le dernier commit. Rien n'est effacé de l'historique.",
+   "morceaux": [
+    [
+     "git revert HEAD",
+     "annule le dernier commit avec un nouveau commit"
+    ],
+    [
+     "--no-edit",
+     "garde le message proposé par Git"
+    ]
+   ],
+   "sans": "le calcul faux resterait dans le script."
+  },
+  "3": {
+   "fr": "La ligne print(...mean()) a disparu du script.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas l'effet du revert."
+  },
+  "4": {
+   "fr": "On ajoute un nouveau calcul.",
+   "morceaux": [],
+   "sans": "il n'y aurait rien à enregistrer."
+  },
+  "5": {
+   "fr": "Un commit, avec une faute dans le message : « livraison » sans s.",
+   "morceaux": [
+    [
+     "-am",
+     "ajoute les fichiers déjà suivis, et donne le message"
+    ]
+   ],
+   "sans": "il n'y aurait pas de faute à corriger."
+  },
+  "6": {
+   "fr": "Corrige le message du dernier commit. Git remplace ce commit par un nouveau, avec un nouvel identifiant.",
+   "morceaux": [
+    [
+     "--amend",
+     "refait le dernier commit"
+    ],
+    [
+     "nouvel identifiant",
+     "le commit d'avant n'existe plus dans l'historique"
+    ]
+   ],
+   "sans": "la faute resterait dans l'historique."
+  },
+  "7": {
+   "fr": "Les 3 derniers commits : le revert, puis le commit au message corrigé. L'ancien message n'apparaît plus.",
+   "morceaux": [
+    [
+     "-n 3",
+     "seulement les 3 derniers"
+    ]
+   ],
+   "sans": "tu ne vérifies pas le résultat."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le commit « Calcule le retard moyen » est déjà sur GitHub, et tes collègues l'ont récupéré.",
+   "ligne": "git revert --no-edit HEAD",
+   "question": "Pourquoi git revert plutôt que d'effacer le commit ?",
+   "choix": [
+    [
+     "Parce qu'il ajoute un commit au lieu de réécrire l'historique : chez les collègues, rien ne casse",
+     "Oui : tout le monde garde le même historique, avec un commit de plus. C'est la seule façon sûre d'annuler un commit partagé."
+    ],
+    [
+     "Parce que c'est plus rapide",
+     "Non : la vitesse n'y est pour rien."
+    ],
+    [
+     "Parce qu'on ne peut pas effacer un commit",
+     "Si, avec git reset, mais ça réécrit l'historique et casse le travail des autres."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Après git revert, combien de commits dans l'historique ?",
+   "ligne": "git log --oneline",
+   "question": "Avant, il y en avait 4.",
+   "choix": [
+    [
+     "3",
+     "Non : revert n'enlève rien."
+    ],
+    [
+     "5 : les 4 d'avant, plus le commit qui annule",
+     "Oui : l'erreur et sa correction restent visibles, ce qui est utile pour comprendre plus tard."
+    ],
+    [
+     "4",
+     "Non : revert crée un commit."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu as fait un commit il y a cinq minutes, pas encore partagé, avec une faute dans le message.",
+   "ligne": "git commit --amend -m \"…\"",
+   "question": "Est-ce une bonne idée ?",
+   "choix": [
+    [
+     "Oui : le commit n'est pas encore partagé, le corriger ne gêne personne",
+     "Oui : --amend remplace le dernier commit. Tant qu'il est seulement chez toi, c'est parfait."
+    ],
+    [
+     "Non, jamais",
+     "Non : c'est justement l'usage normal de --amend."
+    ],
+    [
+     "Oui, même s'il est déjà sur GitHub",
+     "Non : il faudrait forcer l'envoi, et les collègues auraient deux versions du même commit."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque : annuler le dernier commit, puis corriger un message.",
+  "code": "git log --oneline\ngit ___ --no-edit HEAD\ncat analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraison\"\ngit commit --___ -m \"Compte les livraisons\"\ngit log --oneline -n 3",
+  "trous": [
+   {
+    "ok": [
+     "revert"
+    ],
+    "indice": "Premier trou : la commande qui annule un commit avec un nouveau commit."
+   },
+   {
+    "ok": [
+     "amend"
+    ],
+    "indice": "Deuxième trou : l'option qui refait le dernier commit."
+   }
+  ],
+  "bravo": "C'est juste : annuler sans danger, et corriger tant que c'est encore chez toi."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code refuse de corriger le message. Lis l'erreur.",
+   "code": "git log --oneline\ngit revert --no-edit HEAD\ncat analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraison\"\ngit commit --ammend -m \"Compte les livraisons\"\ngit log --oneline -n 3",
+   "exercice": {
+    "git": true,
+    "solution": "git log --oneline\ngit revert --no-edit HEAD\ncat analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraison\"\ngit commit --amend -m \"Compte les livraisons\"\ngit log --oneline -n 3",
+    "bravo": "Réparé : --amend, avec un seul m. Git a reconnu que l'option n'existait pas."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Le dernier commit, « Calcule le retard moyen », est faux, et il est déjà partagé. Annule-le proprement, sans réécrire l'historique, puis affiche analyse.py.",
+  "indices": [
+   "Un nouveau commit qui fait l'inverse : git revert.",
+   "git revert --no-edit HEAD",
+   "Termine par cat analyse.py."
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "git revert --no-edit HEAD\ncat analyse.py",
+   "bravo": "C'est juste : le calcul a disparu, et l'historique garde la trace de l'erreur et de sa correction.",
+   "interdits": [
+    [
+     "git reset",
+     "git reset réécrit l'historique : pour un commit déjà partagé, utilise git revert."
+    ]
+   ]
+  }
+ }
+}

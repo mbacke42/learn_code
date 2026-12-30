@@ -1,0 +1,41 @@
+[
+ {
+  "titre": "Le secret au lancement",
+  "consigne": "L'image propre est construite. Lance-la dans un conteneur qui disparaît, avec la variable DB_PASSWORD=secret passée au lancement, et tes dossiers donnees et sorties montés.",
+  "indice": "docker run --rm -e DB_PASSWORD=secret -v ./donnees:/app/donnees -v ./sorties:/app/sorties propre",
+  "code": null,
+  "solution": "docker build -t propre .\ndocker run --rm -e DB_PASSWORD=secret -v ./donnees:/app/donnees -v ./sorties:/app/sorties propre",
+  "pourquoi": "Le secret n'existe que dans ce conteneur-là, le temps de son travail. Sur un serveur, on va plus loin : secrets Docker, ou un coffre-fort comme Vault.",
+  "exercice": {
+   "docker": true,
+   "solution": "docker build -t propre .\ndocker run --rm -e DB_PASSWORD=secret -v ./donnees:/app/donnees -v ./sorties:/app/sorties propre",
+   "bravo": "Juste.",
+   "fichiers": {
+    "requirements.txt": {
+     "texte": "pandas==2.2.3\n"
+    },
+    "export.py": {
+     "texte": "import pandas as pd\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nresume = df.groupby(\"ville\")[\"retard\"].mean().round(1)\nresume.to_csv(\"sorties/resume.csv\")\nprint(\"Résumé écrit :\", len(resume), \"villes\")\n"
+    },
+    "donnees/livraisons.csv": {
+     "texte": "ville,retard\nReims,12\nTagnon,4\nReims,20\nParis,30\n"
+    },
+    "Dockerfile": {
+     "texte": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]\n"
+    }
+   },
+   "mode": "commandes",
+   "requis": [
+    [
+     "-e DB_PASSWORD=",
+     "Passe le mot de passe au lancement : -e DB_PASSWORD=secret."
+    ]
+   ],
+   "sortie": [
+    "Résumé écrit"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ }
+]

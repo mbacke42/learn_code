@@ -1,0 +1,221 @@
+{
+ "module": "Ingénierie de données",
+ "etape": 4,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 433,
+ "numero": 3,
+ "titre": "Comment garder les données quand le conteneur disparaît ?",
+ "sujet": "volumes nommés : docker volume, -v",
+ "intro": "Tout ce qu'un conteneur écrit disparaît avec lui, au docker rm. Pour une base de données, c'est inacceptable. Un volume est un espace de stockage géré par Docker, branché sur un dossier du conteneur : il survit au conteneur, et un nouveau conteneur peut le reprendre.",
+ "deja": "Les variables de PostgreSQL et docker exec (leçon 432).",
+ "nouveau": "Créer un volume, le brancher avec -v nom:/chemin, et retrouver les données après avoir supprimé le conteneur.",
+ "code": "docker volume create donnees_pg\ndocker run -d --name base -e POSTGRES_PASSWORD=secret -v donnees_pg:/var/lib/postgresql/data postgres:16\ndocker exec base psql -U postgres -c \"CREATE TABLE retards (ville TEXT, minutes INT)\"\ndocker exec base psql -U postgres -c \"INSERT INTO retards VALUES ('Reims', 12), ('Tagnon', 4)\"\ndocker rm -f base\ndocker run -d --name base2 -e POSTGRES_PASSWORD=secret -v donnees_pg:/var/lib/postgresql/data postgres:16\ndocker exec base2 psql -U postgres -c \"SELECT * FROM retards\"",
+ "explications": {
+  "1": {
+   "fr": "Un volume vide, nommé donnees_pg.",
+   "morceaux": [
+    [
+     "docker volume create",
+     "crée un volume"
+    ]
+   ],
+   "sans": "-v le créerait tout seul à la ligne suivante."
+  },
+  "2": {
+   "fr": "La base range ses fichiers dans /var/lib/postgresql/data : on y branche le volume.",
+   "morceaux": [
+    [
+     "-v donnees_pg:/var/lib/postgresql/data",
+     "volume : dossier dans le conteneur"
+    ],
+    [
+     "/var/lib/postgresql/data",
+     "là où PostgreSQL écrit ses données"
+    ]
+   ],
+   "sans": "les données restent dans le conteneur, et disparaîtront avec lui."
+  },
+  "3": {
+   "fr": "Une table des retards.",
+   "morceaux": [
+    [
+     "CREATE TABLE",
+     "crée une table vide"
+    ]
+   ],
+   "sans": "il n'y a rien à garder."
+  },
+  "4": {
+   "fr": "Deux lignes dans la table.",
+   "morceaux": [
+    [
+     "INSERT INTO",
+     "ajoute des lignes"
+    ]
+   ],
+   "sans": "la table reste vide."
+  },
+  "5": {
+   "fr": "Le conteneur est supprimé. Le volume, lui, reste.",
+   "morceaux": [
+    [
+     "rm -f",
+     "arrête et supprime"
+    ]
+   ],
+   "sans": "on ne prouve rien."
+  },
+  "6": {
+   "fr": "Un tout nouveau conteneur, branché sur le même volume : PostgreSQL y trouve une base existante et la reprend.",
+   "morceaux": [
+    [
+     "même -v",
+     "c'est ce qui relie les deux conteneurs"
+    ]
+   ],
+   "sans": "on n'a plus de base."
+  },
+  "7": {
+   "fr": "Les deux lignes sont toujours là.",
+   "morceaux": [
+    [
+     "SELECT *",
+     "toutes les lignes"
+    ]
+   ],
+   "sans": "tu ne vérifies pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Une base tourne sans volume. On écrit des données, puis :",
+   "ligne": "docker rm -f base",
+   "question": "Que deviennent les données ?",
+   "choix": [
+    [
+     "Elles sont perdues",
+     "Oui : sans volume, elles vivaient dans le conteneur."
+    ],
+    [
+     "Elles restent dans l'image",
+     "Non : une image ne change jamais."
+    ],
+    [
+     "Docker les sauvegarde",
+     "Non : Docker ne sauvegarde rien tout seul."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Avec un volume, on supprime le conteneur, puis le volume.",
+   "ligne": "docker volume rm donnees_pg",
+   "question": "Et ensuite ?",
+   "choix": [
+    [
+     "Les données sont encore dans l'image",
+     "Non : elles n'y ont jamais été."
+    ],
+    [
+     "Les données sont perdues, pour de bon",
+     "Oui : supprimer un volume est définitif."
+    ],
+    [
+     "Docker refuse toujours",
+     "Non : il refuse seulement si un conteneur l'utilise encore."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Deux conteneurs démarrent l'un après l'autre avec :",
+   "ligne": "-v donnees_pg:/var/lib/postgresql/data",
+   "question": "Que partagent-ils ?",
+   "choix": [
+    [
+     "Rien",
+     "Non : c'est le même volume."
+    ],
+    [
+     "Les mêmes fichiers de données",
+     "Oui : le second retrouve ce que le premier a écrit."
+    ],
+    [
+     "La même image",
+     "Pas forcément : le volume est indépendant de l'image."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Lance une base qui garde ses données dans le volume donnees_pg.",
+  "code": "docker run -d --name base -e POSTGRES_PASSWORD=secret ___ donnees_pg:___ postgres:16",
+  "trous": [
+   {
+    "ok": [
+     "-v",
+     "--volume"
+    ],
+    "indice": "Premier trou : l'option des volumes."
+   },
+   {
+    "ok": [
+     "/var/lib/postgresql/data"
+    ],
+    "indice": "Deuxième trou : le dossier où PostgreSQL écrit ses données."
+   }
+  ],
+  "bravo": "C'est juste."
+ },
+ "reparer": [
+  {
+   "consigne": "Après la suppression du conteneur, la table a disparu. Ajoute un volume aux deux lancements.",
+   "code": "docker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base psql -U postgres -c \"CREATE TABLE t (x INT)\"\ndocker rm -f base\ndocker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base psql -U postgres -c \"SELECT * FROM t\"",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name base -e POSTGRES_PASSWORD=secret -v donnees_pg:/var/lib/postgresql/data postgres:16\ndocker exec base psql -U postgres -c \"CREATE TABLE t (x INT)\"\ndocker rm -f base\ndocker run -d --name base -e POSTGRES_PASSWORD=secret -v donnees_pg:/var/lib/postgresql/data postgres:16\ndocker exec base psql -U postgres -c \"SELECT * FROM t\"",
+    "bravo": "Réparé : la table survit dans le volume.",
+    "sortie": [
+     "(0 rows)"
+    ],
+    "sortie_aide": "La dernière requête doit retrouver la table t (0 ligne) : branche le même volume aux deux conteneurs.",
+    "sans_sortie": [
+     "ERROR"
+    ],
+    "sans_sortie_aide": "La table t n'existe plus dans le second conteneur : il faut le même volume, au même endroit.",
+    "valeurs": false
+   }
+  },
+  {
+   "consigne": "Docker refuse la suppression du volume.",
+   "code": "docker run -d --name base -e POSTGRES_PASSWORD=secret -v donnees_pg:/var/lib/postgresql/data postgres:16\ndocker volume rm donnees_pg",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name base -e POSTGRES_PASSWORD=secret -v donnees_pg:/var/lib/postgresql/data postgres:16\ndocker rm -f base\ndocker volume rm donnees_pg",
+    "bravo": "Réparé : on supprime d'abord le conteneur qui utilise le volume.",
+    "volumes_attendus": true,
+    "valeurs": false
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lance une base PostgreSQL 16 appelée entrepot (mot de passe secret), avec ses données dans un volume nommé entrepot_pg.\nCrée une table stock (produit TEXT, quantite INT) et ajoute la ligne ('palettes', 40).\nSupprime le conteneur, relance-le avec le même volume sous le nom entrepot2, et affiche le contenu de stock.",
+  "indices": [
+   "-v entrepot_pg:/var/lib/postgresql/data",
+   "docker exec entrepot psql -U postgres -c \"…\"",
+   "docker rm -f entrepot, puis un nouveau docker run avec le même -v"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name entrepot -e POSTGRES_PASSWORD=secret -v entrepot_pg:/var/lib/postgresql/data postgres:16\ndocker exec entrepot psql -U postgres -c \"CREATE TABLE stock (produit TEXT, quantite INT)\"\ndocker exec entrepot psql -U postgres -c \"INSERT INTO stock VALUES ('palettes', 40)\"\ndocker rm -f entrepot\ndocker run -d --name entrepot2 -e POSTGRES_PASSWORD=secret -v entrepot_pg:/var/lib/postgresql/data postgres:16\ndocker exec entrepot2 psql -U postgres -c \"SELECT * FROM stock\"",
+   "bravo": "C'est juste : les données ont survécu au conteneur.",
+   "sortie": [
+    "palettes"
+   ],
+   "sortie_aide": "La dernière requête doit retrouver la ligne palettes.",
+   "valeurs": false
+  }
+ }
+}

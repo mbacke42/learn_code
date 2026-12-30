@@ -8,5 +8,5 @@ services:
     ports:
       - "127.0.0.1:8765:8765"     # accessible seulement depuis cet ordinateur
     volumes:
-      - ./sauvegarde:/sauvegarde  # ta progression reste sur ton Mac
+      - ./sauvegarde:/sauvegarde  # ta progression reste sur ton ordinateur
     restart: unless-stopped

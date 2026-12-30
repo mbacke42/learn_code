@@ -1,0 +1,47 @@
+[
+ {
+  "titre": "Le résumé des changements",
+  "consigne": "Ajoute deux lignes à analyse.py : df = df.dropna() puis print(len(df)). Affiche ensuite seulement le résumé des changements (combien de fichiers et de lignes), sans le détail.",
+  "indice": "git diff --stat",
+  "solution": "echo \"df = df.dropna()\" >> analyse.py\necho \"print(len(df))\" >> analyse.py\ngit diff --stat",
+  "pourquoi": "--stat donne un résumé : pratique pour voir l'ampleur d'un changement avant de le relire en détail.",
+  "exercice": {
+   "git": true,
+   "solution": "echo \"df = df.dropna()\" >> analyse.py\necho \"print(len(df))\" >> analyse.py\ngit diff --stat",
+   "bravo": "Juste : 1 fichier, 2 lignes ajoutées.",
+   "sortie": [
+    "1 file changed, 2 insertions"
+   ],
+   "sortie_aide": "Termine par git diff --stat."
+  },
+  "code": null,
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Entre deux commits",
+  "consigne": "Affiche ce qui a changé entre l'avant-dernier commit et le dernier.",
+  "indice": "git diff HEAD~1 HEAD",
+  "solution": "git diff HEAD~1 HEAD",
+  "pourquoi": "git diff accepte deux commits : il montre ce qui a changé de l'un à l'autre.",
+  "exercice": {
+   "git": true,
+   "solution": "git diff HEAD~1 HEAD",
+   "bravo": "Juste : le dernier commit a ajouté le calcul de la moyenne.",
+   "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Ajoute le README et le script\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df[df['retard'] >= 0]\" >> analyse.py\ngit commit -am \"Enlève les retards négatifs\"\necho \"print(df['retard'].mean())\" >> analyse.py\ngit commit -am \"Calcule le retard moyen\"",
+   "sortie": [
+    "^\\+print\\(df\\['retard'\\]\\.mean\\(\\)\\)"
+   ],
+   "sortie_aide": "Compare HEAD~1 et HEAD.",
+   "requis": [
+    [
+     "HEAD~1|HEAD\\^",
+     "Désigne l'avant-dernier commit avec HEAD~1."
+    ]
+   ]
+  },
+  "code": null,
+  "n": 2,
+  "niveau": "Entraînement"
+ }
+]

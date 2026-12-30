@@ -1,0 +1,243 @@
+{
+ "id": 411,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "numero": 1,
+ "titre": "À quoi sert Docker ?",
+ "sujet": "image, conteneur, docker run, docker ps",
+ "intro": "Un programme de data a besoin de beaucoup de choses pour tourner : la bonne version de Python, les bonnes bibliothèques, parfois Java ou une base de données. Docker range tout ça dans une image, un modèle figé qui marche pareil sur tous les ordinateurs. Quand tu lances une image, tu obtiens un conteneur : une copie qui tourne, isolée du reste.",
+ "deja": "Rien. Tu vas taper des commandes dans un terminal : chaque ligne est une commande.",
+ "nouveau": "La différence entre une image et un conteneur, docker run, docker images, docker ps et docker ps -a.",
+ "code": "docker run hello-world\ndocker run --name salut hello-world\ndocker images\ndocker ps\ndocker ps -a",
+ "explications": {
+  "1": {
+   "fr": "Docker cherche l'image hello-world sur ton ordinateur, ne la trouve pas, la télécharge, crée un conteneur et lance son programme. Le programme affiche un message, puis s'arrête.",
+   "morceaux": [
+    [
+     "docker run",
+     "crée un conteneur à partir d'une image, et lance son programme"
+    ],
+    [
+     "hello-world",
+     "le nom de l'image : un tout petit programme de test"
+    ]
+   ],
+   "sans": "il n'y a aucun conteneur, et l'image n'est pas téléchargée."
+  },
+  "2": {
+   "fr": "Une deuxième fois, avec un nom choisi. L'image est déjà là : pas de téléchargement. Mais c'est un nouveau conteneur.",
+   "morceaux": [
+    [
+     "--name salut",
+     "le nom du conteneur ; sans lui, Docker en invente un"
+    ],
+    [
+     "à savoir",
+     "chaque docker run crée un nouveau conteneur"
+    ]
+   ],
+   "sans": "il n'y a qu'un seul conteneur, avec un nom inventé."
+  },
+  "3": {
+   "fr": "La liste des images rangées sur ton ordinateur : une seule, hello-world, même si deux conteneurs en sont faits.",
+   "morceaux": [
+    [
+     "docker images",
+     "les modèles téléchargés"
+    ],
+    [
+     "SIZE",
+     "la place prise sur le disque"
+    ]
+   ],
+   "sans": "tu ne vois pas quelles images tu as."
+  },
+  "4": {
+   "fr": "La liste des conteneurs en marche : elle est vide. Le programme de hello-world a fini son travail, donc ses conteneurs se sont arrêtés.",
+   "morceaux": [
+    [
+     "docker ps",
+     "les conteneurs en marche, seulement"
+    ],
+    [
+     "à retenir",
+     "un conteneur vit tant que son programme tourne"
+    ]
+   ],
+   "sans": "tu ne vérifies pas ce qui tourne."
+  },
+  "5": {
+   "fr": "Avec -a, la liste montre aussi les conteneurs arrêtés : les deux sont là, Exited (0). Le 0 veut dire que tout s'est bien passé.",
+   "morceaux": [
+    [
+     "-a",
+     "all : tous, même arrêtés"
+    ],
+    [
+     "Exited (0)",
+     "arrêté normalement ; un autre nombre veut dire une erreur"
+    ]
+   ],
+   "sans": "tu crois qu'il n'y a aucun conteneur, alors que deux attendent, arrêtés."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Une image, c'est un modèle figé. Un conteneur, c'est une copie qui tourne.",
+   "ligne": "image et conteneur",
+   "question": "À quoi ça ressemble le plus ?",
+   "choix": [
+    [
+     "Une recette et un plat",
+     "Oui : avec une recette, on fait autant de plats qu'on veut, et la recette ne change jamais."
+    ],
+    [
+     "Deux mots pour la même chose",
+     "Non : une seule image peut donner plusieurs conteneurs."
+    ],
+    [
+     "Un plat et sa recette",
+     "Non : c'est l'inverse, l'image vient d'abord."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On lance deux fois la même commande.",
+   "ligne": "docker run hello-world\ndocker run hello-world",
+   "question": "Combien de conteneurs existent ensuite ?",
+   "choix": [
+    [
+     "1",
+     "Non : docker run ne réutilise jamais un conteneur, il en crée un nouveau."
+    ],
+    [
+     "2",
+     "Oui : un par docker run. On les voit avec docker ps -a."
+    ],
+    [
+     "0",
+     "Non : ils sont arrêtés, mais toujours là."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Même chose : deux fois docker run hello-world.",
+   "ligne": "docker run hello-world\ndocker run hello-world",
+   "question": "Combien de fois l'image est-elle téléchargée ?",
+   "choix": [
+    [
+     "Une fois",
+     "Oui : la deuxième fois, elle est déjà sur ton ordinateur."
+    ],
+    [
+     "Deux fois",
+     "Non : Docker garde les images téléchargées."
+    ],
+    [
+     "Jamais",
+     "Non : la première fois, elle n'est pas là."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Juste après docker run hello-world.",
+   "ligne": "docker ps",
+   "question": "Pourquoi la liste est-elle vide ?",
+   "choix": [
+    [
+     "Le conteneur a été supprimé",
+     "Non : docker ps -a le montre encore."
+    ],
+    [
+     "Son programme est fini, donc il est arrêté",
+     "Oui : docker ps ne montre que ce qui tourne."
+    ],
+    [
+     "Docker a planté",
+     "Non : Exited (0) veut dire que tout s'est bien passé."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Lance hello-world dans un conteneur nommé test, puis affiche les images et tous les conteneurs, même arrêtés.",
+  "code": "docker ___ --name test hello-world\ndocker ___\ndocker ps ___",
+  "trous": [
+   {
+    "ok": [
+     "run"
+    ],
+    "indice": "Premier trou : la commande qui crée et lance un conteneur."
+   },
+   {
+    "ok": [
+     "images"
+    ],
+    "indice": "Deuxième trou : la liste des modèles téléchargés."
+   },
+   {
+    "ok": [
+     "-a",
+     "--all"
+    ],
+    "indice": "Troisième trou : l'option qui montre aussi les conteneurs arrêtés."
+   }
+  ],
+  "bravo": "C'est juste : test est là, Exited (0)."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut vérifier que le conteneur de hello-world existe toujours. La liste reste vide.",
+   "code": "docker run hello-world\ndocker ps",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run hello-world\ndocker ps -a",
+    "bravo": "Réparé : docker ps ne montre que ce qui tourne ; -a montre tout.",
+    "sortie": [
+     "Exited (0)"
+    ],
+    "sortie_aide": "La liste ne montre pas le conteneur arrêté. Quelle option montre tous les conteneurs ?"
+   }
+  },
+  {
+   "consigne": "Docker refuse de lancer cette image. Lis l'erreur.",
+   "code": "docker run helloworld",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run hello-world",
+    "bravo": "Réparé : un nom d'image s'écrit exactement, tiret compris."
+   }
+  },
+  {
+   "consigne": "On veut un conteneur appelé test. Docker refuse.",
+   "code": "docker run hello-world --name test",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run --name test hello-world",
+    "bravo": "Réparé : les options de docker run se placent avant le nom de l'image."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lance hello-world dans un conteneur appelé premier.\nAffiche ensuite la liste de tous les conteneurs, même arrêtés, pour vérifier qu'il est bien là.",
+  "indices": [
+   "docker run --name premier hello-world",
+   "La liste de tous les conteneurs : docker ps avec une option."
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker run --name premier hello-world\ndocker ps -a",
+   "bravo": "C'est juste. Tu viens de lancer ton premier conteneur nommé.",
+   "sortie": [
+    "premier"
+   ],
+   "sortie_aide": "Termine par la commande qui montre tous les conteneurs, même arrêtés."
+  }
+ }
+}

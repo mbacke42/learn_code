@@ -2,9 +2,9 @@
 # Python 3.11, Java 17 pour Spark, et toutes les bibliothèques des leçons.
 FROM python:3.11-slim-bookworm
 
-# Java pour PySpark ; libgomp1 pour XGBoost
+# Java pour PySpark ; libgomp1 pour XGBoost ; git pour les leçons Git
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends openjdk-17-jre-headless libgomp1 \
+    && apt-get install -y --no-install-recommends openjdk-17-jre-headless libgomp1 git \
     && rm -rf /var/lib/apt/lists/*
 
 # Le chemin de Java ne dépend pas du processeur (Intel ou puce Apple)
@@ -12,14 +12,16 @@ RUN ln -s "$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")" /opt/j
 ENV JAVA_HOME=/opt/java \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 WORKDIR /app
 
 # Les bibliothèques d'abord : cette étape reste en cache tant que requirements.txt ne change pas
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+# Si le réseau est lent, pip attend plus longtemps et réessaie ; ce qui est déjà téléchargé reste dans un cache
+# de Docker (hors de l'image) : après un échec, la construction suivante ne retélécharge pas tout.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --default-timeout=120 --retries 10 -r requirements.txt
 
 # Un utilisateur sans droits particuliers : le code tapé dans l'application s'exécute avec ses droits
 RUN useradd --create-home eleve \

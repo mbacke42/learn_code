@@ -1,0 +1,210 @@
+{
+ "id": 481,
+ "module": "Ingénierie de données",
+ "etape": 9,
+ "langage": "git",
+ "attente": "Git répond…",
+ "git": {
+  "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Premier état du projet\""
+ },
+ "numero": 1,
+ "titre": "Qu'est-ce qui a changé depuis le dernier commit ?",
+ "sujet": "git diff, git diff --staged",
+ "intro": "Avant d'enregistrer, on relit. git diff montre, ligne par ligne, ce qui a changé dans tes fichiers depuis le dernier commit : en vert ce qui est ajouté (+), en rouge ce qui est retiré (−). git diff --staged montre ce qui est déjà dans la zone d'attente, c'est-à-dire exactement ce que contiendra le prochain commit.",
+ "deja": "git add, git commit et git status. Le dépôt a déjà un commit, avec README.md et analyse.py.",
+ "nouveau": "git diff, git diff --staged, et la lecture d'un diff (+ et −).",
+ "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit diff\ngit add analyse.py\ngit diff\ngit diff --staged\ngit commit -m \"Lit les données\"",
+ "explications": {
+  "1": {
+   "fr": "Ajoute une ligne à la fin de analyse.py : le script lit maintenant les données.",
+   "morceaux": [
+    [
+     "echo \"…\" >> fichier",
+     "ajoute une ligne à la fin"
+    ]
+   ],
+   "sans": "il n'y a aucun changement à regarder."
+  },
+  "2": {
+   "fr": "git diff montre la différence entre ton dossier et le dernier commit. La ligne qui commence par + est celle que tu viens d'ajouter.",
+   "morceaux": [
+    [
+     "git diff",
+     "ce qui a changé, pas encore dans la zone d'attente"
+    ],
+    [
+     "+",
+     "une ligne ajoutée"
+    ],
+    [
+     "−",
+     "une ligne retirée"
+    ],
+    [
+     "@@ -1 +1,2 @@",
+     "où se trouve le changement dans le fichier"
+    ]
+   ],
+   "sans": "tu enregistrerais sans relire ce que tu as changé."
+  },
+  "3": {
+   "fr": "Met la modification dans la zone d'attente.",
+   "morceaux": [
+    [
+     "git add",
+     "prépare le prochain commit"
+    ]
+   ],
+   "sans": "le changement ne partirait pas dans le commit."
+  },
+  "4": {
+   "fr": "git diff ne montre plus rien : il compare ton dossier à la zone d'attente, et ils sont maintenant identiques.",
+   "morceaux": [
+    [
+     "rien à l'écran",
+     "aucune différence entre ton dossier et la zone d'attente"
+    ]
+   ],
+   "sans": "tu ne verrais pas que git diff a changé de sens après git add."
+  },
+  "5": {
+   "fr": "git diff --staged compare la zone d'attente au dernier commit : c'est exactement ce qui partira dans le prochain commit.",
+   "morceaux": [
+    [
+     "--staged",
+     "ce qui est dans la zone d'attente (on écrit aussi --cached)"
+    ]
+   ],
+   "sans": "tu ne vérifies pas ce que tu vas enregistrer."
+  },
+  "6": {
+   "fr": "Enregistre le changement, maintenant relu.",
+   "morceaux": [
+    [
+     "git commit -m",
+     "la photo, avec son message"
+    ]
+   ],
+   "sans": "le changement n'est dans aucun commit."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "analyse.py a une ligne de plus que dans le dernier commit.",
+   "ligne": "git diff",
+   "question": "Comment git diff montre-t-il cette ligne ?",
+   "choix": [
+    [
+     "Précédée d'un +",
+     "Oui : + pour une ligne ajoutée, − pour une ligne retirée. Une ligne modifiée apparaît comme une ligne retirée suivie d'une ligne ajoutée."
+    ],
+    [
+     "En entier, avec tout le fichier",
+     "Non : git diff ne montre que ce qui change, et quelques lignes autour pour se repérer."
+    ],
+    [
+     "Il ne montre rien : le fichier n'est pas dans la zone d'attente",
+     "Non : c'est justement ce que montre git diff tout court."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On vient de faire git add analyse.py.",
+   "ligne": "git diff",
+   "question": "Que montre git diff maintenant ?",
+   "choix": [
+    [
+     "La même chose qu'avant",
+     "Non : git diff compare ton dossier à la zone d'attente, et la modification y est maintenant."
+    ],
+    [
+     "Rien",
+     "Oui : ton dossier et la zone d'attente sont identiques. Pour voir ce qui va partir, c'est git diff --staged."
+    ],
+    [
+     "Une erreur",
+     "Non : il n'y a simplement aucune différence."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu veux vérifier exactement ce que contiendra ton prochain commit.",
+   "ligne": "git diff --staged",
+   "question": "Quelle commande ?",
+   "choix": [
+    [
+     "git diff",
+     "Non : elle montre ce qui n'est pas encore dans la zone d'attente."
+    ],
+    [
+     "git diff --staged",
+     "Oui : la zone d'attente comparée au dernier commit. C'est le bon réflexe juste avant git commit."
+    ],
+    [
+     "git log",
+     "Non : git log montre les commits déjà faits."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Remplis ce qui manque pour relire la modification, avant et après git add.",
+  "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit ___\ngit add analyse.py\ngit diff\ngit diff --___\ngit commit -m \"Lit les données\"",
+  "trous": [
+   {
+    "ok": [
+     "diff"
+    ],
+    "indice": "Premier trou : la commande qui montre ce qui a changé."
+   },
+   {
+    "ok": [
+     "staged",
+     "cached"
+    ],
+    "indice": "Deuxième trou : l'option qui montre la zone d'attente."
+   }
+  ],
+  "bravo": "C'est juste : relire avant d'enregistrer, c'est ce qui évite les commits qui cassent tout."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code refuse d'enregistrer : « no changes added to commit ». Il manque une étape.",
+   "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit diff\ngit commit -m \"Lit les données\"",
+   "exercice": {
+    "git": true,
+    "solution": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit diff\ngit add analyse.py\ngit diff\ngit diff --staged\ngit commit -m \"Lit les données\"",
+    "bravo": "Réparé : git commit n'enregistre que la zone d'attente. Sans git add, il n'y avait rien à enregistrer."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Ajoute à README.md la ligne Analyse des retards de livraison. Regarde le changement avec git diff, mets-le dans la zone d'attente, vérifie avec git diff --staged, puis enregistre-le avec le message « Décrit le projet ».",
+  "indices": [
+   "echo \"Analyse des retards de livraison\" >> README.md",
+   "git diff, puis git add README.md, puis git diff --staged.",
+   "git commit -m \"Décrit le projet\""
+  ],
+  "exercice": {
+   "git": true,
+   "solution": "echo \"Analyse des retards de livraison\" >> README.md\ngit diff\ngit add README.md\ngit diff --staged\ngit commit -m \"Décrit le projet\"",
+   "bravo": "C'est juste : tu as relu ton changement deux fois avant de l'enregistrer.",
+   "sortie": [
+    "^\\+Analyse des retards de livraison"
+   ],
+   "messages": [
+    null,
+    "Décrit le projet"
+   ],
+   "requis": [
+    [
+     "git diff (--staged|--cached)",
+     "Vérifie la zone d'attente avec git diff --staged avant le commit."
+    ]
+   ]
+  }
+ }
+}

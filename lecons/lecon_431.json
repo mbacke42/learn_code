@@ -1,0 +1,221 @@
+{
+ "module": "Ingénierie de données",
+ "etape": 4,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "id": 431,
+ "numero": 1,
+ "titre": "Comment joindre un programme qui tourne dans un conteneur ?",
+ "sujet": "-p port_ordinateur:port_conteneur, curl",
+ "intro": "Un conteneur est isolé : un site, une API ou un notebook qui tourne dedans n'est joignable depuis ton ordinateur que si tu relies un port de ton ordinateur à un port du conteneur. C'est l'option -p.",
+ "deja": "docker run -d, ps et logs (étape 2).",
+ "nouveau": "Publier un port avec -p, le tester avec curl, et lire la colonne PORTS de docker ps.",
+ "code": "docker run -d --name web -p 8080:80 nginx\ndocker ps\ncurl http://localhost:8080\ndocker run -d --name notebook -p 8888:8888 jupyter/scipy-notebook\ndocker logs notebook\ncurl http://localhost:8888",
+ "explications": {
+  "1": {
+   "fr": "nginx écoute sur le port 80, dans le conteneur. -p 8080:80 relie le port 8080 de ton ordinateur à ce port 80.",
+   "morceaux": [
+    [
+     "-p 8080:80",
+     "ton ordinateur : conteneur ; toujours dans cet ordre"
+    ],
+    [
+     "8080",
+     "n'importe quel port libre de ton ordinateur"
+    ]
+   ],
+   "sans": "nginx tourne, mais personne ne peut l'appeler."
+  },
+  "2": {
+   "fr": "La colonne PORTS montre le lien : 0.0.0.0:8080->80/tcp.",
+   "morceaux": [
+    [
+     "0.0.0.0:8080->80",
+     "le port 8080 de ton ordinateur mène au 80 du conteneur"
+    ]
+   ],
+   "sans": "tu ne vérifies pas le lien."
+  },
+  "3": {
+   "fr": "curl joue le rôle du navigateur : la page d'accueil de nginx répond. Dans un vrai navigateur, l'adresse serait http://localhost:8080.",
+   "morceaux": [
+    [
+     "curl",
+     "appelle une adresse web depuis le terminal"
+    ],
+    [
+     "localhost",
+     "ton propre ordinateur"
+    ]
+   ],
+   "sans": "tu ne testes pas."
+  },
+  "4": {
+   "fr": "Un JupyterLab complet (pandas, scikit-learn, matplotlib…) dans un conteneur, sur le port 8888. L'image pèse environ 4 Go : le premier téléchargement est long.",
+   "morceaux": [
+    [
+     "jupyter/scipy-notebook",
+     "une image toute prête pour la data"
+    ],
+    [
+     "-p 8888:8888",
+     "le même numéro des deux côtés, c'est courant"
+    ]
+   ],
+   "sans": "pas de notebook."
+  },
+  "5": {
+   "fr": "Les messages de Jupyter donnent l'adresse à ouvrir, avec son jeton de connexion.",
+   "morceaux": [
+    [
+     "token",
+     "le mot de passe d'un jour, à coller dans le navigateur"
+    ]
+   ],
+   "sans": "tu ne connais pas le jeton."
+  },
+  "6": {
+   "fr": "JupyterLab répond sur le port 8888.",
+   "morceaux": [
+    [
+     "curl",
+     "un test rapide, avant d'ouvrir le navigateur"
+    ]
+   ],
+   "sans": "tu ne testes pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Dans cette commande :",
+   "ligne": "docker run -d --name web -p 8080:80 nginx",
+   "question": "Quel nombre est le port du conteneur ?",
+   "choix": [
+    [
+     "8080",
+     "Non : c'est celui de ton ordinateur."
+    ],
+    [
+     "80",
+     "Oui : l'ordre est toujours ordinateur:conteneur."
+    ],
+    [
+     "Les deux",
+     "Non : ce sont deux ports différents."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "web utilise déjà le port 8080 de ton ordinateur.",
+   "ligne": "docker run -d --name web2 -p 8080:80 nginx",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "web2 démarre aussi sur 8080",
+     "Non : un port de ton ordinateur ne mène qu'à un seul conteneur."
+    ],
+    [
+     "Une erreur : le port est déjà pris",
+     "Oui : choisis-en un autre, par exemple -p 8081:80."
+    ],
+    [
+     "web s'arrête",
+     "Non : Docker ne touche pas à web."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le Dockerfile de l'image contient EXPOSE 80. On lance sans -p.",
+   "ligne": "docker run -d --name web nginx",
+   "question": "Peut-on appeler le site depuis ton ordinateur ?",
+   "choix": [
+    [
+     "Oui, grâce à EXPOSE",
+     "Non : EXPOSE n'est qu'une documentation."
+    ],
+    [
+     "Non, il faut -p",
+     "Oui : seul -p relie vraiment un port."
+    ],
+    [
+     "Oui, sur le port 80",
+     "Non : sans -p, aucun port n'est relié."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Lance nginx, joignable sur le port 8080 de ton ordinateur, puis teste-le.",
+  "code": "docker run -d --name web ___ 8080:___ nginx\ncurl http://localhost:___",
+  "trous": [
+   {
+    "ok": [
+     "-p",
+     "--publish"
+    ],
+    "indice": "Premier trou : l'option qui publie un port."
+   },
+   {
+    "ok": [
+     "80"
+    ],
+    "indice": "Deuxième trou : le port où nginx écoute, dans le conteneur."
+   },
+   {
+    "ok": [
+     "8080"
+    ],
+    "indice": "Troisième trou : le port de ton ordinateur."
+   }
+  ],
+  "bravo": "C'est juste : Welcome to nginx!"
+ },
+ "reparer": [
+  {
+   "consigne": "curl ne reçoit pas de réponse. Regarde l'ordre des deux ports.",
+   "code": "docker run -d --name web -p 80:8080 nginx\ncurl http://localhost:8080",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name web -p 8080:80 nginx\ncurl http://localhost:8080",
+    "bravo": "Réparé : -p port_de_ton_ordinateur:port_du_conteneur.",
+    "curl": true
+   }
+  },
+  {
+   "consigne": "On veut deux serveurs nginx en même temps. Le deuxième refuse de démarrer : donne-lui le port 8081.",
+   "code": "docker run -d --name a -p 8080:80 nginx\ndocker run -d --name b -p 8080:80 nginx\ncurl http://localhost:8081",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name a -p 8080:80 nginx\ndocker run -d --name b -p 8081:80 nginx\ncurl http://localhost:8081",
+    "bravo": "Réparé : un port de ton ordinateur par conteneur.",
+    "curl": true
+   }
+  },
+  {
+   "consigne": "Docker refuse de lancer le serveur.",
+   "code": "docker run -d --name web nginx -p 8080:80\ncurl http://localhost:8080",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name web -p 8080:80 nginx\ncurl http://localhost:8080",
+    "bravo": "Réparé : les options de docker run se placent avant le nom de l'image.",
+    "curl": true
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lance un tableau de bord Metabase (image metabase/metabase, il écoute sur le port 3000) en arrière-plan, sous le nom tableau, joignable sur le port 3000 de ton ordinateur.\nTeste-le avec curl.",
+  "indices": [
+   "docker run -d --name tableau -p 3000:3000 metabase/metabase",
+   "curl http://localhost:3000"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name tableau -p 3000:3000 metabase/metabase\ncurl http://localhost:3000",
+   "bravo": "C'est juste : un outil de tableaux de bord, sans rien installer.",
+   "curl": true
+  }
+ }
+}

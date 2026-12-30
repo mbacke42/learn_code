@@ -1,0 +1,229 @@
+{
+ "id": 412,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "langage": "docker",
+ "attente": "Docker répond…",
+ "numero": 2,
+ "titre": "Comment lancer un programme qui tourne en continu ?",
+ "sujet": "docker run -d, docker stop, docker start",
+ "intro": "hello-world fait son travail et s'arrête. Mais une base de données, un tableau de bord ou une API doivent tourner en continu. On les lance en arrière-plan, puis on les arrête et on les relance à la demande. Ici, on prend nginx, un petit serveur web.",
+ "deja": "Image et conteneur, docker run, docker ps et ps -a (leçon 411).",
+ "nouveau": "Lancer en arrière-plan avec -d, arrêter avec docker stop, relancer avec docker start, et la différence entre arrêté et supprimé.",
+ "code": "docker run -d --name web nginx\ndocker ps\ndocker stop web\ndocker ps\ndocker ps -a\ndocker start web\ndocker ps",
+ "explications": {
+  "1": {
+   "fr": "Docker télécharge nginx et lance le conteneur web en arrière-plan. Il n'affiche que son identifiant, et ton terminal reste libre.",
+   "morceaux": [
+    [
+     "-d",
+     "detach : en arrière-plan"
+    ],
+    [
+     "--name web",
+     "le nom qu'on utilisera pour stop et start"
+    ]
+   ],
+   "sans": "ton terminal resterait accroché au serveur : impossible de taper la commande suivante."
+  },
+  "2": {
+   "fr": "web est dans la liste : Up, il tourne.",
+   "morceaux": [
+    [
+     "STATUS Up",
+     "en marche depuis tant de secondes"
+    ]
+   ],
+   "sans": "tu ne vérifies pas qu'il tourne."
+  },
+  "3": {
+   "fr": "Docker demande au serveur de s'arrêter proprement.",
+   "morceaux": [
+    [
+     "docker stop",
+     "arrêter, sans supprimer"
+    ],
+    [
+     "web",
+     "le nom du conteneur, pas celui de l'image"
+    ]
+   ],
+   "sans": "le serveur continue de tourner."
+  },
+  "4": {
+   "fr": "La liste des conteneurs en marche est vide.",
+   "morceaux": [
+    [
+     "docker ps",
+     "seulement ce qui tourne"
+    ]
+   ],
+   "sans": "tu ne vois pas qu'il s'est arrêté."
+  },
+  "5": {
+   "fr": "Avec -a, web est toujours là, arrêté : Exited (0). Arrêté ne veut pas dire supprimé.",
+   "morceaux": [
+    [
+     "arrêté",
+     "le conteneur garde ses réglages et ses fichiers"
+    ]
+   ],
+   "sans": "tu pourrais croire qu'il a disparu."
+  },
+  "6": {
+   "fr": "web repart, avec les mêmes réglages. Aucun nouveau conteneur n'est créé.",
+   "morceaux": [
+    [
+     "docker start",
+     "relance un conteneur qui existe déjà"
+    ]
+   ],
+   "sans": "web reste arrêté."
+  },
+  "7": {
+   "fr": "web tourne de nouveau.",
+   "morceaux": [
+    [
+     "Up",
+     "en marche"
+    ]
+   ],
+   "sans": "tu ne vérifies pas qu'il est reparti."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Sans l'option -d.",
+   "ligne": "docker run --name web nginx",
+   "question": "Que se passe-t-il dans ton terminal ?",
+   "choix": [
+    [
+     "Il reste accroché au serveur",
+     "Oui : il affiche les messages de nginx et n'accepte plus de commande. Ctrl+C arrête le serveur."
+    ],
+    [
+     "Rien, le serveur ne démarre pas",
+     "Non : il démarre, mais au premier plan."
+    ],
+    [
+     "Le serveur s'arrête aussitôt",
+     "Non : nginx tourne tant qu'on ne l'arrête pas."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "web tourne. On l'arrête, puis on veut le relancer.",
+   "ligne": "docker stop web\ndocker run -d --name web nginx",
+   "question": "Que répond Docker ?",
+   "choix": [
+    [
+     "Il relance web",
+     "Non : docker run crée toujours un nouveau conteneur."
+    ],
+    [
+     "Une erreur : le nom web est déjà pris",
+     "Oui : web existe encore, arrêté. Pour le relancer : docker start web."
+    ],
+    [
+     "Il crée web2",
+     "Non : Docker ne renomme jamais tout seul."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le conteneur s'appelle web, l'image s'appelle nginx.",
+   "ligne": "docker stop nginx",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "web s'arrête",
+     "Non : docker stop attend le nom d'un conteneur."
+    ],
+    [
+     "Une erreur : aucun conteneur ne s'appelle nginx",
+     "Oui : nginx est le nom de l'image. C'est une confusion très fréquente."
+    ],
+    [
+     "Tous les conteneurs nginx s'arrêtent",
+     "Non : stop ne fonctionne pas par image."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé web, arrête-le, puis relance-le.",
+  "code": "docker run ___ --name web nginx\ndocker ___ web\ndocker ___ web",
+  "trous": [
+   {
+    "ok": [
+     "-d",
+     "--detach"
+    ],
+    "indice": "Premier trou : l'option pour l'arrière-plan."
+   },
+   {
+    "ok": [
+     "stop"
+    ],
+    "indice": "Deuxième trou : arrêter."
+   },
+   {
+    "ok": [
+     "start",
+     "restart"
+    ],
+    "indice": "Troisième trou : relancer un conteneur qui existe déjà."
+   }
+  ],
+  "bravo": "C'est juste : web tourne de nouveau, sans nouveau conteneur."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut relancer le serveur arrêté. Docker refuse.",
+   "code": "docker run -d --name web nginx\ndocker stop web\ndocker run -d --name web nginx",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name web nginx\ndocker stop web\ndocker start web",
+    "bravo": "Réparé : un conteneur arrêté se relance avec docker start."
+   }
+  },
+  {
+   "consigne": "Le serveur doit tourner en arrière-plan, pour qu'on puisse continuer à taper des commandes. Ce n'est pas le cas.",
+   "code": "docker run --name web nginx",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name web nginx",
+    "bravo": "Réparé : -d lance en arrière-plan."
+   }
+  },
+  {
+   "consigne": "On veut arrêter le serveur. Docker ne trouve pas le conteneur.",
+   "code": "docker run -d --name web nginx\ndocker stop nginx",
+   "exercice": {
+    "docker": true,
+    "solution": "docker run -d --name web nginx\ndocker stop web",
+    "bravo": "Réparé : stop, start et rm attendent le nom du conteneur, pas celui de l'image."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé site.\nArrête-le, puis vérifie avec la liste de tous les conteneurs qu'il est bien arrêté.",
+  "indices": [
+   "docker run -d --name site nginx",
+   "docker stop site",
+   "docker ps -a"
+  ],
+  "exercice": {
+   "docker": true,
+   "solution": "docker run -d --name site nginx\ndocker stop site\ndocker ps -a",
+   "bravo": "C'est juste : site est arrêté, mais toujours là.",
+   "sortie": [
+    "Exited (0)"
+   ],
+   "sortie_aide": "Termine par la liste de tous les conteneurs, même arrêtés."
+  }
+ }
+}

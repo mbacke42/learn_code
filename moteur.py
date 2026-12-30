@@ -10,7 +10,10 @@ sys.path.insert(0, _ici)
 import dessins
 import moteur_spark
 import moteur_sql
+import moteur_docker
+import moteur_git
 sys.path.remove(_ici)
+sys.path.insert(0, os.path.join(_ici, "bibliotheque"))     # la bibliothèque « ia » des leçons d'ingénierie d'IA
 
 NOM = "<lecon>"
 MAX = 600
@@ -855,6 +858,11 @@ def lancer(code):
 
 def corriger(code, ex):
     """Corrige un exercice décrit dans le fichier de la leçon."""
+    if ex.get("projet") in ("entrainer", "api"):          # les missions Python du projet Docker
+        sys.path.insert(0, _ici)
+        import moteur_projet
+        f = moteur_projet.corriger_entrainer if ex["projet"] == "entrainer" else moteur_projet.corriger_api
+        return f(code, ex, executer, propre)
     if "attendus" in ex:
         return corriger_valeurs(code, ex)
     if ex.get("calcul"):
@@ -943,8 +951,8 @@ def pareil(a, b):
         return a is b
     if isinstance(b, (int, float)):
         return isinstance(a, (int, float)) and abs(a - b) < 1e-9
-    if isinstance(b, list):
-        return isinstance(a, list) and len(a) == len(b) and all(map(pareil, a, b))
+    if isinstance(b, list):            # une réponse attendue lue dans un fichier JSON : un tuple y devient une liste
+        return isinstance(a, (list, tuple)) and len(a) == len(b) and all(map(pareil, a, b))
     if isinstance(b, dict):
         return isinstance(a, dict) and a.keys() == b.keys() and all(pareil(a[k], b[k]) for k in b)
     return a == b
@@ -1211,6 +1219,10 @@ def corriger_modele(code, ex):
             return rep(False, "Ton modèle apprend sur toutes les lignes, test compris : il a déjà vu les réponses, donc le résultat ne prouve rien. Donne-lui seulement X_train et y_train.")
     if ref.predict:
         if not j.predict:
+            pa = getattr(j, "predit_avant", None)
+            if pa:
+                ou = f" (ligne {pa['fit']})" if pa.get("fit") else ""
+                return rep(False, f"Tu entraînes de nouveau le modèle après avoir prédit{ou} : tes prédictions viennent de l'ancien modèle. Supprime ce deuxième fit, ou refais predict après lui.")
             return rep(False, "Le modèle a appris. Il manque ses prédictions sur X_test.")
         if idx(s["Xt"]) not in j.vus:
             return rep(False, "Tu testes le modèle sur des lignes qu'il connaît déjà. Utilise X_test.")
@@ -1324,7 +1336,15 @@ if __name__ == "__main__":
     demande = json.load(sys.stdin)
     if demande.get("etapes_max"):
         MAX = min(int(demande["etapes_max"]), 6000)
-    if (demande.get("exercice") or {}).get("sql"):
+    if (demande.get("exercice") or {}).get("git"):
+        resultat = moteur_git.corriger(demande["code"], demande["exercice"], demande.get("git"))
+    elif not demande.get("exercice") and ("git" in demande or moteur_git.est_git(demande["code"])):
+        resultat = moteur_git.executer(demande["code"], demande.get("git"))[0]
+    elif (demande.get("exercice") or {}).get("docker"):
+        resultat = moteur_docker.corriger(demande["code"], demande["exercice"], demande.get("docker"))
+    elif not demande.get("exercice") and (moteur_docker.est_docker(demande["code"]) or demande.get("docker")):
+        resultat = moteur_docker.executer(demande["code"], demande.get("docker"))[0]
+    elif (demande.get("exercice") or {}).get("sql"):
         resultat = moteur_sql.corriger(demande["code"], demande["exercice"])
     elif not demande.get("exercice") and moteur_sql.est_sql(demande["code"]):
         resultat = moteur_sql.executer(demande["code"])[0]

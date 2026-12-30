@@ -1,0 +1,10 @@
+[
+ {"question": "À partir de combien de minutes une livraison est-elle en retard ?", "attendu": "15 minutes"},
+ {"question": "Combien de jours le client a-t-il pour confirmer ses réserves ?", "attendu": "3 jours"},
+ {"question": "À quelle température voyagent les produits surgelés ?", "attendu": "−18 °C"},
+ {"question": "Quel certificat faut-il pour transporter des matières dangereuses ?", "attendu": "ADR"},
+ {"question": "À quelle heure ouvre le dépôt de Tagnon ?", "attendu": "5 h"},
+ {"question": "Sous combien de temps le service client répond-il à une réclamation ?", "attendu": "48 heures"},
+ {"question": "Quel est le prix d'un abonnement au parking du dépôt ?", "attendu": "Je ne sais pas"},
+ {"question": "Combien de retards dans le mois donnent droit à un geste commercial ?", "attendu": "trois retards"}
+]
