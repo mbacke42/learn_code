@@ -165,7 +165,7 @@ def lancer(demande):
                 "erreur": {"type": "Arrêt", "ligne": None, "fr": t, "msg": ""},
                 "verdict": {"ok": False, "t": t} if demande.get("exercice") else None}
     ex = demande.get("exercice") or {}
-    if moteur_docker.est_docker(demande["code"]) or moteur_git.est_git(demande["code"]) or ex.get("docker") or ex.get("git") or demande.get("docker") or "git" in demande:
+    if moteur_docker.est_docker(demande["code"]) or moteur_git.est_git(demande["code"]) or ex.get("docker") or ex.get("git") or demande.get("docker") or "git" in demande or ex.get("terminal") or "terminal" in demande or ex.get("tests_py") or "pytest" in demande:
         temps = SECONDES_ML                # Docker simulé, Git dans un dossier à part : aucun ouvrier à réveiller, même si une commande parle de Spark ou de Keras
         try:
             p = subprocess.run([sys.executable, "-I", str(ICI / "moteur.py")], input=json.dumps(demande),
@@ -218,7 +218,7 @@ def parcours():
     finis = {m for m in {l["module"] for l in liste} if all(l["faite"] for l in liste if l["module"] == m and not l.get("approfondissement"))}
     ouvert = {}
     for l in liste:
-        m = l["module"]
+        m = (l["module"], l.get("groupe"))   # dans « Outils », chaque outil (Git, Docker, FastAPI) se débloque à part
         libre = ouvert.setdefault(m, "apres" not in l or l["apres"] in finis)
         if not l["existe"]:
             l["statut"] = "avenir"
@@ -264,6 +264,10 @@ def executer(c: Code):
                 demande["docker"] = l["docker"]       # le dossier du projet et les commandes de lancement des leçons Docker
             if "git" in l:
                 demande["git"] = l["git"]             # ce qui est déjà en place au début d'une leçon Git
+            if "terminal" in l:
+                demande["terminal"] = l["terminal"]   # les dossiers et fichiers déjà là au début d'une leçon Terminal
+            if "pytest" in l:
+                demande["pytest"] = l["pytest"]       # une leçon de tests : le code est lancé par le vrai pytest
         except Exception:
             pass
     return lancer(demande)
@@ -286,7 +290,7 @@ def corriger(e: Exercice):
         ex = lire_exercices(e.lecon)[e.numero]["exercice"]
     else:
         raise HTTPException(404, "Exercice inconnu.")
-    return lancer({"code": e.code, "exercice": ex, **limite(l), **({"docker": l["docker"]} if l.get("docker") else {}), **({"git": l["git"]} if "git" in l else {})})
+    return lancer({"code": e.code, "exercice": ex, **limite(l), **({"docker": l["docker"]} if l.get("docker") else {}), **({"git": l["git"]} if "git" in l else {}), **({"terminal": l["terminal"]} if "terminal" in l else {}), **({"pytest": l["pytest"]} if "pytest" in l else {})})
 
 
 @app.post("/api/etape")

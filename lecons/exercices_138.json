@@ -1,0 +1,231 @@
+[
+ {
+  "titre": "Deux tests pour une fonction",
+  "consigne": "prix_livraison est écrite. Écris tester(), avec deux assert : prix_livraison(0) vaut 5, et prix_livraison(10) vaut 13.0. Appelle tester().",
+  "indice": "assert prix_livraison(0) == 5, puis le deuxième, puis tester() en bas.",
+  "code": "def prix_livraison(km):\n    return 5 + 0.8 * km\n\n",
+  "solution": "def prix_livraison(km):\n    return 5 + 0.8 * km\n\ndef tester():\n    assert prix_livraison(0) == 5\n    assert prix_livraison(10) == 13.0\n    print(\"Tests réussis\")\n\ntester()\n",
+  "pourquoi": "Si quelqu'un change un jour le tarif par erreur, tes tests le diront aussitôt.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "prix_livraison(10)",
+     "attendu": 13.0
+    }
+   ],
+   "requis": [
+    [
+     "(assert[\\s\\S]*){2}",
+     "Écris deux assert."
+    ],
+    [
+     "\\ntester\\(\\)",
+     "N'oublie pas d'appeler tester()."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Sortir une fonction d'un script",
+  "consigne": "Le nettoyage est écrit en plein programme. Mets-le dans une fonction nettoyer(retards), qui renvoie la liste sans les valeurs négatives, puis utilise-la.",
+  "indice": "def nettoyer(retards): return [r for r in retards if r >= 0]. Puis propres = nettoyer(brut).",
+  "code": "brut = [12, -3, 25, -1, 0]\npropres = []\nfor r in brut:\n    if r >= 0:\n        propres.append(r)\nprint(propres)\n",
+  "solution": "def nettoyer(retards):\n    return [r for r in retards if r >= 0]\n\nbrut = [12, -3, 25, -1, 0]\npropres = nettoyer(brut)\nprint(propres)\n",
+  "pourquoi": "Le même nettoyage peut maintenant servir sur n'importe quelle liste, et se tester.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "propres": [
+     12,
+     25,
+     0
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "nettoyer([5, -2, 0])",
+     "attendu": [
+      5,
+      0
+     ]
+    },
+    {
+     "appel": "nettoyer([])",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Compléter un enchaînement",
+  "consigne": "charger et filtrer sont écrites. Écris resumer(lignes), qui renvoie un dictionnaire {\"n\": nombre de lignes, \"moyenne\": retard moyen arrondi à 1 décimale}, puis enchaîne les trois.",
+  "indice": "n = len(lignes). La moyenne : sum(r for v, r in lignes) / n, arrondie. Puis resultat = resumer(filtrer(charger(), \"Reims\")).",
+  "code": "def charger():\n    return [(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 30), (\"Reims\", 3)]\n\ndef filtrer(lignes, ville):\n    return [l for l in lignes if l[0] == ville]\n\n",
+  "solution": "def charger():\n    return [(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 30), (\"Reims\", 3)]\n\ndef filtrer(lignes, ville):\n    return [l for l in lignes if l[0] == ville]\n\ndef resumer(lignes):\n    n = len(lignes)\n    return {\"n\": n, \"moyenne\": round(sum(r for v, r in lignes) / n, 1)}\n\nresultat = resumer(filtrer(charger(), \"Reims\"))\nprint(resultat)\n",
+  "pourquoi": "charger → filtrer → resumer : chaque étape reçoit ce que renvoie la précédente. C'est la forme de presque tous les pipelines de données.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "resultat": {
+     "n": 3,
+     "moyenne": 15.0
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "resumer([(\"A\", 4), (\"A\", 6)])",
+     "attendu": {
+      "n": 2,
+      "moyenne": 5.0
+     }
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Un test qui trouve un bug",
+  "consigne": "Écris tester() avec un assert qui vérifie que moyenne([]) vaut 0. Lance-le : il plante. Répare ensuite moyenne pour que le test passe.",
+  "indice": "Le test : assert moyenne([]) == 0. La réparation : if not valeurs: return 0.",
+  "code": "def moyenne(valeurs):\n    return sum(valeurs) / len(valeurs)\n\n",
+  "solution": "def moyenne(valeurs):\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\ndef tester():\n    assert moyenne([10, 20]) == 15\n    assert moyenne([]) == 0\n    print(\"Tests réussis\")\n\ntester()\n",
+  "pourquoi": "D'abord le test qui échoue, puis la réparation qui le fait passer : les développeurs appellent ça le TDD (développement piloté par les tests).",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "moyenne([])",
+     "attendu": 0
+    },
+    {
+     "appel": "moyenne([4, 6])",
+     "attendu": 5.0
+    }
+   ],
+   "requis": [
+    [
+     "assert\\s+moyenne\\(\\[\\]\\)\\s*==\\s*0",
+     "Écris le test du cas limite : assert moyenne([]) == 0"
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Classer et tester",
+  "consigne": "Page vide. Écris classer(retards), qui renvoie un dictionnaire {\"a_l_heure\": …, \"leger\": …, \"grave\": …} : 0 minute, de 1 à 15, plus de 15. Écris tester() avec au moins deux assert (dont la liste vide) et appelle-le.",
+  "indice": "Pars de {\"a_l_heure\": 0, \"leger\": 0, \"grave\": 0} et ajoute 1 dans la bonne case pour chaque retard.",
+  "code": "",
+  "solution": "def classer(retards):\n    c = {\"a_l_heure\": 0, \"leger\": 0, \"grave\": 0}\n    for r in retards:\n        if r == 0:\n            c[\"a_l_heure\"] += 1\n        elif r <= 15:\n            c[\"leger\"] += 1\n        else:\n            c[\"grave\"] += 1\n    return c\n\ndef tester():\n    assert classer([0, 5, 20]) == {\"a_l_heure\": 1, \"leger\": 1, \"grave\": 1}\n    assert classer([]) == {\"a_l_heure\": 0, \"leger\": 0, \"grave\": 0}\n    print(\"Tests réussis\")\n\ntester()\n",
+  "pourquoi": "Les tests décrivent ce que la fonction doit faire. Quelqu'un qui les lit comprend la fonction sans lire son code.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "classer([0, 5, 20])",
+     "attendu": {
+      "a_l_heure": 1,
+      "leger": 1,
+      "grave": 1
+     }
+    },
+    {
+     "appel": "classer([])",
+     "attendu": {
+      "a_l_heure": 0,
+      "leger": 0,
+      "grave": 0
+     }
+    },
+    {
+     "appel": "classer([15, 16, 0, 0])",
+     "attendu": {
+      "a_l_heure": 2,
+      "leger": 1,
+      "grave": 1
+     }
+    }
+   ],
+   "requis": [
+    [
+     "(assert[\\s\\S]*){2}",
+     "Écris au moins deux assert dans tester()."
+    ],
+    [
+     "\\ntester\\(\\)",
+     "Appelle tester()."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "La meilleure ville",
+  "consigne": "Page vide. Écris meilleure_ville(lignes), qui renvoie la ville dont le retard moyen est le plus petit (lignes est une liste de (ville, retard)). Teste-la avec au moins deux assert.",
+  "indice": "Regroupe d'abord les retards par ville dans un dictionnaire de listes, calcule les moyennes, puis min(moyennes, key=moyennes.get).",
+  "code": "",
+  "solution": "def meilleure_ville(lignes):\n    par_ville = {}\n    for v, r in lignes:\n        par_ville.setdefault(v, []).append(r)\n    moyennes = {v: sum(rs) / len(rs) for v, rs in par_ville.items()}\n    return min(moyennes, key=moyennes.get)\n\ndef tester():\n    assert meilleure_ville([(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 0)]) == \"Lille\"\n    assert meilleure_ville([(\"Lyon\", 4)]) == \"Lyon\"\n    print(\"Tests réussis\")\n\ntester()\n",
+  "pourquoi": "Trois petites étapes (regrouper, faire la moyenne, choisir) dans une seule fonction, chacune lisible. Et key=moyennes.get réutilise la leçon sur les fonctions comme valeurs.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "meilleure_ville([(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 0)])",
+     "attendu": "Lille"
+    },
+    {
+     "appel": "meilleure_ville([(\"Lyon\", 4)])",
+     "attendu": "Lyon"
+    },
+    {
+     "appel": "meilleure_ville([(\"A\", 10), (\"B\", 4), (\"B\", 8)])",
+     "attendu": "B"
+    }
+   ],
+   "requis": [
+    [
+     "(assert[\\s\\S]*){2}",
+     "Écris au moins deux assert."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

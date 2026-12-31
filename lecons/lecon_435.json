@@ -1,0 +1,275 @@
+{
+ "id": 435,
+ "module": "Outils",
+ "etape": 15,
+ "numero": 1,
+ "titre": "Qu'est-ce qu'une API, et comment lui poser une question ?",
+ "intro": "Une API est un programme qui attend des questions et renvoie des réponses. On ne clique pas : on envoie une adresse, comme /colis/P12, et la réponse revient en JSON, que Python lit comme un dictionnaire. Avant d'en écrire une, on en interroge une toute faite : l'API de suivi des colis du dépôt. demander fait ce que ferait ton navigateur ou curl, sans lancer de serveur.",
+ "deja": "Les dictionnaires et les listes, et l'étape « Écrire ses fonctions » des Fondements.",
+ "nouveau": "Lire une adresse (le chemin et les paramètres), une réponse JSON, et les codes 200, 404 et 422.",
+ "code": "from web import demander, api_colis\n\nr = demander(api_colis, \"/colis/P12\")\nprint(r.statut, r.contenu)\nstatut = r.contenu[\"statut\"]\nprint(statut)\nr2 = demander(api_colis, \"/colis/P99\")\nprint(r2.statut, r2.contenu)\nr3 = demander(api_colis, \"/retards?ville=Reims\")\nmoyenne = sum(r3.contenu[\"retards\"]) / len(r3.contenu[\"retards\"])\nprint(moyenne)",
+ "explications": {
+  "1": {
+   "fr": "On prend demander, qui pose les questions, et api_colis, une API déjà écrite.",
+   "morceaux": [
+    [
+     "api_colis",
+     "l'API de suivi des colis du dépôt : regarde ses guichets dans le dessin"
+    ]
+   ],
+   "sans": "demander n'existe pas."
+  },
+  "3": {
+   "fr": "Une question : « où en est le colis P12 ? »",
+   "morceaux": [
+    [
+     "\"/colis/P12\"",
+     "le chemin : le guichet /colis/…, avec le numéro dedans"
+    ],
+    [
+     "r",
+     "la réponse : un statut et un contenu"
+    ]
+   ],
+   "sans": "r n'existe pas."
+  },
+  "4": {
+   "fr": "Affiche le statut et le contenu.",
+   "morceaux": [
+    [
+     "200",
+     "« tout va bien »"
+    ],
+    [
+     "le contenu",
+     "le JSON renvoyé, déjà transformé en dictionnaire Python"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "5": {
+   "fr": "On lit une case du dictionnaire, comme n'importe quel dictionnaire.",
+   "morceaux": [
+    [
+     "[\"statut\"]",
+     "la clé, écrite exactement comme dans le JSON"
+    ]
+   ],
+   "sans": "statut n'existe pas."
+  },
+  "6": {
+   "fr": "Affiche « en route ».",
+   "morceaux": [
+    [
+     "statut",
+     "une simple chaîne de caractères"
+    ]
+   ],
+   "sans": "le statut ne s'affiche pas."
+  },
+  "7": {
+   "fr": "Un colis qui n'existe pas.",
+   "morceaux": [
+    [
+     "P99",
+     "inconnu de l'API"
+    ]
+   ],
+   "sans": "r2 n'existe pas."
+  },
+  "8": {
+   "fr": "La réponse 404 : « pas trouvé ». L'API explique pourquoi dans detail.",
+   "morceaux": [
+    [
+     "404",
+     "ce qu'on demande n'existe pas"
+    ],
+    [
+     "detail",
+     "le message de l'API"
+    ]
+   ],
+   "sans": "tu ne vois pas l'erreur."
+  },
+  "9": {
+   "fr": "Un autre guichet, avec un paramètre après le point d'interrogation.",
+   "morceaux": [
+    [
+     "?ville=Reims",
+     "un paramètre : son nom, =, sa valeur"
+    ],
+    [
+     "plusieurs",
+     "on les sépare par & : ?ville=Reims&mois=12"
+    ]
+   ],
+   "sans": "r3 n'existe pas."
+  },
+  "10": {
+   "fr": "La réponse contient une liste : on calcule dessus comme d'habitude.",
+   "morceaux": [
+    [
+     "r3.contenu[\"retards\"]",
+     "[12, 30, 3]"
+    ]
+   ],
+   "sans": "moyenne n'existe pas."
+  },
+  "11": {
+   "fr": "Affiche le retard moyen de Reims.",
+   "morceaux": [
+    [
+     "15.0",
+     "(12 + 30 + 3) / 3"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "demander(api_colis, \"/retards?ville=Reims\")",
+   "ligne": "/retards?ville=Reims",
+   "question": "Qu'est-ce qui est le paramètre ?",
+   "choix": [
+    [
+     "/retards",
+     "Non : c'est le chemin, le guichet."
+    ],
+    [
+     "ville=Reims",
+     "Oui : après le ?, un nom et sa valeur. Plusieurs paramètres se séparent par &."
+    ],
+    [
+     "Reims seulement",
+     "Non : le paramètre a un nom, ville."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La réponse a le statut 404.",
+   "ligne": "r2.statut",
+   "question": "Que veut dire 404 ?",
+   "choix": [
+    [
+     "Le serveur a planté",
+     "Non : un plantage, c'est 500."
+    ],
+    [
+     "Ce qu'on demande n'existe pas",
+     "Oui : 404, « pas trouvé ». 200 veut dire que tout va bien, 422 que la question est mal formée."
+    ],
+    [
+     "La réponse est vide",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "r.contenu vaut {\"numero\": \"P12\", \"ville\": \"Reims\", \"statut\": \"en route\"}.",
+   "ligne": "r.contenu[\"ville\"]",
+   "question": "Que vaut-il ?",
+   "choix": [
+    [
+     "\"Reims\"",
+     "Oui : le JSON est devenu un dictionnaire Python, on le lit avec ses clés."
+    ],
+    [
+     "Une erreur",
+     "Non : la clé existe."
+    ],
+    [
+     "\"ville\"",
+     "Non : c'est la clé, pas la valeur."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Complète : une question, la lecture du JSON, puis un paramètre.",
+  "code": "from web import demander, api_colis\n\nr = ___(api_colis, \"/colis/P12\")\nprint(r.statut, r.contenu)\nstatut = r.___[\"statut\"]\nprint(statut)\nr2 = demander(api_colis, \"/colis/P99\")\nprint(r2.statut, r2.contenu)\nr3 = demander(api_colis, \"/retards___ville=Reims\")\nmoyenne = sum(r3.contenu[\"retards\"]) / len(r3.contenu[\"retards\"])\nprint(moyenne)",
+  "trous": [
+   {
+    "ok": [
+     "demander"
+    ],
+    "indice": "Premier trou : la fonction qui pose la question à l'API."
+   },
+   {
+    "ok": [
+     "contenu"
+    ],
+    "indice": "Deuxième trou : où se trouve le JSON de la réponse ?"
+   },
+   {
+    "ok": [
+     "?"
+    ],
+    "indice": "Troisième trou : le signe qui sépare le chemin des paramètres."
+   }
+  ],
+  "bravo": "C'est juste : une adresse, une réponse, un dictionnaire."
+ },
+ "reparer": [
+  {
+   "consigne": "L'API répond 404 au lieu de donner les retards de Reims : l'adresse est mal écrite. Corrige-la.",
+   "code": "from web import demander, api_colis\n\nr = demander(api_colis, \"/colis/P12\")\nprint(r.statut, r.contenu)\nstatut = r.contenu[\"statut\"]\nr3 = demander(api_colis, \"/retards&ville=Reims\")\nmoyenne = sum(r3.contenu[\"retards\"]) / len(r3.contenu[\"retards\"])\nprint(moyenne)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "moyenne": 15.0
+    },
+    "autres": [],
+    "affiche": [
+     "moyenne"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : les paramètres viennent après un ?. Le & sert seulement à en séparer plusieurs.",
+    "solution": "from web import demander, api_colis\n\nr = demander(api_colis, \"/colis/P12\")\nprint(r.statut, r.contenu)\nstatut = r.contenu[\"statut\"]\nr3 = demander(api_colis, \"/retards?ville=Reims\")\nmoyenne = sum(r3.contenu[\"retards\"]) / len(r3.contenu[\"retards\"])\nprint(moyenne)"
+   }
+  },
+  {
+   "consigne": "Le programme plante en lisant le statut. Lis l'erreur : la clé est-elle écrite comme dans le JSON ?",
+   "code": "from web import demander, api_colis\n\nr = demander(api_colis, \"/colis/P12\")\nprint(r.statut, r.contenu)\nstatut = r.contenu[\"status\"]\nprint(statut)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "statut": "en route"
+    },
+    "autres": [],
+    "affiche": [
+     "statut"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : une clé s'écrit exactement comme dans le JSON, ici en français.",
+    "solution": "from web import demander, api_colis\n\nr = demander(api_colis, \"/colis/P12\")\nprint(r.statut, r.contenu)\nstatut = r.contenu[\"statut\"]\nprint(statut)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Avec api_colis, range dans statut_p31 le statut du colis P31, et dans nb_lille le nombre de retards connus pour Lille. Affiche les deux.",
+  "code": "from web import demander, api_colis\n",
+  "indices": [
+   "Le statut : demander(api_colis, \"/colis/P31\").contenu[\"statut\"]",
+   "Les retards de Lille : le guichet /retards, avec ?ville=Lille, puis len de la liste."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "statut_p31": "en retard",
+    "nb_lille": 2
+   },
+   "autres": [],
+   "affiche": [
+    "statut_p31",
+    "nb_lille"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : tu sais interroger une API et lire sa réponse.",
+   "solution": "from web import demander, api_colis\n\nstatut_p31 = demander(api_colis, \"/colis/P31\").contenu[\"statut\"]\nnb_lille = len(demander(api_colis, \"/retards?ville=Lille\").contenu[\"retards\"])\nprint(statut_p31, nb_lille)"
+  }
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "id": 901,
+ "module": "Outils",
+ "etape": 16,
+ "etape_titre": "pytest : premiers tests",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 1,
+ "titre": "À quoi sert un test ?",
+ "sujet": "assert, def test_, pytest",
+ "intro": "Un test, c'est une petite fonction qui vérifie qu'une autre fonction donne le bon résultat. On l'écrit une fois, et pytest la relance à chaque changement : si quelqu'un casse la fonction dans six mois, le test le dit tout de suite. Une fonction de test commence par test_, et vérifie avec assert : « affirme que ceci est vrai ». pytest trouve tout seul les fonctions test_ et les lance.",
+ "deja": "Écrire ses fonctions (Fondements) : def, return, les paramètres.",
+ "nouveau": "Écrire une fonction de test avec assert, et lire le tableau des résultats de pytest.",
+ "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_trajet_court():\n    assert proba_retard(100) == 0.5\n\n\ndef test_trajet_tres_long():\n    assert proba_retard(500) == 1\n\n\ndef test_trajet_nul():\n    assert proba_retard(0) == 0",
+ "explications": {
+  "5": {
+   "fr": "Premier test : 100 km donne une probabilité de 0,5. Il réussit.",
+   "morceaux": [
+    [
+     "def test_…",
+     "pytest lance toutes les fonctions dont le nom commence par test"
+    ],
+    [
+     "assert",
+     "« affirme que » : si c'est faux, le test échoue"
+    ]
+   ],
+   "sans": "rien ne vérifie la fonction."
+  },
+  "9": {
+   "fr": "Au-delà de 200 km, la probabilité est plafonnée à 1 : le test le vérifie.",
+   "morceaux": [
+    [
+     "== 1",
+     "le résultat attendu, écrit à la main"
+    ]
+   ],
+   "sans": "un oubli du plafond passerait inaperçu."
+  },
+  "13": {
+   "fr": "Un trajet de 0 km : probabilité 0. Trois tests, trois réussites : regarde le tableau.",
+   "morceaux": [],
+   "sans": "le cas 0 ne serait jamais vérifié."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "proba_retard(100) vaut 0.5.",
+   "ligne": "assert proba_retard(100) == 0.5",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Rien, le test réussit",
+     "Oui : un assert vrai ne dit rien. pytest compte un test réussi."
+    ],
+    [
+     "Il affiche True",
+     "Non : assert n'affiche rien."
+    ],
+    [
+     "Il plante",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On renomme la fonction verifier_court() au lieu de test_trajet_court().",
+   "ligne": "pytest",
+   "question": "Que fait pytest ?",
+   "choix": [
+    [
+     "Il la lance quand même",
+     "Non : il ne lance que les fonctions qui commencent par test."
+    ],
+    [
+     "Il l'ignore",
+     "Oui : il faut le préfixe test."
+    ],
+    [
+     "Il plante",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Quelqu'un change la fonction en distance / 100.",
+   "ligne": "Les tests sont relancés",
+   "question": "Lequel échoue ?",
+   "choix": [
+    [
+     "Aucun",
+     "Non."
+    ],
+    [
+     "test_trajet_court : 1 au lieu de 0,5",
+     "Oui. Les deux autres passent encore : 500 km est plafonné, 0 donne 0."
+    ],
+    [
+     "Tous",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests.",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\n___ test_trajet_court():\n    ___ proba_retard(100) == 0.5\n\n\ndef ___trajet_tres_long():\n    assert proba_retard(500) == 1\n\n\ndef test_trajet_nul():\n    assert proba_retard(0) ___ 0",
+  "trous": [
+   {
+    "ok": [
+     "def"
+    ],
+    "indice": "Une fonction de test se définit comme une autre fonction."
+   },
+   {
+    "ok": [
+     "assert"
+    ],
+    "indice": "Le mot qui vérifie."
+   },
+   {
+    "ok": [
+     "test_"
+    ],
+    "indice": "Le début obligatoire du nom."
+   },
+   {
+    "ok": [
+     "=="
+    ],
+    "indice": "Égal à…"
+   }
+  ],
+  "bravo": "C'est juste : trois tests, que pytest relancera à chaque changement."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce test ne vérifie rien : il calcule mais n'affirme rien. Ajoute l'assert.",
+   "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_court():\n    proba_retard(100) == 0.5\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_court():\n    assert proba_retard(100) == 0.5\n",
+    "bravo": "Réparé : sans assert, un test réussit toujours, même si la fonction est fausse.",
+    "requis": [
+     [
+      "assert",
+      "Il manque assert."
+     ]
+    ],
+    "fonction": "proba_retard",
+    "mutants": [
+     {
+      "nom": "divise par 100 au lieu de 200",
+      "code": "def proba_retard(distance):\n    return round(min(distance / 100, 1), 3)\n"
+     }
+    ]
+   }
+  },
+  {
+   "consigne": "pytest ne trouve aucun test : le nom ne va pas.",
+   "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef verifie_long():\n    assert proba_retard(500) == 1\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_long():\n    assert proba_retard(500) == 1\n",
+    "bravo": "Réparé : pytest ne lance que les fonctions qui commencent par test."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris deux tests pour proba_retard : test_200_km (200 km donne 1) et test_50_km (50 km donne 0.25).",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "def test_200_km():",
+   "    assert proba_retard(200) == 1",
+   "Pareil pour 50 et 0.25."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_200_km():\n    assert proba_retard(200) == 1\n\n\ndef test_50_km():\n    assert proba_retard(50) == 0.25\n",
+   "bravo": "C'est juste : deux tests de plus.",
+   "min_tests": 2,
+   "requis": [
+    [
+     "proba_retard\\(200\\)",
+     "Teste 200 km."
+    ],
+    [
+     "proba_retard\\(50\\)",
+     "Teste 50 km."
+    ]
+   ]
+  }
+ }
+}

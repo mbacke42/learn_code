@@ -1,0 +1,351 @@
+{
+ "id": 437,
+ "module": "Outils",
+ "etape": 15,
+ "numero": 3,
+ "titre": "Comment une API reçoit-elle des paramètres ?",
+ "intro": "Un guichet utile reçoit des informations : une distance, un numéro de colis. Il suffit de les mettre en paramètres de la fonction, avec leur type : FastAPI les lit dans l'adresse, les convertit, et refuse tout seul ce qui ne va pas (une erreur 422). Un paramètre écrit dans le chemin ({numero}) identifie une chose ; un paramètre après le ? règle la question. Et quand la chose n'existe pas, on répond 404 avec HTTPException.",
+ "deja": "Écrire un guichet (leçon précédente), les types et les valeurs par défaut (Fondements, étape « Écrire ses fonctions »).",
+ "nouveau": "Les paramètres d'adresse et de chemin, leurs types, les paramètres facultatifs, et les erreurs 404 et 422.",
+ "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/prix\")\ndef prix(km: float, express: bool = False):\n    total = 5 + 0.8 * km\n    return {\"prix\": round(total * 1.5 if express else total, 2)}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=404, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nprint(demander(app, \"/prix?km=100\").contenu)\nprint(demander(app, \"/prix?km=100&express=true\").contenu)\nprint(demander(app, \"/prix?km=abc\").statut)\nprint(demander(app, \"/colis/P99\").contenu)",
+ "explications": {
+  "1": {
+   "fr": "On prend aussi HTTPException, pour répondre par une erreur.",
+   "morceaux": [
+    [
+     "HTTPException",
+     "une erreur que FastAPI transforme en réponse 404, 400…"
+    ]
+   ],
+   "sans": "raise HTTPException plante."
+  },
+  "2": {
+   "fr": "Et demander.",
+   "morceaux": [],
+   "sans": "demander n'existe pas."
+  },
+  "4": {
+   "fr": "L'application.",
+   "morceaux": [],
+   "sans": "les guichets plantent."
+  },
+  "5": {
+   "fr": "Les colis connus, pour l'exemple.",
+   "morceaux": [
+    [
+     "COLIS",
+     "un dictionnaire : numéro → statut"
+    ]
+   ],
+   "sans": "colis() plante."
+  },
+  "7": {
+   "fr": "Le guichet du prix.",
+   "morceaux": [
+    [
+     "\"/prix\"",
+     "pas de {…} dans l'adresse : les paramètres viendront après le ?"
+    ]
+   ],
+   "sans": "/prix répond 404."
+  },
+  "8": {
+   "fr": "Les paramètres de la fonction deviennent les paramètres de l'adresse.",
+   "morceaux": [
+    [
+     "km: float",
+     "obligatoire, et doit être un nombre : sinon 422"
+    ],
+    [
+     "express: bool = False",
+     "facultatif : true, false, 1, 0 sont acceptés"
+    ]
+   ],
+   "sans": "le guichet n'a pas de fonction."
+  },
+  "9": {
+   "fr": "km est déjà un nombre : FastAPI a converti le texte « 100 ».",
+   "morceaux": [
+    [
+     "5 + 0.8 * km",
+     "le tarif"
+    ]
+   ],
+   "sans": "total n'existe pas."
+  },
+  "10": {
+   "fr": "Renvoie le prix, majoré de 50 % en express.",
+   "morceaux": [
+    [
+     "x if condition else y",
+     "un if écrit en une ligne"
+    ]
+   ],
+   "sans": "la réponse est null."
+  },
+  "12": {
+   "fr": "Un paramètre dans le chemin : la partie {numero} de l'adresse.",
+   "morceaux": [
+    [
+     "{numero}",
+     "/colis/P12 donne numero = \"P12\""
+    ]
+   ],
+   "sans": "/colis/P12 répond 404."
+  },
+  "13": {
+   "fr": "Le nom entre accolades et le paramètre doivent être identiques.",
+   "morceaux": [
+    [
+     "numero: str",
+     "un texte"
+    ]
+   ],
+   "sans": "le guichet n'a pas de fonction."
+  },
+  "14": {
+   "fr": "Le colis existe-t-il ? Sinon, la ligne suivante répond 404 avec un message clair, et la fonction s'arrête là. S'il existe, la dernière ligne le renvoie.",
+   "morceaux": [
+    [
+     "not in",
+     "absent du dictionnaire"
+    ],
+    [
+     "raise HTTPException",
+     "comme raise dans les Fondements, mais FastAPI en fait une réponse 404"
+    ],
+    [
+     "detail",
+     "le message que verra celui qui demande"
+    ]
+   ],
+   "sans": "on lirait un colis qui n'existe pas : plantage, réponse 500."
+  },
+  "18": {
+   "fr": "100 km : 5 + 80 = 85 €.",
+   "morceaux": [
+    [
+     "?km=100",
+     "le texte « 100 », converti en 100.0"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "19": {
+   "fr": "En express : 85 × 1.5.",
+   "morceaux": [
+    [
+     "&express=true",
+     "deux paramètres, séparés par &"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "20": {
+   "fr": "« abc » n'est pas un nombre : le guichet refuse, ta fonction n'est même pas appelée.",
+   "morceaux": [
+    [
+     "422",
+     "la question est mal formée"
+    ]
+   ],
+   "sans": "tu ne vois pas le refus."
+  },
+  "21": {
+   "fr": "Un colis inconnu : la fonction répond 404 avec son message.",
+   "morceaux": [
+    [
+     "detail",
+     "« colis inconnu »"
+    ]
+   ],
+   "sans": "tu ne vois pas le message."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "def prix(km: float, express: bool = False)",
+   "ligne": "demander(app, \"/prix\")",
+   "question": "Que répond l'API ?",
+   "choix": [
+    [
+     "Le prix pour 0 km",
+     "Non : km n'a pas de valeur par défaut."
+    ],
+    [
+     "422",
+     "Oui : km est obligatoire et il manque. FastAPI le dit dans detail."
+    ],
+    [
+     "404",
+     "Non : le guichet /prix existe."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "def colis(numero: str) sous @app.get(\"/colis/{numero}\")",
+   "ligne": "demander(app, \"/colis/P7\")",
+   "question": "Que vaut numero dans la fonction ?",
+   "choix": [
+    [
+     "\"P7\"",
+     "Oui : la partie du chemin à la place de {numero}."
+    ],
+    [
+     "\"/colis/P7\"",
+     "Non : seulement la partie entre accolades."
+    ],
+    [
+     "Rien, il faut ?numero=P7",
+     "Non : il est dans le chemin."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Sans le if et le raise, on demande /colis/P99.",
+   "ligne": "COLIS[\"P99\"]",
+   "question": "Que répond l'API ?",
+   "choix": [
+    [
+     "404",
+     "Non : personne ne lève l'erreur 404."
+    ],
+    [
+     "500",
+     "Oui : KeyError, la fonction plante. Une erreur 500 dit « c'est la faute du serveur » : c'est pour ça qu'on répond 404 nous-mêmes."
+    ],
+    [
+     "null",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les types, le chemin et l'erreur.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/prix\")\ndef prix(km: ___, express: bool = False):\n    total = 5 + 0.8 * km\n    return {\"prix\": round(total * 1.5 if express else total, 2)}\n\n@app.get(\"/colis/___\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=___, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nprint(demander(app, \"/prix?km=100\").contenu)\nprint(demander(app, \"/prix?km=100&express=true\").contenu)\nprint(demander(app, \"/prix?km=abc\").statut)\nprint(demander(app, \"/colis/P99\").contenu)",
+  "trous": [
+   {
+    "ok": [
+     "float"
+    ],
+    "indice": "Premier trou : le type d'une distance qui peut avoir des décimales."
+   },
+   {
+    "ok": [
+     "{numero}"
+    ],
+    "indice": "Deuxième trou : la partie du chemin qui devient le paramètre numero."
+   },
+   {
+    "ok": [
+     "404"
+    ],
+    "indice": "Troisième trou : le code de « pas trouvé »."
+   }
+  ],
+  "bravo": "C'est juste : FastAPI contrôle tout ce qui entre, et tu réponds clairement quand ça manque."
+ },
+ "reparer": [
+  {
+   "consigne": "/prix?km=100 plante (erreur 500) : la fonction reçoit km comme du texte. Corrige son type.",
+   "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/prix\")\ndef prix(km: str, express: bool = False):\n    total = 5 + 0.8 * km\n    return {\"prix\": round(total * 1.5 if express else total, 2)}\n\nprint(demander(app, \"/prix?km=100\").contenu)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : avec km: float, FastAPI convertit le texte en nombre, et refuse ce qui n'en est pas un.",
+    "appels": [
+     {
+      "appel": "demander(app, '/prix?km=100').contenu",
+      "attendu": {
+       "prix": 85.0
+      }
+     },
+     {
+      "appel": "demander(app, '/prix?km=abc').statut",
+      "aide": "Avec le bon type, « abc » doit être refusé par le guichet (422).",
+      "attendu": 422
+     }
+    ],
+    "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/prix\")\ndef prix(km: float, express: bool = False):\n    total = 5 + 0.8 * km\n    return {\"prix\": round(total * 1.5 if express else total, 2)}\n\nprint(demander(app, \"/prix?km=100\").contenu)"
+   }
+  },
+  {
+   "consigne": "/colis/P99 répond 500 : la fonction plante sur un colis inconnu. Fais-la répondre 404 avec le message « colis inconnu ».",
+   "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nprint(demander(app, \"/colis/P99\").statut)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : un 404 avec un message dit à l'autre programme ce qui ne va pas. Un 500 laisse croire que le serveur est cassé.",
+    "appels": [
+     {
+      "appel": "demander(app, '/colis/P99').statut",
+      "aide": "Vérifie que le colis existe, sinon raise HTTPException(status_code=404, detail=\"colis inconnu\").",
+      "attendu": 404
+     },
+     {
+      "appel": "demander(app, '/colis/P99').contenu",
+      "attendu": {
+       "detail": "colis inconnu"
+      }
+     },
+     {
+      "appel": "demander(app, '/colis/P12').contenu",
+      "attendu": {
+       "numero": "P12",
+       "statut": "en route"
+      }
+     }
+    ],
+    "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=404, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nprint(demander(app, \"/colis/P99\").statut)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "RETARDS est déjà écrit. Ajoute un guichet /retard_moyen/{ville} qui renvoie {\"ville\": …, \"moyenne\": …}, ou une erreur 404 « ville inconnue » si la ville n'est pas dans RETARDS. Affiche la réponse pour Reims.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nRETARDS = {\"Reims\": [12, 30, 3], \"Lille\": [0, 8]}\n",
+  "indices": [
+   "Le décorateur : @app.get(\"/retard_moyen/{ville}\"), et la fonction def retard_moyen(ville: str):",
+   "Si ville not in RETARDS : raise HTTPException(status_code=404, detail=\"ville inconnue\")."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : un paramètre de chemin, une réponse, et une erreur claire.",
+   "appels": [
+    {
+     "appel": "demander(app, '/retard_moyen/Reims').contenu",
+     "attendu": {
+      "ville": "Reims",
+      "moyenne": 15.0
+     }
+    },
+    {
+     "appel": "demander(app, '/retard_moyen/Lille').contenu",
+     "attendu": {
+      "ville": "Lille",
+      "moyenne": 4.0
+     }
+    },
+    {
+     "appel": "demander(app, '/retard_moyen/Paris').statut",
+     "aide": "Une ville inconnue doit répondre 404.",
+     "attendu": 404
+    }
+   ],
+   "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nRETARDS = {\"Reims\": [12, 30, 3], \"Lille\": [0, 8]}\n\n@app.get(\"/retard_moyen/{ville}\")\ndef retard_moyen(ville: str):\n    if ville not in RETARDS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    r = RETARDS[ville]\n    return {\"ville\": ville, \"moyenne\": sum(r) / len(r)}\n\nprint(demander(app, \"/retard_moyen/Reims\").contenu)"
+  }
+ }
+}

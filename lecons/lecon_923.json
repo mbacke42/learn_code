@@ -1,0 +1,212 @@
+{
+ "id": 923,
+ "module": "Outils",
+ "etape": 18,
+ "etape_titre": "pytest : tester sans se répéter",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 3,
+ "titre": "Comment tester une fonction qui écrit un fichier ?",
+ "sujet": "tmp_path",
+ "intro": "Un pipeline écrit des fichiers. Pour le tester, on ne veut pas salir le vrai dossier du projet. tmp_path est une fixture fournie par pytest : un dossier temporaire tout neuf, différent pour chaque test, effacé plus tard. On y écrit, on relit, on vérifie. tmp_path / \"retards.csv\" construit le chemin d'un fichier dans ce dossier.",
+ "deja": "Lire et écrire un CSV avec pandas (Fondements), et la leçon sur les fixtures.",
+ "nouveau": "La fixture tmp_path pour écrire des fichiers de test, et relire pour vérifier.",
+ "code": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_fichier_cree(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    assert chemin.exists()\n\n\ndef test_contenu(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    relu = pd.read_csv(chemin)\n    assert list(relu[\"retard\"]) == [30, 15]",
+ "explications": {
+  "17": {
+   "fr": "Le test reçoit un dossier temporaire, y fait écrire le CSV, et vérifie que le fichier existe.",
+   "morceaux": [
+    [
+     "tmp_path",
+     "un dossier vide, rien que pour ce test"
+    ],
+    [
+     "tmp_path / \"retards.csv\"",
+     "le chemin d'un fichier dans ce dossier"
+    ],
+    [
+     ".exists()",
+     "le fichier est-il là ?"
+    ]
+   ],
+   "sans": "le test écrirait dans le vrai dossier du projet."
+  },
+  "23": {
+   "fr": "On relit le fichier écrit et on vérifie son contenu : seuls les retards de plus de 10 minutes, 30 et 15.",
+   "morceaux": [
+    [
+     "pd.read_csv",
+     "relire ce qui a été écrit"
+    ]
+   ],
+   "sans": "un fichier vide ou faux passerait le premier test."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Deux tests utilisent tmp_path.",
+   "ligne": "Chacun écrit retards.csv.",
+   "question": "Se gênent-ils ?",
+   "choix": [
+    [
+     "Oui, le second écrase le premier",
+     "Non."
+    ],
+    [
+     "Non : chaque test a son propre dossier",
+     "Oui."
+    ],
+    [
+     "pytest refuse",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "test_fichier_cree vérifie seulement que le fichier existe.",
+   "ligne": "La fonction écrit toutes les lignes, sans filtre.",
+   "question": "Le test réussit-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Oui, hélas : il faut aussi relire le contenu, comme test_contenu."
+    ],
+    [
+     "Non",
+     "Non."
+    ],
+    [
+     "Il plante",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "tmp_path / \"retards.csv\"",
+   "ligne": "Qu'est-ce que c'est ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Une division",
+     "Non : avec un chemin, / colle les morceaux."
+    ],
+    [
+     "Le chemin d'un fichier dans le dossier temporaire",
+     "Oui."
+    ],
+    [
+     "Le fichier lui-même, déjà créé",
+     "Non : seulement son chemin."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests du fichier.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_fichier_cree(livraisons, tmp_path):\n    chemin = ___ / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    assert chemin.___()\n\n\ndef test_contenu(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    relu = pd.___(chemin)\n    assert list(relu[\"retard\"]) == [___]",
+  "trous": [
+   {
+    "ok": [
+     "tmp_path"
+    ],
+    "indice": "La fixture du dossier temporaire."
+   },
+   {
+    "ok": [
+     "exists"
+    ],
+    "indice": "La méthode qui dit si le fichier est là."
+   },
+   {
+    "ok": [
+     "read_csv"
+    ],
+    "indice": "Relire le CSV."
+   },
+   {
+    "ok": [
+     "30, 15"
+    ],
+    "indice": "Les retards de plus de 10 minutes."
+   }
+  ],
+  "bravo": "C'est juste : on écrit dans un dossier jetable, puis on relit."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce test écrit dans le dossier du projet. Fais-le écrire dans tmp_path.",
+   "code": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_contenu(livraisons):\n    sauver_retards(livraisons, \"retards.csv\")\n    assert list(pd.read_csv(\"retards.csv\")[\"retard\"]) == [30, 15]\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_contenu(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    assert list(pd.read_csv(chemin)[\"retard\"]) == [30, 15]\n",
+    "bravo": "Réparé : le projet reste propre.",
+    "requis": [
+     [
+      "tmp_path",
+      "Utilise tmp_path."
+     ]
+    ],
+    "interdits": [
+     [
+      "sauver_retards\\(livraisons,\\s*\\\"",
+      "Le test écrit encore dans le dossier du projet."
+     ]
+    ]
+   }
+  },
+  {
+   "consigne": "Ce test ne vérifie que l'existence du fichier : la version qui garde toutes les lignes passerait. Relis le fichier et vérifie les retards.",
+   "code": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_fichier(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    assert chemin.exists()\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_fichier(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    assert list(pd.read_csv(chemin)[\"retard\"]) == [30, 15]\n",
+    "bravo": "Réparé : le contenu est vérifié.",
+    "fonction": "sauver_retards",
+    "mutants": [
+     {
+      "nom": "garde toutes les lignes",
+      "code": "def sauver_retards(df, chemin):\n    df.to_csv(chemin, index=False)\n"
+     }
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris les tests de sauver_retards (avec livraisons et tmp_path) qui attrapent ses trois versions cassées : elle garde toutes les lignes, elle filtre à 30 au lieu de 10, elle écrit l'index en plus (une colonne de trop).",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "Relis le fichier et compare les retards : [30, 15].",
+   "Vérifie aussi les colonnes : list(relu.columns) == [\"ville\", \"retard\"]."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin, index=False)\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_contenu(livraisons, tmp_path):\n    chemin = tmp_path / \"retards.csv\"\n    sauver_retards(livraisons, chemin)\n    relu = pd.read_csv(chemin)\n    assert list(relu[\"retard\"]) == [30, 15]\n    assert list(relu.columns) == [\"ville\", \"retard\"]\n",
+   "bravo": "C'est juste : les lignes et les colonnes du fichier sont vérifiées.",
+   "fonction": "sauver_retards",
+   "mutants": [
+    {
+     "nom": "garde toutes les lignes",
+     "code": "def sauver_retards(df, chemin):\n    df.to_csv(chemin, index=False)\n"
+    },
+    {
+     "nom": ">= 30 au lieu de > 10",
+     "code": "def sauver_retards(df, chemin):\n    df[df[\"retard\"] >= 30].to_csv(chemin, index=False)\n"
+    },
+    {
+     "nom": "écrit l'index en plus",
+     "code": "def sauver_retards(df, chemin):\n    df[df[\"retard\"] > 10].to_csv(chemin)\n"
+    }
+   ],
+   "requis": [
+    [
+     "tmp_path",
+     "Utilise tmp_path."
+    ]
+   ]
+  }
+ }
+}

@@ -1,370 +1,370 @@
 {
-  "id": 111,
-  "module": "Fondements Python pour la data",
-  "etape": 3,
-  "numero": 1,
-  "titre": "Comment calculer sur toute une liste d'un coup ?",
-  "intro": "Avec une liste, il faut une boucle pour ajouter 5 à chaque retard. Avec un tableau NumPy, une seule ligne suffit. Pandas et tous les modèles fonctionnent comme ça.",
-  "deja": "Les listes, les boucles et les conditions.",
-  "nouveau": "Créer un tableau NumPy, calculer sur toutes les cases, et garder celles qui répondent à une question.",
-  "code": "import numpy as np\n\nretards = np.array([12, 0, 25, 7])\nplus_cinq = retards + 5\ngraves = retards > 10\ngardes = retards[graves]\nprint(retards.mean(), gardes)",
-  "explications": {
-    "1": {
-      "fr": "Charge NumPy, la bibliothèque des calculs sur des tableaux.",
-      "morceaux": [
-        [
-          "import numpy",
-          "va chercher la bibliothèque"
-        ],
-        [
-          "as np",
-          "lui donne un surnom court ; tout le monde écrit np"
-        ]
-      ],
-      "sans": "np n'existe pas, et la ligne 3 plante."
-    },
-    "3": {
-      "fr": "Transforme une liste en tableau NumPy.",
-      "morceaux": [
-        [
-          "[12, 0, 25, 7]",
-          "une liste ordinaire"
-        ],
-        [
-          "np.array( )",
-          "la transforme en tableau, sur lequel on peut calculer"
-        ]
-      ],
-      "sans": "retards n'existe pas, et la ligne suivante plante."
-    },
-    "4": {
-      "fr": "Ajoute 5 à toutes les cases.",
-      "morceaux": [
-        [
-          "retards + 5",
-          "chaque case, plus 5 : aucune boucle à écrire"
-        ],
-        [
-          "à savoir",
-          "avec une liste, cette ligne plante"
-        ]
-      ],
-      "sans": "plus_cinq n'existe pas, mais le reste marche."
-    },
-    "5": {
-      "fr": "Pose la même question à toutes les cases.",
-      "morceaux": [
-        [
-          "retards > 10",
-          "une réponse par case"
-        ],
-        [
-          "True, False",
-          "« vrai » et « faux », comme Python les écrit"
-        ]
-      ],
-      "sans": "graves n'existe pas, et la ligne suivante plante."
-    },
-    "6": {
-      "fr": "Garde seulement les cases où la réponse est True.",
-      "morceaux": [
-        [
-          "retards[ ]",
-          "les crochets choisissent des cases"
-        ],
-        [
-          "graves",
-          "les réponses de la ligne précédente servent de filtre"
-        ]
-      ],
-      "sans": "gardes n'existe pas, et print plante."
-    },
-    "7": {
-      "fr": "Affiche la moyenne et les retards gardés.",
-      "morceaux": [
-        [
-          "retards.mean()",
-          "la moyenne de toutes les cases"
-        ],
-        [
-          "le point",
-          "« demande au tableau de faire… »"
-        ]
-      ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
-    }
-  },
-  "deviner": [
-    {
-      "avant": "a est une liste ordinaire : a = [1, 2].",
-      "ligne": "a * 2",
-      "question": "Que donne ce calcul ?",
-      "choix": [
-        [
-          "[2, 4]",
-          "Non : ce serait vrai avec un tableau NumPy."
-        ],
-        [
-          "[1, 2, 1, 2]",
-          "Oui : une liste multipliée par 2 est répétée deux fois. C'est un piège très courant."
-        ],
-        [
-          "Une erreur",
-          "Non : Python accepte, mais ce n'est pas le calcul attendu."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "a est un tableau : a = np.array([1, 2]).",
-      "ligne": "a * 2",
-      "question": "Que donne ce calcul ?",
-      "choix": [
-        [
-          "[2 4]",
-          "Oui : chaque case est multipliée par 2."
-        ],
-        [
-          "[1 2 1 2]",
-          "Non : ça, c'est le comportement d'une liste."
-        ],
-        [
-          "6",
-          "Non : rien n'est additionné."
-        ]
-      ],
-      "bon": 0
-    },
-    {
-      "avant": "a = np.array([5, 20, 8]).",
-      "ligne": "a > 10",
-      "question": "Que donne cette ligne ?",
-      "choix": [
-        [
-          "True",
-          "Non : il y a une réponse par case, pas une seule."
-        ],
-        [
-          "[False  True False]",
-          "Oui : la question est posée à chaque case."
-        ],
-        [
-          "[20]",
-          "Non : pour garder les valeurs, il faut les crochets : a[a > 10]."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "a = np.array([10, 20]) et b = np.array([1, 2]).",
-      "ligne": "a + b",
-      "question": "Que donne ce calcul ?",
-      "choix": [
-        [
-          "[10 20 1 2]",
-          "Non : ça, c'est l'addition de deux listes."
-        ],
-        [
-          "33",
-          "Non : les cases ne sont pas toutes additionnées ensemble."
-        ],
-        [
-          "[11 22]",
-          "Oui : la première case avec la première, la deuxième avec la deuxième."
-        ]
-      ],
-      "bon": 2
-    }
-  ],
-  "completer": {
-    "consigne": "On convertit des minutes en heures, puis on garde les trajets de plus d'une heure.",
-    "code": "import numpy as ___\n\nminutes = np.___([30, 90, 150])\nheures = minutes / ___\nlongs = heures[heures ___ 1]\nprint(longs)",
-    "trous": [
-      {
-        "ok": [
-          "np"
-        ],
-        "indice": "Premier trou : le surnom habituel de NumPy, en deux lettres."
-      },
-      {
-        "ok": [
-          "array"
-        ],
-        "indice": "Deuxième trou : le mot anglais pour « tableau »."
-      },
-      {
-        "ok": [
-          "60"
-        ],
-        "indice": "Troisième trou : combien de minutes dans une heure ?"
-      },
-      {
-        "ok": [
-          ">"
-        ],
-        "indice": "Quatrième trou : le signe « plus grand que »."
-      }
+ "id": 111,
+ "module": "Fondements Python pour la data",
+ "etape": 4,
+ "numero": 1,
+ "titre": "Comment calculer sur toute une liste d'un coup ?",
+ "intro": "Avec une liste, il faut une boucle pour ajouter 5 à chaque retard. Avec un tableau NumPy, une seule ligne suffit. Pandas et tous les modèles fonctionnent comme ça.",
+ "deja": "Les listes, les boucles et les conditions.",
+ "nouveau": "Créer un tableau NumPy, calculer sur toutes les cases, et garder celles qui répondent à une question.",
+ "code": "import numpy as np\n\nretards = np.array([12, 0, 25, 7])\nplus_cinq = retards + 5\ngraves = retards > 10\ngardes = retards[graves]\nprint(retards.mean(), gardes)",
+ "explications": {
+  "1": {
+   "fr": "Charge NumPy, la bibliothèque des calculs sur des tableaux.",
+   "morceaux": [
+    [
+     "import numpy",
+     "va chercher la bibliothèque"
     ],
-    "bravo": "C'est juste : il reste 1.5 et 2.5 heures."
+    [
+     "as np",
+     "lui donne un surnom court ; tout le monde écrit np"
+    ]
+   ],
+   "sans": "np n'existe pas, et la ligne 3 plante."
   },
-  "reparer": [
-    {
-      "consigne": "Ce code plante à la ligne 4. Lance-le, lis l'erreur, puis répare-le.",
-      "code": "import numpy as np\n\nretards = [12, 0, 25, 7]\nplus_cinq = retards + 5\nprint(plus_cinq)",
-      "exercice": {
-        "entrees": {
-          "retards": [
-            12,
-            0,
-            25,
-            7
-          ]
-        },
-        "attendus": {
-          "plus_cinq": [
-            17,
-            5,
-            30,
-            12
-          ]
-        },
-        "autres": [
-          {
-            "entrees": {
-              "retards": [
-                1,
-                2
-              ]
-            },
-            "attendus": {
-              "plus_cinq": [
-                6,
-                7
-              ]
-            }
-          }
-        ],
-        "affiche": [
-          "plus_cinq"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : une liste ne sait pas faire ce calcul, un tableau oui.",
-        "numpy": [
-          "retards"
-        ]
-      }
-    },
-    {
-      "consigne": "Celui-ci ne plante pas. On voulait doubler chaque poids, mais il y a six poids au lieu de trois.",
-      "code": "import numpy as np\n\npoids = [40, 100, 70]\ndouble = poids * 2\nprint(double)",
-      "exercice": {
-        "entrees": {
-          "poids": [
-            40,
-            100,
-            70
-          ]
-        },
-        "attendus": {
-          "double": [
-            80,
-            200,
-            140
-          ]
-        },
-        "autres": [
-          {
-            "entrees": {
-              "poids": [
-                5,
-                6
-              ]
-            },
-            "attendus": {
-              "double": [
-                10,
-                12
-              ]
-            }
-          }
-        ],
-        "affiche": [
-          "double"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : avec un tableau, * 2 double chaque case au lieu de répéter la liste.",
-        "numpy": [
-          "poids"
-        ]
-      }
-    }
-  ],
-  "ecrire": {
-    "consigne": "Crée deux tableaux NumPy : distances avec 150, 45, 230 et 95, et durees avec 2, 1, 4 et 1. Calcule vitesses, puis garde dans rapides les vitesses de plus de 60. Affiche rapides.",
-    "indices": [
-      "Commence par : import numpy as np",
-      "distances / durees fait tous les calculs d'un coup.",
-      "rapides = vitesses[vitesses > 60]"
+  "3": {
+   "fr": "Transforme une liste en tableau NumPy.",
+   "morceaux": [
+    [
+     "[12, 0, 25, 7]",
+     "une liste ordinaire"
     ],
-    "exercice": {
+    [
+     "np.array( )",
+     "la transforme en tableau, sur lequel on peut calculer"
+    ]
+   ],
+   "sans": "retards n'existe pas, et la ligne suivante plante."
+  },
+  "4": {
+   "fr": "Ajoute 5 à toutes les cases.",
+   "morceaux": [
+    [
+     "retards + 5",
+     "chaque case, plus 5 : aucune boucle à écrire"
+    ],
+    [
+     "à savoir",
+     "avec une liste, cette ligne plante"
+    ]
+   ],
+   "sans": "plus_cinq n'existe pas, mais le reste marche."
+  },
+  "5": {
+   "fr": "Pose la même question à toutes les cases.",
+   "morceaux": [
+    [
+     "retards > 10",
+     "une réponse par case"
+    ],
+    [
+     "True, False",
+     "« vrai » et « faux », comme Python les écrit"
+    ]
+   ],
+   "sans": "graves n'existe pas, et la ligne suivante plante."
+  },
+  "6": {
+   "fr": "Garde seulement les cases où la réponse est True.",
+   "morceaux": [
+    [
+     "retards[ ]",
+     "les crochets choisissent des cases"
+    ],
+    [
+     "graves",
+     "les réponses de la ligne précédente servent de filtre"
+    ]
+   ],
+   "sans": "gardes n'existe pas, et print plante."
+  },
+  "7": {
+   "fr": "Affiche la moyenne et les retards gardés.",
+   "morceaux": [
+    [
+     "retards.mean()",
+     "la moyenne de toutes les cases"
+    ],
+    [
+     "le point",
+     "« demande au tableau de faire… »"
+    ]
+   ],
+   "sans": "les calculs sont faits, mais tu ne vois rien."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "a est une liste ordinaire : a = [1, 2].",
+   "ligne": "a * 2",
+   "question": "Que donne ce calcul ?",
+   "choix": [
+    [
+     "[2, 4]",
+     "Non : ce serait vrai avec un tableau NumPy."
+    ],
+    [
+     "[1, 2, 1, 2]",
+     "Oui : une liste multipliée par 2 est répétée deux fois. C'est un piège très courant."
+    ],
+    [
+     "Une erreur",
+     "Non : Python accepte, mais ce n'est pas le calcul attendu."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "a est un tableau : a = np.array([1, 2]).",
+   "ligne": "a * 2",
+   "question": "Que donne ce calcul ?",
+   "choix": [
+    [
+     "[2 4]",
+     "Oui : chaque case est multipliée par 2."
+    ],
+    [
+     "[1 2 1 2]",
+     "Non : ça, c'est le comportement d'une liste."
+    ],
+    [
+     "6",
+     "Non : rien n'est additionné."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "a = np.array([5, 20, 8]).",
+   "ligne": "a > 10",
+   "question": "Que donne cette ligne ?",
+   "choix": [
+    [
+     "True",
+     "Non : il y a une réponse par case, pas une seule."
+    ],
+    [
+     "[False  True False]",
+     "Oui : la question est posée à chaque case."
+    ],
+    [
+     "[20]",
+     "Non : pour garder les valeurs, il faut les crochets : a[a > 10]."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "a = np.array([10, 20]) et b = np.array([1, 2]).",
+   "ligne": "a + b",
+   "question": "Que donne ce calcul ?",
+   "choix": [
+    [
+     "[10 20 1 2]",
+     "Non : ça, c'est l'addition de deux listes."
+    ],
+    [
+     "33",
+     "Non : les cases ne sont pas toutes additionnées ensemble."
+    ],
+    [
+     "[11 22]",
+     "Oui : la première case avec la première, la deuxième avec la deuxième."
+    ]
+   ],
+   "bon": 2
+  }
+ ],
+ "completer": {
+  "consigne": "On convertit des minutes en heures, puis on garde les trajets de plus d'une heure.",
+  "code": "import numpy as ___\n\nminutes = np.___([30, 90, 150])\nheures = minutes / ___\nlongs = heures[heures ___ 1]\nprint(longs)",
+  "trous": [
+   {
+    "ok": [
+     "np"
+    ],
+    "indice": "Premier trou : le surnom habituel de NumPy, en deux lettres."
+   },
+   {
+    "ok": [
+     "array"
+    ],
+    "indice": "Deuxième trou : le mot anglais pour « tableau »."
+   },
+   {
+    "ok": [
+     "60"
+    ],
+    "indice": "Troisième trou : combien de minutes dans une heure ?"
+   },
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "Quatrième trou : le signe « plus grand que »."
+   }
+  ],
+  "bravo": "C'est juste : il reste 1.5 et 2.5 heures."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code plante à la ligne 4. Lance-le, lis l'erreur, puis répare-le.",
+   "code": "import numpy as np\n\nretards = [12, 0, 25, 7]\nplus_cinq = retards + 5\nprint(plus_cinq)",
+   "exercice": {
+    "entrees": {
+     "retards": [
+      12,
+      0,
+      25,
+      7
+     ]
+    },
+    "attendus": {
+     "plus_cinq": [
+      17,
+      5,
+      30,
+      12
+     ]
+    },
+    "autres": [
+     {
       "entrees": {
-        "distances": [
-          150,
-          45,
-          230,
-          95
-        ],
-        "durees": [
-          2,
-          1,
-          4,
-          1
-        ]
+       "retards": [
+        1,
+        2
+       ]
       },
       "attendus": {
-        "vitesses": [
-          75.0,
-          45.0,
-          57.5,
-          95.0
-        ],
-        "rapides": [
-          75.0,
-          95.0
-        ]
+       "plus_cinq": [
+        6,
+        7
+       ]
+      }
+     }
+    ],
+    "affiche": [
+     "plus_cinq"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : une liste ne sait pas faire ce calcul, un tableau oui.",
+    "numpy": [
+     "retards"
+    ]
+   }
+  },
+  {
+   "consigne": "Celui-ci ne plante pas. On voulait doubler chaque poids, mais il y a six poids au lieu de trois.",
+   "code": "import numpy as np\n\npoids = [40, 100, 70]\ndouble = poids * 2\nprint(double)",
+   "exercice": {
+    "entrees": {
+     "poids": [
+      40,
+      100,
+      70
+     ]
+    },
+    "attendus": {
+     "double": [
+      80,
+      200,
+      140
+     ]
+    },
+    "autres": [
+     {
+      "entrees": {
+       "poids": [
+        5,
+        6
+       ]
       },
-      "autres": [
-        {
-          "entrees": {
-            "distances": [
-              100,
-              60
-            ],
-            "durees": [
-              1,
-              2
-            ]
-          },
-          "attendus": {
-            "vitesses": [
-              100.0,
-              30.0
-            ],
-            "rapides": [
-              100.0
-            ]
-          }
-        }
-      ],
-      "affiche": [
-        "rapides"
-      ],
-      "erreurs": [],
-      "bravo": "C'est juste, et sans aucune boucle. J'ai aussi essayé avec d'autres trajets.",
-      "numpy": [
-        "distances",
-        "durees"
-      ]
-    }
+      "attendus": {
+       "double": [
+        10,
+        12
+       ]
+      }
+     }
+    ],
+    "affiche": [
+     "double"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : avec un tableau, * 2 double chaque case au lieu de répéter la liste.",
+    "numpy": [
+     "poids"
+    ]
+   }
   }
+ ],
+ "ecrire": {
+  "consigne": "Crée deux tableaux NumPy : distances avec 150, 45, 230 et 95, et durees avec 2, 1, 4 et 1. Calcule vitesses, puis garde dans rapides les vitesses de plus de 60. Affiche rapides.",
+  "indices": [
+   "Commence par : import numpy as np",
+   "distances / durees fait tous les calculs d'un coup.",
+   "rapides = vitesses[vitesses > 60]"
+  ],
+  "exercice": {
+   "entrees": {
+    "distances": [
+     150,
+     45,
+     230,
+     95
+    ],
+    "durees": [
+     2,
+     1,
+     4,
+     1
+    ]
+   },
+   "attendus": {
+    "vitesses": [
+     75.0,
+     45.0,
+     57.5,
+     95.0
+    ],
+    "rapides": [
+     75.0,
+     95.0
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {
+      "distances": [
+       100,
+       60
+      ],
+      "durees": [
+       1,
+       2
+      ]
+     },
+     "attendus": {
+      "vitesses": [
+       100.0,
+       30.0
+      ],
+      "rapides": [
+       100.0
+      ]
+     }
+    }
+   ],
+   "affiche": [
+    "rapides"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste, et sans aucune boucle. J'ai aussi essayé avec d'autres trajets.",
+   "numpy": [
+    "distances",
+    "durees"
+   ]
+  }
+ }
 }

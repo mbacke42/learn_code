@@ -1,442 +1,442 @@
 {
-  "id": 117,
-  "module": "Fondements Python pour la data",
-  "etape": 4,
-  "numero": 2,
-  "titre": "Que faire des cases vides ?",
-  "intro": "Un chauffeur a oublié de noter son retard. Dans le tableau, la case est vide : Pandas l'appelle NaN. Tu peux enlever la ligne ou remplir la case, et les deux ont un prix.",
-  "deja": "Ouvrir un fichier, filtrer, et remplacer une colonne.",
-  "nouveau": "Compter les cases vides, enlever des lignes, remplir des cases, et choisir entre les deux.",
-  "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nvides = releves.isna().sum()\ncomplet = releves.dropna()\nreleves[\"retard\"] = releves[\"retard\"].fillna(releves[\"retard\"].mean())\nprint(vides[\"retard\"], len(complet))",
-  "explications": {
-    "1": {
-      "fr": "Charge Pandas.",
-      "morceaux": [
-        [
-          "as pd",
-          "son surnom habituel"
-        ]
-      ],
-      "sans": "pd n'existe pas, et la ligne 3 plante."
-    },
-    "3": {
-      "fr": "Lit le fichier et le range dans un tableau.",
-      "morceaux": [
-        [
-          "NaN",
-          "« Not a Number » : la case est vide"
-        ],
-        [
-          "à savoir",
-          "vide ne veut pas dire 0 : on ne sait pas, c'est tout"
-        ]
-      ],
-      "sans": "releves n'existe pas, et la ligne suivante plante."
-    },
-    "4": {
-      "fr": "Compte les cases vides de chaque colonne.",
-      "morceaux": [
-        [
-          "isna()",
-          "répond True pour chaque case vide"
-        ],
-        [
-          "sum()",
-          "compte les True"
-        ]
-      ],
-      "sans": "vides n'existe pas, et print plante."
-    },
-    "5": {
-      "fr": "Garde seulement les lignes sans aucun trou.",
-      "morceaux": [
-        [
-          "dropna()",
-          "enlève toute ligne qui a au moins une case vide"
-        ],
-        [
-          "le prix",
-          "on perd 3 lignes sur 6, et leurs autres informations avec"
-        ]
-      ],
-      "sans": "complet n'existe pas, et print plante."
-    },
-    "6": {
-      "fr": "Remplit les retards vides avec le retard moyen.",
-      "morceaux": [
-        [
-          "fillna( )",
-          "remplit les trous avec ce que tu donnes"
-        ],
-        [
-          "mean()",
-          "la moyenne ignore les cases vides : 20 ici"
-        ],
-        [
-          "le prix",
-          "ces deux valeurs sont inventées : il faut le dire quand tu présentes tes résultats"
-        ]
-      ],
-      "sans": "les retards vides restent vides, mais le code marche."
-    },
-    "7": {
-      "fr": "Affiche le nombre de trous et le nombre de lignes complètes.",
-      "morceaux": [
-        [
-          "2 et 3",
-          "2 retards manquants, 3 lignes complètes"
-        ]
-      ],
-      "sans": "tout est calculé, mais tu ne vois rien."
-    }
+ "id": 117,
+ "module": "Fondements Python pour la data",
+ "etape": 5,
+ "numero": 2,
+ "titre": "Que faire des cases vides ?",
+ "intro": "Un chauffeur a oublié de noter son retard. Dans le tableau, la case est vide : Pandas l'appelle NaN. Tu peux enlever la ligne ou remplir la case, et les deux ont un prix.",
+ "deja": "Ouvrir un fichier, filtrer, et remplacer une colonne.",
+ "nouveau": "Compter les cases vides, enlever des lignes, remplir des cases, et choisir entre les deux.",
+ "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nvides = releves.isna().sum()\ncomplet = releves.dropna()\nreleves[\"retard\"] = releves[\"retard\"].fillna(releves[\"retard\"].mean())\nprint(vides[\"retard\"], len(complet))",
+ "explications": {
+  "1": {
+   "fr": "Charge Pandas.",
+   "morceaux": [
+    [
+     "as pd",
+     "son surnom habituel"
+    ]
+   ],
+   "sans": "pd n'existe pas, et la ligne 3 plante."
   },
-  "deviner": [
-    {
-      "avant": "Les retards sont 10, NaN et 20.",
-      "ligne": "retards.mean()",
-      "question": "Que vaut la moyenne ?",
-      "choix": [
-        [
-          "10",
-          "Non : ce serait 30 divisé par 3, comme si le trou valait 0."
-        ],
-        [
-          "15",
-          "Oui : Pandas ignore la case vide. C'est 30 divisé par 2."
-        ],
-        [
-          "NaN",
-          "Non : Pandas saute les trous, sauf si on lui demande le contraire."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "Le retard n'a pas été noté. On remplit avec 0.",
-      "ligne": "fillna(0)",
-      "question": "Qu'est-ce que ça change ?",
-      "choix": [
-        [
-          "Rien, 0 veut dire vide",
-          "Non : 0 veut dire « à l'heure », et c'est une vraie information."
-        ],
-        [
-          "On déclare ces livraisons à l'heure",
-          "Oui : le retard moyen baisse, à tort. Mets 0 seulement si vide veut vraiment dire zéro."
-        ],
-        [
-          "La colonne devient du texte",
-          "Non : elle reste un nombre."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "Une colonne a 95 % de cases vides.",
-      "ligne": "df.dropna()",
-      "question": "Que va-t-il se passer ?",
-      "choix": [
-        [
-          "On perd seulement cette colonne",
-          "Non : dropna enlève des lignes."
-        ],
-        [
-          "On perd presque toutes les lignes",
-          "Oui : une seule case vide suffit. Mieux vaut laisser tomber cette colonne."
-        ],
-        [
-          "Rien de grave",
-          "Non : il ne resterait presque rien."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "Les retards sont 5, 8, 10 et 400, plus un trou.",
-      "ligne": "médiane = 9, moyenne = 105.75",
-      "question": "Avec quoi remplir ?",
-      "choix": [
-        [
-          "La médiane",
-          "Oui : 400 tire la moyenne vers le haut, pas la médiane. 9 ressemble plus à une livraison normale."
-        ],
-        [
-          "La moyenne",
-          "Non : aucune livraison ordinaire n'a 105 minutes de retard ici."
-        ],
-        [
-          "400",
-          "Non : c'est justement la valeur la plus bizarre."
-        ]
-      ],
-      "bon": 0
-    }
-  ],
-  "completer": {
-    "consigne": "On compte les distances manquantes, puis on enlève seulement ces lignes-là.",
-    "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nmanque = releves[\"distance\"].___().sum()\npropre = releves.___(subset=[___])\nprint(manque, len(propre))",
-    "trous": [
-      {
-        "ok": [
-          "isna",
-          "isnull"
-        ],
-        "indice": "Premier trou : « est vide », en quatre lettres."
-      },
-      {
-        "ok": [
-          "dropna"
-        ],
-        "indice": "Deuxième trou : « enlève les vides »."
-      },
-      {
-        "ok": [
-          "\"distance\"",
-          "'distance'"
-        ],
-        "indice": "Troisième trou : la colonne à regarder, entre guillemets. Les trous des autres colonnes ne comptent pas."
-      }
+  "3": {
+   "fr": "Lit le fichier et le range dans un tableau.",
+   "morceaux": [
+    [
+     "NaN",
+     "« Not a Number » : la case est vide"
     ],
-    "bravo": "C'est juste : avec subset, on perd 1 ligne au lieu de 3."
+    [
+     "à savoir",
+     "vide ne veut pas dire 0 : on ne sait pas, c'est tout"
+    ]
+   ],
+   "sans": "releves n'existe pas, et la ligne suivante plante."
   },
-  "reparer": [
-    {
-      "consigne": "On veut les retards en nombres entiers. Ce code plante à cause des trous : enlève d'abord les lignes sans retard.",
-      "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nentiers = releves[\"retard\"].astype(int)\nprint(entiers)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "entiers": [
-            12,
-            45,
-            0,
-            23
-          ]
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/releves.csv": "donnees/releves_b.csv"
-            },
-            "attendus": {
-              "entiers": [
-                8,
-                10,
-                30
-              ]
-            }
-          }
-        ],
-        "affiche": [
-          "entiers"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : on s'occupe des trous avant de changer le type.",
-        "fichiers": [
-          "donnees/releves.csv"
-        ]
-      }
-    },
-    {
-      "consigne": "Celui-ci ne plante pas. On remplit les trous avec la moyenne, et pourtant il en reste 2.",
-      "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nreleves[\"retard\"].fillna(releves[\"retard\"].mean())\nreste = releves[\"retard\"].isna().sum()\nprint(reste)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "reste": 0,
-          "releves": {
-            "$tableau": {
-              "ville": [
-                "Reims",
-                "Lille",
-                "Lyon",
-                "Reims",
-                "Paris",
-                "Lyon"
-              ],
-              "distance": [
-                95.0,
-                220.0,
-                null,
-                110.0,
-                140.0,
-                455.0
-              ],
-              "retard": [
-                12.0,
-                20.0,
-                45.0,
-                0.0,
-                20.0,
-                23.0
-              ]
-            }
-          }
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/releves.csv": "donnees/releves_b.csv"
-            },
-            "attendus": {
-              "reste": 0,
-              "releves": {
-                "$tableau": {
-                  "ville": [
-                    "Metz",
-                    "Nancy",
-                    "Metz",
-                    "Nancy"
-                  ],
-                  "distance": [
-                    60.0,
-                    null,
-                    null,
-                    75.0
-                  ],
-                  "retard": [
-                    16.0,
-                    8.0,
-                    10.0,
-                    30.0
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "affiche": [
-          "reste"
-        ],
-        "erreurs": [
-          {
-            "nom": "reste",
-            "valeur": 2,
-            "message": "Les trous sont toujours là. Où va le résultat de fillna ?"
-          }
-        ],
-        "bravo": "Réparé : fillna renvoie une nouvelle colonne. Il faut la ranger à la place de l'ancienne.",
-        "fichiers": [
-          "donnees/releves.csv"
-        ]
-      }
-    },
-    {
-      "consigne": "Il y a deux retards manquants, mais ce code en trouve 0.",
-      "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nvides = (releves[\"retard\"] == \"NaN\").sum()\nprint(vides)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "vides": 2
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/releves.csv": "donnees/releves_b.csv"
-            },
-            "attendus": {
-              "vides": 1
-            }
-          }
-        ],
-        "affiche": [
-          "vides"
-        ],
-        "erreurs": [
-          {
-            "nom": "vides",
-            "valeur": 0,
-            "message": "Comparer avec == ne trouve jamais une case vide. Quelle fonction pose cette question ?"
-          }
-        ],
-        "bravo": "Réparé : NaN n'est pas un texte, c'est une case vide. Seul isna sait la reconnaître.",
-        "fichiers": [
-          "donnees/releves.csv"
-        ]
-      }
-    }
-  ],
-  "ecrire": {
-    "consigne": "Lis donnees/releves.csv dans releves. Compte les retards vides dans vides. Remplis-les avec la médiane des retards. Enlève ensuite les lignes où il reste un trou, dans propre. Affiche vides.",
-    "indices": [
-      "vides = releves[\"retard\"].isna().sum(), avant de remplir.",
-      "releves[\"retard\"] = releves[\"retard\"].fillna(releves[\"retard\"].median())",
-      "propre = releves.dropna()"
+  "4": {
+   "fr": "Compte les cases vides de chaque colonne.",
+   "morceaux": [
+    [
+     "isna()",
+     "répond True pour chaque case vide"
     ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "vides": 2,
-        "propre": {
-          "$tableau": {
-            "ville": [
-              "Reims",
-              "Lille",
-              "Reims",
-              "Paris",
-              "Lyon"
-            ],
-            "distance": [
-              95.0,
-              220.0,
-              110.0,
-              140.0,
-              455.0
-            ],
-            "retard": [
-              12.0,
-              17.5,
-              0.0,
-              17.5,
-              23.0
-            ]
-          }
-        }
-      },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/releves.csv": "donnees/releves_b.csv"
-          },
-          "attendus": {
-            "vides": 1,
-            "propre": {
-              "$tableau": {
-                "ville": [
-                  "Metz",
-                  "Nancy"
-                ],
-                "distance": [
-                  60.0,
-                  75.0
-                ],
-                "retard": [
-                  10.0,
-                  30.0
-                ]
-              }
-            }
-          }
-        }
-      ],
-      "affiche": [
-        "vides"
-      ],
-      "erreurs": [
-        {
-          "nom": "vides",
-          "valeur": 0,
-          "message": "Tu comptes après avoir rempli. Compte les trous d'abord."
-        }
-      ],
-      "bravo": "C'est juste : tu as compté avant de corriger, et c'est le bon ordre.",
-      "fichiers": [
-        "donnees/releves.csv"
-      ]
-    }
+    [
+     "sum()",
+     "compte les True"
+    ]
+   ],
+   "sans": "vides n'existe pas, et print plante."
+  },
+  "5": {
+   "fr": "Garde seulement les lignes sans aucun trou.",
+   "morceaux": [
+    [
+     "dropna()",
+     "enlève toute ligne qui a au moins une case vide"
+    ],
+    [
+     "le prix",
+     "on perd 3 lignes sur 6, et leurs autres informations avec"
+    ]
+   ],
+   "sans": "complet n'existe pas, et print plante."
+  },
+  "6": {
+   "fr": "Remplit les retards vides avec le retard moyen.",
+   "morceaux": [
+    [
+     "fillna( )",
+     "remplit les trous avec ce que tu donnes"
+    ],
+    [
+     "mean()",
+     "la moyenne ignore les cases vides : 20 ici"
+    ],
+    [
+     "le prix",
+     "ces deux valeurs sont inventées : il faut le dire quand tu présentes tes résultats"
+    ]
+   ],
+   "sans": "les retards vides restent vides, mais le code marche."
+  },
+  "7": {
+   "fr": "Affiche le nombre de trous et le nombre de lignes complètes.",
+   "morceaux": [
+    [
+     "2 et 3",
+     "2 retards manquants, 3 lignes complètes"
+    ]
+   ],
+   "sans": "tout est calculé, mais tu ne vois rien."
   }
+ },
+ "deviner": [
+  {
+   "avant": "Les retards sont 10, NaN et 20.",
+   "ligne": "retards.mean()",
+   "question": "Que vaut la moyenne ?",
+   "choix": [
+    [
+     "10",
+     "Non : ce serait 30 divisé par 3, comme si le trou valait 0."
+    ],
+    [
+     "15",
+     "Oui : Pandas ignore la case vide. C'est 30 divisé par 2."
+    ],
+    [
+     "NaN",
+     "Non : Pandas saute les trous, sauf si on lui demande le contraire."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le retard n'a pas été noté. On remplit avec 0.",
+   "ligne": "fillna(0)",
+   "question": "Qu'est-ce que ça change ?",
+   "choix": [
+    [
+     "Rien, 0 veut dire vide",
+     "Non : 0 veut dire « à l'heure », et c'est une vraie information."
+    ],
+    [
+     "On déclare ces livraisons à l'heure",
+     "Oui : le retard moyen baisse, à tort. Mets 0 seulement si vide veut vraiment dire zéro."
+    ],
+    [
+     "La colonne devient du texte",
+     "Non : elle reste un nombre."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Une colonne a 95 % de cases vides.",
+   "ligne": "df.dropna()",
+   "question": "Que va-t-il se passer ?",
+   "choix": [
+    [
+     "On perd seulement cette colonne",
+     "Non : dropna enlève des lignes."
+    ],
+    [
+     "On perd presque toutes les lignes",
+     "Oui : une seule case vide suffit. Mieux vaut laisser tomber cette colonne."
+    ],
+    [
+     "Rien de grave",
+     "Non : il ne resterait presque rien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Les retards sont 5, 8, 10 et 400, plus un trou.",
+   "ligne": "médiane = 9, moyenne = 105.75",
+   "question": "Avec quoi remplir ?",
+   "choix": [
+    [
+     "La médiane",
+     "Oui : 400 tire la moyenne vers le haut, pas la médiane. 9 ressemble plus à une livraison normale."
+    ],
+    [
+     "La moyenne",
+     "Non : aucune livraison ordinaire n'a 105 minutes de retard ici."
+    ],
+    [
+     "400",
+     "Non : c'est justement la valeur la plus bizarre."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "On compte les distances manquantes, puis on enlève seulement ces lignes-là.",
+  "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nmanque = releves[\"distance\"].___().sum()\npropre = releves.___(subset=[___])\nprint(manque, len(propre))",
+  "trous": [
+   {
+    "ok": [
+     "isna",
+     "isnull"
+    ],
+    "indice": "Premier trou : « est vide », en quatre lettres."
+   },
+   {
+    "ok": [
+     "dropna"
+    ],
+    "indice": "Deuxième trou : « enlève les vides »."
+   },
+   {
+    "ok": [
+     "\"distance\"",
+     "'distance'"
+    ],
+    "indice": "Troisième trou : la colonne à regarder, entre guillemets. Les trous des autres colonnes ne comptent pas."
+   }
+  ],
+  "bravo": "C'est juste : avec subset, on perd 1 ligne au lieu de 3."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut les retards en nombres entiers. Ce code plante à cause des trous : enlève d'abord les lignes sans retard.",
+   "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nentiers = releves[\"retard\"].astype(int)\nprint(entiers)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "entiers": [
+      12,
+      45,
+      0,
+      23
+     ]
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/releves.csv": "donnees/releves_b.csv"
+      },
+      "attendus": {
+       "entiers": [
+        8,
+        10,
+        30
+       ]
+      }
+     }
+    ],
+    "affiche": [
+     "entiers"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : on s'occupe des trous avant de changer le type.",
+    "fichiers": [
+     "donnees/releves.csv"
+    ]
+   }
+  },
+  {
+   "consigne": "Celui-ci ne plante pas. On remplit les trous avec la moyenne, et pourtant il en reste 2.",
+   "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nreleves[\"retard\"].fillna(releves[\"retard\"].mean())\nreste = releves[\"retard\"].isna().sum()\nprint(reste)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "reste": 0,
+     "releves": {
+      "$tableau": {
+       "ville": [
+        "Reims",
+        "Lille",
+        "Lyon",
+        "Reims",
+        "Paris",
+        "Lyon"
+       ],
+       "distance": [
+        95.0,
+        220.0,
+        null,
+        110.0,
+        140.0,
+        455.0
+       ],
+       "retard": [
+        12.0,
+        20.0,
+        45.0,
+        0.0,
+        20.0,
+        23.0
+       ]
+      }
+     }
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/releves.csv": "donnees/releves_b.csv"
+      },
+      "attendus": {
+       "reste": 0,
+       "releves": {
+        "$tableau": {
+         "ville": [
+          "Metz",
+          "Nancy",
+          "Metz",
+          "Nancy"
+         ],
+         "distance": [
+          60.0,
+          null,
+          null,
+          75.0
+         ],
+         "retard": [
+          16.0,
+          8.0,
+          10.0,
+          30.0
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "affiche": [
+     "reste"
+    ],
+    "erreurs": [
+     {
+      "nom": "reste",
+      "valeur": 2,
+      "message": "Les trous sont toujours là. Où va le résultat de fillna ?"
+     }
+    ],
+    "bravo": "Réparé : fillna renvoie une nouvelle colonne. Il faut la ranger à la place de l'ancienne.",
+    "fichiers": [
+     "donnees/releves.csv"
+    ]
+   }
+  },
+  {
+   "consigne": "Il y a deux retards manquants, mais ce code en trouve 0.",
+   "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nvides = (releves[\"retard\"] == \"NaN\").sum()\nprint(vides)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "vides": 2
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/releves.csv": "donnees/releves_b.csv"
+      },
+      "attendus": {
+       "vides": 1
+      }
+     }
+    ],
+    "affiche": [
+     "vides"
+    ],
+    "erreurs": [
+     {
+      "nom": "vides",
+      "valeur": 0,
+      "message": "Comparer avec == ne trouve jamais une case vide. Quelle fonction pose cette question ?"
+     }
+    ],
+    "bravo": "Réparé : NaN n'est pas un texte, c'est une case vide. Seul isna sait la reconnaître.",
+    "fichiers": [
+     "donnees/releves.csv"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lis donnees/releves.csv dans releves. Compte les retards vides dans vides. Remplis-les avec la médiane des retards. Enlève ensuite les lignes où il reste un trou, dans propre. Affiche vides.",
+  "indices": [
+   "vides = releves[\"retard\"].isna().sum(), avant de remplir.",
+   "releves[\"retard\"] = releves[\"retard\"].fillna(releves[\"retard\"].median())",
+   "propre = releves.dropna()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "vides": 2,
+    "propre": {
+     "$tableau": {
+      "ville": [
+       "Reims",
+       "Lille",
+       "Reims",
+       "Paris",
+       "Lyon"
+      ],
+      "distance": [
+       95.0,
+       220.0,
+       110.0,
+       140.0,
+       455.0
+      ],
+      "retard": [
+       12.0,
+       17.5,
+       0.0,
+       17.5,
+       23.0
+      ]
+     }
+    }
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/releves.csv": "donnees/releves_b.csv"
+     },
+     "attendus": {
+      "vides": 1,
+      "propre": {
+       "$tableau": {
+        "ville": [
+         "Metz",
+         "Nancy"
+        ],
+        "distance": [
+         60.0,
+         75.0
+        ],
+        "retard": [
+         10.0,
+         30.0
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "affiche": [
+    "vides"
+   ],
+   "erreurs": [
+    {
+     "nom": "vides",
+     "valeur": 0,
+     "message": "Tu comptes après avoir rempli. Compte les trous d'abord."
+    }
+   ],
+   "bravo": "C'est juste : tu as compté avant de corriger, et c'est le bon ordre.",
+   "fichiers": [
+    "donnees/releves.csv"
+   ]
+  }
+ }
 }

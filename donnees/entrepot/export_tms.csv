@@ -1,0 +1,9 @@
+livraison,jour,client,ville_client,chauffeur,poids,retard
+L01,2026-12-01,Biscuits Reims,Reims,Awa,120,0
+L02,2026-12-01,Champagne Durand,Épernay,Marc,300,15
+L03,2026-12-01,Biscuits Reims,Reims,Marc,80,5
+L04,2026-12-02,Papeterie Tagnon,Tagnon,Awa,200,0
+L05,2026-12-02,Champagne Durand,Épernay,Awa,250,30
+L06,2026-12-02,Biscuits Reims,Reims,Lina,90,0
+L07,2026-12-03,Papeterie Tagnon,Tagnon,Lina,150,10
+L08,2026-12-03,Champagne Durand,Épernay,Marc,310,0

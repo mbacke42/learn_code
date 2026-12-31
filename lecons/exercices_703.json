@@ -1,0 +1,173 @@
+[
+ {
+  "titre": "Compter les doublons",
+  "consigne": "Dans l'export, compte les clients répétés de la colonne client : nb_repetes (5 lignes sur 8 répètent un nom déjà vu).",
+  "indice": "export[\"client\"].duplicated().sum()",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
+  "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nnb_repetes = export[\"client\"].duplicated().sum()\n",
+  "pourquoi": "Dans un export plat, les répétitions sont normales. C'est dans une dimension qu'elles sont interdites.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_repetes": 5
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/export_tms.csv": "donnees/entrepot/export_tms_b.csv"
+     },
+     "attendus": {
+      "nb_repetes": 2
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "duplicated",
+     "Utilise duplicated."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "La clé est-elle unique ?",
+  "consigne": "Vérifie que la colonne livraison des faits est une bonne clé : cle_ok (True ou False), avec is_unique.",
+  "indice": "livraisons[\"livraison\"].is_unique",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ncle_ok = livraisons[\"livraison\"].is_unique\n",
+  "pourquoi": "Une clé qui se répète n'est plus une clé : on ne sait plus de quelle ligne on parle.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "cle_ok": true
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "is_unique|duplicated",
+     "Utilise is_unique."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Un grain par jour",
+  "consigne": "Résume les faits au grain « une ligne par jour » : le poids total et le nombre de livraisons. Termine par poids_jour (dictionnaire jour → poids) et nb_lignes.",
+  "indice": "par_jour = livraisons.groupby(\"jour\")[\"poids\"].sum(), puis .to_dict() et len(par_jour)",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npar_jour = livraisons.groupby(\"jour\")[\"poids\"].sum()\npoids_jour = par_jour.to_dict()\nnb_lignes = len(par_jour)\n",
+  "pourquoi": "3 lignes au lieu de 8 : le tableau de bord du directeur n'a souvent besoin que de ce grain.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "poids_jour": {
+     "2026-12-01": 500,
+     "2026-12-02": 540,
+     "2026-12-03": 460
+    },
+    "nb_lignes": 3
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Repérer la ligne en double",
+  "consigne": "On a recopié par erreur la dernière livraison à la fin du tableau (déjà écrit). Garde dans en_double la liste des numéros de livraison répétés, puis enlève-les : propre, et nb_propre son nombre de lignes.",
+  "indice": "livraisons[livraisons[\"livraison\"].duplicated()][\"livraison\"].tolist(), puis drop_duplicates(\"livraison\")",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nlivraisons = pd.concat([livraisons, livraisons.tail(1)])\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nlivraisons = pd.concat([livraisons, livraisons.tail(1)])\nen_double = livraisons[livraisons[\"livraison\"].duplicated()][\"livraison\"].tolist()\npropre = livraisons.drop_duplicates(\"livraison\")\nnb_propre = len(propre)\n",
+  "pourquoi": "On garde la trace de ce qu'on enlève : c'est ce qui permet d'expliquer un chiffre qui a changé.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "en_double": [
+     "L08"
+    ],
+    "nb_propre": 8
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : L08 était en double."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Une dimension avec une clé en double",
+  "consigne": "Quelqu'un a ajouté un client avec un client_id déjà pris (déjà écrit). Calcule cle_ok avec is_unique, puis nb_faits : le nombre de lignes de livraisons.merge(clients, on=\"client_id\").",
+  "indice": "Regarde nb_faits : 10 au lieu de 8. Une clé en double dans la dimension multiplie les faits.",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nclients = pd.concat([clients, pd.DataFrame({\"client_id\": [2], \"client\": [\"Durand Logistique\"], \"ville\": [\"Reims\"]})])\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nclients = pd.concat([clients, pd.DataFrame({\"client_id\": [2], \"client\": [\"Durand Logistique\"], \"ville\": [\"Reims\"]})])\ncle_ok = clients[\"client_id\"].is_unique\nnb_faits = len(livraisons.merge(clients, on=\"client_id\"))\n",
+  "pourquoi": "Une clé en double ne fait aucune erreur : elle fausse les totaux en silence. C'est pour ça qu'on la contrôle à chaque chargement.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "cle_ok": false,
+    "nb_faits": 11
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : 3 livraisons de Champagne Durand se retrouvent aussi chez Durand Logistique."
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "L'entrepôt complet, contrôlé",
+  "consigne": "À partir de l'export plat : la dimension clients (client, ville_client, client_id à partir de 1), la table faits (livraison, jour, client_id, poids, retard), puis les contrôles cle_ok (client_id unique) et grain_ok (aucune livraison en double), et enfin retard_ville : le retard moyen par ville, arrondi à 1 décimale, en dictionnaire.",
+  "indice": "Reprends la leçon 701, ajoute les deux contrôles de cette leçon, puis colle clients aux faits pour regrouper par ville_client.",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
+  "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nfaits = export.merge(clients, on=[\"client\", \"ville_client\"])[[\"livraison\", \"jour\", \"client_id\", \"poids\", \"retard\"]]\ncle_ok = clients[\"client_id\"].is_unique\ngrain_ok = not faits[\"livraison\"].duplicated().any()\nretard_ville = faits.merge(clients, on=\"client_id\").groupby(\"ville_client\")[\"retard\"].mean().round(1).to_dict()\n",
+  "pourquoi": "Tu as fait le travail d'un data engineer BI : ranger, contrôler, puis répondre.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "cle_ok": true,
+    "grain_ok": true,
+    "retard_ville": {
+     "Reims": 1.7,
+     "Tagnon": 5.0,
+     "Épernay": 15.0
+    }
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/export_tms.csv": "donnees/entrepot/export_tms_b.csv"
+     },
+     "attendus": {
+      "retard_ville": {
+       "Bazancourt": 40.0,
+       "Reims": 0.0,
+       "Rethel": 12.5
+      }
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : un entrepôt rangé, contrôlé, et qui répond."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

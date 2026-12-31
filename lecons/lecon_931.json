@@ -1,0 +1,198 @@
+{
+ "id": 931,
+ "module": "Outils",
+ "etape": 19,
+ "etape_titre": "pytest : tester un projet data",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 1,
+ "titre": "Comment tester une fonction de nettoyage pandas ?",
+ "sujet": "Tester un DataFrame : lignes, colonnes, valeurs",
+ "intro": "Une fonction de nettoyage reçoit un tableau sale et rend un tableau propre. Pour la tester, on fabrique dans une fixture un petit tableau sale avec tous les défauts qu'on connaît (valeur manquante, poids négatif, espaces, majuscules), puis on vérifie le résultat : combien de lignes restent, et ce que contiennent les colonnes. On vérifie aussi que le tableau d'origine n'a pas été abîmé.",
+ "deja": "La qualité des données (Ingénierie de données) et les fixtures.",
+ "nouveau": "Tester une fonction pandas : nombre de lignes, valeurs d'une colonne avec list(...), et tableau d'origine intact.",
+ "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes_gardees(brut):\n    assert len(nettoyer(brut)) == 2\n\n\ndef test_villes_propres(brut):\n    assert list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n\n\ndef test_brut_intact(brut):\n    nettoyer(brut)\n    assert len(brut) == 4",
+ "explications": {
+  "20": {
+   "fr": "Sur 4 lignes sales, il en reste 2 : le poids manquant et le poids négatif sont partis.",
+   "morceaux": [
+    [
+     "len(...)",
+     "le nombre de lignes restantes"
+    ]
+   ],
+   "sans": "un filtre oublié passerait."
+  },
+  "24": {
+   "fr": "Les villes sont nettoyées : sans espaces, avec une majuscule.",
+   "morceaux": [
+    [
+     "list(df[\"ville\"])",
+     "transformer la colonne en liste pour la comparer"
+    ]
+   ],
+   "sans": "« reims » et « Reims » compteraient comme deux villes."
+  },
+  "28": {
+   "fr": "Le tableau d'origine a toujours ses 4 lignes : nettoyer travaille sur une copie.",
+   "morceaux": [],
+   "sans": "une fonction qui abîme ses données d'entrée passerait."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le tableau brut a un poids manquant et un poids négatif.",
+   "ligne": "len(nettoyer(brut))",
+   "question": "Combien de lignes ?",
+   "choix": [
+    [
+     "4",
+     "Non."
+    ],
+    [
+     "2",
+     "Oui : 4 - 2."
+    ],
+    [
+     "3",
+     "Non : les deux lignes sont enlevées."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On compare deux colonnes avec df[\"ville\"] == [\"Reims\", \"Reims\"].",
+   "ligne": "dans un assert",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Ça marche",
+     "Non : ça donne une colonne de True/False, pas un seul booléen."
+    ],
+    [
+     "Il vaut mieux comparer list(df[\"ville\"])",
+     "Oui : une liste se compare d'un coup."
+    ],
+    [
+     "Ça plante toujours",
+     "Pas toujours, mais c'est piégeux."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La fixture ne contient aucun poids négatif.",
+   "ligne": "Une version cassée oublie le filtre > 0.",
+   "question": "Le test l'attrape-t-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : sans poids négatif dans les données, le bug ne se voit pas."
+    ],
+    [
+     "Non",
+     "Oui : la fixture doit contenir chaque défaut."
+    ],
+    [
+     "Ça dépend",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests du nettoyage.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, ___, -3.0, 25.0],\n    })\n\n\ndef test_lignes_gardees(brut):\n    assert ___(nettoyer(brut)) == 2\n\n\ndef test_villes_propres(brut):\n    assert ___(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n\n\ndef test_brut_intact(brut):\n    nettoyer(brut)\n    assert len(brut) == ___",
+  "trous": [
+   {
+    "ok": [
+     "None"
+    ],
+    "indice": "Le poids manquant."
+   },
+   {
+    "ok": [
+     "len"
+    ],
+    "indice": "Le nombre de lignes."
+   },
+   {
+    "ok": [
+     "list"
+    ],
+    "indice": "Transformer la colonne en liste."
+   },
+   {
+    "ok": [
+     "4"
+    ],
+    "indice": "Le tableau brut garde ses 4 lignes."
+   }
+  ],
+  "bravo": "C'est juste : chaque défaut connu est dans la fixture, et vérifié."
+ },
+ "reparer": [
+  {
+   "consigne": "Cette fixture n'a aucun défaut : le test ne prouve rien. Ajoute un poids manquant (None) pour attraper la version qui le garde.",
+   "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\"], \"poids\": [10.0, 20.0]})\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"poids\": [10.0, 20.0, None]})\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n",
+    "bravo": "Réparé : la fixture contient le défaut, le test le vérifie.",
+    "fonction": "nettoyer",
+    "mutants": [
+     {
+      "nom": "garde les poids manquants",
+      "code": "def nettoyer(df):\n    df = df[~(df[\"poids\"] <= 0)]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n"
+     }
+    ]
+   }
+  },
+  {
+   "consigne": "La fonction garde les poids négatifs. Répare-la (les tests sont justes).",
+   "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes_gardees(brut):\n    assert len(nettoyer(brut)) == 2\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes_gardees(brut):\n    assert len(nettoyer(brut)) == 2\n",
+    "bravo": "Réparé.",
+    "caches": "def test_cache():\n    d = pd.DataFrame({\"ville\": [\"a\", \"b\"], \"poids\": [0.0, 5.0]})\n    assert list(nettoyer(d)[\"poids\"]) == [5.0]\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris les tests de nettoyer, avec la fixture brut, qui attrapent ses trois versions cassées : elle garde les poids négatifs, elle garde les poids manquants, elle ne retire pas les espaces des villes, elle ajoute une colonne index en trop (au moins 3 tests).",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "Le nombre de lignes attrape les deux premières.",
+   "La liste des villes attrape la troisième : [\"Reims\", \"Reims\"].",
+   "La liste des colonnes attrape la dernière : [\"ville\", \"poids\"]."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n\n\ndef test_villes(brut):\n    assert list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n\n\ndef test_colonnes(brut):\n    assert list(nettoyer(brut).columns) == [\"ville\", \"poids\"]\n",
+   "bravo": "C'est juste : chaque bug du nettoyage est attrapé.",
+   "fonction": "nettoyer",
+   "min_tests": 3,
+   "mutants": [
+    {
+     "nom": "garde les poids négatifs",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n"
+    },
+    {
+     "nom": "ne nettoie pas les espaces",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.title()\n    return df.reset_index(drop=True)\n"
+    },
+    {
+     "nom": "garde les poids manquants",
+     "code": "def nettoyer(df):\n    df = df[~(df[\"poids\"] <= 0)]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n"
+    },
+    {
+     "nom": "garde l'ancien index en colonne",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index()\n"
+    }
+   ]
+  }
+ }
+}

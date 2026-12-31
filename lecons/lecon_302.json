@@ -1,7 +1,7 @@
 {
   "id": 302,
-  "module": "PySpark",
-  "etape": 1,
+  "module": "Ingénierie de données",
+  "etape": 7,
   "numero": 2,
   "titre": "Pourquoi rien ne se passe ?",
   "intro": "Tu écris un filtre, et Spark répond immédiatement, même sur des milliards de lignes. C'est normal : il n'a rien calculé. Il note ce que tu demandes, et attend que tu veuilles vraiment un résultat.",
@@ -194,7 +194,7 @@
         ],
         [
           "Il recommence le plan depuis la lecture",
-          "Oui : pour éviter ça, on peut garder le tableau en mémoire avec cache(). Tu le verras à l'étape 2."
+          "Oui : pour éviter ça, on peut garder le tableau en mémoire avec cache(). Tu le verras à l'étape « PySpark : regrouper et aller vite »."
         ],
         [
           "Il refuse",

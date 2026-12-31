@@ -1,605 +1,605 @@
 {
-  "id": 119,
-  "module": "Fondements Python pour la data",
-  "etape": 4,
-  "numero": 4,
-  "titre": "Comment calculer une nouvelle information ?",
-  "intro": "Le fichier donne le retard en minutes, mais tu veux savoir s'il est grave. Cette information n'existe pas encore : tu vas la fabriquer, pour toutes les lignes à la fois.",
-  "deja": "Calculer sur une colonne, et poser une condition à chaque ligne.",
-  "nouveau": "Ajouter une colonne à partir des autres : un calcul, un vrai ou faux, une étiquette.",
-  "code": "import numpy as np\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"heures\"] = commandes[\"retard\"] / 60\ncommandes[\"loin\"] = commandes[\"distance\"] > 200\ncommandes[\"niveau\"] = np.where(commandes[\"retard\"] > 10, \"grave\", \"ok\")\nprint(commandes[\"loin\"].sum())",
-  "explications": {
-    "1": {
-      "fr": "Charge NumPy, pour np.where à la ligne 7.",
-      "morceaux": [
-        [
-          "as np",
-          "son surnom habituel"
-        ]
-      ],
-      "sans": "np n'existe pas, et la ligne 7 plante."
-    },
-    "2": {
-      "fr": "Charge Pandas.",
-      "morceaux": [
-        [
-          "as pd",
-          "son surnom habituel"
-        ]
-      ],
-      "sans": "pd n'existe pas, et la ligne 4 plante."
-    },
-    "4": {
-      "fr": "Lit le fichier et le range dans un tableau.",
-      "morceaux": [
-        [
-          "commandes",
-          "8 lignes et 4 colonnes, pour l'instant"
-        ]
-      ],
-      "sans": "commandes n'existe pas, et la ligne suivante plante."
-    },
-    "5": {
-      "fr": "Ajoute une colonne avec le retard en heures.",
-      "morceaux": [
-        [
-          "commandes[\"heures\"] =",
-          "ce nom n'existe pas encore : Pandas crée la colonne"
-        ],
-        [
-          "/ 60",
-          "le calcul est fait sur toutes les lignes"
-        ]
-      ],
-      "sans": "la colonne heures n'existe pas, mais le reste marche."
-    },
-    "6": {
-      "fr": "Ajoute une colonne vrai ou faux.",
-      "morceaux": [
-        [
-          "> 200",
-          "une réponse par ligne, rangée dans le tableau"
-        ]
-      ],
-      "sans": "la colonne loin n'existe pas, et print plante."
-    },
-    "7": {
-      "fr": "Ajoute une étiquette choisie ligne par ligne.",
-      "morceaux": [
-        [
-          "np.where( )",
-          "un if pour chaque ligne"
-        ],
-        [
-          "la condition",
-          "d'abord la question"
-        ],
-        [
-          "\"grave\", \"ok\"",
-          "ensuite la valeur si c'est vrai, puis la valeur si c'est faux"
-        ]
-      ],
-      "sans": "la colonne niveau n'existe pas, mais le reste marche."
-    },
-    "8": {
-      "fr": "Compte les trajets longs.",
-      "morceaux": [
-        [
-          "sum()",
-          "True compte pour 1, False pour 0"
-        ]
-      ],
-      "sans": "les colonnes sont là, mais tu ne vois rien à l'écran."
-    }
+ "id": 119,
+ "module": "Fondements Python pour la data",
+ "etape": 5,
+ "numero": 4,
+ "titre": "Comment calculer une nouvelle information ?",
+ "intro": "Le fichier donne le retard en minutes, mais tu veux savoir s'il est grave. Cette information n'existe pas encore : tu vas la fabriquer, pour toutes les lignes à la fois.",
+ "deja": "Calculer sur une colonne, et poser une condition à chaque ligne.",
+ "nouveau": "Ajouter une colonne à partir des autres : un calcul, un vrai ou faux, une étiquette.",
+ "code": "import numpy as np\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"heures\"] = commandes[\"retard\"] / 60\ncommandes[\"loin\"] = commandes[\"distance\"] > 200\ncommandes[\"niveau\"] = np.where(commandes[\"retard\"] > 10, \"grave\", \"ok\")\nprint(commandes[\"loin\"].sum())",
+ "explications": {
+  "1": {
+   "fr": "Charge NumPy, pour np.where à la ligne 7.",
+   "morceaux": [
+    [
+     "as np",
+     "son surnom habituel"
+    ]
+   ],
+   "sans": "np n'existe pas, et la ligne 7 plante."
   },
-  "deviner": [
-    {
-      "avant": "La colonne prix existe déjà.",
-      "ligne": "df[\"prix\"] = df[\"prix\"] * 2",
-      "question": "Que se passe-t-il ?",
-      "choix": [
-        [
-          "Une deuxième colonne prix est créée",
-          "Non : un nom de colonne désigne une seule colonne."
-        ],
-        [
-          "L'ancienne colonne est remplacée",
-          "Oui : et si tu relances cette ligne, les prix doublent encore. Un nouveau nom est plus sûr."
-        ],
-        [
-          "Python refuse",
-          "Non : il remplace sans prévenir."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "La colonne loin contient True, False, True, True.",
-      "ligne": "df[\"loin\"].mean()",
-      "question": "Que vaut la moyenne ?",
-      "choix": [
-        [
-          "0.75",
-          "Oui : True vaut 1 et False vaut 0. La moyenne donne donc la part de vrais : 75 %."
-        ],
-        [
-          "3",
-          "Non : 3, c'est la somme."
-        ],
-        [
-          "Une erreur",
-          "Non : Pandas sait compter les True."
-        ]
-      ],
-      "bon": 0
-    },
-    {
-      "avant": "On veut « court » sous 100 km, sinon « long ».",
-      "ligne": "np.where(df[\"distance\"] < 100, ___, ___)",
-      "question": "Dans quel ordre ?",
-      "choix": [
-        [
-          "\"long\", \"court\"",
-          "Non : la première valeur est celle du vrai."
-        ],
-        [
-          "\"court\", \"long\"",
-          "Oui : la question, la réponse si c'est vrai, la réponse si c'est faux."
-        ],
-        [
-          "L'ordre ne compte pas",
-          "Non : toutes les étiquettes seraient inversées, sans aucune erreur."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "Tu veux prédire le retard d'une livraison avant son départ. Tu ajoutes la colonne retard / 60.",
-      "ligne": "df[\"heures\"] = df[\"retard\"] / 60",
-      "question": "Le modèle peut-il utiliser heures ?",
-      "choix": [
-        [
-          "Oui, plus on a de colonnes, mieux c'est",
-          "Non : heures contient déjà la réponse."
-        ],
-        [
-          "Non, elle est fabriquée à partir de la réponse",
-          "Oui : le modèle aurait l'air parfait, mais cette information n'existe pas avant le départ. On appelle ça une fuite de données."
-        ],
-        [
-          "Oui, si elle est en heures",
-          "Non : changer l'unité ne cache pas la réponse."
-        ]
-      ],
-      "bon": 1
-    }
-  ],
-  "completer": {
-    "consigne": "On calcule la vitesse à partir de deux colonnes, puis on met une étiquette.",
-    "code": "import numpy as np\nimport pandas as pd\n\ntrajets = pd.read_csv(\"donnees/livraisons.csv\").head(6)\ntrajets[___] = trajets[\"distance\"] / trajets[\"duree\"] * 60\ntrajets[\"rythme\"] = np.___(trajets[\"vitesse\"] > 55, \"rapide\", ___)\nprint(trajets)",
-    "trous": [
-      {
-        "ok": [
-          "\"vitesse\"",
-          "'vitesse'"
-        ],
-        "indice": "Premier trou : le nom de la nouvelle colonne. La ligne d'après l'utilise."
-      },
-      {
-        "ok": [
-          "where"
-        ],
-        "indice": "Deuxième trou : « où » en anglais."
-      },
-      {
-        "ok": [
-          "\"lent\"",
-          "'lent'"
-        ],
-        "indice": "Troisième trou : l'étiquette quand la réponse est non : \"lent\"."
-      }
-    ],
-    "bravo": "C'est juste : deux nouvelles informations, sans aucune boucle."
+  "2": {
+   "fr": "Charge Pandas.",
+   "morceaux": [
+    [
+     "as pd",
+     "son surnom habituel"
+    ]
+   ],
+   "sans": "pd n'existe pas, et la ligne 4 plante."
   },
-  "reparer": [
-    {
-      "consigne": "On veut une colonne niveau avec « grave » au-dessus de 10 minutes, sinon « ok ». Ce code plante : if ne sait pas traiter toute une colonne.",
-      "code": "import numpy as np\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nif commandes[\"retard\"] > 10:\n    commandes[\"niveau\"] = \"grave\"\nelse:\n    commandes[\"niveau\"] = \"ok\"\nprint(commandes)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "commandes": {
-            "$tableau": {
-              "ville": [
-                "Reims",
-                "Lille",
-                "Reims",
-                "Lyon",
-                "Lille",
-                "Paris",
-                "Reims",
-                "Lyon"
-              ],
-              "distance": [
-                95,
-                220,
-                110,
-                470,
-                205,
-                140,
-                90,
-                455
-              ],
-              "poids": [
-                40,
-                100,
-                70,
-                12,
-                65,
-                30,
-                55,
-                80
-              ],
-              "retard": [
-                12,
-                0,
-                30,
-                45,
-                8,
-                0,
-                3,
-                22
-              ],
-              "niveau": [
-                "grave",
-                "ok",
-                "grave",
-                "grave",
-                "ok",
-                "ok",
-                "ok",
-                "grave"
-              ]
-            }
-          }
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/commandes.csv": "donnees/commandes_b.csv"
-            },
-            "attendus": {
-              "commandes": {
-                "$tableau": {
-                  "ville": [
-                    "Metz",
-                    "Nancy",
-                    "Reims",
-                    "Metz",
-                    "Nancy",
-                    "Paris"
-                  ],
-                  "distance": [
-                    60,
-                    75,
-                    130,
-                    62,
-                    71,
-                    145
-                  ],
-                  "poids": [
-                    20,
-                    90,
-                    45,
-                    10,
-                    60,
-                    25
-                  ],
-                  "retard": [
-                    5,
-                    18,
-                    11,
-                    0,
-                    40,
-                    16
-                  ],
-                  "niveau": [
-                    "ok",
-                    "grave",
-                    "grave",
-                    "ok",
-                    "grave",
-                    "grave"
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "affiche": [
-          "grave"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : np.where pose la question à chaque ligne.",
-        "fichiers": [
-          "donnees/commandes.csv"
-        ]
-      }
-    },
-    {
-      "consigne": "Celui-ci ne plante pas. On veut le nombre de kilos par kilomètre : pour Reims, 40 kg sur 95 km, donc environ 0.42. Il répond 2.375.",
-      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"kg_par_km\"] = commandes[\"distance\"] / commandes[\"poids\"]\nprint(commandes)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "commandes": {
-            "$tableau": {
-              "ville": [
-                "Reims",
-                "Lille",
-                "Reims",
-                "Lyon",
-                "Lille",
-                "Paris",
-                "Reims",
-                "Lyon"
-              ],
-              "distance": [
-                95,
-                220,
-                110,
-                470,
-                205,
-                140,
-                90,
-                455
-              ],
-              "poids": [
-                40,
-                100,
-                70,
-                12,
-                65,
-                30,
-                55,
-                80
-              ],
-              "retard": [
-                12,
-                0,
-                30,
-                45,
-                8,
-                0,
-                3,
-                22
-              ],
-              "kg_par_km": [
-                0.42105263157894735,
-                0.45454545454545453,
-                0.6363636363636364,
-                0.02553191489361702,
-                0.3170731707317073,
-                0.21428571428571427,
-                0.6111111111111112,
-                0.17582417582417584
-              ]
-            }
-          }
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/commandes.csv": "donnees/commandes_b.csv"
-            },
-            "attendus": {
-              "commandes": {
-                "$tableau": {
-                  "ville": [
-                    "Metz",
-                    "Nancy",
-                    "Reims",
-                    "Metz",
-                    "Nancy",
-                    "Paris"
-                  ],
-                  "distance": [
-                    60,
-                    75,
-                    130,
-                    62,
-                    71,
-                    145
-                  ],
-                  "poids": [
-                    20,
-                    90,
-                    45,
-                    10,
-                    60,
-                    25
-                  ],
-                  "retard": [
-                    5,
-                    18,
-                    11,
-                    0,
-                    40,
-                    16
-                  ],
-                  "kg_par_km": [
-                    0.3333333333333333,
-                    1.2,
-                    0.34615384615384615,
-                    0.16129032258064516,
-                    0.8450704225352113,
-                    0.1724137931034483
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "affiche": [
-          "kg_par_km"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : kilos par kilomètre, donc les kilos en haut de la division.",
-        "fichiers": [
-          "donnees/commandes.csv"
-        ]
-      }
-    }
-  ],
-  "ecrire": {
-    "consigne": "Lis donnees/commandes.csv dans commandes. Ajoute une colonne cout : 0.5 euro par km, plus 0.1 euro par kilo. Ajoute une colonne cher, vraie quand le coût dépasse 60. Range le nombre de commandes chères dans nb_chers et affiche-le.",
-    "indices": [
-      "commandes[\"cout\"] = commandes[\"distance\"] * 0.5 + commandes[\"poids\"] * 0.1",
-      "commandes[\"cher\"] = commandes[\"cout\"] > 60",
-      "nb_chers = commandes[\"cher\"].sum()"
+  "4": {
+   "fr": "Lit le fichier et le range dans un tableau.",
+   "morceaux": [
+    [
+     "commandes",
+     "8 lignes et 4 colonnes, pour l'instant"
+    ]
+   ],
+   "sans": "commandes n'existe pas, et la ligne suivante plante."
+  },
+  "5": {
+   "fr": "Ajoute une colonne avec le retard en heures.",
+   "morceaux": [
+    [
+     "commandes[\"heures\"] =",
+     "ce nom n'existe pas encore : Pandas crée la colonne"
     ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "commandes": {
-          "$tableau": {
-            "ville": [
-              "Reims",
-              "Lille",
-              "Reims",
-              "Lyon",
-              "Lille",
-              "Paris",
-              "Reims",
-              "Lyon"
-            ],
-            "distance": [
-              95,
-              220,
-              110,
-              470,
-              205,
-              140,
-              90,
-              455
-            ],
-            "poids": [
-              40,
-              100,
-              70,
-              12,
-              65,
-              30,
-              55,
-              80
-            ],
-            "retard": [
-              12,
-              0,
-              30,
-              45,
-              8,
-              0,
-              3,
-              22
-            ],
-            "cout": [
-              51.5,
-              120.0,
-              62.0,
-              236.2,
-              109.0,
-              73.0,
-              50.5,
-              235.5
-            ],
-            "cher": [
-              false,
-              true,
-              true,
-              true,
-              true,
-              true,
-              false,
-              true
-            ]
-          }
-        },
-        "nb_chers": 6
-      },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/commandes.csv": "donnees/commandes_b.csv"
-          },
-          "attendus": {
-            "commandes": {
-              "$tableau": {
-                "ville": [
-                  "Metz",
-                  "Nancy",
-                  "Reims",
-                  "Metz",
-                  "Nancy",
-                  "Paris"
-                ],
-                "distance": [
-                  60,
-                  75,
-                  130,
-                  62,
-                  71,
-                  145
-                ],
-                "poids": [
-                  20,
-                  90,
-                  45,
-                  10,
-                  60,
-                  25
-                ],
-                "retard": [
-                  5,
-                  18,
-                  11,
-                  0,
-                  40,
-                  16
-                ],
-                "cout": [
-                  32.0,
-                  46.5,
-                  69.5,
-                  32.0,
-                  41.5,
-                  75.0
-                ],
-                "cher": [
-                  false,
-                  false,
-                  true,
-                  false,
-                  false,
-                  true
-                ]
-              }
-            },
-            "nb_chers": 2
-          }
-        }
-      ],
-      "affiche": [
-        "nb_chers"
-      ],
-      "erreurs": [],
-      "bravo": "C'est juste : tu fabriques tes propres colonnes, et c'est ce qui fait souvent la qualité d'un modèle.",
-      "fichiers": [
-        "donnees/commandes.csv"
-      ]
-    }
+    [
+     "/ 60",
+     "le calcul est fait sur toutes les lignes"
+    ]
+   ],
+   "sans": "la colonne heures n'existe pas, mais le reste marche."
+  },
+  "6": {
+   "fr": "Ajoute une colonne vrai ou faux.",
+   "morceaux": [
+    [
+     "> 200",
+     "une réponse par ligne, rangée dans le tableau"
+    ]
+   ],
+   "sans": "la colonne loin n'existe pas, et print plante."
+  },
+  "7": {
+   "fr": "Ajoute une étiquette choisie ligne par ligne.",
+   "morceaux": [
+    [
+     "np.where( )",
+     "un if pour chaque ligne"
+    ],
+    [
+     "la condition",
+     "d'abord la question"
+    ],
+    [
+     "\"grave\", \"ok\"",
+     "ensuite la valeur si c'est vrai, puis la valeur si c'est faux"
+    ]
+   ],
+   "sans": "la colonne niveau n'existe pas, mais le reste marche."
+  },
+  "8": {
+   "fr": "Compte les trajets longs.",
+   "morceaux": [
+    [
+     "sum()",
+     "True compte pour 1, False pour 0"
+    ]
+   ],
+   "sans": "les colonnes sont là, mais tu ne vois rien à l'écran."
   }
+ },
+ "deviner": [
+  {
+   "avant": "La colonne prix existe déjà.",
+   "ligne": "df[\"prix\"] = df[\"prix\"] * 2",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Une deuxième colonne prix est créée",
+     "Non : un nom de colonne désigne une seule colonne."
+    ],
+    [
+     "L'ancienne colonne est remplacée",
+     "Oui : et si tu relances cette ligne, les prix doublent encore. Un nouveau nom est plus sûr."
+    ],
+    [
+     "Python refuse",
+     "Non : il remplace sans prévenir."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La colonne loin contient True, False, True, True.",
+   "ligne": "df[\"loin\"].mean()",
+   "question": "Que vaut la moyenne ?",
+   "choix": [
+    [
+     "0.75",
+     "Oui : True vaut 1 et False vaut 0. La moyenne donne donc la part de vrais : 75 %."
+    ],
+    [
+     "3",
+     "Non : 3, c'est la somme."
+    ],
+    [
+     "Une erreur",
+     "Non : Pandas sait compter les True."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On veut « court » sous 100 km, sinon « long ».",
+   "ligne": "np.where(df[\"distance\"] < 100, ___, ___)",
+   "question": "Dans quel ordre ?",
+   "choix": [
+    [
+     "\"long\", \"court\"",
+     "Non : la première valeur est celle du vrai."
+    ],
+    [
+     "\"court\", \"long\"",
+     "Oui : la question, la réponse si c'est vrai, la réponse si c'est faux."
+    ],
+    [
+     "L'ordre ne compte pas",
+     "Non : toutes les étiquettes seraient inversées, sans aucune erreur."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu veux prédire le retard d'une livraison avant son départ. Tu ajoutes la colonne retard / 60.",
+   "ligne": "df[\"heures\"] = df[\"retard\"] / 60",
+   "question": "Le modèle peut-il utiliser heures ?",
+   "choix": [
+    [
+     "Oui, plus on a de colonnes, mieux c'est",
+     "Non : heures contient déjà la réponse."
+    ],
+    [
+     "Non, elle est fabriquée à partir de la réponse",
+     "Oui : le modèle aurait l'air parfait, mais cette information n'existe pas avant le départ. On appelle ça une fuite de données."
+    ],
+    [
+     "Oui, si elle est en heures",
+     "Non : changer l'unité ne cache pas la réponse."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "On calcule la vitesse à partir de deux colonnes, puis on met une étiquette.",
+  "code": "import numpy as np\nimport pandas as pd\n\ntrajets = pd.read_csv(\"donnees/livraisons.csv\").head(6)\ntrajets[___] = trajets[\"distance\"] / trajets[\"duree\"] * 60\ntrajets[\"rythme\"] = np.___(trajets[\"vitesse\"] > 55, \"rapide\", ___)\nprint(trajets)",
+  "trous": [
+   {
+    "ok": [
+     "\"vitesse\"",
+     "'vitesse'"
+    ],
+    "indice": "Premier trou : le nom de la nouvelle colonne. La ligne d'après l'utilise."
+   },
+   {
+    "ok": [
+     "where"
+    ],
+    "indice": "Deuxième trou : « où » en anglais."
+   },
+   {
+    "ok": [
+     "\"lent\"",
+     "'lent'"
+    ],
+    "indice": "Troisième trou : l'étiquette quand la réponse est non : \"lent\"."
+   }
+  ],
+  "bravo": "C'est juste : deux nouvelles informations, sans aucune boucle."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut une colonne niveau avec « grave » au-dessus de 10 minutes, sinon « ok ». Ce code plante : if ne sait pas traiter toute une colonne.",
+   "code": "import numpy as np\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nif commandes[\"retard\"] > 10:\n    commandes[\"niveau\"] = \"grave\"\nelse:\n    commandes[\"niveau\"] = \"ok\"\nprint(commandes)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "commandes": {
+      "$tableau": {
+       "ville": [
+        "Reims",
+        "Lille",
+        "Reims",
+        "Lyon",
+        "Lille",
+        "Paris",
+        "Reims",
+        "Lyon"
+       ],
+       "distance": [
+        95,
+        220,
+        110,
+        470,
+        205,
+        140,
+        90,
+        455
+       ],
+       "poids": [
+        40,
+        100,
+        70,
+        12,
+        65,
+        30,
+        55,
+        80
+       ],
+       "retard": [
+        12,
+        0,
+        30,
+        45,
+        8,
+        0,
+        3,
+        22
+       ],
+       "niveau": [
+        "grave",
+        "ok",
+        "grave",
+        "grave",
+        "ok",
+        "ok",
+        "ok",
+        "grave"
+       ]
+      }
+     }
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/commandes.csv": "donnees/commandes_b.csv"
+      },
+      "attendus": {
+       "commandes": {
+        "$tableau": {
+         "ville": [
+          "Metz",
+          "Nancy",
+          "Reims",
+          "Metz",
+          "Nancy",
+          "Paris"
+         ],
+         "distance": [
+          60,
+          75,
+          130,
+          62,
+          71,
+          145
+         ],
+         "poids": [
+          20,
+          90,
+          45,
+          10,
+          60,
+          25
+         ],
+         "retard": [
+          5,
+          18,
+          11,
+          0,
+          40,
+          16
+         ],
+         "niveau": [
+          "ok",
+          "grave",
+          "grave",
+          "ok",
+          "grave",
+          "grave"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "affiche": [
+     "grave"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : np.where pose la question à chaque ligne.",
+    "fichiers": [
+     "donnees/commandes.csv"
+    ]
+   }
+  },
+  {
+   "consigne": "Celui-ci ne plante pas. On veut le nombre de kilos par kilomètre : pour Reims, 40 kg sur 95 km, donc environ 0.42. Il répond 2.375.",
+   "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"kg_par_km\"] = commandes[\"distance\"] / commandes[\"poids\"]\nprint(commandes)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "commandes": {
+      "$tableau": {
+       "ville": [
+        "Reims",
+        "Lille",
+        "Reims",
+        "Lyon",
+        "Lille",
+        "Paris",
+        "Reims",
+        "Lyon"
+       ],
+       "distance": [
+        95,
+        220,
+        110,
+        470,
+        205,
+        140,
+        90,
+        455
+       ],
+       "poids": [
+        40,
+        100,
+        70,
+        12,
+        65,
+        30,
+        55,
+        80
+       ],
+       "retard": [
+        12,
+        0,
+        30,
+        45,
+        8,
+        0,
+        3,
+        22
+       ],
+       "kg_par_km": [
+        0.42105263157894735,
+        0.45454545454545453,
+        0.6363636363636364,
+        0.02553191489361702,
+        0.3170731707317073,
+        0.21428571428571427,
+        0.6111111111111112,
+        0.17582417582417584
+       ]
+      }
+     }
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/commandes.csv": "donnees/commandes_b.csv"
+      },
+      "attendus": {
+       "commandes": {
+        "$tableau": {
+         "ville": [
+          "Metz",
+          "Nancy",
+          "Reims",
+          "Metz",
+          "Nancy",
+          "Paris"
+         ],
+         "distance": [
+          60,
+          75,
+          130,
+          62,
+          71,
+          145
+         ],
+         "poids": [
+          20,
+          90,
+          45,
+          10,
+          60,
+          25
+         ],
+         "retard": [
+          5,
+          18,
+          11,
+          0,
+          40,
+          16
+         ],
+         "kg_par_km": [
+          0.3333333333333333,
+          1.2,
+          0.34615384615384615,
+          0.16129032258064516,
+          0.8450704225352113,
+          0.1724137931034483
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "affiche": [
+     "kg_par_km"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : kilos par kilomètre, donc les kilos en haut de la division.",
+    "fichiers": [
+     "donnees/commandes.csv"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lis donnees/commandes.csv dans commandes. Ajoute une colonne cout : 0.5 euro par km, plus 0.1 euro par kilo. Ajoute une colonne cher, vraie quand le coût dépasse 60. Range le nombre de commandes chères dans nb_chers et affiche-le.",
+  "indices": [
+   "commandes[\"cout\"] = commandes[\"distance\"] * 0.5 + commandes[\"poids\"] * 0.1",
+   "commandes[\"cher\"] = commandes[\"cout\"] > 60",
+   "nb_chers = commandes[\"cher\"].sum()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "commandes": {
+     "$tableau": {
+      "ville": [
+       "Reims",
+       "Lille",
+       "Reims",
+       "Lyon",
+       "Lille",
+       "Paris",
+       "Reims",
+       "Lyon"
+      ],
+      "distance": [
+       95,
+       220,
+       110,
+       470,
+       205,
+       140,
+       90,
+       455
+      ],
+      "poids": [
+       40,
+       100,
+       70,
+       12,
+       65,
+       30,
+       55,
+       80
+      ],
+      "retard": [
+       12,
+       0,
+       30,
+       45,
+       8,
+       0,
+       3,
+       22
+      ],
+      "cout": [
+       51.5,
+       120.0,
+       62.0,
+       236.2,
+       109.0,
+       73.0,
+       50.5,
+       235.5
+      ],
+      "cher": [
+       false,
+       true,
+       true,
+       true,
+       true,
+       true,
+       false,
+       true
+      ]
+     }
+    },
+    "nb_chers": 6
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/commandes.csv": "donnees/commandes_b.csv"
+     },
+     "attendus": {
+      "commandes": {
+       "$tableau": {
+        "ville": [
+         "Metz",
+         "Nancy",
+         "Reims",
+         "Metz",
+         "Nancy",
+         "Paris"
+        ],
+        "distance": [
+         60,
+         75,
+         130,
+         62,
+         71,
+         145
+        ],
+        "poids": [
+         20,
+         90,
+         45,
+         10,
+         60,
+         25
+        ],
+        "retard": [
+         5,
+         18,
+         11,
+         0,
+         40,
+         16
+        ],
+        "cout": [
+         32.0,
+         46.5,
+         69.5,
+         32.0,
+         41.5,
+         75.0
+        ],
+        "cher": [
+         false,
+         false,
+         true,
+         false,
+         false,
+         true
+        ]
+       }
+      },
+      "nb_chers": 2
+     }
+    }
+   ],
+   "affiche": [
+    "nb_chers"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : tu fabriques tes propres colonnes, et c'est ce qui fait souvent la qualité d'un modèle.",
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  }
+ }
 }

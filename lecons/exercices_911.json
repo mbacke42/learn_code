@@ -1,0 +1,131 @@
+[
+ {
+  "titre": "La liste vide",
+  "consigne": "Écris test_liste_vide : moyenne_retard([]) vaut 0.",
+  "indice": "assert moyenne_retard([]) == 0",
+  "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_liste_vide():\n    assert moyenne_retard([]) == 0\n",
+  "pourquoi": "Le premier cas limite à tester, toujours.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_liste_vide():\n    assert moyenne_retard([]) == 0\n",
+   "bravo": "Juste.",
+   "fonction": "moyenne_retard",
+   "mutants": [
+    {
+     "nom": "plante sur une liste vide",
+     "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    return sum(valeurs) / len(valeurs)\n"
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Un seul élément",
+  "consigne": "Écris test_une_valeur : la moyenne d'une liste d'un seul retard, 7, vaut 7.",
+  "indice": "assert moyenne_retard([7]) == 7",
+  "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_une_valeur():\n    assert moyenne_retard([7]) == 7\n",
+  "pourquoi": "Un seul élément : un autre cas limite classique.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_une_valeur():\n    assert moyenne_retard([7]) == 7\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\[7\\]",
+     "Teste la liste [7]."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le None qui ment",
+  "consigne": "Écris un test qui attrape la version qui compte les None comme 0.",
+  "indice": "Une liste avec un None : [10, None, 20] doit donner 15.",
+  "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, None, 20]) == 15\n",
+  "pourquoi": "Ce bug ne fait aucune erreur : seul un test le voit.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, None, 20]) == 15\n",
+   "bravo": "Juste.",
+   "fonction": "moyenne_retard",
+   "mutants": [
+    {
+     "nom": "compte les None comme des 0",
+     "code": "def moyenne_retard(retards):\n    valeurs = [r or 0 for r in retards]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Répare la fonction",
+  "consigne": "Le total des poids doit ignorer les None et valoir 0 pour une liste vide. Les tests sont écrits : répare total_poids.",
+  "indice": "sum(p for p in poids if p is not None)",
+  "code": "def total_poids(poids):\n    return sum(poids)\n\n\ndef test_avec_none():\n    assert total_poids([100, None, 50]) == 150\n\n\ndef test_vide():\n    assert total_poids([]) == 0\n",
+  "solution": "def total_poids(poids):\n    return sum(p for p in poids if p is not None)\n\n\ndef test_avec_none():\n    assert total_poids([100, None, 50]) == 150\n\n\ndef test_vide():\n    assert total_poids([]) == 0\n",
+  "pourquoi": "sum([]) vaut déjà 0 ; c'est le None qui fait planter sum.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def total_poids(poids):\n    return sum(p for p in poids if p is not None)\n\n\ndef test_avec_none():\n    assert total_poids([100, None, 50]) == 150\n\n\ndef test_vide():\n    assert total_poids([]) == 0\n",
+   "bravo": "Juste.",
+   "caches": "def test_cache():\n    assert total_poids([None, None]) == 0\n"
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le maximum",
+  "consigne": "max_retard(retards) renvoie le plus grand retard en ignorant les None, ou None si la liste ne contient aucune valeur. Écris-la, avec trois tests : un cas normal, la liste vide, un None.",
+  "indice": "valeurs = [r for r in retards if r is not None] ; return max(valeurs) if valeurs else None",
+  "code": "def test_a_ecrire():\n    pass\n",
+  "solution": "def max_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    return max(valeurs) if valeurs else None\n\n\ndef test_normal():\n    assert max_retard([5, 30, 10]) == 30\n\n\ndef test_vide():\n    assert max_retard([]) is None\n\n\ndef test_avec_none():\n    assert max_retard([None, 12]) == 12\n",
+  "pourquoi": "Pour le maximum d'une liste vide, 0 serait un mensonge : None dit « il n'y a pas de valeur ».",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def max_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    return max(valeurs) if valeurs else None\n\n\ndef test_normal():\n    assert max_retard([5, 30, 10]) == 30\n\n\ndef test_vide():\n    assert max_retard([]) is None\n\n\ndef test_avec_none():\n    assert max_retard([None, 12]) == 12\n",
+   "bravo": "Juste.",
+   "min_tests": 3,
+   "caches": "def test_cache():\n    assert max_retard([None]) is None\n    assert max_retard([3]) == 3\n"
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Tous les bugs de la moyenne",
+  "consigne": "Attrape les trois versions cassées de moyenne_retard avec le moins de tests possible (au moins 2).",
+  "indice": "Une liste vide, et une liste avec un None.",
+  "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_vide():\n    assert moyenne_retard([]) == 0\n\n\ndef test_none():\n    assert moyenne_retard([10, None, 20]) == 15\n",
+  "pourquoi": "Deux cas limites bien choisis valent mieux que dix cas normaux.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_vide():\n    assert moyenne_retard([]) == 0\n\n\ndef test_none():\n    assert moyenne_retard([10, None, 20]) == 15\n",
+   "bravo": "Bravo.",
+   "fonction": "moyenne_retard",
+   "mutants": [
+    {
+     "nom": "plante sur une liste vide",
+     "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    return sum(valeurs) / len(valeurs)\n"
+    },
+    {
+     "nom": "compte les None comme des 0",
+     "code": "def moyenne_retard(retards):\n    valeurs = [r or 0 for r in retards]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n"
+    },
+    {
+     "nom": "divise par le nombre total",
+     "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(retards)\n"
+    }
+   ],
+   "min_tests": 2
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

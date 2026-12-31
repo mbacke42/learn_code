@@ -1,0 +1,237 @@
+{
+ "id": 813,
+ "module": "Outils",
+ "etape": 2,
+ "etape_titre": "Terminal : gérer ses fichiers",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 3,
+ "titre": "Comment effacer, et agir sur beaucoup de fichiers d'un coup ?",
+ "sujet": "rm, rmdir, jokers *.csv",
+ "intro": "rm efface un fichier. Attention : pas de corbeille, pas de retour en arrière. Pour agir sur beaucoup de fichiers d'un coup, on utilise un joker : *.csv veut dire « tous les fichiers qui finissent par .csv ». Le terminal remplace le joker par la liste des noms avant de lancer la commande. Le bon réflexe : d'abord ls avec le joker pour voir ce qu'il attrape, puis seulement rm.",
+ "deja": "cp, mv, mkdir (leçons précédentes).",
+ "nouveau": "rm pour effacer un fichier, rm -r pour un dossier, rmdir pour un dossier vide, et le joker * pour viser plusieurs fichiers.",
+ "code": "cd Telechargements\nls *.csv\ncp *.csv ../projet_livraisons/donnees\nrm *.csv\nrm photo_camion.jpg facture_decembre.pdf\nls\nmkdir vide\nrmdir vide",
+ "explications": {
+  "1": {
+   "fr": "On se place dans Telechargements.",
+   "morceaux": [],
+   "sans": "le joker chercherait ailleurs."
+  },
+  "2": {
+   "fr": "D'abord, on regarde ce que le joker attrape : les deux exports.",
+   "morceaux": [
+    [
+     "*.csv",
+     "tous les noms qui finissent par .csv ; * remplace n'importe quels caractères"
+    ]
+   ],
+   "sans": "on effacerait sans savoir quoi."
+  },
+  "3": {
+   "fr": "On les copie tous dans le projet, d'un coup.",
+   "morceaux": [
+    [
+     "cp *.csv dossier",
+     "le terminal écrit tout seul : cp export_mardi.csv export_mercredi.csv dossier"
+    ]
+   ],
+   "sans": "il faudrait copier chaque fichier à la main."
+  },
+  "4": {
+   "fr": "Maintenant qu'ils sont à l'abri, on les efface d'ici.",
+   "morceaux": [
+    [
+     "rm",
+     "remove : efface, sans corbeille"
+    ]
+   ],
+   "sans": "les doublons resteraient."
+  },
+  "5": {
+   "fr": "rm accepte plusieurs noms.",
+   "morceaux": [],
+   "sans": "la photo et la facture resteraient."
+  },
+  "6": {
+   "fr": "Il ne reste que les notes.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas."
+  },
+  "7": {
+   "fr": "Un dossier pour essayer rmdir.",
+   "morceaux": [],
+   "sans": "rmdir n'aurait rien à effacer."
+  },
+  "8": {
+   "fr": "rmdir efface un dossier, seulement s'il est vide : une sécurité.",
+   "morceaux": [
+    [
+     "rmdir",
+     "efface un dossier vide"
+    ],
+    [
+     "rm -r",
+     "efface un dossier et tout ce qu'il contient : à manier avec soin"
+    ]
+   ],
+   "sans": "le dossier vide resterait."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Telechargements contient export_mardi.csv, export_mercredi.csv et notes.txt.",
+   "ligne": "ls export_*",
+   "question": "Qu'affiche-t-on ?",
+   "choix": [
+    [
+     "Les deux exports",
+     "Oui : tout ce qui commence par export_."
+    ],
+    [
+     "Les trois fichiers",
+     "Non : notes.txt ne commence pas par export_."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Tu as tapé rm rapport.csv par erreur.",
+   "ligne": "Comment le récupérer ?",
+   "question": "Que faire ?",
+   "choix": [
+    [
+     "Dans la corbeille",
+     "Non : rm ne passe pas par la corbeille."
+    ],
+    [
+     "On ne peut pas, sauf sauvegarde ou Git",
+     "Oui : c'est pour ça qu'on regarde avec ls avant, et qu'on garde son projet dans Git."
+    ],
+    [
+     "rm -u l'annule",
+     "Non, ça n'existe pas."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le dossier vieux contient trois fichiers.",
+   "ligne": "rmdir vieux",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Il est effacé",
+     "Non : rmdir refuse un dossier qui n'est pas vide."
+    ],
+    [
+     "Une erreur : Directory not empty",
+     "Oui : c'est une sécurité. rm -r vieux effacerait tout."
+    ],
+    [
+     "Seuls les fichiers partent",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le nettoyage.",
+  "code": "cd Telechargements\nls ___\n___ *.csv ../projet_livraisons/donnees\n___ *.csv\nrm photo_camion.jpg facture_decembre.pdf\nls\nmkdir vide\n___ vide",
+  "trous": [
+   {
+    "ok": [
+     "*.csv"
+    ],
+    "indice": "Le joker des fichiers CSV."
+   },
+   {
+    "ok": [
+     "cp"
+    ],
+    "indice": "On copie avant d'effacer."
+   },
+   {
+    "ok": [
+     "rm"
+    ],
+    "indice": "Quelle commande efface ?"
+   },
+   {
+    "ok": [
+     "rmdir"
+    ],
+    "indice": "Quelle commande efface un dossier vide ?"
+   }
+  ],
+  "bravo": "C'est juste : on regarde, on met à l'abri, puis seulement on efface."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut effacer le dossier vieux_exports et tout ce qu'il contient. rm refuse.",
+   "code": "mkdir vieux_exports\ntouch vieux_exports/a.csv\nrm vieux_exports",
+   "exercice": {
+    "terminal": true,
+    "solution": "mkdir vieux_exports\ntouch vieux_exports/a.csv\nrm -r vieux_exports",
+    "bravo": "Réparé : rm -r pour un dossier et son contenu. À utiliser en regardant bien le nom."
+   }
+  },
+  {
+   "consigne": "On voulait effacer seulement les exports, mais tout Telechargements y passe. Corrige le joker.",
+   "code": "cd Telechargements\nrm *",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd Telechargements\nrm export_*",
+    "bravo": "Réparé : export_* ne vise que les exports. Le joker * tout seul attrape tout le dossier.",
+    "pieges": [
+     [
+      "cd Telechargements\nrm *.csv",
+      "Juste aussi ici, mais vise les exports par leur début de nom : export_*."
+     ]
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans Telechargements, regarde d'abord avec ls ce que le joker *.csv attrape. Déplace ensuite tous ces fichiers dans ~/projet_livraisons/donnees (d'un coup), puis efface photo_camion.jpg.",
+  "indices": [
+   "ls *.csv",
+   "mv *.csv ~/projet_livraisons/donnees",
+   "rm photo_camion.jpg"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\nls *.csv\nmv *.csv ~/projet_livraisons/donnees\nrm photo_camion.jpg",
+   "bravo": "C'est juste : regarder, ranger, puis effacer.",
+   "requis": [
+    [
+     "ls \\*\\.csv",
+     "Commence par regarder avec ls *.csv."
+    ],
+    [
+     "mv \\*\\.csv",
+     "Déplace avec le joker *.csv."
+    ]
+   ]
+  }
+ }
+}

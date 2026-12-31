@@ -1,0 +1,202 @@
+{
+ "id": 922,
+ "module": "Outils",
+ "etape": 18,
+ "etape_titre": "pytest : tester sans se répéter",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 2,
+ "titre": "Comment préparer des données de test une seule fois ?",
+ "sujet": "@pytest.fixture",
+ "intro": "Beaucoup de tests ont besoin des mêmes données : un petit tableau de livraisons, par exemple. Plutôt que de le recréer dans chaque test, on écrit une fixture : une fonction marquée @pytest.fixture qui prépare les données. Un test qui a un paramètre du même nom les reçoit automatiquement. Chaque test reçoit un tableau tout neuf : si un test le modifie, les autres ne sont pas touchés.",
+ "deja": "Les DataFrames pandas (Fondements) et les leçons précédentes.",
+ "nouveau": "@pytest.fixture pour préparer des données, et les recevoir en paramètre d'un test.",
+ "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_reims(livraisons):\n    assert retard_moyen(livraisons, \"Reims\") == 10\n\n\ndef test_tagnon(livraisons):\n    assert retard_moyen(livraisons, \"Tagnon\") == 30",
+ "explications": {
+  "17": {
+   "fr": "pytest voit le paramètre livraisons, lance la fixture du même nom, et passe le tableau au test. Reims : (5 + 15) / 2 = 10.",
+   "morceaux": [
+    [
+     "@pytest.fixture",
+     "une fonction qui prépare des données pour les tests"
+    ],
+    [
+     "def test_reims(livraisons)",
+     "le nom du paramètre choisit la fixture"
+    ]
+   ],
+   "sans": "le tableau serait recopié dans chaque test."
+  },
+  "21": {
+   "fr": "Même fixture, tableau tout neuf, autre ville : 30.",
+   "morceaux": [
+    [
+     "tout neuf",
+     "la fixture est relancée pour chaque test"
+    ]
+   ],
+   "sans": "il faudrait recopier le tableau une deuxième fois."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le test s'appelle test_reims(livraisons).",
+   "ligne": "Il y a une fixture livraisons.",
+   "question": "Que reçoit le paramètre ?",
+   "choix": [
+    [
+     "Rien : il faut appeler livraisons()",
+     "Non : pytest l'appelle pour toi."
+    ],
+    [
+     "Le DataFrame renvoyé par la fixture",
+     "Oui."
+    ],
+    [
+     "La fonction elle-même",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "test_reims supprime une ligne du tableau.",
+   "ligne": "test_tagnon tourne ensuite.",
+   "question": "Voit-il la ligne supprimée ?",
+   "choix": [
+    [
+     "Oui",
+     "Non."
+    ],
+    [
+     "Non : chaque test reçoit un tableau neuf",
+     "Oui : les tests restent indépendants."
+    ],
+    [
+     "Ça dépend de l'ordre",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On oublie @pytest.fixture au-dessus de def livraisons.",
+   "ligne": "pytest",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Rien de grave",
+     "Non."
+    ],
+    [
+     "pytest ne trouve pas la fixture livraisons",
+     "Oui : sans le décorateur, ce n'est qu'une fonction."
+    ],
+    [
+     "Le test reçoit None",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la fixture et son test.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.___\ndef livraisons():\n    return pd.___({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_reims(___):\n    assert retard_moyen(livraisons, \"Reims\") == ___\n\n\ndef test_tagnon(livraisons):\n    assert retard_moyen(livraisons, \"Tagnon\") == 30",
+  "trous": [
+   {
+    "ok": [
+     "fixture"
+    ],
+    "indice": "Le décorateur qui prépare des données."
+   },
+   {
+    "ok": [
+     "DataFrame"
+    ],
+    "indice": "Le tableau pandas."
+   },
+   {
+    "ok": [
+     "livraisons"
+    ],
+    "indice": "Le nom de la fixture, en paramètre."
+   },
+   {
+    "ok": [
+     "10"
+    ],
+    "indice": "La moyenne de Reims."
+   }
+  ],
+  "bravo": "C'est juste : les données sont préparées une fois, pour tous les tests."
+ },
+ "reparer": [
+  {
+   "consigne": "pytest ne trouve pas la fixture : il manque le décorateur. Répare.",
+   "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\ndef livraisons():\n    return pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\"], \"retard\": [5, 30]})\n\n\ndef test_reims(livraisons):\n    assert retard_moyen(livraisons, \"Reims\") == 5\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\"], \"retard\": [5, 30]})\n\n\ndef test_reims(livraisons):\n    assert retard_moyen(livraisons, \"Reims\") == 5\n",
+    "bravo": "Réparé : la fixture est déclarée."
+   }
+  },
+  {
+   "consigne": "Le même tableau est recopié dans deux tests. Mets-le dans une fixture livraisons, et fais-la recevoir par les deux tests.",
+   "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\ndef test_reims():\n    df = pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"retard\": [5, 30, 15]})\n    assert retard_moyen(df, \"Reims\") == 10\n\n\ndef test_tagnon():\n    df = pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"retard\": [5, 30, 15]})\n    assert retard_moyen(df, \"Tagnon\") == 30\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_reims(livraisons):\n    assert retard_moyen(livraisons, \"Reims\") == 10\n\n\ndef test_tagnon(livraisons):\n    assert retard_moyen(livraisons, \"Tagnon\") == 30\n",
+    "bravo": "Réparé : les données sont écrites une seule fois.",
+    "requis": [
+     [
+      "@pytest\\.fixture",
+      "Écris une fixture."
+     ],
+     [
+      "def test_reims\\(livraisons\\)",
+      "test_reims doit recevoir la fixture livraisons."
+     ]
+    ],
+    "interdits": [
+     [
+      "def test_\\w+\\(\\):\\s*\\n\\s*df\\s*=",
+      "Un test recrée encore le tableau."
+     ]
+    ],
+    "min_tests": 2
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une fixture colis (un DataFrame avec une colonne poids : 10, 600, 40) et un test qui vérifie que nb_lourds(colis) vaut 1. Il doit attraper deux versions cassées : seuil à 50 au lieu de 500, et >= au lieu de >.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nb_lourds(df):\n    return int((df[\"poids\"] > 500).sum())\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "@pytest.fixture\ndef colis():\n    return pd.DataFrame({\"poids\": [10, 600, 40]})",
+   "Pour attraper >=, ajoute un colis de 500 kg tout pile : [10, 600, 40, 500] donne toujours 1."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nb_lourds(df):\n    return int((df[\"poids\"] > 500).sum())\n\n\n@pytest.fixture\ndef colis():\n    return pd.DataFrame({\"poids\": [10, 600, 40, 500]})\n\n\ndef test_nb_lourds(colis):\n    assert nb_lourds(colis) == 1\n",
+   "bravo": "C'est juste : la fixture contient les bons cas, et le test attrape les deux bugs.",
+   "requis": [
+    [
+     "@pytest\\.fixture",
+     "Écris une fixture."
+    ]
+   ],
+   "fonction": "nb_lourds",
+   "mutants": [
+    {
+     "nom": "seuil à 50",
+     "code": "def nb_lourds(df):\n    return int((df[\"poids\"] > 50).sum())\n"
+    },
+    {
+     "nom": ">= au lieu de >",
+     "code": "def nb_lourds(df):\n    return int((df[\"poids\"] >= 500).sum())\n"
+    }
+   ]
+  }
+ }
+}

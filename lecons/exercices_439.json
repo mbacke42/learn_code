@@ -1,0 +1,202 @@
+[
+ {
+  "titre": "Tester le guichet de santé",
+  "consigne": "Écris test_sante, qui vérifie que /sante répond 200, puis lance-le et affiche « Tests réussis ».",
+  "indice": "def test_sante(): assert client.get(\"/sante\").status_code == 200",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\nclient = TestClient(app)\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\nclient = TestClient(app)\n\ndef test_sante():\n    assert client.get(\"/sante\").status_code == 200\n\ntest_sante()\nprint(\"Tests réussis\")\n",
+  "pourquoi": "Le premier test de toute API : est-ce qu'elle répond ?",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "def test_sante",
+     "Écris la fonction test_sante."
+    ],
+    [
+     "status_code\\s*==\\s*200",
+     "Vérifie le code 200."
+    ],
+    [
+     "\\ntest_sante\\(\\)",
+     "Lance test_sante()."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Vérifier le contenu",
+  "consigne": "Écris test_contenu, qui vérifie que /sante renvoie exactement {\"ok\": True}. Lance-le.",
+  "indice": "assert client.get(\"/sante\").json() == {\"ok\": True}",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\nclient = TestClient(app)\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\nclient = TestClient(app)\n\ndef test_contenu():\n    assert client.get(\"/sante\").json() == {\"ok\": True}\n\ntest_contenu()\nprint(\"Tests réussis\")\n",
+  "pourquoi": "Le code dit que la réponse est arrivée ; le contenu dit qu'elle est juste.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\.json\\(\\)\\s*==",
+     "Compare r.json() au contenu attendu."
+    ],
+    [
+     "\\ntest_contenu\\(\\)",
+     "Lance test_contenu()."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Tester le refus",
+  "consigne": "Écris test_refus : /prix?km=abc doit répondre 422. Lance-le.",
+  "indice": "assert client.get(\"/prix?km=abc\").status_code == 422",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/prix\")\ndef prix(km: float):\n    return {\"prix\": round(5 + 0.8 * km, 2)}\n\nclient = TestClient(app)\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/prix\")\ndef prix(km: float):\n    return {\"prix\": round(5 + 0.8 * km, 2)}\n\nclient = TestClient(app)\n\ndef test_refus():\n    assert client.get(\"/prix?km=abc\").status_code == 422\n\ntest_refus()\nprint(\"Tests réussis\")\n",
+  "pourquoi": "On teste aussi ce qui doit être refusé : c'est ce qui protège le modèle des données absurdes.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "status_code\\s*==\\s*422",
+     "Vérifie le code 422."
+    ],
+    [
+     "\\ntest_refus\\(\\)",
+     "Lance test_refus()."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Tester le colis inconnu",
+  "consigne": "Écris test_inconnu : /colis/P99 répond 404, et son detail vaut « colis inconnu ». Lance-le.",
+  "indice": "r = client.get(\"/colis/P99\"), puis assert r.status_code == 404 et assert r.json()[\"detail\"] == \"colis inconnu\".",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\"}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=404, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nclient = TestClient(app)\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\"}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=404, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nclient = TestClient(app)\n\ndef test_inconnu():\n    r = client.get(\"/colis/P99\")\n    assert r.status_code == 404\n    assert r.json()[\"detail\"] == \"colis inconnu\"\n\ntest_inconnu()\nprint(\"Tests réussis\")\n",
+  "pourquoi": "Le message d'erreur fait partie de l'API : celui qui l'appelle s'en sert. Il mérite un test.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "status_code\\s*==\\s*404",
+     "Vérifie le code 404."
+    ],
+    [
+     "\\[\\\"detail\\\"\\]",
+     "Vérifie aussi le message, dans r.json()[\"detail\"]."
+    ],
+    [
+     "\\ntest_inconnu\\(\\)",
+     "Lance test_inconnu()."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Un test qui trouve le bug",
+  "consigne": "Les tests sont justes, mais l'un échoue. Trouve le bug dans l'API et répare-le, sans toucher aux tests.",
+  "indice": "Lis l'erreur : quel assert échoue ? Compare la réponse de l'API à ce que le test attend.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/vitesse\")\ndef vitesse(km: float, minutes: float):\n    return {\"kmh\": round(km / minutes * 60, 1) if minutes > 60 else round(km / minutes, 1)}\n\nclient = TestClient(app)\n\ndef test_vitesse():\n    assert client.get(\"/vitesse?km=120&minutes=90\").json() == {\"kmh\": 80.0}\n    assert client.get(\"/vitesse?km=60&minutes=30\").json() == {\"kmh\": 120.0}\n\ntest_vitesse()\nprint(\"Tests réussis\")\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\n\n@app.get(\"/vitesse\")\ndef vitesse(km: float, minutes: float):\n    return {\"kmh\": round(km / minutes * 60, 1)}\n\nclient = TestClient(app)\n\ndef test_vitesse():\n    assert client.get(\"/vitesse?km=120&minutes=90\").json() == {\"kmh\": 80.0}\n    assert client.get(\"/vitesse?km=60&minutes=30\").json() == {\"kmh\": 120.0}\n\ntest_vitesse()\nprint(\"Tests réussis\")\n",
+  "pourquoi": "Le premier cas passait : sans le deuxième test, le bug serait parti en production. Plusieurs cas, dont des cas différents, c'est la règle.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "client.get('/vitesse?km=60&minutes=30').json()",
+     "attendu": {
+      "kmh": 120.0
+     }
+    }
+   ],
+   "requis": [
+    [
+     "\\{\\\"kmh\\\":\\s*120\\.0\\}",
+     "Ne change pas les tests : ils sont justes."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Les tests de l'API du projet",
+  "consigne": "Voici l'API de prévision du projet. Écris trois tests : la réponse pour 120 km et un trafic de 80 est 0.789 ; la probabilité est entre 0 et 1 pour 30 km et un trafic de 10 ; et une distance « abc » est refusée (422). Lance-les.",
+  "indice": "Trois fonctions test_…, chacune avec client.get(…) et un assert. Pour l'encadrement : assert 0 <= p <= 1.",
+  "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nclient = TestClient(app)\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nclient = TestClient(app)\n\ndef test_valeur():\n    assert client.get(\"/prevoir?distance=120&trafic=80\").json() == {\"proba_retard\": 0.789}\n\ndef test_encadrement():\n    p = client.get(\"/prevoir?distance=30&trafic=10\").json()[\"proba_retard\"]\n    assert 0 <= p <= 1\n\ndef test_refus():\n    assert client.get(\"/prevoir?distance=abc&trafic=10\").status_code == 422\n\ntest_valeur()\ntest_encadrement()\ntest_refus()\nprint(\"Tests réussis\")\n",
+  "pourquoi": "Ce sont exactement les vérifications que tu feras dans le projet, avant de mettre l'API dans Docker.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "Juste : ton API est prête pour le projet.",
+   "requis": [
+    [
+     "(def test_[\\s\\S]*){3}",
+     "Écris trois fonctions de test."
+    ],
+    [
+     "0\\.789",
+     "Vérifie la valeur exacte pour 120 km et un trafic de 80 : 0.789."
+    ],
+    [
+     "status_code\\s*==\\s*422",
+     "Vérifie le refus : 422."
+    ],
+    [
+     "<=",
+     "Vérifie que la probabilité est entre 0 et 1."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

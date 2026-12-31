@@ -1,0 +1,210 @@
+{
+ "id": 812,
+ "module": "Outils",
+ "etape": 2,
+ "etape_titre": "Terminal : gérer ses fichiers",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 2,
+ "titre": "Comment ranger ses fichiers : copier, déplacer, renommer ?",
+ "sujet": "cp, mv, renommer",
+ "intro": "Le dossier Telechargements déborde. On range : l'export du mardi va dans les données brutes du projet, les notes sont copiées dans le projet, et la photo reçoit un nom plus clair. cp copie (l'original reste), mv déplace (l'original disparaît). Et renommer, pour le terminal, c'est déplacer au même endroit sous un autre nom.",
+ "deja": "Les chemins (.. et ~) et mkdir.",
+ "nouveau": "cp pour copier, mv pour déplacer ou renommer, vers un dossier ou un nouveau nom.",
+ "code": "cd Telechargements\nmkdir ../projet_livraisons/donnees/brut\nmv export_mardi.csv ../projet_livraisons/donnees/brut\ncp notes.txt ../projet_livraisons\nmv photo_camion.jpg camion.jpg\nls\nls ../projet_livraisons/donnees/brut",
+ "explications": {
+  "1": {
+   "fr": "On se place dans Telechargements.",
+   "morceaux": [],
+   "sans": "les noms des fichiers ne seraient pas trouvés."
+  },
+  "2": {
+   "fr": "On prépare un dossier brut dans les données du projet.",
+   "morceaux": [],
+   "sans": "mv ne trouverait pas de dossier où ranger."
+  },
+  "3": {
+   "fr": "L'export part dans le dossier brut : il n'est plus dans Telechargements.",
+   "morceaux": [
+    [
+     "mv source destination",
+     "déplace ; si la destination est un dossier, le fichier y garde son nom"
+    ]
+   ],
+   "sans": "l'export resterait mélangé aux téléchargements."
+  },
+  "4": {
+   "fr": "Les notes sont copiées dans le projet : il y en a maintenant deux.",
+   "morceaux": [
+    [
+     "cp source destination",
+     "copie ; l'original reste à sa place"
+    ]
+   ],
+   "sans": "les notes ne seraient pas dans le projet."
+  },
+  "5": {
+   "fr": "Renommer, c'est déplacer au même endroit sous un autre nom.",
+   "morceaux": [
+    [
+     "mv ancien nouveau",
+     "si nouveau n'est pas un dossier, le fichier change de nom"
+    ]
+   ],
+   "sans": "la photo garderait son nom."
+  },
+  "6": {
+   "fr": "Telechargements : l'export est parti, la photo a changé de nom, les notes sont restées.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas."
+  },
+  "7": {
+   "fr": "L'export est bien arrivé dans brut.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas l'arrivée."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "cp notes.txt ../projet_livraisons",
+   "ligne": "Après la commande",
+   "question": "Combien de fichiers notes.txt existe-t-il ?",
+   "choix": [
+    [
+     "1",
+     "Non : cp laisse l'original."
+    ],
+    [
+     "2",
+     "Oui : l'original et sa copie."
+    ],
+    [
+     "0",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "mv rapport.txt bilan.txt, et bilan.txt n'est pas un dossier.",
+   "ligne": "Que fait mv ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Il copie",
+     "Non."
+    ],
+    [
+     "Il renomme rapport.txt en bilan.txt",
+     "Oui."
+    ],
+    [
+     "Il crée un dossier bilan.txt",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "bilan.txt existe déjà et contient d'autres lignes.",
+   "ligne": "mv rapport.txt bilan.txt",
+   "question": "Que devient l'ancien bilan.txt ?",
+   "choix": [
+    [
+     "Il est gardé à côté",
+     "Non."
+    ],
+    [
+     "Il est écrasé, sans question",
+     "Oui : attention, pas de corbeille. mv -i demanderait avant."
+    ],
+    [
+     "mv refuse",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le rangement.",
+  "code": "cd Telechargements\n___ ../projet_livraisons/donnees/brut\n___ export_mardi.csv ../projet_livraisons/donnees/brut\n___ notes.txt ../projet_livraisons\n___ photo_camion.jpg camion.jpg\nls\nls ../projet_livraisons/donnees/brut",
+  "trous": [
+   {
+    "ok": [
+     "mkdir"
+    ],
+    "indice": "Il faut d'abord créer le dossier brut."
+   },
+   {
+    "ok": [
+     "mv"
+    ],
+    "indice": "Déplacer, c'est quelle commande ?"
+   },
+   {
+    "ok": [
+     "cp"
+    ],
+    "indice": "Copier, c'est quelle commande ?"
+   },
+   {
+    "ok": [
+     "mv"
+    ],
+    "indice": "Renommer, c'est encore quelle commande ?"
+   }
+  ],
+  "bravo": "C'est juste : Telechargements est rangé."
+ },
+ "reparer": [
+  {
+   "consigne": "On voulait garder une copie de la facture dans Telechargements, mais elle a disparu.",
+   "code": "mkdir compta\nmv Telechargements/facture_decembre.pdf compta",
+   "exercice": {
+    "terminal": true,
+    "solution": "mkdir compta\ncp Telechargements/facture_decembre.pdf compta",
+    "bravo": "Réparé : cp garde l'original, mv le déplace."
+   }
+  },
+  {
+   "consigne": "On voulait renommer notes.txt en a_faire.txt, mais la commande ne marche pas.",
+   "code": "cd Telechargements\ncp notes.txt a_faire.txt",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd Telechargements\nmv notes.txt a_faire.txt",
+    "bravo": "Réparé : renommer, c'est mv. cp aurait gardé deux fichiers."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Range Telechargements : crée le dossier ~/projet_livraisons/donnees/brut, déplaces-y les deux exports (mardi et mercredi), copie notes.txt dans ~/projet_livraisons, et renomme facture_decembre.pdf en facture_2026_12.pdf.",
+  "indices": [
+   "mkdir ~/projet_livraisons/donnees/brut",
+   "mv peut déplacer plusieurs fichiers d'un coup vers un dossier.",
+   "mv facture_decembre.pdf facture_2026_12.pdf"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\nmkdir ~/projet_livraisons/donnees/brut\nmv export_mardi.csv export_mercredi.csv ~/projet_livraisons/donnees/brut\ncp notes.txt ~/projet_livraisons\nmv facture_decembre.pdf facture_2026_12.pdf",
+   "bravo": "C'est juste : chaque fichier est à sa place.",
+   "verifier": [
+    "fichiers"
+   ]
+  }
+ }
+}

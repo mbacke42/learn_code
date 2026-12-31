@@ -1,9 +1,9 @@
 {
- "module": "Ingénierie de données",
+ "module": "Outils",
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 451,
- "etape": 6,
+ "etape": 13,
  "numero": 1,
  "titre": "Comment lancer plusieurs conteneurs d'un coup ?",
  "sujet": "compose.yaml, docker compose up",
@@ -16,7 +16,7 @@
   ]
  },
  "intro": "Un vrai projet de data, c'est souvent plusieurs programmes : une base de données, un outil de tableaux de bord, une API, un traitement. Plutôt que d'enchaîner les docker run avec toutes leurs options, on les décrit une fois dans compose.yaml, et une seule commande lance tout. Ici, l'appli lance pour toi docker compose up -d, puis docker compose ps et un curl.",
- "deja": "docker run avec -p, -e et -v (étape 4).",
+ "deja": "docker run avec -p, -e et -v (étape « Docker : ports, variables et volumes »).",
  "nouveau": "Écrire un compose.yaml : un bloc par service, avec image, environment, ports, volumes et depends_on, et les volumes déclarés tout en bas.",
  "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:",
  "explications": {

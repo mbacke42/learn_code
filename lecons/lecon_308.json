@@ -1,11 +1,11 @@
 {
   "id": 308,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 3,
   "titre": "Et si j'écrivais du SQL ?",
   "intro": "SQL est le langage des bases de données, et on te le demandera dans presque tous les métiers de la data. Spark le comprend aussi : la même question peut s'écrire des deux façons, et il en fait le même genre de plan.",
-  "deja": "Filtrer, regrouper et ranger avec des méthodes Spark, et les requêtes SQL du module Ingénierie de données.",
+  "deja": "Filtrer, regrouper et ranger avec des méthodes Spark, et les requêtes SQL de l'étape « SQL ».",
   "nouveau": "Donner un nom de table à un DataFrame, et l'interroger en SQL.",
   "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\npar_ville = spark.sql(\"\"\"\n    SELECT ville, AVG(retard) AS moyenne\n    FROM colis\n    WHERE poids > 10\n    GROUP BY ville\n    ORDER BY moyenne DESC\n\"\"\")\npar_ville.show()",
   "explications": {

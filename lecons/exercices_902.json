@@ -1,0 +1,127 @@
+[
+ {
+  "titre": "Répare le tarif",
+  "consigne": "Les tests sont justes. Répare prix_livraison.",
+  "indice": "Il manque les 5 € de base.",
+  "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+  "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+  "pourquoi": "On répare la fonction, jamais le test (sauf si le test se trompe).",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+   "bravo": "Juste.",
+   "caches": "def test_cache():\n    assert prix_livraison(30) == 8\n"
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le mauvais coefficient",
+  "consigne": "Cette fois, la fonction ajoute bien 5, mais avec 1 € par kilo au lieu de 10 centimes. Lis l'échec et répare.",
+  "indice": "pytest montre 15 au lieu de 6 pour 10 kg : 10 de trop.",
+  "code": "def prix_livraison(poids):\n    return 5 + poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+  "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+  "pourquoi": "Le cas vide réussit (5 == 5) : c'est le signe que la base est bonne et que le bug est dans la partie par kilo.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+   "bravo": "Juste.",
+   "caches": "def test_cache():\n    assert prix_livraison(50) == 10\n"
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Un test qui se trompe",
+  "consigne": "La fonction est juste. C'est un test qui affirme une erreur : un colis de 20 kg coûte 7 €, pas 6. Corrige le test.",
+  "indice": "5 + 0,1 × 20 = 7.",
+  "code": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_20_kg():\n    assert prix_livraison(20) == 6\n",
+  "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_20_kg():\n    assert prix_livraison(20) == 7\n",
+  "pourquoi": "Ça arrive aussi : avant de réparer, on vérifie à la main qui a raison.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_20_kg():\n    assert prix_livraison(20) == 7\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "prix_livraison\\(20\\)",
+     "Garde le test de 20 kg."
+    ]
+   ],
+   "fonction": "prix_livraison",
+   "mutants": [
+    {
+     "nom": "oublie la base",
+     "code": "def prix_livraison(poids):\n    return 0.1 * poids\n"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le plafond du tarif",
+  "consigne": "Nouveau : le prix ne dépasse jamais 50 €. Les tests sont écrits (dont un pour 1000 kg). Change la fonction.",
+  "indice": "return min(5 + 0.1 * poids, 50)",
+  "code": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n\n\ndef test_plafond():\n    assert prix_livraison(1000) == 50\n",
+  "solution": "def prix_livraison(poids):\n    return min(5 + 0.1 * poids, 50)\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n\n\ndef test_plafond():\n    assert prix_livraison(1000) == 50\n",
+  "pourquoi": "Les anciens tests restent : ils vérifient que le plafond n'a rien cassé pour les petits colis.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return min(5 + 0.1 * poids, 50)\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n\n\ndef test_plafond():\n    assert prix_livraison(1000) == 50\n",
+   "bravo": "Juste.",
+   "caches": "def test_cache():\n    assert prix_livraison(2000) == 50\n    assert prix_livraison(100) == 15\n"
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Attrape le bug du tarif",
+  "consigne": "Écris des tests pour prix_livraison (la bonne version) qui attrapent deux versions cassées : l'une oublie la base, l'autre compte 1 € par kilo.",
+  "indice": "Un colis de 10 kg suffit-il pour les deux ? Vérifie : la première donne 1, la seconde 15.",
+  "code": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_10_kg():\n    assert prix_livraison(10) == 6\n",
+  "pourquoi": "Un seul cas bien choisi peut attraper plusieurs bugs.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_10_kg():\n    assert prix_livraison(10) == 6\n",
+   "bravo": "Bravo.",
+   "fonction": "prix_livraison",
+   "mutants": [
+    {
+     "nom": "oublie la base",
+     "code": "def prix_livraison(poids):\n    return 0.1 * poids\n"
+    },
+    {
+     "nom": "1 € par kilo",
+     "code": "def prix_livraison(poids):\n    return 5 + poids\n"
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Tarif express",
+  "consigne": "Écris prix_express(poids), qui vaut le double de prix_livraison, et deux tests pour elle (0 kg donne 10, 10 kg donne 12).",
+  "indice": "def prix_express(poids): return 2 * prix_livraison(poids)",
+  "code": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef prix_express(poids):\n    return 2 * prix_livraison(poids)\n\n\ndef test_express_vide():\n    assert prix_express(0) == 10\n\n\ndef test_express_10_kg():\n    assert prix_express(10) == 12\n",
+  "pourquoi": "Une fonction qui en utilise une autre se teste pareil : si prix_livraison casse, ces tests le diront aussi.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef prix_express(poids):\n    return 2 * prix_livraison(poids)\n\n\ndef test_express_vide():\n    assert prix_express(0) == 10\n\n\ndef test_express_10_kg():\n    assert prix_express(10) == 12\n",
+   "bravo": "Bravo.",
+   "min_tests": 2,
+   "requis": [
+    [
+     "prix_express\\(",
+     "Teste prix_express."
+    ]
+   ],
+   "caches": "def test_cache():\n    assert prix_express(50) == 20\n"
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

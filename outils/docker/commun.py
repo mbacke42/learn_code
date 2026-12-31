@@ -7,7 +7,7 @@ ICI = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ICI))
 import moteur_docker as md
 
-MODULE = "Ingénierie de données"
+MODULE = "Outils"
 
 
 def ex(solution, bravo, **k):
@@ -82,4 +82,6 @@ def ecrire(L, EXOS, PARCOURS, etape, titre, but, apres):
     P[i:i] = [{"id": x["id"], "module": MODULE, "etape": etape, "etape_titre": titre, "but": but, "numero": k + 1, "titre": x["titre"], "sujet": x["sujet"],
                **({"conseil": x["conseil"]} if x.get("conseil") else {})} for k, x in enumerate(PARCOURS)]
     p.write_text(json.dumps(P, ensure_ascii=False, indent=2), encoding="utf-8")
+    import sys as _s; _s.path.insert(0, str(ICI / "outils" / "modules"))
+    from modules import reorganiser; reorganiser(False)   # range les modules et les étapes (Outils, Ingénierie de données)
     print("écrit :", [l["id"] for l in L])

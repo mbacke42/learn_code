@@ -1,109 +1,109 @@
 {
-  "id": 115,
-  "module": "Fondements Python pour la data",
-  "etape": 3,
-  "numero": 5,
-  "type": "projet",
-  "titre": "Mini-projet : interroger un fichier",
-  "intro": "On te donne un fichier que tu n'as jamais vu. À toi de l'ouvrir, de le regarder, puis de répondre à quatre questions.",
-  "deja": "Ouvrir un fichier, choisir des colonnes, filtrer des lignes.",
-  "nouveau": "Enchaîner ces gestes pour répondre à une vraie question.",
-  "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Le fichier donnees/tournees.csv contient les tournées de trois chauffeurs. Commence par regarder ses premières lignes avec head. Ton programme doit marcher aussi avec un autre fichier du même genre.",
-    "code": "import pandas as pd\n\ntournees = pd.read_csv(\"donnees/tournees.csv\")\nprint(tournees.head())\n",
-    "objectifs": [
-      [
-        "nombre",
-        "Le nombre de tournées"
+ "id": 115,
+ "module": "Fondements Python pour la data",
+ "etape": 4,
+ "numero": 5,
+ "type": "projet",
+ "titre": "Mini-projet : interroger un fichier",
+ "intro": "On te donne un fichier que tu n'as jamais vu. À toi de l'ouvrir, de le regarder, puis de répondre à quatre questions.",
+ "deja": "Ouvrir un fichier, choisir des colonnes, filtrer des lignes.",
+ "nouveau": "Enchaîner ces gestes pour répondre à une vraie question.",
+ "ecrire": {
+  "titre": "À toi de jouer",
+  "consigne": "Le fichier donnees/tournees.csv contient les tournées de trois chauffeurs. Commence par regarder ses premières lignes avec head. Ton programme doit marcher aussi avec un autre fichier du même genre.",
+  "code": "import pandas as pd\n\ntournees = pd.read_csv(\"donnees/tournees.csv\")\nprint(tournees.head())\n",
+  "objectifs": [
+   [
+    "nombre",
+    "Le nombre de tournées"
+   ],
+   [
+    "retard_moyen",
+    "Le retard moyen, en minutes"
+   ],
+   [
+    "graves",
+    "Un tableau des tournées de plus de 15 minutes de retard, avec seulement les colonnes chauffeur, ville et retard"
+   ],
+   [
+    "part_graves",
+    "Le pourcentage de tournées graves, affiché et sans arrondi"
+   ]
+  ],
+  "indices": [
+   "nombre = len(tournees), et retard_moyen = tournees[\"retard\"].mean()",
+   "graves se fait en deux temps : d'abord le filtre sur les lignes, ensuite les colonnes avec deux paires de crochets.",
+   "part_graves = len(graves) / nombre * 100"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nombre": 12,
+    "retard_moyen": 15.0,
+    "graves": {
+     "$tableau": {
+      "chauffeur": [
+       "Awa",
+       "Léa",
+       "Awa"
       ],
-      [
-        "retard_moyen",
-        "Le retard moyen, en minutes"
+      "ville": [
+       "Paris",
+       "Lyon",
+       "Lyon"
       ],
-      [
-        "graves",
-        "Un tableau des tournées de plus de 15 minutes de retard, avec seulement les colonnes chauffeur, ville et retard"
-      ],
-      [
-        "part_graves",
-        "Le pourcentage de tournées graves, affiché et sans arrondi"
+      "retard": [
+       33,
+       56,
+       25
       ]
-    ],
-    "indices": [
-      "nombre = len(tournees), et retard_moyen = tournees[\"retard\"].mean()",
-      "graves se fait en deux temps : d'abord le filtre sur les lignes, ensuite les colonnes avec deux paires de crochets.",
-      "part_graves = len(graves) / nombre * 100"
-    ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "nombre": 12,
-        "retard_moyen": 15.0,
-        "graves": {
-          "$tableau": {
-            "chauffeur": [
-              "Awa",
-              "Léa",
-              "Awa"
-            ],
-            "ville": [
-              "Paris",
-              "Lyon",
-              "Lyon"
-            ],
-            "retard": [
-              33,
-              56,
-              25
-            ]
-          }
-        },
-        "part_graves": 25.0
+     }
+    },
+    "part_graves": 25.0
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/tournees.csv": "donnees/tournees_b.csv"
+     },
+     "attendus": {
+      "nombre": 5,
+      "retard_moyen": 12.0,
+      "graves": {
+       "$tableau": {
+        "chauffeur": [
+         "Paul",
+         "Inès"
+        ],
+        "ville": [
+         "Nancy",
+         "Nancy"
+        ],
+        "retard": [
+         30,
+         18
+        ]
+       }
       },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/tournees.csv": "donnees/tournees_b.csv"
-          },
-          "attendus": {
-            "nombre": 5,
-            "retard_moyen": 12.0,
-            "graves": {
-              "$tableau": {
-                "chauffeur": [
-                  "Paul",
-                  "Inès"
-                ],
-                "ville": [
-                  "Nancy",
-                  "Nancy"
-                ],
-                "retard": [
-                  30,
-                  18
-                ]
-              }
-            },
-            "part_graves": 40.0
-          }
-        }
-      ],
-      "affiche": [
-        "part_graves"
-      ],
-      "erreurs": [
-        {
-          "nom": "part_graves",
-          "valeur": 0.25,
-          "message": "0.25, c'est une part sur 1. Multiplie par 100 pour avoir un pourcentage."
-        }
-      ],
-      "bravo": "Bravo, l'étape 3 est terminée. Ton programme répond aussi juste avec un autre fichier : je l'ai essayé.",
-      "fichiers": [
-        "donnees/tournees.csv"
-      ]
+      "part_graves": 40.0
+     }
     }
+   ],
+   "affiche": [
+    "part_graves"
+   ],
+   "erreurs": [
+    {
+     "nom": "part_graves",
+     "valeur": 0.25,
+     "message": "0.25, c'est une part sur 1. Multiplie par 100 pour avoir un pourcentage."
+    }
+   ],
+   "bravo": "Bravo, l'étape « Les tableaux » est terminée. Ton programme répond aussi juste avec un autre fichier : je l'ai essayé.",
+   "fichiers": [
+    "donnees/tournees.csv"
+   ]
   }
+ }
 }

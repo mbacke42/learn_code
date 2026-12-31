@@ -1,0 +1,300 @@
+{
+ "id": 140,
+ "module": "Fondements Python pour la data",
+ "etape": 5,
+ "numero": 5,
+ "titre": "Comment utiliser mes fonctions avec pandas ?",
+ "intro": "Tes fonctions servent aussi sur un tableau entier. apply appelle ta fonction sur chaque valeur d'une colonne, agg sur chaque groupe. Mais attention : quand un calcul s'écrit directement avec les colonnes (un calcul « vectorisé »), il est souvent 100 fois plus rapide qu'apply. On réserve apply aux règles qu'on ne sait pas écrire autrement.",
+ "deja": "Écrire des fonctions, les passer en argument (leçon « Comment donner une fonction à une autre fonction ? »), et les colonnes pandas.",
+ "nouveau": "apply sur une colonne, agg avec ta propre fonction, et quand préférer un calcul vectorisé.",
+ "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef niveau(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    return \"leger\" if retard <= 15 else \"grave\"\n\ncommandes[\"niveau\"] = commandes[\"retard\"].apply(niveau)\npire = commandes.groupby(\"ville\")[\"retard\"].agg(max)\necart = commandes.groupby(\"ville\")[\"retard\"].agg(lambda r: r.max() - r.min())\ncommandes[\"cout\"] = commandes[\"distance\"] * 0.8 + commandes[\"poids\"] * 0.1\nprint(commandes[[\"ville\", \"retard\", \"niveau\"]])",
+ "explications": {
+  "1": {
+   "fr": "On charge pandas.",
+   "morceaux": [
+    [
+     "pd",
+     "le nom court habituel"
+    ]
+   ],
+   "sans": "pd.read_csv plante."
+  },
+  "3": {
+   "fr": "Les 8 commandes : ville, distance, poids, retard.",
+   "morceaux": [
+    [
+     "commandes",
+     "un tableau"
+    ]
+   ],
+   "sans": "commandes n'existe pas."
+  },
+  "5": {
+   "fr": "Une fonction ordinaire, pour une seule valeur.",
+   "morceaux": [
+    [
+     "retard",
+     "un nombre, pas une colonne"
+    ]
+   ],
+   "sans": "apply ne trouve pas niveau."
+  },
+  "6": {
+   "fr": "Si le retard vaut 0…",
+   "morceaux": [
+    [
+     "retard == 0",
+     "une comparaison sur un seul nombre"
+    ]
+   ],
+   "sans": "les livraisons à l'heure seraient « leger »."
+  },
+  "7": {
+   "fr": "… c'est « a l'heure ».",
+   "morceaux": [
+    [
+     "return",
+     "la fonction s'arrête ici pour ce retard"
+    ]
+   ],
+   "sans": "on continuerait au cas suivant."
+  },
+  "8": {
+   "fr": "Sinon, léger jusqu'à 15 minutes, grave au-delà.",
+   "morceaux": [
+    [
+     "x if condition else y",
+     "un if écrit en une ligne"
+    ]
+   ],
+   "sans": "la fonction renvoie None."
+  },
+  "10": {
+   "fr": "apply appelle niveau sur chaque retard de la colonne, et range les réponses dans une nouvelle colonne.",
+   "morceaux": [
+    [
+     "apply(niveau)",
+     "la fonction, sans parenthèses : pandas l'appelle 8 fois"
+    ],
+    [
+     "commandes[\"niveau\"] =",
+     "une colonne de plus"
+    ]
+   ],
+   "sans": "la colonne niveau n'existe pas."
+  },
+  "11": {
+   "fr": "agg reçoit une fonction et l'applique à chaque groupe : ici, le pire retard de chaque ville.",
+   "morceaux": [
+    [
+     "agg(max)",
+     "max reçoit la colonne retard d'une ville"
+    ]
+   ],
+   "sans": "pire n'existe pas."
+  },
+  "12": {
+   "fr": "Ta propre règle, écrite sur place : l'écart entre le pire et le meilleur retard de chaque ville.",
+   "morceaux": [
+    [
+     "lambda r:",
+     "r est la colonne retard d'une ville"
+    ]
+   ],
+   "sans": "ecart n'existe pas."
+  },
+  "13": {
+   "fr": "Un calcul vectorisé : pas de fonction, pas d'apply. pandas calcule toute la colonne d'un coup.",
+   "morceaux": [
+    [
+     "colonne * 0.8",
+     "s'applique aux 8 lignes à la fois"
+    ],
+    [
+     "à retenir",
+     "sur un million de lignes, c'est des dizaines de fois plus rapide qu'apply"
+    ]
+   ],
+   "sans": "la colonne cout n'existe pas."
+  },
+  "14": {
+   "fr": "Affiche les colonnes utiles.",
+   "morceaux": [
+    [
+     "[[\"ville\", \"retard\", \"niveau\"]]",
+     "une liste de colonnes"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "def niveau(retard): …",
+   "ligne": "commandes[\"retard\"].apply(niveau())",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Ça marche",
+     "Non : niveau() appelle la fonction tout de suite, sans retard."
+    ],
+    [
+     "Une erreur",
+     "Oui : TypeError. On donne la fonction (niveau), pandas l'appelle."
+    ],
+    [
+     "Une colonne vide",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "def niveau(retard): if retard == 0: …",
+   "ligne": "niveau(commandes[\"retard\"])",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Une colonne de niveaux",
+     "Non : la fonction reçoit toute la colonne d'un coup, et if ne sait pas dire si une colonne entière est « égale à 0 »."
+    ],
+    [
+     "Une erreur « truth value … is ambiguous »",
+     "Oui : ValueError. Une fonction écrite pour une valeur s'utilise avec apply, qui lui donne les valeurs une par une."
+    ],
+    [
+     "« a l'heure »",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On veut le coût : distance × 0.8 + poids × 0.1.",
+   "ligne": "Laquelle choisir sur un fichier d'un million de lignes ?",
+   "question": "Quelle écriture est la plus rapide ?",
+   "choix": [
+    [
+     "apply avec une fonction cout(ligne)",
+     "Non : apply appelle ta fonction un million de fois, en Python."
+    ],
+    [
+     "commandes[\"distance\"] * 0.8 + commandes[\"poids\"] * 0.1",
+     "Oui : le calcul vectorisé est fait en une fois par pandas. apply sert pour les règles qu'on ne sait pas écrire avec les colonnes."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète : ta fonction appliquée à chaque retard, puis une fonction appliquée à chaque groupe.",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef niveau(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    return \"leger\" if retard <= 15 else \"grave\"\n\ncommandes[\"niveau\"] = commandes[\"retard\"].___(niveau)\npire = commandes.___(\"ville\")[\"retard\"].___(max)\necart = commandes.groupby(\"ville\")[\"retard\"].agg(lambda r: r.max() - r.min())\ncommandes[\"cout\"] = commandes[\"distance\"] * 0.8 + commandes[\"poids\"] * 0.1\nprint(commandes[[\"ville\", \"retard\", \"niveau\"]])",
+  "trous": [
+   {
+    "ok": [
+     "apply"
+    ],
+    "indice": "Premier trou : la méthode qui appelle une fonction sur chaque valeur d'une colonne."
+   },
+   {
+    "ok": [
+     "groupby"
+    ],
+    "indice": "Deuxième trou : la méthode qui fait des groupes, un par ville."
+   },
+   {
+    "ok": [
+     "agg"
+    ],
+    "indice": "Troisième trou : la méthode qui applique une fonction à chaque groupe."
+   }
+  ],
+  "bravo": "C'est juste : apply pour les valeurs, agg pour les groupes."
+ },
+ "reparer": [
+  {
+   "consigne": "La colonne niveau plante. Lis l'erreur : que reçoit apply ?",
+   "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef niveau(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    return \"leger\" if retard <= 15 else \"grave\"\n\ncommandes[\"niveau\"] = commandes[\"retard\"].apply(niveau())\ngraves = (commandes[\"niveau\"] == \"grave\").sum()\nprint(graves)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "graves": 3
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : apply reçoit la fonction, et l'appelle pour chaque retard.",
+    "fichiers": [
+     "donnees/commandes.csv"
+    ],
+    "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef niveau(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    return \"leger\" if retard <= 15 else \"grave\"\n\ncommandes[\"niveau\"] = commandes[\"retard\"].apply(niveau)\ngraves = (commandes[\"niveau\"] == \"grave\").sum()\nprint(graves)"
+   }
+  },
+  {
+   "consigne": "Ce code appelle la fonction sur toute la colonne d'un coup, et Python refuse. Fais-la appeler sur chaque retard.",
+   "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef niveau(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    return \"leger\" if retard <= 15 else \"grave\"\n\ncommandes[\"niveau\"] = niveau(commandes[\"retard\"])\ngraves = (commandes[\"niveau\"] == \"grave\").sum()\nprint(graves)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "graves": 3
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : niveau est écrite pour un seul retard, apply les lui donne un par un.",
+    "fichiers": [
+     "donnees/commandes.csv"
+    ],
+    "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef niveau(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    return \"leger\" if retard <= 15 else \"grave\"\n\ncommandes[\"niveau\"] = commandes[\"retard\"].apply(niveau)\ngraves = (commandes[\"niveau\"] == \"grave\").sum()\nprint(graves)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris zone(distance) : « proche » sous 150 km, « moyenne » sous 300 km, « loin » au-delà. Ajoute la colonne zone avec apply, puis range dans n_loin le nombre de commandes « loin ». Affiche n_loin.",
+  "indices": [
+   "La fonction : deux if avec return, puis return \"loin\".",
+   "commandes[\"zone\"] = commandes[\"distance\"].apply(zone)",
+   "n_loin = (commandes[\"zone\"] == \"loin\").sum()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "n_loin": 2
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/commandes.csv": "donnees/commandes_b.csv"
+     },
+     "attendus": {
+      "n_loin": 0
+     }
+    }
+   ],
+   "affiche": [
+    "n_loin"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : ta fonction a classé chaque commande, et je l'ai essayée sur un autre fichier.",
+   "appels": [
+    {
+     "appel": "zone(100)",
+     "attendu": "proche"
+    },
+    {
+     "appel": "zone(150)",
+     "attendu": "moyenne"
+    },
+    {
+     "appel": "zone(470)",
+     "attendu": "loin"
+    }
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ],
+   "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef zone(distance):\n    if distance < 150:\n        return \"proche\"\n    if distance < 300:\n        return \"moyenne\"\n    return \"loin\"\n\ncommandes[\"zone\"] = commandes[\"distance\"].apply(zone)\nn_loin = (commandes[\"zone\"] == \"loin\").sum()\nprint(n_loin)"
+  }
+ }
+}

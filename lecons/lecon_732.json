@@ -1,0 +1,299 @@
+{
+ "id": 732,
+ "module": "Ingénierie de données",
+ "etape": 5,
+ "etape_titre": "Les pipelines ETL",
+ "numero": 2,
+ "titre": "Comment relancer un pipeline sans créer de doublons ?",
+ "intro": "Un pipeline tombe en panne : coupure réseau, fichier en retard. On le relance, parfois deux ou trois fois. Si chaque lancement ajoute ses lignes, l'entrepôt se remplit de doublons. Un bon pipeline est idempotent : le lancer une fois ou dix fois donne le même résultat. La façon la plus simple : effacer d'abord ce qu'on s'apprête à recharger, ici le jour, puis écrire.",
+ "deja": "La leçon précédente, et DELETE … WHERE en SQL.",
+ "nouveau": "Créer la table si elle n'existe pas, effacer le jour avant de le recharger, et passer une valeur à une requête avec ?.",
+ "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\njour1 = pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\")\ncharger(jour1, base, \"2026-12-01\")\ncharger(jour1, base, \"2026-12-01\")\nprint(pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0])\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-02.csv\"), base, \"2026-12-02\")\nprint(pd.read_sql(\"SELECT jour, COUNT(*) AS n FROM livraisons GROUP BY jour\", base))",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "2": {
+   "fr": "Et sqlite3.",
+   "morceaux": [],
+   "sans": "il n'y a pas d'entrepôt."
+  },
+  "4": {
+   "fr": "charger reçoit maintenant le jour qu'elle charge.",
+   "morceaux": [
+    [
+     "jour",
+     "ce qu'on remplacera si on relance"
+    ]
+   ],
+   "sans": "on ne saurait pas quoi effacer."
+  },
+  "5": {
+   "fr": "On crée la table si elle n'existe pas encore, avec ses colonnes et leurs types.",
+   "morceaux": [
+    [
+     "IF NOT EXISTS",
+     "ne fait rien la deuxième fois"
+    ],
+    [
+     "TEXT, INTEGER, REAL",
+     "texte, entier, nombre à virgule"
+    ]
+   ],
+   "sans": "le premier DELETE planterait : la table n'existe pas encore."
+  },
+  "6": {
+   "fr": "On efface ce jour-là, s'il a déjà été chargé.",
+   "morceaux": [
+    [
+     "?",
+     "une place pour une valeur, remplie par (jour,)"
+    ],
+    [
+     "pourquoi ?",
+     "on ne colle jamais une valeur dans le texte SQL : c'est la porte ouverte aux erreurs et aux attaques"
+    ]
+   ],
+   "sans": "chaque relance ajouterait une copie du jour."
+  },
+  "7": {
+   "fr": "Puis on écrit le jour, comme avant.",
+   "morceaux": [],
+   "sans": "la base resterait vide."
+  },
+  "9": {
+   "fr": "L'entrepôt, vide.",
+   "morceaux": [],
+   "sans": "pas de base."
+  },
+  "10": {
+   "fr": "Le fichier du premier jour.",
+   "morceaux": [],
+   "sans": "rien à charger."
+  },
+  "11": {
+   "fr": "Premier chargement : 3 lignes.",
+   "morceaux": [],
+   "sans": "rien n'est chargé."
+  },
+  "12": {
+   "fr": "On relance, comme après une panne.",
+   "morceaux": [
+    [
+     "effet",
+     "le DELETE retire les 3 lignes, puis on réécrit les mêmes 3"
+    ]
+   ],
+   "sans": "tu ne vois pas que la relance est sans danger."
+  },
+  "13": {
+   "fr": "Toujours 3 lignes : le pipeline est idempotent.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "14": {
+   "fr": "Le jour suivant s'ajoute sans toucher au premier.",
+   "morceaux": [
+    [
+     "WHERE jour = ?",
+     "n'efface que le jour chargé"
+    ]
+   ],
+   "sans": "le deuxième jour manquerait."
+  },
+  "15": {
+   "fr": "3 lignes par jour, pas une de plus.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Sans la ligne DELETE, on charge trois fois le même jour de 3 lignes.",
+   "ligne": "SELECT COUNT(*) FROM livraisons",
+   "question": "Combien de lignes ?",
+   "choix": [
+    [
+     "3",
+     "Non : chaque chargement ajoute."
+    ],
+    [
+     "9",
+     "Oui : trois copies de chaque livraison."
+    ],
+    [
+     "Une erreur",
+     "Non : SQLite ne sait pas que ce sont des doublons."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On écrit DELETE FROM livraisons, sans WHERE.",
+   "ligne": "charger(jour2, base, \"2026-12-02\")",
+   "question": "Que devient le premier jour ?",
+   "choix": [
+    [
+     "Il reste",
+     "Non : sans WHERE, on efface tout."
+    ],
+    [
+     "Il disparaît",
+     "Oui : la table ne contient plus que le dernier jour chargé. Le WHERE est la ligne la plus importante."
+    ],
+    [
+     "Il est en double",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le fichier du jour est corrigé par le fournisseur à midi.",
+   "ligne": "On relance le pipeline pour ce jour.",
+   "question": "Que contient la table ?",
+   "choix": [
+    [
+     "L'ancienne et la nouvelle version",
+     "Non : le DELETE efface l'ancienne."
+    ],
+    [
+     "Seulement la version corrigée",
+     "Oui : effacer puis réécrire remplace proprement le jour."
+    ],
+    [
+     "Seulement l'ancienne",
+     "Non : on a bien réécrit."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le chargement idempotent.",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE ___ livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"___ FROM livraisons WHERE jour = ___\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"___\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\njour1 = pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\")\ncharger(jour1, base, \"2026-12-01\")\ncharger(jour1, base, \"2026-12-01\")\nprint(pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0])\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-02.csv\"), base, \"2026-12-02\")\nprint(pd.read_sql(\"SELECT jour, COUNT(*) AS n FROM livraisons GROUP BY jour\", base))",
+  "trous": [
+   {
+    "ok": [
+     "IF NOT EXISTS"
+    ],
+    "indice": "Créer la table seulement si elle n'existe pas : CREATE TABLE … ?"
+   },
+   {
+    "ok": [
+     "DELETE"
+    ],
+    "indice": "Quelle commande SQL efface des lignes ?"
+   },
+   {
+    "ok": [
+     "?"
+    ],
+    "indice": "La place de la valeur dans la requête."
+   },
+   {
+    "ok": [
+     "append"
+    ],
+    "indice": "Après avoir effacé, on ajoute à la suite."
+   }
+  ],
+  "bravo": "C'est juste : on peut relancer ce pipeline autant de fois qu'on veut."
+ },
+ "reparer": [
+  {
+   "consigne": "Relancer le même jour double les lignes. Ajoute l'effacement du jour avant l'écriture.",
+   "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : effacer, puis écrire. Ton pipeline est idempotent.",
+    "appels": [
+     {
+      "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+      "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+      "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+      "aide": "Après deux chargements du même jour, il doit rester 3 lignes.",
+      "attendu": null,
+      "puis_attendu": 3,
+      "neuf": true
+     }
+    ],
+    "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n"
+   }
+  },
+  {
+   "consigne": "Charger le deuxième jour efface le premier. Répare la ligne DELETE.",
+   "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons\")\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : le WHERE limite l'effacement au jour qu'on recharge.",
+    "appels": [
+     {
+      "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+      "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-02.csv'), b, '2026-12-02')",
+      "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+      "aide": "Après le deuxième jour, il doit y avoir 6 lignes : 3 par jour.",
+      "attendu": null,
+      "puis_attendu": 6,
+      "neuf": true
+     }
+    ],
+    "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Une autre façon d'être idempotent : écris charger(df, base), qui crée la table si besoin, efface une à une les livraisons de df déjà présentes (par leur numéro), puis écrit df.",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base):\n    pass\n",
+  "indices": [
+   "base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")",
+   "for numero in df[\"livraison\"]: base.execute(\"DELETE FROM livraisons WHERE livraison = ?\", (numero,))",
+   "Puis df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : chaque livraison est remplacée par sa dernière version.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b)",
+     "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 3,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b)",
+     "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv').head(1), b)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 3,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b)",
+     "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-02.csv'), b)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 6,
+     "neuf": true
+    }
+   ],
+   "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    for numero in df[\"livraison\"]:\n        base.execute(\"DELETE FROM livraisons WHERE livraison = ?\", (numero,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n"
+  }
+ }
+}

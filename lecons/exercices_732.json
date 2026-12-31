@@ -1,0 +1,205 @@
+[
+ {
+  "titre": "Créer la table",
+  "consigne": "Écris creer(base), qui crée la table livraisons si elle n'existe pas (avec les colonnes de la leçon).",
+  "indice": "base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef creer(base):\n    pass\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef creer(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n",
+  "pourquoi": "Écrire le schéma de la table, c'est décider des types une fois pour toutes, au lieu de laisser deviner pandas.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')",
+     "appel": "creer(b)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 0,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncreer(b)",
+     "appel": "creer(b)",
+     "puis": "[r[1] for r in b.execute('PRAGMA table_info(livraisons)')]",
+     "attendu": null,
+     "puis_attendu": [
+      "livraison",
+      "jour",
+      "client_id",
+      "poids",
+      "retard"
+     ],
+     "neuf": true
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Effacer un jour",
+  "consigne": "Écris effacer(base, jour), qui efface les livraisons de ce jour, avec une requête à ?.",
+  "indice": "base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef effacer(base, jour):\n    pass\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef effacer(base, jour):\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n",
+  "pourquoi": "(jour,) avec une virgule : c'est un tuple d'une seule valeur, ce qu'attend execute.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')\npd.concat([pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), pd.read_csv('donnees/entrepot/jours/2026-12-02.csv')]).to_sql('livraisons', b, index=False)",
+     "appel": "effacer(b, '2026-12-01')",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 3,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\npd.read_csv('donnees/entrepot/jours/2026-12-01.csv').to_sql('livraisons', b, index=False)",
+     "appel": "effacer(b, '2026-12-09')",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 3,
+     "neuf": true
+    }
+   ],
+   "interdits": [
+    [
+     "f\\\"DELETE|f'DELETE|\\+ *jour",
+     "Ne colle pas le jour dans le texte : utilise ? et (jour,)."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Vérifier l'idempotence",
+  "consigne": "charger (celle de la leçon) est écrite. Charge le premier jour deux fois de suite dans une base en mémoire, puis nb = le nombre de lignes.",
+  "indice": "Deux appels à charger(…, base, \"2026-12-01\"), puis le COUNT(*).",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\nnb = pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0]\n",
+  "pourquoi": "Lancer deux fois et compter : c'est le test qu'on écrit pour tout pipeline.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb": 3
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : 3, pas 6.",
+   "requis": [
+    [
+     "charger\\([\\s\\S]*charger\\(",
+     "Appelle charger deux fois."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Remplacer par une version corrigée",
+  "consigne": "Charge le premier jour, puis une version corrigée où la livraison L02 a un retard de 20 (déjà préparée dans corrige). Termine par retard_l02, lu dans la base.",
+  "indice": "charger(jour1, …), charger(corrige, …), puis base.execute(\"SELECT retard FROM livraisons WHERE livraison = 'L02'\").fetchone()[0]",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\njour1 = pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\")\ncorrige = jour1.copy()\ncorrige.loc[corrige[\"livraison\"] == \"L02\", \"retard\"] = 20\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\njour1 = pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\")\ncorrige = jour1.copy()\ncorrige.loc[corrige[\"livraison\"] == \"L02\", \"retard\"] = 20\ncharger(jour1, base, \"2026-12-01\")\ncharger(corrige, base, \"2026-12-01\")\nretard_l02 = base.execute(\"SELECT retard FROM livraisons WHERE livraison = 'L02'\").fetchone()[0]\n",
+  "pourquoi": "La correction remplace l'ancienne version : un seul L02, avec la bonne valeur.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "retard_l02": 20.0
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Combien de fois chaque livraison ?",
+  "consigne": "Écris doublons(base), qui renvoie la liste des numéros de livraison présents plus d'une fois dans la table, triée.",
+  "indice": "SELECT livraison FROM livraisons GROUP BY livraison HAVING COUNT(*) > 1 ORDER BY livraison, puis [r[0] for r in base.execute(…)]",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef doublons(base):\n    pass\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef doublons(base):\n    return [r[0] for r in base.execute(\"SELECT livraison FROM livraisons GROUP BY livraison HAVING COUNT(*) > 1 ORDER BY livraison\")]\n",
+  "pourquoi": "Cette requête est le contrôle qu'on lance après chaque chargement : elle doit renvoyer une liste vide.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nj = pd.read_csv('donnees/entrepot/jours/2026-12-01.csv')\npd.concat([j, j.head(2)]).to_sql('livraisons', b, index=False)",
+     "appel": "doublons(b)",
+     "attendu": [
+      "L01",
+      "L02"
+     ],
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\npd.read_csv('donnees/entrepot/jours/2026-12-02.csv').to_sql('livraisons', b, index=False)",
+     "appel": "doublons(b)",
+     "attendu": [],
+     "neuf": true
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Charger et vérifier",
+  "consigne": "Écris charger(df, base, jour) idempotente, comme dans la leçon, mais qui renvoie aussi le nombre total de lignes de la table après le chargement.",
+  "indice": "Reprends la leçon, puis return base.execute(\"SELECT COUNT(*) FROM livraisons\").fetchone()[0]",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    pass\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n    return base.execute(\"SELECT COUNT(*) FROM livraisons\").fetchone()[0]\n",
+  "pourquoi": "Un chargement qui dit combien de lignes il laisse : l'orchestrateur pourra comparer d'un jour à l'autre.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')",
+     "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+     "attendu": 3,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+     "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+     "attendu": 3,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
+     "appel": "charger(pd.read_csv('donnees/entrepot/jours/2026-12-03.csv'), b, '2026-12-03')",
+     "attendu": 5,
+     "neuf": true
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

@@ -1,136 +1,136 @@
 {
-  "id": 120,
-  "module": "Fondements Python pour la data",
-  "etape": 4,
-  "numero": 5,
-  "type": "projet",
-  "titre": "Mini-projet : nettoyer un fichier",
-  "intro": "Voici un export comme on en reçoit au travail : des lignes en double, des dates en texte, des virgules dans les nombres et des cases vides.",
-  "deja": "Convertir, remplir, enlever les doubles et créer des colonnes.",
-  "nouveau": "Enchaîner les étapes d'un nettoyage, dans le bon ordre.",
-  "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Nettoie donnees/export.csv dans cet ordre. 1 : compte, puis enlève les lignes répétées à l'identique. 2 : convertis date en dates et poids en nombres. 3 : remplis les retards vides avec la médiane. 4 : enlève les lignes où il reste un trou. Ton programme doit marcher aussi avec un autre export.",
-    "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/export.csv\")\nprint(export)\n",
-    "objectifs": [
-      [
-        "doubles",
-        "Le nombre de lignes répétées, compté avant de les enlever"
+ "id": 120,
+ "module": "Fondements Python pour la data",
+ "etape": 5,
+ "numero": 6,
+ "type": "projet",
+ "titre": "Mini-projet : nettoyer un fichier",
+ "intro": "Voici un export comme on en reçoit au travail : des lignes en double, des dates en texte, des virgules dans les nombres et des cases vides.",
+ "deja": "Convertir, remplir, enlever les doubles et créer des colonnes.",
+ "nouveau": "Enchaîner les étapes d'un nettoyage, dans le bon ordre.",
+ "ecrire": {
+  "titre": "À toi de jouer",
+  "consigne": "Nettoie donnees/export.csv dans cet ordre. 1 : compte, puis enlève les lignes répétées à l'identique. 2 : convertis date en dates et poids en nombres. 3 : remplis les retards vides avec la médiane. 4 : enlève les lignes où il reste un trou. Ton programme doit marcher aussi avec un autre export.",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/export.csv\")\nprint(export)\n",
+  "objectifs": [
+   [
+    "doubles",
+    "Le nombre de lignes répétées, compté avant de les enlever"
+   ],
+   [
+    "propre",
+    "Le tableau nettoyé, avec de vraies dates, de vrais nombres et aucun trou"
+   ],
+   [
+    "graves",
+    "Le nombre de lignes de propre avec plus de 15 minutes de retard, affiché"
+   ]
+  ],
+  "indices": [
+   "export = export.drop_duplicates(), après avoir compté avec export.duplicated().sum()",
+   "Pour les poids : export[\"poids\"].str.replace(\",\", \".\").astype(float). Pour les dates : pd.to_datetime avec format=\"%d/%m/%Y\".",
+   "À la fin : propre = export.dropna(), puis graves = (propre[\"retard\"] > 15).sum()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "doubles": 2,
+    "propre": {
+     "$tableau": {
+      "colis": [
+       "C1",
+       "C2",
+       "C3",
+       "C5",
+       "C6"
       ],
-      [
-        "propre",
-        "Le tableau nettoyé, avec de vraies dates, de vrais nombres et aucun trou"
+      "ville": [
+       "Reims",
+       "Lille",
+       "Lyon",
+       "Reims",
+       "Lille"
       ],
-      [
-        "graves",
-        "Le nombre de lignes de propre avec plus de 15 minutes de retard, affiché"
+      "date": [
+       "date 2026-12-02",
+       "date 2026-12-03",
+       "date 2026-12-04",
+       "date 2026-12-09",
+       "date 2026-12-10"
+      ],
+      "poids": [
+       12.5,
+       8.0,
+       20.5,
+       6.0,
+       3.0
+      ],
+      "retard": [
+       10.0,
+       15.0,
+       35.0,
+       20.0,
+       15.0
       ]
-    ],
-    "indices": [
-      "export = export.drop_duplicates(), après avoir compté avec export.duplicated().sum()",
-      "Pour les poids : export[\"poids\"].str.replace(\",\", \".\").astype(float). Pour les dates : pd.to_datetime avec format=\"%d/%m/%Y\".",
-      "À la fin : propre = export.dropna(), puis graves = (propre[\"retard\"] > 15).sum()"
-    ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "doubles": 2,
-        "propre": {
-          "$tableau": {
-            "colis": [
-              "C1",
-              "C2",
-              "C3",
-              "C5",
-              "C6"
-            ],
-            "ville": [
-              "Reims",
-              "Lille",
-              "Lyon",
-              "Reims",
-              "Lille"
-            ],
-            "date": [
-              "date 2026-12-02",
-              "date 2026-12-03",
-              "date 2026-12-04",
-              "date 2026-12-09",
-              "date 2026-12-10"
-            ],
-            "poids": [
-              12.5,
-              8.0,
-              20.5,
-              6.0,
-              3.0
-            ],
-            "retard": [
-              10.0,
-              15.0,
-              35.0,
-              20.0,
-              15.0
-            ]
-          }
-        },
-        "graves": 2
+     }
+    },
+    "graves": 2
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/export.csv": "donnees/export_b.csv"
+     },
+     "attendus": {
+      "doubles": 1,
+      "propre": {
+       "$tableau": {
+        "colis": [
+         "D1",
+         "D3",
+         "D4"
+        ],
+        "ville": [
+         "Metz",
+         "Metz",
+         "Nancy"
+        ],
+        "date": [
+         "date 2026-11-15",
+         "date 2026-11-03",
+         "date 2026-11-30"
+        ],
+        "poids": [
+         4.5,
+         9.0,
+         2.5
+        ],
+        "retard": [
+         40.0,
+         18.0,
+         18.0
+        ]
+       }
       },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/export.csv": "donnees/export_b.csv"
-          },
-          "attendus": {
-            "doubles": 1,
-            "propre": {
-              "$tableau": {
-                "colis": [
-                  "D1",
-                  "D3",
-                  "D4"
-                ],
-                "ville": [
-                  "Metz",
-                  "Metz",
-                  "Nancy"
-                ],
-                "date": [
-                  "date 2026-11-15",
-                  "date 2026-11-03",
-                  "date 2026-11-30"
-                ],
-                "poids": [
-                  4.5,
-                  9.0,
-                  2.5
-                ],
-                "retard": [
-                  40.0,
-                  18.0,
-                  18.0
-                ]
-              }
-            },
-            "graves": 3
-          }
-        }
-      ],
-      "affiche": [
-        "graves"
-      ],
-      "erreurs": [
-        {
-          "nom": "doubles",
-          "valeur": 0,
-          "message": "Tu comptes après avoir enlevé les doubles. Compte d'abord."
-        }
-      ],
-      "bravo": "Bravo, l'étape 4 est terminée. Ton nettoyage marche aussi sur un autre export : je l'ai essayé.",
-      "fichiers": [
-        "donnees/export.csv"
-      ]
+      "graves": 3
+     }
     }
+   ],
+   "affiche": [
+    "graves"
+   ],
+   "erreurs": [
+    {
+     "nom": "doubles",
+     "valeur": 0,
+     "message": "Tu comptes après avoir enlevé les doubles. Compte d'abord."
+    }
+   ],
+   "bravo": "Bravo, l'étape « Nettoyer » est terminée. Ton nettoyage marche aussi sur un autre export : je l'ai essayé.",
+   "fichiers": [
+    "donnees/export.csv"
+   ]
   }
+ }
 }

@@ -1,0 +1,218 @@
+{
+ "id": 822,
+ "module": "Outils",
+ "etape": 3,
+ "etape_titre": "Terminal : lire et chercher",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 2,
+ "titre": "Comment retrouver les lignes qui parlent de quelque chose ?",
+ "sujet": "grep, -c, -i, -v, -n",
+ "intro": "grep garde seulement les lignes qui contiennent un mot. « Toutes les livraisons de Marc » : grep Marc livraisons.csv. Avec des options : -c compte au lieu d'afficher, -i ignore les majuscules, -v garde au contraire les lignes qui ne contiennent pas le mot, -n donne le numéro de chaque ligne. C'est l'outil qu'on utilise pour fouiller un journal d'erreurs de plusieurs gigaoctets.",
+ "deja": "head, tail, wc (leçon précédente).",
+ "nouveau": "grep et ses options -c, -i, -v, -n.",
+ "code": "cd projet_livraisons/donnees\ngrep Marc livraisons.csv\ngrep -c Marc livraisons.csv\ngrep -i reims export_tms.csv\ngrep -v Reims export_tms.csv\ngrep -n Tagnon export_tms.csv",
+ "explications": {
+  "1": {
+   "fr": "On va dans le dossier des données.",
+   "morceaux": [],
+   "sans": "les fichiers ne seraient pas trouvés."
+  },
+  "2": {
+   "fr": "Les lignes qui contiennent Marc : ses trois livraisons.",
+   "morceaux": [
+    [
+     "grep mot fichier",
+     "garde les lignes qui contiennent le mot"
+    ]
+   ],
+   "sans": "il faudrait lire tout le fichier."
+  },
+  "3": {
+   "fr": "Combien de lignes, au lieu de les afficher.",
+   "morceaux": [
+    [
+     "-c",
+     "count : compte les lignes trouvées"
+    ]
+   ],
+   "sans": "il faudrait compter à la main."
+  },
+  "4": {
+   "fr": "Sans se soucier des majuscules : reims trouve Reims.",
+   "morceaux": [
+    [
+     "-i",
+     "ignore la casse : majuscules et minuscules pareil"
+    ]
+   ],
+   "sans": "grep reims ne trouverait rien : Reims a une majuscule."
+  },
+  "5": {
+   "fr": "Tout sauf Reims : l'inverse.",
+   "morceaux": [
+    [
+     "-v",
+     "garde les lignes qui ne contiennent pas le mot ; ici, l'en-tête aussi"
+    ]
+   ],
+   "sans": "tu ne verrais que Reims."
+  },
+  "6": {
+   "fr": "Avec le numéro de chaque ligne dans le fichier.",
+   "morceaux": [
+    [
+     "-n",
+     "le numéro de ligne, avant les deux-points"
+    ]
+   ],
+   "sans": "tu ne saurais pas où sont ces lignes."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "livraisons.csv contient 3 lignes avec Awa.",
+   "ligne": "grep -c Awa livraisons.csv",
+   "question": "Qu'affiche-t-on ?",
+   "choix": [
+    [
+     "Les 3 lignes",
+     "Non : -c compte."
+    ],
+    [
+     "3",
+     "Oui."
+    ],
+    [
+     "Awa",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le fichier écrit Reims avec une majuscule.",
+   "ligne": "grep reims export_tms.csv",
+   "question": "Que trouve-t-on ?",
+   "choix": [
+    [
+     "Les 3 lignes de Reims",
+     "Non : grep fait la différence entre majuscules et minuscules."
+    ],
+    [
+     "Rien",
+     "Oui : il faudrait -i."
+    ],
+    [
+     "Une erreur",
+     "Non : rien trouvé n'est pas une erreur."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "export_tms.csv a un en-tête et 8 livraisons, dont 3 à Reims.",
+   "ligne": "grep -v Reims export_tms.csv | wc -l",
+   "question": "Combien de lignes ?",
+   "choix": [
+    [
+     "5",
+     "Non : l'en-tête ne contient pas Reims, il est gardé."
+    ],
+    [
+     "6",
+     "Oui : l'en-tête plus 5 livraisons."
+    ],
+    [
+     "3",
+     "Non : -v inverse."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la fouille du fichier.",
+  "code": "cd projet_livraisons/donnees\n___ Marc livraisons.csv\ngrep ___ Marc livraisons.csv\ngrep ___ reims export_tms.csv\ngrep ___ Reims export_tms.csv\ngrep -n Tagnon export_tms.csv",
+  "trous": [
+   {
+    "ok": [
+     "grep"
+    ],
+    "indice": "La commande qui garde les lignes contenant un mot."
+   },
+   {
+    "ok": [
+     "-c"
+    ],
+    "indice": "L'option qui compte."
+   },
+   {
+    "ok": [
+     "-i"
+    ],
+    "indice": "L'option qui ignore les majuscules."
+   },
+   {
+    "ok": [
+     "-v"
+    ],
+    "indice": "L'option qui inverse."
+   }
+  ],
+  "bravo": "C'est juste : grep et ses quatre options les plus utiles."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut le nombre de livraisons de Lina, mais la commande affiche les lignes.",
+   "code": "cd projet_livraisons/donnees\ngrep Lina livraisons.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ngrep -c Lina livraisons.csv",
+    "bravo": "Réparé : -c compte au lieu d'afficher."
+   }
+  },
+  {
+   "consigne": "On cherche les livraisons pour Épernay. grep ne trouve rien, à cause des majuscules.",
+   "code": "cd projet_livraisons/donnees\ngrep épernay export_tms.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ngrep -i épernay export_tms.csv",
+    "bravo": "Réparé : -i ignore les majuscules.",
+    "requis": [
+     [
+      "grep -i",
+      "Ajoute l'option -i, pour ne plus avoir à deviner les majuscules."
+     ]
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans export_tms.csv : affiche les livraisons de Tagnon, puis le nombre de livraisons d'Awa, puis les lignes qui ne contiennent pas Champagne, avec leur numéro de ligne.",
+  "indices": [
+   "grep Tagnon export_tms.csv",
+   "grep -c Awa export_tms.csv",
+   "Deux options ensemble : grep -vn Champagne export_tms.csv"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep Tagnon export_tms.csv\ngrep -c Awa export_tms.csv\ngrep -vn Champagne export_tms.csv",
+   "bravo": "C'est juste."
+  }
+ }
+}

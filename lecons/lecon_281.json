@@ -1,7 +1,7 @@
 {
   "id": 281,
   "module": "Machine learning",
-  "etape": 8,
+  "etape": 7,
   "numero": 1,
   "titre": "Comment deviner ce qu'on ne voit pas ?",
   "intro": "Tu as 200 durées, mais la colonne « ville ou campagne » a disparu. L'algorithme EM retrouve les deux moyennes quand même.",

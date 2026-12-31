@@ -1,0 +1,305 @@
+{
+ "id": 137,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 7,
+ "titre": "Que doit faire une fonction quand on lui donne n'importe quoi ?",
+ "intro": "Dans un vrai fichier, il y a des durées à 0, des cases vides, du texte à la place d'un nombre. Une fonction ne doit pas renvoyer un résultat faux en silence : elle refuse avec raise, et un message clair. Celui qui appelle décide ensuite quoi faire, avec try / except : ignorer la ligne, la noter, arrêter tout.",
+ "deja": "Écrire des fonctions et lire une erreur Python.",
+ "nouveau": "Lever une erreur avec raise, l'attraper avec try / except, et choisir laquelle attraper.",
+ "code": "def vitesse(km, minutes):\n    if minutes <= 0:\n        raise ValueError(\"la durée doit être positive\")\n    return km / (minutes / 60)\n\nlignes = [(120, 90), (80, 0), (60, 30)]\nfor km, minutes in lignes:\n    try:\n        print(vitesse(km, minutes))\n    except ValueError as e:\n        print(\"Ligne ignorée :\", e)",
+ "explications": {
+  "1": {
+   "fr": "Une fonction qui calcule une vitesse.",
+   "morceaux": [
+    [
+     "km, minutes",
+     "une durée de 0 n'a pas de sens : impossible de diviser"
+    ]
+   ],
+   "sans": "vitesse n'existe pas."
+  },
+  "2": {
+   "fr": "Vérifie ce qu'on a reçu avant de calculer. Si la durée est nulle, la ligne suivante refuse : la fonction s'arrête et envoie une erreur avec un message clair.",
+   "morceaux": [
+    [
+     "minutes <= 0",
+     "le cas qu'on refuse"
+    ],
+    [
+     "raise",
+     "« lever » une erreur : la fonction s'arrête là, sans rien renvoyer"
+    ],
+    [
+     "ValueError",
+     "le type d'erreur pour « valeur reçue invalide »"
+    ],
+    [
+     "le message",
+     "ce que lira celui qui attrape l'erreur"
+    ]
+   ],
+   "sans": "on calculerait quand même, et on diviserait par zéro."
+  },
+  "4": {
+   "fr": "Le calcul, quand tout va bien.",
+   "morceaux": [
+    [
+     "minutes / 60",
+     "la durée en heures"
+    ]
+   ],
+   "sans": "la fonction renvoie None."
+  },
+  "6": {
+   "fr": "Trois lignes d'un fichier : l'une a une durée de 0.",
+   "morceaux": [
+    [
+     "(80, 0)",
+     "la ligne à problème"
+    ]
+   ],
+   "sans": "lignes n'existe pas."
+  },
+  "7": {
+   "fr": "Traite chaque ligne.",
+   "morceaux": [
+    [
+     "km, minutes",
+     "chaque tuple est déballé en deux noms"
+    ]
+   ],
+   "sans": "rien n'est traité."
+  },
+  "8": {
+   "fr": "« Essaie » : si une erreur arrive dans ce bloc, Python saute au except au lieu de tout arrêter.",
+   "morceaux": [
+    [
+     "try",
+     "« essayer »"
+    ]
+   ],
+   "sans": "la première erreur arrêterait tout le programme."
+  },
+  "9": {
+   "fr": "Calcule et affiche la vitesse.",
+   "morceaux": [
+    [
+     "vitesse(80, 0)",
+     "lève ValueError : la suite du bloc try n'est pas exécutée"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "10": {
+   "fr": "Attrape seulement les ValueError, et donne au message le nom e.",
+   "morceaux": [
+    [
+     "except ValueError",
+     "les autres erreurs (une faute de frappe…) ne sont pas cachées"
+    ],
+    [
+     "as e",
+     "e contient le message écrit dans raise"
+    ]
+   ],
+   "sans": "le programme s'arrête à la deuxième ligne."
+  },
+  "11": {
+   "fr": "Note la ligne ignorée, puis la boucle continue avec la suivante.",
+   "morceaux": [
+    [
+     "e",
+     "« la durée doit être positive »"
+    ]
+   ],
+   "sans": "l'erreur serait avalée sans trace."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "vitesse refuse les durées nulles avec raise ValueError. On enlève try et except.",
+   "ligne": "vitesse(80, 0)",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "La boucle continue",
+     "Non : sans try, une erreur arrête tout le programme."
+    ],
+    [
+     "Le programme s'arrête avec ValueError",
+     "Oui : c'est raise qui l'a levée, et personne ne l'attrape."
+    ],
+    [
+     "vitesse renvoie 0",
+     "Non : raise ne renvoie rien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Une fonction renvoie -1 quand le poids est négatif, au lieu de lever une erreur.",
+   "ligne": "total = poids_kg(2500) + poids_kg(-300)",
+   "question": "Que vaut total ?",
+   "choix": [
+    [
+     "Une erreur",
+     "Non : -1 est un nombre comme un autre."
+    ],
+    [
+     "1.5, un résultat faux, sans prévenir",
+     "Oui : 2.5 + (-1). C'est pour ça qu'on lève une erreur : un résultat faux en silence est le pire des bugs."
+    ],
+    [
+     "2.5",
+     "Non : le -1 est additionné."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "try:\n    print(vitesse(km, minute))\nexcept:\n    print(\"Ligne ignorée\")",
+   "ligne": "minute est mal écrit (il manque le s).",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "NameError s'affiche",
+     "Non : except tout seul attrape toutes les erreurs, même celle-là."
+    ],
+    [
+     "« Ligne ignorée » pour chaque ligne, et le bug passe inaperçu",
+     "Oui : c'est pour ça qu'on écrit except ValueError, et pas except tout seul."
+    ],
+    [
+     "La vitesse s'affiche",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète : la fonction refuse, et la boucle attrape le refus.",
+  "code": "def vitesse(km, minutes):\n    if minutes <= 0:\n        ___ ValueError(\"la durée doit être positive\")\n    return km / (minutes / 60)\n\nlignes = [(120, 90), (80, 0), (60, 30)]\nfor km, minutes in lignes:\n    ___:\n        print(vitesse(km, minutes))\n    except ___ as e:\n        print(\"Ligne ignorée :\", e)",
+  "trous": [
+   {
+    "ok": [
+     "raise"
+    ],
+    "indice": "Premier trou : le mot pour lever une erreur."
+   },
+   {
+    "ok": [
+     "try"
+    ],
+    "indice": "Deuxième trou : le mot qui ouvre le bloc qu'on essaie."
+   },
+   {
+    "ok": [
+     "ValueError"
+    ],
+    "indice": "Troisième trou : le type d'erreur qu'on attrape, le même que celui levé."
+   }
+  ],
+  "bravo": "C'est juste : la fonction refuse proprement, et la boucle continue."
+ },
+ "reparer": [
+  {
+   "consigne": "poids_kg renvoie -1 pour un poids négatif : quelqu'un finira par additionner ce -1. Fais-la refuser avec raise ValueError(...), puis attrape le refus avec try / except pour afficher « Refusé : » et le message.",
+   "code": "def poids_kg(grammes):\n    if grammes < 0:\n        return -1\n    return grammes / 1000\n\nprint(poids_kg(2500))\nprint(poids_kg(-300))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [
+     "Refusé"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : la fonction ne renvoie plus de faux résultat, et le programme sait quoi faire du refus.",
+    "appels": [
+     {
+      "appel": "poids_kg(2500)",
+      "attendu": 2.5
+     },
+     {
+      "appel": "poids_kg(-300)",
+      "leve": "ValueError",
+      "aide": "Remplace return -1 par raise ValueError(\"poids négatif\").",
+      "neuf": true
+     }
+    ],
+    "requis": [
+     [
+      "except\\s+ValueError",
+      "Attrape le refus avec try: … except ValueError as e: …"
+     ]
+    ],
+    "solution": "def poids_kg(grammes):\n    if grammes < 0:\n        raise ValueError(\"poids négatif\")\n    return grammes / 1000\n\nprint(poids_kg(2500))\ntry:\n    print(poids_kg(-300))\nexcept ValueError as e:\n    print(\"Refusé :\", e)"
+   }
+  },
+  {
+   "consigne": "Toutes les lignes sont « ignorées », alors que les durées sont bonnes. Il y a une faute de frappe dans la fonction, mais except la cache.",
+   "code": "def vitesse(km, minutes):\n    if minutes <= 0:\n        raise ValueError(\"durée nulle\")\n    return km / (minute / 60)\n\nfor km, minutes in [(120, 90), (60, 30)]:\n    try:\n        print(vitesse(km, minutes))\n    except:\n        print(\"Ligne ignorée\")",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [
+     "80.0",
+     "120.0"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : avec except ValueError, une faute de frappe se voit tout de suite au lieu d'être cachée.",
+    "appels": [
+     {
+      "appel": "vitesse(120, 90)",
+      "attendu": 80.0
+     }
+    ],
+    "interdits": [
+     [
+      "except\\s*:",
+      "except tout seul attrape toutes les erreurs, même les fautes de frappe. Écris except ValueError:"
+     ]
+    ],
+    "solution": "def vitesse(km, minutes):\n    if minutes <= 0:\n        raise ValueError(\"durée nulle\")\n    return km / (minutes / 60)\n\nfor km, minutes in [(120, 90), (60, 30)]:\n    try:\n        print(vitesse(km, minutes))\n    except ValueError:\n        print(\"Ligne ignorée\")"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris lire_retard(texte), qui transforme un texte en nombre entier : \"12\" donne 12, une case vide \"\" donne 0, et un texte illisible lève ValueError (int le fait tout seul). Puis additionne dans total les retards de [\"12\", \"\", \"abc\", \"7\"] : attrape l'erreur pour afficher « Illisible : » et continuer. Affiche total.",
+  "indices": [
+   "Dans la fonction : if texte == \"\": return 0, puis return int(texte). int(\"abc\") lève ValueError tout seul.",
+   "Dans la boucle : try: total = total + lire_retard(t) / except ValueError: print(\"Illisible :\", t)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "total": 19
+   },
+   "autres": [],
+   "affiche": [
+    "total",
+    "Illisible"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : la ligne illisible est signalée, et les autres sont comptées.",
+   "appels": [
+    {
+     "appel": "lire_retard(\"12\")",
+     "attendu": 12
+    },
+    {
+     "appel": "lire_retard(\"\")",
+     "attendu": 0
+    },
+    {
+     "appel": "lire_retard(\"abc\")",
+     "leve": "ValueError",
+     "neuf": true
+    }
+   ],
+   "solution": "def lire_retard(texte):\n    if texte == \"\":\n        return 0\n    return int(texte)\n\ntotal = 0\nfor t in [\"12\", \"\", \"abc\", \"7\"]:\n    try:\n        total = total + lire_retard(t)\n    except ValueError:\n        print(\"Illisible :\", t)\nprint(total)"
+  }
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "id": 932,
+ "module": "Outils",
+ "etape": 19,
+ "etape_titre": "pytest : tester un projet data",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 2,
+ "titre": "Comment tester une API FastAPI ?",
+ "sujet": "TestClient, status_code, json()",
+ "intro": "Une API se teste sans la lancer : TestClient de FastAPI fait semblant d'être un navigateur et envoie les requêtes directement à l'application. On vérifie deux choses : le code de statut (200 si tout va bien, 404 si la ressource n'existe pas…) et le contenu JSON de la réponse. Ces tests tournent en une fraction de seconde, et c'est eux qui protègent l'API quand on la modifie.",
+ "deja": "Le FastAPI de « Construire une API » et les leçons précédentes.",
+ "nouveau": "TestClient(app), client.get(...), reponse.status_code et reponse.json().",
+ "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_ville_connue():\n    reponse = client.get(\"/tarif/Reims\")\n    assert reponse.status_code == 200\n    assert reponse.json() == {\"ville\": \"Reims\", \"prix\": 5}\n\n\ndef test_ville_inconnue():\n    reponse = client.get(\"/tarif/Paris\")\n    assert reponse.status_code == 404",
+ "explications": {
+  "18": {
+   "fr": "Le client demande le tarif de Reims : statut 200, et le JSON attendu.",
+   "morceaux": [
+    [
+     "client.get(\"/tarif/Reims\")",
+     "envoie la requête, sans serveur"
+    ],
+    [
+     "status_code",
+     "200 : tout va bien"
+    ],
+    [
+     ".json()",
+     "le contenu de la réponse, en dictionnaire"
+    ]
+   ],
+   "sans": "l'API pourrait renvoyer n'importe quoi."
+  },
+  "24": {
+   "fr": "Une ville inconnue doit donner 404, pas un prix inventé.",
+   "morceaux": [
+    [
+     "404",
+     "« introuvable »"
+    ]
+   ],
+   "sans": "un prix de 0 € pour Paris passerait."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "client.get(\"/tarif/Reims\")",
+   "ligne": "Faut-il lancer uvicorn avant ?",
+   "question": "Qu'en penses-tu ?",
+   "choix": [
+    [
+     "Oui",
+     "Non."
+    ],
+    [
+     "Non : TestClient parle directement à l'application",
+     "Oui."
+    ],
+    [
+     "Seulement sous Windows",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "reponse.json()",
+   "ligne": "Que renvoie-t-il ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Un texte",
+     "Non : le texte serait reponse.text."
+    ],
+    [
+     "Un dictionnaire Python",
+     "Oui : {\"ville\": \"Reims\", \"prix\": 5}."
+    ],
+    [
+     "Le code 200",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On ne vérifie que status_code == 200.",
+   "ligne": "L'API renvoie le mauvais prix.",
+   "question": "Le test le voit-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Non."
+    ],
+    [
+     "Non : il faut aussi vérifier le JSON",
+     "Oui."
+    ],
+    [
+     "Il plante",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests de l'API.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = ___(app)\n\n\ndef test_ville_connue():\n    reponse = client.___(\"/tarif/Reims\")\n    assert reponse.status_code == ___\n    assert reponse.json() == {\"ville\": \"Reims\", \"prix\": 5}\n\n\ndef test_ville_inconnue():\n    reponse = client.get(\"/tarif/Paris\")\n    assert reponse.status_code == ___",
+  "trous": [
+   {
+    "ok": [
+     "TestClient"
+    ],
+    "indice": "Le client de test de FastAPI."
+   },
+   {
+    "ok": [
+     "get"
+    ],
+    "indice": "La méthode HTTP de la route."
+   },
+   {
+    "ok": [
+     "200"
+    ],
+    "indice": "Le code « tout va bien »."
+   },
+   {
+    "ok": [
+     "404"
+    ],
+    "indice": "Le code « introuvable »."
+   }
+  ],
+  "bravo": "C'est juste : statut et contenu sont vérifiés."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce test vérifie seulement le statut : la version qui renvoie le prix de Reims partout passerait. Vérifie aussi le prix de Tagnon.",
+   "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_tagnon():\n    reponse = client.get(\"/tarif/Tagnon\")\n    assert reponse.status_code == 200\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_tagnon():\n    reponse = client.get(\"/tarif/Tagnon\")\n    assert reponse.status_code == 200\n    assert reponse.json()[\"prix\"] == 8\n",
+    "bravo": "Réparé : le contenu est vérifié.",
+    "fonction": "tarif",
+    "mutants": [
+     {
+      "nom": "renvoie le prix de Reims partout",
+      "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": 5}\n"
+     }
+    ]
+   }
+  },
+  {
+   "consigne": "L'API renvoie un prix de 0 pour une ville inconnue au lieu d'une erreur 404. Répare la route (le test est juste).",
+   "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    return {\"ville\": ville, \"prix\": TARIFS.get(ville, 0)}\n\n\nclient = TestClient(app)\n\n\ndef test_ville_inconnue():\n    assert client.get(\"/tarif/Paris\").status_code == 404\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_ville_inconnue():\n    assert client.get(\"/tarif/Paris\").status_code == 404\n",
+    "bravo": "Réparé : une ville inconnue donne 404.",
+    "caches": "def test_cache():\n    assert client.get(\"/tarif/Lyon\").status_code == 404\n    assert client.get(\"/tarif/Tagnon\").json()[\"prix\"] == 8\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris les tests de l'API qui attrapent ses trois versions cassées : elle donne un prix de 0 aux villes inconnues, elle renvoie le prix de Reims partout, elle oublie la ville dans la réponse.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "Une ville inconnue doit donner 404.",
+   "Vérifie le JSON complet de Tagnon : {\"ville\": \"Tagnon\", \"prix\": 8}."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_inconnue():\n    assert client.get(\"/tarif/Paris\").status_code == 404\n\n\ndef test_tagnon():\n    reponse = client.get(\"/tarif/Tagnon\")\n    assert reponse.json() == {\"ville\": \"Tagnon\", \"prix\": 8}\n",
+   "bravo": "C'est juste : l'API est protégée.",
+   "fonction": "tarif",
+   "mutants": [
+    {
+     "nom": "renvoie 200 et un prix 0 pour une ville inconnue",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    return {\"ville\": ville, \"prix\": TARIFS.get(ville, 0)}\n"
+    },
+    {
+     "nom": "renvoie le prix de Reims partout",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": 5}\n"
+    },
+    {
+     "nom": "oublie la ville dans la réponse",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"prix\": TARIFS[ville]}\n"
+    }
+   ],
+   "min_tests": 2
+  }
+ }
+}

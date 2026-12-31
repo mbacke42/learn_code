@@ -1,0 +1,324 @@
+{
+ "id": 134,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 4,
+ "titre": "Qu'est-ce qu'une fonction voit, et qu'est-ce qu'elle change ?",
+ "intro": "Chaque appel ouvre sa propre boîte : les variables créées dedans n'existent pas dehors. Mais une liste qu'on donne à une fonction n'est pas copiée : la fonction travaille sur la même liste. Si elle la modifie, ta liste change aussi, dehors. C'est la même question qu'avec pandas : est-ce que je modifie mon tableau, ou j'en fabrique un nouveau ?",
+ "deja": "Écrire une fonction, ses paramètres et return.",
+ "nouveau": "Les variables locales, les variables de dehors, et la différence entre renvoyer une nouvelle liste et modifier celle qu'on reçoit.",
+ "code": "seuil = 10\n\ndef marquer(retards):\n    graves = []\n    for r in retards:\n        if r > seuil:\n            graves.append(r)\n    retards.append(0)\n    return graves\n\nsemaine = [12, 3, 25]\ngraves = marquer(semaine)\nprint(graves, semaine)",
+ "explications": {
+  "1": {
+   "fr": "Une variable écrite hors de toute fonction : le programme principal.",
+   "morceaux": [
+    [
+     "seuil",
+     "la fonction pourra la lire, mais c'est risqué : elle dépend de quelque chose qu'elle n'a pas reçu"
+    ]
+   ],
+   "sans": "seuil n'existe pas, et la fonction plante."
+  },
+  "3": {
+   "fr": "Une fonction qui garde les retards graves.",
+   "morceaux": [
+    [
+     "retards",
+     "le nom que la liste reçue porte dans la fonction"
+    ]
+   ],
+   "sans": "marquer n'existe pas."
+  },
+  "4": {
+   "fr": "Une liste neuve, créée dans la boîte de la fonction.",
+   "morceaux": [
+    [
+     "graves",
+     "une variable locale : elle naît à chaque appel et disparaît à la fin"
+    ]
+   ],
+   "sans": "append plante : graves n'existe pas."
+  },
+  "5": {
+   "fr": "Parcourt la liste reçue.",
+   "morceaux": [
+    [
+     "retards",
+     "la même liste que semaine, dehors : regarde le dessin"
+    ]
+   ],
+   "sans": "rien n'est parcouru."
+  },
+  "6": {
+   "fr": "Compare au seuil de dehors.",
+   "morceaux": [
+    [
+     "seuil",
+     "pas reçu en paramètre : la fonction va le chercher dans le programme"
+    ]
+   ],
+   "sans": "tous les retards seraient gardés."
+  },
+  "7": {
+   "fr": "Garde le retard grave dans la liste locale.",
+   "morceaux": [
+    [
+     "graves.append(r)",
+     "ajoute à la liste de la fonction"
+    ]
+   ],
+   "sans": "graves reste vide."
+  },
+  "8": {
+   "fr": "Ajoute 0 à la liste reçue… donc à semaine, dehors. C'est un effet de bord : souvent un bug.",
+   "morceaux": [
+    [
+     "retards.append(0)",
+     "modifie l'objet lui-même, pas une copie"
+    ],
+    [
+     "à retenir",
+     "modifier ce qu'on reçoit, c'est changer les données de celui qui appelle"
+    ]
+   ],
+   "sans": "semaine resterait [12, 3, 25], ce qu'on veut en général."
+  },
+  "9": {
+   "fr": "Renvoie la liste des graves ; la boîte de la fonction disparaît.",
+   "morceaux": [
+    [
+     "return graves",
+     "la valeur sort, le nom graves de la fonction disparaît"
+    ]
+   ],
+   "sans": "la fonction renvoie None."
+  },
+  "11": {
+   "fr": "La liste de la semaine.",
+   "morceaux": [
+    [
+     "semaine",
+     "dans le programme principal"
+    ]
+   ],
+   "sans": "semaine n'existe pas."
+  },
+  "12": {
+   "fr": "Appelle la fonction : retards et semaine désignent la même liste pendant l'appel.",
+   "morceaux": [
+    [
+     "graves =",
+     "un autre graves que celui de la fonction : ils ont le même nom, mais pas la même boîte"
+    ]
+   ],
+   "sans": "graves n'existe pas dehors."
+  },
+  "13": {
+   "fr": "Affiche le résultat… et semaine, qui a pris un 0 au passage.",
+   "morceaux": [
+    [
+     "[12, 3, 25, 0]",
+     "la preuve de l'effet de bord"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "def f():\n    total = 5\nf()",
+   "ligne": "print(total)",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "5",
+     "Non : total n'existait que dans la boîte de f."
+    ],
+    [
+     "NameError",
+     "Oui : la boîte de f a disparu avec ses variables. Pour récupérer une valeur, return."
+    ],
+    [
+     "None",
+     "Non : Python ne connaît pas total dehors."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "def vider(l):\n    l = []\nma_liste = [1, 2]\nvider(ma_liste)",
+   "ligne": "print(ma_liste)",
+   "question": "Que s'affiche-t-il ?",
+   "choix": [
+    [
+     "[]",
+     "Non : l = [] fabrique une nouvelle liste dans la boîte. ma_liste n'est pas touchée."
+    ],
+    [
+     "[1, 2]",
+     "Oui : donner un nouveau nom à l ne change pas l'objet de dehors. Seules les modifications de l'objet (append, remove…) se voient dehors."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "def ajoute(l):\n    l.append(9)\nma_liste = [1, 2]\najoute(ma_liste)",
+   "ligne": "print(ma_liste)",
+   "question": "Que s'affiche-t-il ?",
+   "choix": [
+    [
+     "[1, 2]",
+     "Non : append modifie la liste elle-même, et c'est la même que dehors."
+    ],
+    [
+     "[1, 2, 9]",
+     "Oui : la fonction a modifié ta liste. Parfois c'est voulu (comme list.append), souvent c'est un bug."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la fonction.",
+  "code": "seuil = 10\n\ndef marquer(retards):\n    graves = ___\n    for r in retards:\n        if r > seuil:\n            graves.append(r)\n    retards.___(0)\n    return ___\n\nsemaine = [12, 3, 25]\ngraves = marquer(semaine)\nprint(graves, semaine)",
+  "trous": [
+   {
+    "ok": [
+     "[]"
+    ],
+    "indice": "Premier trou : une liste vide, neuve, dans la fonction."
+   },
+   {
+    "ok": [
+     "append"
+    ],
+    "indice": "Deuxième trou : l'action qui ajoute 0 à la liste reçue."
+   },
+   {
+    "ok": [
+     "graves"
+    ],
+    "indice": "Troisième trou : ce que la fonction renvoie."
+   }
+  ],
+  "bravo": "C'est juste. Et maintenant, regarde ce que devient semaine dans le dessin."
+ },
+ "reparer": [
+  {
+   "consigne": "La fonction devait renvoyer une liste propre sans abîmer la liste brute. Mais après l'appel, brut a perdu ses valeurs négatives.",
+   "code": "def sans_negatifs(retards):\n    for r in list(retards):\n        if r < 0:\n            retards.remove(r)\n    return retards\n\nbrut = [12, -3, 25, -1]\npropre = sans_negatifs(brut)\nprint(brut, propre)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "brut": [
+      12,
+      -3,
+      25,
+      -1
+     ],
+     "propre": [
+      12,
+      25
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : la fonction fabrique une nouvelle liste et laisse les données brutes intactes.",
+    "appels": [
+     {
+      "avant": "l = [5, -2]",
+      "appel": "sans_negatifs(l)",
+      "puis": "l",
+      "aide": "Ta fonction modifie la liste qu'on lui donne. Construis une nouvelle liste propres = [] et renvoie-la.",
+      "attendu": [
+       5
+      ],
+      "puis_attendu": [
+       5,
+       -2
+      ],
+      "neuf": true
+     }
+    ],
+    "solution": "def sans_negatifs(retards):\n    propres = []\n    for r in retards:\n        if r >= 0:\n            propres.append(r)\n    return propres\n\nbrut = [12, -3, 25, -1]\npropre = sans_negatifs(brut)\nprint(brut, propre)"
+   }
+  },
+  {
+   "consigne": "compter([12, 3, 25], 20) devrait répondre 1 (seul 25 dépasse 20), mais elle répond 2. Que regarde-t-elle vraiment ?",
+   "code": "seuil = 10\n\ndef compter(retards, limite):\n    n = 0\n    for r in retards:\n        if r > seuil:\n            n += 1\n    return n\n\nprint(compter([12, 3, 25], 20))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : une fonction travaille avec ce qu'elle reçoit, pas avec une variable de dehors.",
+    "appels": [
+     {
+      "appel": "compter([12, 3, 25], 20)",
+      "aide": "Elle compare à seuil (dehors) au lieu de limite (reçue).",
+      "attendu": 1
+     },
+     {
+      "appel": "compter([5], 0)",
+      "attendu": 1
+     }
+    ],
+    "solution": "seuil = 10\n\ndef compter(retards, limite):\n    n = 0\n    for r in retards:\n        if r > limite:\n            n += 1\n    return n\n\nprint(compter([12, 3, 25], 20))"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris ajouter_tva(prix), qui renvoie une nouvelle liste avec chaque prix multiplié par 1.2 (arrondi à 2 décimales), sans modifier la liste reçue. Teste-la avec ht = [10, 20] : range le résultat dans avec_tva, puis affiche ht et avec_tva.",
+  "indices": [
+   "Dans la fonction : ttc = [], une boucle, ttc.append(round(p * 1.2, 2)), puis return ttc.",
+   "Dehors : avec_tva = ajouter_tva(ht). ht doit rester [10, 20]."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "ht": [
+     10,
+     20
+    ],
+    "avec_tva": [
+     12.0,
+     24.0
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ht n'a pas bougé, et avec_tva est une nouvelle liste.",
+   "appels": [
+    {
+     "avant": "x = [100]",
+     "appel": "ajouter_tva(x)",
+     "puis": "x",
+     "aide": "La liste reçue ne doit pas changer.",
+     "attendu": [
+      120.0
+     ],
+     "puis_attendu": [
+      100
+     ],
+     "neuf": true
+    },
+    {
+     "appel": "ajouter_tva([])",
+     "attendu": []
+    }
+   ],
+   "solution": "def ajouter_tva(prix):\n    ttc = []\n    for p in prix:\n        ttc.append(round(p * 1.2, 2))\n    return ttc\n\nht = [10, 20]\navec_tva = ajouter_tva(ht)\nprint(ht, avec_tva)"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
- "module": "Ingénierie de données",
- "etape": 4,
+ "module": "Outils",
+ "etape": 11,
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 431,
@@ -8,7 +8,7 @@
  "titre": "Comment joindre un programme qui tourne dans un conteneur ?",
  "sujet": "-p port_ordinateur:port_conteneur, curl",
  "intro": "Un conteneur est isolé : un site, une API ou un notebook qui tourne dedans n'est joignable depuis ton ordinateur que si tu relies un port de ton ordinateur à un port du conteneur. C'est l'option -p.",
- "deja": "docker run -d, ps et logs (étape 2).",
+ "deja": "docker run -d, ps et logs (étape « Docker : image et conteneur »).",
  "nouveau": "Publier un port avec -p, le tester avec curl, et lire la colonne PORTS de docker ps.",
  "code": "docker run -d --name web -p 8080:80 nginx\ndocker ps\ncurl http://localhost:8080\ndocker run -d --name notebook -p 8888:8888 jupyter/scipy-notebook\ndocker logs notebook\ncurl http://localhost:8888",
  "explications": {

@@ -1093,7 +1093,7 @@
       {
         "id": 307,
         "titre": "Comment réunir deux gros tableaux ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4287,7 +4287,7 @@
       {
         "id": 306,
         "titre": "Quel est le retard moyen par ville ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4429,12 +4429,12 @@
       {
         "id": 311,
         "titre": "Comment classer dans chaque groupe ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       },
       {
         "id": 312,
         "titre": "Comment comparer avec la ligne d'avant ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4479,7 +4479,7 @@
       {
         "id": 311,
         "titre": "Comment classer dans chaque groupe ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4524,7 +4524,7 @@
       {
         "id": 312,
         "titre": "Comment comparer avec la ligne d'avant ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4564,7 +4564,7 @@
       {
         "id": 312,
         "titre": "Comment comparer avec la ligne d'avant ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4605,12 +4605,12 @@
       {
         "id": 301,
         "titre": "Pourquoi Spark ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       },
       {
         "id": 302,
         "titre": "Pourquoi rien ne se passe ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4640,7 +4640,7 @@
       {
         "id": 302,
         "titre": "Pourquoi rien ne se passe ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4675,12 +4675,12 @@
       {
         "id": 301,
         "titre": "Pourquoi Spark ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       },
       {
         "id": 309,
         "titre": "Combien de partitions faut-il ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4708,12 +4708,12 @@
       {
         "id": 306,
         "titre": "Quel est le retard moyen par ville ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       },
       {
         "id": 307,
         "titre": "Comment réunir deux gros tableaux ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4743,7 +4743,7 @@
       {
         "id": 307,
         "titre": "Comment réunir deux gros tableaux ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4775,7 +4775,7 @@
       {
         "id": 308,
         "titre": "Et si j'écrivais du SQL ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4810,7 +4810,7 @@
       {
         "id": 309,
         "titre": "Combien de partitions faut-il ?",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4840,7 +4840,7 @@
       {
         "id": 310,
         "titre": "Mini-projet : une chaîne de traitement",
-        "module": "PySpark"
+        "module": "Ingénierie de données"
       }
     ]
   },
@@ -4873,12 +4873,12 @@
       {
         "id": 411,
         "titre": "À quoi sert Docker ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 421,
         "titre": "Comment fabriquer sa propre image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -4912,12 +4912,12 @@
       {
         "id": 411,
         "titre": "À quoi sert Docker ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 412,
         "titre": "Comment lancer un programme qui tourne en continu ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -4958,12 +4958,12 @@
       {
         "id": 421,
         "titre": "Comment fabriquer sa propre image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 422,
         "titre": "Comment installer des bibliothèques dans l'image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -4994,12 +4994,12 @@
       {
         "id": 422,
         "titre": "Comment installer des bibliothèques dans l'image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 421,
         "titre": "Comment fabriquer sa propre image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5034,7 +5034,7 @@
       {
         "id": 423,
         "titre": "Pourquoi l'ordre des lignes compte ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5068,12 +5068,12 @@
       {
         "id": 421,
         "titre": "Comment fabriquer sa propre image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 461,
         "titre": "Comment écrire une image propre et sûre ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5102,7 +5102,7 @@
       {
         "id": 424,
         "titre": "Comment garder l'image légère ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5136,7 +5136,7 @@
       {
         "id": 431,
         "titre": "Comment joindre un programme qui tourne dans un conteneur ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5171,12 +5171,12 @@
       {
         "id": 432,
         "titre": "Comment régler un conteneur sans refaire l'image ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 461,
         "titre": "Comment écrire une image propre et sûre ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5208,12 +5208,12 @@
       {
         "id": 433,
         "titre": "Comment garder les données quand le conteneur disparaît ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 453,
         "titre": "Comment arrêter et nettoyer un projet Compose ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5242,7 +5242,7 @@
       {
         "id": 434,
         "titre": "Comment échanger des fichiers avec un conteneur ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5274,7 +5274,7 @@
       {
         "id": 414,
         "titre": "Comment savoir pourquoi un conteneur s'arrête ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5303,7 +5303,7 @@
       {
         "id": 434,
         "titre": "Comment échanger des fichiers avec un conteneur ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5339,12 +5339,12 @@
       {
         "id": 451,
         "titre": "Comment lancer plusieurs conteneurs d'un coup ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 453,
         "titre": "Comment arrêter et nettoyer un projet Compose ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5375,7 +5375,7 @@
       {
         "id": 452,
         "titre": "Comment les conteneurs se parlent-ils ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5411,7 +5411,7 @@
       {
         "id": 441,
         "titre": "Projet : mettre ton modèle de retard en Docker",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5445,7 +5445,7 @@
       {
         "id": 441,
         "titre": "Projet : mettre ton modèle de retard en Docker",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5477,12 +5477,12 @@
       {
         "id": 471,
         "titre": "À quoi sert Git ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 474,
         "titre": "Comment relire l'historique ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5517,12 +5517,12 @@
       {
         "id": 472,
         "titre": "Comment enregistrer une version ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 474,
         "titre": "Comment relire l'historique ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5554,17 +5554,17 @@
       {
         "id": 472,
         "titre": "Comment enregistrer une version ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 473,
         "titre": "Comment choisir ce qui part dans le commit ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 482,
         "titre": "Comment annuler une modification ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5594,12 +5594,12 @@
       {
         "id": 481,
         "titre": "Qu'est-ce qui a changé depuis le dernier commit ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 474,
         "titre": "Comment relire l'historique ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5631,12 +5631,12 @@
       {
         "id": 482,
         "titre": "Comment annuler une modification ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 483,
         "titre": "Comment défaire un commit déjà enregistré ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5668,7 +5668,7 @@
       {
         "id": 484,
         "titre": "Comment dire à Git d'ignorer des fichiers ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5699,12 +5699,12 @@
       {
         "id": 491,
         "titre": "Comment essayer une idée sans casser main ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 492,
         "titre": "Comment rapatrier une branche dans main ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5738,12 +5738,12 @@
       {
         "id": 492,
         "titre": "Comment rapatrier une branche dans main ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       },
       {
         "id": 493,
         "titre": "Que faire en cas de conflit ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5776,7 +5776,7 @@
       {
         "id": 493,
         "titre": "Que faire en cas de conflit ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },
@@ -5814,7 +5814,7 @@
       {
         "id": 494,
         "titre": "Comment travailler à plusieurs avec GitHub ?",
-        "module": "Ingénierie de données"
+        "module": "Outils"
       }
     ]
   },

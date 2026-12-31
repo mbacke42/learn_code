@@ -1,257 +1,257 @@
 {
-  "id": 125,
-  "module": "Fondements Python pour la data",
-  "etape": 5,
-  "numero": 5,
-  "type": "projet",
-  "titre": "Mini-projet : comparer des villes",
-  "intro": "Ton responsable demande : quelle ville a un vrai problème de retard ? Attention, une livraison a eu 200 minutes de retard à cause d'une panne, et elle peut te faire répondre de travers.",
-  "deja": "Nettoyer, réunir, regrouper, résumer et dessiner.",
-  "nouveau": "Mener une petite analyse complète, et choisir la bonne mesure.",
-  "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Pars des fichiers mois.csv et villes.csv. 1 : enlève les lignes répétées. 2 : ajoute l'agence de chaque ville, sans perdre de livraison. 3 : compare les villes avec une mesure qui résiste aux valeurs extrêmes. 4 : montre le résultat en barres. Ton programme doit marcher aussi avec un autre mois.",
-    "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\nmois = pd.read_csv(\"donnees/mois.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\nprint(mois)\n",
-    "objectifs": [
-      [
-        "ensemble",
-        "Les livraisons sans doublon, avec l'agence et les camions de leur ville"
+ "id": 125,
+ "module": "Fondements Python pour la data",
+ "etape": 6,
+ "numero": 5,
+ "type": "projet",
+ "titre": "Mini-projet : comparer des villes",
+ "intro": "Ton responsable demande : quelle ville a un vrai problème de retard ? Attention, une livraison a eu 200 minutes de retard à cause d'une panne, et elle peut te faire répondre de travers.",
+ "deja": "Nettoyer, réunir, regrouper, résumer et dessiner.",
+ "nouveau": "Mener une petite analyse complète, et choisir la bonne mesure.",
+ "ecrire": {
+  "titre": "À toi de jouer",
+  "consigne": "Pars des fichiers mois.csv et villes.csv. 1 : enlève les lignes répétées. 2 : ajoute l'agence de chaque ville, sans perdre de livraison. 3 : compare les villes avec une mesure qui résiste aux valeurs extrêmes. 4 : montre le résultat en barres. Ton programme doit marcher aussi avec un autre mois.",
+  "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\nmois = pd.read_csv(\"donnees/mois.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\nprint(mois)\n",
+  "objectifs": [
+   [
+    "ensemble",
+    "Les livraisons sans doublon, avec l'agence et les camions de leur ville"
+   ],
+   [
+    "par_ville",
+    "Le retard médian de chaque ville"
+   ],
+   [
+    "pire",
+    "Le nom de la ville qui a le plus grand retard médian, affiché"
+   ],
+   [
+    "graphique",
+    "Des barres qui montrent par_ville, avec un nom sur l'axe des valeurs et un titre"
+   ]
+  ],
+  "indices": [
+   "mois = mois.drop_duplicates(), puis ensemble = mois.merge(villes, on=\"ville\", how=\"left\")",
+   "La mesure qui résiste aux extrêmes est la médiane : par_ville = ensemble.groupby(\"ville\")[\"retard\"].median()",
+   "pire = par_ville.idxmax(), puis plt.bar(par_ville.index, par_ville)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "ensemble": {
+     "$tableau": {
+      "colis": [
+       "M1",
+       "M2",
+       "M3",
+       "M4",
+       "M5",
+       "M6",
+       "M7",
+       "M8",
+       "M9",
+       "M10",
+       "M11"
       ],
-      [
-        "par_ville",
-        "Le retard médian de chaque ville"
+      "ville": [
+       "Reims",
+       "Reims",
+       "Reims",
+       "Lille",
+       "Lille",
+       "Lille",
+       "Lyon",
+       "Lyon",
+       "Lyon",
+       "Paris",
+       "Paris"
       ],
-      [
-        "pire",
-        "Le nom de la ville qui a le plus grand retard médian, affiché"
+      "retard": [
+       10,
+       14,
+       12,
+       5,
+       7,
+       200,
+       25,
+       31,
+       28,
+       0,
+       4
       ],
-      [
-        "graphique",
-        "Des barres qui montrent par_ville, avec un nom sur l'axe des valeurs et un titre"
+      "agence": [
+       "Est",
+       "Est",
+       "Est",
+       "Nord",
+       "Nord",
+       "Nord",
+       "Sud",
+       "Sud",
+       "Sud",
+       null,
+       null
+      ],
+      "camions": [
+       3.0,
+       3.0,
+       3.0,
+       2.0,
+       2.0,
+       2.0,
+       4.0,
+       4.0,
+       4.0,
+       null,
+       null
       ]
-    ],
-    "indices": [
-      "mois = mois.drop_duplicates(), puis ensemble = mois.merge(villes, on=\"ville\", how=\"left\")",
-      "La mesure qui résiste aux extrêmes est la médiane : par_ville = ensemble.groupby(\"ville\")[\"retard\"].median()",
-      "pire = par_ville.idxmax(), puis plt.bar(par_ville.index, par_ville)"
-    ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "ensemble": {
-          "$tableau": {
-            "colis": [
-              "M1",
-              "M2",
-              "M3",
-              "M4",
-              "M5",
-              "M6",
-              "M7",
-              "M8",
-              "M9",
-              "M10",
-              "M11"
-            ],
-            "ville": [
-              "Reims",
-              "Reims",
-              "Reims",
-              "Lille",
-              "Lille",
-              "Lille",
-              "Lyon",
-              "Lyon",
-              "Lyon",
-              "Paris",
-              "Paris"
-            ],
-            "retard": [
-              10,
-              14,
-              12,
-              5,
-              7,
-              200,
-              25,
-              31,
-              28,
-              0,
-              4
-            ],
-            "agence": [
-              "Est",
-              "Est",
-              "Est",
-              "Nord",
-              "Nord",
-              "Nord",
-              "Sud",
-              "Sud",
-              "Sud",
-              null,
-              null
-            ],
-            "camions": [
-              3.0,
-              3.0,
-              3.0,
-              2.0,
-              2.0,
-              2.0,
-              4.0,
-              4.0,
-              4.0,
-              null,
-              null
-            ]
-          }
-        },
-        "par_ville": {
-          "Paris": 2.0,
-          "Lille": 7.0,
-          "Reims": 12.0,
-          "Lyon": 28.0
-        },
-        "pire": "Lyon"
-      },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/mois.csv": "donnees/mois_b.csv",
-            "donnees/villes.csv": "donnees/villes_b.csv"
-          },
-          "attendus": {
-            "ensemble": {
-              "$tableau": {
-                "colis": [
-                  "N1",
-                  "N2",
-                  "N3",
-                  "N4",
-                  "N5",
-                  "N6",
-                  "N7"
-                ],
-                "ville": [
-                  "Metz",
-                  "Metz",
-                  "Metz",
-                  "Nancy",
-                  "Nancy",
-                  "Nancy",
-                  "Dijon"
-                ],
-                "retard": [
-                  3,
-                  5,
-                  120,
-                  20,
-                  22,
-                  18,
-                  9
-                ],
-                "agence": [
-                  "Est",
-                  "Est",
-                  "Est",
-                  "Est",
-                  "Est",
-                  "Est",
-                  null
-                ],
-                "camions": [
-                  1.0,
-                  1.0,
-                  1.0,
-                  2.0,
-                  2.0,
-                  2.0,
-                  null
-                ]
-              }
-            },
-            "par_ville": {
-              "Metz": 5.0,
-              "Dijon": 9.0,
-              "Nancy": 20.0
-            },
-            "pire": "Nancy"
-          },
-          "graphique": {
-            "titre": "Retard par ville",
-            "x": "",
-            "y": "Retard médian (minutes)",
-            "type": "barres",
-            "donnees": [
-              [
-                "Dijon",
-                9.0
-              ],
-              [
-                "Metz",
-                5.0
-              ],
-              [
-                "Nancy",
-                20.0
-              ]
-            ],
-            "couche": false
-          }
-        }
-      ],
-      "affiche": [
-        "pire"
-      ],
-      "erreurs": [
-        {
-          "nom": "par_ville",
-          "valeur": {
-            "Paris": 2.0,
-            "Reims": 12.0,
-            "Lyon": 28.0,
-            "Lille": 70.66666666666667
-          },
-          "message": "Tu as pris la moyenne. Regarde les trois retards de Lille : une seule panne suffit à la tirer vers le haut. Quelle mesure donne la valeur du milieu ?"
-        },
-        {
-          "nom": "pire",
-          "valeur": "Lille",
-          "message": "Lille a surtout eu une grosse panne, de 200 minutes. Prends une mesure qui résiste aux valeurs extrêmes."
-        }
-      ],
-      "bravo": "Bravo, l'étape 5 est terminée. Avec la moyenne, tu aurais accusé Lille à cause d'une seule panne. La médiane montre le vrai problème : Lyon.",
-      "fichiers": [
-        "donnees/mois.csv",
-        "donnees/villes.csv"
-      ],
-      "graphique": {
-        "titre": "Retard par ville",
-        "x": "",
-        "y": "Retard médian (minutes)",
-        "type": "barres",
-        "donnees": [
-          [
-            "Lille",
-            7.0
-          ],
-          [
-            "Lyon",
-            28.0
-          ],
-          [
-            "Paris",
-            2.0
-          ],
-          [
-            "Reims",
-            12.0
-          ]
+     }
+    },
+    "par_ville": {
+     "Paris": 2.0,
+     "Lille": 7.0,
+     "Reims": 12.0,
+     "Lyon": 28.0
+    },
+    "pire": "Lyon"
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/mois.csv": "donnees/mois_b.csv",
+      "donnees/villes.csv": "donnees/villes_b.csv"
+     },
+     "attendus": {
+      "ensemble": {
+       "$tableau": {
+        "colis": [
+         "N1",
+         "N2",
+         "N3",
+         "N4",
+         "N5",
+         "N6",
+         "N7"
         ],
-        "couche": false
-      }
+        "ville": [
+         "Metz",
+         "Metz",
+         "Metz",
+         "Nancy",
+         "Nancy",
+         "Nancy",
+         "Dijon"
+        ],
+        "retard": [
+         3,
+         5,
+         120,
+         20,
+         22,
+         18,
+         9
+        ],
+        "agence": [
+         "Est",
+         "Est",
+         "Est",
+         "Est",
+         "Est",
+         "Est",
+         null
+        ],
+        "camions": [
+         1.0,
+         1.0,
+         1.0,
+         2.0,
+         2.0,
+         2.0,
+         null
+        ]
+       }
+      },
+      "par_ville": {
+       "Metz": 5.0,
+       "Dijon": 9.0,
+       "Nancy": 20.0
+      },
+      "pire": "Nancy"
+     },
+     "graphique": {
+      "titre": "Retard par ville",
+      "x": "",
+      "y": "Retard médian (minutes)",
+      "type": "barres",
+      "donnees": [
+       [
+        "Dijon",
+        9.0
+       ],
+       [
+        "Metz",
+        5.0
+       ],
+       [
+        "Nancy",
+        20.0
+       ]
+      ],
+      "couche": false
+     }
     }
+   ],
+   "affiche": [
+    "pire"
+   ],
+   "erreurs": [
+    {
+     "nom": "par_ville",
+     "valeur": {
+      "Paris": 2.0,
+      "Reims": 12.0,
+      "Lyon": 28.0,
+      "Lille": 70.66666666666667
+     },
+     "message": "Tu as pris la moyenne. Regarde les trois retards de Lille : une seule panne suffit à la tirer vers le haut. Quelle mesure donne la valeur du milieu ?"
+    },
+    {
+     "nom": "pire",
+     "valeur": "Lille",
+     "message": "Lille a surtout eu une grosse panne, de 200 minutes. Prends une mesure qui résiste aux valeurs extrêmes."
+    }
+   ],
+   "bravo": "Bravo, l'étape « Analyser » est terminée. Avec la moyenne, tu aurais accusé Lille à cause d'une seule panne. La médiane montre le vrai problème : Lyon.",
+   "fichiers": [
+    "donnees/mois.csv",
+    "donnees/villes.csv"
+   ],
+   "graphique": {
+    "titre": "Retard par ville",
+    "x": "",
+    "y": "Retard médian (minutes)",
+    "type": "barres",
+    "donnees": [
+     [
+      "Lille",
+      7.0
+     ],
+     [
+      "Lyon",
+      28.0
+     ],
+     [
+      "Paris",
+      2.0
+     ],
+     [
+      "Reims",
+      12.0
+     ]
+    ],
+    "couche": false
+   }
   }
+ }
 }

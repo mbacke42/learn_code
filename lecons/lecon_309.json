@@ -1,7 +1,7 @@
 {
   "id": 309,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 4,
   "titre": "Combien de partitions faut-il ?",
   "intro": "Trop peu de partitions, et des ouvriers n'ont rien à faire. Trop, et Spark passe son temps à les gérer. Déplace le curseur pour voir les lignes se répartir. Ensuite, regarde ce que change cache() quand on utilise deux fois le même tableau.",

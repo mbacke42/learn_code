@@ -1,0 +1,317 @@
+{
+ "id": 138,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 8,
+ "titre": "Comment organiser et vérifier ses fonctions ?",
+ "intro": "Un script de 200 lignes d'un seul bloc est impossible à relire. On le découpe en petites fonctions qui font chacune une chose : charger, nettoyer, calculer, résumer. Chaque fonction se vérifie avec assert sur quelques exemples, dont les cas limites. Et le bloc if __name__ == \"__main__\": lance le programme, sans gêner ceux qui importent tes fonctions depuis un autre fichier.",
+ "deja": "Écrire des fonctions, renvoyer, prévoir les erreurs.",
+ "nouveau": "Découper un programme en fonctions, les tester avec assert, et le bloc if __name__ == \"__main__\".",
+ "code": "def charger():\n    return [(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 30), (\"Lyon\", 45)]\n\ndef moyenne_ville(lignes, ville):\n    retards = [r for v, r in lignes if v == ville]\n    return sum(retards) / len(retards) if retards else 0\n\ndef tester():\n    assert moyenne_ville([(\"Reims\", 10)], \"Reims\") == 10\n    assert moyenne_ville([], \"Reims\") == 0\n    print(\"Tests réussis\")\n\nif __name__ == \"__main__\":\n    tester()\n    print(moyenne_ville(charger(), \"Reims\"))",
+ "explications": {
+  "1": {
+   "fr": "Une fonction qui charge les données. Ici une liste écrite à la main ; plus tard, ce sera un read_csv.",
+   "morceaux": [
+    [
+     "charger",
+     "une seule tâche : fournir les données"
+    ],
+    [
+     "l'intérêt",
+     "le jour où le fichier change, une seule fonction à modifier"
+    ]
+   ],
+   "sans": "charger n'existe pas."
+  },
+  "2": {
+   "fr": "Renvoie les lignes : (ville, retard).",
+   "morceaux": [
+    [
+     "return [...]",
+     "les données sortent de la fonction"
+    ]
+   ],
+   "sans": "charger renvoie None."
+  },
+  "4": {
+   "fr": "Une fonction de calcul, qui ne sait pas d'où viennent les données.",
+   "morceaux": [
+    [
+     "lignes, ville",
+     "tout ce dont elle a besoin arrive en paramètres : on peut la tester avec n'importe quelles lignes"
+    ]
+   ],
+   "sans": "moyenne_ville n'existe pas."
+  },
+  "5": {
+   "fr": "Garde les retards de la ville demandée.",
+   "morceaux": [
+    [
+     "[r for v, r in lignes if v == ville]",
+     "une liste construite en une ligne"
+    ]
+   ],
+   "sans": "retards n'existe pas."
+  },
+  "6": {
+   "fr": "La moyenne, ou 0 si la ville n'a aucune livraison.",
+   "morceaux": [
+    [
+     "if retards else 0",
+     "le cas limite, prévu dès le départ"
+    ]
+   ],
+   "sans": "une ville absente ferait diviser par zéro."
+  },
+  "8": {
+   "fr": "Une fonction qui vérifie les autres.",
+   "morceaux": [
+    [
+     "tester",
+     "ses lignes assert sont des exemples calculés à la main, comme à l'étape 3 de la méthode"
+    ]
+   ],
+   "sans": "tester n'existe pas."
+  },
+  "9": {
+   "fr": "Vérifie un cas simple. Si c'est faux, Python s'arrête avec AssertionError.",
+   "morceaux": [
+    [
+     "assert condition",
+     "« je suis sûr que c'est vrai » ; sinon, tout s'arrête"
+    ]
+   ],
+   "sans": "ce cas n'est plus vérifié."
+  },
+  "10": {
+   "fr": "Vérifie le cas limite : une liste vide.",
+   "morceaux": [
+    [
+     "== 0",
+     "le résultat prévu par la fonction"
+    ]
+   ],
+   "sans": "le bug de la division par zéro pourrait revenir sans qu'on le voie."
+  },
+  "11": {
+   "fr": "Si on arrive ici, tous les assert sont passés.",
+   "morceaux": [
+    [
+     "Tests réussis",
+     "rien n'a planté au-dessus"
+    ]
+   ],
+   "sans": "on ne sait pas que les tests ont tourné."
+  },
+  "13": {
+   "fr": "Le point de départ du programme.",
+   "morceaux": [
+    [
+     "__name__ == \"__main__\"",
+     "vrai quand on lance ce fichier ; faux quand un autre fichier fait import de ces fonctions"
+    ],
+    [
+     "l'intérêt",
+     "un collègue peut écrire from outils import moyenne_ville sans lancer tes tests ni tes calculs"
+    ]
+   ],
+   "sans": "le bloc ne serait plus séparé : rien ne change ici, mais import lancerait tout."
+  },
+  "14": {
+   "fr": "D'abord les tests.",
+   "morceaux": [
+    [
+     "tester()",
+     "si une fonction est cassée, on le sait avant de calculer"
+    ]
+   ],
+   "sans": "les tests ne tournent jamais."
+  },
+  "15": {
+   "fr": "Puis le vrai calcul : les fonctions s'enchaînent.",
+   "morceaux": [
+    [
+     "moyenne_ville(charger(), \"Reims\")",
+     "charger fournit, moyenne_ville calcule : (12 + 30) / 2 = 21.0"
+    ]
+   ],
+   "sans": "rien n'est calculé."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "assert moyenne_ville([(\"Reims\", 10)], \"Reims\") == 99",
+   "ligne": "tester()",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "« Tests réussis »",
+     "Non : 10 n'est pas égal à 99."
+    ],
+    [
+     "Python s'arrête avec AssertionError",
+     "Oui : un assert faux arrête tout. C'est le but : tu vois tout de suite qu'un résultat a changé."
+    ],
+    [
+     "assert renvoie False",
+     "Non : assert ne renvoie rien, il arrête ou laisse passer."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un autre fichier écrit : from outils import moyenne_ville",
+   "ligne": "Le bloc if __name__ == \"__main__\": de outils.py",
+   "question": "S'exécute-t-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : dans un fichier importé, __name__ vaut \"outils\", pas \"__main__\"."
+    ],
+    [
+     "Non",
+     "Oui : on récupère les fonctions sans lancer les tests ni les calculs."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On découpe un gros script en charger(), nettoyer(), resumer().",
+   "ligne": "Le fichier change de format.",
+   "question": "Que faut-il modifier ?",
+   "choix": [
+    [
+     "Tout le script",
+     "Non : c'est justement ce que le découpage évite."
+    ],
+    [
+     "Seulement charger()",
+     "Oui : chaque fonction a une seule tâche, donc une seule raison de changer."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests et le point de départ.",
+  "code": "def charger():\n    return [(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 30), (\"Lyon\", 45)]\n\ndef moyenne_ville(lignes, ville):\n    retards = [r for v, r in lignes if v == ville]\n    return sum(retards) / len(retards) if retards else 0\n\ndef tester():\n    ___ moyenne_ville([(\"Reims\", 10)], \"Reims\") == 10\n    assert moyenne_ville([], \"Reims\") == 0\n    print(\"Tests réussis\")\n\nif __name__ == \"___\":\n    ___()\n    print(moyenne_ville(charger(), \"Reims\"))",
+  "trous": [
+   {
+    "ok": [
+     "assert"
+    ],
+    "indice": "Premier trou : le mot qui vérifie qu'une condition est vraie."
+   },
+   {
+    "ok": [
+     "__main__"
+    ],
+    "indice": "Deuxième trou : la valeur de __name__ quand on lance ce fichier."
+   },
+   {
+    "ok": [
+     "tester"
+    ],
+    "indice": "Troisième trou : on lance d'abord les vérifications."
+   }
+  ],
+  "bravo": "C'est juste : les fonctions se vérifient avant de servir."
+ },
+ "reparer": [
+  {
+   "consigne": "Le test du cas limite fait planter le programme : une ville sans livraison fait diviser par zéro. Répare moyenne_ville pour qu'elle renvoie 0 dans ce cas.",
+   "code": "def charger():\n    return [(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 30), (\"Lyon\", 45)]\n\ndef moyenne_ville(lignes, ville):\n    retards = [r for v, r in lignes if v == ville]\n    return sum(retards) / len(retards)\n\ndef tester():\n    assert moyenne_ville([(\"Reims\", 10)], \"Reims\") == 10\n    assert moyenne_ville([], \"Reims\") == 0\n    print(\"Tests réussis\")\n\nif __name__ == \"__main__\":\n    tester()\n    print(moyenne_ville(charger(), \"Reims\"))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [
+     "Tests réussis"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : c'est exactement à ça que sert un test sur un cas limite.",
+    "appels": [
+     {
+      "appel": "moyenne_ville([], \"Reims\")",
+      "attendu": 0
+     },
+     {
+      "appel": "moyenne_ville([(\"Reims\", 10), (\"Reims\", 20)], \"Reims\")",
+      "attendu": 15.0
+     }
+    ],
+    "solution": "def charger():\n    return [(\"Reims\", 12), (\"Lille\", 0), (\"Reims\", 30), (\"Lyon\", 45)]\n\ndef moyenne_ville(lignes, ville):\n    retards = [r for v, r in lignes if v == ville]\n    return sum(retards) / len(retards) if retards else 0\n\ndef tester():\n    assert moyenne_ville([(\"Reims\", 10)], \"Reims\") == 10\n    assert moyenne_ville([], \"Reims\") == 0\n    print(\"Tests réussis\")\n\nif __name__ == \"__main__\":\n    tester()\n    print(moyenne_ville(charger(), \"Reims\"))"
+   }
+  },
+  {
+   "consigne": "Ici, c'est le test qui est faux, pas la fonction : la moyenne de 10 et 20 n'est pas 30. Corrige le test.",
+   "code": "def moyenne_ville(lignes, ville):\n    retards = [r for v, r in lignes if v == ville]\n    return sum(retards) / len(retards) if retards else 0\n\ndef tester():\n    assert moyenne_ville([(\"Reims\", 10), (\"Reims\", 20)], \"Reims\") == 30\n    assert moyenne_ville([(\"Lille\", 4)], \"Reims\") == 0\n    print(\"Tests réussis\")\n\ntester()",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [
+     "Tests réussis"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : un test se calcule à la main, avec soin. Un test faux fait douter d'une fonction juste.",
+    "appels": [
+     {
+      "appel": "moyenne_ville([(\"Reims\", 10), (\"Reims\", 20)], \"Reims\")",
+      "attendu": 15.0
+     }
+    ],
+    "requis": [
+     [
+      "==\\s*15\\b",
+      "La moyenne de 10 et 20, c'est 15 : écris == 15 dans le test."
+     ]
+    ],
+    "solution": "def moyenne_ville(lignes, ville):\n    retards = [r for v, r in lignes if v == ville]\n    return sum(retards) / len(retards) if retards else 0\n\ndef tester():\n    assert moyenne_ville([(\"Reims\", 10), (\"Reims\", 20)], \"Reims\") == 15\n    assert moyenne_ville([(\"Lille\", 4)], \"Reims\") == 0\n    print(\"Tests réussis\")\n\ntester()"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris total_ville(lignes, ville), qui renvoie la somme des retards de la ville (0 si elle n'apparaît pas). Écris tester(), avec au moins deux assert dont un cas limite, qui affiche « Tests réussis ». Lance tester() dans un bloc if __name__ == \"__main__\":.",
+  "indices": [
+   "La fonction : return sum(r for v, r in lignes if v == ville). La somme d'une liste vide vaut déjà 0.",
+   "Un test : assert total_ville([(\"Reims\", 10), (\"Reims\", 2)], \"Reims\") == 12",
+   "En bas : if __name__ == \"__main__\":, puis tester() décalé."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "Tests réussis"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : ta fonction est vérifiée, et le fichier est prêt à être importé.",
+   "appels": [
+    {
+     "appel": "total_ville([(\"Reims\", 10), (\"Lille\", 5), (\"Reims\", 2)], \"Reims\")",
+     "attendu": 12
+    },
+    {
+     "appel": "total_ville([], \"Lille\")",
+     "attendu": 0
+    },
+    {
+     "appel": "total_ville([(\"Lyon\", 4)], \"Reims\")",
+     "attendu": 0
+    }
+   ],
+   "requis": [
+    [
+     "(assert[\\s\\S]*){2}",
+     "Écris au moins deux assert dans tester()."
+    ],
+    [
+     "if __name__ == .__main__.\\s*:",
+     "Lance tester() dans un bloc if __name__ == \"__main__\":"
+    ]
+   ],
+   "solution": "def total_ville(lignes, ville):\n    return sum(r for v, r in lignes if v == ville)\n\ndef tester():\n    assert total_ville([(\"Reims\", 10), (\"Lille\", 5), (\"Reims\", 2)], \"Reims\") == 12\n    assert total_ville([], \"Reims\") == 0\n    print(\"Tests réussis\")\n\nif __name__ == \"__main__\":\n    tester()"
+  }
+ }
+}

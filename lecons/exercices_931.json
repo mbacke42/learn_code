@@ -1,0 +1,143 @@
+[
+ {
+  "titre": "Le nombre de lignes",
+  "consigne": "Écris test_lignes(brut) : nettoyer(brut) garde 2 lignes.",
+  "indice": "assert len(nettoyer(brut)) == 2",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n",
+  "pourquoi": "Le nombre de lignes est le premier contrôle d'un nettoyage.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n",
+   "bravo": "Juste.",
+   "fonction": "nettoyer",
+   "mutants": [
+    {
+     "nom": "garde les poids négatifs",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n"
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les villes propres",
+  "consigne": "Écris test_villes(brut), qui attrape la version qui ne retire pas les espaces.",
+  "indice": "list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_villes(brut):\n    assert list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n",
+  "pourquoi": "list(...) transforme la colonne en liste Python, qu'on compare d'un coup.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_villes(brut):\n    assert list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n",
+   "bravo": "Juste.",
+   "fonction": "nettoyer",
+   "mutants": [
+    {
+     "nom": "ne nettoie pas les espaces",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.title()\n    return df.reset_index(drop=True)\n"
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les colonnes",
+  "consigne": "Écris test_colonnes(brut) : le tableau nettoyé a exactement les colonnes ville et poids, dans cet ordre.",
+  "indice": "list(nettoyer(brut).columns) == [\"ville\", \"poids\"]",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_colonnes(brut):\n    assert list(nettoyer(brut).columns) == [\"ville\", \"poids\"]\n",
+  "pourquoi": "Une colonne en trop ou renommée casse l'étape suivante du pipeline : on la vérifie.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_colonnes(brut):\n    assert list(nettoyer(brut).columns) == [\"ville\", \"poids\"]\n",
+   "bravo": "Juste.",
+   "fonction": "nettoyer",
+   "mutants": [
+    {
+     "nom": "garde l'ancien index en colonne",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index()\n"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un regroupement",
+  "consigne": "retard_par_ville(df) renvoie un dictionnaire ville → retard moyen arrondi. Écris une fixture et un test : Reims (10, 20) et Tagnon (30) donnent {\"Reims\": 15.0, \"Tagnon\": 30.0}.",
+  "indice": "Compare le dictionnaire d'un coup.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef retard_par_ville(df):\n    return df.groupby(\"ville\")[\"retard\"].mean().round(1).to_dict()\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_par_ville(df):\n    return df.groupby(\"ville\")[\"retard\"].mean().round(1).to_dict()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"retard\": [10, 30, 20]})\n\n\ndef test_par_ville(livraisons):\n    assert retard_par_ville(livraisons) == {\"Reims\": 15.0, \"Tagnon\": 30.0}\n",
+  "pourquoi": "Transformer un résultat pandas en dictionnaire ou en liste rend la comparaison simple et lisible.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_par_ville(df):\n    return df.groupby(\"ville\")[\"retard\"].mean().round(1).to_dict()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"retard\": [10, 30, 20]})\n\n\ndef test_par_ville(livraisons):\n    assert retard_par_ville(livraisons) == {\"Reims\": 15.0, \"Tagnon\": 30.0}\n",
+   "bravo": "Juste.",
+   "fonction": "retard_par_ville",
+   "mutants": [
+    {
+     "nom": "prend le maximum",
+     "code": "def retard_par_ville(df):\n    return df.groupby(\"ville\")[\"retard\"].max().round(1).to_dict()\n"
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "L'original intact",
+  "consigne": "Cette version de nettoyer modifie le tableau qu'on lui donne (inplace). Le test test_brut_intact est écrit : répare la fonction pour qu'elle travaille sur une copie.",
+  "indice": "Remplace les opérations inplace par des affectations : df = df.dropna(...).",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df.dropna(subset=[\"poids\"], inplace=True)\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_brut_intact(brut):\n    nettoyer(brut)\n    assert len(brut) == 4\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_brut_intact(brut):\n    nettoyer(brut)\n    assert len(brut) == 4\n",
+  "pourquoi": "Une fonction qui abîme ses données d'entrée crée des bugs très difficiles à trouver plus loin dans le pipeline.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_brut_intact(brut):\n    nettoyer(brut)\n    assert len(brut) == 4\n",
+   "bravo": "Juste.",
+   "interdits": [
+    [
+     "inplace\\s*=\\s*True",
+     "Il reste un inplace=True."
+    ]
+   ],
+   "caches": "def test_cache(brut):\n    assert len(nettoyer(brut)) == 3\n"
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Tous les bugs du nettoyage",
+  "consigne": "Attrape les trois versions cassées de nettoyer avec la fixture brut.",
+  "indice": "Les lignes et les villes.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n\n\ndef test_villes(brut):\n    assert list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n",
+  "pourquoi": "Une fixture riche en défauts plus deux contrôles simples : le nettoyage est protégé.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n\n\n@pytest.fixture\ndef brut():\n    return pd.DataFrame({\n        \"ville\": [\" reims\", \"TAGNON \", \"Reims\", \"reims\"],\n        \"poids\": [10.0, None, -3.0, 25.0],\n    })\n\n\ndef test_lignes(brut):\n    assert len(nettoyer(brut)) == 2\n\n\ndef test_villes(brut):\n    assert list(nettoyer(brut)[\"ville\"]) == [\"Reims\", \"Reims\"]\n",
+   "bravo": "Bravo.",
+   "fonction": "nettoyer",
+   "mutants": [
+    {
+     "nom": "garde les poids négatifs",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n"
+    },
+    {
+     "nom": "ne nettoie pas les espaces",
+     "code": "def nettoyer(df):\n    df = df.dropna(subset=[\"poids\"])\n    df = df[df[\"poids\"] > 0]\n    df[\"ville\"] = df[\"ville\"].str.title()\n    return df.reset_index(drop=True)\n"
+    },
+    {
+     "nom": "garde les poids manquants",
+     "code": "def nettoyer(df):\n    df = df[~(df[\"poids\"] <= 0)]\n    df[\"ville\"] = df[\"ville\"].str.strip().str.title()\n    return df.reset_index(drop=True)\n"
+    }
+   ],
+   "min_tests": 2
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

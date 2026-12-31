@@ -1,0 +1,231 @@
+{
+ "id": 843,
+ "module": "Outils",
+ "etape": 5,
+ "etape_titre": "Terminal : scripts et environnement",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 3,
+ "titre": "Comment lancer un programme Python avec des réglages ?",
+ "sujet": "python3 fichier.py, sys.argv, os.environ",
+ "intro": "Dans un vrai projet, on ne lance pas un script Python depuis Jupyter : on le lance dans le terminal, avec des réglages. Les valeurs écrites après le nom du fichier arrivent dans sys.argv (sys.argv[1] est la première). Les variables exportées arrivent dans os.environ. C'est exactement comme ça que Docker, un orchestrateur ou un collègue lanceront ton code.",
+ "deja": "Les scripts, les variables et export (leçons précédentes), et les fonctions Python.",
+ "nouveau": "python3 fichier.py valeur, sys.argv pour les valeurs, os.environ pour les variables exportées, et > pour garder le résultat.",
+ "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py 10\npython3 retard.py 0\nexport VILLE=Épernay\npython3 retard.py 0\npython3 retard.py 0 > resultats_epernay.txt\ncat resultats_epernay.txt",
+ "explications": {
+  "1": {
+   "fr": "On va dans le projet.",
+   "morceaux": [],
+   "sans": "le programme ne trouverait pas donnees/."
+  },
+  "2": {
+   "fr": "On écrit un programme Python : il lit le seuil dans sys.argv et la ville dans os.environ.",
+   "morceaux": [
+    [
+     "sys.argv[1]",
+     "la première valeur après le nom du fichier, toujours du texte : d'où int(…)"
+    ],
+    [
+     "os.environ.get(\"VILLE\", \"toutes\")",
+     "la variable exportée, ou « toutes » si elle n'existe pas"
+    ]
+   ],
+   "sans": "il n'y aurait pas de programme."
+  },
+  "14": {
+   "fr": "On le lance avec le seuil 10.",
+   "morceaux": [
+    [
+     "python3 fichier.py 10",
+     "10 arrive dans sys.argv[1]"
+    ]
+   ],
+   "sans": "le programme ne tournerait pas."
+  },
+  "15": {
+   "fr": "Le même programme, un autre seuil, sans toucher au code.",
+   "morceaux": [],
+   "sans": "il faudrait modifier le fichier pour changer le seuil."
+  },
+  "16": {
+   "fr": "On choisit la ville par une variable d'environnement.",
+   "morceaux": [
+    [
+     "export VILLE=…",
+     "le programme la lit dans os.environ"
+    ]
+   ],
+   "sans": "le programme regarderait toutes les villes."
+  },
+  "17": {
+   "fr": "Le programme voit maintenant VILLE : seulement Épernay.",
+   "morceaux": [],
+   "sans": "tu ne verrais pas l'effet de la variable."
+  },
+  "18": {
+   "fr": "La sortie du programme part dans un fichier, comme pour n'importe quelle commande.",
+   "morceaux": [],
+   "sans": "le résultat ne serait qu'à l'écran."
+  },
+  "19": {
+   "fr": "On relit le fichier.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas le résultat."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "python3 retard.py 10",
+   "ligne": "Que vaut sys.argv[1] dans le programme ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "10, le nombre",
+     "Non : tout ce qui vient du terminal est du texte."
+    ],
+    [
+     "\"10\", du texte",
+     "Oui : d'où le int(sys.argv[1])."
+    ],
+    [
+     "\"retard.py\"",
+     "Non : c'est sys.argv[0]."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On lance python3 retard.py, sans valeur.",
+   "ligne": "seuil = int(sys.argv[1])",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "seuil vaut 0",
+     "Non."
+    ],
+    [
+     "IndexError : la liste n'a pas de case 1",
+     "Oui : il faudrait vérifier len(sys.argv), ou donner une valeur par défaut."
+    ],
+    [
+     "Le programme attend",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "VILLE=Reims, sans export, puis python3 retard.py 0",
+   "ligne": "Que lit os.environ.get(\"VILLE\", \"toutes\") ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Reims",
+     "Non : sans export, Python ne voit pas la variable."
+    ],
+    [
+     "toutes",
+     "Oui : la valeur par défaut."
+    ],
+    [
+     "Une erreur",
+     "Non : get ne plante pas."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les lancements.",
+  "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\n___ retard.py 10\npython3 retard.py ___\n___ VILLE=Épernay\npython3 retard.py 0\npython3 retard.py 0 ___ resultats_epernay.txt\ncat resultats_epernay.txt",
+  "trous": [
+   {
+    "ok": [
+     "python3"
+    ],
+    "indice": "La commande qui lance un programme Python."
+   },
+   {
+    "ok": [
+     "0"
+    ],
+    "indice": "Le seuil du deuxième lancement."
+   },
+   {
+    "ok": [
+     "export"
+    ],
+    "indice": "Pour que Python voie la variable."
+   },
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "Pour garder la sortie dans un fichier."
+   }
+  ],
+  "bravo": "C'est juste : un programme, plusieurs réglages, sans toucher au code."
+ },
+ "reparer": [
+  {
+   "consigne": "Le programme ne voit pas la ville : il répond « toutes ».",
+   "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\nVILLE=Reims\npython3 retard.py 0",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\nexport VILLE=Reims\npython3 retard.py 0",
+    "bravo": "Réparé : export rend la variable visible du programme Python.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  },
+  {
+   "consigne": "Le programme plante : il attend un seuil.",
+   "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py 5",
+    "bravo": "Réparé : la valeur écrite après le nom du fichier arrive dans sys.argv[1].",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans projet_livraisons, écris le programme moyenne.py : il reçoit le nom d'un chauffeur (sys.argv[1]) et affiche son retard moyen dans donnees/livraisons.csv, sous la forme « Marc : 6.7 minutes » (arrondi à 1 décimale). Lance-le pour Marc puis pour Awa.",
+  "indices": [
+   "import csv, sys ; nom = sys.argv[1]",
+   "Avec csv.DictReader, garde les lignes où l[\"chauffeur\"] == nom, puis fais la moyenne de int(l[\"retard\"]).",
+   "print(f\"{nom} : {round(moyenne, 1)} minutes\")"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\ncat > moyenne.py <<'EOF'\nimport csv\nimport sys\n\nnom = sys.argv[1]\nwith open(\"donnees/livraisons.csv\") as f:\n    retards = [int(l[\"retard\"]) for l in csv.DictReader(f) if l[\"chauffeur\"] == nom]\nprint(f\"{nom} : {round(sum(retards) / len(retards), 1)} minutes\")\nEOF\npython3 moyenne.py Marc\npython3 moyenne.py Awa",
+   "bravo": "C'est juste : ton programme se règle depuis le terminal.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "sys\\.argv",
+     "Le programme doit lire le chauffeur dans sys.argv."
+    ]
+   ]
+  }
+ }
+}

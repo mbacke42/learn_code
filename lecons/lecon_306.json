@@ -1,7 +1,7 @@
 {
   "id": 306,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 1,
   "titre": "Quel est le retard moyen par ville ?",
   "intro": "Les livraisons de Reims sont dispersées dans plusieurs partitions. Pour faire une moyenne par ville, Spark doit d'abord les réunir au même endroit. Ce voyage s'appelle un shuffle, et c'est souvent l'étape la plus lente d'un programme Spark.",

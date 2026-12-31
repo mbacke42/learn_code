@@ -1,0 +1,194 @@
+{
+ "id": 912,
+ "module": "Outils",
+ "etape": 17,
+ "etape_titre": "pytest : bien tester",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 2,
+ "titre": "Comment tester des nombres à virgule ?",
+ "sujet": "pytest.approx",
+ "intro": "En Python, 0.1 * 30 ne vaut pas exactement 3 : l'ordinateur range les nombres à virgule avec une toute petite erreur, et 5 + 0.1 * 30 donne 8.000000000000002. Un test avec == échoue alors pour rien. pytest.approx compare « à peu près » : à une toute petite différence près. Avec abs=0.001, on choisit soi-même la tolérance. Dès qu'il y a une division, une moyenne ou un modèle, on compare avec approx.",
+ "deja": "Les leçons précédentes.",
+ "nouveau": "pytest.approx pour comparer des nombres à virgule, et la tolérance abs.",
+ "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_egalite_stricte():\n    assert prix_livraison(30) == 8\n\n\ndef test_avec_approx():\n    assert prix_livraison(30) == pytest.approx(8)\n\n\ndef test_taux():\n    assert taux_retard(1, 3) == pytest.approx(0.333, abs=0.001)",
+ "explications": {
+  "12": {
+   "fr": "Échec, alors que la fonction est juste : obtenu 8.000000000000002, attendu 8.",
+   "morceaux": [
+    [
+     "8.000000000000002",
+     "la petite erreur des nombres à virgule"
+    ]
+   ],
+   "sans": "tu croirais à un bug qui n'existe pas."
+  },
+  "16": {
+   "fr": "Le même test avec approx : il réussit.",
+   "morceaux": [
+    [
+     "pytest.approx(8)",
+     "« environ 8 », à une infime différence près"
+    ]
+   ],
+   "sans": "le test échouerait pour rien."
+  },
+  "20": {
+   "fr": "1 sur 3 vaut 0,3333… : avec abs=0.001, 0.333 suffit.",
+   "morceaux": [
+    [
+     "abs=0.001",
+     "la différence permise, en valeur absolue"
+    ]
+   ],
+   "sans": "il faudrait écrire 0.3333333333333333."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "0.1 + 0.2",
+   "ligne": "== 0.3 ?",
+   "question": "Que répond Python ?",
+   "choix": [
+    [
+     "True",
+     "Non : 0.1 + 0.2 vaut 0.30000000000000004."
+    ],
+    [
+     "False",
+     "Oui. D'où pytest.approx."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "assert 2 / 3 == pytest.approx(0.67)",
+   "ligne": "Avec la tolérance par défaut (très petite)",
+   "question": "Le test réussit-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : 0.6666… et 0.67 diffèrent de 0.003, bien plus que la tolérance par défaut."
+    ],
+    [
+     "Non : il faut abs=0.01",
+     "Oui."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On compare deux entiers : prix d'un colis vide, 5.",
+   "ligne": "Faut-il approx ?",
+   "question": "Qu'en penses-tu ?",
+   "choix": [
+    [
+     "Oui, toujours",
+     "Pas besoin : les entiers sont exacts."
+    ],
+    [
+     "Non, == suffit pour des entiers",
+     "Oui : approx sert aux nombres à virgule."
+    ],
+    [
+     "Ça ne marche pas avec approx",
+     "Si, mais c'est inutile."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les comparaisons approchées.",
+  "code": "import ___\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_egalite_stricte():\n    assert prix_livraison(30) == 8\n\n\ndef test_avec_approx():\n    assert prix_livraison(30) == pytest.___(8)\n\n\ndef test_taux():\n    assert taux_retard(1, 3) == pytest.approx(___, ___=0.001)",
+  "trous": [
+   {
+    "ok": [
+     "pytest"
+    ],
+    "indice": "Il faut importer la bibliothèque."
+   },
+   {
+    "ok": [
+     "approx"
+    ],
+    "indice": "La fonction de pytest qui compare à peu près."
+   },
+   {
+    "ok": [
+     "0.333"
+    ],
+    "indice": "La valeur attendue, arrondie."
+   },
+   {
+    "ok": [
+     "abs"
+    ],
+    "indice": "Le nom de la tolérance absolue."
+   }
+  ],
+  "bravo": "C'est juste : avec approx, plus de faux échecs."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce test échoue alors que la fonction est juste. Utilise pytest.approx.",
+   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_30_kg():\n    assert prix_livraison(30) == 8\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_30_kg():\n    assert prix_livraison(30) == pytest.approx(8)\n",
+    "bravo": "Réparé : le test compare maintenant à peu près.",
+    "requis": [
+     [
+      "approx",
+      "Utilise pytest.approx."
+     ]
+    ]
+   }
+  },
+  {
+   "consigne": "Le test du taux échoue : 0.67 est trop loin de 2/3 pour la tolérance par défaut. Donne une tolérance de 0.01.",
+   "code": "import pytest\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_deux_sur_trois():\n    assert taux_retard(2, 3) == pytest.approx(0.67)\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pytest\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_deux_sur_trois():\n    assert taux_retard(2, 3) == pytest.approx(0.67, abs=0.01)\n",
+    "bravo": "Réparé : on choisit la tolérance selon ce qui compte pour le métier."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "moyenne_ponderee(retards, poids) fait la moyenne des retards pondérée par les poids des colis. Écris deux tests avec approx : retards [10, 20] et poids [1, 2] donnent 16.67 (à 0.01 près) ; retards [0.1, 0.2] et poids [1, 1] donnent 0.15.",
+  "code": "import pytest\n\n\ndef moyenne_ponderee(retards, poids):\n    return sum(r * p for r, p in zip(retards, poids)) / sum(poids)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "assert moyenne_ponderee([10, 20], [1, 2]) == pytest.approx(16.67, abs=0.01)",
+   "assert moyenne_ponderee([0.1, 0.2], [1, 1]) == pytest.approx(0.15)"
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pytest\n\n\ndef moyenne_ponderee(retards, poids):\n    return sum(r * p for r, p in zip(retards, poids)) / sum(poids)\n\n\ndef test_ponderee():\n    assert moyenne_ponderee([10, 20], [1, 2]) == pytest.approx(16.67, abs=0.01)\n\n\ndef test_petits_nombres():\n    assert moyenne_ponderee([0.1, 0.2], [1, 1]) == pytest.approx(0.15)\n",
+   "bravo": "C'est juste.",
+   "min_tests": 2,
+   "requis": [
+    [
+     "approx",
+     "Compare avec pytest.approx."
+    ]
+   ],
+   "fonction": "moyenne_ponderee",
+   "mutants": [
+    {
+     "nom": "moyenne simple, sans les poids",
+     "code": "def moyenne_ponderee(retards, poids):\n    return sum(retards) / len(retards)\n"
+    }
+   ]
+  }
+ }
+}

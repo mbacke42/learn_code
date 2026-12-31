@@ -1,0 +1,299 @@
+{
+ "id": 436,
+ "module": "Outils",
+ "etape": 15,
+ "numero": 2,
+ "titre": "Comment écrire sa première API ?",
+ "intro": "Une API FastAPI, c'est une application (app = FastAPI()) et des fonctions Python ordinaires. Au-dessus de chaque fonction, @app.get(\"/adresse\") ouvre un guichet : quand une question arrive à cette adresse, FastAPI appelle la fonction, et ce qu'elle renvoie part en JSON. Tu sais déjà écrire les fonctions : il reste à les brancher.",
+ "deja": "Interroger une API (leçon précédente), écrire des fonctions qui renvoient, et le @ des décorateurs (Fondements, étape « Écrire ses fonctions »).",
+ "nouveau": "FastAPI(), @app.get, et ce que devient ce que renvoie la fonction.",
+ "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)",
+ "explications": {
+  "1": {
+   "fr": "On prend FastAPI.",
+   "morceaux": [
+    [
+     "FastAPI",
+     "la bibliothèque qui fabrique l'API"
+    ]
+   ],
+   "sans": "FastAPI() plante."
+  },
+  "2": {
+   "fr": "Et demander, pour poser des questions sans lancer de serveur.",
+   "morceaux": [
+    [
+     "demander",
+     "comme curl ou ton navigateur"
+    ]
+   ],
+   "sans": "demander n'existe pas."
+  },
+  "4": {
+   "fr": "L'application : pour l'instant, elle n'a aucun guichet.",
+   "morceaux": [
+    [
+     "app",
+     "c'est elle que uvicorn lancera, sous ce nom"
+    ]
+   ],
+   "sans": "les @app.get plantent."
+  },
+  "6": {
+   "fr": "Ouvre le guichet /sante. Le @ donne la fonction juste en dessous à app.get, qui l'enregistre.",
+   "morceaux": [
+    [
+     "@app.get",
+     "répondre aux questions GET, celles d'un navigateur"
+    ],
+    [
+     "\"/sante\"",
+     "l'adresse du guichet"
+    ]
+   ],
+   "sans": "la fonction existe, mais aucune adresse n'y mène."
+  },
+  "7": {
+   "fr": "Une fonction Python ordinaire.",
+   "morceaux": [
+    [
+     "sante",
+     "son nom n'a pas d'importance pour l'adresse"
+    ]
+   ],
+   "sans": "il n'y a rien sous le décorateur : erreur."
+  },
+  "8": {
+   "fr": "Ce qu'elle renvoie part en JSON.",
+   "morceaux": [
+    [
+     "{\"ok\": True}",
+     "un dictionnaire devient un objet JSON : {\"ok\": true}"
+    ]
+   ],
+   "sans": "la réponse est null."
+  },
+  "10": {
+   "fr": "Un deuxième guichet.",
+   "morceaux": [
+    [
+     "\"/depots\"",
+     "une autre adresse"
+    ]
+   ],
+   "sans": "/depots répondrait 404."
+  },
+  "11": {
+   "fr": "Sa fonction.",
+   "morceaux": [
+    [
+     "depots",
+     "pas de paramètre"
+    ]
+   ],
+   "sans": "erreur."
+  },
+  "12": {
+   "fr": "Une liste devient un tableau JSON.",
+   "morceaux": [
+    [
+     "[\"Reims\", \"Tagnon\"]",
+     "les deux dépôts"
+    ]
+   ],
+   "sans": "la réponse est null."
+  },
+  "14": {
+   "fr": "On pose la question à /sante : FastAPI appelle sante() et renvoie ce qu'elle renvoie.",
+   "morceaux": [
+    [
+     ".contenu",
+     "{'ok': True}"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "15": {
+   "fr": "Puis à /depots.",
+   "morceaux": [
+    [
+     "[\"Reims\", \"Tagnon\"]",
+     "la liste"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "16": {
+   "fr": "Une adresse sans guichet : 404.",
+   "morceaux": [
+    [
+     "404",
+     "FastAPI répond tout seul, aucune de tes fonctions n'est appelée"
+    ]
+   ],
+   "sans": "tu ne vois pas le 404."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "On enlève la ligne @app.get(\"/depots\"), mais on garde la fonction depots.",
+   "ligne": "demander(app, \"/depots\").statut",
+   "question": "Que répond l'API ?",
+   "choix": [
+    [
+     "200",
+     "Non : sans décorateur, aucune adresse ne mène à la fonction."
+    ],
+    [
+     "404",
+     "Oui : la fonction existe, mais elle n'est pas un guichet."
+    ],
+    [
+     "422",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "def sante():\n    print({\"ok\": True})",
+   "ligne": "demander(app, \"/sante\").contenu",
+   "question": "Que vaut le contenu ?",
+   "choix": [
+    [
+     "{'ok': True}",
+     "Non : print affiche sur l'écran du serveur, il ne renvoie rien."
+    ],
+    [
+     "None",
+     "Oui : sans return, la fonction renvoie None, qui devient null en JSON."
+    ],
+    [
+     "Une erreur",
+     "Non : FastAPI accepte None."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "@app.get(\"/sante\") au-dessus de def etat_du_serveur():",
+   "ligne": "Quelle adresse faut-il demander ?",
+   "question": "Laquelle ?",
+   "choix": [
+    [
+     "/etat_du_serveur",
+     "Non : c'est le décorateur qui donne l'adresse, pas le nom de la fonction."
+    ],
+    [
+     "/sante",
+     "Oui : l'adresse est écrite dans @app.get."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète l'application et son premier guichet.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = ___()\n\n___(\"/sante\")\ndef sante():\n    ___ {\"ok\": True}\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)",
+  "trous": [
+   {
+    "ok": [
+     "FastAPI"
+    ],
+    "indice": "Premier trou : ce qui fabrique l'application."
+   },
+   {
+    "ok": [
+     "@app.get"
+    ],
+    "indice": "Deuxième trou : le décorateur qui ouvre un guichet pour les questions GET."
+   },
+   {
+    "ok": [
+     "return"
+    ],
+    "indice": "Troisième trou : le mot qui donne la réponse."
+   }
+  ],
+  "bravo": "C'est juste : une application, un guichet, une réponse."
+ },
+ "reparer": [
+  {
+   "consigne": "/depots répond 404. La fonction est pourtant écrite : qu'est-ce qui la relie à l'adresse ?",
+   "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : c'est le décorateur qui transforme une fonction en guichet.",
+    "appels": [
+     {
+      "appel": "demander(app, '/depots').contenu",
+      "aide": "Ajoute @app.get(\"/depots\") juste au-dessus de def depots():",
+      "attendu": [
+       "Reims",
+       "Tagnon"
+      ]
+     }
+    ],
+    "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)"
+   }
+  },
+  {
+   "consigne": "/sante répond null au lieu de {\"ok\": true}.",
+   "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    print({\"ok\": True})\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : FastAPI envoie ce que la fonction renvoie, pas ce qu'elle affiche.",
+    "appels": [
+     {
+      "appel": "demander(app, '/sante').contenu",
+      "aide": "La fonction affiche au lieu de renvoyer : remplace print par return.",
+      "attendu": {
+       "ok": true
+      }
+     }
+    ],
+    "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris une API avec deux guichets : /vehicules renvoie {\"camions\": 12, \"utilitaires\": 5}, et /bonjour renvoie le texte \"Bonjour\". Affiche le contenu de /vehicules.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n",
+  "indices": [
+   "Pour chaque guichet : @app.get(\"/adresse\"), puis une fonction qui renvoie la réponse.",
+   "print(demander(app, \"/vehicules\").contenu)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "camions"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : ton API a deux guichets.",
+   "appels": [
+    {
+     "appel": "demander(app, '/vehicules').contenu",
+     "attendu": {
+      "camions": 12,
+      "utilitaires": 5
+     }
+    },
+    {
+     "appel": "demander(app, '/bonjour').contenu",
+     "attendu": "Bonjour"
+    }
+   ],
+   "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/vehicules\")\ndef vehicules():\n    return {\"camions\": 12, \"utilitaires\": 5}\n\n@app.get(\"/bonjour\")\ndef bonjour():\n    return \"Bonjour\"\n\nprint(demander(app, \"/vehicules\").contenu)"
+  }
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "id": 833,
+ "module": "Outils",
+ "etape": 4,
+ "etape_titre": "Terminal : enchaîner les commandes",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 3,
+ "titre": "Comment enregistrer un résultat dans un fichier ?",
+ "sujet": "Redirections > et >>",
+ "intro": "Par défaut, le résultat s'affiche à l'écran. Avec >, il part dans un fichier à la place : on garde le résultat pour plus tard, ou pour un autre programme. Attention, > remplace tout le contenu du fichier. Pour ajouter à la fin sans rien effacer, c'est >>. C'est le to_csv du terminal, et c'est comme ça qu'on garde le journal d'un pipeline.",
+ "deja": "Le tuyau, sort et uniq (leçons précédentes).",
+ "nouveau": "> pour écrire un résultat dans un fichier (en le remplaçant), >> pour l'ajouter à la fin.",
+ "code": "cd projet_livraisons/donnees\nmkdir ../resultats\ngrep Marc livraisons.csv > ../resultats/marc.csv\ngrep Lina livraisons.csv >> ../resultats/marc.csv\nwc -l ../resultats/marc.csv\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq -c > ../resultats/par_chauffeur.txt\ncat ../resultats/par_chauffeur.txt\necho \"Rapport du 31 décembre\" > ../resultats/titre.txt",
+ "explications": {
+  "1": {
+   "fr": "On va dans le dossier des données.",
+   "morceaux": [],
+   "sans": "les fichiers ne seraient pas trouvés."
+  },
+  "2": {
+   "fr": "Un dossier pour les résultats, à côté des données.",
+   "morceaux": [],
+   "sans": "> ne pourrait pas écrire dans un dossier qui n'existe pas."
+  },
+  "3": {
+   "fr": "Les livraisons de Marc partent dans un fichier : rien ne s'affiche.",
+   "morceaux": [
+    [
+     ">",
+     "envoie la sortie dans le fichier, en remplaçant son contenu"
+    ]
+   ],
+   "sans": "le résultat serait perdu dès qu'on ferme le terminal."
+  },
+  "4": {
+   "fr": "Celles de Lina sont ajoutées à la fin du même fichier.",
+   "morceaux": [
+    [
+     ">>",
+     "ajoute à la fin, sans effacer"
+    ]
+   ],
+   "sans": "avec >, les lignes de Marc seraient effacées."
+  },
+  "5": {
+   "fr": "5 lignes : 3 de Marc, 2 de Lina.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas ce qui a été écrit."
+  },
+  "6": {
+   "fr": "Tout le comptage par chauffeur, enregistré : > se met en bout de tuyau.",
+   "morceaux": [],
+   "sans": "le tableau ne serait qu'à l'écran."
+  },
+  "7": {
+   "fr": "On relit le fichier pour vérifier.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le contenu."
+  },
+  "8": {
+   "fr": "echo écrit un texte ; avec >, il devient un fichier d'une ligne.",
+   "morceaux": [
+    [
+     "echo",
+     "affiche un texte"
+    ]
+   ],
+   "sans": "le titre n'existerait pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "marc.csv contient 3 lignes.",
+   "ligne": "grep Lina livraisons.csv > marc.csv",
+   "question": "Combien de lignes reste-t-il dans marc.csv ?",
+   "choix": [
+    [
+     "5",
+     "Non : > remplace."
+    ],
+    [
+     "2",
+     "Oui : les 3 lignes de Marc sont effacées. C'est le piège classique."
+    ],
+    [
+     "3",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "grep Marc livraisons.csv > marc.csv",
+   "ligne": "Que voit-on à l'écran ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Les lignes de Marc",
+     "Non : elles sont parties dans le fichier."
+    ],
+    [
+     "Rien",
+     "Oui : la sortie est redirigée."
+    ],
+    [
+     "Un message de confirmation",
+     "Non, le terminal ne dit rien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "journal.txt n'existe pas.",
+   "ligne": "echo \"début\" >> journal.txt",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Une erreur",
+     "Non : >> crée le fichier s'il n'existe pas."
+    ],
+    [
+     "Le fichier est créé avec une ligne",
+     "Oui."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète l'enregistrement des résultats.",
+  "code": "cd projet_livraisons/donnees\nmkdir ../resultats\ngrep Marc livraisons.csv ___ ../resultats/marc.csv\ngrep Lina livraisons.csv ___ ../resultats/marc.csv\nwc -l ../resultats/marc.csv\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq -c > ../resultats/par_chauffeur.txt\n___ ../resultats/par_chauffeur.txt\n___ \"Rapport du 31 décembre\" > ../resultats/titre.txt",
+  "trous": [
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "Le symbole qui écrit dans un fichier en remplaçant."
+   },
+   {
+    "ok": [
+     ">>"
+    ],
+    "indice": "Le symbole qui ajoute à la fin."
+   },
+   {
+    "ok": [
+     "cat"
+    ],
+    "indice": "Relire le fichier."
+   },
+   {
+    "ok": [
+     "echo"
+    ],
+    "indice": "La commande qui affiche un texte."
+   }
+  ],
+  "bravo": "C'est juste : > pour écrire, >> pour ajouter."
+ },
+ "reparer": [
+  {
+   "consigne": "On voulait les livraisons d'Awa et de Lina dans le même fichier, mais il ne reste que celles de Lina.",
+   "code": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv > equipe.csv\ngrep Lina livraisons.csv > equipe.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv > equipe.csv\ngrep Lina livraisons.csv >> equipe.csv",
+    "bravo": "Réparé : >> ajoute, > aurait tout remplacé."
+   }
+  },
+  {
+   "consigne": "Le comptage devait être enregistré dans villes.txt, mais il s'affiche à l'écran et le fichier est vide.",
+   "code": "cd projet_livraisons/donnees\ntouch villes.txt\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ntouch villes.txt\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c > villes.txt",
+    "bravo": "Réparé : > en bout de tuyau envoie le résultat dans le fichier."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Crée ~/projet_livraisons/resultats, puis enregistre dedans : epernay.csv avec les livraisons d'Épernay de export_tms.csv ; puis un fichier journal.txt avec deux lignes, « début » puis « fin », écrites avec deux echo.",
+  "indices": [
+   "grep Épernay export_tms.csv > ../resultats/epernay.csv",
+   "echo \"début\" > …/journal.txt, puis echo \"fin\" >> …/journal.txt"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\nmkdir ../resultats\ngrep Épernay export_tms.csv > ../resultats/epernay.csv\necho \"début\" > ../resultats/journal.txt\necho \"fin\" >> ../resultats/journal.txt",
+   "bravo": "C'est juste : tes résultats sont enregistrés.",
+   "requis": [
+    [
+     ">>",
+     "La deuxième ligne du journal s'ajoute avec >>."
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "id": 136,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 6,
+ "titre": "Comment donner une fonction à une autre fonction ?",
+ "intro": "En Python, une fonction est une valeur comme une autre : on peut la donner à sorted pour dire comment trier, à filter pour dire quoi garder, à apply en pandas, ou à agg. Pour une petite règle d'une ligne, on l'écrit sur place avec lambda. Et le @ qu'on voit au-dessus de certaines fonctions (comme @app.get en FastAPI) repose sur la même idée.",
+ "deja": "Écrire des fonctions, les listes et les tuples.",
+ "nouveau": "Passer une fonction en argument (key=, filter), écrire une lambda, et comprendre ce que fait un @ (un décorateur).",
+ "code": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\n\ndef retard(l):\n    return l[1]\n\ntriees = sorted(livraisons, key=retard)\npires = sorted(livraisons, key=lambda l: l[1], reverse=True)\nen_retard = list(filter(lambda l: l[1] > 10, livraisons))\nprint(triees[0], pires[0], len(en_retard))",
+ "explications": {
+  "1": {
+   "fr": "Trois livraisons : (ville, retard).",
+   "morceaux": [
+    [
+     "(\"Reims\", 12)",
+     "un tuple : la ville en position 0, le retard en position 1"
+    ]
+   ],
+   "sans": "livraisons n'existe pas."
+  },
+  "3": {
+   "fr": "Une petite fonction qui dit quoi regarder dans une livraison.",
+   "morceaux": [
+    [
+     "retard",
+     "le nom qu'on donnera à sorted, sans parenthèses"
+    ]
+   ],
+   "sans": "key=retard plante."
+  },
+  "4": {
+   "fr": "Renvoie le retard d'une livraison.",
+   "morceaux": [
+    [
+     "l[1]",
+     "la deuxième case du tuple"
+    ]
+   ],
+   "sans": "la fonction renvoie None et le tri plante."
+  },
+  "6": {
+   "fr": "Trie selon ce que renvoie retard pour chaque livraison.",
+   "morceaux": [
+    [
+     "key=retard",
+     "on donne la fonction elle-même, sans () : sorted l'appellera pour chaque livraison"
+    ],
+    [
+     "à savoir",
+     "regarde le dessin : retard est appelée trois fois, une par livraison"
+    ]
+   ],
+   "sans": "triees n'existe pas."
+  },
+  "7": {
+   "fr": "La même règle écrite sur place, avec lambda, et dans l'ordre décroissant.",
+   "morceaux": [
+    [
+     "lambda l: l[1]",
+     "une fonction sans nom : reçoit l, renvoie l[1]"
+    ],
+    [
+     "reverse=True",
+     "du plus grand au plus petit"
+    ]
+   ],
+   "sans": "pires n'existe pas."
+  },
+  "8": {
+   "fr": "Garde les livraisons dont la règle répond vrai.",
+   "morceaux": [
+    [
+     "filter(règle, liste)",
+     "appelle la règle sur chaque élément"
+    ],
+    [
+     "list(…)",
+     "filter donne les résultats au fur et à mesure : list les rassemble"
+    ]
+   ],
+   "sans": "en_retard n'existe pas."
+  },
+  "9": {
+   "fr": "La plus en avance, la plus en retard, et combien dépassent 10 minutes.",
+   "morceaux": [
+    [
+     "triees[0]",
+     "(\"Lille\", 0)"
+    ],
+    [
+     "pires[0]",
+     "(\"Lyon\", 45)"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "def retard(l): return l[1]",
+   "ligne": "sorted(livraisons, key=retard())",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Le tri marche",
+     "Non : avec (), on appelle retard tout de suite, sans livraison."
+    ],
+    [
+     "Une erreur",
+     "Oui : TypeError, il manque l'argument l. On donne la fonction (retard), on ne l'appelle pas (retard())."
+    ],
+    [
+     "Le tri est inversé",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "lambda l: l[1]",
+   "ligne": "C'est la même chose que…",
+   "question": "Laquelle ?",
+   "choix": [
+    [
+     "def f(l): print(l[1])",
+     "Non : une lambda renvoie, elle n'affiche pas."
+    ],
+    [
+     "def f(l): return l[1]",
+     "Oui : une lambda, c'est une fonction d'une seule expression, renvoyée automatiquement."
+    ],
+    [
+     "l[1]",
+     "Non : l[1] est une valeur, pas une fonction."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "En FastAPI, on écrit @app.get(\"/prevoir\") juste au-dessus de def prevoir(...).",
+   "ligne": "@app.get(\"/prevoir\")",
+   "question": "Que fait ce @ ?",
+   "choix": [
+    [
+     "Il commente la fonction",
+     "Non : un commentaire commence par #."
+    ],
+    [
+     "Il donne la fonction à app.get, qui l'enregistre comme guichet",
+     "Oui : c'est comme écrire prevoir = app.get(\"/prevoir\")(prevoir). Un décorateur reçoit ta fonction et la renvoie, enregistrée ou emballée."
+    ],
+    [
+     "Il l'exécute tout de suite",
+     "Non : la fonction sera appelée plus tard, à chaque question."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les deux tris.",
+  "code": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\n\ndef retard(l):\n    return l[1]\n\ntriees = sorted(livraisons, key=___)\npires = sorted(livraisons, key=___ l: l[1], reverse=___)\nen_retard = list(filter(lambda l: l[1] > 10, livraisons))\nprint(triees[0], pires[0], len(en_retard))",
+  "trous": [
+   {
+    "ok": [
+     "retard"
+    ],
+    "indice": "Premier trou : le nom de la fonction qui donne le retard, sans parenthèses."
+   },
+   {
+    "ok": [
+     "lambda"
+    ],
+    "indice": "Deuxième trou : le mot pour écrire une petite fonction sur place."
+   },
+   {
+    "ok": [
+     "True"
+    ],
+    "indice": "Troisième trou : pour trier du plus grand au plus petit, reverse vaut…"
+   }
+  ],
+  "bravo": "C'est juste : la même règle, une fois nommée, une fois écrite sur place."
+ },
+ "reparer": [
+  {
+   "consigne": "Le tri plante. Lis l'erreur : que reçoit vraiment sorted ?",
+   "code": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\n\ndef retard(l):\n    return l[1]\n\ntriees = sorted(livraisons, key=retard())\nprint(triees)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "triees": [
+      [
+       "Lille",
+       0
+      ],
+      [
+       "Reims",
+       12
+      ],
+      [
+       "Lyon",
+       45
+      ]
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : on donne la fonction à sorted, c'est lui qui l'appelle pour chaque livraison.",
+    "solution": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\n\ndef retard(l):\n    return l[1]\n\ntriees = sorted(livraisons, key=retard)\nprint(triees)"
+   }
+  },
+  {
+   "consigne": "On veut la livraison la plus en retard, mais le programme affiche Reims : il trie par ordre alphabétique décroissant.",
+   "code": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\npires = sorted(livraisons, key=lambda l: l[0], reverse=True)\nville = pires[0][0]\nprint(ville)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "ville": "Lyon"
+    },
+    "autres": [],
+    "affiche": [
+     "ville"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : l[1] est le retard, l[0] était la ville.",
+    "solution": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\npires = sorted(livraisons, key=lambda l: l[1], reverse=True)\nville = pires[0][0]\nprint(ville)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "colis est une liste de dictionnaires. Range dans ordre les colis du plus lourd au plus léger (sorted avec une lambda), et dans lourds la liste des id des colis de plus de 2 kg, dans l'ordre de départ. Affiche l'id du plus lourd et lourds.",
+  "code": "colis = [{\"id\": \"P1\", \"poids\": 3.5}, {\"id\": \"P2\", \"poids\": 0.8}, {\"id\": \"P3\", \"poids\": 12.0}, {\"id\": \"P4\", \"poids\": 2.4}]\n",
+  "indices": [
+   "ordre = sorted(colis, key=lambda c: c[\"poids\"], reverse=True)",
+   "lourds = [c[\"id\"] for c in colis if c[\"poids\"] > 2]"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "ordre": [
+     {
+      "id": "P3",
+      "poids": 12.0
+     },
+     {
+      "id": "P1",
+      "poids": 3.5
+     },
+     {
+      "id": "P4",
+      "poids": 2.4
+     },
+     {
+      "id": "P2",
+      "poids": 0.8
+     }
+    ],
+    "lourds": [
+     "P1",
+     "P3",
+     "P4"
+    ]
+   },
+   "autres": [],
+   "affiche": [
+    "lourds"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : une règle donnée à sorted, une autre pour filtrer.",
+   "requis": [
+    [
+     "key\\s*=\\s*lambda",
+     "Trie avec sorted(colis, key=lambda c: …)."
+    ]
+   ],
+   "solution": "colis = [{\"id\": \"P1\", \"poids\": 3.5}, {\"id\": \"P2\", \"poids\": 0.8}, {\"id\": \"P3\", \"poids\": 12.0}, {\"id\": \"P4\", \"poids\": 2.4}]\nordre = sorted(colis, key=lambda c: c[\"poids\"], reverse=True)\nlourds = [c[\"id\"] for c in colis if c[\"poids\"] > 2]\nprint(ordre[0][\"id\"], lourds)"
+  }
+ }
+}

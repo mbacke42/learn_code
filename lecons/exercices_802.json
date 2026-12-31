@@ -1,0 +1,157 @@
+[
+ {
+  "titre": "Remonter de deux crans",
+  "consigne": "Va dans projet_livraisons/donnees, puis remonte de deux crans d'un coup, et affiche où tu es.",
+  "indice": "cd ../.. remonte de deux crans.",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncd ../..\npwd",
+  "pourquoi": "Chaque .. remonte d'un cran : ../.. en remonte deux.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncd ../..\npwd",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ],
+   "requis": [
+    [
+     "cd \\.\\./\\.\\.",
+     "Remonte avec cd ../.., en une seule commande."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le README d'à côté",
+  "consigne": "Va dans Telechargements. Sans en bouger, liste le fichier README.md du projet avec un chemin relatif.",
+  "indice": "Remonte d'abord : ../projet_livraisons/README.md",
+  "code": null,
+  "solution": "cd Telechargements\nls ../projet_livraisons/README.md",
+  "pourquoi": "Un chemin relatif peut remonter puis redescendre.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\nls ../projet_livraisons/README.md",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\.\\./",
+     "Utilise un chemin relatif, avec .."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "De partout",
+  "consigne": "Va dans projet_livraisons/donnees, puis liste Telechargements avec un chemin qui commence par ~.",
+  "indice": "~/Telechargements",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\nls ~/Telechargements",
+  "pourquoi": "Avec ~, pas besoin de compter les .. : le chemin part toujours de chez toi.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\nls ~/Telechargements",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "~/Telechargements",
+     "Écris le chemin avec ~ au début."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Aller-retour",
+  "consigne": "Va dans Telechargements, puis dans projet_livraisons/donnees en une seule commande cd avec un chemin relatif, puis affiche où tu es.",
+  "indice": "Depuis Telechargements : ../projet_livraisons/donnees",
+  "code": null,
+  "solution": "cd Telechargements\ncd ../projet_livraisons/donnees\npwd",
+  "pourquoi": "Remonter puis redescendre : la forme la plus courante d'un chemin relatif.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\ncd ../projet_livraisons/donnees\npwd",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ],
+   "requis": [
+    [
+     "cd \\.\\./",
+     "Utilise un chemin relatif qui commence par .."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le chemin absolu d'un fichier",
+  "consigne": "Sans bouger de ~, affiche le chemin absolu du dossier donnees : va dedans avec un chemin absolu, puis pwd.",
+  "indice": "cd /home/eleve/projet_livraisons/donnees",
+  "code": null,
+  "solution": "cd /home/eleve/projet_livraisons/donnees\npwd",
+  "pourquoi": "C'est ce chemin-là qu'on copie dans une configuration ou un Dockerfile, pour qu'il marche de partout.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd /home/eleve/projet_livraisons/donnees\npwd",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ],
+   "requis": [
+    [
+     "cd /home",
+     "Va dans le dossier avec un chemin absolu."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Trois chemins, un fichier",
+  "consigne": "Va dans projet_livraisons. Liste le fichier donnees/clients.csv trois fois : avec un chemin relatif, puis avec ~, puis avec un chemin absolu.",
+  "indice": "donnees/clients.csv, ~/projet_livraisons/donnees/clients.csv, /home/eleve/projet_livraisons/donnees/clients.csv",
+  "code": null,
+  "solution": "cd projet_livraisons\nls donnees/clients.csv\nls ~/projet_livraisons/donnees/clients.csv\nls /home/eleve/projet_livraisons/donnees/clients.csv",
+  "pourquoi": "Trois écritures, un seul fichier. Le relatif est court, l'absolu marche de partout.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\nls donnees/clients.csv\nls ~/projet_livraisons/donnees/clients.csv\nls /home/eleve/projet_livraisons/donnees/clients.csv",
+   "bravo": "Bravo.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "ls donnees/",
+     "Le premier ls : un chemin relatif."
+    ],
+    [
+     "ls ~/",
+     "Le deuxième : avec ~."
+    ],
+    [
+     "ls /home",
+     "Le troisième : un chemin absolu."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

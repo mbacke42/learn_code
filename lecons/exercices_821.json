@@ -1,0 +1,92 @@
+[
+ {
+  "titre": "L'en-tête",
+  "consigne": "Affiche seulement la première ligne de livraisons.csv : les noms de colonnes.",
+  "indice": "head -n 1",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\nhead -n 1 livraisons.csv",
+  "pourquoi": "La première ligne d'un CSV, c'est presque toujours la liste des colonnes.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\nhead -n 1 livraisons.csv",
+   "bravo": "Juste."
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Tout un petit fichier",
+  "consigne": "Affiche tout le fichier notes.txt de Telechargements.",
+  "indice": "cat ~/Telechargements/notes.txt",
+  "code": null,
+  "solution": "cat ~/Telechargements/notes.txt",
+  "pourquoi": "cat est parfait pour les petits fichiers de texte.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat ~/Telechargements/notes.txt",
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les dernières livraisons",
+  "consigne": "Affiche les 3 dernières lignes de export_tms.csv.",
+  "indice": "tail -n 3",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ntail -n 3 export_tms.csv",
+  "pourquoi": "tail montre les dernières lignes ajoutées : utile sur un fichier de journal qui grandit.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ntail -n 3 export_tms.csv",
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Combien de clients ?",
+  "consigne": "Compte les lignes de clients.csv.",
+  "indice": "wc -l",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\nwc -l clients.csv",
+  "pourquoi": "4 lignes : un en-tête et 3 clients.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\nwc -l clients.csv",
+   "bravo": "Juste."
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Sans l'en-tête",
+  "consigne": "Affiche livraisons.csv sans sa première ligne : toutes les lignes à partir de la deuxième.",
+  "indice": "tail -n +2 commence à la ligne 2.",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ntail -n +2 livraisons.csv",
+  "pourquoi": "tail -n +2 enlève l'en-tête : on s'en servira dans les tuyaux, pour ne compter que les données.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ntail -n +2 livraisons.csv",
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le tour des exports",
+  "consigne": "Dans ~/Telechargements, affiche les 2 premières lignes de chaque export avec une seule commande head, puis compte les lignes de tous les CSV.",
+  "indice": "head accepte plusieurs fichiers, et le joker *.csv aussi.",
+  "code": null,
+  "solution": "cd ~/Telechargements\nhead -n 2 *.csv\nwc -l *.csv",
+  "pourquoi": "Avec plusieurs fichiers, head écrit ==> nom <== avant chacun.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd ~/Telechargements\nhead -n 2 *.csv\nwc -l *.csv",
+   "bravo": "Bravo."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

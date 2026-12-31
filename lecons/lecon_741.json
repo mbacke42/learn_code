@@ -1,0 +1,315 @@
+{
+ "id": 741,
+ "module": "Ingénierie de données",
+ "etape": 6,
+ "etape_titre": "Orchestrer un pipeline",
+ "numero": 1,
+ "titre": "Dans quel ordre lancer les tâches d'un pipeline ?",
+ "intro": "Le pipeline du matin, ce sont plusieurs tâches : extraire les clients, extraire les livraisons, les contrôler, charger, faire le rapport. Certaines doivent attendre d'autres : on ne charge pas avant d'avoir contrôlé. On écrit ces dépendances dans un dictionnaire, et un orchestrateur en déduit l'ordre. Ce dessin de tâches reliées par des flèches, sans boucle, s'appelle un DAG. C'est le mot qu'utilise Airflow, l'orchestrateur le plus répandu.",
+ "deja": "Les dictionnaires, les boucles while et les listes en compréhension (Fondements), et le pipeline ETL (étape « Les pipelines ETL »).",
+ "nouveau": "Décrire les dépendances d'un pipeline, en déduire l'ordre de lancement, et repérer une boucle de dépendances.",
+ "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\nplan = ordre(TACHES)\nprint(plan)",
+ "explications": {
+  "1": {
+   "fr": "Chaque tâche, avec la liste des tâches qui doivent avoir tourné avant elle.",
+   "morceaux": [
+    [
+     "[]",
+     "aucune dépendance : elle peut partir tout de suite"
+    ],
+    [
+     "\"charger\": [\"extraire_clients\", \"controler\"]",
+     "charger attend ces deux tâches"
+    ]
+   ],
+   "sans": "l'orchestrateur ne saurait rien du pipeline."
+  },
+  "3": {
+   "fr": "La fonction qui calcule l'ordre de lancement.",
+   "morceaux": [],
+   "sans": "pas d'ordre."
+  },
+  "4": {
+   "fr": "Les tâches déjà placées dans l'ordre.",
+   "morceaux": [],
+   "sans": "on ne saurait pas où on en est."
+  },
+  "5": {
+   "fr": "Tant que toutes les tâches ne sont pas placées.",
+   "morceaux": [
+    [
+     "while",
+     "on ne sait pas d'avance combien de tours il faudra"
+    ]
+   ],
+   "sans": "on ne placerait qu'une vague."
+  },
+  "6": {
+   "fr": "Les tâches prêtes : pas encore placées, et dont toutes les dépendances le sont déjà.",
+   "morceaux": [
+    [
+     "all(…)",
+     "True si toutes les dépendances sont dans fait ; True aussi pour une liste vide"
+    ]
+   ],
+   "sans": "on ne saurait pas quoi lancer."
+  },
+  "7": {
+   "fr": "Aucune tâche prête, alors qu'il en reste : les dépendances tournent en rond.",
+   "morceaux": [],
+   "sans": "le while ne s'arrêterait jamais."
+  },
+  "9": {
+   "fr": "On place la vague de tâches prêtes.",
+   "morceaux": [
+    [
+     "+",
+     "ajoute la liste à la suite"
+    ]
+   ],
+   "sans": "le while tournerait sans fin."
+  },
+  "10": {
+   "fr": "L'ordre complet.",
+   "morceaux": [],
+   "sans": "plan vaudrait None."
+  },
+  "12": {
+   "fr": "On calcule l'ordre du pipeline.",
+   "morceaux": [],
+   "sans": "rien n'est calculé."
+  },
+  "13": {
+   "fr": "Les deux extractions d'abord, puis le contrôle, le chargement, le rapport.",
+   "morceaux": [
+    [
+     "même vague",
+     "les deux extractions ne dépendent de rien : un orchestrateur les lance en même temps"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "TACHES : controler dépend de extraire_livraisons.",
+   "ligne": "Premier tour du while, avec fait = [].",
+   "question": "Quelles tâches sont prêtes ?",
+   "choix": [
+    [
+     "Toutes",
+     "Non : controler attend son extraction."
+    ],
+    [
+     "extraire_clients et extraire_livraisons",
+     "Oui : leurs listes de dépendances sont vides."
+    ],
+    [
+     "Aucune",
+     "Non : une liste vide de dépendances est toujours satisfaite."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On écrit : \"a\": [\"b\"], \"b\": [\"a\"].",
+   "ligne": "ordre(taches)",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "[\"a\", \"b\"]",
+     "Non : a attend b, qui attend a."
+    ],
+    [
+     "ValueError : dépendances en boucle",
+     "Oui : sans cette ligne, le while tournerait pour toujours."
+    ],
+    [
+     "[]",
+     "Non : la fonction ne s'arrête pas sans placer les tâches."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La tâche rapport échoue.",
+   "ligne": "Faut-il relancer tout le pipeline ?",
+   "question": "Qu'en penses-tu ?",
+   "choix": [
+    [
+     "Oui, toujours tout",
+     "Non : les extractions ont réussi, les refaire coûte du temps."
+    ],
+    [
+     "Non, seulement rapport, et ce qui dépend d'elle",
+     "Oui : c'est l'intérêt d'avoir découpé en tâches avec leurs dépendances."
+    ],
+    [
+     "Rien du tout",
+     "Non : il manque le rapport."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le calcul de l'ordre.",
+  "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    ___ len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and ___(a in fait for a in avant)]\n        if ___ prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait ___ prets\n    return fait\n\nplan = ordre(TACHES)\nprint(plan)",
+  "trous": [
+   {
+    "ok": [
+     "while"
+    ],
+    "indice": "Tant qu'il reste des tâches à placer : quel mot ?"
+   },
+   {
+    "ok": [
+     "all"
+    ],
+    "indice": "Toutes les dépendances sont déjà placées : quelle fonction ?"
+   },
+   {
+    "ok": [
+     "not"
+    ],
+    "indice": "Si la liste des prêtes est vide…"
+   },
+   {
+    "ok": [
+     "+"
+    ],
+    "indice": "On ajoute la vague à la suite de fait : quel signe ?"
+   }
+  ],
+  "bravo": "C'est juste : tu as écrit le cœur d'un orchestrateur."
+ },
+ "reparer": [
+  {
+   "consigne": "pretes(taches, fait) renvoie aussi des tâches dont une dépendance n'a pas tourné. Répare la condition : il faut toutes les dépendances, pas une seule.",
+   "code": "\ndef pretes(taches, fait):\n    return [nom for nom, avant in taches.items() if nom not in fait and any(a in fait for a in avant)]\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : any veut dire « au moins une », all veut dire « toutes ».",
+    "appels": [
+     {
+      "appel": "pretes({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, ['extraire_clients'])",
+      "attendu": [
+       "extraire_livraisons"
+      ]
+     },
+     {
+      "appel": "pretes({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, [])",
+      "attendu": [
+       "extraire_clients",
+       "extraire_livraisons"
+      ]
+     },
+     {
+      "appel": "pretes({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, ['extraire_clients', 'extraire_livraisons', 'controler'])",
+      "attendu": [
+       "charger"
+      ]
+     }
+    ],
+    "solution": "\ndef pretes(taches, fait):\n    return [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n"
+   }
+  },
+  {
+   "consigne": "Avec des dépendances en boucle, ordre tourne 100 fois pour rien et renvoie une liste incomplète, sans prévenir. Ajoute la vérification qui lève une ValueError quand aucune tâche n'est prête.",
+   "code": "\ndef ordre(taches):\n    fait = []\n    tours = 0\n    while len(fait) < len(taches) and tours < 100:\n        tours = tours + 1\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        fait = fait + prets\n    return fait\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : une boucle de dépendances est une erreur de conception, il faut la signaler tout de suite.",
+    "appels": [
+     {
+      "appel": "ordre({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]})",
+      "attendu": [
+       "extraire_clients",
+       "extraire_livraisons",
+       "controler",
+       "charger",
+       "rapport"
+      ]
+     },
+     {
+      "appel": "ordre({'a': ['b'], 'b': ['a']})",
+      "leve": "ValueError",
+      "neuf": true
+     },
+     {
+      "appel": "ordre({'a': [], 'b': ['c'], 'c': ['b']})",
+      "leve": "ValueError",
+      "neuf": true
+     }
+    ],
+    "solution": "\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris vagues(taches) : comme ordre, mais elle renvoie la liste des vagues (chaque vague est la liste des tâches prêtes ensemble), et lève une ValueError en cas de boucle.",
+  "code": "\ndef vagues(taches):\n    pass\n",
+  "indices": [
+   "Reprends ordre, avec une liste groupes en plus.",
+   "À chaque tour : groupes.append(prets), puis fait = fait + prets.",
+   "return groupes"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : chaque vague peut tourner en parallèle, c'est ce que fait Airflow.",
+   "appels": [
+    {
+     "appel": "vagues({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]})",
+     "attendu": [
+      [
+       "extraire_clients",
+       "extraire_livraisons"
+      ],
+      [
+       "controler"
+      ],
+      [
+       "charger"
+      ],
+      [
+       "rapport"
+      ]
+     ]
+    },
+    {
+     "appel": "vagues({'a': [], 'b': ['a'], 'c': ['a'], 'd': ['b', 'c']})",
+     "attendu": [
+      [
+       "a"
+      ],
+      [
+       "b",
+       "c"
+      ],
+      [
+       "d"
+      ]
+     ]
+    },
+    {
+     "appel": "vagues({'x': ['x']})",
+     "leve": "ValueError",
+     "neuf": true
+    }
+   ],
+   "solution": "\ndef vagues(taches):\n    fait = []\n    groupes = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        groupes.append(prets)\n        fait = fait + prets\n    return groupes\n"
+  }
+ }
+}

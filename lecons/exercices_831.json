@@ -1,0 +1,104 @@
+[
+ {
+  "titre": "Combien pour Awa ?",
+  "consigne": "Compte les livraisons d'Awa dans livraisons.csv avec un tuyau vers wc -l.",
+  "indice": "grep Awa livraisons.csv | wc -l",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv | wc -l",
+  "pourquoi": "grep -c le fait aussi ; le tuyau, lui, marche avec n'importe quelle commande.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv | wc -l",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\|",
+     "Utilise un tuyau."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les 2 premiers jours",
+  "consigne": "Affiche la colonne jour de livraisons.csv, mais seulement ses 2 premières lignes.",
+  "indice": "cut … | head -n 2",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | head -n 2",
+  "pourquoi": "head en bout de tuyau, c'est le df.head() du terminal.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | head -n 2",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\|",
+     "Utilise un tuyau."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les clients de Reims",
+  "consigne": "Affiche les noms des clients (colonne 3) des livraisons de Reims dans export_tms.csv.",
+  "indice": "grep Reims … | cut -d , -f 3",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep Reims export_tms.csv | cut -d , -f 3",
+  "pourquoi": "D'abord filtrer les lignes, puis garder la colonne.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep Reims export_tms.csv | cut -d , -f 3",
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Combien de livraisons, sans l'en-tête ?",
+  "consigne": "Compte les lignes de données de livraisons.csv, sans l'en-tête.",
+  "indice": "tail -n +2 … | wc -l",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ntail -n +2 livraisons.csv | wc -l",
+  "pourquoi": "8 livraisons : le vrai nombre, sans la ligne des noms de colonnes.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ntail -n +2 livraisons.csv | wc -l",
+   "bravo": "Juste."
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Trois étages",
+  "consigne": "Affiche les retards (colonne 7) des livraisons de Marc dans export_tms.csv, mais seulement le premier.",
+  "indice": "grep | cut | head",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep Marc export_tms.csv | cut -d , -f 7 | head -n 1",
+  "pourquoi": "On peut enchaîner autant de tuyaux qu'on veut.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep Marc export_tms.csv | cut -d , -f 7 | head -n 1",
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le jour le plus chargé, à la main",
+  "consigne": "Combien de livraisons le 2026-12-02 dans livraisons.csv ? Et le 2026-12-03 ? Deux lignes, avec grep et wc -l.",
+  "indice": "grep 2026-12-02 livraisons.csv | wc -l, puis pareil pour le 3.",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep 2026-12-02 livraisons.csv | wc -l\ngrep 2026-12-03 livraisons.csv | wc -l",
+  "pourquoi": "Pour chaque jour, une commande : la leçon suivante fera tous les jours d'un coup, avec sort et uniq.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep 2026-12-02 livraisons.csv | wc -l\ngrep 2026-12-03 livraisons.csv | wc -l",
+   "bravo": "Bravo."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

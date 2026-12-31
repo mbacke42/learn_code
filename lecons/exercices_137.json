@@ -1,0 +1,190 @@
+[
+ {
+  "titre": "Refuser une distance négative",
+  "consigne": "Écris distance_valide(km), qui lève ValueError si km est négatif, et renvoie km sinon.",
+  "indice": "if km < 0: raise ValueError(\"distance négative\"). Puis return km.",
+  "code": "def distance_valide(km):\n    pass\n",
+  "solution": "def distance_valide(km):\n    if km < 0:\n        raise ValueError(\"distance négative\")\n    return km\n",
+  "pourquoi": "Vérifier ce qu'on reçoit en premier, c'est protéger tout le reste de la fonction.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "distance_valide(12)",
+     "attendu": 12
+    },
+    {
+     "appel": "distance_valide(0)",
+     "attendu": 0
+    },
+    {
+     "appel": "distance_valide(-5)",
+     "leve": "ValueError",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Garder ce qui est lisible",
+  "consigne": "Additionne dans somme les nombres lisibles de textes. int(\"x\") lève ValueError : attrape-la pour passer à la suite.",
+  "indice": "for t in textes: try: somme = somme + int(t) / except ValueError: pass",
+  "code": "textes = [\"5\", \"x\", \"8\"]\nsomme = 0\n",
+  "solution": "textes = [\"5\", \"x\", \"8\"]\nsomme = 0\nfor t in textes:\n    try:\n        somme = somme + int(t)\n    except ValueError:\n        pass\nprint(somme)\n",
+  "pourquoi": "pass veut dire « ne rien faire » : ici, on ignore exprès les cases illisibles.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "somme": 13
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "except\\s+ValueError",
+     "Attrape seulement ValueError."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Une moyenne qui refuse le vide",
+  "consigne": "Écris moyenne(retards), qui lève ValueError(\"liste vide\") pour une liste vide, et renvoie la moyenne sinon.",
+  "indice": "if not retards: raise ValueError(\"liste vide\").",
+  "code": "def moyenne(retards):\n    pass\n",
+  "solution": "def moyenne(retards):\n    if not retards:\n        raise ValueError(\"liste vide\")\n    return sum(retards) / len(retards)\n",
+  "pourquoi": "Renvoyer 0 ou lever une erreur ? Ça dépend : une moyenne de 0 minute de retard serait trompeuse. Ici, mieux vaut refuser.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "moyenne([10, 20])",
+     "attendu": 15.0
+    },
+    {
+     "appel": "moyenne([])",
+     "leve": "ValueError",
+     "aide": "Sans vérification, Python lève ZeroDivisionError : lève plutôt ValueError avec un message clair.",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Lire une ligne de fichier",
+  "consigne": "Écris lire_ligne(ligne), qui transforme \"Reims;12\" en (\"Reims\", 12). S'il n'y a pas de « ; », elle lève ValueError.",
+  "indice": "if \";\" not in ligne: raise ValueError(…). Puis ville, retard = ligne.split(\";\") et return ville, int(retard).",
+  "code": "def lire_ligne(ligne):\n    pass\n",
+  "solution": "def lire_ligne(ligne):\n    if \";\" not in ligne:\n        raise ValueError(\"il manque le ;\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n",
+  "pourquoi": "C'est le travail d'un lecteur de fichier : découper, convertir, et refuser ce qui ne ressemble pas à une ligne.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "lire_ligne(\"Reims;12\")",
+     "attendu": [
+      "Reims",
+      12
+     ]
+    },
+    {
+     "appel": "lire_ligne(\"Lille;0\")",
+     "attendu": [
+      "Lille",
+      0
+     ]
+    },
+    {
+     "appel": "lire_ligne(\"Reims 12\")",
+     "leve": "ValueError",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Compter les lignes rejetées",
+  "consigne": "lire_ligne est écrite. Range dans bonnes les lignes lisibles (les tuples) et dans rejetees le nombre de lignes refusées. Une ligne peut être refusée par lire_ligne, ou par int si le retard n'est pas un nombre : les deux lèvent ValueError.",
+  "indice": "bonnes = [], rejetees = 0, puis pour chaque ligne : try: bonnes.append(lire_ligne(l)) / except ValueError: rejetees += 1",
+  "code": "def lire_ligne(ligne):\n    if \";\" not in ligne:\n        raise ValueError(\"il manque le ;\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n\nfichier = [\"Reims;12\", \"Lille 0\", \"Lyon;abc\", \"Paris;3\"]\n",
+  "solution": "def lire_ligne(ligne):\n    if \";\" not in ligne:\n        raise ValueError(\"il manque le ;\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n\nfichier = [\"Reims;12\", \"Lille 0\", \"Lyon;abc\", \"Paris;3\"]\nbonnes = []\nrejetees = 0\nfor l in fichier:\n    try:\n        bonnes.append(lire_ligne(l))\n    except ValueError:\n        rejetees += 1\nprint(bonnes, rejetees)\n",
+  "pourquoi": "Compter les rejets, c'est savoir si le fichier est fiable. Un nettoyage qui jette des lignes sans le dire cache des problèmes.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "bonnes": [
+     [
+      "Reims",
+      12
+     ],
+     [
+      "Paris",
+      3
+     ]
+    ],
+    "rejetees": 2
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Un message qui aide",
+  "consigne": "Écris poids_colis(colis), qui renvoie colis[\"poids\"]. Si la clé « poids » manque, Python lève KeyError ; transforme-la en ValueError avec un message qui donne l'id du colis.",
+  "indice": "try: return colis[\"poids\"] / except KeyError: raise ValueError(f\"poids manquant pour {colis['id']}\")",
+  "code": "def poids_colis(colis):\n    pass\n",
+  "solution": "def poids_colis(colis):\n    try:\n        return colis[\"poids\"]\n    except KeyError:\n        raise ValueError(f\"poids manquant pour {colis['id']}\")\n",
+  "pourquoi": "« KeyError: 'poids' » ne dit pas quel colis pose problème. « poids manquant pour P7 », si.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "poids_colis({\"id\": \"P1\", \"poids\": 3.5})",
+     "attendu": 3.5
+    },
+    {
+     "appel": "poids_colis({\"id\": \"P7\"})",
+     "leve": "ValueError",
+     "aide": "Attrape KeyError et lève ValueError à la place.",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

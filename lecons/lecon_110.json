@@ -5,7 +5,7 @@
   "numero": 5,
   "type": "projet",
   "titre": "Mini-projet : les retards par ville",
-  "intro": "Cinq livraisons, deux villes, et une question : où y a-t-il le plus de retard ? C'est exactement ce que Pandas fera pour toi en une ligne, à l'étape suivante.",
+  "intro": "Cinq livraisons, deux villes, et une question : où y a-t-il le plus de retard ? C'est exactement ce que Pandas fera pour toi en une ligne, un peu plus loin dans le parcours.",
   "deja": "Les boucles, les conditions, les fonctions et les dictionnaires.",
   "nouveau": "Découper un problème en petites fonctions, puis les assembler.",
   "ecrire": {
@@ -114,7 +114,7 @@
         "pire"
       ],
       "erreurs": [],
-      "bravo": "Bravo, l'étape 2 est terminée. Ton programme marche aussi avec d'autres villes : je l'ai essayé.",
+      "bravo": "Bravo, l'étape « Automatiser » est terminée. Ton programme marche aussi avec d'autres villes : je l'ai essayé.",
       "appels": [
         {
           "appel": "retards_de([{'ville': 'A', 'retard': 4}, {'ville': 'B', 'retard': 9}, {'ville': 'A', 'retard': 6}], 'A')",

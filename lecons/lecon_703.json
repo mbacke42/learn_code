@@ -1,0 +1,250 @@
+{
+ "id": 703,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "etape_titre": "Modéliser les données",
+ "numero": 3,
+ "titre": "Que décrit une ligne, et comment vérifier les clés ?",
+ "intro": "Avant de bâtir une table, on écrit en une phrase ce que décrit une ligne : c'est son grain. « Une ligne = une livraison ». Si on résume par jour et par client, le grain change : on gagne de la place, mais on ne peut plus savoir quel chauffeur a livré. Et on vérifie deux choses que rien ne garantit dans un CSV : aucune livraison n'est en double, et chaque clé de dimension est unique.",
+ "deja": "Les deux leçons précédentes, et groupby.",
+ "nouveau": "Le grain d'une table, duplicated et is_unique pour contrôler les clés, et une table résumée à un grain plus gros.",
+ "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ngrain_ok = not livraisons[\"livraison\"].duplicated().any()\ncle_ok = clients[\"client_id\"].is_unique\npar_jour = livraisons.groupby([\"jour\", \"client_id\"], as_index=False)[\"poids\"].sum()\nprint(grain_ok, cle_ok)\nprint(len(livraisons), len(par_jour))\nprint(par_jour)",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "Les faits, au grain « une ligne = une livraison ».",
+   "morceaux": [],
+   "sans": "il n'y a rien à vérifier."
+  },
+  "4": {
+   "fr": "La dimension clients.",
+   "morceaux": [],
+   "sans": "on ne peut pas vérifier sa clé."
+  },
+  "5": {
+   "fr": "Le grain est-il respecté ? Aucune livraison ne doit apparaître deux fois.",
+   "morceaux": [
+    [
+     "duplicated()",
+     "True pour chaque ligne déjà vue plus haut"
+    ],
+    [
+     "any()",
+     "True si au moins une"
+    ],
+    [
+     "not",
+     "on veut « aucun doublon »"
+    ]
+   ],
+   "sans": "un doublon compterait la livraison deux fois dans tous les totaux."
+  },
+  "6": {
+   "fr": "La clé de la dimension est-elle unique ?",
+   "morceaux": [
+    [
+     "is_unique",
+     "True si aucune valeur ne se répète"
+    ]
+   ],
+   "sans": "deux clients avec le même client_id : chaque livraison serait collée deux fois."
+  },
+  "7": {
+   "fr": "Une table résumée : une ligne par jour et par client.",
+   "morceaux": [
+    [
+     "[\"jour\", \"client_id\"]",
+     "le nouveau grain"
+    ],
+    [
+     "as_index=False",
+     "jour et client_id restent des colonnes"
+    ]
+   ],
+   "sans": "pas de table résumée."
+  },
+  "8": {
+   "fr": "Les deux contrôles passent.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "9": {
+   "fr": "8 livraisons, mais 7 lignes résumées : le 2026-12-01, Biscuits Reims avait deux livraisons.",
+   "morceaux": [],
+   "sans": "tu ne vois pas la différence de grain."
+  },
+  "10": {
+   "fr": "Regarde : le chauffeur a disparu. À ce grain, impossible de savoir qui a livré.",
+   "morceaux": [
+    [
+     "pourquoi garder le détail",
+     "on peut toujours résumer le détail, jamais l'inverse"
+    ]
+   ],
+   "sans": "tu ne vois pas la table."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "par_jour a une ligne par jour et par client.",
+   "ligne": "par_jour.groupby(\"chauffeur\")",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Une erreur : la colonne chauffeur n'existe plus",
+     "Oui : à ce grain, l'information a été perdue."
+    ],
+    [
+     "Le poids par chauffeur",
+     "Non : il faudrait repartir des faits détaillés."
+    ],
+    [
+     "Rien",
+     "Non : pandas signale la colonne inconnue."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Une livraison arrive deux fois dans le fichier.",
+   "ligne": "livraisons[\"poids\"].sum()",
+   "question": "Que devient le poids total ?",
+   "choix": [
+    [
+     "Il ne change pas",
+     "Non : la ligne compte deux fois."
+    ],
+    [
+     "Il est trop grand",
+     "Oui : c'est pour ça qu'on contrôle le grain avant de charger."
+    ],
+    [
+     "Il devient NaN",
+     "Non : les nombres sont valides, juste répétés."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La colonne vaut [1, 2, 2, 3].",
+   "ligne": "s.is_unique, s.duplicated().sum()",
+   "question": "Que valent-ils ?",
+   "choix": [
+    [
+     "False, 1",
+     "Oui : le deuxième 2 est un doublon."
+    ],
+    [
+     "False, 2",
+     "Non : duplicated ne marque pas la première apparition."
+    ],
+    [
+     "True, 0",
+     "Non : 2 se répète."
+    ]
+   ],
+   "bon": 0
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les contrôles et la table résumée.",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ngrain_ok = not livraisons[\"livraison\"].___().any()\ncle_ok = clients[\"client_id\"].___\npar_jour = livraisons.groupby([\"jour\", \"___\"], ___=False)[\"poids\"].sum()\nprint(grain_ok, cle_ok)\nprint(len(livraisons), len(par_jour))\nprint(par_jour)",
+  "trous": [
+   {
+    "ok": [
+     "duplicated"
+    ],
+    "indice": "Quelle méthode marque les lignes déjà vues ?"
+   },
+   {
+    "ok": [
+     "is_unique"
+    ],
+    "indice": "Quel attribut dit si aucune valeur ne se répète ?"
+   },
+   {
+    "ok": [
+     "client_id"
+    ],
+    "indice": "Le grain résumé : jour et… ?"
+   },
+   {
+    "ok": [
+     "as_index"
+    ],
+    "indice": "Quel réglage garde jour et client_id comme colonnes ?"
+   }
+  ],
+  "bravo": "C'est juste : tu as vérifié le grain et les clés, puis changé de grain en connaissance de cause."
+ },
+ "reparer": [
+  {
+   "consigne": "Le contrôle dit que le grain est bon, alors qu'il ne regarde rien. Compte les doublons de livraison et calcule grain_ok à partir d'eux.",
+   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ndoublons = 0\ngrain_ok = True\nprint(doublons, grain_ok)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "doublons": 0,
+     "grain_ok": true
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : un contrôle doit regarder les données, pas répondre d'avance.",
+    "requis": [
+     [
+      "duplicated",
+      "Utilise duplicated sur la colonne livraison."
+     ]
+    ],
+    "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ndoublons = livraisons[\"livraison\"].duplicated().sum()\ngrain_ok = not livraisons[\"livraison\"].duplicated().any()\nprint(doublons, grain_ok)"
+   }
+  },
+  {
+   "consigne": "On veut une ligne par client, mais la table a encore une ligne par livraison. Change le grain du groupby.",
+   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npar_client = livraisons.groupby([\"client_id\", \"livraison\"], as_index=False)[\"poids\"].sum()\nnb_lignes = len(par_client)\nprint(nb_lignes)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nb_lignes": 3
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : le grain, c'est la liste des colonnes du groupby.",
+    "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npar_client = livraisons.groupby(\"client_id\", as_index=False)[\"poids\"].sum()\nnb_lignes = len(par_client)\nprint(nb_lignes)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Fais une table par_chauffeur au grain « une ligne par jour et par chauffeur », avec le retard total. Puis nb_lignes, son nombre de lignes, et grain_ok, qui dit si aucun couple (jour, chauffeur) n'apparaît deux fois.",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "indices": [
+   "livraisons.groupby([\"jour\", \"chauffeur\"], as_index=False)[\"retard\"].sum()",
+   "nb_lignes = len(par_chauffeur)",
+   "grain_ok = not par_chauffeur.duplicated([\"jour\", \"chauffeur\"]).any()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_lignes": 6,
+    "grain_ok": true
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : tu as choisi le grain, puis tu l'as vérifié.",
+   "requis": [
+    [
+     "duplicated",
+     "Vérifie le grain avec duplicated."
+    ]
+   ],
+   "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npar_chauffeur = livraisons.groupby([\"jour\", \"chauffeur\"], as_index=False)[\"retard\"].sum()\nnb_lignes = len(par_chauffeur)\ngrain_ok = not par_chauffeur.duplicated([\"jour\", \"chauffeur\"]).any()"
+  }
+ }
+}

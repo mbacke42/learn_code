@@ -1,0 +1,174 @@
+[
+ {
+  "titre": "Le guichet de santé",
+  "consigne": "Ajoute un guichet /sante qui renvoie {\"ok\": True}. Toutes les API en ont un : il sert à vérifier qu'elles tournent.",
+  "indice": "@app.get(\"/sante\"), puis def sante(): return {\"ok\": True}",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n",
+  "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n",
+  "pourquoi": "Les outils de surveillance appellent /sante toutes les minutes : si la réponse ne vient pas, ils préviennent quelqu'un.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/sante').contenu",
+     "attendu": {
+      "ok": true
+     }
+    },
+    {
+     "appel": "demander(app, '/sante').statut",
+     "attendu": 200
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "La liste des dépôts",
+  "consigne": "Ajoute un guichet /depots qui renvoie la liste [\"Reims\", \"Tagnon\"].",
+  "indice": "La fonction renvoie directement la liste.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n",
+  "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n",
+  "pourquoi": "Une liste Python devient un tableau JSON.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/depots').contenu",
+     "attendu": [
+      "Reims",
+      "Tagnon"
+     ]
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Deux guichets",
+  "consigne": "Ajoute /version, qui renvoie {\"version\": \"1.0\"}, et /equipe, qui renvoie {\"nom\": \"data\", \"membres\": 3}.",
+  "indice": "Deux décorateurs, deux fonctions avec des noms différents.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n",
+  "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/version\")\ndef version():\n    return {\"version\": \"1.0\"}\n\n@app.get(\"/equipe\")\ndef equipe():\n    return {\"nom\": \"data\", \"membres\": 3}\n",
+  "pourquoi": "Chaque adresse a sa fonction. Deux fonctions ne peuvent pas porter le même nom : la deuxième remplacerait la première.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/version').contenu",
+     "attendu": {
+      "version": "1.0"
+     }
+    },
+    {
+     "appel": "demander(app, '/equipe').contenu",
+     "attendu": {
+      "nom": "data",
+      "membres": 3
+     }
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le guichet introuvable",
+  "consigne": "/horaires répond 404. Trouve pourquoi et répare.",
+  "indice": "Compare l'adresse du décorateur à celle qu'on demande.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/horaire\")\ndef horaires():\n    return {\"ouverture\": \"7h\", \"fermeture\": \"19h\"}\n\nprint(demander(app, \"/horaires\").statut)\n",
+  "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/horaires\")\ndef horaires():\n    return {\"ouverture\": \"7h\", \"fermeture\": \"19h\"}\n\nprint(demander(app, \"/horaires\").statut)\n",
+  "pourquoi": "L'adresse doit être écrite à l'identique, lettre pour lettre. C'est le premier réflexe devant un 404.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/horaires').contenu",
+     "attendu": {
+      "ouverture": "7h",
+      "fermeture": "19h"
+     }
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Une réponse vide",
+  "consigne": "/meteo répond null. Répare-la pour qu'elle renvoie {\"Reims\": \"pluie\"}.",
+  "indice": "Une fonction de guichet renvoie, elle n'affiche pas.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/meteo\")\ndef meteo():\n    print({\"Reims\": \"pluie\"})\n",
+  "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/meteo\")\ndef meteo():\n    return {\"Reims\": \"pluie\"}\n",
+  "pourquoi": "null dans une réponse, c'est presque toujours un return oublié.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/meteo').contenu",
+     "attendu": {
+      "Reims": "pluie"
+     }
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le nombre de commandes du jour",
+  "consigne": "Au démarrage de l'API, lis donnees/commandes.csv avec pandas. Ajoute un guichet /commandes/nombre qui renvoie {\"nombre\": …}, le nombre de lignes du fichier.",
+  "indice": "Lis le fichier une fois, sous app = FastAPI(). Dans la fonction : return {\"nombre\": len(commandes)}.",
+  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nimport pandas as pd\n",
+  "solution": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\n@app.get(\"/commandes/nombre\")\ndef nombre():\n    return {\"nombre\": len(commandes)}\n",
+  "pourquoi": "Les données sont lues une fois au démarrage, pas à chaque question : c'est plus rapide. On fera pareil avec le modèle.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/commandes/nombre').contenu",
+     "attendu": {
+      "nombre": 8
+     }
+    }
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

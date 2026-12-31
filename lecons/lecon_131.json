@@ -1,0 +1,285 @@
+{
+ "id": 131,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 1,
+ "titre": "Comment écrire une fonction sans partir de rien ?",
+ "intro": "Devant une page vide, on ne commence pas par def. On répond d'abord à 4 questions : que reçoit la fonction, que renvoie-t-elle, deux exemples calculés à la main, puis les étapes en français. Le code vient en dernier, presque tout seul. Et tes exemples deviennent des tests : l'appli les essaie sur ta fonction.",
+ "deja": "def, return, les boucles et les conditions (leçon « Comment réutiliser mon calcul ? »).",
+ "nouveau": "Une méthode en 4 étapes pour écrire n'importe quelle fonction, et des exemples qui servent de tests.",
+ "code": "# 1. Elle reçoit : une liste de retards et un seuil\n# 2. Elle renvoie : combien de retards dépassent le seuil\n# 3. Mes exemples :\n#    compter_retards([12, 0, 25], 10) == 2\n#    compter_retards([], 10) == 0\n# 4. Les étapes : partir de 0, regarder chaque retard, ajouter 1 s'il dépasse\ndef compter_retards(retards, seuil):\n    n = 0\n    for r in retards:\n        if r > seuil:\n            n = n + 1\n    return n\n\nprint(compter_retards([12, 0, 25], 10))",
+ "explications": {
+  "7": {
+   "fr": "On écrit def seulement maintenant : les étapes 1 et 2 ont déjà donné le nom et les paramètres.",
+   "morceaux": [
+    [
+     "compter_retards",
+     "un nom qui dit ce qu'elle renvoie (étape 2)"
+    ],
+    [
+     "(retards, seuil)",
+     "ce qu'elle reçoit (étape 1), dans l'ordre où on les donnera"
+    ],
+    [
+     "les lignes #",
+     "des commentaires : Python les ignore, mais toi tu as réfléchi avant de coder"
+    ]
+   ],
+   "sans": "les lignes décalées n'ont pas de début, et Python refuse le code."
+  },
+  "8": {
+   "fr": "Étape 4, « partir de 0 » : le compteur.",
+   "morceaux": [
+    [
+     "n = 0",
+     "une variable de la fonction : elle n'existe que pendant l'appel"
+    ]
+   ],
+   "sans": "n + 1 plante plus bas : n n'existe pas."
+  },
+  "9": {
+   "fr": "« Regarder chaque retard » : une boucle sur ce que la fonction a reçu.",
+   "morceaux": [
+    [
+     "retards",
+     "la liste donnée au moment de l'appel"
+    ]
+   ],
+   "sans": "on ne regarde aucun retard : n reste à 0."
+  },
+  "10": {
+   "fr": "« S'il dépasse » : la condition.",
+   "morceaux": [
+    [
+     "r > seuil",
+     "strictement plus grand : un retard de 10 pile ne compte pas"
+    ]
+   ],
+   "sans": "tous les retards seraient comptés."
+  },
+  "11": {
+   "fr": "« Ajouter 1 ».",
+   "morceaux": [
+    [
+     "n = n + 1",
+     "le compteur grandit d'un"
+    ]
+   ],
+   "sans": "n reste à 0."
+  },
+  "12": {
+   "fr": "Étape 2 : on renvoie le nombre trouvé.",
+   "morceaux": [
+    [
+     "return n",
+     "après la boucle, pas dedans : sinon la fonction s'arrêterait au premier retard"
+    ]
+   ],
+   "sans": "la fonction renvoie None, c'est-à-dire rien."
+  },
+  "14": {
+   "fr": "On vérifie le premier exemple de l'étape 3 : on attend 2.",
+   "morceaux": [
+    [
+     "compter_retards([12, 0, 25], 10)",
+     "12 et 25 dépassent 10, pas 0"
+    ]
+   ],
+   "sans": "la fonction existe, mais personne ne l'appelle : rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Les exemples de l'étape 3 disent : compter_retards([12, 0, 25], 10) == 2.",
+   "ligne": "compter_retards([10, 11], 10)",
+   "question": "Que renvoie la fonction ?",
+   "choix": [
+    [
+     "2",
+     "Non : 10 n'est pas plus grand que 10."
+    ],
+    [
+     "1",
+     "Oui : seul 11 dépasse. Un bon exemple teste aussi ce cas limite."
+    ],
+    [
+     "0",
+     "Non : 11 dépasse bien 10."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On place return n dans la boucle, juste sous n = n + 1.",
+   "ligne": "compter_retards([12, 0, 25], 10)",
+   "question": "Que renvoie-t-elle ?",
+   "choix": [
+    [
+     "2",
+     "Non : return arrête la fonction tout de suite."
+    ],
+    [
+     "1",
+     "Oui : dès le premier retard qui dépasse, return arrête tout. Ton exemple « == 2 » l'aurait montré."
+    ],
+    [
+     "None",
+     "Non : elle renvoie bien quelque chose, mais trop tôt."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu as déjà un exemple : compter_retards([12, 0, 25], 10) == 2.",
+   "ligne": "compter_retards([], 10) == 0",
+   "question": "Pourquoi ajouter cet exemple avec une liste vide ?",
+   "choix": [
+    [
+     "Pour rien, c'est le même calcul",
+     "Non : les cas vides font souvent planter une fonction."
+    ],
+    [
+     "Pour tester un cas limite",
+     "Oui : une liste vide, une valeur pile égale au seuil, un nombre négatif… c'est là que se cachent les bugs."
+    ],
+    [
+     "Parce que Python l'exige",
+     "Non : Python ne lit pas les commentaires. Ici, c'est l'appli qui lit tes exemples pour te tester."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Les 4 étapes sont écrites. Complète le code qui les traduit.",
+  "code": "# 1. Elle reçoit : une liste de retards et un seuil\n# 2. Elle renvoie : combien de retards dépassent le seuil\n# 3. Mes exemples :\n#    compter_retards([12, 0, 25], 10) == 2\n#    compter_retards([], 10) == 0\n# 4. Les étapes : partir de 0, regarder chaque retard, ajouter 1 s'il dépasse\ndef compter_retards(retards, seuil):\n    n = ___\n    for r in ___:\n        if r ___ seuil:\n            n = n + 1\n    ___ n\n\nprint(compter_retards([12, 0, 25], 10))",
+  "trous": [
+   {
+    "ok": [
+     "0"
+    ],
+    "indice": "Premier trou : « partir de 0 »."
+   },
+   {
+    "ok": [
+     "retards"
+    ],
+    "indice": "Deuxième trou : la liste reçue, qu'on regarde retard par retard."
+   },
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "Troisième trou : « s'il dépasse »."
+   },
+   {
+    "ok": [
+     "return"
+    ],
+    "indice": "Quatrième trou : quel mot donne le résultat à la ligne qui appelle ?"
+   }
+  ],
+  "bravo": "C'est juste : chaque ligne du code vient d'une phrase de l'étape 4."
+ },
+ "reparer": [
+  {
+   "consigne": "Les exemples de l'étape 3 sont justes, mais la fonction ne les respecte pas. Clique sur Vérifier : l'appli essaie tes exemples et te dit lequel échoue.",
+   "code": "# 3. Mes exemples :\n#    compter_retards([12, 0, 25], 10) == 2\n#    compter_retards([10, 11], 10) == 1\ndef compter_retards(retards, seuil):\n    n = 0\n    for r in retards:\n        if r >= seuil:\n            n = n + 1\n    return n\n\nprint(compter_retards([10, 11], 10))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : 10 pile ne dépasse pas 10. C'est ton exemple avec un cas limite qui a trouvé le bug.",
+    "appels": [
+     {
+      "appel": "compter_retards([12, 0, 25], 10)",
+      "attendu": 2
+     },
+     {
+      "appel": "compter_retards([10, 11], 10)",
+      "attendu": 1
+     },
+     {
+      "appel": "compter_retards([10], 10)",
+      "attendu": 0
+     }
+    ],
+    "exemples_eleve": {
+     "fonction": "compter_retards",
+     "mini": 2
+    },
+    "solution": "# 3. Mes exemples :\n#    compter_retards([12, 0, 25], 10) == 2\n#    compter_retards([10, 11], 10) == 1\ndef compter_retards(retards, seuil):\n    n = 0\n    for r in retards:\n        if r > seuil:\n            n = n + 1\n    return n\n\nprint(compter_retards([10, 11], 10))"
+   }
+  },
+  {
+   "consigne": "Cette fonction répond 1 alors qu'on attend 2. Avance ligne par ligne : regarde quand elle s'arrête.",
+   "code": "def compter_retards(retards, seuil):\n    n = 0\n    for r in retards:\n        if r > seuil:\n            n = n + 1\n        return n\n\nprint(compter_retards([12, 0, 25], 10))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : return se place après la boucle, quand tous les retards ont été regardés.",
+    "appels": [
+     {
+      "appel": "compter_retards([12, 0, 25], 10)",
+      "aide": "return est décalé dans la boucle : la fonction s'arrête après le premier retard.",
+      "attendu": 2
+     },
+     {
+      "appel": "compter_retards([0, 12], 10)",
+      "attendu": 1
+     },
+     {
+      "appel": "compter_retards([], 10)",
+      "attendu": 0
+     }
+    ],
+    "solution": "def compter_retards(retards, seuil):\n    n = 0\n    for r in retards:\n        if r > seuil:\n            n = n + 1\n    return n\n\nprint(compter_retards([12, 0, 25], 10))"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris retard_max(retards), qui renvoie le plus grand retard de la liste, ou 0 si la liste est vide. Suis les 4 étapes : complète les commentaires, écris au moins 2 exemples (dont la liste vide), puis le code.",
+  "code": "# 1. Elle reçoit :\n# 2. Elle renvoie :\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    retard_max([12, 0, 25]) == 25\n#    retard_max([]) ==\n# 4. Les étapes en français :\ndef retard_max(retards):\n    pass\n",
+  "indices": [
+   "Étape 3 : complète retard_max([]) == 0. C'est ton cas limite.",
+   "Étape 4 : partir de 0, regarder chaque retard, garder le plus grand vu jusqu'ici.",
+   "Dans la boucle : if r > plus_grand: plus_grand = r. Puis return plus_grand, après la boucle."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : tes exemples passent, et les miens aussi.",
+   "appels": [
+    {
+     "appel": "retard_max([12, 0, 25])",
+     "attendu": 25
+    },
+    {
+     "appel": "retard_max([5])",
+     "attendu": 5
+    },
+    {
+     "appel": "retard_max([])",
+     "attendu": 0
+    },
+    {
+     "appel": "retard_max([0, 0, 3])",
+     "attendu": 3
+    }
+   ],
+   "exemples_eleve": {
+    "fonction": "retard_max",
+    "mini": 2
+   },
+   "solution": "# 1. Elle reçoit : une liste de retards\n# 2. Elle renvoie : le plus grand retard, ou 0 si la liste est vide\n# 3. Mes exemples :\n#    retard_max([12, 0, 25]) == 25\n#    retard_max([]) == 0\n# 4. Les étapes : partir de 0, regarder chaque retard, garder le plus grand vu jusqu'ici\ndef retard_max(retards):\n    plus_grand = 0\n    for r in retards:\n        if r > plus_grand:\n            plus_grand = r\n    return plus_grand"
+  }
+ }
+}

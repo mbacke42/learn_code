@@ -1,0 +1,220 @@
+{
+ "id": 821,
+ "module": "Outils",
+ "etape": 3,
+ "etape_titre": "Terminal : lire et chercher",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 1,
+ "titre": "Comment regarder un fichier de données sans l'ouvrir ?",
+ "sujet": "cat, head, tail, wc -l",
+ "intro": "Sur un serveur, pas d'Excel ni de Jupyter : on regarde les fichiers dans le terminal. cat affiche tout le fichier, head le début, tail la fin, et wc -l compte les lignes. Avant toute analyse, c'est le premier geste : combien de lignes, quelles colonnes, à quoi ressemblent les valeurs. Un fichier de 2 Go s'ouvre avec head en une fraction de seconde.",
+ "deja": "Se déplacer et les chemins (étape « Se repérer »).",
+ "nouveau": "cat pour tout afficher, head et tail pour le début et la fin, wc -l pour compter les lignes.",
+ "code": "cd projet_livraisons/donnees\ncat clients.csv\nhead -n 3 livraisons.csv\ntail -n 2 livraisons.csv\nwc -l livraisons.csv\nwc -l *.csv",
+ "explications": {
+  "1": {
+   "fr": "On va dans le dossier des données.",
+   "morceaux": [],
+   "sans": "les noms de fichiers ne seraient pas trouvés."
+  },
+  "2": {
+   "fr": "Un petit fichier : on l'affiche en entier.",
+   "morceaux": [
+    [
+     "cat",
+     "affiche tout le fichier ; à éviter sur un gros fichier"
+    ]
+   ],
+   "sans": "tu ne vois pas les clients."
+  },
+  "3": {
+   "fr": "Les 3 premières lignes : l'en-tête (les noms de colonnes) et deux livraisons.",
+   "morceaux": [
+    [
+     "head",
+     "le début du fichier"
+    ],
+    [
+     "-n 3",
+     "le nombre de lignes ; 10 sans rien"
+    ]
+   ],
+   "sans": "tu ne connais pas les colonnes."
+  },
+  "4": {
+   "fr": "Les 2 dernières lignes : utile pour voir si le fichier est complet.",
+   "morceaux": [
+    [
+     "tail",
+     "la fin du fichier"
+    ]
+   ],
+   "sans": "un fichier coupé en route passerait inaperçu."
+  },
+  "5": {
+   "fr": "9 lignes : l'en-tête plus 8 livraisons.",
+   "morceaux": [
+    [
+     "wc -l",
+     "word count, -l pour les lignes"
+    ],
+    [
+     "9",
+     "attention, l'en-tête compte aussi"
+    ]
+   ],
+   "sans": "tu ne sais pas la taille du fichier."
+  },
+  "6": {
+   "fr": "Les lignes de chaque fichier CSV, et le total.",
+   "morceaux": [
+    [
+     "*.csv",
+     "le joker : tous les CSV du dossier"
+    ]
+   ],
+   "sans": "il faudrait compter chaque fichier."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "livraisons.csv a un en-tête et 8 livraisons.",
+   "ligne": "wc -l livraisons.csv",
+   "question": "Qu'affiche-t-on ?",
+   "choix": [
+    [
+     "8 livraisons.csv",
+     "Non : l'en-tête est une ligne aussi."
+    ],
+    [
+     "9 livraisons.csv",
+     "Oui : il y a donc 8 livraisons."
+    ],
+    [
+     "6 livraisons.csv",
+     "Non : wc -l compte les lignes, pas les colonnes."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le fichier fait 3 millions de lignes.",
+   "ligne": "cat gros.csv",
+   "question": "Bonne idée ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : 3 millions de lignes défilent à l'écran pendant de longues secondes."
+    ],
+    [
+     "Non : head pour regarder le début",
+     "Oui."
+    ],
+    [
+     "Ça plante",
+     "Non, mais c'est inutile."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "head livraisons.csv, sans -n.",
+   "ligne": "Combien de lignes ?",
+   "question": "Combien ?",
+   "choix": [
+    [
+     "1",
+     "Non."
+    ],
+    [
+     "10",
+     "Oui : 10 par défaut. Ici le fichier en a 9, donc tout s'affiche."
+    ],
+    [
+     "Tout le fichier",
+     "Non : 10 au plus."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète l'examen des fichiers.",
+  "code": "cd projet_livraisons/donnees\n___ clients.csv\n___ -n 3 livraisons.csv\n___ -n 2 livraisons.csv\nwc ___ livraisons.csv\nwc -l *.csv",
+  "trous": [
+   {
+    "ok": [
+     "cat"
+    ],
+    "indice": "Afficher tout le fichier."
+   },
+   {
+    "ok": [
+     "head"
+    ],
+    "indice": "Le début du fichier."
+   },
+   {
+    "ok": [
+     "tail"
+    ],
+    "indice": "La fin du fichier."
+   },
+   {
+    "ok": [
+     "-l"
+    ],
+    "indice": "L'option de wc qui compte les lignes."
+   }
+  ],
+  "bravo": "C'est juste : avant d'analyser, on regarde."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut les 2 premières lignes, mais la commande montre la fin.",
+   "code": "cd projet_livraisons/donnees\ntail -n 2 livraisons.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\nhead -n 2 livraisons.csv",
+    "bravo": "Réparé : head pour le début, tail pour la fin."
+   }
+  },
+  {
+   "consigne": "On veut le nombre de lignes, mais la commande affiche tout le fichier.",
+   "code": "cd projet_livraisons/donnees\ncat livraisons.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\nwc -l livraisons.csv",
+    "bravo": "Réparé : wc -l compte, sans afficher."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans le dossier des données, affiche les 4 premières lignes de export_tms.csv, sa dernière ligne, puis son nombre de lignes.",
+  "indices": [
+   "head -n 4 export_tms.csv",
+   "tail -n 1 export_tms.csv",
+   "wc -l export_tms.csv"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\nhead -n 4 export_tms.csv\ntail -n 1 export_tms.csv\nwc -l export_tms.csv",
+   "bravo": "C'est juste : tu connais ce fichier sans l'avoir ouvert."
+  }
+ }
+}

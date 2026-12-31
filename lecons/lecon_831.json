@@ -1,0 +1,206 @@
+{
+ "id": 831,
+ "module": "Outils",
+ "etape": 4,
+ "etape_titre": "Terminal : enchaîner les commandes",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 1,
+ "titre": "Comment brancher une commande sur une autre ?",
+ "sujet": "Le tuyau |",
+ "intro": "Chaque commande fait une seule chose, mais bien. Le tuyau | les branche : ce qu'affiche la commande de gauche devient ce que lit celle de droite. « Combien de livraisons pour Marc ? » : grep Marc garde ses lignes, wc -l les compte. Le dessin montre chaque étage du tuyau, avec ce qui passe dedans. C'est la même idée qu'une suite de méthodes pandas : df[...].groupby(...).count().",
+ "deja": "grep, cut, head, wc (étape « Lire et chercher »).",
+ "nouveau": "Le tuyau | pour envoyer la sortie d'une commande dans une autre.",
+ "code": "cd projet_livraisons/donnees\ngrep Marc livraisons.csv | wc -l\ncut -d , -f 4 livraisons.csv | head -n 3\ngrep Reims export_tms.csv | cut -d , -f 5\ntail -n +2 livraisons.csv | grep -c Awa",
+ "explications": {
+  "1": {
+   "fr": "On va dans le dossier des données.",
+   "morceaux": [],
+   "sans": "les fichiers ne seraient pas trouvés."
+  },
+  "2": {
+   "fr": "grep garde les 3 lignes de Marc, wc -l les compte. Regarde les deux étages dans le dessin.",
+   "morceaux": [
+    [
+     "|",
+     "le tuyau : la sortie de gauche devient l'entrée de droite"
+    ],
+    [
+     "wc -l sans fichier",
+     "compte ce qui arrive par le tuyau"
+    ]
+   ],
+   "sans": "il faudrait compter à l'œil."
+  },
+  "3": {
+   "fr": "La colonne des chauffeurs, puis seulement les 3 premières lignes.",
+   "morceaux": [
+    [
+     "head sans fichier",
+     "lit ce qui arrive par le tuyau"
+    ]
+   ],
+   "sans": "toute la colonne défilerait."
+  },
+  "4": {
+   "fr": "Les livraisons de Reims, puis seulement leur chauffeur.",
+   "morceaux": [],
+   "sans": "tu verrais toutes les colonnes."
+  },
+  "5": {
+   "fr": "Sans l'en-tête, puis on compte les lignes d'Awa.",
+   "morceaux": [
+    [
+     "tail -n +2",
+     "tout sauf la première ligne"
+    ]
+   ],
+   "sans": "si un chauffeur s'appelait « chauffeur », l'en-tête serait compté."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "grep Lina livraisons.csv donne 2 lignes.",
+   "ligne": "grep Lina livraisons.csv | wc -l",
+   "question": "Qu'affiche-t-on ?",
+   "choix": [
+    [
+     "Les 2 lignes, puis 2",
+     "Non : la sortie de grep part dans le tuyau, pas à l'écran."
+    ],
+    [
+     "2",
+     "Oui : seule la dernière commande écrit à l'écran."
+    ],
+    [
+     "2 livraisons.csv",
+     "Non : wc ne connaît pas le nom du fichier."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "cut -d , -f 4 livraisons.csv | head -n 2",
+   "ligne": "Que lit head ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Le fichier livraisons.csv",
+     "Non : head ne reçoit pas de nom de fichier."
+    ],
+    [
+     "La colonne des chauffeurs que cut envoie",
+     "Oui."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On écrit grep Marc | wc -l livraisons.csv.",
+   "ligne": "Que se passe-t-il ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Ça compte Marc",
+     "Non : grep n'a pas de fichier, et wc compte tout le fichier."
+    ],
+    [
+     "Le résultat est faux",
+     "Oui : le fichier se donne à la première commande, pas à la dernière."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tuyaux.",
+  "code": "cd projet_livraisons/donnees\ngrep Marc livraisons.csv ___ ___ -l\ncut -d , -f 4 livraisons.csv | ___ -n 3\ngrep Reims export_tms.csv | cut -d , -f 5\ntail -n +2 livraisons.csv | grep ___ Awa",
+  "trous": [
+   {
+    "ok": [
+     "|"
+    ],
+    "indice": "Le symbole qui branche deux commandes."
+   },
+   {
+    "ok": [
+     "wc"
+    ],
+    "indice": "La commande qui compte."
+   },
+   {
+    "ok": [
+     "head"
+    ],
+    "indice": "La commande qui garde le début."
+   },
+   {
+    "ok": [
+     "-c"
+    ],
+    "indice": "L'option de grep qui compte."
+   }
+  ],
+  "bravo": "C'est juste : chaque commande fait un petit travail, le tuyau les enchaîne."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut le nombre de livraisons de Lina. Le fichier est donné à la mauvaise commande.",
+   "code": "cd projet_livraisons/donnees\ngrep Lina | wc -l livraisons.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ngrep Lina livraisons.csv | wc -l",
+    "bravo": "Réparé : le fichier va à la première commande ; les suivantes lisent le tuyau."
+   }
+  },
+  {
+   "consigne": "On veut les chauffeurs des livraisons de Tagnon, mais on n'obtient rien.",
+   "code": "cd projet_livraisons/donnees\ncut -d , -f 5 export_tms.csv | grep Tagnon",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ngrep Tagnon export_tms.csv | cut -d , -f 5",
+    "bravo": "Réparé : l'ordre compte. Après cut, il ne reste que les chauffeurs : grep ne trouve plus Tagnon."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "En une ligne chacune : le nombre de livraisons d'Épernay dans export_tms.csv (avec wc -l), puis les poids (colonne 6) des livraisons de Marc.",
+  "indices": [
+   "grep Épernay export_tms.csv | wc -l",
+   "grep Marc export_tms.csv | cut -d , -f 6"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep Épernay export_tms.csv | wc -l\ngrep Marc export_tms.csv | cut -d , -f 6",
+   "bravo": "C'est juste : deux questions, deux tuyaux.",
+   "requis": [
+    [
+     "\\|\\s*wc -l",
+     "Compte avec un tuyau vers wc -l."
+    ]
+   ]
+  }
+ }
+}

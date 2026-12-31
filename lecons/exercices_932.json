@@ -1,0 +1,155 @@
+[
+ {
+  "titre": "Le statut",
+  "consigne": "Écris test_reims : la requête GET /tarif/Reims renvoie le statut 200.",
+  "indice": "assert client.get(\"/tarif/Reims\").status_code == 200",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_reims():\n    assert client.get(\"/tarif/Reims\").status_code == 200\n",
+  "pourquoi": "Le statut est la première chose à vérifier.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_reims():\n    assert client.get(\"/tarif/Reims\").status_code == 200\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\.status_code",
+     "Vérifie le statut."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le contenu",
+  "consigne": "Écris test_tagnon : le JSON de GET /tarif/Tagnon vaut {\"ville\": \"Tagnon\", \"prix\": 8}.",
+  "indice": "assert client.get(…).json() == {…}",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_tagnon():\n    assert client.get(\"/tarif/Tagnon\").json() == {\"ville\": \"Tagnon\", \"prix\": 8}\n",
+  "pourquoi": "Comparer le JSON entier attrape aussi un champ manquant.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_tagnon():\n    assert client.get(\"/tarif/Tagnon\").json() == {\"ville\": \"Tagnon\", \"prix\": 8}\n",
+   "bravo": "Juste.",
+   "fonction": "tarif",
+   "mutants": [
+    {
+     "nom": "renvoie le prix de Reims partout",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": 5}\n"
+    },
+    {
+     "nom": "oublie la ville dans la réponse",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"prix\": TARIFS[ville]}\n"
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "L'erreur 404",
+  "consigne": "Écris test_inconnue : une ville inconnue donne 404, et le détail de l'erreur vaut « ville inconnue ».",
+  "indice": "reponse.json()[\"detail\"] == \"ville inconnue\"",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_inconnue():\n    reponse = client.get(\"/tarif/Lille\")\n    assert reponse.status_code == 404\n    assert reponse.json()[\"detail\"] == \"ville inconnue\"\n",
+  "pourquoi": "Les erreurs d'une API se testent comme les bons cas : statut et message.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_inconnue():\n    reponse = client.get(\"/tarif/Lille\")\n    assert reponse.status_code == 404\n    assert reponse.json()[\"detail\"] == \"ville inconnue\"\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "detail",
+     "Vérifie le détail de l'erreur."
+    ]
+   ],
+   "fonction": "tarif",
+   "mutants": [
+    {
+     "nom": "renvoie 200 et un prix 0 pour une ville inconnue",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    return {\"ville\": ville, \"prix\": TARIFS.get(ville, 0)}\n"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Tester un POST",
+  "consigne": "L'API calcule un prix avec POST /prix et un JSON {\"poids\": 10}. Écris test_prix : la réponse vaut {\"prix\": 6.0}.",
+  "indice": "client.post(\"/prix\", json={\"poids\": 10})",
+  "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Colis(BaseModel):\n    poids: float\n\n\n@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(5 + 0.1 * colis.poids, 2)}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Colis(BaseModel):\n    poids: float\n\n\n@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(5 + 0.1 * colis.poids, 2)}\n\n\nclient = TestClient(app)\n\n\ndef test_prix():\n    reponse = client.post(\"/prix\", json={\"poids\": 10})\n    assert reponse.json() == {\"prix\": 6.0}\n",
+  "pourquoi": "json= envoie le corps de la requête, comme le ferait une application cliente.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Colis(BaseModel):\n    poids: float\n\n\n@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(5 + 0.1 * colis.poids, 2)}\n\n\nclient = TestClient(app)\n\n\ndef test_prix():\n    reponse = client.post(\"/prix\", json={\"poids\": 10})\n    assert reponse.json() == {\"prix\": 6.0}\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "client\\.post",
+     "Envoie un POST."
+    ]
+   ],
+   "fonction": "prix",
+   "mutants": [
+    {
+     "nom": "oublie la base de 5 €",
+     "code": "@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(0.1 * colis.poids, 2)}\n"
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Une donnée invalide",
+  "consigne": "Si on envoie un poids qui n'est pas un nombre, FastAPI refuse avec le statut 422. Écris test_poids_invalide.",
+  "indice": "client.post(\"/prix\", json={\"poids\": \"lourd\"}).status_code == 422",
+  "code": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Colis(BaseModel):\n    poids: float\n\n\n@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(5 + 0.1 * colis.poids, 2)}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Colis(BaseModel):\n    poids: float\n\n\n@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(5 + 0.1 * colis.poids, 2)}\n\n\nclient = TestClient(app)\n\n\ndef test_poids_invalide():\n    assert client.post(\"/prix\", json={\"poids\": \"lourd\"}).status_code == 422\n",
+  "pourquoi": "422 veut dire « je n'ai pas pu lire ta demande » : pydantic a refusé la donnée avant même ta fonction.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "from fastapi import FastAPI\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Colis(BaseModel):\n    poids: float\n\n\n@app.post(\"/prix\")\ndef prix(colis: Colis):\n    return {\"prix\": round(5 + 0.1 * colis.poids, 2)}\n\n\nclient = TestClient(app)\n\n\ndef test_poids_invalide():\n    assert client.post(\"/prix\", json={\"poids\": \"lourd\"}).status_code == 422\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "422",
+     "Vérifie le statut 422."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Toute l'API",
+  "consigne": "Teste l'API de tarifs avec un test paramétré sur (ville, statut) : Reims 200, Tagnon 200, Paris 404. Il doit attraper la version qui donne un prix aux villes inconnues.",
+  "indice": "@pytest.mark.parametrize(\"ville, statut\", [(\"Reims\", 200), (\"Tagnon\", 200), (\"Paris\", 404)])",
+  "code": "import pytest\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pytest\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\n@pytest.mark.parametrize(\"ville, statut\", [(\"Reims\", 200), (\"Tagnon\", 200), (\"Paris\", 404)])\ndef test_statut(ville, statut):\n    assert client.get(f\"/tarif/{ville}\").status_code == statut\n",
+  "pourquoi": "Tout ce que tu as appris se combine : parametrize marche aussi pour les routes d'une API.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pytest\nfrom fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\n@pytest.mark.parametrize(\"ville, statut\", [(\"Reims\", 200), (\"Tagnon\", 200), (\"Paris\", 404)])\ndef test_statut(ville, statut):\n    assert client.get(f\"/tarif/{ville}\").status_code == statut\n",
+   "bravo": "Bravo.",
+   "min_tests": 3,
+   "requis": [
+    [
+     "parametrize",
+     "Utilise parametrize."
+    ]
+   ],
+   "fonction": "tarif",
+   "mutants": [
+    {
+     "nom": "renvoie 200 et un prix 0 pour une ville inconnue",
+     "code": "@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    return {\"ville\": ville, \"prix\": TARIFS.get(ville, 0)}\n"
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

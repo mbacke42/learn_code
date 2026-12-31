@@ -1,0 +1,271 @@
+{
+ "id": 132,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 2,
+ "titre": "Pourquoi renvoyer plutôt qu'afficher ?",
+ "intro": "print montre un résultat à l'écran, puis il est perdu. return le donne au programme, qui peut s'en resservir : l'additionner, le comparer, le mettre dans un tableau. Une fonction de data renvoie presque toujours, et peut même renvoyer plusieurs valeurs d'un coup.",
+ "deja": "Écrire une fonction avec def et return.",
+ "nouveau": "La différence entre return et print, renvoyer plusieurs valeurs, et return qui arrête la fonction.",
+ "code": "def resume(retards):\n    plus_petit = min(retards)\n    plus_grand = max(retards)\n    moyenne = sum(retards) / len(retards)\n    return plus_petit, plus_grand, moyenne\n\nmini, maxi, moy = resume([12, 0, 25, 7])\nprint(\"Écart :\", maxi - mini)\nprint(\"Moyenne :\", moy)",
+ "explications": {
+  "1": {
+   "fr": "Une fonction qui résume une liste de retards.",
+   "morceaux": [
+    [
+     "resume",
+     "elle renverra trois nombres, pas un seul"
+    ]
+   ],
+   "sans": "rien n'est défini : resume(…) plante plus bas."
+  },
+  "2": {
+   "fr": "Le plus petit retard.",
+   "morceaux": [
+    [
+     "min",
+     "le minimum de la liste"
+    ]
+   ],
+   "sans": "plus_petit n'existe pas, et return plante."
+  },
+  "3": {
+   "fr": "Le plus grand.",
+   "morceaux": [
+    [
+     "max",
+     "le maximum"
+    ]
+   ],
+   "sans": "plus_grand n'existe pas."
+  },
+  "4": {
+   "fr": "La moyenne.",
+   "morceaux": [
+    [
+     "sum / len",
+     "la somme divisée par le nombre"
+    ]
+   ],
+   "sans": "moyenne n'existe pas."
+  },
+  "5": {
+   "fr": "Renvoie les trois résultats d'un coup.",
+   "morceaux": [
+    [
+     "return a, b, c",
+     "Python les emballe dans un tuple : (0, 25, 11.0)"
+    ],
+    [
+     "à savoir",
+     "return termine la fonction : une ligne écrite après ne serait jamais lue"
+    ]
+   ],
+   "sans": "la fonction renvoie None : la ligne d'appel plante, car il n'y a rien à déballer."
+  },
+  "7": {
+   "fr": "Appelle la fonction et déballe les trois valeurs dans trois noms.",
+   "morceaux": [
+    [
+     "mini, maxi, moy =",
+     "le premier nom reçoit la première valeur, et ainsi de suite"
+    ]
+   ],
+   "sans": "mini, maxi et moy n'existent pas."
+  },
+  "8": {
+   "fr": "Réutilise deux résultats pour calculer l'écart : c'est possible parce qu'ils ont été renvoyés.",
+   "morceaux": [
+    [
+     "maxi - mini",
+     "25 − 0"
+    ]
+   ],
+   "sans": "l'écart ne s'affiche pas."
+  },
+  "9": {
+   "fr": "Affiche la moyenne.",
+   "morceaux": [
+    [
+     "moy",
+     "la troisième valeur renvoyée"
+    ]
+   ],
+   "sans": "la moyenne ne s'affiche pas."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "def cout(km):\n    print(km * 0.8)",
+   "ligne": "x = cout(100)",
+   "question": "Que vaut x ?",
+   "choix": [
+    [
+     "80.0",
+     "Non : 80.0 s'affiche à l'écran, mais n'est pas donné au programme."
+    ],
+    [
+     "None",
+     "Oui : sans return, une fonction renvoie None. print montre, return donne."
+    ],
+    [
+     "Une erreur",
+     "Non : l'appel marche, il ne renvoie juste rien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "def f():\n    return 1\n    print(\"fin\")",
+   "ligne": "f()",
+   "question": "« fin » s'affiche-t-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : return quitte la fonction immédiatement."
+    ],
+    [
+     "Non",
+     "Oui : tout ce qui est après return, au même niveau, n'est jamais exécuté."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La fonction se termine par return plus_petit, plus_grand, moyenne.",
+   "ligne": "r = resume([4, 8])",
+   "question": "Que vaut r ?",
+   "choix": [
+    [
+     "4",
+     "Non : elle renvoie les trois valeurs."
+    ],
+    [
+     "(4, 8, 6.0)",
+     "Oui : un tuple. On peut le déballer avec a, b, c = resume([4, 8])."
+    ],
+    [
+     "Une erreur",
+     "Non : renvoyer plusieurs valeurs est permis."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète : la fonction donne ses trois résultats, et le programme les récupère.",
+  "code": "def resume(retards):\n    plus_petit = min(retards)\n    plus_grand = max(retards)\n    moyenne = sum(retards) / len(retards)\n    ___ plus_petit, plus_grand, moyenne\n\n___, maxi, moy = resume([12, 0, 25, 7])\nprint(\"Écart :\", ___ - mini)\nprint(\"Moyenne :\", moy)",
+  "trous": [
+   {
+    "ok": [
+     "return"
+    ],
+    "indice": "Premier trou : quel mot donne les résultats ?"
+   },
+   {
+    "ok": [
+     "mini"
+    ],
+    "indice": "Deuxième trou : le premier nom reçoit la première valeur, le minimum."
+   },
+   {
+    "ok": [
+     "maxi"
+    ],
+    "indice": "Troisième trou : l'écart, c'est le plus grand moins le plus petit."
+   }
+  ],
+  "bravo": "C'est juste : les trois valeurs sortent de la fonction et servent ensuite."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce code plante au moment d'additionner les deux coûts. Lis l'erreur, puis répare la fonction.",
+   "code": "def cout(km):\n    print(km * 0.8)\n\ntotal = cout(100) + cout(50)\nprint(total)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "total": 120.0
+    },
+    "autres": [],
+    "affiche": [
+     "total"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : avec return, les deux coûts arrivent au programme, qui peut les additionner.",
+    "appels": [
+     {
+      "appel": "cout(100)",
+      "attendu": 80.0
+     },
+     {
+      "appel": "cout(50)",
+      "attendu": 40.0
+     }
+    ],
+    "solution": "def cout(km):\n    return km * 0.8\n\ntotal = cout(100) + cout(50)\nprint(total)"
+   }
+  },
+  {
+   "consigne": "Cette fonction devait renvoyer le prix TTC, mais elle renvoie le prix hors taxe. Pourquoi la ligne du calcul ne sert-elle à rien ?",
+   "code": "def prix_ttc(ht):\n    return ht\n    ttc = ht * 1.2\n\nprint(prix_ttc(100))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : le calcul doit être fait avant return, qui termine la fonction.",
+    "appels": [
+     {
+      "appel": "prix_ttc(100)",
+      "attendu": 120.0
+     },
+     {
+      "appel": "prix_ttc(50)",
+      "attendu": 60.0
+     }
+    ],
+    "solution": "def prix_ttc(ht):\n    ttc = ht * 1.2\n    return ttc\n\nprint(prix_ttc(100))"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris stats_tournee(distances), qui renvoie trois valeurs : la distance totale, le nombre d'arrêts et la distance moyenne. Récupère-les dans total, n et moy pour la tournée [95, 220, 110], puis affiche total.",
+  "indices": [
+   "La fin de la fonction : return total, n, total / n",
+   "L'appel : total, n, moy = stats_tournee([95, 220, 110])"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "total": 425,
+    "n": 3
+   },
+   "autres": [],
+   "affiche": [
+    "total"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : tes trois valeurs sont sorties de la fonction.",
+   "appels": [
+    {
+     "appel": "stats_tournee([95, 220, 110])",
+     "attendu": [
+      425,
+      3,
+      141.66666666666666
+     ]
+    },
+    {
+     "appel": "stats_tournee([10, 20])",
+     "attendu": [
+      30,
+      2,
+      15.0
+     ]
+    }
+   ],
+   "solution": "def stats_tournee(distances):\n    total = sum(distances)\n    n = len(distances)\n    return total, n, total / n\n\ntotal, n, moy = stats_tournee([95, 220, 110])\nprint(total)"
+  }
+ }
+}

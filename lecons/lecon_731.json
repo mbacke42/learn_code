@@ -1,0 +1,341 @@
+{
+ "id": 731,
+ "module": "Ingénierie de données",
+ "etape": 5,
+ "etape_titre": "Les pipelines ETL",
+ "numero": 1,
+ "titre": "Comment écrire un pipeline ETL ?",
+ "intro": "Un pipeline ETL, ce sont trois fonctions qui se passent le relais. Extraire : aller chercher les données là où elles sont (un fichier, une API). Transformer : les nettoyer et calculer ce qu'il faut (ton contrôle de qualité vit ici). Charger : les écrire dans l'entrepôt. Ici l'entrepôt est une base SQLite, la base SQL livrée avec Python. Avec trois fonctions séparées, on peut tester, remplacer ou relancer chaque morceau seul.",
+ "deja": "Les fonctions (Fondements), le contrôle de qualité (étape « La qualité des données ») et SQL.",
+ "nouveau": "Découper un traitement en extraire, transformer et charger, et écrire dans une base avec to_sql.",
+ "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    df = df.assign(en_retard=df[\"retard\"] > 10)\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\nbrut = extraire(\"donnees/entrepot/arrivages.csv\")\npropre = transformer(brut)\ncharger(propre, base)\nprint(len(brut), len(propre))\nprint(pd.read_sql(\"SELECT livraison, poids, en_retard FROM livraisons\", base))",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "2": {
+   "fr": "sqlite3 : une vraie base SQL, dans un fichier ou en mémoire, sans rien installer.",
+   "morceaux": [],
+   "sans": "il n'y a pas d'entrepôt."
+  },
+  "4": {
+   "fr": "Extraire : on définit la fonction qui va chercher les données.",
+   "morceaux": [
+    [
+     "chemin",
+     "le fichier change chaque jour : c'est un paramètre"
+    ]
+   ],
+   "sans": "rien n'est lu."
+  },
+  "5": {
+   "fr": "Elle lit le fichier tel qu'il est, sans rien changer.",
+   "morceaux": [
+    [
+     "pourquoi ne rien changer",
+     "si le résultat est faux, on sait que ce n'est pas la lecture"
+    ]
+   ],
+   "sans": "extraire ne renvoie rien."
+  },
+  "7": {
+   "fr": "Transformer : le nettoyage.",
+   "morceaux": [],
+   "sans": "les données brutes iraient dans l'entrepôt."
+  },
+  "8": {
+   "fr": "On retire les copies exactes.",
+   "morceaux": [],
+   "sans": "L22 serait chargée deux fois."
+  },
+  "9": {
+   "fr": "On garde les poids remplis et positifs.",
+   "morceaux": [
+    [
+     "&",
+     "et : les deux conditions à la fois"
+    ]
+   ],
+   "sans": "les poids vides ou négatifs passeraient."
+  },
+  "10": {
+   "fr": "On calcule une colonne utile pour le tableau de bord.",
+   "morceaux": [
+    [
+     "assign",
+     "renvoie un nouveau tableau avec la colonne en plus"
+    ],
+    [
+     "> 10",
+     "plus de 10 minutes"
+    ]
+   ],
+   "sans": "le tableau de bord devrait refaire ce calcul à chaque fois."
+  },
+  "11": {
+   "fr": "Le tableau propre repart vers celui qui a appelé.",
+   "morceaux": [],
+   "sans": "propre vaudrait None."
+  },
+  "13": {
+   "fr": "Charger : écrire dans l'entrepôt.",
+   "morceaux": [
+    [
+     "base",
+     "la connexion à la base"
+    ]
+   ],
+   "sans": "rien n'est écrit."
+  },
+  "14": {
+   "fr": "to_sql écrit le tableau dans une table SQL.",
+   "morceaux": [
+    [
+     "\"livraisons\"",
+     "le nom de la table"
+    ],
+    [
+     "if_exists=\"append\"",
+     "ajoute à la suite si la table existe déjà"
+    ],
+    [
+     "index=False",
+     "n'écrit pas les numéros de ligne de pandas"
+    ]
+   ],
+   "sans": "la base reste vide."
+  },
+  "16": {
+   "fr": "On ouvre l'entrepôt.",
+   "morceaux": [
+    [
+     "\":memory:\"",
+     "une base en mémoire, qui disparaît à la fin ; en vrai, un fichier comme entrepot.db"
+    ]
+   ],
+   "sans": "pas de base."
+  },
+  "17": {
+   "fr": "E : l'arrivage du matin, brut.",
+   "morceaux": [],
+   "sans": "rien à traiter."
+  },
+  "18": {
+   "fr": "T : le nettoyage.",
+   "morceaux": [],
+   "sans": "rien à charger."
+  },
+  "19": {
+   "fr": "L : le chargement.",
+   "morceaux": [],
+   "sans": "la base reste vide."
+  },
+  "20": {
+   "fr": "8 lignes reçues, 5 gardées.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "21": {
+   "fr": "On relit l'entrepôt en SQL : la table existe, avec la colonne en_retard.",
+   "morceaux": [
+    [
+     "read_sql",
+     "le résultat d'une requête, en tableau pandas"
+    ],
+    [
+     "0 et 1",
+     "SQLite n'a pas de True et False : il range 1 et 0"
+    ]
+   ],
+   "sans": "tu ne vérifies pas ce qui a été chargé."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "transformer reçoit 8 lignes, dont une copie exacte et deux poids impossibles (un vide, un négatif).",
+   "ligne": "len(transformer(brut))",
+   "question": "Combien en reste-t-il ?",
+   "choix": [
+    [
+     "8",
+     "Non : le nettoyage retire des lignes."
+    ],
+    [
+     "5",
+     "Oui : 8 moins la copie, moins le poids vide, moins le poids négatif."
+    ],
+    [
+     "6",
+     "Non : les deux poids impossibles partent."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On appelle charger(propre, base) une deuxième fois.",
+   "ligne": "if_exists=\"append\"",
+   "question": "Combien de lignes dans la table ?",
+   "choix": [
+    [
+     "5",
+     "Non : append ajoute à la suite."
+    ],
+    [
+     "10",
+     "Oui : tout est chargé deux fois. C'est le problème de la leçon suivante."
+    ],
+    [
+     "Une erreur",
+     "Non : la table existe, append ajoute."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le fournisseur change son fichier en API.",
+   "ligne": "Quelle fonction faut-il réécrire ?",
+   "question": "Laquelle ?",
+   "choix": [
+    [
+     "Les trois",
+     "Non : c'est tout l'intérêt de les séparer."
+    ],
+    [
+     "Seulement extraire",
+     "Oui : transformer et charger reçoivent toujours un tableau."
+    ],
+    [
+     "Seulement charger",
+     "Non : charger écrit dans l'entrepôt, qui ne change pas."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les trois étages du pipeline.",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.___(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].___() & (df[\"poids\"] >= 0)]\n    df = df.assign(en_retard=df[\"retard\"] > 10)\n    return df\n\ndef charger(df, base):\n    df.___(\"livraisons\", base, if_exists=\"___\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\nbrut = extraire(\"donnees/entrepot/arrivages.csv\")\npropre = transformer(brut)\ncharger(propre, base)\nprint(len(brut), len(propre))\nprint(pd.read_sql(\"SELECT livraison, poids, en_retard FROM livraisons\", base))",
+  "trous": [
+   {
+    "ok": [
+     "read_csv"
+    ],
+    "indice": "Extraire lit un fichier CSV."
+   },
+   {
+    "ok": [
+     "notna"
+    ],
+    "indice": "Garder les poids qui ne sont pas vides : quelle méthode ?"
+   },
+   {
+    "ok": [
+     "to_sql"
+    ],
+    "indice": "Quelle méthode écrit un tableau dans une base SQL ?"
+   },
+   {
+    "ok": [
+     "append"
+    ],
+    "indice": "Quel réglage ajoute à la suite d'une table existante ?"
+   }
+  ],
+  "bravo": "C'est juste : trois fonctions, trois responsabilités."
+ },
+ "reparer": [
+  {
+   "consigne": "La transformation laisse passer les poids négatifs. Répare-la.",
+   "code": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna()]\n    return df\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : la règle de qualité vit dans transformer.",
+    "appels": [
+     {
+      "appel": "transformer(pd.read_csv('donnees/entrepot/arrivages.csv'))['livraison'].tolist()",
+      "attendu": [
+       "L21",
+       "L23",
+       "L22",
+       "L25",
+       "L26"
+      ]
+     },
+     {
+      "appel": "transformer(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv')).shape[0]",
+      "attendu": 3
+     }
+    ],
+    "solution": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n"
+   }
+  },
+  {
+   "consigne": "Le pipeline tourne, mais la base est vide : charger n'écrit rien. Répare-la.",
+   "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_csv(\"livraisons.csv\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\ncharger(transformer(extraire(\"donnees/entrepot/arrivages.csv\")), base)\nnb = pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0]\nprint(nb)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nb": 5
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : charger écrit dans l'entrepôt, pas dans un fichier à côté.",
+    "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\ncharger(transformer(extraire(\"donnees/entrepot/arrivages.csv\")), base)\nnb = pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0]\nprint(nb)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris les trois fonctions d'un autre pipeline : extraire(chemin) lit le CSV ; transformer(df) garde les retards de 240 minutes au plus, et ajoute la colonne poids_t (le poids en tonnes) ; charger(df, base) écrit dans la table livraisons, à la suite.",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    pass\n\ndef transformer(df):\n    pass\n\ndef charger(df, base):\n    pass\n",
+  "indices": [
+   "return pd.read_csv(chemin)",
+   "df = df[df[\"retard\"] <= 240], puis return df.assign(poids_t=df[\"poids\"] / 1000)",
+   "df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ton pipeline a ses trois étages.",
+   "appels": [
+    {
+     "appel": "extraire('donnees/entrepot/jours/2026-12-02.csv')['livraison'].tolist()",
+     "attendu": [
+      "L04",
+      "L05",
+      "L06"
+     ]
+    },
+    {
+     "appel": "transformer(extraire('donnees/entrepot/arrivages.csv'))['poids_t'].tolist()",
+     "attendu": [
+      0.12,
+      0.09,
+      0.3,
+      -0.04,
+      0.3,
+      0.21
+     ]
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')",
+     "appel": "charger(transformer(extraire('donnees/entrepot/jours/2026-12-01.csv')), b)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": null,
+     "puis_attendu": 3,
+     "neuf": true
+    }
+   ],
+   "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df[df[\"retard\"] <= 240]\n    return df.assign(poids_t=df[\"poids\"] / 1000)\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n"
+  }
+ }
+}

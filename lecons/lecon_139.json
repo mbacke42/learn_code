@@ -1,0 +1,159 @@
+{
+ "id": 139,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 9,
+ "type": "projet",
+ "titre": "Mini-projet : ta boîte à outils pour les retards",
+ "intro": "L'équipe reçoit chaque matin un export texte des livraisons, avec des lignes abîmées. Elle a besoin d'une petite boîte à outils : lire une ligne, charger le fichier en comptant les rejets, calculer le retard moyen par ville, et lister les villes à surveiller. Tu écris tout, depuis une page presque vide : les fonctions, leurs docstrings, leurs tests, et le point de départ.",
+ "deja": "Toute l'étape : la méthode, return, les paramètres, les fonctions comme valeurs, raise et try, assert.",
+ "nouveau": "Assembler plusieurs fonctions testées en un vrai petit outil.",
+ "ecrire": {
+  "titre": "À toi de jouer",
+  "code": "LIGNES = [\"Reims;12\", \"Lille;0\", \"Reims;30\", \"Lyon;45\", \"Lille 8\", \"Lyon;abc\", \"Reims;3\"]\n",
+  "depart": "LIGNES = [\"Reims;12\", \"Lille;0\", \"Reims;30\", \"Lyon;45\", \"Lille 8\", \"Lyon;abc\", \"Reims;3\"]\n",
+  "consigne": "Écris les quatre fonctions ci-dessous, une fonction tester() avec au moins trois assert, puis le bloc if __name__ == \"__main__\": qui lance les tests, charge LIGNES, calcule les moyennes et range dans alerte les villes à surveiller. Affiche alerte et le nombre de lignes rejetées. Ton outil doit marcher avec n'importe quel export.",
+  "objectifs": [
+   [
+    "lire_ligne",
+    "lire_ligne(ligne) renvoie (ville, retard), ou lève ValueError si la ligne est illisible"
+   ],
+   [
+    "charger",
+    "charger(lignes) renvoie la liste des lignes lisibles et le nombre de rejets"
+   ],
+   [
+    "moyennes",
+    "moyennes(bonnes) renvoie {ville: retard moyen arrondi à 1 décimale}"
+   ],
+   [
+    "a_surveiller",
+    "a_surveiller(moy, seuil=20) renvoie les villes au-dessus du seuil, de la pire à la moins pire"
+   ],
+   [
+    "alerte",
+    "Les villes à surveiller pour LIGNES, calculées dans le bloc if __name__ == \"__main__\":"
+   ]
+  ],
+  "indices": [
+   "lire_ligne : if \";\" not in ligne: raise ValueError(...). Puis ville, retard = ligne.split(\";\") et return ville, int(retard) : int lève aussi ValueError pour « abc ».",
+   "charger : try: bonnes.append(lire_ligne(l)) / except ValueError: rejetees += 1, puis return bonnes, rejetees.",
+   "moyennes : regroupe d'abord par ville avec par_ville.setdefault(v, []).append(r).",
+   "a_surveiller : garde les villes dont la moyenne dépasse le seuil, puis sorted(..., key=lambda v: moy[v], reverse=True)."
+  ],
+  "solution": "LIGNES = [\"Reims;12\", \"Lille;0\", \"Reims;30\", \"Lyon;45\", \"Lille 8\", \"Lyon;abc\", \"Reims;3\"]\n\ndef lire_ligne(ligne):\n    \"\"\"Renvoie (ville, retard) ; lève ValueError si la ligne est illisible.\"\"\"\n    if \";\" not in ligne:\n        raise ValueError(f\"il manque le ; dans {ligne!r}\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n\ndef charger(lignes):\n    \"\"\"Renvoie les lignes lisibles et le nombre de lignes rejetées.\"\"\"\n    bonnes, rejetees = [], 0\n    for l in lignes:\n        try:\n            bonnes.append(lire_ligne(l))\n        except ValueError:\n            rejetees += 1\n    return bonnes, rejetees\n\ndef moyennes(bonnes):\n    \"\"\"Renvoie le retard moyen de chaque ville, arrondi à 1 décimale.\"\"\"\n    par_ville = {}\n    for v, r in bonnes:\n        par_ville.setdefault(v, []).append(r)\n    return {v: round(sum(rs) / len(rs), 1) for v, rs in par_ville.items()}\n\ndef a_surveiller(moy, seuil=20):\n    \"\"\"Renvoie les villes au-dessus du seuil, de la pire à la moins pire.\"\"\"\n    villes = [v for v in moy if moy[v] > seuil]\n    return sorted(villes, key=lambda v: moy[v], reverse=True)\n\ndef tester():\n    assert lire_ligne(\"Reims;12\") == (\"Reims\", 12)\n    assert charger([\"A;1\", \"x\"]) == ([(\"A\", 1)], 1)\n    assert moyennes([(\"A\", 10), (\"A\", 20)]) == {\"A\": 15.0}\n    assert a_surveiller({\"A\": 30, \"B\": 5}) == [\"A\"]\n    print(\"Tests réussis\")\n\nif __name__ == \"__main__\":\n    tester()\n    bonnes, rejetees = charger(LIGNES)\n    moy = moyennes(bonnes)\n    alerte = a_surveiller(moy)\n    print(alerte, rejetees)\n",
+  "exercice": {
+   "entrees": {
+    "LIGNES": [
+     "Reims;12",
+     "Lille;0",
+     "Reims;30",
+     "Lyon;45",
+     "Lille 8",
+     "Lyon;abc",
+     "Reims;3"
+    ]
+   },
+   "attendus": {
+    "alerte": [
+     "Lyon"
+    ],
+    "rejetees": 2,
+    "moy": {
+     "Reims": 15.0,
+     "Lille": 0.0,
+     "Lyon": 45.0
+    }
+   },
+   "autres": [
+    {
+     "entrees": {
+      "LIGNES": [
+       "Metz;25",
+       "Metz;35",
+       "Nancy;5",
+       "x"
+      ]
+     },
+     "attendus": {
+      "alerte": [
+       "Metz"
+      ],
+      "rejetees": 1
+     }
+    }
+   ],
+   "affiche": [
+    "alerte"
+   ],
+   "erreurs": [],
+   "bravo": "Bravo, l'étape « Écrire ses fonctions » est terminée. Ta boîte à outils est testée, et elle marche aussi sur un autre export : je l'ai essayée.",
+   "appels": [
+    {
+     "appel": "lire_ligne(\"Reims;12\")",
+     "attendu": [
+      "Reims",
+      12
+     ]
+    },
+    {
+     "appel": "lire_ligne(\"Reims 12\")",
+     "leve": "ValueError",
+     "neuf": true
+    },
+    {
+     "appel": "lire_ligne(\"Lyon;abc\")",
+     "leve": "ValueError",
+     "neuf": true
+    },
+    {
+     "appel": "charger([\"A;1\", \"x\", \"B;2\"])",
+     "attendu": [
+      [
+       [
+        "A",
+        1
+       ],
+       [
+        "B",
+        2
+       ]
+      ],
+      1
+     ]
+    },
+    {
+     "appel": "moyennes([(\"A\", 10), (\"A\", 21), (\"B\", 4)])",
+     "attendu": {
+      "A": 15.5,
+      "B": 4.0
+     }
+    },
+    {
+     "appel": "a_surveiller({\"A\": 30, \"B\": 5, \"C\": 45})",
+     "attendu": [
+      "C",
+      "A"
+     ]
+    },
+    {
+     "appel": "a_surveiller({\"A\": 30, \"B\": 5}, seuil=2)",
+     "attendu": [
+      "A",
+      "B"
+     ]
+    }
+   ],
+   "requis": [
+    [
+     "(assert[\\s\\S]*){3}",
+     "Écris au moins trois assert dans tester()."
+    ],
+    [
+     "if __name__ == .__main__.\\s*:",
+     "Lance le tout dans un bloc if __name__ == \"__main__\":"
+    ]
+   ]
+  }
+ }
+}

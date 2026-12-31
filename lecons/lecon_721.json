@@ -1,0 +1,257 @@
+{
+ "id": 721,
+ "module": "Ingénierie de données",
+ "etape": 4,
+ "etape_titre": "Formats et stockage",
+ "numero": 1,
+ "titre": "Que perd un fichier CSV en route ?",
+ "intro": "Un CSV n'est que du texte : il ne dit pas si 08300 est un nombre ou un code. pandas devine, et il devine mal. Le code postal de Tagnon devient 8300, le téléphone perd son 0, et la date reste un texte avec lequel on ne peut pas calculer. Chaque fois qu'on lit un CSV, on doit redire les types. C'est le premier piège des fichiers échangés entre logiciels.",
+ "deja": "pandas : read_csv et les types de colonnes (Fondements, étape « Les tableaux »).",
+ "nouveau": "dtype pour lire une colonne en texte, parse_dates pour les dates, et un calcul de durée entre deux dates.",
+ "code": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\nprint(codes.dtypes)\nprint(codes[\"code_postal\"].tolist())\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nanciennete = (pd.Timestamp(\"2026-12-31\") - bons[\"premiere_commande\"]).dt.days\nprint(bons[\"code_postal\"].tolist())\nprint(anciennete.tolist())",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "On lit le fichier sans rien préciser : pandas devine les types.",
+   "morceaux": [
+    [
+     "codes",
+     "regarde la colonne code_postal dans le dessin"
+    ]
+   ],
+   "sans": "il n'y a rien à lire."
+  },
+  "4": {
+   "fr": "Les types devinés.",
+   "morceaux": [
+    [
+     "int64",
+     "un nombre entier : le code postal et le téléphone"
+    ],
+    [
+     "premiere_commande",
+     "un simple texte, pas une date"
+    ]
+   ],
+   "sans": "tu ne vois pas le problème."
+  },
+  "5": {
+   "fr": "8300 au lieu de 08300 : le zéro de tête a disparu.",
+   "morceaux": [
+    [
+     "pourquoi",
+     "pour un nombre, 08300 et 8300 sont la même valeur"
+    ]
+   ],
+   "sans": "la jointure avec un fichier de codes postaux échouerait sans erreur."
+  },
+  "6": {
+   "fr": "On relit en disant les types.",
+   "morceaux": [
+    [
+     "dtype=",
+     "les colonnes à garder en texte, telles qu'elles sont écrites"
+    ],
+    [
+     "parse_dates=",
+     "les colonnes à transformer en vraies dates"
+    ]
+   ],
+   "sans": "les zéros restent perdus."
+  },
+  "7": {
+   "fr": "Avec de vraies dates, on peut calculer : l'ancienneté de chaque client, en jours.",
+   "morceaux": [
+    [
+     "Timestamp",
+     "une date précise"
+    ],
+    [
+     ".dt.days",
+     "la durée en jours"
+    ]
+   ],
+   "sans": "avec du texte, la soustraction plante."
+  },
+  "8": {
+   "fr": "Les codes postaux sont intacts.",
+   "morceaux": [
+    [
+     "08300",
+     "le zéro est revenu"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "9": {
+   "fr": "Les anciennetés, en jours.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Le fichier contient 08300.",
+   "ligne": "pd.read_csv(…)[\"code_postal\"][2]",
+   "question": "Que lit pandas ?",
+   "choix": [
+    [
+     "\"08300\"",
+     "Non : sans dtype, pandas voit des chiffres et fait un nombre."
+    ],
+    [
+     "8300",
+     "Oui : le zéro de tête n'a pas de sens pour un nombre, il disparaît."
+    ],
+    [
+     "Une erreur",
+     "Non : pandas ne dit rien, c'est bien le problème."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "premiere_commande est lue sans parse_dates.",
+   "ligne": "pd.Timestamp(\"2026-12-31\") - codes[\"premiere_commande\"]",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Une erreur : on ne soustrait pas un texte d'une date",
+     "Oui : il faut d'abord de vraies dates."
+    ],
+    [
+     "Le nombre de jours",
+     "Non : la colonne n'est qu'un texte."
+    ],
+    [
+     "NaN partout",
+     "Non : pandas refuse le calcul."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Un numéro de téléphone a 10 chiffres et commence par 0.",
+   "ligne": "Faut-il le lire comme un nombre ?",
+   "question": "Qu'en penses-tu ?",
+   "choix": [
+    [
+     "Oui, ce sont des chiffres",
+     "Non : on ne fait jamais de calcul avec un téléphone."
+    ],
+    [
+     "Non, c'est un identifiant : du texte",
+     "Oui : comme un code postal ou un numéro de colis."
+    ],
+    [
+     "Peu importe",
+     "Non : le zéro disparaîtrait."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la lecture qui garde les bons types.",
+  "code": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\nprint(codes.dtypes)\nprint(codes[\"code_postal\"].tolist())\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": ___, \"telephone\": str}, ___=[\"premiere_commande\"])\nanciennete = (pd.___(\"2026-12-31\") - bons[\"premiere_commande\"]).dt.___\nprint(bons[\"code_postal\"].tolist())\nprint(anciennete.tolist())",
+  "trous": [
+   {
+    "ok": [
+     "str"
+    ],
+    "indice": "Le code postal doit rester du… ?"
+   },
+   {
+    "ok": [
+     "parse_dates"
+    ],
+    "indice": "Quel réglage de read_csv transforme une colonne en dates ?"
+   },
+   {
+    "ok": [
+     "Timestamp"
+    ],
+    "indice": "Une date précise, dans pandas : pd.… ?"
+   },
+   {
+    "ok": [
+     "days"
+    ],
+    "indice": "La durée, comptée en… ?"
+   }
+  ],
+  "bravo": "C'est juste : à chaque lecture de CSV, on redit les types."
+ },
+ "reparer": [
+  {
+   "consigne": "Les téléphones ont perdu leur 0 de tête. Relis-les en texte.",
+   "code": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str}, parse_dates=[\"premiere_commande\"])\ntelephones = bons[\"telephone\"].tolist()\nprint(telephones)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "telephones": [
+      "0326001122",
+      "0326334455",
+      "0324667788"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : un identifiant se lit toujours en texte.",
+    "solution": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\ntelephones = bons[\"telephone\"].tolist()\nprint(telephones)"
+   }
+  },
+  {
+   "consigne": "Le calcul du mois plante : la date est restée un texte. Répare la lecture.",
+   "code": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str})\nmois = bons[\"premiere_commande\"].dt.month.tolist()\nprint(mois)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "mois": [
+      3,
+      11,
+      6
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : parse_dates transforme le texte en vraies dates, avec lesquelles .dt marche.",
+    "solution": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nmois = bons[\"premiere_commande\"].dt.month.tolist()\nprint(mois)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Avec bons, lu avec les bons types, calcule prefixes (les 2 premiers chiffres de chaque téléphone, en texte) et annees (l'année de la première commande de chaque client).",
+  "code": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\n",
+  "indices": [
+   "bons[\"telephone\"].str[:2].tolist()",
+   "bons[\"premiere_commande\"].dt.year.tolist()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "prefixes": [
+     "03",
+     "03",
+     "03"
+    ],
+    "annees": [
+     2024,
+     2023,
+     2025
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : avec les bons types, chaque colonne se manipule comme ce qu'elle est.",
+   "solution": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nprefixes = bons[\"telephone\"].str[:2].tolist()\nannees = bons[\"premiere_commande\"].dt.year.tolist()"
+  }
+ }
+}

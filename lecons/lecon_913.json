@@ -1,0 +1,202 @@
+{
+ "id": 913,
+ "module": "Outils",
+ "etape": 17,
+ "etape_titre": "pytest : bien tester",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 3,
+ "titre": "Comment vérifier qu'une erreur est bien levée ?",
+ "sujet": "pytest.raises, match",
+ "intro": "Une bonne fonction refuse les données impossibles : un poids négatif doit lever une erreur, pas passer en silence. Mais comment tester qu'une erreur arrive ? Avec with pytest.raises(ValueError): le test réussit si le code en dessous lève bien une ValueError, et échoue s'il n'en lève pas. match= vérifie en plus le message, pour être sûr que c'est la bonne erreur.",
+ "deja": "raise ValueError (étape « La qualité des données ») et les leçons précédentes.",
+ "nouveau": "with pytest.raises(…) pour tester une erreur, et match= pour vérifier son message.",
+ "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_normal():\n    assert verifier_poids(120) == 120\n\n\ndef test_poids_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n\n\ndef test_trop_lourd():\n    with pytest.raises(ValueError, match=\"trop lourd\"):\n        verifier_poids(5000)",
+ "explications": {
+  "12": {
+   "fr": "Un poids normal passe et revient tel quel.",
+   "morceaux": [],
+   "sans": "tu ne saurais pas si la fonction laisse passer les bons poids."
+  },
+  "16": {
+   "fr": "Un poids négatif doit lever une ValueError : c'est le cas, le test réussit.",
+   "morceaux": [
+    [
+     "with pytest.raises(ValueError):",
+     "réussit seulement si le bloc lève cette erreur"
+    ]
+   ],
+   "sans": "une fonction qui accepte -5 kg passerait."
+  },
+  "21": {
+   "fr": "Trop lourd : une ValueError, et son message contient bien « trop lourd ».",
+   "morceaux": [
+    [
+     "match=",
+     "un morceau du message attendu"
+    ]
+   ],
+   "sans": "une erreur avec un mauvais message passerait aussi."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "verifier_poids(-5) lève ValueError.",
+   "ligne": "with pytest.raises(ValueError): verifier_poids(-5)",
+   "question": "Le test réussit-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Oui : l'erreur attendue est arrivée."
+    ],
+    [
+     "Non, une erreur fait toujours échouer un test",
+     "Non : pytest.raises l'attend."
+    ],
+    [
+     "Ça dépend du message",
+     "Non : sans match, seul le type compte."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "La fonction est cassée : elle accepte -5 et renvoie -5.",
+   "ligne": "with pytest.raises(ValueError): verifier_poids(-5)",
+   "question": "Que dit pytest ?",
+   "choix": [
+    [
+     "Réussi",
+     "Non."
+    ],
+    [
+     "Échoué : DID NOT RAISE",
+     "Oui : l'erreur attendue n'est pas venue."
+    ],
+    [
+     "Une ValueError",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La fonction lève une TypeError au lieu d'une ValueError.",
+   "ligne": "pytest.raises(ValueError)",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Le test réussit",
+     "Non : ce n'est pas la bonne erreur."
+    ],
+    [
+     "Le test échoue, avec la TypeError",
+     "Oui : pytest.raises vérifie le type."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests d'erreurs.",
+  "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_normal():\n    assert verifier_poids(___) == 120\n\n\ndef test_poids_negatif():\n    with pytest.___(___):\n        verifier_poids(-5)\n\n\ndef test_trop_lourd():\n    with pytest.raises(ValueError, ___=\"trop lourd\"):\n        verifier_poids(5000)",
+  "trous": [
+   {
+    "ok": [
+     "120"
+    ],
+    "indice": "Un poids normal."
+   },
+   {
+    "ok": [
+     "raises"
+    ],
+    "indice": "La fonction de pytest qui attend une erreur."
+   },
+   {
+    "ok": [
+     "ValueError"
+    ],
+    "indice": "Le type d'erreur attendu."
+   },
+   {
+    "ok": [
+     "match"
+    ],
+    "indice": "Le paramètre qui vérifie le message."
+   }
+  ],
+  "bravo": "C'est juste : la fonction refuse bien les poids impossibles."
+ },
+ "reparer": [
+  {
+   "consigne": "Ce test plante au lieu de vérifier l'erreur : l'appel n'est pas dans un bloc pytest.raises.",
+   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_negatif():\n    verifier_poids(-5)\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n",
+    "bravo": "Réparé : l'erreur est attendue, donc le test réussit.",
+    "fonction": "verifier_poids",
+    "mutants": [
+     {
+      "nom": "accepte les poids négatifs",
+      "code": "def verifier_poids(poids):\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n"
+     }
+    ]
+   }
+  },
+  {
+   "consigne": "La fonction accepte les poids négatifs : répare-la (le test est juste).",
+   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n",
+    "bravo": "Réparé : un poids négatif lève maintenant une erreur.",
+    "caches": "def test_cache():\n    with pytest.raises(ValueError):\n        verifier_poids(-0.5)\n    assert verifier_poids(0) == 0\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris les tests de verifier_poids qui attrapent ses cinq versions cassées : elle accepte les poids négatifs, ou les colis trop lourds, ou donne le mauvais message, ou refuse 0 kg, ou refuse 2000 kg tout pile (les deux sont autorisés).",
+  "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "Un test avec pytest.raises pour -5.",
+   "Un test avec pytest.raises(ValueError, match=\"trop lourd\") pour 5000.",
+   "Et deux tests sans erreur : verifier_poids(0) == 0 et verifier_poids(2000) == 2000."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n\n\ndef test_trop_lourd():\n    with pytest.raises(ValueError, match=\"trop lourd\"):\n        verifier_poids(5000)\n\n\ndef test_zero():\n    assert verifier_poids(0) == 0\n\n\ndef test_pile_2000():\n    assert verifier_poids(2000) == 2000\n",
+   "bravo": "C'est juste : les erreurs, leurs messages, et les deux limites autorisées.",
+   "fonction": "verifier_poids",
+   "mutants": [
+    {
+     "nom": "accepte les poids négatifs",
+     "code": "def verifier_poids(poids):\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n"
+    },
+    {
+     "nom": "accepte les colis trop lourds",
+     "code": "def verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    return poids\n"
+    },
+    {
+     "nom": "mauvais message pour les trop lourds",
+     "code": "def verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    return poids\n"
+    },
+    {
+     "nom": "refuse 0 kg",
+     "code": "def verifier_poids(poids):\n    if poids <= 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n"
+    },
+    {
+     "nom": "refuse 2000 kg tout pile",
+     "code": "def verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids >= 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n"
+    }
+   ],
+   "min_tests": 4
+  }
+ }
+}

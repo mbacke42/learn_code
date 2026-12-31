@@ -12,6 +12,8 @@ import moteur_spark
 import moteur_sql
 import moteur_docker
 import moteur_git
+import moteur_terminal
+import moteur_pytest
 sys.path.remove(_ici)
 sys.path.insert(0, os.path.join(_ici, "bibliotheque"))     # la bibliothèque « ia » des leçons d'ingénierie d'IA
 
@@ -50,6 +52,11 @@ def photo(v):
         return moteur_spark.photo(v)
     if type(v).__name__ == "SparkSession":
         return {"t": "modèle", "v": "Spark", "etat": "démarré sur cet ordinateur, avec 3 ouvriers"}
+    if type(v).__name__ == "FastAPI":
+        n = sum(1 for r in getattr(v, "routes", []) if getattr(r, "path", "") not in ("/openapi.json", "/docs", "/docs/oauth2-redirect", "/redoc"))
+        return {"t": "application", "v": f"API FastAPI, {n} guichet{'s' if n > 1 else ''}"}
+    if type(v).__name__ == "TestClient":
+        return {"t": "client de test", "v": "TestClient(app)"}
     if type(v).__module__ == "numpy" and getattr(v, "ndim", 1) == 0:
         v = v.item()
     lib = type(v).__module__.split(".")[0]
@@ -647,6 +654,41 @@ def executer(code, arbre=None):
             fr, mo = decrire(n)
             r["lignes"][n.lineno] = {"fr": fr, "morceaux": mo}
     spark, plans = "pyspark" in code, {}
+    avec_pile = any(isinstance(n, ast.FunctionDef) for n in ast.walk(arbre)) and not spark
+    web_actif = bool(re.search(r"^\s*(from web import|import web\b)", code, re.M))   # les leçons d'API : le dessin de l'application
+    vu_web = [0]
+    if web_actif and "web" in sys.modules:
+        sys.modules["web"].JOURNAL.clear()
+        sys.modules["web"].CHARGEMENTS["n"] = 0
+
+    def api_en_cours(s, fr, d):
+        """Une question est en train d'être traitée : le dessin de l'API, avec la fonction qui répond et ses variables."""
+        try:
+            t = sys.modules["web"].dessin(fr.f_globals, vu_web[0])
+            if t:
+                t["requetes"] = []
+                t["en_cours"] = {"fonction": fr.f_code.co_name,
+                                 "vars": [[k, court(v, 40)] for k, v in d.items() if not k.startswith("__")][:6]}
+                s["tamis"] = t
+        except Exception:
+            pass
+
+    def pile(fr, ici):
+        """Les fonctions en cours, de la plus extérieure (le programme) à celle qui tourne : leurs variables et leurs arguments."""
+        cadres = []
+        while fr is not None:
+            if fr.f_code.co_filename == NOM and not (fr.f_code.co_name.startswith("<") and fr.f_code.co_name != "<module>"):
+                cadres.append(fr)
+            fr = fr.f_back
+        out = []
+        for f in reversed(cadres):
+            d = dict(f.f_locals)
+            mut = {k: id(v) % 1000003 for k, v in d.items() if not k.startswith("__")
+                   and (isinstance(v, (list, dict, set)) or est(v, "pandas", "DataFrame", "Series"))}
+            out.append({"fn": None if f.f_code.co_name == "<module>" else f.f_code.co_name,
+                        "vars": ici if f is cadres[0] else visibles(d), "ids": mut,
+                        "args": list(f.f_code.co_varnames[:f.f_code.co_argcount + f.f_code.co_kwonlyargcount])})
+        return out
     if spark:
         moteur_spark.preparer()
     j = None
@@ -720,6 +762,16 @@ def executer(code, arbre=None):
                     s["tamis"] = t
             except Exception:
                 pass
+        if web_actif and not et["m"] and "web" in sys.modules:
+            api_en_cours(s, fr, d)
+        if web_actif and et["m"] and "web" in sys.modules:
+            try:
+                t = sys.modules["web"].dessin(d, vu_web[0])
+                if t:
+                    s["tamis"] = t
+                    vu_web[0] = t["total"]
+            except Exception:
+                pass
         if j is None and "tamis" not in s and isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name):
             try:
                 x = d[n.targets[0].id]
@@ -747,6 +799,11 @@ def executer(code, arbre=None):
                 pass
         if j and et["m"]:
             s["scene"] = dessins.scene(j, d)
+        if avec_pile and len(r["steps"]) < LEGER:
+            try:
+                s["pile"] = pile(fr, s["vars"])
+            except Exception:
+                pass
         s["out"] = sortie.getvalue()[-2000:]
         r["steps"].append(s)
         if len(r["steps"]) >= MAX:
@@ -763,6 +820,14 @@ def executer(code, arbre=None):
         r["steps"].append({"l": debut.get(av.f_lineno, av.f_lineno), "vars": visibles(dict(av.f_locals)), "calc": None, "boucles": [],
                            "note": f"Python part dans la fonction {fr.f_code.co_name}" + (f", avec {recu}." if recu else "."),
                            "fn": None if av.f_code.co_name == "<module>" else av.f_code.co_name, "out": sortie.getvalue()[-2000:]})
+        if avec_pile and len(r["steps"]) < LEGER:
+            try:
+                r["steps"][-1]["pile"] = pile(fr, visibles(dict(fr.f_locals)))
+                r["steps"][-1]["entree"] = True
+            except Exception:
+                pass
+        if web_actif and "web" in sys.modules:
+            api_en_cours(r["steps"][-1], fr, dict(fr.f_locals))
 
     def suivre(fr, ev, arg):
         if fr.f_code.co_filename != NOM or (fr.f_code.co_name.startswith("<") and fr.f_code.co_name != "<module>"):
@@ -785,7 +850,10 @@ def executer(code, arbre=None):
             et["err"] = True
         elif ev == "return":
             if not et["err"]:
+                n0 = len(r["steps"])
                 finir(fr, None)
+                if avec_pile and fr.f_code.co_name != "<module>" and len(r["steps"]) > n0:
+                    r["steps"][-1]["retour"] = court(arg, 60)
             etats.pop(id(fr), None)
         return suivre
 
@@ -968,7 +1036,10 @@ def affectation(arbre, nom):
 def essayer(esp, appel, attendu):
     """Appelle une fonction de l'élève et vérifie ce qu'elle renvoie."""
     nom = appel.split("(")[0]
-    if not callable(esp.get(nom)):
+    if "." in nom:                         # client.get(...) : il suffit que client existe
+        if nom.split(".")[0] not in esp:
+            return False, None, f"Il manque {nom.split('.')[0]}. Relis la consigne : il doit être créé dans ton programme."
+    elif not callable(esp.get(nom)):
         return False, None, f"Il manque une fonction appelée {nom}. Commence par : def {nom}(...):"
     vieux, sys.stdout = sys.stdout, io.StringIO()
     try:
@@ -982,9 +1053,116 @@ def essayer(esp, appel, attendu):
         sys.stdout = vieux
     if pareil(donne, attendu):
         return True, donne, ""
+    api = nom in ("demander",) or nom.startswith("client.")
     if donne is None:
+        if api:
+            return False, None, f"J'ai essayé {appel} : ton guichet renvoie null. Sa fonction affiche au lieu de renvoyer, ou il lui manque return."
         return False, None, f"{nom} ne renvoie rien. Elle doit se terminer par return, avec le résultat. print affiche, mais ne renvoie pas."
-    return False, donne, f"J'ai essayé {appel} : on attend {attendu!r}, mais ta fonction renvoie {court(donne, 90)}."
+    return False, donne, f"J'ai essayé {appel} : on attend {attendu!r}, mais {'ton API répond' if api else 'ta fonction renvoie'} {court(donne, 90)}."
+
+
+def neuf(code):
+    """Un espace tout neuf : le programme de l'élève relancé, sans trace (pour des appels qui ne doivent pas se gêner)."""
+    import builtins
+    b = dict(vars(builtins)); b["input"] = pas_de_saisie
+    esp = {"__name__": "__main__", "__builtins__": b}
+    vieux, sys.stdout = sys.stdout, io.StringIO()
+    try:
+        exec(compile(code, NOM, "exec"), esp)
+    finally:
+        sys.stdout = vieux
+    return esp
+
+
+def essayer_plus(code, esp, c):
+    """Un appel avec des conditions : du code avant, une erreur attendue, ou une variable à regarder après."""
+    if not any(k in c for k in ("avant", "puis", "leve", "neuf")):
+        ok, donne, pb = essayer(esp, c["appel"], c["attendu"])
+        return ok, (pb + (" " + c["aide"] if c.get("aide") and donne is not None else "")) if not ok else ""
+    try:
+        e2 = neuf(code)
+    except Exception as e:
+        return False, f"Ton programme plante : {type(e).__name__}."
+    nom = c["appel"].split("(")[0]
+    if "." in nom:
+        if nom.split(".")[0] not in e2:
+            return False, f"Il manque {nom.split('.')[0]}. Relis la consigne : il doit être créé dans ton programme."
+    elif not callable(e2.get(nom)):
+        return False, f"Il manque une fonction appelée {nom}. Commence par : def {nom}(...):"
+    vieux, sys.stdout = sys.stdout, io.StringIO()
+    try:
+        if c.get("avant"):
+            try:
+                exec(c["avant"], e2)
+            except Exception as e:
+                return False, f"J'ai préparé l'essai ({court_texte(c['avant'].splitlines()[-1])[:80]}), et ton programme plante : {type(e).__name__} ({court_texte(str(e))[:80]})."
+        try:
+            donne = eval(c["appel"], e2)
+        except Exception as e:
+            if c.get("leve") and type(e).__name__ == c["leve"]:
+                return True, ""
+            if c.get("leve"):
+                return False, f"J'ai essayé {c['appel']} : on attend une erreur {c['leve']}, mais ta fonction lève {type(e).__name__}." + (" " + c["aide"] if c.get("aide") else "")
+            return False, f"J'ai essayé {c['appel']}, et ta fonction plante : {type(e).__name__} ({court_texte(str(e))[:80]})."
+        if c.get("leve"):
+            return False, f"J'ai essayé {c['appel']} : on attend que ta fonction refuse avec raise {c['leve']}(...), mais elle renvoie {court(donne, 60)}." + (" " + c["aide"] if c.get("aide") else "")
+        if "attendu" in c and not pareil(donne, c["attendu"]):
+            if donne is None:
+                return False, f"{nom} ne renvoie rien. Elle doit se terminer par return, avec le résultat."
+            qui = "ton API répond" if nom == "demander" or nom.startswith("client.") else "ta fonction renvoie"
+            return False, f"J'ai essayé {(c['avant'] + ' puis ') if c.get('avant') else ''}{c['appel']} : on attend {c['attendu']!r}, mais {qui} {court(donne, 90)}." + (" " + c["aide"] if c.get("aide") else "")
+        if "puis" in c:
+            try:
+                v = eval(c["puis"], e2)
+            except Exception as e:
+                return False, f"Après {c['appel']}, je n'arrive pas à lire {c['puis']} : {type(e).__name__} ({court_texte(str(e))[:80]})." + (" " + c["aide"] if c.get("aide") else "")
+            if not pareil(v, c["puis_attendu"]):
+                return False, f"Après {c['appel']}, {c['puis']} vaut {court(v, 60)}, mais on attend {c['puis_attendu']!r}." + (" " + c["aide"] if c.get("aide") else "")
+    finally:
+        sys.stdout = vieux
+    return True, ""
+
+
+EXEMPLE = re.compile(r"^\s*#\s*(?:-\s*)?([A-Za-z_]\w*\(.*\))\s*==\s*(.+?)\s*$")
+
+
+def exemples_eleve(code, esp, ex):
+    """La méthode en 4 étapes : les exemples que l'élève a écrits (# f(...) == résultat) deviennent des tests."""
+    regle = ex.get("exemples_eleve")
+    if not regle:
+        return None
+    nom, mini = regle["fonction"], regle.get("mini", 2)
+    vus = [(m.group(1), m.group(2)) for m in map(EXEMPLE.match, code.split("\n")) if m and m.group(1).startswith(nom + "(")]
+    if len(vus) < mini:
+        return (f"À l'étape 3, écris au moins {mini} exemples, chacun sur une ligne de commentaire : # {nom}(...) == résultat. "
+                "Ils te servent à réfléchir avant de coder, et l'appli les utilise pour tester ta fonction.")
+    vieux, sys.stdout = sys.stdout, io.StringIO()
+    try:
+        for i, (appel, res) in enumerate(vus, 1):
+            try:
+                attendu = eval(res, dict(esp))
+            except Exception:
+                return f"Ton exemple n°{i} n'est pas lisible : après ==, écris une valeur Python, par exemple 2, 9.5 ou [12, 25]."
+            try:
+                donne = eval(appel, esp)
+            except Exception as e:
+                return f"Ton exemple n°{i} : {appel} fait planter ta fonction ({type(e).__name__}). Le dessin rejoue cet appel.", appel
+            if not pareil(donne, attendu):
+                return (f"Ton exemple n°{i} dit {appel} == {res}, mais ta fonction renvoie {court(donne, 60)}. "
+                        "Soit ton exemple est faux (refais le calcul à la main), soit ta fonction se trompe : le dessin rejoue cet appel, avance ligne par ligne pour voir où."), appel
+    finally:
+        sys.stdout = vieux
+    return None
+
+
+def rejouer(r, code, appel, avant=""):
+    """Rejoue l'appel qui a échoué, pour que le dessin montre ce qui se passe dans la fonction."""
+    try:
+        r2 = executer(code + "\n" + (avant + "\n" if avant else "") + "resultat_de_l_appel = " + appel)
+        if r2["steps"]:
+            r["steps"], r["lignes"], r["rejoue"] = r2["steps"], r2["lignes"], appel
+    except Exception:
+        pass
 
 
 def corriger_valeurs(code, ex):
@@ -999,7 +1177,8 @@ def corriger_valeurs(code, ex):
     r["objectifs"].update({n: n in esp and dans_bornes(esp[n], b) for n, b in bornes.items()})
     for c in ex.get("appels", []):
         f = c["appel"].split("(")[0]
-        r["objectifs"][f] = r["objectifs"].get(f, True) and essayer(esp, c["appel"], c["attendu"])[0]
+        if not any(k in c for k in ("avant", "puis", "leve", "neuf")):
+            r["objectifs"][f] = r["objectifs"].get(f, True) and essayer(esp, c["appel"], c["attendu"])[0]
 
     conseil = juger_graphique(fig, ex["graphique"]) if ex.get("graphique") else None
     if ex.get("graphique"):
@@ -1039,9 +1218,20 @@ def corriger_valeurs(code, ex):
             if isinstance(donne, str) and isinstance(v, (int, float)):
                 return rep(False, f"{nom} contient le texte {donne!r}, pas un nombre. Enlève les guillemets.")
             return rep(False, f"Au départ, {nom} doit valoir {v!r}. Chez toi, il vaut {court(donne)}.")
+    pb = exemples_eleve(code, esp, ex)       # tes exemples d'abord : ce sont tes propres tests
+    if pb:
+        if isinstance(pb, tuple):
+            rejouer(r, code, pb[1])
+            pb = pb[0]
+        return rep(False, pb)
     for c in ex.get("appels", []):           # les fonctions d'abord : les variables en dépendent
-        ok, donne, pb = essayer(esp, c["appel"], c["attendu"])
+        ok, pb = essayer_plus(code, esp, c)
         if not ok:
+            f = c["appel"].split("(")[0]
+            r["objectifs"][f] = False
+            if callable(esp.get(f.split(".")[0])) and "\n" not in c.get("avant", ""):
+                rejouer(r, code, c["appel"], c.get("avant", ""))
+                pb += " Le dessin rejoue cet appel."
             return rep(False, pb)
     for nom, v in att.items():
         if nom not in esp:
@@ -1336,7 +1526,15 @@ if __name__ == "__main__":
     demande = json.load(sys.stdin)
     if demande.get("etapes_max"):
         MAX = min(int(demande["etapes_max"]), 6000)
-    if (demande.get("exercice") or {}).get("git"):
+    if (demande.get("exercice") or {}).get("tests_py"):
+        resultat = moteur_pytest.corriger(demande["code"], demande["exercice"], demande.get("pytest"))
+    elif not demande.get("exercice") and "pytest" in demande:
+        resultat = moteur_pytest.executer(demande["code"], demande.get("pytest"))
+    elif (demande.get("exercice") or {}).get("terminal"):
+        resultat = moteur_terminal.corriger(demande["code"], demande["exercice"], demande.get("terminal"))
+    elif not demande.get("exercice") and "terminal" in demande:
+        resultat = moteur_terminal.executer(demande["code"], demande.get("terminal"))[0]
+    elif (demande.get("exercice") or {}).get("git"):
         resultat = moteur_git.corriger(demande["code"], demande["exercice"], demande.get("git"))
     elif not demande.get("exercice") and ("git" in demande or moteur_git.est_git(demande["code"])):
         resultat = moteur_git.executer(demande["code"], demande.get("git"))[0]

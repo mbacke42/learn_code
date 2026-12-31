@@ -1,0 +1,184 @@
+{
+ "id": 902,
+ "module": "Outils",
+ "etape": 16,
+ "etape_titre": "pytest : premiers tests",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 2,
+ "titre": "Comment lire un test qui échoue ?",
+ "sujet": "obtenu et attendu, chercher le bug",
+ "intro": "Le tarif d'une livraison : 5 € de base, plus 10 centimes par kilo. Les tests sont justes, mais la fonction a un bug. Quand un test échoue, pytest montre deux valeurs : ce que la fonction a renvoyé (obtenu) et ce que le test attendait. L'écart dit presque toujours où est le bug : ici, il manque 5 à chaque fois. Le bon réflexe : ne jamais changer le test pour qu'il passe, sauf si c'est le test qui se trompe.",
+ "deja": "La leçon précédente.",
+ "nouveau": "Lire « obtenu » et « attendu » dans un échec, et en déduire le bug.",
+ "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n\n\ndef test_colis_de_50_kg():\n    assert prix_livraison(50) == 10",
+ "explications": {
+  "5": {
+   "fr": "Échec : obtenu 1.0, attendu 6. Il manque 5.",
+   "morceaux": [
+    [
+     "obtenu",
+     "ce que la fonction a vraiment renvoyé"
+    ],
+    [
+     "attendu",
+     "ce que le test affirme"
+    ]
+   ],
+   "sans": "le bug ne serait vu qu'en facturant un client."
+  },
+  "9": {
+   "fr": "Échec encore : 0 au lieu de 5. Pour 0 kilo, il ne reste que la base : c'est elle qui manque.",
+   "morceaux": [
+    [
+     "cas vide",
+     "le cas le plus simple montre souvent le bug le plus clairement"
+    ]
+   ],
+   "sans": "tu hésiterais entre plusieurs bugs possibles."
+  },
+  "13": {
+   "fr": "Troisième échec : 5 au lieu de 10. Toujours 5 de moins : il faut ajouter 5 dans la fonction.",
+   "morceaux": [],
+   "sans": "tu n'aurais pas la confirmation."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "pytest dit : assert 1.0 == 6.",
+   "ligne": "Que vaut prix_livraison(10) ?",
+   "question": "Laquelle des deux valeurs ?",
+   "choix": [
+    [
+     "1.0",
+     "Oui : à gauche, ce que la fonction a renvoyé."
+    ],
+    [
+     "6",
+     "Non : c'est ce que le test attendait."
+    ],
+    [
+     "5",
+     "Non."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Les trois tests échouent avec toujours 5 de moins.",
+   "ligne": "Que corriger ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Les tests : mettre 1, 0 et 5",
+     "Non : les tests décrivent le bon tarif. Changer le test cacherait le bug."
+    ],
+    [
+     "La fonction : ajouter 5",
+     "Oui."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On corrige la fonction en return 5 + 0.1 * poids.",
+   "ligne": "Les tests sont relancés",
+   "question": "Combien réussissent ?",
+   "choix": [
+    [
+     "0",
+     "Non."
+    ],
+    [
+     "3",
+     "Oui : le même bug faisait échouer les trois."
+    ],
+    [
+     "1",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les tests du tarif.",
+  "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\n___ test_colis_de_10_kg():\n    ___ prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == ___\n\n\ndef test_colis_de_50_kg():\n    assert prix_livraison(50) == ___",
+  "trous": [
+   {
+    "ok": [
+     "def"
+    ],
+    "indice": "Une fonction de test commence comme une fonction."
+   },
+   {
+    "ok": [
+     "assert"
+    ],
+    "indice": "Le mot qui vérifie."
+   },
+   {
+    "ok": [
+     "5"
+    ],
+    "indice": "Le prix d'un colis vide : la base."
+   },
+   {
+    "ok": [
+     "10"
+    ],
+    "indice": "5 + 0,1 × 50."
+   }
+  ],
+  "bravo": "C'est juste : les tests décrivent le tarif ; c'est la fonction qu'il faut réparer."
+ },
+ "reparer": [
+  {
+   "consigne": "Les tests sont justes : répare la fonction.",
+   "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+    "bravo": "Réparé : 5 € de base, plus 10 centimes par kilo.",
+    "caches": "def test_cache_100():\n    assert prix_livraison(100) == 15\n"
+   }
+  },
+  {
+   "consigne": "Quelqu'un a « réparé » en changeant le test. Remets le vrai tarif dans le test, puis répare la fonction.",
+   "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 0\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
+    "bravo": "Réparé : un test qu'on modifie pour qu'il passe ne protège plus rien.",
+    "caches": "def test_cache_vide():\n    assert prix_livraison(0) == 5\n",
+    "requis": [
+     [
+      "prix_livraison\\(0\\) == 5",
+      "Le test doit affirmer le vrai tarif : 5 € pour un colis vide."
+     ]
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Le tarif change : 8 € de base et 20 centimes par kilo. Écris d'abord deux tests (0 kg donne 8, 10 kg donne 10), puis change la fonction pour qu'ils passent.",
+  "code": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "def test_vide(): assert prix_livraison(0) == 8",
+   "def test_10_kg(): assert prix_livraison(10) == 10",
+   "return 8 + 0.2 * poids"
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "def prix_livraison(poids):\n    return 8 + 0.2 * poids\n\n\ndef test_vide():\n    assert prix_livraison(0) == 8\n\n\ndef test_10_kg():\n    assert prix_livraison(10) == 10\n",
+   "bravo": "C'est juste : écrire le test d'abord, puis le code, c'est ce qu'on appelle le développement piloté par les tests.",
+   "min_tests": 2,
+   "caches": "def test_cache_50():\n    assert prix_livraison(50) == 18\n"
+  }
+ }
+}

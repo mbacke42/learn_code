@@ -1,11 +1,11 @@
 {
   "id": 311,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 5,
   "titre": "Comment classer dans chaque groupe ?",
   "intro": "Avec groupBy, les quatre livraisons d'un chauffeur deviennent une seule ligne. Une fenêtre les garde toutes, et ajoute à chacune un calcul fait sur son groupe : son rang, le maximum du groupe, sa part du total.",
-  "deja": "groupBy en Spark, et les fenêtres en SQL (leçon 5 du module Ingénierie de données).",
+  "deja": "groupBy en Spark, et les fenêtres en SQL (étape « SQL », leçon « Comment comparer une ligne à ses voisines ? »).",
   "nouveau": "Définir une fenêtre avec Window, classer avec row_number, rank et dense_rank, et garder les N premiers de chaque groupe.",
   "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nfenetre = Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"prix\").desc())\nclassees = connues.withColumn(\"rang\", F.row_number().over(fenetre))\nmeilleures = classees.filter(F.col(\"rang\") == 1)\nmeilleures.select(\"chauffeur_id\", \"id\", \"prix\").show()",
   "explications": {

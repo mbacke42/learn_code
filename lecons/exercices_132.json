@@ -1,0 +1,208 @@
+[
+ {
+  "titre": "Rendre au lieu de montrer",
+  "consigne": "en_km affiche son résultat au lieu de le renvoyer. Change-la pour qu'elle le renvoie.",
+  "indice": "Remplace print(...) par return ...",
+  "code": "def en_km(metres):\n    print(metres / 1000)\n",
+  "solution": "def en_km(metres):\n    return metres / 1000\n",
+  "pourquoi": "Une fonction qui affiche ne peut pas servir dans un calcul. Une fonction qui renvoie, si.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "en_km(2500)",
+     "attendu": 2.5
+    },
+    {
+     "appel": "en_km(0)",
+     "attendu": 0.0
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Deux valeurs d'un coup",
+  "consigne": "Écris min_max(retards), qui renvoie le plus petit puis le plus grand retard.",
+  "indice": "return min(retards), max(retards)",
+  "code": "def min_max(retards):\n    pass\n",
+  "solution": "def min_max(retards):\n    return min(retards), max(retards)\n",
+  "pourquoi": "Les deux valeurs sortent dans un tuple : on les déballe avec mini, maxi = min_max(...).",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "min_max([12, 0, 25])",
+     "attendu": [
+      0,
+      25
+     ]
+    },
+    {
+     "appel": "min_max([5])",
+     "attendu": [
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Renvoyer tôt",
+  "consigne": "Écris statut(retard) : « a l'heure » si le retard vaut 0, « leger » jusqu'à 15 minutes, « grave » au-delà (sans accents). Utilise un return dans chaque cas.",
+  "indice": "if retard == 0: return \"a l'heure\". Puis if retard <= 15: return \"leger\". Et en dernier : return \"grave\". Pas besoin de else : return a déjà arrêté la fonction.",
+  "code": "def statut(retard):\n    pass\n",
+  "solution": "def statut(retard):\n    if retard == 0:\n        return \"a l'heure\"\n    if retard <= 15:\n        return \"leger\"\n    return \"grave\"\n",
+  "pourquoi": "Chaque return quitte la fonction : la suite n'est lue que si les cas précédents n'ont pas répondu.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "statut(0)",
+     "attendu": "a l'heure"
+    },
+    {
+     "appel": "statut(15)",
+     "attendu": "leger"
+    },
+    {
+     "appel": "statut(16)",
+     "attendu": "grave"
+    },
+    {
+     "appel": "statut(7)",
+     "attendu": "leger"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Une fonction qui en utilise une autre",
+  "consigne": "en_heures est déjà écrite. Écris vitesse(km, minutes), qui renvoie la vitesse en km/h en se servant de en_heures.",
+  "indice": "La vitesse, c'est km / en_heures(minutes).",
+  "code": "def en_heures(minutes):\n    return minutes / 60\n\n",
+  "solution": "def en_heures(minutes):\n    return minutes / 60\n\ndef vitesse(km, minutes):\n    return km / en_heures(minutes)\n",
+  "pourquoi": "C'est parce que en_heures renvoie (et n'affiche pas) qu'on peut s'en servir dans une autre fonction.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "vitesse(120, 90)",
+     "attendu": 80.0
+    },
+    {
+     "appel": "vitesse(60, 30)",
+     "attendu": 120.0
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le bilan d'une ville",
+  "consigne": "Écris bilan(retards), qui renvoie trois valeurs : le nombre de livraisons, le nombre de livraisons en retard (retard > 0) et le pire retard. Pour une liste vide, elle renvoie 0, 0, 0.",
+  "indice": "Commence par le cas vide : if not retards: return 0, 0, 0. Puis compte les retards > 0.",
+  "code": "def bilan(retards):\n    pass\n",
+  "solution": "def bilan(retards):\n    if not retards:\n        return 0, 0, 0\n    en_retard = 0\n    for r in retards:\n        if r > 0:\n            en_retard = en_retard + 1\n    return len(retards), en_retard, max(retards)\n",
+  "pourquoi": "Le cas vide se traite en premier, avec un return : le reste de la fonction n'a plus à s'en soucier.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "bilan([12, 0, 25, 7])",
+     "attendu": [
+      4,
+      3,
+      25
+     ]
+    },
+    {
+     "appel": "bilan([])",
+     "attendu": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "appel": "bilan([0, 0])",
+     "attendu": [
+      2,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Le premier gros retard",
+  "consigne": "Écris premier_gros(retards, seuil), qui renvoie la position (0, 1, 2…) du premier retard qui dépasse le seuil, ou -1 s'il n'y en a aucun.",
+  "indice": "Parcours les positions avec for i in range(len(retards)). Dès que retards[i] > seuil : return i. Après la boucle : return -1.",
+  "code": "def premier_gros(retards, seuil):\n    pass\n",
+  "solution": "def premier_gros(retards, seuil):\n    for i in range(len(retards)):\n        if retards[i] > seuil:\n            return i\n    return -1\n",
+  "pourquoi": "Ici, le return dans la boucle est voulu : on arrête de chercher dès qu'on a trouvé.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "premier_gros([3, 12, 40], 10)",
+     "attendu": 1
+    },
+    {
+     "appel": "premier_gros([1, 2], 10)",
+     "attendu": -1
+    },
+    {
+     "appel": "premier_gros([], 5)",
+     "attendu": -1
+    },
+    {
+     "appel": "premier_gros([30, 2], 10)",
+     "attendu": 0
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

@@ -1,0 +1,309 @@
+{
+ "id": 742,
+ "module": "Ingénierie de données",
+ "etape": 6,
+ "etape_titre": "Orchestrer un pipeline",
+ "numero": 2,
+ "titre": "Que faire quand une tâche échoue ?",
+ "intro": "Le serveur du fournisseur ne répond pas à 6 h, mais répond à 6 h 01. La plupart des pannes sont passagères : on relance la tâche, quelques fois, avant de déclarer l'échec. On garde la trace de chaque essai raté dans un journal, pour comprendre le lendemain. Et si tous les essais échouent, la tâche lève une erreur : l'orchestrateur ne lance pas les tâches qui en dépendent, et prévient quelqu'un.",
+ "deja": "try et except (Fondements), et la leçon précédente.",
+ "nouveau": "Relancer une tâche avec un nombre de tentatives, attraper une erreur précise, tenir un journal, et lever une erreur après le dernier essai.",
+ "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nprint(resultat)\nprint(journal)",
+ "explications": {
+  "1": {
+   "fr": "Le compteur d'appels du faux serveur.",
+   "morceaux": [],
+   "sans": "on ne peut pas simuler la panne."
+  },
+  "3": {
+   "fr": "La tâche : appeler l'API du fournisseur. Ici, elle échoue les deux premières fois.",
+   "morceaux": [],
+   "sans": "pas de tâche à relancer."
+  },
+  "4": {
+   "fr": "Un appel de plus.",
+   "morceaux": [],
+   "sans": "le serveur échouerait pour toujours."
+  },
+  "5": {
+   "fr": "Les deux premières fois, le serveur ne répond pas : la ligne suivante lève une erreur.",
+   "morceaux": [
+    [
+     "raise ConnectionError",
+     "l'erreur de Python pour un problème de réseau"
+    ]
+   ],
+   "sans": "le serveur répondrait du premier coup."
+  },
+  "7": {
+   "fr": "La troisième fois, c'est bon.",
+   "morceaux": [],
+   "sans": "la tâche ne renverrait rien."
+  },
+  "9": {
+   "fr": "La fonction qui relance n'importe quelle tâche.",
+   "morceaux": [
+    [
+     "tache",
+     "une fonction, passée sans parenthèses"
+    ],
+    [
+     "tentatives",
+     "combien d'essais au plus"
+    ]
+   ],
+   "sans": "il faudrait écrire les relances dans chaque tâche."
+  },
+  "10": {
+   "fr": "Essai numéro 1, 2, 3… jusqu'à tentatives.",
+   "morceaux": [
+    [
+     "range(1, tentatives + 1)",
+     "de 1 à tentatives compris"
+    ]
+   ],
+   "sans": "aucun essai."
+  },
+  "11": {
+   "fr": "On essaie.",
+   "morceaux": [
+    [
+     "try",
+     "si une erreur arrive dans ce bloc, on passe à except au lieu de planter"
+    ]
+   ],
+   "sans": "la première panne arrêterait tout."
+  },
+  "12": {
+   "fr": "Si la tâche marche, on renvoie son résultat tout de suite : plus besoin d'essayer.",
+   "morceaux": [
+    [
+     "return",
+     "sort de la fonction, et donc de la boucle"
+    ]
+   ],
+   "sans": "on continuerait à essayer."
+  },
+  "13": {
+   "fr": "Si elle lève une ConnectionError, on l'attrape.",
+   "morceaux": [
+    [
+     "seulement ConnectionError",
+     "une autre erreur, comme une faute de code, ne sera pas relancée : la relancer ne servirait à rien"
+    ]
+   ],
+   "sans": "le programme planterait au premier essai."
+  },
+  "14": {
+   "fr": "On note l'essai raté, et la boucle passe à l'essai suivant.",
+   "morceaux": [],
+   "sans": "personne ne saurait que le serveur a eu des ratés."
+  },
+  "17": {
+   "fr": "Le journal, vide au départ.",
+   "morceaux": [],
+   "sans": "journal n'existe pas."
+  },
+  "18": {
+   "fr": "On lance l'extraction avec 5 essais au plus.",
+   "morceaux": [
+    [
+     "extraire_api",
+     "la fonction elle-même, sans () : c'est avec_relances qui l'appelle"
+    ]
+   ],
+   "sans": "rien n'est lancé."
+  },
+  "19": {
+   "fr": "Au troisième essai, le fichier arrive.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "20": {
+   "fr": "Le journal : deux essais ratés.",
+   "morceaux": [],
+   "sans": "tu ne vois pas les ratés."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "extraire_api échoue les deux premières fois.",
+   "ligne": "avec_relances(extraire_api, 2)",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "\"fichier reçu\"",
+     "Non : il faudrait un troisième essai."
+    ],
+    [
+     "RuntimeError : extraire_api a échoué 2 fois",
+     "Oui : après le dernier essai, la boucle finit et on arrive au raise."
+    ],
+    [
+     "ConnectionError",
+     "Non : elle est attrapée à chaque fois."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La tâche contient une faute de frappe : elle lève NameError.",
+   "ligne": "avec_relances(tache, 5)",
+   "question": "Combien d'essais ?",
+   "choix": [
+    [
+     "5",
+     "Non : except n'attrape que ConnectionError."
+    ],
+    [
+     "1, puis le programme s'arrête avec NameError",
+     "Oui : relancer une faute de code ne sert à rien, il vaut mieux la voir tout de suite."
+    ],
+    [
+     "0",
+     "Non : le premier essai a lieu."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On appelle avec_relances(extraire_api(), 5), avec des parenthèses.",
+   "ligne": "Que reçoit avec_relances ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "La fonction",
+     "Non : les parenthèses l'appellent tout de suite."
+    ],
+    [
+     "Le résultat du premier appel, ou une erreur avant même d'entrer",
+     "Oui : la première panne n'est pas attrapée, car elle arrive avant le try."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la fonction de relance.",
+  "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        ___:\n            ___ tache()\n        ___ ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    ___ RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nprint(resultat)\nprint(journal)",
+  "trous": [
+   {
+    "ok": [
+     "try"
+    ],
+    "indice": "Le bloc qui essaie, sans planter : quel mot ?"
+   },
+   {
+    "ok": [
+     "return"
+    ],
+    "indice": "Si ça marche, on sort avec le résultat : quel mot ?"
+   },
+   {
+    "ok": [
+     "except"
+    ],
+    "indice": "Le bloc qui attrape l'erreur : quel mot ?"
+   },
+   {
+    "ok": [
+     "raise"
+    ],
+    "indice": "Après le dernier essai raté : quel mot lève une erreur ?"
+   }
+  ],
+  "bravo": "C'est juste : la tâche est relancée, le journal se remplit, et l'échec final est signalé."
+ },
+ "reparer": [
+  {
+   "consigne": "Quand tous les essais échouent, la fonction renvoie None sans rien dire. Fais-la lever une RuntimeError après la boucle.",
+   "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nprint(resultat)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : un échec silencieux est le pire des échecs, les tâches suivantes tourneraient sur du vide.",
+    "appels": [
+     {
+      "avant": "essais['n'] = 0",
+      "appel": "avec_relances(extraire_api, 2)",
+      "leve": "RuntimeError",
+      "neuf": true
+     },
+     {
+      "avant": "essais['n'] = 0",
+      "appel": "avec_relances(extraire_api, 3)",
+      "attendu": "fichier reçu",
+      "neuf": true
+     }
+    ],
+    "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nprint(resultat)"
+   }
+  },
+  {
+   "consigne": "La relance s'arrête au premier essai raté. Le return est mal placé : il renvoie None dans except. Répare.",
+   "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n            return None\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nprint(resultat)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "resultat": "fichier reçu"
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : dans except, on note et on laisse la boucle continuer.",
+    "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nprint(resultat)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris relancer(tache, tentatives) : elle essaie la tâche jusqu'à tentatives fois, en ignorant les ConnectionError, et renvoie un couple (résultat, numéro de l'essai qui a marché). Si tout échoue, elle lève une RuntimeError.",
+  "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef relancer(tache, tentatives):\n    pass\n",
+  "indices": [
+   "for i in range(1, tentatives + 1): try: return tache(), i",
+   "except ConnectionError: pass",
+   "Après la boucle : raise RuntimeError(\"échec\")"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : tu sais aussi au bout de combien d'essais la tâche a marché.",
+   "appels": [
+    {
+     "avant": "essais['n'] = 0",
+     "appel": "relancer(extraire_api, 5)",
+     "attendu": [
+      "fichier reçu",
+      3
+     ],
+     "neuf": true
+    },
+    {
+     "avant": "essais['n'] = 0",
+     "appel": "relancer(extraire_api, 2)",
+     "leve": "RuntimeError",
+     "neuf": true
+    },
+    {
+     "avant": "essais['n'] = 5",
+     "appel": "relancer(extraire_api, 1)",
+     "attendu": [
+      "fichier reçu",
+      1
+     ],
+     "neuf": true
+    }
+   ],
+   "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef relancer(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache(), i\n        except ConnectionError:\n            pass\n    raise RuntimeError(\"échec\")\n"
+  }
+ }
+}

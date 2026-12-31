@@ -1,0 +1,218 @@
+[
+ {
+  "titre": "La dimension des villes",
+  "consigne": "Fais une dimension villes avec la seule colonne ville_client, sans répétition. Mets son nombre de lignes dans nb_villes.",
+  "indice": "villes = export[[\"ville_client\"]].drop_duplicates(), puis nb_villes = len(villes)",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
+  "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nvilles = export[[\"ville_client\"]].drop_duplicates()\nnb_villes = len(villes)\n",
+  "pourquoi": "Une dimension n'a qu'une ligne par chose décrite : ici, par ville.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_villes": 3
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/export_tms.csv": "donnees/entrepot/export_tms_b.csv"
+     },
+     "attendus": {
+      "nb_villes": 3
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : 3 villes.",
+   "requis": [
+    [
+     "drop_duplicates|nunique|unique",
+     "Retire les répétitions : drop_duplicates."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Les mesures d'une table de faits",
+  "consigne": "livraisons est déjà une table de faits. Calcule le poids total de chaque client_id, en liste dans l'ordre des clés : poids_par_client.",
+  "indice": "livraisons.groupby(\"client_id\")[\"poids\"].sum().tolist()",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npoids_par_client = livraisons.groupby(\"client_id\")[\"poids\"].sum().tolist()\n",
+  "pourquoi": "Les mesures d'un fait s'additionnent par clé : c'est le premier calcul de tout tableau de bord.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "poids_par_client": [
+     290,
+     860,
+     350
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "groupby",
+     "Regroupe par client_id avec groupby."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Donner une clé à chaque client",
+  "consigne": "Fais la dimension clients (client et ville_client, sans répétition), puis ajoute client_id qui commence à 1. Termine par ids = clients[\"client_id\"].tolist() et noms = clients[\"client\"].tolist().",
+  "indice": "N'oublie pas reset_index(drop=True) : sinon l'index garde les numéros de l'export (0, 1, 3…).",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
+  "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nids = clients[\"client_id\"].tolist()\nnoms = clients[\"client\"].tolist()\n",
+  "pourquoi": "Sans reset_index, les clés seraient 1, 2, 4 : des trous qui font croire à un client disparu.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "ids": [
+     1,
+     2,
+     3
+    ],
+    "noms": [
+     "Biscuits Reims",
+     "Champagne Durand",
+     "Papeterie Tagnon"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/export_tms.csv": "donnees/entrepot/export_tms_b.csv"
+     },
+     "attendus": {
+      "ids": [
+       1,
+       2,
+       3
+      ],
+      "noms": [
+       "Fromagerie Rethel",
+       "Biscuits Reims",
+       "Garage Bazancourt"
+      ]
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : des clés 1, 2, 3 sans trou."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Remplacer le nom par la clé",
+  "consigne": "La dimension clients existe déjà dans clients.csv. Colle son client_id sur chaque ligne de l'export (le nom du client est dans la colonne client des deux tableaux). Termine par cles = faits[\"client_id\"].tolist().",
+  "indice": "faits = export.merge(clients, on=\"client\")",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nfaits = export.merge(clients, on=\"client\")\ncles = faits[\"client_id\"].tolist()\n",
+  "pourquoi": "Quand la dimension existe déjà, on ne la refait pas : on y cherche la clé de chaque nouvelle livraison.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "cles": [
+     1,
+     2,
+     1,
+     3,
+     2,
+     1,
+     3,
+     2
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "merge",
+     "Colle les deux tableaux avec merge."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Retrouver le nom à partir de la clé",
+  "consigne": "Les faits (livraisons) n'ont que client_id. Colle-leur la dimension clients, puis calcule le retard total de « Champagne Durand » : retard_durand.",
+  "indice": "etoile = livraisons.merge(clients, on=\"client_id\"), puis filtre etoile[\"client\"] == \"Champagne Durand\".",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\nretard_durand = etoile[etoile[\"client\"] == \"Champagne Durand\"][\"retard\"].sum()\n",
+  "pourquoi": "La clé marche dans les deux sens : on range avec elle, et on retrouve la description avec elle.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "retard_durand": 45
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : 45 minutes.",
+   "requis": [
+    [
+     "merge",
+     "Colle la dimension avec merge."
+    ],
+    [
+     "Champagne Durand",
+     "Filtre sur le nom « Champagne Durand »."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Deux dimensions d'un coup",
+  "consigne": "Range l'export avec deux dimensions : clients (client, ville_client, client_id) et chauffeurs (chauffeur, chauffeur_id). La table faits garde livraison, jour, client_id, chauffeur_id, poids et retard. Termine par colonnes = list(faits.columns) et cles = faits[\"chauffeur_id\"].tolist().",
+  "indice": "Fais chaque dimension comme dans la leçon, puis deux merge à la suite, puis choisis les colonnes.",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
+  "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nchauffeurs = export[[\"chauffeur\"]].drop_duplicates().reset_index(drop=True)\nchauffeurs[\"chauffeur_id\"] = chauffeurs.index + 1\nfaits = export.merge(clients, on=[\"client\", \"ville_client\"]).merge(chauffeurs, on=\"chauffeur\")\nfaits = faits[[\"livraison\", \"jour\", \"client_id\", \"chauffeur_id\", \"poids\", \"retard\"]]\ncolonnes = list(faits.columns)\ncles = faits[\"chauffeur_id\"].tolist()\n",
+  "pourquoi": "C'est un vrai petit entrepôt : une table de faits au centre, et une dimension par question qu'on se pose (qui ? quel chauffeur ?).",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "colonnes": [
+     "livraison",
+     "jour",
+     "client_id",
+     "chauffeur_id",
+     "poids",
+     "retard"
+    ],
+    "cles": [
+     1,
+     2,
+     2,
+     1,
+     1,
+     3,
+     3,
+     2
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : deux dimensions et une table de faits."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

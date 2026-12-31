@@ -1,6 +1,6 @@
 {
- "module": "Ingénierie de données",
- "etape": 4,
+ "module": "Outils",
+ "etape": 11,
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 432,
@@ -18,7 +18,7 @@
   }
  },
  "intro": "Le même programme doit souvent tourner avec des réglages différents : un seuil d'alerte, le nom d'une base, un mot de passe. On ne refait pas l'image pour ça : on passe des variables d'environnement au lancement, avec -e. Le programme les lit avec os.environ.",
- "deja": "docker build et ENV (étape 3), docker run et exec (étape 2).",
+ "deja": "docker build et ENV (étape « Docker : écrire un Dockerfile »), docker run et exec (étape « Docker : image et conteneur »).",
  "nouveau": "Passer une variable avec -e, remplacer une valeur par défaut fixée par ENV, et régler une base PostgreSQL.",
  "code": "docker build -t alertes .\ndocker run --rm alertes\ndocker run --rm -e SEUIL=5 alertes\ndocker run -d --name base -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=livraisons postgres:16\ndocker exec base psql -U postgres -c \"SELECT 1 + 1 AS deux\"",
  "explications": {

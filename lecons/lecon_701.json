@@ -1,0 +1,323 @@
+{
+ "id": 701,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "etape_titre": "Modéliser les données",
+ "numero": 1,
+ "titre": "Comment ranger un export plat en faits et en dimensions ?",
+ "intro": "Le logiciel de transport sort un seul gros tableau : chaque livraison répète le nom du client et sa ville. Un entrepôt de données le range en deux sortes de tables. Les dimensions décrivent qui, où, quand (un client, une seule fois). Les faits racontent ce qui s'est passé, avec des nombres à additionner (le poids, le retard), et une clé qui pointe vers la dimension. C'est ce que lisent Power BI ou Tableau.",
+ "deja": "pandas : lire un CSV, choisir des colonnes, drop_duplicates et merge (Fondements, étapes « Nettoyer » et « Analyser »).",
+ "nouveau": "Séparer une dimension (une ligne par client, avec une clé client_id) et une table de faits (une ligne par livraison, avec la clé).",
+ "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nfaits = export.merge(clients, on=[\"client\", \"ville_client\"])\nfaits = faits[[\"livraison\", \"jour\", \"client_id\", \"chauffeur\", \"poids\", \"retard\"]]\nprint(clients)\nprint(len(export), len(clients))",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [
+    [
+     "pd",
+     "le nom court habituel"
+    ]
+   ],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "L'export plat du logiciel de transport : 8 livraisons, et le nom du client répété sur chaque ligne.",
+   "morceaux": [
+    [
+     "export",
+     "regarde le tableau : « Champagne Durand, Épernay » revient trois fois"
+    ]
+   ],
+   "sans": "il n'y a rien à ranger."
+  },
+  "4": {
+   "fr": "La dimension clients : on garde les colonnes qui décrivent le client, une seule fois chacun.",
+   "morceaux": [
+    [
+     "[[\"client\", \"ville_client\"]]",
+     "seulement ce qui décrit le client, rien sur la livraison"
+    ],
+    [
+     "drop_duplicates()",
+     "les lignes identiques ne restent qu'une fois : 3 clients"
+    ],
+    [
+     "reset_index(drop=True)",
+     "renumérote 0, 1, 2 : on s'en sert pour la clé"
+    ]
+   ],
+   "sans": "la dimension n'existe pas."
+  },
+  "5": {
+   "fr": "Chaque client reçoit un numéro : sa clé.",
+   "morceaux": [
+    [
+     "client_id",
+     "un numéro court et stable, même si le client change de nom"
+    ],
+    [
+     "index + 1",
+     "1, 2, 3 : on commence à 1, comme dans une base"
+    ]
+   ],
+   "sans": "les faits n'ont rien pour pointer vers le client."
+  },
+  "6": {
+   "fr": "On colle la clé sur chaque livraison, en reconnaissant le client par son nom et sa ville.",
+   "morceaux": [
+    [
+     "merge",
+     "comme une jointure SQL"
+    ],
+    [
+     "on=",
+     "les colonnes qui doivent être égales des deux côtés"
+    ]
+   ],
+   "sans": "les faits n'ont pas de client_id."
+  },
+  "7": {
+   "fr": "La table de faits : la livraison, sa date, les clés, et les mesures. Le nom du client n'y est plus.",
+   "morceaux": [
+    [
+     "client_id",
+     "la clé remplace le nom et la ville"
+    ],
+    [
+     "poids, retard",
+     "les mesures : ce qu'on additionne ou qu'on moyenne"
+    ]
+   ],
+   "sans": "le nom du client resterait répété huit fois."
+  },
+  "8": {
+   "fr": "Affiche la dimension.",
+   "morceaux": [
+    [
+     "3 lignes",
+     "une par client"
+    ]
+   ],
+   "sans": "rien ne s'affiche."
+  },
+  "9": {
+   "fr": "8 livraisons, 3 clients : chaque nom n'est plus écrit qu'une fois.",
+   "morceaux": [
+    [
+     "pourquoi",
+     "si Champagne Durand déménage, on change une seule case, dans clients"
+    ]
+   ],
+   "sans": "tu ne vois pas le gain."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "export a 8 livraisons, pour 3 clients différents.",
+   "ligne": "export[[\"client\", \"ville_client\"]].drop_duplicates()",
+   "question": "Combien de lignes reste-t-il ?",
+   "choix": [
+    [
+     "8",
+     "Non : drop_duplicates retire les lignes répétées."
+    ],
+    [
+     "3",
+     "Oui : une ligne par client. C'est la dimension."
+    ],
+    [
+     "1",
+     "Non : les clients sont différents, chacun garde sa ligne."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Champagne Durand déménage de Épernay à Reims.",
+   "ligne": "clients et faits",
+   "question": "Combien de cases faut-il changer ?",
+   "choix": [
+    [
+     "Une, dans clients",
+     "Oui : les faits ne gardent que client_id, qui ne change pas."
+    ],
+    [
+     "Trois, une par livraison",
+     "Non : c'était le cas dans l'export plat. Dans les faits, il n'y a plus de ville."
+    ],
+    [
+     "Aucune",
+     "Non : la ville doit bien être changée quelque part."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "faits a client_id, mais plus le nom du client.",
+   "ligne": "faits.merge(clients, on=\"client_id\")",
+   "question": "Qu'obtient-on ?",
+   "choix": [
+    [
+     "Une erreur",
+     "Non : client_id existe des deux côtés."
+    ],
+    [
+     "Le nom et la ville à côté de chaque livraison",
+     "Oui : la clé permet toujours de retrouver la description."
+    ],
+    [
+     "Seulement 3 lignes",
+     "Non : chaque livraison trouve son client, on garde 8 lignes."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le rangement de l'export en une dimension clients et une table de faits.",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].___().reset_index(drop=True)\nclients[\"client_id\"] = clients.___ + 1\nfaits = export.___(clients, on=[\"client\", \"ville_client\"])\nfaits = faits[[\"livraison\", \"jour\", \"___\", \"chauffeur\", \"poids\", \"retard\"]]\nprint(clients)\nprint(len(export), len(clients))",
+  "trous": [
+   {
+    "ok": [
+     "drop_duplicates"
+    ],
+    "indice": "Quelle méthode retire les lignes répétées ?"
+   },
+   {
+    "ok": [
+     "index"
+    ],
+    "indice": "La clé vient du numéro de ligne de la dimension."
+   },
+   {
+    "ok": [
+     "merge"
+    ],
+    "indice": "Quelle méthode colle deux tableaux, comme une jointure ?"
+   },
+   {
+    "ok": [
+     "client_id"
+    ],
+    "indice": "Dans les faits, quelle colonne remplace le nom du client ?"
+   }
+  ],
+  "bravo": "C'est juste : une dimension sans répétition, et des faits qui pointent vers elle."
+ },
+ "reparer": [
+  {
+   "consigne": "La dimension a 8 lignes au lieu de 3 : le client est répété autant de fois qu'il a de livraisons. Répare-la.",
+   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nnb_clients = len(clients)\nprint(nb_clients)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nb_clients": 3
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/entrepot/export_tms.csv": "donnees/entrepot/export_tms_b.csv"
+      },
+      "attendus": {
+       "nb_clients": 3
+      }
+     }
+    ],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : un client = une ligne, c'est la règle d'une dimension.",
+    "requis": [
+     [
+      "drop_duplicates",
+      "Retire les lignes répétées avec drop_duplicates."
+     ]
+    ],
+    "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nnb_clients = len(clients)\nprint(nb_clients)"
+   }
+  },
+  {
+   "consigne": "La table de faits garde encore le nom et la ville du client. Ne garde que la livraison, le jour, les clés et les mesures.",
+   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nfaits = export.merge(clients, on=[\"client\", \"ville_client\"])\ncolonnes = list(faits.columns)\nprint(colonnes)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "colonnes": [
+      "livraison",
+      "jour",
+      "client_id",
+      "chauffeur",
+      "poids",
+      "retard"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : les faits ne répètent plus de description, seulement la clé.",
+    "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nfaits = export.merge(clients, on=[\"client\", \"ville_client\"])\nfaits = faits[[\"livraison\", \"jour\", \"client_id\", \"chauffeur\", \"poids\", \"retard\"]]\ncolonnes = list(faits.columns)\nprint(colonnes)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Fais pareil pour les chauffeurs : une dimension chauffeurs (colonne chauffeur et une clé chauffeur_id qui commence à 1), puis une table faits avec livraison, jour, chauffeur_id, poids et retard. Termine par noms (la liste des chauffeurs) et ids (la liste des chauffeur_id des faits).",
+  "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
+  "indices": [
+   "export[[\"chauffeur\"]].drop_duplicates().reset_index(drop=True)",
+   "chauffeurs[\"chauffeur_id\"] = chauffeurs.index + 1",
+   "export.merge(chauffeurs, on=\"chauffeur\"), puis choisis les colonnes. noms = chauffeurs[\"chauffeur\"].tolist()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "noms": [
+     "Awa",
+     "Marc",
+     "Lina"
+    ],
+    "ids": [
+     1,
+     2,
+     2,
+     1,
+     1,
+     3,
+     3,
+     2
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/export_tms.csv": "donnees/entrepot/export_tms_b.csv"
+     },
+     "attendus": {
+      "noms": [
+       "Paul",
+       "Awa",
+       "Lina"
+      ],
+      "ids": [
+       1,
+       1,
+       2,
+       3,
+       2
+      ]
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ta dimension chauffeurs a une ligne par chauffeur, et les faits pointent vers elle.",
+   "requis": [
+    [
+     "merge",
+     "Colle la clé sur les livraisons avec merge."
+    ]
+   ],
+   "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nchauffeurs = export[[\"chauffeur\"]].drop_duplicates().reset_index(drop=True)\nchauffeurs[\"chauffeur_id\"] = chauffeurs.index + 1\nfaits = export.merge(chauffeurs, on=\"chauffeur\")\nfaits = faits[[\"livraison\", \"jour\", \"chauffeur_id\", \"poids\", \"retard\"]]\nnoms = chauffeurs[\"chauffeur\"].tolist()\nids = faits[\"chauffeur_id\"].tolist()"
+  }
+ }
+}

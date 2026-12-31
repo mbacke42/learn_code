@@ -1,0 +1,204 @@
+[
+ {
+  "titre": "Les tâches de départ",
+  "consigne": "Écris depart(taches), qui renvoie la liste des tâches sans aucune dépendance.",
+  "indice": "[nom for nom, avant in taches.items() if not avant]",
+  "code": "def depart(taches):\n    pass\n",
+  "solution": "def depart(taches):\n    return [nom for nom, avant in taches.items() if not avant]\n",
+  "pourquoi": "Ce sont elles que l'orchestrateur lance en premier, souvent en même temps.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "depart({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]})",
+     "attendu": [
+      "extraire_clients",
+      "extraire_livraisons"
+     ]
+    },
+    {
+     "appel": "depart({'a': ['b'], 'b': []})",
+     "attendu": [
+      "b"
+     ]
+    },
+    {
+     "appel": "depart({})",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Une tâche est-elle prête ?",
+  "consigne": "Écris prete(avant, fait) : elle reçoit la liste des dépendances d'une tâche et la liste des tâches faites, et renvoie True si toutes les dépendances sont faites.",
+  "indice": "return all(a in fait for a in avant)",
+  "code": "def prete(avant, fait):\n    pass\n",
+  "solution": "def prete(avant, fait):\n    return all(a in fait for a in avant)\n",
+  "pourquoi": "all d'une liste vide vaut True : une tâche sans dépendance est toujours prête.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "prete(['a', 'b'], ['a'])",
+     "attendu": false
+    },
+    {
+     "appel": "prete(['a', 'b'], ['b', 'a', 'c'])",
+     "attendu": true
+    },
+    {
+     "appel": "prete([], [])",
+     "attendu": true
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Qui dépend de moi ?",
+  "consigne": "Écris suivantes(taches, nom), qui renvoie la liste des tâches qui dépendent directement de nom.",
+  "indice": "[t for t, avant in taches.items() if nom in avant]",
+  "code": "def suivantes(taches, nom):\n    pass\n",
+  "solution": "def suivantes(taches, nom):\n    return [t for t, avant in taches.items() if nom in avant]\n",
+  "pourquoi": "Si nom échoue, ce sont ces tâches-là que l'orchestrateur ne lancera pas.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "suivantes({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, 'controler')",
+     "attendu": [
+      "charger"
+     ]
+    },
+    {
+     "appel": "suivantes({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, 'extraire_clients')",
+     "attendu": [
+      "charger"
+     ]
+    },
+    {
+     "appel": "suivantes({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, 'rapport')",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Lancer dans l'ordre",
+  "consigne": "ordre et TACHES sont écrits. Chaque tâche est une fonction qui ajoute son nom au journal (déjà écrites, dans FONCTIONS). Lance-les dans l'ordre calculé, puis journal contient les noms dans l'ordre où elles ont tourné.",
+  "indice": "for nom in ordre(TACHES): FONCTIONS[nom]()",
+  "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\njournal = []\nFONCTIONS = {nom: (lambda n=nom: journal.append(n)) for nom in TACHES}\n",
+  "solution": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\njournal = []\nFONCTIONS = {nom: (lambda n=nom: journal.append(n)) for nom in TACHES}\nfor nom in ordre(TACHES):\n    FONCTIONS[nom]()\n",
+  "pourquoi": "Un dictionnaire nom → fonction : l'orchestrateur ne connaît que des noms, et appelle la bonne fonction au bon moment.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "journal": [
+     "extraire_clients",
+     "extraire_livraisons",
+     "controler",
+     "charger",
+     "rapport"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "ordre\\(TACHES\\)",
+     "Lance les tâches dans l'ordre renvoyé par ordre(TACHES)."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Ajouter une tâche",
+  "consigne": "Le directeur veut un courriel après le rapport. Ajoute la tâche envoyer_mail, qui dépend de rapport, au dictionnaire TACHES, puis plan = ordre(TACHES).",
+  "indice": "TACHES[\"envoyer_mail\"] = [\"rapport\"]",
+  "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n",
+  "solution": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\nTACHES[\"envoyer_mail\"] = [\"rapport\"]\nplan = ordre(TACHES)\n",
+  "pourquoi": "On n'a pas touché à ordre : ajouter une tâche, c'est ajouter une ligne de description.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "plan": [
+     "extraire_clients",
+     "extraire_livraisons",
+     "controler",
+     "charger",
+     "rapport",
+     "envoyer_mail"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Tout ce qui dépend d'une tâche",
+  "consigne": "Écris en_aval(taches, nom) : la liste triée de toutes les tâches qui dépendent de nom, directement ou par l'intermédiaire d'autres. C'est la liste des tâches à ne pas lancer si nom échoue.",
+  "indice": "Une liste a_voir = [nom], et un ensemble trouve. Tant qu'il reste à voir : prends une tâche, ajoute ses suivantes directes qui ne sont pas déjà trouvées.",
+  "code": "def en_aval(taches, nom):\n    pass\n",
+  "solution": "def en_aval(taches, nom):\n    trouve = set()\n    a_voir = [nom]\n    while a_voir:\n        t = a_voir.pop()\n        for suivante, avant in taches.items():\n            if t in avant and suivante not in trouve:\n                trouve.add(suivante)\n                a_voir.append(suivante)\n    return sorted(trouve)\n",
+  "pourquoi": "Quand extraire_livraisons échoue, Airflow marque toutes ces tâches « upstream_failed » : elles ne tournent pas.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo.",
+   "appels": [
+    {
+     "appel": "en_aval({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, 'extraire_livraisons')",
+     "attendu": [
+      "charger",
+      "controler",
+      "rapport"
+     ]
+    },
+    {
+     "appel": "en_aval({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, 'charger')",
+     "attendu": [
+      "rapport"
+     ]
+    },
+    {
+     "appel": "en_aval({\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}, 'rapport')",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

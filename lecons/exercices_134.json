@@ -1,0 +1,223 @@
+[
+ {
+  "titre": "Une nouvelle liste",
+  "consigne": "Écris doubler(valeurs), qui renvoie une nouvelle liste avec chaque valeur multipliée par 2. La liste reçue ne doit pas changer.",
+  "indice": "resultat = [], une boucle, resultat.append(v * 2), return resultat.",
+  "code": "def doubler(valeurs):\n    pass\n",
+  "solution": "def doubler(valeurs):\n    resultat = []\n    for v in valeurs:\n        resultat.append(v * 2)\n    return resultat\n",
+  "pourquoi": "Fabriquer une nouvelle liste, c'est la façon sûre : les données de départ restent intactes.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "l = [1, 5]",
+     "appel": "doubler(l)",
+     "puis": "l",
+     "attendu": [
+      2,
+      10
+     ],
+     "puis_attendu": [
+      1,
+      5
+     ],
+     "neuf": true
+    },
+    {
+     "appel": "doubler([])",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Ne plus dépendre de dehors",
+  "consigne": "convertir utilise taux, une variable de dehors. Change-la pour qu'elle reçoive le taux : convertir(montant, taux).",
+  "indice": "def convertir(montant, taux): return montant * taux. La variable taux de dehors ne sert plus.",
+  "code": "taux = 1.1\n\ndef convertir(montant):\n    return montant * taux\n",
+  "solution": "def convertir(montant, taux):\n    return montant * taux\n",
+  "pourquoi": "Une fonction qui reçoit tout ce dont elle a besoin donne toujours le même résultat pour les mêmes arguments. On peut la tester et la réutiliser.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "convertir(100, 1.1)",
+     "attendu": 110.00000000000001
+    },
+    {
+     "appel": "convertir(50, 2)",
+     "attendu": 100
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Modifier exprès",
+  "consigne": "Parfois on veut modifier la liste reçue, comme le fait list.append. Écris enregistrer(retards, r), qui ajoute r à la liste reçue et ne renvoie rien.",
+  "indice": "Une seule ligne : retards.append(r). Pas de return : la fonction renvoie None, et c'est voulu.",
+  "code": "def enregistrer(retards, r):\n    pass\n",
+  "solution": "def enregistrer(retards, r):\n    retards.append(r)\n",
+  "pourquoi": "Règle utile : une fonction qui modifie ce qu'elle reçoit ne renvoie rien. Comme ça, personne ne la confond avec une fonction qui fabrique du neuf.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "l = [3]",
+     "appel": "enregistrer(l, 8)",
+     "puis": "l",
+     "aide": "La liste reçue doit contenir le nouveau retard.",
+     "attendu": null,
+     "puis_attendu": [
+      3,
+      8
+     ],
+     "neuf": true
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Compter les villes",
+  "consigne": "Écris compter_villes(villes), qui renvoie un nouveau dictionnaire : chaque ville, puis son nombre de livraisons.",
+  "indice": "comptes = {}. Pour chaque ville : comptes[v] = comptes.get(v, 0) + 1. Puis return comptes.",
+  "code": "def compter_villes(villes):\n    pass\n",
+  "solution": "def compter_villes(villes):\n    comptes = {}\n    for v in villes:\n        comptes[v] = comptes.get(v, 0) + 1\n    return comptes\n",
+  "pourquoi": "Le dictionnaire est créé dans la fonction : chaque appel a le sien.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "compter_villes([\"Reims\", \"Lille\", \"Reims\"])",
+     "attendu": {
+      "Reims": 2,
+      "Lille": 1
+     }
+    },
+    {
+     "appel": "compter_villes([])",
+     "attendu": {}
+    },
+    {
+     "avant": "compter_villes(['Lyon'])",
+     "appel": "compter_villes(['Metz'])",
+     "aide": "Chaque appel doit repartir d'un dictionnaire vide.",
+     "attendu": {
+      "Metz": 1
+     },
+     "neuf": true
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Trier sans abîmer",
+  "consigne": "Écris trier_copie(retards), qui renvoie les retards du plus petit au plus grand, sans changer l'ordre de la liste reçue.",
+  "indice": "sorted(retards) fabrique une nouvelle liste triée. retards.sort() trierait la liste reçue elle-même.",
+  "code": "def trier_copie(retards):\n    pass\n",
+  "solution": "def trier_copie(retards):\n    return sorted(retards)\n",
+  "pourquoi": "sorted renvoie du neuf, .sort() modifie sur place. C'est la même différence qu'entre df.sort_values(...) et inplace=True en pandas.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "l = [25, 3, 12]",
+     "appel": "trier_copie(l)",
+     "puis": "l",
+     "aide": "La liste reçue doit garder son ordre : utilise sorted, pas .sort().",
+     "attendu": [
+      3,
+      12,
+      25
+     ],
+     "puis_attendu": [
+      25,
+      3,
+      12
+     ],
+     "neuf": true
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Normaliser une tournée",
+  "consigne": "Écris normaliser(distances), qui renvoie une nouvelle liste : chaque distance divisée par la plus grande, arrondie à 2 décimales. Liste vide : renvoie []. La liste reçue ne doit pas changer.",
+  "indice": "Cas vide d'abord. Puis plus_grande = max(distances), et une nouvelle liste avec round(d / plus_grande, 2).",
+  "code": "def normaliser(distances):\n    pass\n",
+  "solution": "def normaliser(distances):\n    if not distances:\n        return []\n    plus_grande = max(distances)\n    return [round(d / plus_grande, 2) for d in distances]\n",
+  "pourquoi": "Mettre des valeurs entre 0 et 1, c'est ce que font les outils de préparation des données avant un modèle. Eux aussi renvoient un nouveau tableau.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "l = [50, 100, 25]",
+     "appel": "normaliser(l)",
+     "puis": "l",
+     "attendu": [
+      0.5,
+      1.0,
+      0.25
+     ],
+     "puis_attendu": [
+      50,
+      100,
+      25
+     ],
+     "neuf": true
+    },
+    {
+     "appel": "normaliser([])",
+     "attendu": []
+    },
+    {
+     "appel": "normaliser([7])",
+     "attendu": [
+      1.0
+     ]
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

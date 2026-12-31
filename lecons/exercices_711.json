@@ -1,0 +1,221 @@
+[
+ {
+  "titre": "Les lignes en double",
+  "consigne": "Compte les lignes identiques de l'arrivage : nb_doublons.",
+  "indice": "arrivages.duplicated().sum()",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nnb_doublons = arrivages.duplicated().sum()\n",
+  "pourquoi": "Un logiciel qui renvoie un fichier après une coupure crée souvent ces copies.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_doublons": 1
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "nb_doublons": 1
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "duplicated",
+     "Utilise duplicated."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Les clés répétées",
+  "consigne": "Donne la liste des numéros de livraison qui apparaissent plus d'une fois, chacun une seule fois : repetees.",
+  "indice": "arrivages[arrivages[\"livraison\"].duplicated()][\"livraison\"].unique().tolist()",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nrepetees = arrivages[arrivages[\"livraison\"].duplicated()][\"livraison\"].unique().tolist()\n",
+  "pourquoi": "Nommer les lignes fautives, c'est ce qui permet d'aller voir qui les a envoyées.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "repetees": [
+     "L22"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "repetees": [
+       "L32"
+      ]
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : L22."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Les vides de chaque colonne",
+  "consigne": "Fais un dictionnaire colonne → nombre de cases vides, pour toutes les colonnes : vides.",
+  "indice": "arrivages.isna().sum().to_dict()",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nvides = arrivages.isna().sum().to_dict()\n",
+  "pourquoi": "isna marche sur tout le tableau d'un coup : un seul calcul pour toutes les colonnes.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "vides": {
+     "livraison": 0,
+     "jour": 0,
+     "client_id": 0,
+     "poids": 1,
+     "retard": 1
+    }
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "vides": {
+       "livraison": 0,
+       "jour": 0,
+       "client_id": 0,
+       "poids": 1,
+       "retard": 0
+      }
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le taux de remplissage",
+  "consigne": "Calcule la part des poids remplis, en pourcentage arrondi à 1 décimale : remplissage.",
+  "indice": "arrivages[\"poids\"].notna().mean() * 100, puis round(…, 1)",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nremplissage = round(arrivages[\"poids\"].notna().mean() * 100, 1)\n",
+  "pourquoi": "La moyenne d'une colonne de True et False donne la part de True : c'est le taux de remplissage des rapports de qualité.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "remplissage": 87.5
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "remplissage": 83.3
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Toutes les valeurs impossibles",
+  "consigne": "Donne la liste des livraisons dont le poids est négatif ou le retard dépasse 240 : impossibles.",
+  "indice": "Deux conditions entre parenthèses, reliées par | (ou).",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nimpossibles = arrivages[(arrivages[\"poids\"] < 0) | (arrivages[\"retard\"] > 240)][\"livraison\"].tolist()\n",
+  "pourquoi": "| veut dire « ou » entre deux colonnes de conditions ; les parenthèses sont obligatoires.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "impossibles": [
+     "L24",
+     "L25"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "impossibles": [
+       "L35"
+      ]
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : L24 et L25."
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le rapport complet",
+  "consigne": "Fais le rapport en un dictionnaire rapport, avec les clés lignes, doublons, vides (poids vides), negatifs et trop_longs (retard au-dessus de 240). Chaque valeur est un entier : entoure chaque compte de int(…).",
+  "indice": "rapport = {\"lignes\": len(arrivages), \"doublons\": int(arrivages.duplicated().sum()), …}",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nrapport = {\"lignes\": len(arrivages), \"doublons\": int(arrivages.duplicated().sum()), \"vides\": int(arrivages[\"poids\"].isna().sum()), \"negatifs\": int((arrivages[\"poids\"] < 0).sum()), \"trop_longs\": int((arrivages[\"retard\"] > 240).sum())}\n",
+  "pourquoi": "Un rapport en dictionnaire peut être enregistré chaque matin : on voit si la qualité du fournisseur s'améliore.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "rapport": {
+     "lignes": 8,
+     "doublons": 1,
+     "vides": 1,
+     "negatifs": 1,
+     "trop_longs": 1
+    }
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "rapport": {
+       "lignes": 6,
+       "doublons": 1,
+       "vides": 1,
+       "negatifs": 1,
+       "trop_longs": 0
+      }
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : un vrai rapport de qualité."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

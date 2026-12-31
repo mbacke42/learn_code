@@ -100,9 +100,99 @@
     "sujet": "Mini-projet"
   },
   {
-    "id": 111,
+    "id": 131,
     "module": "Fondements Python pour la data",
     "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 1,
+    "titre": "Comment écrire une fonction sans partir de rien ?",
+    "sujet": "Méthode en 4 étapes"
+  },
+  {
+    "id": 132,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 2,
+    "titre": "Pourquoi renvoyer plutôt qu'afficher ?",
+    "sujet": "return, plusieurs valeurs"
+  },
+  {
+    "id": 133,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 3,
+    "titre": "Comment régler une fonction avec ses paramètres ?",
+    "sujet": "Paramètres et valeurs par défaut"
+  },
+  {
+    "id": 134,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 4,
+    "titre": "Qu'est-ce qu'une fonction voit, et qu'est-ce qu'elle change ?",
+    "sujet": "Variables locales, effets de bord"
+  },
+  {
+    "id": 135,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 5,
+    "titre": "Comment dire ce qu'une fonction attend et ce qu'elle renvoie ?",
+    "sujet": "Types et docstrings"
+  },
+  {
+    "id": 136,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 6,
+    "titre": "Comment donner une fonction à une autre fonction ?",
+    "sujet": "Fonctions en argument, lambda, @"
+  },
+  {
+    "id": 137,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 7,
+    "titre": "Que doit faire une fonction quand on lui donne n'importe quoi ?",
+    "sujet": "raise, try / except"
+  },
+  {
+    "id": 138,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 8,
+    "titre": "Comment organiser et vérifier ses fonctions ?",
+    "sujet": "Découper et tester (assert)"
+  },
+  {
+    "id": 139,
+    "module": "Fondements Python pour la data",
+    "etape": 3,
+    "etape_titre": "Écrire ses fonctions",
+    "but": "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide.",
+    "numero": 9,
+    "titre": "Mini-projet : ta boîte à outils pour les retards",
+    "sujet": "Mini-projet"
+  },
+  {
+    "id": 111,
+    "module": "Fondements Python pour la data",
+    "etape": 4,
     "etape_titre": "Les tableaux",
     "but": "Tu sauras répondre à une question simple sur un fichier.",
     "numero": 1,
@@ -112,7 +202,7 @@
   {
     "id": 112,
     "module": "Fondements Python pour la data",
-    "etape": 3,
+    "etape": 4,
     "etape_titre": "Les tableaux",
     "but": "Tu sauras répondre à une question simple sur un fichier.",
     "numero": 2,
@@ -122,7 +212,7 @@
   {
     "id": 113,
     "module": "Fondements Python pour la data",
-    "etape": 3,
+    "etape": 4,
     "etape_titre": "Les tableaux",
     "but": "Tu sauras répondre à une question simple sur un fichier.",
     "numero": 3,
@@ -132,7 +222,7 @@
   {
     "id": 114,
     "module": "Fondements Python pour la data",
-    "etape": 3,
+    "etape": 4,
     "etape_titre": "Les tableaux",
     "but": "Tu sauras répondre à une question simple sur un fichier.",
     "numero": 4,
@@ -142,7 +232,7 @@
   {
     "id": 115,
     "module": "Fondements Python pour la data",
-    "etape": 3,
+    "etape": 4,
     "etape_titre": "Les tableaux",
     "but": "Tu sauras répondre à une question simple sur un fichier.",
     "numero": 5,
@@ -152,7 +242,7 @@
   {
     "id": 116,
     "module": "Fondements Python pour la data",
-    "etape": 4,
+    "etape": 5,
     "etape_titre": "Nettoyer",
     "but": "Tu sauras rendre un fichier sale utilisable.",
     "numero": 1,
@@ -162,7 +252,7 @@
   {
     "id": 117,
     "module": "Fondements Python pour la data",
-    "etape": 4,
+    "etape": 5,
     "etape_titre": "Nettoyer",
     "but": "Tu sauras rendre un fichier sale utilisable.",
     "numero": 2,
@@ -172,7 +262,7 @@
   {
     "id": 118,
     "module": "Fondements Python pour la data",
-    "etape": 4,
+    "etape": 5,
     "etape_titre": "Nettoyer",
     "but": "Tu sauras rendre un fichier sale utilisable.",
     "numero": 3,
@@ -182,7 +272,7 @@
   {
     "id": 119,
     "module": "Fondements Python pour la data",
-    "etape": 4,
+    "etape": 5,
     "etape_titre": "Nettoyer",
     "but": "Tu sauras rendre un fichier sale utilisable.",
     "numero": 4,
@@ -190,19 +280,29 @@
     "sujet": "Nouvelles colonnes"
   },
   {
-    "id": 120,
+    "id": 140,
     "module": "Fondements Python pour la data",
-    "etape": 4,
+    "etape": 5,
     "etape_titre": "Nettoyer",
     "but": "Tu sauras rendre un fichier sale utilisable.",
     "numero": 5,
+    "titre": "Comment utiliser mes fonctions avec pandas ?",
+    "sujet": "apply, agg, vectoriser"
+  },
+  {
+    "id": 120,
+    "module": "Fondements Python pour la data",
+    "etape": 5,
+    "etape_titre": "Nettoyer",
+    "but": "Tu sauras rendre un fichier sale utilisable.",
+    "numero": 6,
     "titre": "Mini-projet : nettoyer un fichier",
     "sujet": "Mini-projet"
   },
   {
     "id": 121,
     "module": "Fondements Python pour la data",
-    "etape": 5,
+    "etape": 6,
     "etape_titre": "Analyser",
     "but": "Tu sauras comparer des groupes et montrer le résultat.",
     "numero": 1,
@@ -212,7 +312,7 @@
   {
     "id": 122,
     "module": "Fondements Python pour la data",
-    "etape": 5,
+    "etape": 6,
     "etape_titre": "Analyser",
     "but": "Tu sauras comparer des groupes et montrer le résultat.",
     "numero": 2,
@@ -222,7 +322,7 @@
   {
     "id": 123,
     "module": "Fondements Python pour la data",
-    "etape": 5,
+    "etape": 6,
     "etape_titre": "Analyser",
     "but": "Tu sauras comparer des groupes et montrer le résultat.",
     "numero": 3,
@@ -232,7 +332,7 @@
   {
     "id": 124,
     "module": "Fondements Python pour la data",
-    "etape": 5,
+    "etape": 6,
     "etape_titre": "Analyser",
     "but": "Tu sauras comparer des groupes et montrer le résultat.",
     "numero": 4,
@@ -242,7 +342,7 @@
   {
     "id": 125,
     "module": "Fondements Python pour la data",
-    "etape": 5,
+    "etape": 6,
     "etape_titre": "Analyser",
     "but": "Tu sauras comparer des groupes et montrer le résultat.",
     "numero": 5,
@@ -252,7 +352,7 @@
   {
     "id": 126,
     "module": "Fondements Python pour la data",
-    "etape": 6,
+    "etape": 7,
     "etape_titre": "Projet final",
     "but": "Tu sauras mener une analyse complète, sans aide.",
     "numero": 1,
@@ -268,7 +368,7 @@
     "numero": 1,
     "titre": "Pourquoi cacher une partie des données ?",
     "sujet": "Entraînement et test",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 21,
@@ -279,7 +379,7 @@
     "numero": 2,
     "titre": "Combien de temps prendra la livraison ?",
     "sujet": "Modèle linéaire",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 219,
@@ -300,7 +400,7 @@
     "numero": 4,
     "titre": "La livraison sera-t-elle en retard ?",
     "sujet": "Régression logistique",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 213,
@@ -311,7 +411,7 @@
     "numero": 5,
     "titre": "Et si on comparait deux nuages de points ?",
     "sujet": "LDA",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 214,
@@ -322,7 +422,7 @@
     "numero": 6,
     "titre": "Et si la frontière était courbe ?",
     "sujet": "QDA",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 215,
@@ -333,7 +433,7 @@
     "numero": 7,
     "titre": "Mon modèle est-il vraiment bon ?",
     "sujet": "Matrice de confusion, précision, rappel, seuil",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 220,
@@ -374,7 +474,7 @@
     "numero": 11,
     "titre": "Mini-projet : quel modèle pour prévoir les pannes ?",
     "sujet": "Mini-projet",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 221,
@@ -385,7 +485,7 @@
     "numero": 1,
     "titre": "Quelles questions séparent les pannes ?",
     "sujet": "Arbre de décision",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 222,
@@ -396,7 +496,7 @@
     "numero": 2,
     "titre": "Pourquoi demander l'avis de 100 arbres ?",
     "sujet": "Forêt aléatoire",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 223,
@@ -407,7 +507,7 @@
     "numero": 3,
     "titre": "Comment corriger les erreurs, arbre après arbre ?",
     "sujet": "XGBoost",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 224,
@@ -418,7 +518,7 @@
     "numero": 4,
     "titre": "Comment trouver les bons réglages ?",
     "sujet": "Hyperparamètres",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 225,
@@ -429,7 +529,7 @@
     "numero": 5,
     "titre": "Mini-projet : battre le modèle de base",
     "sujet": "Mini-projet",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 231,
@@ -440,7 +540,7 @@
     "numero": 1,
     "titre": "Quelles informations comptent le plus ?",
     "sujet": "Importance des variables",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 232,
@@ -451,7 +551,7 @@
     "numero": 2,
     "titre": "Pourquoi cette livraison est-elle jugée risquée ?",
     "sujet": "SHAP",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 233,
@@ -462,7 +562,7 @@
     "numero": 3,
     "titre": "Mini-projet : expliquer une décision",
     "sujet": "Mini-projet",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 241,
@@ -473,7 +573,7 @@
     "numero": 1,
     "titre": "Comment former des groupes de clients ?",
     "sujet": "K-means",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 242,
@@ -484,7 +584,7 @@
     "numero": 2,
     "titre": "Et si le centre était un vrai client ?",
     "sujet": "K-medoids",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 243,
@@ -495,7 +595,7 @@
     "numero": 3,
     "titre": "Comment trouver des groupes de toutes les formes ?",
     "sujet": "DBSCAN",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 244,
@@ -506,7 +606,7 @@
     "numero": 4,
     "titre": "Et si les points choisissaient leur chef ?",
     "sujet": "Affinity Propagation",
-    "conseil": "les bases de Pandas (Fondements, étape 3)",
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)",
     "approfondissement": true
   },
   {
@@ -518,7 +618,7 @@
     "numero": 5,
     "titre": "Mini-projet : segmenter des clients",
     "sujet": "Mini-projet",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 251,
@@ -529,7 +629,7 @@
     "numero": 1,
     "titre": "Quelle livraison est vraiment bizarre ?",
     "sujet": "LOF",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 261,
@@ -540,7 +640,7 @@
     "numero": 1,
     "titre": "Comment résumer neuf colonnes en deux ?",
     "sujet": "ACP",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 262,
@@ -551,7 +651,7 @@
     "numero": 2,
     "titre": "Comment garder les voisins ensemble ?",
     "sujet": "UMAP",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 263,
@@ -562,7 +662,7 @@
     "numero": 3,
     "titre": "Mini-projet : la carte des véhicules",
     "sujet": "Mini-projet",
-    "conseil": "les bases de Pandas (Fondements, étape 3)"
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)"
   },
   {
     "id": 281,
@@ -573,7 +673,7 @@
     "numero": 1,
     "titre": "Comment deviner ce qu'on ne voit pas ?",
     "sujet": "Algorithme EM",
-    "conseil": "les bases de Pandas (Fondements, étape 3)",
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)",
     "approfondissement": true
   },
   {
@@ -585,7 +685,7 @@
     "numero": 2,
     "titre": "Et si le calcul était impossible ?",
     "sujet": "MCEM",
-    "conseil": "les bases de Pandas (Fondements, étape 3)",
+    "conseil": "les bases de Pandas (Fondements, étape « Les tableaux »)",
     "approfondissement": true
   },
   {
@@ -963,6 +1063,752 @@
     "conseil": "l'étape 3 (Keras) et l'arrêt anticipé (522)"
   },
   {
+    "id": 801,
+    "module": "Outils",
+    "etape": 1,
+    "etape_titre": "Terminal : se repérer",
+    "but": "Tu sauras où tu es, ce qu'il y a autour, et désigner n'importe quel fichier par son chemin.",
+    "numero": 1,
+    "titre": "Où suis-je, et qu'y a-t-il ici ?",
+    "sujet": "pwd, ls, cd",
+    "groupe": "Terminal",
+    "etape_groupe": 1
+  },
+  {
+    "id": 802,
+    "module": "Outils",
+    "etape": 1,
+    "etape_titre": "Terminal : se repérer",
+    "but": "Tu sauras où tu es, ce qu'il y a autour, et désigner n'importe quel fichier par son chemin.",
+    "numero": 2,
+    "titre": "Comment désigner un fichier depuis n'importe où ?",
+    "sujet": "Chemins absolus et relatifs, .., ~",
+    "groupe": "Terminal",
+    "etape_groupe": 1
+  },
+  {
+    "id": 803,
+    "module": "Outils",
+    "etape": 1,
+    "etape_titre": "Terminal : se repérer",
+    "but": "Tu sauras où tu es, ce qu'il y a autour, et désigner n'importe quel fichier par son chemin.",
+    "numero": 3,
+    "titre": "Comment voir les détails et les fichiers cachés ?",
+    "sujet": "ls -l, ls -a, tree",
+    "groupe": "Terminal",
+    "etape_groupe": 1
+  },
+  {
+    "id": 811,
+    "module": "Outils",
+    "etape": 2,
+    "etape_titre": "Terminal : gérer ses fichiers",
+    "but": "Tu sauras créer, copier, déplacer, renommer et effacer des fichiers, un par un ou par paquets.",
+    "numero": 1,
+    "titre": "Comment créer des dossiers et des fichiers ?",
+    "sujet": "mkdir, mkdir -p, touch",
+    "groupe": "Terminal",
+    "etape_groupe": 2
+  },
+  {
+    "id": 812,
+    "module": "Outils",
+    "etape": 2,
+    "etape_titre": "Terminal : gérer ses fichiers",
+    "but": "Tu sauras créer, copier, déplacer, renommer et effacer des fichiers, un par un ou par paquets.",
+    "numero": 2,
+    "titre": "Comment ranger ses fichiers : copier, déplacer, renommer ?",
+    "sujet": "cp, mv, renommer",
+    "groupe": "Terminal",
+    "etape_groupe": 2
+  },
+  {
+    "id": 813,
+    "module": "Outils",
+    "etape": 2,
+    "etape_titre": "Terminal : gérer ses fichiers",
+    "but": "Tu sauras créer, copier, déplacer, renommer et effacer des fichiers, un par un ou par paquets.",
+    "numero": 3,
+    "titre": "Comment effacer, et agir sur beaucoup de fichiers d'un coup ?",
+    "sujet": "rm, rmdir, jokers *.csv",
+    "groupe": "Terminal",
+    "etape_groupe": 2
+  },
+  {
+    "id": 821,
+    "module": "Outils",
+    "etape": 3,
+    "etape_titre": "Terminal : lire et chercher",
+    "but": "Tu sauras regarder un fichier de données sans l'ouvrir, compter ses lignes et retrouver ce que tu cherches.",
+    "numero": 1,
+    "titre": "Comment regarder un fichier de données sans l'ouvrir ?",
+    "sujet": "cat, head, tail, wc -l",
+    "groupe": "Terminal",
+    "etape_groupe": 3
+  },
+  {
+    "id": 822,
+    "module": "Outils",
+    "etape": 3,
+    "etape_titre": "Terminal : lire et chercher",
+    "but": "Tu sauras regarder un fichier de données sans l'ouvrir, compter ses lignes et retrouver ce que tu cherches.",
+    "numero": 2,
+    "titre": "Comment retrouver les lignes qui parlent de quelque chose ?",
+    "sujet": "grep, -c, -i, -v, -n",
+    "groupe": "Terminal",
+    "etape_groupe": 3
+  },
+  {
+    "id": 823,
+    "module": "Outils",
+    "etape": 3,
+    "etape_titre": "Terminal : lire et chercher",
+    "but": "Tu sauras regarder un fichier de données sans l'ouvrir, compter ses lignes et retrouver ce que tu cherches.",
+    "numero": 3,
+    "titre": "Comment retrouver un fichier, et ne garder que certaines colonnes ?",
+    "sujet": "find, cut -d -f",
+    "groupe": "Terminal",
+    "etape_groupe": 3
+  },
+  {
+    "id": 831,
+    "module": "Outils",
+    "etape": 4,
+    "etape_titre": "Terminal : enchaîner les commandes",
+    "but": "Tu sauras répondre à une question sur un CSV en une ligne, en reliant les commandes par des tuyaux.",
+    "numero": 1,
+    "titre": "Comment brancher une commande sur une autre ?",
+    "sujet": "Le tuyau |",
+    "groupe": "Terminal",
+    "etape_groupe": 4
+  },
+  {
+    "id": 832,
+    "module": "Outils",
+    "etape": 4,
+    "etape_titre": "Terminal : enchaîner les commandes",
+    "but": "Tu sauras répondre à une question sur un CSV en une ligne, en reliant les commandes par des tuyaux.",
+    "numero": 2,
+    "titre": "Comment compter par catégorie en une ligne ?",
+    "sujet": "sort, uniq, uniq -c, sort -rn",
+    "groupe": "Terminal",
+    "etape_groupe": 4
+  },
+  {
+    "id": 833,
+    "module": "Outils",
+    "etape": 4,
+    "etape_titre": "Terminal : enchaîner les commandes",
+    "but": "Tu sauras répondre à une question sur un CSV en une ligne, en reliant les commandes par des tuyaux.",
+    "numero": 3,
+    "titre": "Comment enregistrer un résultat dans un fichier ?",
+    "sujet": "Redirections > et >>",
+    "groupe": "Terminal",
+    "etape_groupe": 4
+  },
+  {
+    "id": 841,
+    "module": "Outils",
+    "etape": 5,
+    "etape_titre": "Terminal : scripts et environnement",
+    "but": "Tu sauras ranger tes commandes dans un script, lui passer des réglages, et lancer un programme Python avec des arguments.",
+    "numero": 1,
+    "titre": "Comment ranger une valeur dans une variable ?",
+    "sujet": "NOM=valeur, $NOM, $(…), export, env",
+    "groupe": "Terminal",
+    "etape_groupe": 5
+  },
+  {
+    "id": 842,
+    "module": "Outils",
+    "etape": 5,
+    "etape_titre": "Terminal : scripts et environnement",
+    "but": "Tu sauras ranger tes commandes dans un script, lui passer des réglages, et lancer un programme Python avec des arguments.",
+    "numero": 2,
+    "titre": "Comment ranger des commandes dans un script ?",
+    "sujet": "Scripts bash, $1, chmod +x",
+    "groupe": "Terminal",
+    "etape_groupe": 5
+  },
+  {
+    "id": 843,
+    "module": "Outils",
+    "etape": 5,
+    "etape_titre": "Terminal : scripts et environnement",
+    "but": "Tu sauras ranger tes commandes dans un script, lui passer des réglages, et lancer un programme Python avec des arguments.",
+    "numero": 3,
+    "titre": "Comment lancer un programme Python avec des réglages ?",
+    "sujet": "python3 fichier.py, sys.argv, os.environ",
+    "groupe": "Terminal",
+    "etape_groupe": 5
+  },
+  {
+    "id": 471,
+    "module": "Outils",
+    "etape": 6,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 1,
+    "titre": "À quoi sert Git ?",
+    "sujet": "dépôt, git init, git status",
+    "conseil": "les Fondements suffisent : Git sert dès ton premier projet",
+    "groupe": "Git",
+    "etape_groupe": 1
+  },
+  {
+    "id": 472,
+    "module": "Outils",
+    "etape": 6,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 2,
+    "titre": "Comment enregistrer une version ?",
+    "sujet": "git add, git commit, les trois zones",
+    "groupe": "Git",
+    "etape_groupe": 1
+  },
+  {
+    "id": 473,
+    "module": "Outils",
+    "etape": 6,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 3,
+    "titre": "Comment choisir ce qui part dans le commit ?",
+    "sujet": "fichiers modifiés, git commit -a",
+    "groupe": "Git",
+    "etape_groupe": 1
+  },
+  {
+    "id": 474,
+    "module": "Outils",
+    "etape": 6,
+    "etape_titre": "Git : premiers pas",
+    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "numero": 4,
+    "titre": "Comment relire l'historique ?",
+    "sujet": "git log, git show, HEAD~1",
+    "groupe": "Git",
+    "etape_groupe": 1
+  },
+  {
+    "id": 481,
+    "module": "Outils",
+    "etape": 7,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 1,
+    "titre": "Qu'est-ce qui a changé depuis le dernier commit ?",
+    "sujet": "git diff, git diff --staged",
+    "groupe": "Git",
+    "etape_groupe": 2
+  },
+  {
+    "id": 482,
+    "module": "Outils",
+    "etape": 7,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 2,
+    "titre": "Comment annuler une modification ?",
+    "sujet": "git restore, git restore --staged",
+    "groupe": "Git",
+    "etape_groupe": 2
+  },
+  {
+    "id": 483,
+    "module": "Outils",
+    "etape": 7,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 3,
+    "titre": "Comment défaire un commit déjà enregistré ?",
+    "sujet": "git revert, git commit --amend",
+    "groupe": "Git",
+    "etape_groupe": 2
+  },
+  {
+    "id": 484,
+    "module": "Outils",
+    "etape": 7,
+    "etape_titre": "Git : voir et défaire",
+    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
+    "numero": 4,
+    "titre": "Comment dire à Git d'ignorer des fichiers ?",
+    "sujet": ".gitignore",
+    "groupe": "Git",
+    "etape_groupe": 2
+  },
+  {
+    "id": 491,
+    "module": "Outils",
+    "etape": 8,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 1,
+    "titre": "Comment essayer une idée sans casser main ?",
+    "sujet": "git branch, git switch -c",
+    "groupe": "Git",
+    "etape_groupe": 3
+  },
+  {
+    "id": 492,
+    "module": "Outils",
+    "etape": 8,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 2,
+    "titre": "Comment rapatrier une branche dans main ?",
+    "sujet": "git merge, commit de fusion",
+    "groupe": "Git",
+    "etape_groupe": 3
+  },
+  {
+    "id": 493,
+    "module": "Outils",
+    "etape": 8,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 3,
+    "titre": "Que faire en cas de conflit ?",
+    "sujet": "conflit de fusion, marques <<<<<<<",
+    "groupe": "Git",
+    "etape_groupe": 3
+  },
+  {
+    "id": 494,
+    "module": "Outils",
+    "etape": 8,
+    "etape_titre": "Git : les branches et GitHub",
+    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
+    "numero": 4,
+    "titre": "Comment travailler à plusieurs avec GitHub ?",
+    "sujet": "git remote, push, clone, pull",
+    "groupe": "Git",
+    "etape_groupe": 3
+  },
+  {
+    "id": 411,
+    "module": "Outils",
+    "etape": 9,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 1,
+    "titre": "À quoi sert Docker ?",
+    "sujet": "image, conteneur, docker run, docker ps",
+    "groupe": "Docker",
+    "etape_groupe": 1
+  },
+  {
+    "id": 412,
+    "module": "Outils",
+    "etape": 9,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 2,
+    "titre": "Comment lancer un programme qui tourne en continu ?",
+    "sujet": "docker run -d, docker stop, docker start",
+    "groupe": "Docker",
+    "etape_groupe": 1
+  },
+  {
+    "id": 413,
+    "module": "Outils",
+    "etape": 9,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 3,
+    "titre": "Comment faire le ménage ?",
+    "sujet": "docker rm, docker rm -f, docker rmi, --rm",
+    "groupe": "Docker",
+    "etape_groupe": 1
+  },
+  {
+    "id": 414,
+    "module": "Outils",
+    "etape": 9,
+    "etape_titre": "Docker : image et conteneur",
+    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "numero": 4,
+    "titre": "Comment savoir pourquoi un conteneur s'arrête ?",
+    "sujet": "docker logs, code de sortie",
+    "groupe": "Docker",
+    "etape_groupe": 1
+  },
+  {
+    "id": 421,
+    "module": "Outils",
+    "etape": 10,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 1,
+    "titre": "Comment fabriquer sa propre image ?",
+    "sujet": "Dockerfile : FROM, WORKDIR, COPY, CMD",
+    "groupe": "Docker",
+    "etape_groupe": 2
+  },
+  {
+    "id": 422,
+    "module": "Outils",
+    "etape": 10,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 2,
+    "titre": "Comment installer des bibliothèques dans l'image ?",
+    "sujet": "RUN pip install, requirements.txt",
+    "groupe": "Docker",
+    "etape_groupe": 2
+  },
+  {
+    "id": 423,
+    "module": "Outils",
+    "etape": 10,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 3,
+    "titre": "Pourquoi l'ordre des lignes compte ?",
+    "sujet": "couches, cache de construction",
+    "groupe": "Docker",
+    "etape_groupe": 2
+  },
+  {
+    "id": 424,
+    "module": "Outils",
+    "etape": 10,
+    "etape_titre": "Docker : écrire un Dockerfile",
+    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "numero": 4,
+    "titre": "Comment garder l'image légère ?",
+    "sujet": ".dockerignore, image slim",
+    "groupe": "Docker",
+    "etape_groupe": 2
+  },
+  {
+    "id": 431,
+    "module": "Outils",
+    "etape": 11,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 1,
+    "titre": "Comment joindre un programme qui tourne dans un conteneur ?",
+    "sujet": "ports : -p, curl",
+    "groupe": "Docker",
+    "etape_groupe": 3
+  },
+  {
+    "id": 432,
+    "module": "Outils",
+    "etape": 11,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 2,
+    "titre": "Comment régler un conteneur sans refaire l'image ?",
+    "sujet": "variables : -e, ENV",
+    "groupe": "Docker",
+    "etape_groupe": 3
+  },
+  {
+    "id": 433,
+    "module": "Outils",
+    "etape": 11,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 3,
+    "titre": "Comment garder les données quand le conteneur disparaît ?",
+    "sujet": "volumes : -v nom:/chemin",
+    "groupe": "Docker",
+    "etape_groupe": 3
+  },
+  {
+    "id": 434,
+    "module": "Outils",
+    "etape": 11,
+    "etape_titre": "Docker : ports, variables et volumes",
+    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "numero": 4,
+    "titre": "Comment échanger des fichiers avec un conteneur ?",
+    "sujet": "dossier monté, docker exec",
+    "groupe": "Docker",
+    "etape_groupe": 3
+  },
+  {
+    "id": 441,
+    "module": "Outils",
+    "etape": 12,
+    "etape_titre": "Docker : mettre un modèle en service",
+    "but": "Tu sauras transformer un modèle entraîné en une API que n'importe qui peut lancer avec deux commandes.",
+    "numero": 1,
+    "titre": "Projet : mettre ton modèle de retard en Docker",
+    "sujet": "Projet",
+    "groupe": "Docker",
+    "pastille": "fais d'abord FastAPI",
+    "etape_groupe": 4
+  },
+  {
+    "id": 451,
+    "module": "Outils",
+    "etape": 13,
+    "etape_titre": "Docker Compose : plusieurs services ensemble",
+    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "numero": 1,
+    "titre": "Comment lancer plusieurs conteneurs d'un coup ?",
+    "sujet": "compose.yaml, docker compose up",
+    "groupe": "Docker",
+    "etape_groupe": 5
+  },
+  {
+    "id": 452,
+    "module": "Outils",
+    "etape": 13,
+    "etape_titre": "Docker Compose : plusieurs services ensemble",
+    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "numero": 2,
+    "titre": "Comment les conteneurs se parlent-ils ?",
+    "sujet": "réseau du projet, nom du service",
+    "groupe": "Docker",
+    "etape_groupe": 5
+  },
+  {
+    "id": 453,
+    "module": "Outils",
+    "etape": 13,
+    "etape_titre": "Docker Compose : plusieurs services ensemble",
+    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "numero": 3,
+    "titre": "Comment arrêter et nettoyer un projet Compose ?",
+    "sujet": "stop, down, down -v",
+    "groupe": "Docker",
+    "etape_groupe": 5
+  },
+  {
+    "id": 461,
+    "module": "Outils",
+    "etape": 14,
+    "etape_titre": "Docker : bonnes pratiques",
+    "but": "Tu sauras écrire des images propres et sûres, et assembler un pipeline complet.",
+    "numero": 1,
+    "titre": "Comment écrire une image propre et sûre ?",
+    "sujet": "secrets, utilisateur, versions",
+    "groupe": "Docker",
+    "etape_groupe": 6
+  },
+  {
+    "id": 462,
+    "module": "Outils",
+    "etape": 14,
+    "etape_titre": "Docker : bonnes pratiques",
+    "but": "Tu sauras écrire des images propres et sûres, et assembler un pipeline complet.",
+    "numero": 2,
+    "titre": "Mini-projet : un pipeline ETL avec Compose",
+    "sujet": "Mini-projet",
+    "groupe": "Docker",
+    "etape_groupe": 6
+  },
+  {
+    "id": 435,
+    "module": "Outils",
+    "etape": 15,
+    "etape_titre": "Construire une API",
+    "but": "Tu sauras écrire une API FastAPI qui reçoit des paramètres, sert ton modèle et se teste avant d'être livrée.",
+    "numero": 1,
+    "titre": "Qu'est-ce qu'une API, et comment lui poser une question ?",
+    "sujet": "Adresse, JSON, codes 200/404/422",
+    "groupe": "FastAPI",
+    "etape_groupe": 1
+  },
+  {
+    "id": 436,
+    "module": "Outils",
+    "etape": 15,
+    "etape_titre": "Construire une API",
+    "but": "Tu sauras écrire une API FastAPI qui reçoit des paramètres, sert ton modèle et se teste avant d'être livrée.",
+    "numero": 2,
+    "titre": "Comment écrire sa première API ?",
+    "sujet": "FastAPI(), @app.get",
+    "groupe": "FastAPI",
+    "etape_groupe": 1
+  },
+  {
+    "id": 437,
+    "module": "Outils",
+    "etape": 15,
+    "etape_titre": "Construire une API",
+    "but": "Tu sauras écrire une API FastAPI qui reçoit des paramètres, sert ton modèle et se teste avant d'être livrée.",
+    "numero": 3,
+    "titre": "Comment une API reçoit-elle des paramètres ?",
+    "sujet": "Paramètres, types, HTTPException",
+    "groupe": "FastAPI",
+    "etape_groupe": 1
+  },
+  {
+    "id": 438,
+    "module": "Outils",
+    "etape": 15,
+    "etape_titre": "Construire une API",
+    "but": "Tu sauras écrire une API FastAPI qui reçoit des paramètres, sert ton modèle et se teste avant d'être livrée.",
+    "numero": 4,
+    "titre": "Comment servir un modèle avec une API ?",
+    "sujet": "Charger le modèle, prédire",
+    "groupe": "FastAPI",
+    "etape_groupe": 1
+  },
+  {
+    "id": 439,
+    "module": "Outils",
+    "etape": 15,
+    "etape_titre": "Construire une API",
+    "but": "Tu sauras écrire une API FastAPI qui reçoit des paramètres, sert ton modèle et se teste avant d'être livrée.",
+    "numero": 5,
+    "titre": "Comment vérifier son API avant de la livrer ?",
+    "sujet": "TestClient, assert",
+    "groupe": "FastAPI",
+    "etape_groupe": 1
+  },
+  {
+    "id": 901,
+    "module": "Outils",
+    "etape": 16,
+    "etape_titre": "pytest : premiers tests",
+    "but": "Tu sauras écrire un test, le lancer avec pytest et lire ce qu'il dit quand il échoue.",
+    "numero": 1,
+    "titre": "À quoi sert un test ?",
+    "sujet": "assert, def test_, pytest",
+    "groupe": "pytest",
+    "etape_groupe": 1
+  },
+  {
+    "id": 902,
+    "module": "Outils",
+    "etape": 16,
+    "etape_titre": "pytest : premiers tests",
+    "but": "Tu sauras écrire un test, le lancer avec pytest et lire ce qu'il dit quand il échoue.",
+    "numero": 2,
+    "titre": "Comment lire un test qui échoue ?",
+    "sujet": "obtenu et attendu, chercher le bug",
+    "groupe": "pytest",
+    "etape_groupe": 1
+  },
+  {
+    "id": 903,
+    "module": "Outils",
+    "etape": 16,
+    "etape_titre": "pytest : premiers tests",
+    "but": "Tu sauras écrire un test, le lancer avec pytest et lire ce qu'il dit quand il échoue.",
+    "numero": 3,
+    "titre": "Que faut-il tester, et comment nommer ses tests ?",
+    "sujet": "Choisir les cas, nommer, un test par idée",
+    "groupe": "pytest",
+    "etape_groupe": 1
+  },
+  {
+    "id": 911,
+    "module": "Outils",
+    "etape": 17,
+    "etape_titre": "pytest : bien tester",
+    "but": "Tu sauras choisir les bons cas : les cas limites, les nombres à virgule avec approx, les erreurs avec raises.",
+    "numero": 1,
+    "titre": "Quels cas limites tester ?",
+    "sujet": "Liste vide, valeur manquante, zéro",
+    "groupe": "pytest",
+    "etape_groupe": 2
+  },
+  {
+    "id": 912,
+    "module": "Outils",
+    "etape": 17,
+    "etape_titre": "pytest : bien tester",
+    "but": "Tu sauras choisir les bons cas : les cas limites, les nombres à virgule avec approx, les erreurs avec raises.",
+    "numero": 2,
+    "titre": "Comment tester des nombres à virgule ?",
+    "sujet": "pytest.approx",
+    "groupe": "pytest",
+    "etape_groupe": 2
+  },
+  {
+    "id": 913,
+    "module": "Outils",
+    "etape": 17,
+    "etape_titre": "pytest : bien tester",
+    "but": "Tu sauras choisir les bons cas : les cas limites, les nombres à virgule avec approx, les erreurs avec raises.",
+    "numero": 3,
+    "titre": "Comment vérifier qu'une erreur est bien levée ?",
+    "sujet": "pytest.raises, match",
+    "groupe": "pytest",
+    "etape_groupe": 2
+  },
+  {
+    "id": 921,
+    "module": "Outils",
+    "etape": 18,
+    "etape_titre": "pytest : tester sans se répéter",
+    "but": "Tu sauras tester beaucoup de cas en peu de lignes, et préparer des données de test réutilisables.",
+    "numero": 1,
+    "titre": "Comment tester beaucoup de cas sans copier-coller ?",
+    "sujet": "@pytest.mark.parametrize",
+    "groupe": "pytest",
+    "etape_groupe": 3
+  },
+  {
+    "id": 922,
+    "module": "Outils",
+    "etape": 18,
+    "etape_titre": "pytest : tester sans se répéter",
+    "but": "Tu sauras tester beaucoup de cas en peu de lignes, et préparer des données de test réutilisables.",
+    "numero": 2,
+    "titre": "Comment préparer des données de test une seule fois ?",
+    "sujet": "@pytest.fixture",
+    "groupe": "pytest",
+    "etape_groupe": 3
+  },
+  {
+    "id": 923,
+    "module": "Outils",
+    "etape": 18,
+    "etape_titre": "pytest : tester sans se répéter",
+    "but": "Tu sauras tester beaucoup de cas en peu de lignes, et préparer des données de test réutilisables.",
+    "numero": 3,
+    "titre": "Comment tester une fonction qui écrit un fichier ?",
+    "sujet": "tmp_path",
+    "groupe": "pytest",
+    "etape_groupe": 3
+  },
+  {
+    "id": 931,
+    "module": "Outils",
+    "etape": 19,
+    "etape_titre": "pytest : tester un projet data",
+    "but": "Tu sauras tester une fonction pandas, une étape de pipeline et une API, comme dans un vrai projet.",
+    "numero": 1,
+    "titre": "Comment tester une fonction de nettoyage pandas ?",
+    "sujet": "Tester un DataFrame : lignes, colonnes, valeurs",
+    "groupe": "pytest",
+    "etape_groupe": 4
+  },
+  {
+    "id": 932,
+    "module": "Outils",
+    "etape": 19,
+    "etape_titre": "pytest : tester un projet data",
+    "but": "Tu sauras tester une fonction pandas, une étape de pipeline et une API, comme dans un vrai projet.",
+    "numero": 2,
+    "titre": "Comment tester une API FastAPI ?",
+    "sujet": "TestClient, status_code, json()",
+    "groupe": "pytest",
+    "etape_groupe": 4
+  },
+  {
+    "id": 933,
+    "module": "Outils",
+    "etape": 19,
+    "etape_titre": "pytest : tester un projet data",
+    "but": "Tu sauras tester une fonction pandas, une étape de pipeline et une API, comme dans un vrai projet.",
+    "numero": 3,
+    "titre": "Mini-projet : tester un pipeline de bout en bout",
+    "sujet": "fixture + tmp_path + tests d'étape et de bout en bout",
+    "groupe": "pytest",
+    "etape_groupe": 4
+  },
+  {
     "id": 401,
     "module": "Ingénierie de données",
     "etape": 1,
@@ -971,7 +1817,7 @@
     "numero": 1,
     "titre": "Comment interroger une base ?",
     "sujet": "SELECT, WHERE, ORDER BY",
-    "conseil": "les Fondements (étape 3 : les tableaux)"
+    "conseil": "les Fondements (étape « Les tableaux »)"
   },
   {
     "id": 402,
@@ -1024,322 +1870,181 @@
     "sujet": "Mini-projet"
   },
   {
-    "id": 411,
+    "id": 701,
     "module": "Ingénierie de données",
     "etape": 2,
-    "etape_titre": "Docker : image et conteneur",
-    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "etape_titre": "Modéliser les données",
+    "but": "Tu sauras ranger un export plat en tables de faits et de dimensions, et répondre à une question de tableau de bord avec un schéma en étoile.",
     "numero": 1,
-    "titre": "À quoi sert Docker ?",
-    "sujet": "image, conteneur, docker run, docker ps",
-    "conseil": "l'étape SQL juste avant n'est pas obligatoire"
+    "titre": "Comment ranger un export plat en faits et en dimensions ?",
+    "sujet": "Faits et dimensions"
   },
   {
-    "id": 412,
+    "id": 702,
     "module": "Ingénierie de données",
     "etape": 2,
-    "etape_titre": "Docker : image et conteneur",
-    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "etape_titre": "Modéliser les données",
+    "but": "Tu sauras ranger un export plat en tables de faits et de dimensions, et répondre à une question de tableau de bord avec un schéma en étoile.",
     "numero": 2,
-    "titre": "Comment lancer un programme qui tourne en continu ?",
-    "sujet": "docker run -d, docker stop, docker start"
+    "titre": "Comment répondre à une question avec un schéma en étoile ?",
+    "sujet": "Schéma en étoile"
   },
   {
-    "id": 413,
+    "id": 703,
     "module": "Ingénierie de données",
     "etape": 2,
-    "etape_titre": "Docker : image et conteneur",
-    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
+    "etape_titre": "Modéliser les données",
+    "but": "Tu sauras ranger un export plat en tables de faits et de dimensions, et répondre à une question de tableau de bord avec un schéma en étoile.",
     "numero": 3,
-    "titre": "Comment faire le ménage ?",
-    "sujet": "docker rm, docker rm -f, docker rmi, --rm"
+    "titre": "Que décrit une ligne, et comment vérifier les clés ?",
+    "sujet": "Grain, clés uniques"
   },
   {
-    "id": 414,
-    "module": "Ingénierie de données",
-    "etape": 2,
-    "etape_titre": "Docker : image et conteneur",
-    "but": "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête.",
-    "numero": 4,
-    "titre": "Comment savoir pourquoi un conteneur s'arrête ?",
-    "sujet": "docker logs, code de sortie"
-  },
-  {
-    "id": 421,
+    "id": 711,
     "module": "Ingénierie de données",
     "etape": 3,
-    "etape_titre": "Docker : écrire un Dockerfile",
-    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "etape_titre": "La qualité des données",
+    "but": "Tu sauras contrôler un fichier avant de le charger : repérer les doublons, les trous et les valeurs impossibles, écrire tes règles, et mettre de côté les lignes douteuses.",
     "numero": 1,
-    "titre": "Comment fabriquer sa propre image ?",
-    "sujet": "Dockerfile : FROM, WORKDIR, COPY, CMD"
+    "titre": "Comment repérer les problèmes d'un fichier avant de le charger ?",
+    "sujet": "Doublons, vides, valeurs impossibles"
   },
   {
-    "id": 422,
+    "id": 712,
     "module": "Ingénierie de données",
     "etape": 3,
-    "etape_titre": "Docker : écrire un Dockerfile",
-    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "etape_titre": "La qualité des données",
+    "but": "Tu sauras contrôler un fichier avant de le charger : repérer les doublons, les trous et les valeurs impossibles, écrire tes règles, et mettre de côté les lignes douteuses.",
     "numero": 2,
-    "titre": "Comment installer des bibliothèques dans l'image ?",
-    "sujet": "RUN pip install, requirements.txt"
+    "titre": "Comment écrire des règles de qualité qu'on réutilise ?",
+    "sujet": "Règles de qualité"
   },
   {
-    "id": 423,
+    "id": 713,
     "module": "Ingénierie de données",
     "etape": 3,
-    "etape_titre": "Docker : écrire un Dockerfile",
-    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
+    "etape_titre": "La qualité des données",
+    "but": "Tu sauras contrôler un fichier avant de le charger : repérer les doublons, les trous et les valeurs impossibles, écrire tes règles, et mettre de côté les lignes douteuses.",
     "numero": 3,
-    "titre": "Pourquoi l'ordre des lignes compte ?",
-    "sujet": "couches, cache de construction"
+    "titre": "Que faire des lignes qui ne passent pas les règles ?",
+    "sujet": "Clés orphelines, quarantaine"
   },
   {
-    "id": 424,
-    "module": "Ingénierie de données",
-    "etape": 3,
-    "etape_titre": "Docker : écrire un Dockerfile",
-    "but": "Tu sauras fabriquer l'image de ton propre programme, avec ses bibliothèques, rapide à reconstruire et légère.",
-    "numero": 4,
-    "titre": "Comment garder l'image légère ?",
-    "sujet": ".dockerignore, image slim"
-  },
-  {
-    "id": 431,
+    "id": 721,
     "module": "Ingénierie de données",
     "etape": 4,
-    "etape_titre": "Docker : ports, variables et volumes",
-    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "etape_titre": "Formats et stockage",
+    "but": "Tu sauras choisir entre CSV et Parquet, garder les bons types, et ranger un historique en partitions pour ne lire que ce dont tu as besoin.",
     "numero": 1,
-    "titre": "Comment joindre un programme qui tourne dans un conteneur ?",
-    "sujet": "ports : -p, curl"
+    "titre": "Que perd un fichier CSV en route ?",
+    "sujet": "Types perdus en CSV"
   },
   {
-    "id": 432,
+    "id": 722,
     "module": "Ingénierie de données",
     "etape": 4,
-    "etape_titre": "Docker : ports, variables et volumes",
-    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "etape_titre": "Formats et stockage",
+    "but": "Tu sauras choisir entre CSV et Parquet, garder les bons types, et ranger un historique en partitions pour ne lire que ce dont tu as besoin.",
     "numero": 2,
-    "titre": "Comment régler un conteneur sans refaire l'image ?",
-    "sujet": "variables : -e, ENV"
+    "titre": "Pourquoi les entrepôts rangent-ils leurs données en Parquet ?",
+    "sujet": "Parquet et DuckDB"
   },
   {
-    "id": 433,
+    "id": 723,
     "module": "Ingénierie de données",
     "etape": 4,
-    "etape_titre": "Docker : ports, variables et volumes",
-    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
+    "etape_titre": "Formats et stockage",
+    "but": "Tu sauras choisir entre CSV et Parquet, garder les bons types, et ranger un historique en partitions pour ne lire que ce dont tu as besoin.",
     "numero": 3,
-    "titre": "Comment garder les données quand le conteneur disparaît ?",
-    "sujet": "volumes : -v nom:/chemin"
+    "titre": "Comment ranger un gros historique pour ne lire que le nécessaire ?",
+    "sujet": "Partitions"
   },
   {
-    "id": 434,
-    "module": "Ingénierie de données",
-    "etape": 4,
-    "etape_titre": "Docker : ports, variables et volumes",
-    "but": "Tu sauras joindre un conteneur, le régler sans refaire l'image, garder ses données et échanger des fichiers avec lui.",
-    "numero": 4,
-    "titre": "Comment échanger des fichiers avec un conteneur ?",
-    "sujet": "dossier monté, docker exec"
-  },
-  {
-    "id": 441,
+    "id": 731,
     "module": "Ingénierie de données",
     "etape": 5,
-    "etape_titre": "Docker : mettre un modèle en service",
-    "but": "Tu sauras transformer un modèle entraîné en une API que n'importe qui peut lancer avec deux commandes.",
+    "etape_titre": "Les pipelines ETL",
+    "but": "Tu sauras écrire un pipeline qui extrait un fichier, le nettoie et le charge dans une base, qu'on peut relancer sans doublon, et qui ne charge que les nouveaux jours.",
     "numero": 1,
-    "titre": "Projet : mettre ton modèle de retard en Docker",
-    "sujet": "Projet"
+    "titre": "Comment écrire un pipeline ETL ?",
+    "sujet": "Extraire, transformer, charger"
   },
   {
-    "id": 451,
+    "id": 732,
     "module": "Ingénierie de données",
-    "etape": 6,
-    "etape_titre": "Docker Compose : plusieurs services ensemble",
-    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
-    "numero": 1,
-    "titre": "Comment lancer plusieurs conteneurs d'un coup ?",
-    "sujet": "compose.yaml, docker compose up"
-  },
-  {
-    "id": 452,
-    "module": "Ingénierie de données",
-    "etape": 6,
-    "etape_titre": "Docker Compose : plusieurs services ensemble",
-    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "etape": 5,
+    "etape_titre": "Les pipelines ETL",
+    "but": "Tu sauras écrire un pipeline qui extrait un fichier, le nettoie et le charge dans une base, qu'on peut relancer sans doublon, et qui ne charge que les nouveaux jours.",
     "numero": 2,
-    "titre": "Comment les conteneurs se parlent-ils ?",
-    "sujet": "réseau du projet, nom du service"
+    "titre": "Comment relancer un pipeline sans créer de doublons ?",
+    "sujet": "Idempotence"
   },
   {
-    "id": 453,
+    "id": 733,
     "module": "Ingénierie de données",
-    "etape": 6,
-    "etape_titre": "Docker Compose : plusieurs services ensemble",
-    "but": "Tu sauras décrire et lancer un projet de plusieurs conteneurs, qui se parlent par leur nom.",
+    "etape": 5,
+    "etape_titre": "Les pipelines ETL",
+    "but": "Tu sauras écrire un pipeline qui extrait un fichier, le nettoie et le charge dans une base, qu'on peut relancer sans doublon, et qui ne charge que les nouveaux jours.",
     "numero": 3,
-    "titre": "Comment arrêter et nettoyer un projet Compose ?",
-    "sujet": "stop, down, down -v"
+    "titre": "Comment ne charger que les nouveaux jours ?",
+    "sujet": "Chargement incrémental"
   },
   {
-    "id": 461,
+    "id": 734,
     "module": "Ingénierie de données",
-    "etape": 7,
-    "etape_titre": "Docker : bonnes pratiques",
-    "but": "Tu sauras écrire des images propres et sûres, et assembler un pipeline complet.",
-    "numero": 1,
-    "titre": "Comment écrire une image propre et sûre ?",
-    "sujet": "secrets, utilisateur, versions"
-  },
-  {
-    "id": 462,
-    "module": "Ingénierie de données",
-    "etape": 7,
-    "etape_titre": "Docker : bonnes pratiques",
-    "but": "Tu sauras écrire des images propres et sûres, et assembler un pipeline complet.",
-    "numero": 2,
-    "titre": "Mini-projet : un pipeline ETL avec Compose",
+    "etape": 5,
+    "etape_titre": "Les pipelines ETL",
+    "but": "Tu sauras écrire un pipeline qui extrait un fichier, le nettoie et le charge dans une base, qu'on peut relancer sans doublon, et qui ne charge que les nouveaux jours.",
+    "numero": 4,
+    "titre": "Mini-projet : le pipeline du matin",
     "sujet": "Mini-projet"
   },
   {
-    "id": 471,
+    "id": 741,
     "module": "Ingénierie de données",
-    "etape": 8,
-    "etape_titre": "Git : premiers pas",
-    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "etape": 6,
+    "etape_titre": "Orchestrer un pipeline",
+    "but": "Tu sauras faire ce que fait un orchestrateur comme Airflow : lancer les tâches dans l'ordre de leurs dépendances, relancer une tâche qui échoue, et rattraper les jours manqués.",
     "numero": 1,
-    "titre": "À quoi sert Git ?",
-    "sujet": "dépôt, git init, git status"
+    "titre": "Dans quel ordre lancer les tâches d'un pipeline ?",
+    "sujet": "Dépendances, DAG"
   },
   {
-    "id": 472,
+    "id": 742,
     "module": "Ingénierie de données",
-    "etape": 8,
-    "etape_titre": "Git : premiers pas",
-    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "etape": 6,
+    "etape_titre": "Orchestrer un pipeline",
+    "but": "Tu sauras faire ce que fait un orchestrateur comme Airflow : lancer les tâches dans l'ordre de leurs dépendances, relancer une tâche qui échoue, et rattraper les jours manqués.",
     "numero": 2,
-    "titre": "Comment enregistrer une version ?",
-    "sujet": "git add, git commit, les trois zones"
+    "titre": "Que faire quand une tâche échoue ?",
+    "sujet": "Relances, journal"
   },
   {
-    "id": 473,
+    "id": 743,
     "module": "Ingénierie de données",
-    "etape": 8,
-    "etape_titre": "Git : premiers pas",
-    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
+    "etape": 6,
+    "etape_titre": "Orchestrer un pipeline",
+    "but": "Tu sauras faire ce que fait un orchestrateur comme Airflow : lancer les tâches dans l'ordre de leurs dépendances, relancer une tâche qui échoue, et rattraper les jours manqués.",
     "numero": 3,
-    "titre": "Comment choisir ce qui part dans le commit ?",
-    "sujet": "fichiers modifiés, git commit -a"
-  },
-  {
-    "id": 474,
-    "module": "Ingénierie de données",
-    "etape": 8,
-    "etape_titre": "Git : premiers pas",
-    "but": "Tu sauras créer un dépôt, enregistrer des versions de ton projet et relire leur historique.",
-    "numero": 4,
-    "titre": "Comment relire l'historique ?",
-    "sujet": "git log, git show, HEAD~1"
-  },
-  {
-    "id": 481,
-    "module": "Ingénierie de données",
-    "etape": 9,
-    "etape_titre": "Git : voir et défaire",
-    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
-    "numero": 1,
-    "titre": "Qu'est-ce qui a changé depuis le dernier commit ?",
-    "sujet": "git diff, git diff --staged"
-  },
-  {
-    "id": 482,
-    "module": "Ingénierie de données",
-    "etape": 9,
-    "etape_titre": "Git : voir et défaire",
-    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
-    "numero": 2,
-    "titre": "Comment annuler une modification ?",
-    "sujet": "git restore, git restore --staged"
-  },
-  {
-    "id": 483,
-    "module": "Ingénierie de données",
-    "etape": 9,
-    "etape_titre": "Git : voir et défaire",
-    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
-    "numero": 3,
-    "titre": "Comment défaire un commit déjà enregistré ?",
-    "sujet": "git revert, git commit --amend"
-  },
-  {
-    "id": 484,
-    "module": "Ingénierie de données",
-    "etape": 9,
-    "etape_titre": "Git : voir et défaire",
-    "but": "Tu sauras relire tes changements, revenir en arrière sans danger et choisir ce que Git ignore.",
-    "numero": 4,
-    "titre": "Comment dire à Git d'ignorer des fichiers ?",
-    "sujet": ".gitignore"
-  },
-  {
-    "id": 491,
-    "module": "Ingénierie de données",
-    "etape": 10,
-    "etape_titre": "Git : les branches et GitHub",
-    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
-    "numero": 1,
-    "titre": "Comment essayer une idée sans casser main ?",
-    "sujet": "git branch, git switch -c"
-  },
-  {
-    "id": 492,
-    "module": "Ingénierie de données",
-    "etape": 10,
-    "etape_titre": "Git : les branches et GitHub",
-    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
-    "numero": 2,
-    "titre": "Comment rapatrier une branche dans main ?",
-    "sujet": "git merge, commit de fusion"
-  },
-  {
-    "id": 493,
-    "module": "Ingénierie de données",
-    "etape": 10,
-    "etape_titre": "Git : les branches et GitHub",
-    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
-    "numero": 3,
-    "titre": "Que faire en cas de conflit ?",
-    "sujet": "conflit de fusion, marques <<<<<<<"
-  },
-  {
-    "id": 494,
-    "module": "Ingénierie de données",
-    "etape": 10,
-    "etape_titre": "Git : les branches et GitHub",
-    "but": "Tu sauras essayer une idée dans une branche, la fusionner, régler un conflit et travailler à plusieurs sur GitHub.",
-    "numero": 4,
-    "titre": "Comment travailler à plusieurs avec GitHub ?",
-    "sujet": "git remote, push, clone, pull"
+    "titre": "Comment planifier un pipeline et rattraper les jours manqués ?",
+    "sujet": "Planifier, rattraper"
   },
   {
     "id": 301,
-    "module": "PySpark",
-    "etape": 1,
-    "etape_titre": "Les bases",
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "PySpark : les bases",
     "but": "Tu sauras nettoyer un dossier de fichiers avec Spark.",
     "numero": 1,
     "titre": "Pourquoi Spark ?",
     "sujet": "Session, dossier et partitions",
-    "conseil": "les Fondements et le SQL (Ingénierie de données)"
+    "conseil": "les Fondements et l'étape SQL"
   },
   {
     "id": 302,
-    "module": "PySpark",
-    "etape": 1,
-    "etape_titre": "Les bases",
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "PySpark : les bases",
     "but": "Tu sauras nettoyer un dossier de fichiers avec Spark.",
     "numero": 2,
     "titre": "Pourquoi rien ne se passe ?",
@@ -1348,9 +2053,9 @@
   },
   {
     "id": 303,
-    "module": "PySpark",
-    "etape": 1,
-    "etape_titre": "Les bases",
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "PySpark : les bases",
     "but": "Tu sauras nettoyer un dossier de fichiers avec Spark.",
     "numero": 3,
     "titre": "Comment choisir et ranger les lignes ?",
@@ -1359,9 +2064,9 @@
   },
   {
     "id": 304,
-    "module": "PySpark",
-    "etape": 1,
-    "etape_titre": "Les bases",
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "PySpark : les bases",
     "but": "Tu sauras nettoyer un dossier de fichiers avec Spark.",
     "numero": 4,
     "titre": "Comment créer une colonne ?",
@@ -1370,9 +2075,9 @@
   },
   {
     "id": 305,
-    "module": "PySpark",
-    "etape": 1,
-    "etape_titre": "Les bases",
+    "module": "Ingénierie de données",
+    "etape": 7,
+    "etape_titre": "PySpark : les bases",
     "but": "Tu sauras nettoyer un dossier de fichiers avec Spark.",
     "numero": 5,
     "titre": "Mini-projet : nettoyer un dossier avec Spark",
@@ -1381,9 +2086,9 @@
   },
   {
     "id": 306,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 1,
     "titre": "Quel est le retard moyen par ville ?",
@@ -1392,9 +2097,9 @@
   },
   {
     "id": 307,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 2,
     "titre": "Comment réunir deux gros tableaux ?",
@@ -1403,9 +2108,9 @@
   },
   {
     "id": 308,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 3,
     "titre": "Et si j'écrivais du SQL ?",
@@ -1414,9 +2119,9 @@
   },
   {
     "id": 309,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 4,
     "titre": "Combien de partitions faut-il ?",
@@ -1425,9 +2130,9 @@
   },
   {
     "id": 311,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 5,
     "titre": "Comment classer dans chaque groupe ?",
@@ -1436,9 +2141,9 @@
   },
   {
     "id": 312,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 6,
     "titre": "Comment comparer avec la ligne d'avant ?",
@@ -1447,9 +2152,9 @@
   },
   {
     "id": 310,
-    "module": "PySpark",
-    "etape": 2,
-    "etape_titre": "Regrouper et aller vite",
+    "module": "Ingénierie de données",
+    "etape": 8,
+    "etape_titre": "PySpark : regrouper et aller vite",
     "but": "Tu sauras regrouper, joindre et éviter les calculs coûteux.",
     "numero": 7,
     "titre": "Mini-projet : une chaîne de traitement",

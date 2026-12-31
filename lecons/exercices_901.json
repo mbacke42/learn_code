@@ -1,0 +1,153 @@
+[
+ {
+  "titre": "Ton premier test",
+  "consigne": "Écris test_200_km, qui vérifie que proba_retard(200) vaut 1.",
+  "indice": "def test_200_km(): puis assert proba_retard(200) == 1",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_200_km():\n    assert proba_retard(200) == 1\n",
+  "pourquoi": "Un test, c'est trois lignes : on l'écrit une fois, il veille pour toujours.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_200_km():\n    assert proba_retard(200) == 1\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "proba_retard\\(200\\)",
+     "Teste proba_retard(200)."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Voir un test échouer",
+  "consigne": "Écris exprès un test faux, test_faux, qui affirme que proba_retard(100) vaut 0.6, et regarde ce que dit pytest.",
+  "indice": "assert proba_retard(100) == 0.6 : pytest montrera obtenu 0.5, attendu 0.6.",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_faux():\n    assert proba_retard(100) == 0.6\n",
+  "pourquoi": "Lire un échec, c'est lire deux valeurs : ce qu'on a obtenu, et ce que le test attendait.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_faux():\n    assert proba_retard(100) == 0.6\n",
+   "bravo": "Juste : tu as vu pytest échouer, et tu sais lire pourquoi.",
+   "echecs_attendus": [
+    "test_faux"
+   ],
+   "interdits": [
+    [
+     "test_a_ecrire",
+     "Remplace test_a_ecrire par test_faux."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Attrape le bug : le plafond",
+  "consigne": "Une version cassée de proba_retard oublie le plafond de 1. Écris un test qui passe sur la bonne fonction, et qui ferait échouer cette version cassée.",
+  "indice": "Il faut un trajet de plus de 200 km : 400 km doit donner 1, pas 2.",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_plafond():\n    assert proba_retard(400) == 1\n",
+  "pourquoi": "Un bon test est celui qui échouerait si la fonction était fausse.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_plafond():\n    assert proba_retard(400) == 1\n",
+   "bravo": "Bravo : la version cassée est attrapée.",
+   "fonction": "proba_retard",
+   "mutants": [
+    {
+     "nom": "oublie le plafond de 1",
+     "code": "def proba_retard(distance):\n    return round(distance / 200, 3)\n"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Attrape le bug : le diviseur",
+  "consigne": "Cette fois, la version cassée divise par 100 au lieu de 200. Écris un test qui l'attrape.",
+  "indice": "Avec 100 km, la bonne fonction donne 0.5, la cassée donne 1.",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_100_km():\n    assert proba_retard(100) == 0.5\n",
+  "pourquoi": "Un test sur 500 km ne l'attraperait pas : les deux versions donnent 1. Il faut un cas où elles diffèrent.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_100_km():\n    assert proba_retard(100) == 0.5\n",
+   "bravo": "Bravo.",
+   "fonction": "proba_retard",
+   "mutants": [
+    {
+     "nom": "divise par 100 au lieu de 200",
+     "code": "def proba_retard(distance):\n    return round(min(distance / 100, 1), 3)\n"
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Trois bugs d'un coup",
+  "consigne": "Trois versions cassées : sans plafond, divisée par 100, arrondie à l'entier. Écris assez de tests (au moins deux) pour les attraper toutes.",
+  "indice": "Un trajet long pour le plafond ; un trajet dont le résultat a des décimales (50 km donne 0.25) pour les deux autres.",
+  "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_plafond():\n    assert proba_retard(400) == 1\n\n\ndef test_decimales():\n    assert proba_retard(50) == 0.25\n",
+  "pourquoi": "Chaque test vise un risque précis. C'est ainsi qu'on choisit ses tests : en se demandant ce qui pourrait casser.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_plafond():\n    assert proba_retard(400) == 1\n\n\ndef test_decimales():\n    assert proba_retard(50) == 0.25\n",
+   "bravo": "Bravo : trois bugs, tous attrapés.",
+   "fonction": "proba_retard",
+   "mutants": [
+    {
+     "nom": "oublie le plafond de 1",
+     "code": "def proba_retard(distance):\n    return round(distance / 200, 3)\n"
+    },
+    {
+     "nom": "divise par 100 au lieu de 200",
+     "code": "def proba_retard(distance):\n    return round(min(distance / 100, 1), 3)\n"
+    },
+    {
+     "nom": "arrondit à l'entier",
+     "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1))\n"
+    }
+   ],
+   "min_tests": 2
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Une autre fonction",
+  "consigne": "en_retard(minutes) dit si une livraison est en retard : plus de 10 minutes. Trois versions cassées se cachent (>= 10, > 0, < 10). Écris les tests qui les attrapent toutes.",
+  "indice": "Teste juste au seuil (10 : pas en retard), juste après (11 : en retard), et 0.",
+  "code": "def en_retard(minutes):\n    return minutes > 10\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "def en_retard(minutes):\n    return minutes > 10\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_apres_le_seuil():\n    assert en_retard(11) is True\n",
+  "pourquoi": "Le seuil est l'endroit où les bugs se cachent : on teste juste avant, pile dessus, juste après.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "def en_retard(minutes):\n    return minutes > 10\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_apres_le_seuil():\n    assert en_retard(11) is True\n",
+   "bravo": "Bravo : tu as testé autour du seuil.",
+   "fonction": "en_retard",
+   "min_tests": 2,
+   "mutants": [
+    {
+     "nom": ">= 10 au lieu de > 10",
+     "code": "def en_retard(minutes):\n    return minutes >= 10\n"
+    },
+    {
+     "nom": "> 0 au lieu de > 10",
+     "code": "def en_retard(minutes):\n    return minutes > 0\n"
+    },
+    {
+     "nom": "< 10, à l'envers",
+     "code": "def en_retard(minutes):\n    return minutes < 10\n"
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

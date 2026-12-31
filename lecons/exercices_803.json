@@ -1,0 +1,104 @@
+[
+ {
+  "titre": "Les tailles",
+  "consigne": "Montre la liste détaillée de projet_livraisons/donnees.",
+  "indice": "ls -l, puis le chemin.",
+  "code": null,
+  "solution": "ls -l projet_livraisons/donnees",
+  "pourquoi": "La cinquième colonne de ls -l, c'est la taille en octets.",
+  "exercice": {
+   "terminal": true,
+   "solution": "ls -l projet_livraisons/donnees",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Tout, même caché",
+  "consigne": "Montre tout le contenu de Telechargements, même ce qui est caché.",
+  "indice": "ls -a",
+  "code": null,
+  "solution": "ls -a Telechargements",
+  "pourquoi": ". et .. apparaissent toujours avec -a : le dossier lui-même, et celui du dessus.",
+  "exercice": {
+   "terminal": true,
+   "solution": "ls -a Telechargements",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Un seul arbre",
+  "consigne": "Dessine l'arbre du dossier donnees du projet.",
+  "indice": "tree, puis le chemin.",
+  "code": null,
+  "solution": "tree projet_livraisons/donnees",
+  "pourquoi": "tree accepte n'importe quel dossier.",
+  "exercice": {
+   "terminal": true,
+   "solution": "tree projet_livraisons/donnees",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un nom par ligne",
+  "consigne": "Liste Telechargements avec un seul nom par ligne (l'option est le chiffre 1).",
+  "indice": "ls -1",
+  "code": null,
+  "solution": "ls -1 Telechargements",
+  "pourquoi": "Un nom par ligne, c'est pratique pour envoyer la liste à une autre commande : ce sera l'étape « Enchaîner les commandes ».",
+  "exercice": {
+   "terminal": true,
+   "solution": "ls -1 Telechargements",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un fichier caché",
+  "consigne": "Crée un fichier caché .env dans projet_livraisons avec touch, puis montre tout le contenu du projet.",
+  "indice": "touch projet_livraisons/.env, puis ls -a.",
+  "code": null,
+  "solution": "touch projet_livraisons/.env\nls -a projet_livraisons",
+  "pourquoi": "Le fichier .env existe, mais ls tout seul ne le montrerait pas : c'est voulu, il contient souvent des mots de passe.",
+  "exercice": {
+   "terminal": true,
+   "solution": "touch projet_livraisons/.env\nls -a projet_livraisons",
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "L'inventaire",
+  "consigne": "Dessine l'arbre de tout ton dossier personnel, puis la liste détaillée de projet_livraisons.",
+  "indice": "tree, puis ls -l projet_livraisons.",
+  "code": null,
+  "solution": "tree\nls -l projet_livraisons",
+  "pourquoi": "Deux vues complémentaires : l'arbre pour la forme, ls -l pour les détails.",
+  "exercice": {
+   "terminal": true,
+   "solution": "tree\nls -l projet_livraisons",
+   "bravo": "Bravo."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

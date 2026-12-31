@@ -1,336 +1,336 @@
 {
-  "id": 123,
-  "module": "Fondements Python pour la data",
-  "etape": 5,
-  "numero": 3,
-  "titre": "Que racontent mes chiffres ?",
-  "intro": "Dix trajets, presque tous autour de 32 minutes, et un camion bloqué 212 minutes. Un seul nombre ne peut pas raconter ça : il faut savoir lequel choisir.",
-  "deja": "Calculer une moyenne et filtrer des lignes.",
-  "nouveau": "Comparer moyenne et médiane, mesurer la dispersion, et repérer une valeur bizarre.",
-  "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nmoyenne = delais[\"minutes\"].mean()\nmediane = delais[\"minutes\"].median()\necart_type = delais[\"minutes\"].std()\nprint(moyenne, mediane, ecart_type)\nprint(delais[\"minutes\"].describe())",
-  "explications": {
-    "1": {
-      "fr": "Charge Pandas.",
-      "morceaux": [
-        [
-          "as pd",
-          "son surnom habituel"
-        ]
-      ],
-      "sans": "pd n'existe pas, et la ligne 3 plante."
-    },
-    "3": {
-      "fr": "Lit le fichier et le range dans un tableau.",
-      "morceaux": [
-        [
-          "delais",
-          "10 trajets, avec leur durée en minutes"
-        ]
-      ],
-      "sans": "delais n'existe pas, et la ligne suivante plante."
-    },
-    "4": {
-      "fr": "Calcule la moyenne.",
-      "morceaux": [
-        [
-          "50",
-          "aucun trajet n'a duré environ 50 minutes"
-        ],
-        [
-          "pourquoi",
-          "les 212 minutes tirent la moyenne vers le haut"
-        ]
-      ],
-      "sans": "moyenne n'existe pas, et print plante."
-    },
-    "5": {
-      "fr": "Calcule la médiane : la valeur du milieu.",
-      "morceaux": [
-        [
-          "32.5",
-          "la moitié des trajets dure moins, l'autre moitié plus"
-        ],
-        [
-          "le trajet de 212",
-          "il compte comme un seul trajet long, pas plus"
-        ]
-      ],
-      "sans": "mediane n'existe pas, et print plante."
-    },
-    "6": {
-      "fr": "Mesure à quel point les valeurs sont étalées autour de la moyenne.",
-      "morceaux": [
-        [
-          "std",
-          "l'écart-type ; petit si les valeurs se ressemblent"
-        ],
-        [
-          "environ 57",
-          "énorme ici, à cause d'une seule valeur"
-        ]
-      ],
-      "sans": "ecart_type n'existe pas, et print plante."
-    },
-    "7": {
-      "fr": "Affiche les trois nombres.",
-      "morceaux": [
-        [
-          "moyenne et médiane",
-          "très différentes : c'est le signe de valeurs extrêmes"
-        ]
-      ],
-      "sans": "tu ne vois pas ces trois nombres."
-    },
-    "8": {
-      "fr": "Affiche un résumé complet.",
-      "morceaux": [
-        [
-          "describe()",
-          "le nombre, la moyenne, l'écart-type, le minimum, les quartiles et le maximum"
-        ],
-        [
-          "25 %, 75 %",
-          "un quart des valeurs est en dessous du premier, un quart au-dessus du second"
-        ]
-      ],
-      "sans": "tu ne vois pas le résumé."
-    }
+ "id": 123,
+ "module": "Fondements Python pour la data",
+ "etape": 6,
+ "numero": 3,
+ "titre": "Que racontent mes chiffres ?",
+ "intro": "Dix trajets, presque tous autour de 32 minutes, et un camion bloqué 212 minutes. Un seul nombre ne peut pas raconter ça : il faut savoir lequel choisir.",
+ "deja": "Calculer une moyenne et filtrer des lignes.",
+ "nouveau": "Comparer moyenne et médiane, mesurer la dispersion, et repérer une valeur bizarre.",
+ "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nmoyenne = delais[\"minutes\"].mean()\nmediane = delais[\"minutes\"].median()\necart_type = delais[\"minutes\"].std()\nprint(moyenne, mediane, ecart_type)\nprint(delais[\"minutes\"].describe())",
+ "explications": {
+  "1": {
+   "fr": "Charge Pandas.",
+   "morceaux": [
+    [
+     "as pd",
+     "son surnom habituel"
+    ]
+   ],
+   "sans": "pd n'existe pas, et la ligne 3 plante."
   },
-  "deviner": [
-    {
-      "avant": "Cinq salaires : 1800, 1900, 2000, 2100 et 20000.",
-      "ligne": "moyenne = 5560, médiane = 2000",
-      "question": "Quel nombre décrit le mieux un salarié ordinaire ?",
-      "choix": [
-        [
-          "La moyenne",
-          "Non : quatre salariés sur cinq gagnent beaucoup moins."
-        ],
-        [
-          "La médiane",
-          "Oui : elle ne bouge pas, même si le dernier gagne dix fois plus."
-        ],
-        [
-          "Le maximum",
-          "Non : il décrit le cas le plus rare."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "Deux équipes ont 20 minutes de retard moyen. Écart-type : 2 pour A, 18 pour B.",
-      "ligne": "A : 20 ± 2   B : 20 ± 18",
-      "question": "Quelle équipe est la plus prévisible ?",
-      "choix": [
-        [
-          "A",
-          "Oui : ses retards sont tous proches de 20. Tu peux prévenir le client."
-        ],
-        [
-          "B",
-          "Non : chez B, on peut avoir 0 comme 50 minutes."
-        ],
-        [
-          "Elles sont identiques",
-          "Non : la moyenne est la même, pas la régularité."
-        ]
-      ],
-      "bon": 0
-    },
-    {
-      "avant": "Un trajet de 212 minutes, quand les autres durent une demi-heure.",
-      "ligne": "212",
-      "question": "Que faire de cette valeur ?",
-      "choix": [
-        [
-          "La supprimer tout de suite",
-          "Non : c'est peut-être une vraie panne, donc l'information la plus utile."
-        ],
-        [
-          "Chercher ce qui s'est passé, puis décider",
-          "Oui : erreur de saisie ou vrai problème ? Et si tu l'enlèves, dis-le."
-        ],
-        [
-          "La remplacer par la moyenne",
-          "Non : ce serait inventer une donnée."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "Plus il y a de trafic, plus il y a de retard. La corrélation vaut 0.8.",
-      "ligne": "df[\"trafic\"].corr(df[\"retard\"]) = 0.8",
-      "question": "Qu'est-ce que ça prouve ?",
-      "choix": [
-        [
-          "Le trafic cause le retard",
-          "Non : c'est possible, mais ce nombre seul ne le prouve pas. La pluie pourrait causer les deux."
-        ],
-        [
-          "Les deux varient ensemble",
-          "Oui : c'est tout ce que dit une corrélation."
-        ],
-        [
-          "80 % des retards viennent du trafic",
-          "Non : une corrélation n'est pas un pourcentage de causes."
-        ]
-      ],
-      "bon": 1
-    }
-  ],
-  "completer": {
-    "consigne": "On mesure la largeur du paquet central, sans les extrêmes.",
-    "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nq1 = delais[\"minutes\"].quantile(___)\nq3 = delais[\"minutes\"].___(0.75)\necart = q3 ___ q1\nprint(ecart)",
-    "trous": [
-      {
-        "ok": [
-          "0.25",
-          ".25"
-        ],
-        "indice": "Premier trou : un quart, écrit avec un point."
-      },
-      {
-        "ok": [
-          "quantile"
-        ],
-        "indice": "Deuxième trou : le même mot qu'à la ligne du dessus."
-      },
-      {
-        "ok": [
-          "-"
-        ],
-        "indice": "Troisième trou : le signe qui donne une différence."
-      }
-    ],
-    "bravo": "C'est juste : la moitié centrale des trajets tient en 4.5 minutes. Le trajet de 212 n'y change rien."
+  "3": {
+   "fr": "Lit le fichier et le range dans un tableau.",
+   "morceaux": [
+    [
+     "delais",
+     "10 trajets, avec leur durée en minutes"
+    ]
+   ],
+   "sans": "delais n'existe pas, et la ligne suivante plante."
   },
-  "reparer": [
-    {
-      "consigne": "On veut la durée moyenne. Ce code plante, car le tableau contient aussi une colonne de texte.",
-      "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nmoyenne = delais.mean()\nprint(moyenne)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "moyenne": 50.0
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/delais.csv": "donnees/delais_b.csv"
-            },
-            "attendus": {
-              "moyenne": 45.666666666666664
-            }
-          }
-        ],
-        "affiche": [
-          "moyenne"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : on choisit la colonne de nombres avant de calculer.",
-        "fichiers": [
-          "donnees/delais.csv"
-        ]
-      }
-    },
-    {
-      "consigne": "Celui-ci ne plante pas. Tu annonces au client « un trajet ordinaire dure 50 minutes », et pourtant neuf trajets sur dix durent moins de 37 minutes.",
-      "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\ntypique = delais[\"minutes\"].mean()\nprint(typique)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "typique": 32.5
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/delais.csv": "donnees/delais_b.csv"
-            },
-            "attendus": {
-              "typique": 53.0
-            }
-          }
-        ],
-        "affiche": [
-          "typique"
-        ],
-        "erreurs": [
-          {
-            "nom": "typique",
-            "valeur": 50.0,
-            "message": "50, c'est la moyenne, tirée vers le haut par un seul trajet. Quelle mesure donne la valeur du milieu ?"
-          }
-        ],
-        "bravo": "Réparé : avec une valeur extrême, la médiane décrit mieux un trajet ordinaire.",
-        "fichiers": [
-          "donnees/delais.csv"
-        ]
-      }
-    }
-  ],
-  "ecrire": {
-    "consigne": "Lis donnees/delais.csv dans delais. Range la médiane des minutes dans mediane, puis les quantiles 0.25 et 0.75 dans q1 et q3. Une valeur est bizarre si elle s'éloigne du paquet central de plus de 1.5 fois sa largeur : sous q1 - 1.5 * (q3 - q1), ou au-dessus de q3 + 1.5 * (q3 - q1). Garde ces lignes dans bizarres. Affiche mediane.",
-    "indices": [
-      "q1 = delais[\"minutes\"].quantile(0.25), et la même chose avec 0.75 pour q3.",
-      "Range la largeur à part : ecart = q3 - q1",
-      "Deux conditions avec « ou » : delais[(… < …) | (… > …)], avec des parenthèses autour de chacune."
+  "4": {
+   "fr": "Calcule la moyenne.",
+   "morceaux": [
+    [
+     "50",
+     "aucun trajet n'a duré environ 50 minutes"
     ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "mediane": 32.5,
-        "q1": 30.25,
-        "q3": 34.75,
-        "bizarres": {
-          "$tableau": {
-            "trajet": [
-              "T6"
-            ],
-            "minutes": [
-              212
-            ]
-          }
-        }
-      },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/delais.csv": "donnees/delais_b.csv"
-          },
-          "attendus": {
-            "mediane": 53.0,
-            "q1": 50.5,
-            "q3": 54.75,
-            "bizarres": {
-              "$tableau": {
-                "trajet": [
-                  "U4"
-                ],
-                "minutes": [
-                  5
-                ]
-              }
-            }
-          }
-        }
-      ],
-      "affiche": [
-        "mediane"
-      ],
-      "erreurs": [
-        {
-          "nom": "mediane",
-          "valeur": 50.0,
-          "message": "50, c'est la moyenne. La médiane s'écrit .median()."
-        }
-      ],
-      "bravo": "C'est juste, même quand la valeur bizarre est trop petite : je l'ai essayé. C'est la règle des boîtes à moustaches.",
-      "fichiers": [
-        "donnees/delais.csv"
-      ]
-    }
+    [
+     "pourquoi",
+     "les 212 minutes tirent la moyenne vers le haut"
+    ]
+   ],
+   "sans": "moyenne n'existe pas, et print plante."
+  },
+  "5": {
+   "fr": "Calcule la médiane : la valeur du milieu.",
+   "morceaux": [
+    [
+     "32.5",
+     "la moitié des trajets dure moins, l'autre moitié plus"
+    ],
+    [
+     "le trajet de 212",
+     "il compte comme un seul trajet long, pas plus"
+    ]
+   ],
+   "sans": "mediane n'existe pas, et print plante."
+  },
+  "6": {
+   "fr": "Mesure à quel point les valeurs sont étalées autour de la moyenne.",
+   "morceaux": [
+    [
+     "std",
+     "l'écart-type ; petit si les valeurs se ressemblent"
+    ],
+    [
+     "environ 57",
+     "énorme ici, à cause d'une seule valeur"
+    ]
+   ],
+   "sans": "ecart_type n'existe pas, et print plante."
+  },
+  "7": {
+   "fr": "Affiche les trois nombres.",
+   "morceaux": [
+    [
+     "moyenne et médiane",
+     "très différentes : c'est le signe de valeurs extrêmes"
+    ]
+   ],
+   "sans": "tu ne vois pas ces trois nombres."
+  },
+  "8": {
+   "fr": "Affiche un résumé complet.",
+   "morceaux": [
+    [
+     "describe()",
+     "le nombre, la moyenne, l'écart-type, le minimum, les quartiles et le maximum"
+    ],
+    [
+     "25 %, 75 %",
+     "un quart des valeurs est en dessous du premier, un quart au-dessus du second"
+    ]
+   ],
+   "sans": "tu ne vois pas le résumé."
   }
+ },
+ "deviner": [
+  {
+   "avant": "Cinq salaires : 1800, 1900, 2000, 2100 et 20000.",
+   "ligne": "moyenne = 5560, médiane = 2000",
+   "question": "Quel nombre décrit le mieux un salarié ordinaire ?",
+   "choix": [
+    [
+     "La moyenne",
+     "Non : quatre salariés sur cinq gagnent beaucoup moins."
+    ],
+    [
+     "La médiane",
+     "Oui : elle ne bouge pas, même si le dernier gagne dix fois plus."
+    ],
+    [
+     "Le maximum",
+     "Non : il décrit le cas le plus rare."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Deux équipes ont 20 minutes de retard moyen. Écart-type : 2 pour A, 18 pour B.",
+   "ligne": "A : 20 ± 2   B : 20 ± 18",
+   "question": "Quelle équipe est la plus prévisible ?",
+   "choix": [
+    [
+     "A",
+     "Oui : ses retards sont tous proches de 20. Tu peux prévenir le client."
+    ],
+    [
+     "B",
+     "Non : chez B, on peut avoir 0 comme 50 minutes."
+    ],
+    [
+     "Elles sont identiques",
+     "Non : la moyenne est la même, pas la régularité."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Un trajet de 212 minutes, quand les autres durent une demi-heure.",
+   "ligne": "212",
+   "question": "Que faire de cette valeur ?",
+   "choix": [
+    [
+     "La supprimer tout de suite",
+     "Non : c'est peut-être une vraie panne, donc l'information la plus utile."
+    ],
+    [
+     "Chercher ce qui s'est passé, puis décider",
+     "Oui : erreur de saisie ou vrai problème ? Et si tu l'enlèves, dis-le."
+    ],
+    [
+     "La remplacer par la moyenne",
+     "Non : ce serait inventer une donnée."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Plus il y a de trafic, plus il y a de retard. La corrélation vaut 0.8.",
+   "ligne": "df[\"trafic\"].corr(df[\"retard\"]) = 0.8",
+   "question": "Qu'est-ce que ça prouve ?",
+   "choix": [
+    [
+     "Le trafic cause le retard",
+     "Non : c'est possible, mais ce nombre seul ne le prouve pas. La pluie pourrait causer les deux."
+    ],
+    [
+     "Les deux varient ensemble",
+     "Oui : c'est tout ce que dit une corrélation."
+    ],
+    [
+     "80 % des retards viennent du trafic",
+     "Non : une corrélation n'est pas un pourcentage de causes."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "On mesure la largeur du paquet central, sans les extrêmes.",
+  "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nq1 = delais[\"minutes\"].quantile(___)\nq3 = delais[\"minutes\"].___(0.75)\necart = q3 ___ q1\nprint(ecart)",
+  "trous": [
+   {
+    "ok": [
+     "0.25",
+     ".25"
+    ],
+    "indice": "Premier trou : un quart, écrit avec un point."
+   },
+   {
+    "ok": [
+     "quantile"
+    ],
+    "indice": "Deuxième trou : le même mot qu'à la ligne du dessus."
+   },
+   {
+    "ok": [
+     "-"
+    ],
+    "indice": "Troisième trou : le signe qui donne une différence."
+   }
+  ],
+  "bravo": "C'est juste : la moitié centrale des trajets tient en 4.5 minutes. Le trajet de 212 n'y change rien."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut la durée moyenne. Ce code plante, car le tableau contient aussi une colonne de texte.",
+   "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nmoyenne = delais.mean()\nprint(moyenne)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "moyenne": 50.0
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/delais.csv": "donnees/delais_b.csv"
+      },
+      "attendus": {
+       "moyenne": 45.666666666666664
+      }
+     }
+    ],
+    "affiche": [
+     "moyenne"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : on choisit la colonne de nombres avant de calculer.",
+    "fichiers": [
+     "donnees/delais.csv"
+    ]
+   }
+  },
+  {
+   "consigne": "Celui-ci ne plante pas. Tu annonces au client « un trajet ordinaire dure 50 minutes », et pourtant neuf trajets sur dix durent moins de 37 minutes.",
+   "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\ntypique = delais[\"minutes\"].mean()\nprint(typique)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "typique": 32.5
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/delais.csv": "donnees/delais_b.csv"
+      },
+      "attendus": {
+       "typique": 53.0
+      }
+     }
+    ],
+    "affiche": [
+     "typique"
+    ],
+    "erreurs": [
+     {
+      "nom": "typique",
+      "valeur": 50.0,
+      "message": "50, c'est la moyenne, tirée vers le haut par un seul trajet. Quelle mesure donne la valeur du milieu ?"
+     }
+    ],
+    "bravo": "Réparé : avec une valeur extrême, la médiane décrit mieux un trajet ordinaire.",
+    "fichiers": [
+     "donnees/delais.csv"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lis donnees/delais.csv dans delais. Range la médiane des minutes dans mediane, puis les quantiles 0.25 et 0.75 dans q1 et q3. Une valeur est bizarre si elle s'éloigne du paquet central de plus de 1.5 fois sa largeur : sous q1 - 1.5 * (q3 - q1), ou au-dessus de q3 + 1.5 * (q3 - q1). Garde ces lignes dans bizarres. Affiche mediane.",
+  "indices": [
+   "q1 = delais[\"minutes\"].quantile(0.25), et la même chose avec 0.75 pour q3.",
+   "Range la largeur à part : ecart = q3 - q1",
+   "Deux conditions avec « ou » : delais[(… < …) | (… > …)], avec des parenthèses autour de chacune."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "mediane": 32.5,
+    "q1": 30.25,
+    "q3": 34.75,
+    "bizarres": {
+     "$tableau": {
+      "trajet": [
+       "T6"
+      ],
+      "minutes": [
+       212
+      ]
+     }
+    }
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/delais.csv": "donnees/delais_b.csv"
+     },
+     "attendus": {
+      "mediane": 53.0,
+      "q1": 50.5,
+      "q3": 54.75,
+      "bizarres": {
+       "$tableau": {
+        "trajet": [
+         "U4"
+        ],
+        "minutes": [
+         5
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "affiche": [
+    "mediane"
+   ],
+   "erreurs": [
+    {
+     "nom": "mediane",
+     "valeur": 50.0,
+     "message": "50, c'est la moyenne. La médiane s'écrit .median()."
+    }
+   ],
+   "bravo": "C'est juste, même quand la valeur bizarre est trop petite : je l'ai essayé. C'est la règle des boîtes à moustaches.",
+   "fichiers": [
+    "donnees/delais.csv"
+   ]
+  }
+ }
 }

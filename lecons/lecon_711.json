@@ -1,0 +1,281 @@
+{
+ "id": 711,
+ "module": "Ingénierie de données",
+ "etape": 3,
+ "etape_titre": "La qualité des données",
+ "numero": 1,
+ "titre": "Comment repérer les problèmes d'un fichier avant de le charger ?",
+ "intro": "Le fichier des arrivages du matin vient d'un autre logiciel. Personne ne garantit qu'il est propre : une ligne envoyée deux fois, un poids oublié, un poids négatif, un retard de 600 minutes. Si on le charge tel quel, tous les tableaux de bord mentent. Avant de charger, on compte chaque sorte de problème : c'est le rapport de qualité.",
+ "deja": "pandas : isna, les filtres avec des conditions, sum sur des True et False (Fondements, étape « Nettoyer »).",
+ "nouveau": "Compter les lignes en double, les clés répétées, les valeurs vides et les valeurs impossibles.",
+ "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\ndoublons = arrivages.duplicated().sum()\ncles_doublees = arrivages[\"livraison\"].duplicated().sum()\nvides = arrivages[\"poids\"].isna().sum()\nnegatifs = (arrivages[\"poids\"] < 0).sum()\ntrop_longs = (arrivages[\"retard\"] > 240).sum()\nprint(len(arrivages), \"lignes\")\nprint(doublons, cles_doublees, vides, negatifs, trop_longs)",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "L'arrivage du matin : 8 lignes. Regarde-les dans le dessin avant de lire la suite.",
+   "morceaux": [
+    [
+     "NaN",
+     "une case vide dans le CSV"
+    ]
+   ],
+   "sans": "il n'y a rien à contrôler."
+  },
+  "4": {
+   "fr": "Les lignes recopiées à l'identique.",
+   "morceaux": [
+    [
+     "duplicated()",
+     "True pour une ligne déjà vue plus haut, toutes colonnes égales"
+    ],
+    [
+     "sum()",
+     "compte les True"
+    ]
+   ],
+   "sans": "une livraison envoyée deux fois compterait double."
+  },
+  "5": {
+   "fr": "Les numéros de livraison répétés, même si le reste diffère.",
+   "morceaux": [
+    [
+     "[\"livraison\"]",
+     "on regarde seulement la clé"
+    ],
+    [
+     "2",
+     "L22 revient trois fois : une fois vide, deux fois remplie"
+    ]
+   ],
+   "sans": "tu ne verrais qu'un seul des deux doublons de L22."
+  },
+  "6": {
+   "fr": "Les poids vides.",
+   "morceaux": [
+    [
+     "isna()",
+     "True pour chaque case vide"
+    ]
+   ],
+   "sans": "les trous passeraient inaperçus."
+  },
+  "7": {
+   "fr": "Les poids impossibles : un colis ne pèse jamais moins que rien.",
+   "morceaux": [
+    [
+     "< 0",
+     "une condition donne une colonne de True et False"
+    ]
+   ],
+   "sans": "L24 passerait."
+  },
+  "8": {
+   "fr": "Les retards impossibles : plus de 4 heures, c'est une erreur de saisie.",
+   "morceaux": [
+    [
+     "> 240",
+     "la limite vient du métier, pas de Python"
+    ]
+   ],
+   "sans": "L25 passerait."
+  },
+  "9": {
+   "fr": "8 lignes au total.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "10": {
+   "fr": "Le rapport : 1 ligne en double, 2 clés répétées, 1 poids vide, 1 poids négatif, 1 retard impossible.",
+   "morceaux": [
+    [
+     "pourquoi compter",
+     "on décide ensuite : réparer, mettre de côté, ou arrêter le chargement"
+    ]
+   ],
+   "sans": "tu ne vois pas le rapport."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Les lignes 2 et 7 sont identiques : L22, 2026-12-08, 2, 300, 15.",
+   "ligne": "arrivages.duplicated().sum()",
+   "question": "Combien de True ?",
+   "choix": [
+    [
+     "2",
+     "Non : la première apparition n'est pas un doublon."
+    ],
+    [
+     "1",
+     "Oui : seule la copie, plus bas, est marquée."
+    ],
+    [
+     "0",
+     "Non : elles sont bien identiques."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le poids de L22 est vide (NaN).",
+   "ligne": "(arrivages[\"poids\"] < 0).sum()",
+   "question": "La ligne de L22 compte-t-elle ?",
+   "choix": [
+    [
+     "Oui, une case vide vaut 0",
+     "Non : NaN n'est ni plus petit ni plus grand que 0."
+    ],
+    [
+     "Non, une comparaison avec NaN donne False",
+     "Oui : c'est pour ça qu'on compte les vides à part, avec isna."
+    ],
+    [
+     "Ça fait une erreur",
+     "Non : pandas répond False, sans rien dire."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un retard vaut 600 minutes.",
+   "ligne": "Faut-il le corriger à 60 ?",
+   "question": "Que faire ?",
+   "choix": [
+    [
+     "Oui, c'est sûrement une faute de frappe",
+     "Non : tu n'en sais rien. Deviner, c'est inventer une donnée."
+    ],
+    [
+     "Le signaler et le mettre de côté",
+     "Oui : on ne change jamais une donnée sans source. On la met de côté et on prévient qui l'a saisie."
+    ],
+    [
+     "Le garder tel quel",
+     "Non : il fausserait la moyenne des retards."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le rapport de qualité.",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\ndoublons = arrivages.___().sum()\ncles_doublees = arrivages[\"livraison\"].duplicated().sum()\nvides = arrivages[\"poids\"].___().sum()\nnegatifs = (arrivages[\"poids\"] ___ 0).sum()\ntrop_longs = (arrivages[\"retard\"] ___ 240).sum()\nprint(len(arrivages), \"lignes\")\nprint(doublons, cles_doublees, vides, negatifs, trop_longs)",
+  "trous": [
+   {
+    "ok": [
+     "duplicated"
+    ],
+    "indice": "Quelle méthode marque les lignes déjà vues ?"
+   },
+   {
+    "ok": [
+     "isna"
+    ],
+    "indice": "Quelle méthode repère les cases vides ?"
+   },
+   {
+    "ok": [
+     "<"
+    ],
+    "indice": "Un poids impossible est plus petit que 0."
+   },
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "Un retard impossible dépasse 240."
+   }
+  ],
+  "bravo": "C'est juste : tu comptes chaque sorte de problème avant de charger."
+ },
+ "reparer": [
+  {
+   "consigne": "Le contrôle des vides compte toutes les cases remplies au lieu des vides. Répare-le.",
+   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nvides = arrivages[\"poids\"].notna().sum()\nprint(vides)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "vides": 1
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+      },
+      "attendus": {
+       "vides": 1
+      }
+     }
+    ],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : isna pour les vides, notna pour les remplies.",
+    "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nvides = arrivages[\"poids\"].isna().sum()\nprint(vides)"
+   }
+  },
+  {
+   "consigne": "Ce contrôle compte les poids nuls, alors qu'on cherche les poids négatifs. Répare la condition.",
+   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nnegatifs = (arrivages[\"poids\"] == 0).sum()\nprint(negatifs)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "negatifs": 1
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+      },
+      "attendus": {
+       "negatifs": 1
+      }
+     }
+    ],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : la condition dit exactement ce qu'on cherche.",
+    "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nnegatifs = (arrivages[\"poids\"] < 0).sum()\nprint(negatifs)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Complète le rapport : retards_vides (le nombre de retards vides), gros_colis (le nombre de poids au-dessus de 250 kg) et jours (le nombre de jours différents).",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "indices": [
+   "arrivages[\"retard\"].isna().sum()",
+   "(arrivages[\"poids\"] > 250).sum()",
+   "arrivages[\"jour\"].nunique()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "retards_vides": 1,
+    "gros_colis": 2,
+    "jours": 2
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "retards_vides": 0,
+      "gros_colis": 1,
+      "jours": 2
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ton rapport marche sur n'importe quel arrivage.",
+   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nretards_vides = arrivages[\"retard\"].isna().sum()\ngros_colis = (arrivages[\"poids\"] > 250).sum()\njours = arrivages[\"jour\"].nunique()"
+  }
+ }
+}

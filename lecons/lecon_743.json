@@ -1,0 +1,318 @@
+{
+ "id": 743,
+ "module": "Ingénierie de données",
+ "etape": 6,
+ "etape_titre": "Orchestrer un pipeline",
+ "numero": 3,
+ "titre": "Comment planifier un pipeline et rattraper les jours manqués ?",
+ "intro": "Un pipeline tourne tout seul, chaque matin à 6 h : on dit qu'il est planifié. Sur un serveur, la règle s'écrit souvent en cron : « 0 6 * * * » veut dire « à 6 h 00, tous les jours ». Mais un serveur s'éteint, un week-end se passe mal. Un bon orchestrateur retient le dernier jour réussi, et à son réveil il lance tous les jours manqués, dans l'ordre. Airflow appelle ça le rattrapage (catchup, ou backfill).",
+ "deja": "Les dates en Python, les leçons précédentes, et l'incrémental (étape « Les pipelines ETL »).",
+ "nouveau": "Calculer les jours à lancer entre le dernier succès et aujourd'hui avec date et timedelta, et avancer l'état seulement après une réussite.",
+ "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\netat = {\"dernier_succes\": date(2026, 12, 1)}\na_faire = jours_a_lancer(etat[\"dernier_succes\"], date(2026, 12, 4))\nfor jour in a_faire:\n    print(\"pipeline du\", jour)\n    etat[\"dernier_succes\"] = date.fromisoformat(jour)\nprint(a_faire)\nprint(etat[\"dernier_succes\"].isoformat())",
+ "explications": {
+  "1": {
+   "fr": "date pour un jour du calendrier, timedelta pour une durée.",
+   "morceaux": [],
+   "sans": "on ne peut pas compter les jours."
+  },
+  "3": {
+   "fr": "Les jours à lancer : ceux qui suivent le dernier succès, jusqu'à aujourd'hui compris.",
+   "morceaux": [],
+   "sans": "on ne saurait pas quoi rattraper."
+  },
+  "4": {
+   "fr": "La liste à remplir.",
+   "morceaux": [],
+   "sans": "jours n'existe pas."
+  },
+  "5": {
+   "fr": "On part du lendemain du dernier succès.",
+   "morceaux": [
+    [
+     "timedelta(days=1)",
+     "un jour ; date + un jour donne le lendemain, même en fin de mois"
+    ]
+   ],
+   "sans": "on relancerait un jour déjà réussi."
+  },
+  "6": {
+   "fr": "Tant qu'on n'a pas dépassé aujourd'hui.",
+   "morceaux": [
+    [
+     "<=",
+     "aujourd'hui compris"
+    ]
+   ],
+   "sans": "le jour même ne serait jamais lancé."
+  },
+  "7": {
+   "fr": "On note le jour, en texte AAAA-MM-JJ.",
+   "morceaux": [
+    [
+     "isoformat()",
+     "« 2026-12-02 » : le format des noms de fichiers"
+    ]
+   ],
+   "sans": "la liste resterait vide."
+  },
+  "8": {
+   "fr": "Jour suivant.",
+   "morceaux": [],
+   "sans": "le while ne finirait jamais."
+  },
+  "9": {
+   "fr": "La liste des jours à lancer.",
+   "morceaux": [],
+   "sans": "on récupère None."
+  },
+  "11": {
+   "fr": "L'état de l'orchestrateur : le dernier jour réussi. En vrai, il est enregistré dans une base ou un fichier.",
+   "morceaux": [],
+   "sans": "on ne saurait pas d'où repartir."
+  },
+  "12": {
+   "fr": "Le serveur était éteint du 2 au 4 : trois jours à rattraper.",
+   "morceaux": [],
+   "sans": "rien à lancer."
+  },
+  "13": {
+   "fr": "On lance chaque jour, dans l'ordre.",
+   "morceaux": [
+    [
+     "dans l'ordre",
+     "le chargement incrémental du 3 suppose que le 2 est chargé"
+    ]
+   ],
+   "sans": "rien n'est rattrapé."
+  },
+  "14": {
+   "fr": "Ici, le pipeline du jour.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "15": {
+   "fr": "Après la réussite seulement, on avance l'état.",
+   "morceaux": [
+    [
+     "fromisoformat",
+     "transforme « 2026-12-02 » en date"
+    ]
+   ],
+   "sans": "si le serveur s'éteint encore, on recommencerait depuis le début, ou pire, on sauterait un jour."
+  },
+  "16": {
+   "fr": "Les trois jours rattrapés.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "17": {
+   "fr": "L'état est à jour : le prochain réveil n'aura rien à rattraper.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "dernier_succes vaut le 2026-12-30.",
+   "ligne": "jours_a_lancer(date(2026, 12, 30), date(2027, 1, 2))",
+   "question": "Que renvoie-t-elle ?",
+   "choix": [
+    [
+     "[\"2026-12-31\", \"2027-01-01\", \"2027-01-02\"]",
+     "Oui : timedelta passe le changement de mois et d'année sans souci."
+    ],
+    [
+     "[\"2026-12-31\"]",
+     "Non : on va jusqu'à aujourd'hui compris."
+    ],
+    [
+     "[]",
+     "Non : trois jours ont été manqués."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "dernier_succes vaut aujourd'hui.",
+   "ligne": "jours_a_lancer(aujourd_hui, aujourd_hui)",
+   "question": "Que renvoie-t-elle ?",
+   "choix": [
+    [
+     "[aujourd'hui]",
+     "Non : on part du lendemain du dernier succès."
+    ],
+    [
+     "[]",
+     "Oui : rien à faire, le pipeline a déjà tourné aujourd'hui."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le pipeline du 3 échoue pendant le rattrapage.",
+   "ligne": "On avance l'état seulement après une réussite.",
+   "question": "Que vaut dernier_succes ?",
+   "choix": [
+    [
+     "Le 4",
+     "Non : le 3 a échoué, on ne peut pas sauter par-dessus."
+    ],
+    [
+     "Le 2",
+     "Oui : le prochain réveil repartira du 3."
+    ],
+    [
+     "Le 1er",
+     "Non : le 2 a réussi."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le rattrapage.",
+  "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + ___(days=1)\n    while j ___ aujourd_hui:\n        jours.append(j.___())\n        j = j + timedelta(days=1)\n    return jours\n\netat = {\"dernier_succes\": date(2026, 12, 1)}\na_faire = jours_a_lancer(etat[\"dernier_succes\"], date(2026, 12, 4))\nfor jour in a_faire:\n    print(\"pipeline du\", jour)\n    etat[\"dernier_succes\"] = date.___(jour)\nprint(a_faire)\nprint(etat[\"dernier_succes\"].isoformat())",
+  "trous": [
+   {
+    "ok": [
+     "timedelta"
+    ],
+    "indice": "Une durée d'un jour : quelle classe de datetime ?"
+   },
+   {
+    "ok": [
+     "<="
+    ],
+    "indice": "Jusqu'à aujourd'hui compris : quel signe ?"
+   },
+   {
+    "ok": [
+     "isoformat"
+    ],
+    "indice": "Quelle méthode écrit une date en AAAA-MM-JJ ?"
+   },
+   {
+    "ok": [
+     "fromisoformat"
+    ],
+    "indice": "Quelle méthode fait l'inverse : du texte vers une date ?"
+   }
+  ],
+  "bravo": "C'est juste : le pipeline rattrape tout seul les jours manqués."
+ },
+ "reparer": [
+  {
+   "consigne": "Le jour même n'est jamais lancé : la boucle s'arrête la veille. Répare la condition.",
+   "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j < aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : <= garde aujourd'hui dans la liste.",
+    "appels": [
+     {
+      "appel": "jours_a_lancer(date(2026, 12, 1), date(2026, 12, 3))",
+      "attendu": [
+       "2026-12-02",
+       "2026-12-03"
+      ]
+     },
+     {
+      "appel": "jours_a_lancer(date(2026, 12, 3), date(2026, 12, 4))",
+      "attendu": [
+       "2026-12-04"
+      ]
+     },
+     {
+      "appel": "jours_a_lancer(date(2026, 12, 4), date(2026, 12, 4))",
+      "attendu": []
+     }
+    ],
+    "solution": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n"
+   }
+  },
+  {
+   "consigne": "Le rattrapage relance le dernier jour réussi. Il faut partir du lendemain.",
+   "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : on ne relance que ce qui n'a pas encore réussi.",
+    "appels": [
+     {
+      "appel": "jours_a_lancer(date(2026, 12, 1), date(2026, 12, 3))",
+      "attendu": [
+       "2026-12-02",
+       "2026-12-03"
+      ]
+     },
+     {
+      "appel": "jours_a_lancer(date(2026, 12, 31), date(2027, 1, 1))",
+      "attendu": [
+       "2027-01-01"
+      ]
+     }
+    ],
+    "solution": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris orchestrer(etat, aujourd_hui, pipeline) : elle lance pipeline(jour) pour chaque jour à rattraper ; après chaque réussite, elle avance etat[\"dernier_succes\"]. Au premier échec (n'importe quelle erreur), elle s'arrête. Elle renvoie la liste des jours réussis.",
+  "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef orchestrer(etat, aujourd_hui, pipeline):\n    pass\n",
+  "indices": [
+   "for jour in jours_a_lancer(etat[\"dernier_succes\"], aujourd_hui):",
+   "try: pipeline(jour)  except Exception: break",
+   "Après le try : etat[\"dernier_succes\"] = date.fromisoformat(jour), faits.append(jour)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : tu as écrit un petit Airflow, avec l'ordre, les relances et le rattrapage.",
+   "appels": [
+    {
+     "avant": "e = {'dernier_succes': date(2026, 12, 1)}",
+     "appel": "orchestrer(e, date(2026, 12, 4), lambda j: None)",
+     "puis": "e['dernier_succes'].isoformat()",
+     "attendu": [
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04"
+     ],
+     "puis_attendu": "2026-12-04",
+     "neuf": true
+    },
+    {
+     "avant": "e = {'dernier_succes': date(2026, 12, 1)}",
+     "appel": "orchestrer(e, date(2026, 12, 5), lambda j: 1 / 0 if j == '2026-12-03' else None)",
+     "puis": "e['dernier_succes'].isoformat()",
+     "aide": "Le 3 échoue : il faut s'arrêter, et l'état reste au 2.",
+     "attendu": [
+      "2026-12-02"
+     ],
+     "puis_attendu": "2026-12-02",
+     "neuf": true
+    },
+    {
+     "avant": "e = {'dernier_succes': date(2026, 12, 4)}",
+     "appel": "orchestrer(e, date(2026, 12, 4), lambda j: None)",
+     "attendu": [],
+     "neuf": true
+    }
+   ],
+   "solution": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef orchestrer(etat, aujourd_hui, pipeline):\n    faits = []\n    for jour in jours_a_lancer(etat[\"dernier_succes\"], aujourd_hui):\n        try:\n            pipeline(jour)\n        except Exception:\n            break\n        etat[\"dernier_succes\"] = date.fromisoformat(jour)\n        faits.append(jour)\n    return faits\n"
+  }
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "id": 723,
+ "module": "Ingénierie de données",
+ "etape": 4,
+ "etape_titre": "Formats et stockage",
+ "numero": 3,
+ "titre": "Comment ranger un gros historique pour ne lire que le nécessaire ?",
+ "intro": "Après trois ans, l'historique des livraisons compte des millions de lignes. Le tableau de bord du matin ne regarde que le mois en cours : pourquoi tout relire ? On range l'historique en partitions, un dossier par mois : mois=2026-10, mois=2026-11… Une question sur décembre n'ouvre que son dossier. C'est ainsi que sont rangés les data lakes, et c'est ce que fait partitionBy en PySpark.",
+ "deja": "Parquet et DuckDB (leçon précédente).",
+ "nouveau": "Écrire un historique partitionné par mois avec PARTITION_BY, lire une seule partition, ou toutes avec hive_partitioning.",
+ "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique' (FORMAT PARQUET, PARTITION_BY (mois))\")\ndossiers = sorted(os.listdir(\"resultats/historique\"))\nprint(dossiers)\ndecembre = duckdb.sql(\"SELECT * FROM 'resultats/historique/mois=2026-12/*.parquet'\").df()\nprint(len(decembre))\ntotal = duckdb.sql(\"SELECT mois, SUM(poids) AS poids FROM read_parquet('resultats/historique/*/*.parquet', hive_partitioning=true) GROUP BY mois ORDER BY mois\").df()\nprint(total)",
+ "explications": {
+  "1": {
+   "fr": "On prend DuckDB.",
+   "morceaux": [],
+   "sans": "duckdb n'existe pas."
+  },
+  "2": {
+   "fr": "os, pour lister les dossiers.",
+   "morceaux": [],
+   "sans": "os n'existe pas."
+  },
+  "3": {
+   "fr": "shutil, pour effacer l'ancien rangement.",
+   "morceaux": [],
+   "sans": "shutil n'existe pas."
+  },
+  "4": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "6": {
+   "fr": "L'historique : douze livraisons sur trois mois.",
+   "morceaux": [],
+   "sans": "il n'y a rien à ranger."
+  },
+  "7": {
+   "fr": "La colonne qui servira à ranger : le mois.",
+   "morceaux": [
+    [
+     "str[:7]",
+     "« 2026-12-01 » devient « 2026-12 »"
+    ]
+   ],
+   "sans": "on n'a rien pour découper."
+  },
+  "8": {
+   "fr": "On efface le rangement d'avant : on repart de zéro à chaque fois.",
+   "morceaux": [
+    [
+     "ignore_errors=True",
+     "pas d'erreur si le dossier n'existe pas encore"
+    ]
+   ],
+   "sans": "les fichiers d'une ancienne écriture se mélangeraient aux nouveaux."
+  },
+  "9": {
+   "fr": "On écrit l'historique, rangé par mois.",
+   "morceaux": [
+    [
+     "TO 'resultats/historique'",
+     "un dossier, plus un fichier"
+    ],
+    [
+     "PARTITION_BY (mois)",
+     "un sous-dossier par valeur de mois"
+    ]
+   ],
+   "sans": "tout serait dans un seul fichier."
+  },
+  "10": {
+   "fr": "Les sous-dossiers créés.",
+   "morceaux": [
+    [
+     "mois=2026-10",
+     "le nom dit la valeur : on l'appelle le rangement « Hive »"
+    ]
+   ],
+   "sans": "tu ne vois pas le rangement."
+  },
+  "11": {
+   "fr": "Un dossier par mois.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "12": {
+   "fr": "On ne lit que décembre : un seul dossier ouvert.",
+   "morceaux": [
+    [
+     "mois=2026-12/*.parquet",
+     "tous les fichiers de ce dossier"
+    ]
+   ],
+   "sans": "on lirait tout l'historique."
+  },
+  "13": {
+   "fr": "5 livraisons en décembre.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "14": {
+   "fr": "Et quand il faut tout, on lit tous les dossiers d'un coup.",
+   "morceaux": [
+    [
+     "*/*.parquet",
+     "tous les fichiers de tous les dossiers"
+    ],
+    [
+     "hive_partitioning=true",
+     "DuckDB retrouve la colonne mois dans le nom des dossiers"
+    ]
+   ],
+   "sans": "pas de total par mois."
+  },
+  "15": {
+   "fr": "Le poids livré chaque mois.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "L'historique a 3 mois différents.",
+   "ligne": "PARTITION_BY (mois)",
+   "question": "Combien de sous-dossiers ?",
+   "choix": [
+    [
+     "1",
+     "Non : un par valeur."
+    ],
+    [
+     "3",
+     "Oui : mois=2026-10, mois=2026-11 et mois=2026-12."
+    ],
+    [
+     "12",
+     "Non : ce serait une partition par livraison."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On partitionne par livraison, au lieu du mois.",
+   "ligne": "PARTITION_BY (livraison)",
+   "question": "Bonne idée ?",
+   "choix": [
+    [
+     "Oui, c'est plus précis",
+     "Non : un dossier par ligne, des millions de minuscules fichiers. Tout devient lent."
+    ],
+    [
+     "Non : on partitionne par une colonne qui a peu de valeurs, et qui sert à filtrer",
+     "Oui : le mois, le pays, le dépôt…"
+    ],
+    [
+     "Peu importe",
+     "Non : le choix change tout."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On relance le programme sans la ligne shutil.rmtree.",
+   "ligne": "Les mêmes données sont réécrites.",
+   "question": "Que risque-t-on ?",
+   "choix": [
+    [
+     "Rien",
+     "Non : selon les réglages, l'écriture plante ou les fichiers s'accumulent."
+    ],
+    [
+     "Des fichiers en trop, ou une erreur",
+     "Oui : c'est pourquoi on efface avant de réécrire, ou on remplace seulement la partition du jour."
+    ],
+    [
+     "Les dossiers changent de nom",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le rangement par mois.",
+  "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].___[:7]\nshutil.___(\"resultats/historique\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique' (FORMAT PARQUET, ___ (mois))\")\ndossiers = sorted(os.listdir(\"resultats/historique\"))\nprint(dossiers)\ndecembre = duckdb.sql(\"SELECT * FROM 'resultats/historique/mois=2026-12/*.parquet'\").df()\nprint(len(decembre))\ntotal = duckdb.sql(\"SELECT mois, SUM(poids) AS poids FROM read_parquet('resultats/historique/*/*.parquet', ___=true) GROUP BY mois ORDER BY mois\").df()\nprint(total)",
+  "trous": [
+   {
+    "ok": [
+     "str"
+    ],
+    "indice": "Pour prendre les 7 premiers caractères d'un texte, on passe par… ?"
+   },
+   {
+    "ok": [
+     "rmtree"
+    ],
+    "indice": "Quelle fonction de shutil efface un dossier et tout son contenu ?"
+   },
+   {
+    "ok": [
+     "PARTITION_BY"
+    ],
+    "indice": "Quel réglage de COPY range un sous-dossier par valeur ?"
+   },
+   {
+    "ok": [
+     "hive_partitioning"
+    ],
+    "indice": "Quel réglage fait retrouver la colonne mois dans le nom des dossiers ?"
+   }
+  ],
+  "bravo": "C'est juste : un historique rangé par mois, où chaque question n'ouvre que ce qu'il lui faut."
+ },
+ "reparer": [
+  {
+   "consigne": "Le rangement crée un dossier par jour au lieu d'un par mois. Répare la colonne de partition.",
+   "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique_r1\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique_r1' (FORMAT PARQUET, PARTITION_BY (jour))\")\ndossiers = sorted(os.listdir(\"resultats/historique_r1\"))\nprint(dossiers)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "dossiers": [
+      "mois=2026-10",
+      "mois=2026-11",
+      "mois=2026-12"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : on range par la colonne qu'on filtre le plus, ici le mois.",
+    "solution": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique_r1\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique_r1' (FORMAT PARQUET, PARTITION_BY (mois))\")\ndossiers = sorted(os.listdir(\"resultats/historique_r1\"))\nprint(dossiers)"
+   }
+  },
+  {
+   "consigne": "On veut les livraisons de novembre, mais la requête lit le dossier d'octobre. Répare le chemin.",
+   "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique_r2\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique_r2' (FORMAT PARQUET, PARTITION_BY (mois))\")\nnovembre = duckdb.sql(\"SELECT * FROM 'resultats/historique_r2/mois=2026-10/*.parquet'\").df()\nnb = len(novembre)\nprint(nb)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nb": 4
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : le nom du dossier dit ce qu'il contient.",
+    "solution": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique_r2\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique_r2' (FORMAT PARQUET, PARTITION_BY (mois))\")\nnovembre = duckdb.sql(\"SELECT * FROM 'resultats/historique_r2/mois=2026-11/*.parquet'\").df()\nnb = len(novembre)\nprint(nb)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Range l'historique par client dans resultats/par_client (efface d'abord l'ancien rangement). Termine par dossiers (la liste triée des sous-dossiers) et nb_client_2 (le nombre de livraisons du client 2, en ne lisant que son dossier).",
+  "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\n",
+  "indices": [
+   "shutil.rmtree(\"resultats/par_client\", ignore_errors=True), puis COPY … TO 'resultats/par_client' (FORMAT PARQUET, PARTITION_BY (client_id))",
+   "sorted(os.listdir(\"resultats/par_client\"))",
+   "Le dossier du client 2 : 'resultats/par_client/client_id=2/*.parquet'"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "dossiers": [
+     "client_id=1",
+     "client_id=2",
+     "client_id=3"
+    ],
+    "nb_client_2": 5
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : un rangement par client, et une lecture qui n'ouvre qu'un dossier.",
+   "requis": [
+    [
+     "PARTITION_BY",
+     "Range avec PARTITION_BY."
+    ]
+   ],
+   "solution": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/par_client\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/par_client' (FORMAT PARQUET, PARTITION_BY (client_id))\")\ndossiers = sorted(os.listdir(\"resultats/par_client\"))\nnb_client_2 = len(duckdb.sql(\"SELECT * FROM 'resultats/par_client/client_id=2/*.parquet'\").df())"
+  }
+ }
+}

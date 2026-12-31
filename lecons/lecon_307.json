@@ -1,7 +1,7 @@
 {
   "id": 307,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 2,
   "titre": "Comment réunir deux gros tableaux ?",
   "intro": "Pour joindre deux tableaux, Spark doit mettre côte à côte les lignes qui ont la même clé. Soit il fait voyager les deux tableaux, soit il copie le plus petit partout. Le résultat est le même, pas le temps d'attente.",

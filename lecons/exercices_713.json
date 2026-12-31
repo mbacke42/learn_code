@@ -1,0 +1,227 @@
+[
+ {
+  "titre": "Les clés orphelines",
+  "consigne": "Donne la liste des livraisons dont le client_id n'existe pas dans clients : orphelines.",
+  "indice": "arrivages[~arrivages[\"client_id\"].isin(clients[\"client_id\"])]",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\norphelines = arrivages[~arrivages[\"client_id\"].isin(clients[\"client_id\"])][\"livraison\"].tolist()\n",
+  "pourquoi": "En SQL, c'est un LEFT JOIN où la dimension revient vide.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "orphelines": [
+     "L23"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "orphelines": [
+       "L32",
+       "L32"
+      ]
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le taux d'erreur",
+  "consigne": "mauvais est déjà calculé (poids vide ou négatif). Calcule taux : la part des lignes mauvaises, arrondie à 2 décimales.",
+  "indice": "mauvais.mean() donne la part de True.",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0)\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0)\ntaux = round(mauvais.mean(), 2)\n",
+  "pourquoi": "len(quarantaine) / len(arrivages) ou mauvais.mean() : deux façons d'écrire la même part.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "taux": 0.25
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "taux": 0.33
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Garder la raison",
+  "consigne": "On veut savoir pourquoi chaque ligne est en quarantaine. Ajoute à l'arrivage une colonne raison : « poids vide » si le poids est vide, sinon « poids négatif » si le poids est négatif, sinon « ok ». Termine par raisons = arrivages[\"raison\"].tolist().",
+  "indice": "Commence par arrivages[\"raison\"] = \"ok\", puis remplace avec .loc[condition, \"raison\"] = \"…\".",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\narrivages[\"raison\"] = \"ok\"\narrivages.loc[arrivages[\"poids\"] < 0, \"raison\"] = \"poids négatif\"\narrivages.loc[arrivages[\"poids\"].isna(), \"raison\"] = \"poids vide\"\nraisons = arrivages[\"raison\"].tolist()\n",
+  "pourquoi": "Une quarantaine sans raison oblige à refaire le contrôle à la main. Avec la raison, celui qui corrige sait quoi chercher.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "raisons": [
+     "ok",
+     "poids vide",
+     "ok",
+     "ok",
+     "poids négatif",
+     "ok",
+     "ok",
+     "ok"
+    ]
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "raisons": [
+       "ok",
+       "ok",
+       "ok",
+       "poids vide",
+       "ok",
+       "poids négatif"
+      ]
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Arrêter au-delà d'un seuil",
+  "consigne": "Écris verifier_taux(taux, seuil) : elle lève une ValueError si taux dépasse seuil, sinon elle renvoie True.",
+  "indice": "if taux > seuil: raise ValueError(\"trop d'erreurs\")",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef verifier_taux(taux, seuil):\n    pass\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef verifier_taux(taux, seuil):\n    if taux > seuil:\n        raise ValueError(\"trop d'erreurs\")\n    return True\n",
+  "pourquoi": "Lever une erreur, c'est dire au programme qui t'appelle (et à l'orchestrateur) : « arrête-toi, ce n'est pas normal ».",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "verifier_taux(0.2, 0.6)",
+     "attendu": true
+    },
+    {
+     "appel": "verifier_taux(0.6, 0.6)",
+     "attendu": true
+    },
+    {
+     "appel": "verifier_taux(0.7, 0.6)",
+     "leve": "ValueError",
+     "neuf": true
+    },
+    {
+     "appel": "verifier_taux(1, 0)",
+     "leve": "ValueError",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Les bons et les mauvais",
+  "consigne": "Retire les copies exactes, puis sépare : nb_bons (les lignes avec un poids rempli et positif) et nb_quarantaine (les autres).",
+  "indice": "arrivages = arrivages.drop_duplicates(), puis mauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0)",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\narrivages = arrivages.drop_duplicates()\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0)\nnb_bons = len(arrivages[~mauvais])\nnb_quarantaine = len(arrivages[mauvais])\n",
+  "pourquoi": "nb_bons + nb_quarantaine fait toujours le nombre de lignes : rien n'est perdu.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_bons": 5,
+    "nb_quarantaine": 2
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+     },
+     "attendus": {
+      "nb_bons": 3,
+      "nb_quarantaine": 2
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le contrôle complet du matin",
+  "consigne": "Écris controle(df, clients, seuil) : retire les copies exactes, applique les 4 règles de la leçon, lève une ValueError si la part de lignes mauvaises dépasse seuil, et sinon renvoie la liste des livraisons bonnes.",
+  "indice": "Reprends la leçon : drop_duplicates, mauvais, taux = mauvais.mean(), puis raise, puis return df[~mauvais][\"livraison\"].tolist().",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n\ndef controle(df, clients, seuil):\n    pass\n",
+  "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n\ndef controle(df, clients, seuil):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    if mauvais.mean() > seuil:\n        raise ValueError(\"trop d'erreurs\")\n    return df[~mauvais][\"livraison\"].tolist()\n",
+  "pourquoi": "Voilà la première tâche de tout pipeline : un contrôle qui laisse passer, met de côté, ou arrête.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : le contrôle du matin est prêt.",
+   "appels": [
+    {
+     "appel": "controle(arrivages, clients, 0.6)",
+     "attendu": [
+      "L21",
+      "L22",
+      "L26"
+     ]
+    },
+    {
+     "appel": "controle(arrivages.head(1), clients, 0)",
+     "attendu": [
+      "L21"
+     ]
+    },
+    {
+     "appel": "controle(arrivages, clients, 0.5)",
+     "leve": "ValueError",
+     "neuf": true
+    },
+    {
+     "appel": "controle(arrivages, clients[clients['client_id'] == 1], 0.6)",
+     "leve": "ValueError",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

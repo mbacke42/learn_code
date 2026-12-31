@@ -1,0 +1,241 @@
+{
+ "id": 803,
+ "module": "Outils",
+ "etape": 1,
+ "etape_titre": "Terminal : se repérer",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 3,
+ "titre": "Comment voir les détails et les fichiers cachés ?",
+ "sujet": "ls -l, ls -a, tree",
+ "intro": "ls tout seul ne donne que les noms. Avec des options, il en dit plus : -l montre la taille et les droits de chaque fichier, -a montre aussi les fichiers cachés, ceux dont le nom commence par un point (comme .git ou .env). Et tree dessine tout l'arbre d'un coup. Une option, c'est un tiret suivi d'une lettre, juste après la commande.",
+ "deja": "pwd, ls, cd et les chemins (leçons précédentes).",
+ "nouveau": "Les options -l et -a de ls, et tree pour voir tout l'arbre.",
+ "code": "cd projet_livraisons\nls -l\nls -a\nls -l donnees\ntree\ncd ~\ntree Telechargements",
+ "explications": {
+  "1": {
+   "fr": "On entre dans le projet.",
+   "morceaux": [],
+   "sans": "on regarderait ~."
+  },
+  "2": {
+   "fr": "La liste détaillée : une ligne par fichier.",
+   "morceaux": [
+    [
+     "-l",
+     "long : les détails"
+    ],
+    [
+     "d au début",
+     "un dossier ; - pour un fichier"
+    ],
+    [
+     "rw-r--r--",
+     "les droits : lire, écrire, exécuter"
+    ],
+    [
+     "le nombre",
+     "la taille en octets"
+    ]
+   ],
+   "sans": "tu ne vois ni les tailles ni les dossiers."
+  },
+  "3": {
+   "fr": "Tous les fichiers, même cachés.",
+   "morceaux": [
+    [
+     "-a",
+     "all : tout, même ce qui commence par un point"
+    ],
+    [
+     ".",
+     "le dossier où tu es"
+    ],
+    [
+     "..",
+     "le dossier au-dessus"
+    ]
+   ],
+   "sans": "les fichiers cachés (.git, .env) passeraient inaperçus."
+  },
+  "4": {
+   "fr": "Les détails d'un autre dossier : l'option, puis le chemin.",
+   "morceaux": [],
+   "sans": "il faudrait y aller avec cd."
+  },
+  "5": {
+   "fr": "Tout l'arbre du projet, dossiers et sous-dossiers.",
+   "morceaux": [
+    [
+     "tree",
+     "dessine l'arbre ; le compte est en bas"
+    ]
+   ],
+   "sans": "il faudrait faire ls dans chaque dossier."
+  },
+  "6": {
+   "fr": "Retour dans ton dossier personnel.",
+   "morceaux": [
+    [
+     "cd ~",
+     "la même chose que cd tout seul"
+    ]
+   ],
+   "sans": "tree regarderait encore le projet."
+  },
+  "7": {
+   "fr": "L'arbre d'un seul dossier.",
+   "morceaux": [],
+   "sans": "tu verrais tout ton dossier personnel."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "ls -l affiche : drwxr-xr-x … donnees",
+   "ligne": "La première lettre",
+   "question": "Que veut dire le d ?",
+   "choix": [
+    [
+     "C'est un fichier de données",
+     "Non."
+    ],
+    [
+     "C'est un dossier (directory)",
+     "Oui : un fichier commence par -."
+    ],
+    [
+     "Il est supprimé",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un dossier contient .env et config.py.",
+   "ligne": "ls",
+   "question": "Que montre ls ?",
+   "choix": [
+    [
+     "Les deux",
+     "Non : .env commence par un point, il est caché."
+    ],
+    [
+     "Seulement config.py",
+     "Oui : il faut ls -a pour voir .env."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On veut les détails et les fichiers cachés.",
+   "ligne": "ls -la",
+   "question": "Est-ce permis ?",
+   "choix": [
+    [
+     "Non, une seule option à la fois",
+     "Non : on peut les coller."
+    ],
+    [
+     "Oui : -la, c'est -l et -a ensemble",
+     "Oui : les options d'une lettre se collent."
+    ],
+    [
+     "Seulement dans cet ordre",
+     "Non : -al marche aussi."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la visite détaillée.",
+  "code": "cd projet_livraisons\nls ___\nls ___\nls -l donnees\n___\ncd ___\ntree Telechargements",
+  "trous": [
+   {
+    "ok": [
+     "-l"
+    ],
+    "indice": "L'option des détails (long)."
+   },
+   {
+    "ok": [
+     "-a"
+    ],
+    "indice": "L'option qui montre tout, même caché (all)."
+   },
+   {
+    "ok": [
+     "tree"
+    ],
+    "indice": "La commande qui dessine tout l'arbre."
+   },
+   {
+    "ok": [
+     "~"
+    ],
+    "indice": "Le raccourci de ton dossier personnel."
+   }
+  ],
+  "bravo": "C'est juste : -l pour les détails, -a pour tout voir, tree pour l'ensemble."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut la taille des fichiers de Telechargements, mais l'option est mal écrite.",
+   "code": "ls l Telechargements",
+   "exercice": {
+    "terminal": true,
+    "solution": "ls -l Telechargements",
+    "bravo": "Réparé : une option commence par un tiret. Sans lui, l est pris pour un nom de fichier.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  },
+  {
+   "consigne": "On veut voir l'arbre du projet, mais la commande regarde le mauvais dossier.",
+   "code": "tree Telechargements",
+   "exercice": {
+    "terminal": true,
+    "solution": "tree projet_livraisons",
+    "bravo": "Réparé : tree prend le dossier à dessiner.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Montre la liste détaillée de Telechargements, puis l'arbre complet de projet_livraisons, sans bouger de ~.",
+  "indices": [
+   "ls -l Telechargements",
+   "tree projet_livraisons"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "ls -l Telechargements\ntree projet_livraisons",
+   "bravo": "C'est juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ]
+  }
+ }
+}

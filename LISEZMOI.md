@@ -1,7 +1,7 @@
 # Apprendre Python
 
 Une application pour apprendre Python, pandas, les statistiques, le machine learning, les réseaux de neurones,
-SQL, PySpark, Docker et Git, en voyant ce que fait chaque ligne de code. Elle marche sur Mac, Windows et Linux.
+SQL, l'ingénierie de données (entrepôt, qualité, Parquet, pipelines ETL, orchestration), PySpark, Docker, FastAPI et Git, en voyant ce que fait chaque ligne de code. Elle marche sur Mac, Windows et Linux.
 
 ## Deux façons de la lancer
 
@@ -85,10 +85,19 @@ Si un camarade a une erreur, demande-lui le message complet affiché dans le ter
 | `bibliotheque/ia/` | La bibliothèque des leçons d'IA : tokeniseur BPE, embeddings de démonstration, LLM simulé, base de documents, outils d'agent |
 | `donnees/ia/` | Les procédures inventées de l'entreprise, 200 réclamations de clients classées (`reclamations.csv`, écrit par `outils/ia/reclamations.py`), des messages et le jeu de test des leçons d'IA |
 | `outils/ia/` | Les programmes qui écrivent les leçons d'IA et vérifient chaque exercice avec le vrai moteur (`python3 outils/ia/ia.py`) |
+| `bibliotheque/web/` | La bibliothèque des leçons d'API : `demander(app, "/adresse")` interroge ton application FastAPI comme curl, sans lancer de serveur, et une petite API de suivi des colis toute faite |
+| `outils/api/` | Les programmes qui écrivent l'étape « Construire une API » (leçons 435 à 439, avant le projet Docker) et vérifient chaque exercice avec le vrai FastAPI (`python3 outils/api/api.py`) |
+| `outils/terminal/` | Les programmes qui écrivent l'outil Terminal (leçons 801 à 843) et vérifient chaque exercice avec le vrai moteur du terminal (`python3 outils/terminal/terminal.py`) |
+| `moteur_pytest.py` | Les leçons pytest : lance le vrai pytest sur ton fichier de tests, dans un processus à part, et prépare le tableau des tests ; il vérifie aussi que tes tests attrapent des versions cassées de la fonction |
+| `outils/tests_py/` | Les programmes qui écrivent l'outil pytest (leçons 901 à 933) et vérifient chaque exercice avec le vrai pytest (`python3 outils/tests_py/tests_py.py`) |
+| `outils/modules/` | Range les leçons dans les modules et les étapes : « Outils » (Terminal, Git, Docker, FastAPI, pytest) et « Ingénierie de données » (SQL, modélisation, qualité, formats, ETL, orchestration, PySpark). Les autres générateurs le relancent tout seuls ; à la main : `python3 outils/modules/modules.py` |
+| `outils/donnees/` | Les programmes qui écrivent les étapes d'ingénierie de données entre le SQL et PySpark (leçons 701 à 743) et vérifient chaque exercice avec le vrai moteur (`python3 outils/donnees/donnees.py`) |
+| `donnees/entrepot/` | Les fichiers de ces étapes : l'export du logiciel de transport, la dimension clients, les arrivages à contrôler, un fichier par jour pour l'ETL |
+| `outils/fonctions/` | Les programmes qui écrivent l'étape « Écrire ses fonctions » des Fondements (leçons 131 à 139) et la leçon 140 sur apply et agg, et vérifient chaque exercice avec le vrai moteur (`python3 outils/fonctions/fonctions.py`) |
 | `static/rubriques.js` | Les pages Cours, Simulateurs et Aide-mémoire. Les simulateurs y sont calculés directement, sans serveur |
 | `static/katex/` | KaTeX, qui affiche les formules de maths, avec sa licence libre |
 | `static/` | La page : HTML, CSS, JavaScript. Les polices (Rubik pour les titres, Inter pour le texte, JetBrains Mono pour le code) sont dans `static/polices/`, avec leur licence libre : l'appli n'a pas besoin d'internet pour les afficher |
-| `resultats/` | Créé par le dernier projet PySpark. Tu peux le supprimer |
+| `resultats/` | Créé par les leçons qui écrivent des fichiers (Parquet, partitions, le dernier projet PySpark). Tu peux le supprimer |
 | `Dockerfile`, `compose.yaml` | Pour lancer l'application dans Docker |
 | `.gitignore`, `.gitattributes` | Ce que Git ne garde pas, et les fins de ligne selon le système |
 | `progression.json` | Créé quand tu réussis une étape. Supprime-le pour repartir de zéro |
@@ -98,20 +107,35 @@ Supprimer `.venv` enlève tout ce qui a été installé, et `lancer.sh` ou `lanc
 Ton code s'exécute vraiment sur ton ordinateur, comme dans un terminal. Ne colle pas dans
 « Mon code » un programme que tu ne connais pas.
 
+## Les leçons Terminal
+
+Dans le module « Outils », outil Terminal : c'est le premier, et il se fait dès la fin des Fondements. Tu tapes des commandes
+(pwd, cd, ls, mkdir, cp, mv, rm, cat, head, grep, sort, uniq, cut, le tuyau |, > et >>, les variables, les scripts, python3), une par ligne.
+Le terminal est simulé en Python (moteur_terminal.py) : il travaille sur de vrais fichiers, dans un dossier personnel temporaire
+(/home/eleve) effacé après chaque essai. Il marche pareil sur Mac, Windows et Linux, même sans bash. Le dessin montre l'arbre
+des dossiers, l'endroit où tu es, ce qui apparaît ou disparaît, et chaque étage d'un tuyau.
+
+## Les leçons pytest
+
+Dans le module « Outils », outil pytest : il se fait après les Fondements (et la leçon 932 utilise FastAPI). Tu écris des tests
+(assert, approx, raises, parametrize, fixtures, tmp_path, TestClient) sur les fonctions des livraisons, et l'appli lance le vrai pytest.
+Le dessin montre chaque test, réussi ou échoué, avec ce qui a été obtenu et ce qui était attendu. Dans les exercices « attrape le bug »,
+l'appli remplace ta fonction par des versions cassées : tes tests doivent les faire échouer toutes.
+
 ## Les leçons Docker
 
-Dans le module « Ingénierie de données », après SQL. Tu tapes des commandes `docker` (et `curl` pour tester un
+Dans le module « Outils », outil Docker (chaque outil se débloque indépendamment des autres). Tu tapes des commandes `docker` (et `curl` pour tester un
 port), une par ligne. Le Docker de l'appli est simulé : rien n'est installé ni téléchargé sur ton ordinateur,
 et chaque commande montre ce qu'elle change sur la machine : les images, les conteneurs, les ports, les volumes.
 Les messages sont ceux du vrai Docker, expliqués en français. Pour essayer en vrai, installe Docker Desktop.
 
-Le parcours Docker : image et conteneur, écrire un Dockerfile, ports, variables et volumes, le projet
+Le parcours Docker : image et conteneur, écrire un Dockerfile, ports, variables et volumes, l'étape « Construire une API » avec FastAPI, le projet
 « Mettre ton modèle de retard en Docker » (une vraie API FastAPI), Docker Compose, puis les bonnes pratiques
 et un mini-projet ETL. Le code Python des conteneurs tourne pour de vrai ; la base PostgreSQL est simulée.
 
 ## Les leçons Git
 
-Dans le module « Ingénierie de données », après Docker. Tu tapes des commandes `git` (et `echo`, `cat`, `ls`,
+Dans le module « Outils », outil Git : tu peux le commencer dès la fin des Fondements. Tu tapes des commandes `git` (et `echo`, `cat`, `ls`,
 `mkdir`, `rm`, `mv`, `cd` pour les fichiers), une par ligne. C'est le vrai Git, lancé dans un dossier
 temporaire effacé après chaque exécution : tes vrais projets ne sont jamais touchés. Le dessin montre les
 trois zones (ton dossier, la zone d'attente, le dépôt), le graphe des commits et ses branches, et un faux
@@ -197,3 +221,7 @@ de Git), c'est celle de la leçon en cours qui s'ouvre.
 
 Le bouton de l'accueil ouvre toujours la bonne leçon : d'abord les révisions, puis la suite.
 Une leçon s'ouvre quand la précédente est réussie. L'ordre est dans `lecons/parcours.json`.
+
+## Licence
+
+Licence MIT (voir le fichier `LICENSE`) : tu peux utiliser, modifier et partager cette application, à condition de garder la mention du nom de l'auteur, Pape Ndiogou SEYE. Les polices et KaTeX gardent leur propre licence libre.

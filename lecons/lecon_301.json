@@ -1,7 +1,7 @@
 {
   "id": 301,
-  "module": "PySpark",
-  "etape": 1,
+  "module": "Ingénierie de données",
+  "etape": 7,
   "numero": 1,
   "titre": "Pourquoi Spark ?",
   "intro": "Un fichier de 500 Go ne tient pas dans la mémoire d'un ordinateur. Spark coupe les données en morceaux, les partitions, et plusieurs ouvriers y travaillent en même temps. Ici, tout tourne sur ton ordinateur, avec dix lignes : le code serait le même avec dix milliards.",

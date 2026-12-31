@@ -1,0 +1,125 @@
+[
+ {
+  "titre": "Lancer un programme",
+  "consigne": "Écris bonjour.py qui affiche « Bonjour depuis Python », puis lance-le avec python3.",
+  "indice": "cat > bonjour.py <<'EOF' … EOF, puis python3 bonjour.py",
+  "code": null,
+  "solution": "cat > bonjour.py <<'EOF'\nprint(\"Bonjour depuis Python\")\nEOF\npython3 bonjour.py",
+  "pourquoi": "python3 fichier.py : la façon de lancer du Python hors de Jupyter.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > bonjour.py <<'EOF'\nprint(\"Bonjour depuis Python\")\nEOF\npython3 bonjour.py",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "python3 bonjour\\.py",
+     "Lance-le avec python3 bonjour.py."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Lire une valeur",
+  "consigne": "Écris double.py qui reçoit un nombre dans sys.argv[1] et affiche son double. Lance-le avec 21.",
+  "indice": "print(int(sys.argv[1]) * 2), sans oublier import sys.",
+  "code": null,
+  "solution": "cat > double.py <<'EOF'\nimport sys\nprint(int(sys.argv[1]) * 2)\nEOF\npython3 double.py 21",
+  "pourquoi": "sys.argv[1] est du texte : int(…) le transforme en nombre.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > double.py <<'EOF'\nimport sys\nprint(int(sys.argv[1]) * 2)\nEOF\npython3 double.py 21",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "sys\\.argv",
+     "Utilise sys.argv."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Toutes les valeurs",
+  "consigne": "Écris args.py qui affiche la liste des valeurs reçues (sys.argv[1:]). Lance-le avec Reims Tagnon.",
+  "indice": "print(sys.argv[1:])",
+  "code": null,
+  "solution": "cat > args.py <<'EOF'\nimport sys\nprint(sys.argv[1:])\nEOF\npython3 args.py Reims Tagnon",
+  "pourquoi": "sys.argv[0] est le nom du fichier ; les valeurs commencent à 1.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > args.py <<'EOF'\nimport sys\nprint(sys.argv[1:])\nEOF\npython3 args.py Reims Tagnon",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Une variable d'environnement",
+  "consigne": "Écris mode.py qui affiche la variable MODE de l'environnement, ou « dev » si elle n'existe pas. Lance-le une fois sans rien, puis après export MODE=prod.",
+  "indice": "print(os.environ.get(\"MODE\", \"dev\"))",
+  "code": null,
+  "solution": "cat > mode.py <<'EOF'\nimport os\nprint(os.environ.get(\"MODE\", \"dev\"))\nEOF\npython3 mode.py\nexport MODE=prod\npython3 mode.py",
+  "pourquoi": "C'est ainsi qu'un même code tourne en test (dev) ou en production (prod), sans être modifié.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > mode.py <<'EOF'\nimport os\nprint(os.environ.get(\"MODE\", \"dev\"))\nEOF\npython3 mode.py\nexport MODE=prod\npython3 mode.py",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "os\\.environ",
+     "Utilise os.environ."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Garder la sortie",
+  "consigne": "Le programme retard.py est déjà écrit (celui de la leçon). Lance-le avec le seuil 5 et enregistre sa sortie dans resultats.txt, puis affiche ce fichier.",
+  "indice": "python3 retard.py 5 > resultats.txt, puis cat resultats.txt",
+  "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\n",
+  "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py 5 > resultats.txt\ncat resultats.txt",
+  "pourquoi": "La sortie de Python se redirige comme celle de n'importe quelle commande.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py 5 > resultats.txt\ncat resultats.txt",
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un lanceur",
+  "consigne": "Écris lance.sh, un script bash qui exporte VILLE=$1, puis lance python3 retard.py avec le seuil $2 (retard.py est déjà écrit). Lance-le avec bash pour Reims et le seuil 0.",
+  "indice": "Dans le script : export VILLE=\"$1\" puis python3 retard.py \"$2\"",
+  "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\n",
+  "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\ncat > lance.sh <<'EOF'\nexport VILLE=\"$1\"\npython3 retard.py \"$2\"\nEOF\nbash lance.sh Reims 0",
+  "pourquoi": "Un script bash qui prépare l'environnement puis lance Python : c'est exactement ce que fait le CMD d'un Dockerfile, ou une tâche d'orchestrateur.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\ncat > lance.sh <<'EOF'\nexport VILLE=\"$1\"\npython3 retard.py \"$2\"\nEOF\nbash lance.sh Reims 0",
+   "bravo": "Bravo : tu sais lancer ton code comme en production.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

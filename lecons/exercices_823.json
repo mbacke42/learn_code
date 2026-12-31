@@ -1,0 +1,98 @@
+[
+ {
+  "titre": "Tous les fichiers",
+  "consigne": "Affiche tous les fichiers (pas les dossiers) de projet_livraisons.",
+  "indice": "find projet_livraisons -type f",
+  "code": null,
+  "solution": "find projet_livraisons -type f",
+  "pourquoi": "find part du dossier qu'on lui donne.",
+  "exercice": {
+   "terminal": true,
+   "solution": "find projet_livraisons -type f",
+   "bravo": "Juste."
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le script perdu",
+  "consigne": "Retrouve le fichier analyse.py, où qu'il soit dans ton dossier.",
+  "indice": "find . -name analyse.py",
+  "code": null,
+  "solution": "find . -name analyse.py",
+  "pourquoi": "Sans joker, find cherche le nom exact.",
+  "exercice": {
+   "terminal": true,
+   "solution": "find . -name analyse.py",
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les jours",
+  "consigne": "Affiche seulement la colonne jour (la 2e) de livraisons.csv.",
+  "indice": "cut -d , -f 2",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv",
+  "pourquoi": "Une colonne, c'est une liste : on va bientôt la compter et la trier.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv",
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Chauffeur et retard",
+  "consigne": "Affiche les colonnes chauffeur et retard de livraisons.csv.",
+  "indice": "Regarde l'en-tête pour trouver leurs numéros (4 et 6).",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 4,6 livraisons.csv",
+  "pourquoi": "On regarde l'en-tête avec head -n 1 avant de choisir les numéros.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 4,6 livraisons.csv",
+   "bravo": "Juste."
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Trois colonnes à la suite",
+  "consigne": "Affiche les colonnes 3 à 5 de export_tms.csv, avec un tiret.",
+  "indice": "-f 3-5",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 3-5 export_tms.csv",
+  "pourquoi": "3-5 veut dire 3, 4 et 5.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 3-5 export_tms.csv",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "-f ?3-5",
+     "Utilise -f 3-5."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Inventaire des données",
+  "consigne": "Affiche tous les fichiers .csv de ton dossier personnel, puis l'en-tête de chacun des trois CSV du projet avec une seule commande head.",
+  "indice": "find . -name \"*.csv\", puis head -n 1 projet_livraisons/donnees/*.csv",
+  "code": null,
+  "solution": "find . -name \"*.csv\"\nhead -n 1 projet_livraisons/donnees/*.csv",
+  "pourquoi": "En deux commandes, tu sais quels fichiers existent et quelles colonnes ils ont.",
+  "exercice": {
+   "terminal": true,
+   "solution": "find . -name \"*.csv\"\nhead -n 1 projet_livraisons/donnees/*.csv",
+   "bravo": "Bravo."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

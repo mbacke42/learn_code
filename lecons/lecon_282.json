@@ -1,7 +1,7 @@
 {
   "id": 282,
   "module": "Machine learning",
-  "etape": 8,
+  "etape": 7,
   "numero": 2,
   "titre": "Et si le calcul était impossible ?",
   "intro": "Dans beaucoup de vrais modèles, l'étape E n'a pas de formule. MCEM la remplace par des tirages au hasard, puis en fait la moyenne.",

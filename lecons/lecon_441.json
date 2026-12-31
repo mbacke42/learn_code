@@ -1,14 +1,14 @@
 {
  "id": 441,
- "module": "Ingénierie de données",
- "etape": 5,
+ "module": "Outils",
+ "etape": 12,
  "numero": 1,
  "type": "projet",
  "langage": "docker",
  "attente": "Docker répond…",
  "titre": "Projet : mettre ton modèle de retard en Docker",
  "intro": "Le dépôt veut une petite application qui donne, pour une livraison, la probabilité qu'elle soit en retard. Tu vas faire tout le chemin d'un modèle mis en service : l'entraîner et l'enregistrer, l'emballer dans une API FastAPI, écrire son Dockerfile, le lancer, le tester, puis réparer la version d'un collègue. Les missions Python tournent pour de vrai ; la dernière réponse de ton API vient vraiment de ton modèle. Pour le refaire avec le vrai Docker, le dossier projets/retards-api de l'appli contient les mêmes fichiers et les commandes.",
- "deja": "La régression logistique (Machine learning, étape 1), et les étapes Docker 2 à 4.",
+ "deja": "La régression logistique (Machine learning, étape 1), les étapes Docker sur les images et les ports, et l'étape « Construire une API ».",
  "nouveau": "Enregistrer un modèle avec joblib, écrire une API avec FastAPI, et la mettre dans une image Docker que n'importe qui peut lancer.",
  "docker": {
   "fichiers": {

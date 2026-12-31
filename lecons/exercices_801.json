@@ -1,0 +1,127 @@
+[
+ {
+  "titre": "Regarder sans bouger",
+  "consigne": "Montre ce que contient Telechargements, sans y aller.",
+  "indice": "ls accepte un nom de dossier.",
+  "code": null,
+  "solution": "ls Telechargements",
+  "pourquoi": "ls dossier regarde dans un dossier sans y entrer : tu restes où tu es.",
+  "exercice": {
+   "terminal": true,
+   "solution": "ls Telechargements",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Descendre de deux crans",
+  "consigne": "Va dans projet_livraisons/donnees en une seule commande, puis affiche où tu es.",
+  "indice": "cd accepte un chemin : dossier/sous-dossier.",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\npwd",
+  "pourquoi": "Un chemin enchaîne plusieurs dossiers avec / : une seule commande suffit.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\npwd",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le contenu du projet",
+  "consigne": "Va dans projet_livraisons et montre son contenu.",
+  "indice": "cd, puis ls.",
+  "code": null,
+  "solution": "cd projet_livraisons\nls",
+  "pourquoi": "Un projet data a presque toujours cette forme : un dossier de données, des scripts, un README.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\nls",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Deux dossiers en une fois",
+  "consigne": "Sans bouger de ~, montre le contenu de Telechargements et celui de projet_livraisons, avec une seule commande ls.",
+  "indice": "ls accepte plusieurs dossiers à la suite.",
+  "code": null,
+  "solution": "ls Telechargements projet_livraisons",
+  "pourquoi": "Avec plusieurs dossiers, ls écrit le nom de chacun avant son contenu.",
+  "exercice": {
+   "terminal": true,
+   "solution": "ls Telechargements projet_livraisons",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "^ls [^\\n]+ [^\\n]+$",
+     "Une seule commande ls, avec les deux dossiers."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Revenir chez soi",
+  "consigne": "Va dans projet_livraisons/donnees, puis reviens dans ton dossier personnel avec cd tout seul, et affiche où tu es.",
+  "indice": "cd sans rien après ramène dans ~.",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncd\npwd",
+  "pourquoi": "cd tout seul, c'est le raccourci pour rentrer chez soi.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncd\npwd",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ],
+   "requis": [
+    [
+     "^cd\\s*$",
+     "Utilise cd tout seul pour revenir."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "La visite complète",
+  "consigne": "Affiche où tu es, va dans projet_livraisons, montre son contenu, puis va dans donnees et montre son contenu.",
+  "indice": "pwd, cd, ls, cd, ls.",
+  "code": null,
+  "solution": "pwd\ncd projet_livraisons\nls\ncd donnees\nls",
+  "pourquoi": "C'est le réflexe à prendre en arrivant sur un serveur inconnu : où suis-je, qu'y a-t-il ?",
+  "exercice": {
+   "terminal": true,
+   "solution": "pwd\ncd projet_livraisons\nls\ncd donnees\nls",
+   "bravo": "Bravo.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

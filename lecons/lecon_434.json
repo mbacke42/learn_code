@@ -1,6 +1,6 @@
 {
- "module": "Ingénierie de données",
- "etape": 4,
+ "module": "Outils",
+ "etape": 11,
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 434,
@@ -24,7 +24,7 @@
   }
  },
  "intro": "Un programme de data lit des fichiers et en écrit. Plutôt que de copier les données dans l'image, on monte un dossier de ton ordinateur dans le conteneur, avec -v ./dossier:/chemin : le conteneur lit tes données, et ce qu'il écrit apparaît chez toi. docker exec permet ensuite d'aller voir à l'intérieur.",
- "deja": "docker build (étape 3) et les volumes (leçon 433).",
+ "deja": "docker build (étape « Docker : écrire un Dockerfile ») et les volumes (leçon 433).",
  "nouveau": "Monter un dossier de ton ordinateur, récupérer un résultat écrit par le conteneur, et inspecter un conteneur qui tourne avec docker exec.",
  "code": "docker build -t export .\ndocker run --rm -v ./donnees:/app/donnees -v ./sorties:/app/sorties export\ncat sorties/resume.csv\ndocker run -d --name atelier -v ./donnees:/app/donnees export sleep infinity\ndocker exec atelier ls donnees\ndocker exec atelier pip list",
  "explications": {

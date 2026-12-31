@@ -1,0 +1,209 @@
+[
+ {
+  "titre": "Trier par distance",
+  "consigne": "Écris distance(l), qui renvoie la distance d'une livraison (position 1), puis range dans proches les livraisons triées de la plus proche à la plus loin.",
+  "indice": "def distance(l): return l[1]. Puis proches = sorted(livraisons, key=distance).",
+  "code": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\n",
+  "solution": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\n\ndef distance(l):\n    return l[1]\n\nproches = sorted(livraisons, key=distance)\nprint(proches)\n",
+  "pourquoi": "Une fonction de clé dit à sorted quoi comparer.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "proches": [
+     [
+      "Reims",
+      95
+     ],
+     [
+      "Lille",
+      220
+     ],
+     [
+      "Lyon",
+      470
+     ]
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "distance((\"Metz\", 60))",
+     "attendu": 60
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "La plus proche, avec une lambda",
+  "consigne": "Range dans proche la livraison la plus proche, avec min et une lambda.",
+  "indice": "min accepte aussi key= : min(livraisons, key=lambda l: l[1]).",
+  "code": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\n",
+  "solution": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\nproche = min(livraisons, key=lambda l: l[1])\nprint(proche)\n",
+  "pourquoi": "min, max et sorted acceptent tous key=. La même idée sert partout.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "proche": [
+     "Reims",
+     95
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "lambda",
+     "Utilise une lambda dans key=."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Appliquer une fonction à chaque valeur",
+  "consigne": "Range dans heures les retards convertis en heures, avec map et une lambda (minutes / 60).",
+  "indice": "heures = list(map(lambda m: m / 60, retards))",
+  "code": "retards = [30, 90, 15]\n",
+  "solution": "retards = [30, 90, 15]\nheures = list(map(lambda m: m / 60, retards))\nprint(heures)\n",
+  "pourquoi": "map applique une fonction à chaque élément. En pandas, c'est le rôle de .apply et de .map sur une colonne.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "heures": [
+     0.5,
+     1.5,
+     0.25
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "map\\(",
+     "Utilise map(…)."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Une fonction qui reçoit une fonction",
+  "consigne": "Écris appliquer(f, valeurs), qui renvoie la liste des f(v) pour chaque valeur. Exemple : appliquer(lambda x: x * 2, [1, 2]) == [2, 4].",
+  "indice": "return [f(v) for v in valeurs] : f est une fonction, on l'appelle avec des parenthèses.",
+  "code": "def appliquer(f, valeurs):\n    pass\n",
+  "solution": "def appliquer(f, valeurs):\n    return [f(v) for v in valeurs]\n",
+  "pourquoi": "Tu viens d'écrire ton propre map. C'est ce que font apply et agg : ils reçoivent ta fonction et l'appellent pour toi.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "appliquer(lambda x: x * 2, [1, 2])",
+     "attendu": [
+      2,
+      4
+     ]
+    },
+    {
+     "appel": "appliquer(str.upper, ['reims', 'lille'])",
+     "attendu": [
+      "REIMS",
+      "LILLE"
+     ]
+    },
+    {
+     "appel": "appliquer(abs, [])",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Un décorateur qui note les appels",
+  "consigne": "journal est un décorateur : il emballe une fonction pour noter chaque appel dans la liste APPELS. Mets-le au-dessus de prix avec @journal, puis appelle prix(10) et prix(20).",
+  "indice": "La ligne @journal se place juste au-dessus de def prix(km):. Ensuite, deux appels.",
+  "code": "APPELS = []\n\ndef journal(f):\n    def emballee(x):\n        APPELS.append(f\"{f.__name__}({x})\")\n        return f(x)\n    return emballee\n\ndef prix(km):\n    return km * 0.8\n",
+  "solution": "APPELS = []\n\ndef journal(f):\n    def emballee(x):\n        APPELS.append(f\"{f.__name__}({x})\")\n        return f(x)\n    return emballee\n\n@journal\ndef prix(km):\n    return km * 0.8\n\nprix(10)\nprix(20)\nprint(APPELS)\n",
+  "pourquoi": "@journal revient à écrire prix = journal(prix) : prix est remplacée par une version emballée, qui note puis appelle la vraie. FastAPI, pytest ou les caches utilisent ce mécanisme.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "APPELS": [
+     "prix(10)",
+     "prix(20)"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : chaque appel est passé par la version emballée.",
+   "requis": [
+    [
+     "@journal\\s*\\n\\s*def prix",
+     "Place @journal juste au-dessus de def prix."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Filtrer avec une règle au choix",
+  "consigne": "Écris filtrer(livraisons, regle), qui renvoie les livraisons pour lesquelles regle(l) est vrai. Exemple : filtrer(livraisons, lambda l: l[1] > 10).",
+  "indice": "return [l for l in livraisons if regle(l)]",
+  "code": "def filtrer(livraisons, regle):\n    pass\n",
+  "solution": "def filtrer(livraisons, regle):\n    return [l for l in livraisons if regle(l)]\n",
+  "pourquoi": "La règle change, la fonction reste la même : c'est tout l'intérêt de passer une fonction en argument.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "filtrer([(\"Reims\", 12), (\"Lille\", 0)], lambda l: l[1] > 10)",
+     "attendu": [
+      [
+       "Reims",
+       12
+      ]
+     ]
+    },
+    {
+     "appel": "filtrer([(\"Reims\", 12), (\"Lille\", 0)], lambda l: l[0] == \"Lille\")",
+     "attendu": [
+      [
+       "Lille",
+       0
+      ]
+     ]
+    },
+    {
+     "appel": "filtrer([], lambda l: True)",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

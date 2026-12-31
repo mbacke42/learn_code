@@ -1,9 +1,9 @@
 {
- "module": "Ingénierie de données",
+ "module": "Outils",
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 462,
- "etape": 7,
+ "etape": 14,
  "numero": 2,
  "type": "projet",
  "titre": "Mini-projet : un pipeline ETL avec Compose",
@@ -31,7 +31,7 @@
   ]
  },
  "intro": "Le dépôt de Reims veut chaque matin, dans sa base, le retard moyen par ville. Le traitement etl.py, son Dockerfile et les données sont prêts (bouton « Fichiers du projet ») : il te reste à écrire le compose.yaml qui fait tourner le tout, et à vérifier le résultat dans la base.",
- "deja": "Toutes les étapes Docker, surtout Compose (étape 6).",
+ "deja": "Toutes les étapes Docker, surtout Compose.",
  "nouveau": "Assembler un pipeline complet, de mémoire.",
  "ecrire": {
   "consigne": "Écris le compose.yaml du pipeline. L'appli lancera docker compose up -d --build, affichera les messages de etl, puis la table retards_par_ville.\nService db : postgres:16 ; mot de passe secret ; base livraisons ; données dans un volume pg.\nService etl : construit depuis le dossier ; DB_HOST et DB_PASSWORD ; ton dossier ./donnees monté sur /app/donnees ; démarre après db.\nEt le volume, déclaré.",

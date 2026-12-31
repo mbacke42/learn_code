@@ -1,0 +1,137 @@
+[
+ {
+  "titre": "Ta première variable",
+  "consigne": "Range Tagnon dans la variable VILLE, puis affiche les livraisons de cette ville dans export_tms.csv, avec $VILLE.",
+  "indice": "VILLE=Tagnon, puis grep $VILLE …",
+  "code": null,
+  "solution": "VILLE=Tagnon\ngrep $VILLE projet_livraisons/donnees/export_tms.csv",
+  "pourquoi": "Change Tagnon en Reims : la deuxième ligne reste la même.",
+  "exercice": {
+   "terminal": true,
+   "solution": "VILLE=Tagnon\ngrep $VILLE projet_livraisons/donnees/export_tms.csv",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$VILLE",
+     "Utilise $VILLE dans grep."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Un message",
+  "consigne": "Range ton prénom (Élève) dans PRENOM, puis affiche « Bonjour Élève ! » avec la variable.",
+  "indice": "echo \"Bonjour $PRENOM !\"",
+  "code": null,
+  "solution": "PRENOM=Élève\necho \"Bonjour $PRENOM !\"",
+  "pourquoi": "Les guillemets doubles gardent l'espace et le point d'exclamation dans un seul texte, et remplacent $PRENOM.",
+  "exercice": {
+   "terminal": true,
+   "solution": "PRENOM=Élève\necho \"Bonjour $PRENOM !\"",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$PRENOM",
+     "Utilise $PRENOM."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Le résultat d'une commande",
+  "consigne": "Range dans NB le nombre de lignes de clients.csv (avec wc -l < fichier, qui ne donne que le nombre), puis affiche : 4 lignes.",
+  "indice": "NB=$(wc -l < projet_livraisons/donnees/clients.csv)",
+  "code": null,
+  "solution": "NB=$(wc -l < projet_livraisons/donnees/clients.csv)\necho \"$NB lignes\"",
+  "pourquoi": "< donne le fichier à lire à wc par son entrée : il n'écrit alors que le nombre, sans le nom.",
+  "exercice": {
+   "terminal": true,
+   "solution": "NB=$(wc -l < projet_livraisons/donnees/clients.csv)\necho \"$NB lignes\"",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$\\(",
+     "Utilise $( … )."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Apostrophes ou guillemets ?",
+  "consigne": "Affiche deux lignes : d'abord '$HOME' entre apostrophes, puis \"$HOME\" entre guillemets doubles.",
+  "indice": "echo '$HOME' puis echo \"$HOME\"",
+  "code": null,
+  "solution": "echo '$HOME'\necho \"$HOME\"",
+  "pourquoi": "Apostrophes : le texte tel quel. Guillemets doubles : les variables sont remplacées.",
+  "exercice": {
+   "terminal": true,
+   "solution": "echo '$HOME'\necho \"$HOME\"",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Une variable d'environnement",
+  "consigne": "Exporte la variable SEUIL=15, puis affiche sa ligne dans l'environnement (env, puis grep SEUIL).",
+  "indice": "export SEUIL=15, puis env | grep SEUIL",
+  "code": null,
+  "solution": "export SEUIL=15\nenv | grep SEUIL",
+  "pourquoi": "C'est cette ligne que Python lira avec os.environ[\"SEUIL\"], ou que Docker reçoit avec -e SEUIL=15.",
+  "exercice": {
+   "terminal": true,
+   "solution": "export SEUIL=15\nenv | grep SEUIL",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "export",
+     "Utilise export."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un rapport réglable",
+  "consigne": "Avec deux variables, CHAUFFEUR=Marc et FICHIER (le chemin de livraisons.csv), enregistre les livraisons du chauffeur dans ~/rapport_Marc.csv : le nom du fichier doit venir de la variable.",
+  "indice": "grep $CHAUFFEUR $FICHIER > rapport_$CHAUFFEUR.csv",
+  "code": null,
+  "solution": "CHAUFFEUR=Marc\nFICHIER=projet_livraisons/donnees/livraisons.csv\ngrep $CHAUFFEUR $FICHIER > rapport_$CHAUFFEUR.csv",
+  "pourquoi": "Change CHAUFFEUR=Marc en Lina : tu obtiens rapport_Lina.csv sans rien toucher d'autre. C'est l'idée d'un script.",
+  "exercice": {
+   "terminal": true,
+   "solution": "CHAUFFEUR=Marc\nFICHIER=projet_livraisons/donnees/livraisons.csv\ngrep $CHAUFFEUR $FICHIER > rapport_$CHAUFFEUR.csv",
+   "bravo": "Bravo.",
+   "requis": [
+    [
+     "rapport_\\$CHAUFFEUR",
+     "Le nom du fichier doit utiliser $CHAUFFEUR."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

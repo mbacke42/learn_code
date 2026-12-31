@@ -1,9 +1,9 @@
 {
- "module": "Ingénierie de données",
+ "module": "Outils",
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 453,
- "etape": 6,
+ "etape": 13,
  "numero": 3,
  "titre": "Comment arrêter et nettoyer un projet Compose ?",
  "sujet": "docker compose stop, down, down -v",

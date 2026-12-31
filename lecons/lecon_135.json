@@ -1,0 +1,275 @@
+{
+ "id": 135,
+ "module": "Fondements Python pour la data",
+ "etape": 3,
+ "numero": 5,
+ "titre": "Comment dire ce qu'une fonction attend et ce qu'elle renvoie ?",
+ "intro": "Dans trois mois, toi ou une collègue relirez ta fonction. Les types (km: float, -> float) disent ce qu'elle attend et ce qu'elle renvoie ; la docstring, entre triple guillemets, explique à quoi elle sert. Python ne vérifie pas les types, mais les éditeurs, les outils de test et FastAPI, eux, s'en servent : c'est grâce à distance: float qu'une API refuse « abc ».",
+ "deja": "Écrire une fonction avec des paramètres et des valeurs par défaut.",
+ "nouveau": "Les annotations de type, la docstring, et ce qu'elles changent (ou pas) à l'exécution.",
+ "code": "def cout_livraison(km: float, poids: float, tarif: float = 0.8) -> float:\n    \"\"\"Renvoie le coût d'une livraison, en euros.\n\n    km : la distance ; poids : en kilos ; tarif : en euros par km.\n    \"\"\"\n    return round(km * tarif + poids * 0.1, 2)\n\nc = cout_livraison(120, 30)\nprint(c)\nprint(cout_livraison.__doc__)",
+ "explications": {
+  "1": {
+   "fr": "Une fonction annotée : chaque paramètre dit ce qu'il attend, et la flèche dit ce qui sort.",
+   "morceaux": [
+    [
+     "km: float",
+     "« km est un nombre à virgule »"
+    ],
+    [
+     "tarif: float = 0.8",
+     "le type, puis la valeur par défaut"
+    ],
+    [
+     "-> float",
+     "elle renvoie un nombre à virgule"
+    ],
+    [
+     "à savoir",
+     "Python ne contrôle rien : ce sont des indications pour les humains et les outils"
+    ]
+   ],
+   "sans": "pas de fonction : l'appel plante."
+  },
+  "6": {
+   "fr": "Le calcul, comme d'habitude. La docstring juste au-dessus n'est pas exécutée : Python la range dans la fonction.",
+   "morceaux": [
+    [
+     "\"\"\"…\"\"\"",
+     "la docstring : la première chose écrite dans la fonction"
+    ],
+    [
+     "round(…, 2)",
+     "arrondi au centime"
+    ]
+   ],
+   "sans": "la fonction renvoie None."
+  },
+  "8": {
+   "fr": "Un appel normal : les annotations ne changent rien à la façon d'appeler.",
+   "morceaux": [
+    [
+     "cout_livraison(120, 30)",
+     "120 × 0.8 + 30 × 0.1"
+    ]
+   ],
+   "sans": "c n'existe pas."
+  },
+  "9": {
+   "fr": "Affiche le coût.",
+   "morceaux": [
+    [
+     "99.0",
+     "le résultat"
+    ]
+   ],
+   "sans": "le coût ne s'affiche pas."
+  },
+  "10": {
+   "fr": "Affiche la docstring : c'est ce que montre help(cout_livraison), et ce que ton éditeur affiche au survol.",
+   "morceaux": [
+    [
+     "__doc__",
+     "la docstring, gardée dans la fonction"
+    ]
+   ],
+   "sans": "tu ne vois pas la documentation."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "def cout_livraison(km: float, poids: float) -> float: …",
+   "ligne": "cout_livraison(\"120\", 30)",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Python refuse avant d'appeler",
+     "Non : Python ne vérifie pas les annotations."
+    ],
+    [
+     "Une erreur pendant le calcul",
+     "Oui : TypeError, car on ne peut pas multiplier le texte \"120\" par 0.8. Les types ne protègent que si un outil les vérifie, comme FastAPI."
+    ],
+    [
+     "Ça marche",
+     "Non : \"120\" est un texte."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On enlève -> float de la première ligne.",
+   "ligne": "cout_livraison(120, 30)",
+   "question": "Le résultat change-t-il ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : l'annotation est une indication, pas une instruction."
+    ],
+    [
+     "Non",
+     "Oui : 99.0 dans les deux cas. Les annotations servent à ceux qui lisent et aux outils."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La fonction commence par \"\"\"Renvoie le coût d'une livraison.\"\"\"",
+   "ligne": "help(cout_livraison)",
+   "question": "Qu'affiche help ?",
+   "choix": [
+    [
+     "Le code de la fonction",
+     "Non : help ne montre pas le code."
+    ],
+    [
+     "Sa signature et sa docstring",
+     "Oui : c'est la même chose que help(pd.read_csv) pour pandas."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les annotations et le début de la docstring.",
+  "code": "def cout_livraison(km: ___, poids: float, tarif: float = 0.8) ___ float:\n    ___Renvoie le coût d'une livraison, en euros.\n\n    km : la distance ; poids : en kilos ; tarif : en euros par km.\n    \"\"\"\n    return round(km * tarif + poids * 0.1, 2)\n\nc = cout_livraison(120, 30)\nprint(c)\nprint(cout_livraison.__doc__)",
+  "trous": [
+   {
+    "ok": [
+     "float"
+    ],
+    "indice": "Premier trou : le type d'une distance qui peut avoir des décimales."
+   },
+   {
+    "ok": [
+     "->"
+    ],
+    "indice": "Deuxième trou : le symbole qui annonce ce que la fonction renvoie."
+   },
+   {
+    "ok": [
+     "\"\"\""
+    ],
+    "indice": "Troisième trou : comment commence une docstring ?"
+   }
+  ],
+  "bravo": "C'est juste : la première ligne dit tout ce qu'il faut savoir pour appeler la fonction."
+ },
+ "reparer": [
+  {
+   "consigne": "L'annotation promet un nombre (-> float), mais la fonction renvoie du texte. Le programme plante au moment d'additionner. Tiens la promesse : renvoie un nombre arrondi au centime.",
+   "code": "def prix_ttc(ht: float) -> float:\n    \"\"\"Renvoie le prix TTC.\"\"\"\n    return f\"{ht * 1.2} €\"\n\ntotal = prix_ttc(100) + prix_ttc(50)\nprint(total)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "total": 180.0
+    },
+    "autres": [],
+    "affiche": [
+     "total"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : la fonction renvoie bien ce qu'elle annonce. L'affichage avec « € » se fait au moment de print, pas dans le calcul.",
+    "appels": [
+     {
+      "appel": "prix_ttc(100)",
+      "attendu": 120.0
+     },
+     {
+      "appel": "prix_ttc(9.99)",
+      "attendu": 11.99
+     }
+    ],
+    "solution": "def prix_ttc(ht: float) -> float:\n    \"\"\"Renvoie le prix TTC.\"\"\"\n    return round(ht * 1.2, 2)\n\ntotal = prix_ttc(100) + prix_ttc(50)\nprint(total)"
+   }
+  },
+  {
+   "consigne": "Ta collègue ne sait pas quoi donner à cette fonction ni ce qu'elle renvoie. Ajoute les types (float pour chaque paramètre, -> float) et une docstring d'une ligne.",
+   "code": "def vitesse(km, minutes):\n    return km / (minutes / 60)\n\nprint(vitesse(120, 90))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : la première ligne et la docstring suffisent pour l'utiliser sans lire le calcul.",
+    "appels": [
+     {
+      "appel": "vitesse(120, 90)",
+      "attendu": 80.0
+     }
+    ],
+    "requis": [
+     [
+      "km\\s*:\\s*float",
+      "Annote km : km: float."
+     ],
+     [
+      "minutes\\s*:\\s*float",
+      "Annote minutes : minutes: float."
+     ],
+     [
+      "\\)\\s*->\\s*float\\s*:",
+      "Ajoute ce que la fonction renvoie : -> float, juste avant les deux-points."
+     ],
+     [
+      "def \\w+\\([^)]*\\)[^:]*:\\s*\\n\\s+(\\\"\\\"\\\"|\\'\\'\\')",
+      "Ajoute une docstring : une ligne entre triple guillemets, juste sous def."
+     ]
+    ],
+    "solution": "def vitesse(km: float, minutes: float) -> float:\n    \"\"\"Renvoie la vitesse moyenne en km/h.\"\"\"\n    return km / (minutes / 60)\n\nprint(vitesse(120, 90))"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris consommation(litres, km), avec des types (float) et une docstring, qui renvoie la consommation en litres pour 100 km, arrondie à 1 décimale. Affiche le résultat pour 60 litres sur 240 km.",
+  "indices": [
+   "La première ligne : def consommation(litres: float, km: float) -> float:",
+   "Juste dessous : \"\"\"Renvoie la consommation en litres pour 100 km.\"\"\"",
+   "Le calcul : round(litres / km * 100, 1)"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [
+    "25.0"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : une fonction qu'on peut utiliser sans la relire.",
+   "appels": [
+    {
+     "appel": "consommation(60, 240)",
+     "attendu": 25.0
+    },
+    {
+     "appel": "consommation(33, 100)",
+     "attendu": 33.0
+    }
+   ],
+   "requis": [
+    [
+     "litres\\s*:\\s*float",
+     "Annote litres : litres: float."
+    ],
+    [
+     "km\\s*:\\s*float",
+     "Annote km : km: float."
+    ],
+    [
+     "->\\s*float",
+     "Indique ce qu'elle renvoie : -> float."
+    ],
+    [
+     "def \\w+\\([^)]*\\)[^:]*:\\s*\\n\\s+(\\\"\\\"\\\"|\\'\\'\\')",
+     "Ajoute une docstring juste sous def."
+    ]
+   ],
+   "solution": "def consommation(litres: float, km: float) -> float:\n    \"\"\"Renvoie la consommation en litres pour 100 km, arrondie à 1 décimale.\"\"\"\n    return round(litres / km * 100, 1)\n\nprint(consommation(60, 240))"
+  }
+ }
+}

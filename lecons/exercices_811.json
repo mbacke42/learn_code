@@ -1,0 +1,122 @@
+[
+ {
+  "titre": "Un dossier",
+  "consigne": "Crée le dossier figures dans projet_livraisons.",
+  "indice": "mkdir projet_livraisons/figures",
+  "code": null,
+  "solution": "mkdir projet_livraisons/figures",
+  "pourquoi": "On peut créer un dossier ailleurs que là où on est, en donnant son chemin.",
+  "exercice": {
+   "terminal": true,
+   "solution": "mkdir projet_livraisons/figures",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Trois fichiers vides",
+  "consigne": "Dans Telechargements, crée trois fichiers vides a.txt, b.txt et c.txt avec une seule commande touch.",
+  "indice": "touch accepte plusieurs noms.",
+  "code": null,
+  "solution": "cd Telechargements\ntouch a.txt b.txt c.txt",
+  "pourquoi": "Presque toutes les commandes de fichiers acceptent plusieurs noms à la suite.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\ntouch a.txt b.txt c.txt",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ],
+   "requis": [
+    [
+     "touch \\S+ \\S+ \\S+",
+     "Une seule commande touch, avec les trois noms."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Tout un chemin",
+  "consigne": "Crée en une seule commande le chemin projet_livraisons/sorties/2026/12.",
+  "indice": "mkdir -p",
+  "code": null,
+  "solution": "mkdir -p projet_livraisons/sorties/2026/12",
+  "pourquoi": "-p crée tout le chemin, et ne se plaint pas si une partie existe déjà.",
+  "exercice": {
+   "terminal": true,
+   "solution": "mkdir -p projet_livraisons/sorties/2026/12",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Plusieurs dossiers d'un coup",
+  "consigne": "Dans projet_livraisons, crée les dossiers bruts, propres et resultats avec une seule commande.",
+  "indice": "mkdir accepte plusieurs noms.",
+  "code": null,
+  "solution": "cd projet_livraisons\nmkdir bruts propres resultats",
+  "pourquoi": "bruts, propres, resultats : un rangement très courant dans les projets data.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\nmkdir bruts propres resultats",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ],
+   "requis": [
+    [
+     "mkdir \\S+ \\S+ \\S+",
+     "Une seule commande mkdir."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un fichier dans un dossier neuf",
+  "consigne": "Crée projet_livraisons/tests/test_retard.py (le dossier tests n'existe pas encore).",
+  "indice": "D'abord le dossier, puis le fichier.",
+  "code": null,
+  "solution": "mkdir projet_livraisons/tests\ntouch projet_livraisons/tests/test_retard.py",
+  "pourquoi": "touch ne crée pas les dossiers : il faut mkdir avant.",
+  "exercice": {
+   "terminal": true,
+   "solution": "mkdir projet_livraisons/tests\ntouch projet_livraisons/tests/test_retard.py",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "La structure d'un projet",
+  "consigne": "Crée dans ~ un nouveau projet api_retard avec : le dossier app contenant main.py, le dossier tests contenant test_main.py, et un fichier README.md à la racine du projet.",
+  "indice": "mkdir -p api_retard/app api_retard/tests, puis touch des trois fichiers.",
+  "code": null,
+  "solution": "mkdir -p api_retard/app api_retard/tests\ntouch api_retard/app/main.py api_retard/tests/test_main.py api_retard/README.md",
+  "pourquoi": "C'est la forme de l'API FastAPI du projet Docker : tu sais maintenant la créer en deux lignes.",
+  "exercice": {
+   "terminal": true,
+   "solution": "mkdir -p api_retard/app api_retard/tests\ntouch api_retard/app/main.py api_retard/tests/test_main.py api_retard/README.md",
+   "bravo": "Bravo.",
+   "verifier": [
+    "fichiers"
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

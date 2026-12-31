@@ -1,7 +1,7 @@
 {
   "id": 312,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 6,
   "titre": "Comment comparer avec la ligne d'avant ?",
   "intro": "Le prix monte-t-il ? Combien de jours entre deux commandes ? Où en est le chiffre d'affaires du mois ? Toutes ces questions comparent une ligne à celles qui l'entourent. Une fenêtre rangée dans le temps permet de le faire.",

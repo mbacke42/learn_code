@@ -8,7 +8,7 @@ ICI = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ICI))
 import moteur_docker as md
 
-MODULE, ETAPE, ETAPE_TITRE = "Ingénierie de données", 2, "Docker : image et conteneur"
+MODULE, ETAPE, ETAPE_TITRE = "Outils", 4, "Docker : image et conteneur"
 BUT = "Tu sauras lancer, suivre et supprimer des conteneurs, et lire pourquoi l'un d'eux s'arrête."
 
 
@@ -384,4 +384,6 @@ if __name__ == "__main__":
                **({"conseil": x["conseil"]} if x.get("conseil") else {})} for k, x in enumerate(PARCOURS)]
     P[i:i] = neuves
     p.write_text(json.dumps(P, ensure_ascii=False, indent=2), encoding="utf-8")
+    import sys as _s; _s.path.insert(0, str(ICI / "outils" / "modules"))
+    from modules import reorganiser; reorganiser(False)   # range les modules et les étapes (Outils, Ingénierie de données)
     print("écrit :", [l["id"] for l in L])

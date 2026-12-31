@@ -1,0 +1,131 @@
+[
+ {
+  "titre": "Voir avant d'effacer",
+  "consigne": "Montre tous les fichiers .csv du dossier donnees du projet, avec un joker.",
+  "indice": "ls projet_livraisons/donnees/*.csv",
+  "code": null,
+  "solution": "ls projet_livraisons/donnees/*.csv",
+  "pourquoi": "Le joker marche aussi au bout d'un chemin.",
+  "exercice": {
+   "terminal": true,
+   "solution": "ls projet_livraisons/donnees/*.csv",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Effacer un fichier",
+  "consigne": "Efface le fichier notes.txt de Telechargements.",
+  "indice": "rm, puis le chemin.",
+  "code": null,
+  "solution": "rm Telechargements/notes.txt",
+  "pourquoi": "rm ne demande rien : vérifie le nom avant d'appuyer sur Entrée.",
+  "exercice": {
+   "terminal": true,
+   "solution": "rm Telechargements/notes.txt",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Tous les exports",
+  "consigne": "Efface les deux exports de Telechargements avec un seul rm et un joker qui ne vise que les noms qui commencent par export.",
+  "indice": "export*",
+  "code": null,
+  "solution": "rm Telechargements/export*",
+  "pourquoi": "Un joker précis évite les accidents.",
+  "exercice": {
+   "terminal": true,
+   "solution": "rm Telechargements/export*",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ],
+   "requis": [
+    [
+     "rm \\S*export\\*",
+     "Utilise un joker qui commence par export."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Copier tous les CSV",
+  "consigne": "Crée ~/sauvegarde, puis copies-y tous les fichiers .csv de projet_livraisons/donnees en une commande.",
+  "indice": "cp …/*.csv sauvegarde",
+  "code": null,
+  "solution": "mkdir sauvegarde\ncp projet_livraisons/donnees/*.csv sauvegarde",
+  "pourquoi": "Le joker devient la liste des fichiers : cp reçoit trois sources et un dossier.",
+  "exercice": {
+   "terminal": true,
+   "solution": "mkdir sauvegarde\ncp projet_livraisons/donnees/*.csv sauvegarde",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ],
+   "requis": [
+    [
+     "\\*\\.csv",
+     "Utilise le joker *.csv."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Effacer un dossier",
+  "consigne": "Crée le dossier ~/brouillon avec un fichier dedans (brouillon/essai.py), puis efface tout le dossier.",
+  "indice": "rm -r brouillon",
+  "code": null,
+  "solution": "mkdir brouillon\ntouch brouillon/essai.py\nrm -r brouillon",
+  "pourquoi": "rm -r efface tout ce qui est dedans : c'est la commande la plus dangereuse de cette leçon.",
+  "exercice": {
+   "terminal": true,
+   "solution": "mkdir brouillon\ntouch brouillon/essai.py\nrm -r brouillon",
+   "bravo": "Juste.",
+   "verifier": [
+    "fichiers"
+   ],
+   "requis": [
+    [
+     "rm -r",
+     "Efface le dossier avec rm -r."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le ménage complet",
+  "consigne": "Dans Telechargements : déplace tous les .csv dans ~/projet_livraisons/donnees, efface tous les fichiers .jpg et .pdf (une commande rm avec deux jokers), puis montre ce qui reste.",
+  "indice": "rm *.jpg *.pdf",
+  "code": null,
+  "solution": "cd Telechargements\nmv *.csv ~/projet_livraisons/donnees\nrm *.jpg *.pdf\nls",
+  "pourquoi": "Plusieurs jokers dans une commande : chacun devient sa liste de noms.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\nmv *.csv ~/projet_livraisons/donnees\nrm *.jpg *.pdf\nls",
+   "bravo": "Bravo : Telechargements est propre.",
+   "requis": [
+    [
+     "rm \\*\\.\\w+ \\*\\.\\w+",
+     "Efface avec une seule commande rm et deux jokers."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

@@ -1,7 +1,7 @@
 {
   "id": 310,
-  "module": "PySpark",
-  "etape": 2,
+  "module": "Ingénierie de données",
+  "etape": 8,
   "numero": 7,
   "type": "projet",
   "titre": "Mini-projet : une chaîne de traitement",
@@ -10,7 +10,7 @@
   "nouveau": "Enregistrer un résultat au format Parquet, et le relire pour le vérifier.",
   "ecrire": {
     "titre": "À toi de jouer",
-    "consigne": "1 : nettoie brut, comme à l'étape 1 (lignes répétées, poids en nombres, puis lignes avec un trou). 2 : ajoute l'agence de chaque ville, sans perdre de colis et sans shuffle. 3 : calcule le retard moyen et le nombre de colis de chaque agence. 4 : enregistre ce résultat dans resultats/par_agence, au format Parquet, qui garde les types et se lit vite. 5 : relis-le pour vérifier. L'écriture est nouvelle : par_agence.write.mode(\"overwrite\").parquet(\"resultats/par_agence\"). Le mot overwrite remplace l'ancien résultat.",
+    "consigne": "1 : nettoie brut, comme à l'étape « PySpark : les bases » (lignes répétées, poids en nombres, puis lignes avec un trou). 2 : ajoute l'agence de chaque ville, sans perdre de colis et sans shuffle. 3 : calcule le retard moyen et le nombre de colis de chaque agence. 4 : enregistre ce résultat dans resultats/par_agence, au format Parquet, qui garde les types et se lit vite. 5 : relis-le pour vérifier. L'écriture est nouvelle : par_agence.write.mode(\"overwrite\").parquet(\"resultats/par_agence\"). Le mot overwrite remplace l'ancien résultat.",
     "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nbrut = spark.read.csv(\"donnees/brut\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nbrut.show()\n",
     "objectifs": [
       [

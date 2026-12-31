@@ -1,0 +1,192 @@
+[
+ {
+  "titre": "Appliquer une fonction donnée",
+  "consigne": "en_heures est écrite. Ajoute la colonne heures (le retard en heures) avec apply, puis range dans total_heures la somme de cette colonne.",
+  "indice": "commandes[\"heures\"] = commandes[\"retard\"].apply(en_heures), puis total_heures = commandes[\"heures\"].sum().",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef en_heures(minutes):\n    return minutes / 60\n\n",
+  "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef en_heures(minutes):\n    return minutes / 60\n\ncommandes[\"heures\"] = commandes[\"retard\"].apply(en_heures)\ntotal_heures = commandes[\"heures\"].sum()\nprint(total_heures)\n",
+  "pourquoi": "Ici, commandes[\"retard\"] / 60 ferait la même chose, plus vite. apply est utile quand la règle a des if.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "total_heures": 2.0
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\.apply\\(en_heures\\)",
+     "Utilise .apply(en_heures)."
+    ]
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Une lambda dans apply",
+  "consigne": "Ajoute la colonne ville_maj (la ville en majuscules) avec apply et une lambda. Range dans premiere la première valeur de cette colonne.",
+  "indice": "commandes[\"ville_maj\"] = commandes[\"ville\"].apply(lambda v: v.upper()). Puis premiere = commandes[\"ville_maj\"][0].",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n",
+  "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"ville_maj\"] = commandes[\"ville\"].apply(lambda v: v.upper())\npremiere = commandes[\"ville_maj\"][0]\nprint(premiere)\n",
+  "pourquoi": "Pour le texte, pandas a aussi commandes[\"ville\"].str.upper(), vectorisé. Bon à savoir quand le fichier est gros.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "premiere": "REIMS"
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "apply\\(\\s*lambda",
+     "Utilise apply avec une lambda."
+    ]
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "agg avec ta propre règle",
+  "consigne": "Range dans etendue l'écart entre le plus grand et le plus petit retard de chaque ville (groupby puis agg avec une lambda), puis dans etendue_lyon la valeur pour Lyon.",
+  "indice": "etendue = commandes.groupby(\"ville\")[\"retard\"].agg(lambda r: r.max() - r.min()), puis etendue[\"Lyon\"].",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n",
+  "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\netendue = commandes.groupby(\"ville\")[\"retard\"].agg(lambda r: r.max() - r.min())\netendue_lyon = etendue[\"Lyon\"]\nprint(etendue_lyon)\n",
+  "pourquoi": "agg donne à ta fonction toute la colonne d'un groupe : ici, les retards d'une ville.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "etendue_lyon": 23
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\.agg\\(",
+     "Utilise .agg(…) après groupby."
+    ]
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Une fonction qui lit toute une ligne",
+  "consigne": "Écris cout(ligne), qui renvoie ligne[\"distance\"] × 0.8 + ligne[\"poids\"] × 0.1. Ajoute la colonne cout avec apply(cout, axis=1), puis range dans total le total arrondi à 2 décimales.",
+  "indice": "axis=1 donne à ta fonction une ligne entière : ligne[\"distance\"], ligne[\"poids\"]…",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n",
+  "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef cout(ligne):\n    return ligne[\"distance\"] * 0.8 + ligne[\"poids\"] * 0.1\n\ncommandes[\"cout\"] = commandes.apply(cout, axis=1)\ntotal = round(commandes[\"cout\"].sum(), 2)\nprint(total)\n",
+  "pourquoi": "apply(…, axis=1) sert quand la règle mélange plusieurs colonnes. Ici, la leçon montre la version vectorisée, plus rapide.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "total": 1473.2
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "axis\\s*=\\s*1",
+     "Utilise apply(cout, axis=1)."
+    ]
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Remplacer apply par un calcul vectorisé",
+  "consigne": "La colonne grave est calculée avec apply. Écris-la sans apply, avec np.where : « oui » si le retard dépasse 15, « non » sinon. Range dans n_graves le nombre de « oui ».",
+  "indice": "import numpy as np. commandes[\"grave\"] = np.where(commandes[\"retard\"] > 15, \"oui\", \"non\").",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"grave\"] = commandes[\"retard\"].apply(lambda r: \"oui\" if r > 15 else \"non\")\n",
+  "solution": "import numpy as np\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"grave\"] = np.where(commandes[\"retard\"] > 15, \"oui\", \"non\")\nn_graves = (commandes[\"grave\"] == \"oui\").sum()\nprint(n_graves)\n",
+  "pourquoi": "np.where fait le même travail qu'un if, mais sur toute la colonne d'un coup. Sur un gros fichier, la différence se compte en minutes.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "n_graves": 3
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "np\\.where",
+     "Utilise np.where(condition, \"oui\", \"non\")."
+    ]
+   ],
+   "interdits": [
+    [
+     "\\.apply\\(",
+     "Le but est d'écrire la colonne sans apply."
+    ]
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "La part de retards par ville",
+  "consigne": "Écris part_retard(retards), qui renvoie la part des retards supérieurs à 0 (entre 0 et 1). Applique-la à chaque ville avec groupby et agg, et range dans part_reims la valeur de Reims.",
+  "indice": "Dans la fonction : (retards > 0).mean() : la moyenne de vrais et de faux donne une part. Puis commandes.groupby(\"ville\")[\"retard\"].agg(part_retard).",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n",
+  "solution": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\n\ndef part_retard(retards):\n    return (retards > 0).mean()\n\nparts = commandes.groupby(\"ville\")[\"retard\"].agg(part_retard)\npart_reims = parts[\"Reims\"]\nprint(part_reims)\n",
+  "pourquoi": "Ta fonction reçoit une colonne (les retards d'une ville) : à l'intérieur, tu peux faire des calculs vectorisés.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "part_reims": 1.0
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/commandes.csv": "donnees/commandes_b.csv"
+     },
+     "attendus": {
+      "part_reims": 1.0
+     }
+    }
+   ],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "agg\\(part_retard\\)",
+     "Applique ta fonction avec .agg(part_retard)."
+    ]
+   ],
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

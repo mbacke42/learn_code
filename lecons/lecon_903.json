@@ -1,0 +1,209 @@
+{
+ "id": 903,
+ "module": "Outils",
+ "etape": 16,
+ "etape_titre": "pytest : premiers tests",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 3,
+ "titre": "Que faut-il tester, et comment nommer ses tests ?",
+ "sujet": "Choisir les cas, nommer, un test par idée",
+ "intro": "On ne peut pas tester tous les nombres. On choisit les cas qui ont le plus de chances de révéler un bug : un cas normal, les cas autour d'une limite (juste avant, pile dessus, juste après), et chaque option de la fonction. Chaque test vérifie une seule idée, et son nom la dit : test_pile_au_seuil se lit comme une phrase. Quand il échoue, on sait tout de suite ce qui ne va plus.",
+ "deja": "Les deux leçons précédentes.",
+ "nouveau": "Choisir des cas autour d'une limite, un test par idée, des noms qui se lisent, et is True / is False pour les booléens.",
+ "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_livraison_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_juste_apres_le_seuil():\n    assert en_retard(11) is True\n\n\ndef test_seuil_change():\n    assert en_retard(20, seuil=30) is False",
+ "explications": {
+  "5": {
+   "fr": "Le cas normal : pas de retard.",
+   "morceaux": [
+    [
+     "is False",
+     "pour un booléen, on vérifie qu'il est bien False, pas seulement « faux »"
+    ]
+   ],
+   "sans": "le cas le plus courant ne serait pas vérifié."
+  },
+  "9": {
+   "fr": "Pile sur la limite : 10 minutes, ce n'est pas encore un retard.",
+   "morceaux": [
+    [
+     "la limite",
+     "là où se cachent les erreurs de > contre >="
+    ]
+   ],
+   "sans": "une erreur >= passerait."
+  },
+  "13": {
+   "fr": "Juste après : 11 minutes, c'est un retard.",
+   "morceaux": [],
+   "sans": "une fonction qui répond toujours False passerait."
+  },
+  "17": {
+   "fr": "L'option seuil : avec 30, 20 minutes ne sont pas un retard.",
+   "morceaux": [
+    [
+     "seuil=30",
+     "chaque paramètre mérite au moins un test"
+    ]
+   ],
+   "sans": "le paramètre seuil ne serait jamais vérifié."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "La fonction est écrite minutes >= seuil par erreur.",
+   "ligne": "Lequel de ces tests échoue ?",
+   "question": "Lequel ?",
+   "choix": [
+    [
+     "test_livraison_a_l_heure",
+     "Non : 0 >= 10 est faux, comme attendu."
+    ],
+    [
+     "test_pile_au_seuil",
+     "Oui : 10 >= 10 donne True. Sans ce test, le bug passait."
+    ],
+    [
+     "test_juste_apres_le_seuil",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On a 4 tests qui vérifient en_retard(0), en_retard(1), en_retard(2), en_retard(3).",
+   "ligne": "Sont-ils utiles ?",
+   "question": "Qu'en penses-tu ?",
+   "choix": [
+    [
+     "Oui, plus il y en a, mieux c'est",
+     "Non : ils testent tous la même idée."
+    ],
+    [
+     "Ils se répètent : il manque le seuil",
+     "Oui : mieux vaut 0, 10 et 11."
+    ],
+    [
+     "Ils sont faux",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Un test s'appelle test_2.",
+   "ligne": "Il échoue dans six mois.",
+   "question": "Que sait-on ?",
+   "choix": [
+    [
+     "Tout",
+     "Non."
+    ],
+    [
+     "Rien, il faut lire son code",
+     "Oui : test_pile_au_seuil dirait tout de suite ce qui a cassé."
+    ],
+    [
+     "Que la fonction est fausse",
+     "Pas forcément."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les cas autour du seuil.",
+  "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_livraison_a_l_heure():\n    assert en_retard(0) is ___\n\n\ndef test_pile_au_seuil():\n    assert en_retard(___) is False\n\n\ndef test_juste_apres_le_seuil():\n    assert en_retard(11) is ___\n\n\ndef test_seuil_change():\n    assert en_retard(20, ___=30) is False",
+  "trous": [
+   {
+    "ok": [
+     "False"
+    ],
+    "indice": "0 minute : pas en retard."
+   },
+   {
+    "ok": [
+     "10"
+    ],
+    "indice": "Pile sur le seuil."
+   },
+   {
+    "ok": [
+     "True"
+    ],
+    "indice": "11 minutes : en retard."
+   },
+   {
+    "ok": [
+     "seuil"
+    ],
+    "indice": "Le paramètre qu'on change."
+   }
+  ],
+  "bravo": "C'est juste : avant, pile dessus, après, et l'option."
+ },
+ "reparer": [
+  {
+   "consigne": "Ces tests ne vérifient pas la limite : un bug >= passerait. Ajoute un test pile au seuil.",
+   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_tres_en_retard():\n    assert en_retard(60) is True\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_tres_en_retard():\n    assert en_retard(60) is True\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n",
+    "bravo": "Réparé : le test au seuil attrape maintenant l'erreur >=.",
+    "fonction": "en_retard",
+    "mutants": [
+     {
+      "nom": ">= au lieu de >",
+      "code": "def en_retard(minutes, seuil=10):\n    return minutes >= seuil\n"
+     }
+    ]
+   }
+  },
+  {
+   "consigne": "Le paramètre seuil n'est jamais testé : une version qui l'ignore passerait. Ajoute un test qui l'utilise.",
+   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_apres():\n    assert en_retard(11) is True\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_apres():\n    assert en_retard(11) is True\n\n\ndef test_seuil_30():\n    assert en_retard(20, seuil=30) is False\n",
+    "bravo": "Réparé : chaque paramètre a son test.",
+    "fonction": "en_retard",
+    "mutants": [
+     {
+      "nom": "ignore le seuil",
+      "code": "def en_retard(minutes, seuil=10):\n    return minutes > 10\n"
+     }
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "La fonction categorie(poids) range un colis : « léger » jusqu'à 50 kg compris, « moyen » jusqu'à 500 kg compris, sinon « lourd ». Écris les tests autour des deux limites (au moins 4).",
+  "code": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "Pour chaque limite : pile dessus, et juste après.",
+   "categorie(50) == \"léger\", categorie(51) == \"moyen\", categorie(500) == \"moyen\", categorie(501) == \"lourd\""
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\ndef test_pile_50():\n    assert categorie(50) == \"léger\"\n\n\ndef test_juste_apres_50():\n    assert categorie(51) == \"moyen\"\n\n\ndef test_pile_500():\n    assert categorie(500) == \"moyen\"\n\n\ndef test_juste_apres_500():\n    assert categorie(501) == \"lourd\"\n",
+   "bravo": "C'est juste : deux limites, quatre tests bien placés.",
+   "min_tests": 4,
+   "fonction": "categorie",
+   "mutants": [
+    {
+     "nom": "< 50 au lieu de <= 50",
+     "code": "def categorie(poids):\n    if poids < 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n"
+    },
+    {
+     "nom": "< 500 au lieu de <= 500",
+     "code": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids < 500:\n        return \"moyen\"\n    return \"lourd\"\n"
+    },
+    {
+     "nom": "jamais « lourd »",
+     "code": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    return \"moyen\"\n"
+    }
+   ]
+  }
+ }
+}

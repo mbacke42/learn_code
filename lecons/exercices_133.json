@@ -1,0 +1,192 @@
+[
+ {
+  "titre": "Un seuil par défaut",
+  "consigne": "Écris en_retard(retard, seuil=10), qui renvoie True si le retard dépasse le seuil, False sinon.",
+  "indice": "return retard > seuil : la comparaison donne déjà True ou False.",
+  "code": "def en_retard(retard, seuil=10):\n    pass\n",
+  "solution": "def en_retard(retard, seuil=10):\n    return retard > seuil\n",
+  "pourquoi": "Sans seuil donné, on prend 10. Avec en_retard(12, seuil=15), on change le réglage pour un seul appel.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "en_retard(12)",
+     "attendu": true
+    },
+    {
+     "appel": "en_retard(12, 15)",
+     "attendu": false
+    },
+    {
+     "appel": "en_retard(10)",
+     "attendu": false
+    },
+    {
+     "appel": "en_retard(3, seuil=2)",
+     "attendu": true
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Appeler avec des noms",
+  "consigne": "remise est déjà écrite. Range dans v le prix de 200 € avec un minimum de remise de 50 €, sans changer le taux. Affiche v.",
+  "indice": "Nomme seulement ce que tu changes : remise(200, minimum=50).",
+  "code": "def remise(prix, taux=0.1, minimum=0):\n    reduction = max(prix * taux, minimum)\n    return prix - reduction\n\n",
+  "solution": "def remise(prix, taux=0.1, minimum=0):\n    reduction = max(prix * taux, minimum)\n    return prix - reduction\n\nv = remise(200, minimum=50)\nprint(v)\n",
+  "pourquoi": "En nommant minimum, tu n'as pas à redonner le taux. C'est comme ça qu'on règle les modèles de scikit-learn.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "v": 150
+   },
+   "autres": [],
+   "affiche": [
+    "v"
+   ],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Une étiquette de colis",
+  "consigne": "Écris etiquette(ville, colis, urgent=False), qui renvoie par exemple « REIMS-P12 », ou « REIMS-P12-URGENT » si urgent vaut True.",
+  "indice": "ville.upper() met en majuscules. Construis le texte, puis ajoute \"-URGENT\" dans un if.",
+  "code": "def etiquette(ville, colis, urgent=False):\n    pass\n",
+  "solution": "def etiquette(ville, colis, urgent=False):\n    texte = ville.upper() + \"-\" + colis\n    if urgent:\n        texte = texte + \"-URGENT\"\n    return texte\n",
+  "pourquoi": "Une option à False par défaut : on ne l'écrit que quand on en a besoin.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "etiquette(\"Reims\", \"P12\")",
+     "attendu": "REIMS-P12"
+    },
+    {
+     "appel": "etiquette(\"Lille\", \"P3\", urgent=True)",
+     "attendu": "LILLE-P3-URGENT"
+    },
+    {
+     "appel": "etiquette(\"lyon\", \"P8\", True)",
+     "attendu": "LYON-P8-URGENT"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le piège de la liste",
+  "consigne": "Écris ajouter_arret(arret, tournee=None), qui ajoute l'arrêt à la tournée et la renvoie. Sans tournée donnée, elle en crée une neuve à chaque appel.",
+  "indice": "if tournee is None: tournee = []. Puis tournee.append(arret) et return tournee.",
+  "code": "def ajouter_arret(arret, tournee=None):\n    pass\n",
+  "solution": "def ajouter_arret(arret, tournee=None):\n    if tournee is None:\n        tournee = []\n    tournee.append(arret)\n    return tournee\n",
+  "pourquoi": "Jamais de liste (ou de dictionnaire) comme valeur par défaut : elle serait partagée entre tous les appels.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "ajouter_arret('Reims')",
+     "appel": "ajouter_arret('Lille')",
+     "aide": "Le deuxième appel ne doit pas voir l'arrêt du premier.",
+     "attendu": [
+      "Lille"
+     ],
+     "neuf": true
+    },
+    {
+     "appel": "ajouter_arret('Lyon', ['Paris'])",
+     "attendu": [
+      "Paris",
+      "Lyon"
+     ]
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Autant de retards qu'on veut",
+  "consigne": "Écris pire(*retards), qui reçoit autant de retards qu'on veut, séparés par des virgules, et renvoie le plus grand, ou 0 s'il n'y en a aucun.",
+  "indice": "Avec *retards, Python range tous les arguments dans un tuple. if not retards: return 0, sinon return max(retards).",
+  "code": "def pire(*retards):\n    pass\n",
+  "solution": "def pire(*retards):\n    if not retards:\n        return 0\n    return max(retards)\n",
+  "pourquoi": "*args sert quand le nombre d'arguments varie : print(a, b, c) est écrite comme ça.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "pire(12, 3, 25)",
+     "attendu": 25
+    },
+    {
+     "appel": "pire()",
+     "attendu": 0
+    },
+    {
+     "appel": "pire(7)",
+     "attendu": 7
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Des frais selon la zone",
+  "consigne": "Écris frais(km, poids, zone=\"ville\"). Le tarif au km dépend de la zone : 0.5 en ville, 0.8 en campagne, 1.2 en montagne. Elle renvoie km × tarif + poids × 0.05, arrondi à 2 décimales.",
+  "indice": "Range les tarifs dans un dictionnaire : tarifs = {\"ville\": 0.5, \"campagne\": 0.8, \"montagne\": 1.2}, puis tarifs[zone].",
+  "code": "def frais(km, poids, zone=\"ville\"):\n    pass\n",
+  "solution": "def frais(km, poids, zone=\"ville\"):\n    tarifs = {\"ville\": 0.5, \"campagne\": 0.8, \"montagne\": 1.2}\n    return round(km * tarifs[zone] + poids * 0.05, 2)\n",
+  "pourquoi": "Un dictionnaire de réglages évite une longue suite de if.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "frais(10, 20)",
+     "attendu": 6.0
+    },
+    {
+     "appel": "frais(10, 20, \"montagne\")",
+     "attendu": 13.0
+    },
+    {
+     "appel": "frais(100, 0, zone=\"campagne\")",
+     "attendu": 80.0
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

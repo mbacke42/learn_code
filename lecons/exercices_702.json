@@ -1,0 +1,178 @@
+[
+ {
+  "titre": "Le poids par ville",
+  "consigne": "Colle clients aux livraisons, puis calcule le poids total de chaque ville : poids_ville, en dictionnaire.",
+  "indice": "etoile = livraisons.merge(clients, on=\"client_id\"), puis groupby(\"ville\")",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\npoids_ville = etoile.groupby(\"ville\")[\"poids\"].sum().to_dict()\n",
+  "pourquoi": "La mesure vient des faits, le découpage vient de la dimension.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "poids_ville": {
+     "Reims": 290,
+     "Tagnon": 350,
+     "Épernay": 860
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "merge",
+     "Colle d'abord la dimension avec merge."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le mois de chaque date",
+  "consigne": "Fais une dimension dates avec les jours des faits, et ajoute la colonne mois : les 7 premiers caractères du jour (2026-12). Termine par mois = dates[\"mois\"].tolist().",
+  "indice": "dates[\"mois\"] = dates[\"jour\"].str[:7]",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"mois\"] = dates[\"jour\"].str[:7]\nmois = dates[\"mois\"].tolist()\n",
+  "pourquoi": "Une dimension des dates a souvent des dizaines de colonnes : mois, trimestre, jour férié, vacances… On les calcule une fois, pour toutes les questions.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "mois": [
+     "2026-12",
+     "2026-12",
+     "2026-12"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "unique",
+     "Prends chaque jour une seule fois : unique()."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le nombre de livraisons par client",
+  "consigne": "Construis l'étoile avec clients, puis compte les livraisons de chaque client (par son nom) : nb_client, en dictionnaire.",
+  "indice": "groupby(\"client\")[\"livraison\"].count()",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\nnb_client = etoile.groupby(\"client\")[\"livraison\"].count().to_dict()\n",
+  "pourquoi": "Le tableau de bord affiche des noms, pas des numéros : on regroupe par la colonne de la dimension.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_client": {
+     "Biscuits Reims": 3,
+     "Champagne Durand": 3,
+     "Papeterie Tagnon": 2
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le jour le plus chargé",
+  "consigne": "Avec l'étoile et la dimension des dates de la leçon, trouve le jour de la semaine où le poids livré est le plus grand : jour_max (son nom).",
+  "indice": "etoile.groupby(\"jour_semaine\")[\"poids\"].sum().idxmax()",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(dates, on=\"jour\")\njour_max = etoile.groupby(\"jour_semaine\")[\"poids\"].sum().idxmax()\n",
+  "pourquoi": "idxmax donne l'étiquette du plus grand, ici un jour de la semaine.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "jour_max": "mercredi"
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : mercredi.",
+   "requis": [
+    [
+     "groupby",
+     "Regroupe par jour_semaine."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Par ville et par jour",
+  "consigne": "Avec l'étoile complète (clients et dates), fais le tableau croisé du retard total : une ligne par ville, une colonne par jour de la semaine, 0 quand il n'y a rien. Termine par croise = ….to_dict(\"index\"), qui donne ville → {jour → retard}.",
+  "indice": "etoile.pivot_table(index=\"ville\", columns=\"jour_semaine\", values=\"retard\", aggfunc=\"sum\", fill_value=0)",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\ncroise = etoile.pivot_table(index=\"ville\", columns=\"jour_semaine\", values=\"retard\", aggfunc=\"sum\", fill_value=0).to_dict(\"index\")\n",
+  "pourquoi": "Une dimension en lignes, une autre en colonnes : c'est la matrice de Power BI.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "croise": {
+     "Reims": {
+      "jeudi": 0,
+      "mardi": 5,
+      "mercredi": 0
+     },
+     "Tagnon": {
+      "jeudi": 10,
+      "mardi": 0,
+      "mercredi": 0
+     },
+     "Épernay": {
+      "jeudi": 0,
+      "mardi": 15,
+      "mercredi": 30
+     }
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "La part de chaque ville",
+  "consigne": "Calcule la part du poids total livrée dans chaque ville, en pourcentage arrondi à 1 décimale : part_ville, en dictionnaire. Le total vaut 1500 kg.",
+  "indice": "D'abord le poids par ville, puis divise par la somme de tous les poids, fois 100, et round(1).",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\npoids = etoile.groupby(\"ville\")[\"poids\"].sum()\npart_ville = (poids / poids.sum() * 100).round(1).to_dict()\n",
+  "pourquoi": "Une mesure rapportée au total : c'est la forme la plus fréquente d'un indicateur.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "part_ville": {
+     "Reims": 19.3,
+     "Tagnon": 23.3,
+     "Épernay": 57.3
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : Épernay pèse plus de la moitié des livraisons.",
+   "interdits": [
+    [
+     "1500",
+     "Ne tape pas 1500 : calcule le total avec .sum()."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

@@ -1,0 +1,165 @@
+[
+ {
+  "titre": "Ta première fixture",
+  "consigne": "Écris une fixture retards qui renvoie la liste [5, 30, 15], et un test test_max(retards) qui vérifie que max(retards) vaut 30.",
+  "indice": "@pytest.fixture\ndef retards():\n    return [5, 30, 15]",
+  "code": "import pytest\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pytest\n\n\n@pytest.fixture\ndef retards():\n    return [5, 30, 15]\n\n\ndef test_max(retards):\n    assert max(retards) == 30\n",
+  "pourquoi": "Une fixture peut renvoyer n'importe quoi : une liste, un tableau, un fichier, une connexion.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pytest\n\n\n@pytest.fixture\ndef retards():\n    return [5, 30, 15]\n\n\ndef test_max(retards):\n    assert max(retards) == 30\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "@pytest\\.fixture",
+     "Écris une fixture."
+    ],
+    [
+     "def test_max\\(retards\\)",
+     "test_max doit recevoir retards."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Reçois la fixture",
+  "consigne": "La fixture livraisons existe. Écris test_tagnon(livraisons), qui vérifie que le retard moyen de Tagnon vaut 30.",
+  "indice": "def test_tagnon(livraisons): …",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_tagnon(livraisons):\n    assert retard_moyen(livraisons, \"Tagnon\") == 30\n",
+  "pourquoi": "Le nom du paramètre suffit : pytest fait le lien.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_tagnon(livraisons):\n    assert retard_moyen(livraisons, \"Tagnon\") == 30\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "\\(livraisons\\)",
+     "Reçois la fixture livraisons."
+    ]
+   ],
+   "fonction": "retard_moyen",
+   "mutants": [
+    {
+     "nom": "moyenne de toutes les villes",
+     "code": "def retard_moyen(df, ville):\n    return df[\"retard\"].mean()\n"
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Attrape les bugs",
+  "consigne": "Avec la fixture livraisons, écris les tests qui attrapent les deux versions cassées de retard_moyen : l'une fait la moyenne de toutes les villes, l'autre prend le maximum.",
+  "indice": "Reims (5 et 15) : la moyenne vaut 10, le maximum 15, la moyenne générale 16,7.",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_reims(livraisons):\n    assert retard_moyen(livraisons, \"Reims\") == 10\n",
+  "pourquoi": "Un seul cas bien choisi dans la fixture (une ville avec deux valeurs différentes) attrape les deux bugs.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_reims(livraisons):\n    assert retard_moyen(livraisons, \"Reims\") == 10\n",
+   "bravo": "Bravo.",
+   "fonction": "retard_moyen",
+   "mutants": [
+    {
+     "nom": "moyenne de toutes les villes",
+     "code": "def retard_moyen(df, ville):\n    return df[\"retard\"].mean()\n"
+    },
+    {
+     "nom": "prend le maximum",
+     "code": "def retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].max()\n"
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Un test qui modifie",
+  "consigne": "test_ajout ajoute une ligne au tableau et vérifie qu'il a 4 lignes ; test_taille vérifie qu'il en a 3. Les deux reçoivent la fixture : écris-les et constate qu'ils passent tous les deux.",
+  "indice": "livraisons.loc[3] = [\"Reims\", 0] puis assert len(livraisons) == 4",
+  "code": "import pandas as pd\nimport pytest\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_ajout(livraisons):\n    livraisons.loc[3] = [\"Reims\", 0]\n    assert len(livraisons) == 4\n\n\ndef test_taille(livraisons):\n    assert len(livraisons) == 3\n",
+  "pourquoi": "Chaque test reçoit un tableau neuf : l'ajout de test_ajout ne fuit pas dans test_taille. Des tests indépendants, c'est des tests fiables.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_ajout(livraisons):\n    livraisons.loc[3] = [\"Reims\", 0]\n    assert len(livraisons) == 4\n\n\ndef test_taille(livraisons):\n    assert len(livraisons) == 3\n",
+   "bravo": "Juste.",
+   "min_tests": 2,
+   "requis": [
+    [
+     "== 4",
+     "test_ajout doit vérifier 4 lignes."
+    ],
+    [
+     "== 3",
+     "test_taille doit vérifier 3 lignes."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Fixture et parametrize",
+  "consigne": "Combine les deux : un test paramétré sur la ville et le retard attendu (Reims 10, Tagnon 30), qui reçoit aussi la fixture livraisons.",
+  "indice": "@pytest.mark.parametrize(\"ville, attendu\", [(\"Reims\", 10), (\"Tagnon\", 30)])\ndef test_retard(livraisons, ville, attendu):",
+  "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\n@pytest.mark.parametrize(\"ville, attendu\", [(\"Reims\", 10), (\"Tagnon\", 30)])\ndef test_retard(livraisons, ville, attendu):\n    assert retard_moyen(livraisons, ville) == attendu\n",
+  "pourquoi": "Les paramètres et la fixture se mélangent sans problème : pytest reconnaît chacun par son nom.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\n@pytest.mark.parametrize(\"ville, attendu\", [(\"Reims\", 10), (\"Tagnon\", 30)])\ndef test_retard(livraisons, ville, attendu):\n    assert retard_moyen(livraisons, ville) == attendu\n",
+   "bravo": "Bravo.",
+   "min_tests": 2,
+   "requis": [
+    [
+     "parametrize",
+     "Utilise parametrize."
+    ]
+   ],
+   "fonction": "retard_moyen",
+   "mutants": [
+    {
+     "nom": "moyenne de toutes les villes",
+     "code": "def retard_moyen(df, ville):\n    return df[\"retard\"].mean()\n"
+    },
+    {
+     "nom": "prend le maximum",
+     "code": "def retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].max()\n"
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Une fixture qui en utilise une autre",
+  "consigne": "Écris une fixture reims(livraisons) qui renvoie seulement les lignes de Reims, et un test test_reims(reims) qui vérifie qu'elle a 2 lignes.",
+  "indice": "@pytest.fixture\ndef reims(livraisons):\n    return livraisons[livraisons[\"ville\"] == \"Reims\"]",
+  "code": "import pandas as pd\nimport pytest\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_a_ecrire():\n    pass\n",
+  "solution": "import pandas as pd\nimport pytest\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\n@pytest.fixture\ndef reims(livraisons):\n    return livraisons[livraisons[\"ville\"] == \"Reims\"]\n\n\ndef test_reims(reims):\n    assert len(reims) == 2\n",
+  "pourquoi": "Une fixture peut recevoir une autre fixture : on construit ses données de test étage par étage.",
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pandas as pd\nimport pytest\n\n\n@pytest.fixture\ndef livraisons():\n    return pd.DataFrame({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\n@pytest.fixture\ndef reims(livraisons):\n    return livraisons[livraisons[\"ville\"] == \"Reims\"]\n\n\ndef test_reims(reims):\n    assert len(reims) == 2\n",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "def reims\\(livraisons\\)",
+     "La fixture reims doit recevoir livraisons."
+    ],
+    [
+     "def test_\\w+\\(reims\\)",
+     "Le test doit recevoir reims."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

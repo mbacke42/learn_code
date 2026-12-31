@@ -1,0 +1,231 @@
+[
+ {
+  "titre": "Ajouter les types",
+  "consigne": "Ajoute les annotations : poids est un nombre à virgule, et la fonction renvoie un nombre à virgule.",
+  "indice": "def en_kg(poids: float) -> float:",
+  "code": "def en_kg(poids):\n    return poids / 1000\n",
+  "solution": "def en_kg(poids: float) -> float:\n    return poids / 1000\n",
+  "pourquoi": "Une première ligne annotée se lit comme une phrase : « en_kg reçoit un nombre et renvoie un nombre ».",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "en_kg(2500)",
+     "attendu": 2.5
+    }
+   ],
+   "requis": [
+    [
+     "poids\\s*:\\s*float",
+     "Annote poids : poids: float."
+    ],
+    [
+     "->\\s*float",
+     "Ajoute -> float avant les deux-points."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Écrire une docstring",
+  "consigne": "Ajoute une docstring d'une ligne qui dit ce que renvoie la fonction.",
+  "indice": "Juste sous def, décalé : \"\"\"Renvoie le nombre de colis en retard.\"\"\"",
+  "code": "def nb_en_retard(retards: list) -> int:\n    return len([r for r in retards if r > 0])\n",
+  "solution": "def nb_en_retard(retards: list) -> int:\n    \"\"\"Renvoie le nombre de livraisons en retard.\"\"\"\n    return len([r for r in retards if r > 0])\n",
+  "pourquoi": "Une bonne docstring commence par un verbe : « Renvoie… ». Elle dit quoi, pas comment.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "nb_en_retard([0, 5, 12])",
+     "attendu": 2
+    }
+   ],
+   "requis": [
+    [
+     "def \\w+\\([^)]*\\)[^:]*:\\s*\\n\\s+(\\\"\\\"\\\"|\\'\\'\\')",
+     "Ajoute la docstring juste sous la ligne def, entre triple guillemets."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Est-ce urgent ?",
+  "consigne": "Écris est_urgent(delai_h), annotée (delai_h est un entier, elle renvoie un booléen) et documentée : elle renvoie True si le délai est de moins de 24 heures.",
+  "indice": "def est_urgent(delai_h: int) -> bool:, une docstring, puis return delai_h < 24.",
+  "code": "def est_urgent(delai_h):\n    pass\n",
+  "solution": "def est_urgent(delai_h: int) -> bool:\n    \"\"\"Renvoie True si le délai est de moins de 24 heures.\"\"\"\n    return delai_h < 24\n",
+  "pourquoi": "bool est le type de True et False. Annoter -> bool dit qu'on peut écrire if est_urgent(…):.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "est_urgent(12)",
+     "attendu": true
+    },
+    {
+     "appel": "est_urgent(24)",
+     "attendu": false
+    },
+    {
+     "appel": "est_urgent(48)",
+     "attendu": false
+    }
+   ],
+   "requis": [
+    [
+     "delai_h\\s*:\\s*int",
+     "Annote delai_h : delai_h: int."
+    ],
+    [
+     "->\\s*bool",
+     "Elle renvoie un booléen : -> bool."
+    ],
+    [
+     "def \\w+\\([^)]*\\)[^:]*:\\s*\\n\\s+(\\\"\\\"\\\"|\\'\\'\\')",
+     "Ajoute une docstring."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Lire la documentation",
+  "consigne": "frais_stockage est documentée. Lis sa docstring, puis range dans f le coût de 3 palettes stockées 10 jours en zone froide. Affiche f.",
+  "indice": "La docstring dit l'ordre : jours, puis palettes, puis froid. Le froid est une option : froid=True.",
+  "code": "def frais_stockage(jours: int, palettes: int, froid: bool = False) -> float:\n    \"\"\"Renvoie le coût du stockage en euros.\n\n    jours : durée ; palettes : nombre de palettes ; froid : True pour la zone froide (prix doublé).\n    \"\"\"\n    prix = jours * palettes * 1.5\n    return prix * 2 if froid else prix\n\n",
+  "solution": "def frais_stockage(jours: int, palettes: int, froid: bool = False) -> float:\n    \"\"\"Renvoie le coût du stockage en euros.\n\n    jours : durée ; palettes : nombre de palettes ; froid : True pour la zone froide (prix doublé).\n    \"\"\"\n    prix = jours * palettes * 1.5\n    return prix * 2 if froid else prix\n\nf = frais_stockage(10, 3, froid=True)\nprint(f)\n",
+  "pourquoi": "Tu as utilisé la fonction sans lire son calcul : c'est à ça que sert une docstring.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "f": 90.0
+   },
+   "autres": [],
+   "affiche": [
+    "f"
+   ],
+   "erreurs": [
+    {
+     "nom": "f",
+     "valeur": 45.0,
+     "message": "C'est le prix sans la zone froide. Ajoute froid=True."
+    }
+   ],
+   "bravo": "Juste."
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Des types pour des listes et des dictionnaires",
+  "consigne": "Écris retards_par_ville(villes, retards), annotée : villes: list[str], retards: list[int], et elle renvoie dict[str, int]. Elle renvoie le total des retards de chaque ville (les deux listes vont ensemble : la ville i a le retard i).",
+  "indice": "zip(villes, retards) parcourt les deux listes ensemble. totaux[v] = totaux.get(v, 0) + r.",
+  "code": "def retards_par_ville(villes, retards):\n    pass\n",
+  "solution": "def retards_par_ville(villes: list[str], retards: list[int]) -> dict[str, int]:\n    \"\"\"Renvoie le total des retards de chaque ville.\"\"\"\n    totaux = {}\n    for v, r in zip(villes, retards):\n        totaux[v] = totaux.get(v, 0) + r\n    return totaux\n",
+  "pourquoi": "list[str] se lit « une liste de textes ». C'est la même notation que celle de FastAPI ou de Pydantic.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "retards_par_ville([\"Reims\", \"Lille\", \"Reims\"], [12, 0, 30])",
+     "attendu": {
+      "Reims": 42,
+      "Lille": 0
+     }
+    },
+    {
+     "appel": "retards_par_ville([], [])",
+     "attendu": {}
+    }
+   ],
+   "requis": [
+    [
+     "villes\\s*:\\s*list\\[str\\]",
+     "Annote villes : villes: list[str]."
+    ],
+    [
+     "retards\\s*:\\s*list\\[int\\]",
+     "Annote retards : retards: list[int]."
+    ],
+    [
+     "->\\s*dict\\[str,\\s*int\\]",
+     "Elle renvoie dict[str, int]."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Une étiquette documentée",
+  "consigne": "Écris etiquette(colis, ville, poids), annotée et documentée, qui renvoie par exemple « P12 · REIMS · 3.5 kg ».",
+  "indice": "f\"{colis} · {ville.upper()} · {poids} kg\". Types : str, str, float, et -> str.",
+  "code": "def etiquette(colis, ville, poids):\n    pass\n",
+  "solution": "def etiquette(colis: str, ville: str, poids: float) -> str:\n    \"\"\"Renvoie le texte de l'étiquette d'un colis.\"\"\"\n    return f\"{colis} · {ville.upper()} · {poids} kg\"\n",
+  "pourquoi": "Une fonction bien annotée et documentée peut être utilisée par toute l'équipe sans explication.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "etiquette(\"P12\", \"Reims\", 3.5)",
+     "attendu": "P12 · REIMS · 3.5 kg"
+    },
+    {
+     "appel": "etiquette(\"P1\", \"lille\", 12.0)",
+     "attendu": "P1 · LILLE · 12.0 kg"
+    }
+   ],
+   "requis": [
+    [
+     "colis\\s*:\\s*str",
+     "Annote colis : colis: str."
+    ],
+    [
+     "poids\\s*:\\s*float",
+     "Annote poids : poids: float."
+    ],
+    [
+     "->\\s*str",
+     "Elle renvoie un texte : -> str."
+    ],
+    [
+     "def \\w+\\([^)]*\\)[^:]*:\\s*\\n\\s+(\\\"\\\"\\\"|\\'\\'\\')",
+     "Ajoute une docstring."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

@@ -1,0 +1,314 @@
+{
+ "id": 438,
+ "module": "Outils",
+ "etape": 15,
+ "numero": 4,
+ "titre": "Comment servir un modèle avec une API ?",
+ "intro": "C'est le but de toute l'étape : ton modèle de retard répond quand on lui pose une question par une adresse web. Le modèle est chargé une seule fois, au démarrage de l'API ; ensuite, chaque question passe par le guichet, ta fonction lui donne les valeurs, et la probabilité repart en JSON. modele.joblib est le modèle de retard du projet, déjà entraîné : l'appli te le fournit.",
+ "deja": "Les paramètres et leurs types (leçon précédente), predict_proba (Machine learning, étape 1).",
+ "nouveau": "Charger un modèle une fois, prédire à chaque question, et renvoyer un nombre en JSON.",
+ "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nr1 = demander(app, \"/prevoir?distance=120&trafic=80\")\nr2 = demander(app, \"/prevoir?distance=250&trafic=60\")\nr3 = demander(app, \"/prevoir?distance=abc&trafic=60\")\nprint(r1.contenu, r2.contenu, r3.statut)",
+ "explications": {
+  "1": {
+   "fr": "joblib relit un modèle enregistré.",
+   "morceaux": [
+    [
+     "joblib",
+     "le format habituel des modèles scikit-learn"
+    ]
+   ],
+   "sans": "joblib.load plante."
+  },
+  "2": {
+   "fr": "FastAPI.",
+   "morceaux": [],
+   "sans": "FastAPI() plante."
+  },
+  "3": {
+   "fr": "demander.",
+   "morceaux": [],
+   "sans": "demander n'existe pas."
+  },
+  "5": {
+   "fr": "L'application, sans guichet pour l'instant.",
+   "morceaux": [
+    [
+     "app",
+     "regarde le dessin : le cadre est vide"
+    ]
+   ],
+   "sans": "le décorateur plante."
+  },
+  "6": {
+   "fr": "Le modèle est relu une seule fois, au démarrage de l'API.",
+   "morceaux": [
+    [
+     "joblib.load",
+     "prend du temps : on ne le fait pas à chaque question"
+    ],
+    [
+     "modele",
+     "une variable de dehors, que la fonction pourra lire"
+    ]
+   ],
+   "sans": "la fonction ne trouve pas modele."
+  },
+  "8": {
+   "fr": "Le guichet /prevoir.",
+   "morceaux": [
+    [
+     "@app.get",
+     "regarde le guichet apparaître dans le dessin"
+    ]
+   ],
+   "sans": "/prevoir répond 404."
+  },
+  "9": {
+   "fr": "Deux nombres obligatoires.",
+   "morceaux": [
+    [
+     "distance: float, trafic: float",
+     "le guichet refuse tout ce qui n'est pas un nombre"
+    ]
+   ],
+   "sans": "le guichet n'a pas de fonction."
+  },
+  "10": {
+   "fr": "Le modèle calcule la probabilité de retard.",
+   "morceaux": [
+    [
+     "[[distance, trafic]]",
+     "une ligne, deux colonnes : dans l'ordre de l'entraînement"
+    ],
+    [
+     "[0, 1]",
+     "première ligne, probabilité de la classe 1 (en retard)"
+    ]
+   ],
+   "sans": "proba n'existe pas."
+  },
+  "11": {
+   "fr": "Renvoie un dictionnaire : il part en JSON.",
+   "morceaux": [
+    [
+     "round(proba, 3)",
+     "3 décimales suffisent"
+    ]
+   ],
+   "sans": "la réponse est null."
+  },
+  "13": {
+   "fr": "Une première question : la question entre par le guichet, la fonction interroge le modèle, la réponse revient.",
+   "morceaux": [
+    [
+     "0.789",
+     "79 % de risque de retard"
+    ]
+   ],
+   "sans": "r1 n'existe pas."
+  },
+  "14": {
+   "fr": "Une deuxième : le modèle n'est pas rechargé, il sert encore.",
+   "morceaux": [
+    [
+     "chargé : 1 fois",
+     "regarde le compteur du dessin"
+    ]
+   ],
+   "sans": "r2 n'existe pas."
+  },
+  "15": {
+   "fr": "« abc » : le guichet refuse. Ta fonction n'est pas appelée, le modèle non plus.",
+   "morceaux": [
+    [
+     "422",
+     "la question est mal formée"
+    ]
+   ],
+   "sans": "r3 n'existe pas."
+  },
+  "16": {
+   "fr": "Affiche les deux probabilités et le refus.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "On déplace modele = joblib.load(\"modele.joblib\") dans la fonction prevoir.",
+   "ligne": "Trois questions de suite.",
+   "question": "Combien de fois le modèle est-il chargé ?",
+   "choix": [
+    [
+     "1 fois",
+     "Non : la fonction est appelée à chaque question."
+    ],
+    [
+     "3 fois",
+     "Oui : une fois par question. Avec un vrai modèle de plusieurs centaines de Mo, chaque réponse prendrait des secondes."
+    ],
+    [
+     "0 fois",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "modele.predict_proba([[trafic, distance]])",
+   "ligne": "Les colonnes sont inversées.",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Une erreur",
+     "Non : le modèle reçoit bien deux nombres."
+    ],
+    [
+     "Une probabilité fausse, sans prévenir",
+     "Oui : le modèle croit lire la distance et lit le trafic. L'ordre doit être celui de l'entraînement."
+    ],
+    [
+     "La même probabilité",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La fonction renvoie {\"proba_retard\": round(proba, 3)}.",
+   "ligne": "demander(app, \"/prevoir?distance=120&trafic=80\").contenu",
+   "question": "Que vaut le contenu ?",
+   "choix": [
+    [
+     "0.789",
+     "Non : c'est un dictionnaire."
+    ],
+    [
+     "{'proba_retard': 0.789}",
+     "Oui : le dictionnaire est parti en JSON, puis il est redevenu un dictionnaire chez toi."
+    ],
+    [
+     "« 0.789 »",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le chargement, la prédiction et la réponse.",
+  "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = ___(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.___([[distance, trafic]])[0, 1]\n    return {\"___\": round(proba, 3)}\n\nr1 = demander(app, \"/prevoir?distance=120&trafic=80\")\nr2 = demander(app, \"/prevoir?distance=250&trafic=60\")\nr3 = demander(app, \"/prevoir?distance=abc&trafic=60\")\nprint(r1.contenu, r2.contenu, r3.statut)",
+  "trous": [
+   {
+    "ok": [
+     "joblib.load"
+    ],
+    "indice": "Premier trou : la fonction qui relit le modèle enregistré."
+   },
+   {
+    "ok": [
+     "predict_proba"
+    ],
+    "indice": "Deuxième trou : la méthode qui donne des probabilités."
+   },
+   {
+    "ok": [
+     "proba_retard"
+    ],
+    "indice": "Troisième trou : le nom de la clé de la réponse."
+   }
+  ],
+  "bravo": "C'est juste : chargé une fois, interrogé à chaque question."
+ },
+ "reparer": [
+  {
+   "consigne": "Ça marche, mais c'est lent : regarde le compteur du dessin, le modèle est rechargé à chaque question. Charge-le une seule fois, au démarrage.",
+   "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    modele = joblib.load(\"modele.joblib\")\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nr1 = demander(app, \"/prevoir?distance=120&trafic=80\")\nr2 = demander(app, \"/prevoir?distance=250&trafic=60\")\nr3 = demander(app, \"/prevoir?distance=abc&trafic=60\")\nprint(r1.contenu, r2.contenu, r3.statut)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : un modèle se charge une fois, au démarrage de l'API.",
+    "appels": [
+     {
+      "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+      "attendu": {
+       "proba_retard": 0.789
+      }
+     }
+    ],
+    "interdits": [
+     [
+      "def prevoir[\\s\\S]*joblib\\.load",
+      "joblib.load est encore dans la fonction : il tourne à chaque question. Place-le sous app = FastAPI()."
+     ]
+    ],
+    "solution": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nr1 = demander(app, \"/prevoir?distance=120&trafic=80\")\nr2 = demander(app, \"/prevoir?distance=250&trafic=60\")\nr3 = demander(app, \"/prevoir?distance=abc&trafic=60\")\nprint(r1.contenu, r2.contenu, r3.statut)"
+   }
+  },
+  {
+   "consigne": "Les probabilités sont fausses : une livraison de 120 km avec un trafic de 80 devrait donner 0.789. Le modèle reçoit-il les valeurs dans le bon ordre ?",
+   "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[trafic, distance]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nr1 = demander(app, \"/prevoir?distance=120&trafic=80\")\nr2 = demander(app, \"/prevoir?distance=250&trafic=60\")\nr3 = demander(app, \"/prevoir?distance=abc&trafic=60\")\nprint(r1.contenu, r2.contenu, r3.statut)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : les colonnes doivent arriver dans l'ordre de l'entraînement, distance puis trafic.",
+    "appels": [
+     {
+      "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+      "aide": "Le modèle a appris avec la distance en premier.",
+      "attendu": {
+       "proba_retard": 0.789
+      }
+     },
+     {
+      "appel": "demander(app, '/prevoir?distance=30&trafic=10').contenu",
+      "attendu": {
+       "proba_retard": 0.0
+      }
+     }
+    ],
+    "solution": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nr1 = demander(app, \"/prevoir?distance=120&trafic=80\")\nr2 = demander(app, \"/prevoir?distance=250&trafic=60\")\nr3 = demander(app, \"/prevoir?distance=abc&trafic=60\")\nprint(r1.contenu, r2.contenu, r3.statut)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris le guichet /prevoir : il renvoie la probabilité de retard (proba_retard, arrondie à 3 décimales), et une décision : « retard probable » au-dessus de 0,5, « a l'heure » sinon. Affiche la réponse pour 120 km et un trafic de 80.",
+  "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n",
+  "indices": [
+   "La probabilité : modele.predict_proba([[distance, trafic]])[0, 1]",
+   "La décision : \"retard probable\" if proba > 0.5 else \"a l'heure\"",
+   "return {\"proba_retard\": round(proba, 3), \"decision\": decision}"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ton modèle répond, et il donne une décision lisible par l'équipe.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+     "attendu": {
+      "proba_retard": 0.789,
+      "decision": "retard probable"
+     }
+    },
+    {
+     "appel": "demander(app, '/prevoir?distance=30&trafic=10').contenu",
+     "attendu": {
+      "proba_retard": 0.0,
+      "decision": "a l'heure"
+     }
+    }
+   ],
+   "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    decision = \"retard probable\" if proba > 0.5 else \"a l'heure\"\n    return {\"proba_retard\": round(proba, 3), \"decision\": decision}\n\nprint(demander(app, \"/prevoir?distance=120&trafic=80\").contenu)"
+  }
+ }
+}

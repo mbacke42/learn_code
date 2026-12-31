@@ -1,408 +1,408 @@
 {
-  "id": 118,
-  "module": "Fondements Python pour la data",
-  "etape": 4,
-  "numero": 3,
-  "titre": "Pourquoi ai-je des lignes en double ?",
-  "intro": "Un colis scanné deux fois compte deux fois dans tes totaux. Avant d'enlever quoi que ce soit, il faut décider ce que « en double » veut dire.",
-  "deja": "Filtrer avec True et False, et nettoyer des cases vides.",
-  "nouveau": "Repérer les lignes répétées, les enlever, et garder une seule ligne par colis.",
-  "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\ndoubles = scans.duplicated()\npropre = scans.drop_duplicates()\nderniers = scans.drop_duplicates(subset=[\"colis\"], keep=\"last\")\nprint(doubles.sum(), len(propre), len(derniers))",
-  "explications": {
-    "1": {
-      "fr": "Charge Pandas.",
-      "morceaux": [
-        [
-          "as pd",
-          "son surnom habituel"
-        ]
-      ],
-      "sans": "pd n'existe pas, et la ligne 3 plante."
-    },
-    "3": {
-      "fr": "Lit le fichier et le range dans un tableau.",
-      "morceaux": [
-        [
-          "une ligne",
-          "un passage au scanner"
-        ],
-        [
-          "regarde bien",
-          "A1 et A3 sont répétés à l'identique ; A2 revient à une autre heure"
-        ]
-      ],
-      "sans": "scans n'existe pas, et la ligne suivante plante."
-    },
-    "4": {
-      "fr": "Cherche les lignes déjà vues plus haut.",
-      "morceaux": [
-        [
-          "duplicated()",
-          "True si toute la ligne est identique à une précédente"
-        ],
-        [
-          "la première fois",
-          "elle reçoit False : elle n'est pas un double"
-        ]
-      ],
-      "sans": "doubles n'existe pas, et print plante."
-    },
-    "5": {
-      "fr": "Enlève les lignes identiques.",
-      "morceaux": [
-        [
-          "drop_duplicates()",
-          "garde la première de chaque"
-        ],
-        [
-          "A2",
-          "il reste deux fois : ses deux lignes n'ont pas la même heure"
-        ]
-      ],
-      "sans": "propre n'existe pas, et print plante."
-    },
-    "6": {
-      "fr": "Garde une seule ligne par colis : la dernière.",
-      "morceaux": [
-        [
-          "subset=[\"colis\"]",
-          "compare seulement le numéro du colis"
-        ],
-        [
-          "keep=\"last\"",
-          "garde la dernière ligne, donc ici le scan le plus récent"
-        ]
-      ],
-      "sans": "derniers n'existe pas, et print plante."
-    },
-    "7": {
-      "fr": "Affiche les trois nombres.",
-      "morceaux": [
-        [
-          "2, 6, 5",
-          "2 lignes répétées, 6 lignes différentes, 5 colis"
-        ]
-      ],
-      "sans": "tout est calculé, mais tu ne vois rien."
-    }
+ "id": 118,
+ "module": "Fondements Python pour la data",
+ "etape": 5,
+ "numero": 3,
+ "titre": "Pourquoi ai-je des lignes en double ?",
+ "intro": "Un colis scanné deux fois compte deux fois dans tes totaux. Avant d'enlever quoi que ce soit, il faut décider ce que « en double » veut dire.",
+ "deja": "Filtrer avec True et False, et nettoyer des cases vides.",
+ "nouveau": "Repérer les lignes répétées, les enlever, et garder une seule ligne par colis.",
+ "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\ndoubles = scans.duplicated()\npropre = scans.drop_duplicates()\nderniers = scans.drop_duplicates(subset=[\"colis\"], keep=\"last\")\nprint(doubles.sum(), len(propre), len(derniers))",
+ "explications": {
+  "1": {
+   "fr": "Charge Pandas.",
+   "morceaux": [
+    [
+     "as pd",
+     "son surnom habituel"
+    ]
+   ],
+   "sans": "pd n'existe pas, et la ligne 3 plante."
   },
-  "deviner": [
-    {
-      "avant": "Une ligne apparaît trois fois à l'identique.",
-      "ligne": "duplicated().sum()",
-      "question": "Combien de doubles sont comptés ?",
-      "choix": [
-        [
-          "3",
-          "Non : la première n'est pas un double."
-        ],
-        [
-          "2",
-          "Oui : la première reçoit False, les deux suivantes True."
-        ],
-        [
-          "1",
-          "Non : chaque répétition compte."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "A2, Lille, 9 h et A2, Lille, 14 h.",
-      "ligne": "scans.drop_duplicates()",
-      "question": "Que deviennent ces deux lignes ?",
-      "choix": [
-        [
-          "Les deux restent",
-          "Oui : l'heure est différente, donc les lignes ne sont pas identiques."
-        ],
-        [
-          "La deuxième est enlevée",
-          "Non : il faudrait ajouter subset=[\"colis\"]."
-        ],
-        [
-          "Les deux sont enlevées",
-          "Non : Pandas garde toujours au moins une ligne."
-        ]
-      ],
-      "bon": 0
-    },
-    {
-      "avant": "Deux clients différents commandent le même jour, au même prix.",
-      "ligne": "drop_duplicates(subset=[\"jour\", \"prix\"])",
-      "question": "Quel est le danger ?",
-      "choix": [
-        [
-          "Aucun",
-          "Non : un des deux clients disparaît."
-        ],
-        [
-          "On enlève une vraie commande",
-          "Oui : même jour et même prix ne veut pas dire même commande. Compare sur un vrai identifiant."
-        ],
-        [
-          "Le code plante",
-          "Non : il marche, et c'est pour ça que l'erreur passe inaperçue."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "On garde une ligne par colis.",
-      "ligne": "keep=\"last\"",
-      "question": "Quelle ligne reste ?",
-      "choix": [
-        [
-          "Celle qui a la plus grande heure",
-          "Pas forcément : Pandas regarde l'ordre des lignes, pas l'heure. Si le fichier n'est pas dans l'ordre, il faut le trier avant."
-        ],
-        [
-          "La dernière dans le tableau",
-          "Oui : c'est l'ordre des lignes qui compte."
-        ],
-        [
-          "Une ligne au hasard",
-          "Non : c'est toujours la même."
-        ]
-      ],
-      "bon": 1
-    }
-  ],
-  "completer": {
-    "consigne": "On regarde les doubles, puis on les enlève.",
-    "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\navant = len(scans)\nscans = scans.___()\napres = ___(scans)\nprint(avant ___ apres)",
-    "trous": [
-      {
-        "ok": [
-          "drop_duplicates"
-        ],
-        "indice": "Premier trou : « enlève les doubles », deux mots séparés par un tiret bas."
-      },
-      {
-        "ok": [
-          "len"
-        ],
-        "indice": "Deuxième trou : compter les lignes, comme au-dessus."
-      },
-      {
-        "ok": [
-          "-"
-        ],
-        "indice": "Troisième trou : le signe qui donne le nombre de lignes enlevées."
-      }
+  "3": {
+   "fr": "Lit le fichier et le range dans un tableau.",
+   "morceaux": [
+    [
+     "une ligne",
+     "un passage au scanner"
     ],
-    "bravo": "C'est juste : 2 lignes enlevées. Vérifie toujours combien de lignes tu perds."
+    [
+     "regarde bien",
+     "A1 et A3 sont répétés à l'identique ; A2 revient à une autre heure"
+    ]
+   ],
+   "sans": "scans n'existe pas, et la ligne suivante plante."
   },
-  "reparer": [
-    {
-      "consigne": "On veut une ligne par colis. Ce code plante : lis le message et corrige.",
-      "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\npropre = scans.drop_duplicates(subset=[\"coli\"])\nprint(len(propre))",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "propre": {
-            "$tableau": {
-              "colis": [
-                "A1",
-                "A2",
-                "A3",
-                "A4",
-                "A5"
-              ],
-              "ville": [
-                "Reims",
-                "Lille",
-                "Lyon",
-                "Paris",
-                "Reims"
-              ],
-              "heure": [
-                8,
-                9,
-                10,
-                11,
-                12
-              ]
-            }
-          }
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/scans.csv": "donnees/scans_b.csv"
-            },
-            "attendus": {
-              "propre": {
-                "$tableau": {
-                  "colis": [
-                    "B1",
-                    "B2"
-                  ],
-                  "ville": [
-                    "Metz",
-                    "Metz"
-                  ],
-                  "heure": [
-                    7,
-                    9
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "affiche": [
-          "5"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : le nom de la colonne doit être exact.",
-        "fichiers": [
-          "donnees/scans.csv"
-        ]
-      }
-    },
-    {
-      "consigne": "Il y a 5 colis différents, mais ce code n'en garde que 4. Où est passé A5 ?",
-      "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\npropre = scans.drop_duplicates(subset=[\"ville\"])\nprint(len(propre))",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "propre": {
-            "$tableau": {
-              "colis": [
-                "A1",
-                "A2",
-                "A3",
-                "A4",
-                "A5"
-              ],
-              "ville": [
-                "Reims",
-                "Lille",
-                "Lyon",
-                "Paris",
-                "Reims"
-              ],
-              "heure": [
-                8,
-                9,
-                10,
-                11,
-                12
-              ]
-            }
-          }
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/scans.csv": "donnees/scans_b.csv"
-            },
-            "attendus": {
-              "propre": {
-                "$tableau": {
-                  "colis": [
-                    "B1",
-                    "B2"
-                  ],
-                  "ville": [
-                    "Metz",
-                    "Metz"
-                  ],
-                  "heure": [
-                    7,
-                    9
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "affiche": [
-          "5"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : A5 partait de Reims, comme A1. Comparer sur la ville l'effaçait.",
-        "fichiers": [
-          "donnees/scans.csv"
-        ]
-      }
-    }
-  ],
-  "ecrire": {
-    "consigne": "Lis donnees/scans.csv dans scans. Compte les lignes répétées à l'identique dans nb_doubles. Garde dans par_colis une seule ligne par colis : la dernière. Affiche nb_doubles.",
-    "indices": [
-      "nb_doubles = scans.duplicated().sum()",
-      "subset=[\"colis\"] pour comparer sur le colis.",
-      "keep=\"last\" pour garder la dernière ligne."
+  "4": {
+   "fr": "Cherche les lignes déjà vues plus haut.",
+   "morceaux": [
+    [
+     "duplicated()",
+     "True si toute la ligne est identique à une précédente"
     ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "nb_doubles": 2,
-        "par_colis": {
-          "$tableau": {
-            "colis": [
-              "A1",
-              "A2",
-              "A4",
-              "A3",
-              "A5"
-            ],
-            "ville": [
-              "Reims",
-              "Lille",
-              "Paris",
-              "Lyon",
-              "Reims"
-            ],
-            "heure": [
-              8,
-              14,
-              11,
-              10,
-              12
-            ]
-          }
-        }
-      },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/scans.csv": "donnees/scans_b.csv"
-          },
-          "attendus": {
-            "nb_doubles": 1,
-            "par_colis": {
-              "$tableau": {
-                "colis": [
-                  "B1",
-                  "B2"
-                ],
-                "ville": [
-                  "Metz",
-                  "Metz"
-                ],
-                "heure": [
-                  16,
-                  9
-                ]
-              }
-            }
-          }
-        }
-      ],
-      "affiche": [
-        "nb_doubles"
-      ],
-      "erreurs": [],
-      "bravo": "C'est juste : une ligne par colis, et tu sais combien de lignes étaient répétées.",
-      "fichiers": [
-        "donnees/scans.csv"
-      ]
-    }
+    [
+     "la première fois",
+     "elle reçoit False : elle n'est pas un double"
+    ]
+   ],
+   "sans": "doubles n'existe pas, et print plante."
+  },
+  "5": {
+   "fr": "Enlève les lignes identiques.",
+   "morceaux": [
+    [
+     "drop_duplicates()",
+     "garde la première de chaque"
+    ],
+    [
+     "A2",
+     "il reste deux fois : ses deux lignes n'ont pas la même heure"
+    ]
+   ],
+   "sans": "propre n'existe pas, et print plante."
+  },
+  "6": {
+   "fr": "Garde une seule ligne par colis : la dernière.",
+   "morceaux": [
+    [
+     "subset=[\"colis\"]",
+     "compare seulement le numéro du colis"
+    ],
+    [
+     "keep=\"last\"",
+     "garde la dernière ligne, donc ici le scan le plus récent"
+    ]
+   ],
+   "sans": "derniers n'existe pas, et print plante."
+  },
+  "7": {
+   "fr": "Affiche les trois nombres.",
+   "morceaux": [
+    [
+     "2, 6, 5",
+     "2 lignes répétées, 6 lignes différentes, 5 colis"
+    ]
+   ],
+   "sans": "tout est calculé, mais tu ne vois rien."
   }
+ },
+ "deviner": [
+  {
+   "avant": "Une ligne apparaît trois fois à l'identique.",
+   "ligne": "duplicated().sum()",
+   "question": "Combien de doubles sont comptés ?",
+   "choix": [
+    [
+     "3",
+     "Non : la première n'est pas un double."
+    ],
+    [
+     "2",
+     "Oui : la première reçoit False, les deux suivantes True."
+    ],
+    [
+     "1",
+     "Non : chaque répétition compte."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "A2, Lille, 9 h et A2, Lille, 14 h.",
+   "ligne": "scans.drop_duplicates()",
+   "question": "Que deviennent ces deux lignes ?",
+   "choix": [
+    [
+     "Les deux restent",
+     "Oui : l'heure est différente, donc les lignes ne sont pas identiques."
+    ],
+    [
+     "La deuxième est enlevée",
+     "Non : il faudrait ajouter subset=[\"colis\"]."
+    ],
+    [
+     "Les deux sont enlevées",
+     "Non : Pandas garde toujours au moins une ligne."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Deux clients différents commandent le même jour, au même prix.",
+   "ligne": "drop_duplicates(subset=[\"jour\", \"prix\"])",
+   "question": "Quel est le danger ?",
+   "choix": [
+    [
+     "Aucun",
+     "Non : un des deux clients disparaît."
+    ],
+    [
+     "On enlève une vraie commande",
+     "Oui : même jour et même prix ne veut pas dire même commande. Compare sur un vrai identifiant."
+    ],
+    [
+     "Le code plante",
+     "Non : il marche, et c'est pour ça que l'erreur passe inaperçue."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On garde une ligne par colis.",
+   "ligne": "keep=\"last\"",
+   "question": "Quelle ligne reste ?",
+   "choix": [
+    [
+     "Celle qui a la plus grande heure",
+     "Pas forcément : Pandas regarde l'ordre des lignes, pas l'heure. Si le fichier n'est pas dans l'ordre, il faut le trier avant."
+    ],
+    [
+     "La dernière dans le tableau",
+     "Oui : c'est l'ordre des lignes qui compte."
+    ],
+    [
+     "Une ligne au hasard",
+     "Non : c'est toujours la même."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "On regarde les doubles, puis on les enlève.",
+  "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\navant = len(scans)\nscans = scans.___()\napres = ___(scans)\nprint(avant ___ apres)",
+  "trous": [
+   {
+    "ok": [
+     "drop_duplicates"
+    ],
+    "indice": "Premier trou : « enlève les doubles », deux mots séparés par un tiret bas."
+   },
+   {
+    "ok": [
+     "len"
+    ],
+    "indice": "Deuxième trou : compter les lignes, comme au-dessus."
+   },
+   {
+    "ok": [
+     "-"
+    ],
+    "indice": "Troisième trou : le signe qui donne le nombre de lignes enlevées."
+   }
+  ],
+  "bravo": "C'est juste : 2 lignes enlevées. Vérifie toujours combien de lignes tu perds."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut une ligne par colis. Ce code plante : lis le message et corrige.",
+   "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\npropre = scans.drop_duplicates(subset=[\"coli\"])\nprint(len(propre))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "propre": {
+      "$tableau": {
+       "colis": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+       ],
+       "ville": [
+        "Reims",
+        "Lille",
+        "Lyon",
+        "Paris",
+        "Reims"
+       ],
+       "heure": [
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     }
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/scans.csv": "donnees/scans_b.csv"
+      },
+      "attendus": {
+       "propre": {
+        "$tableau": {
+         "colis": [
+          "B1",
+          "B2"
+         ],
+         "ville": [
+          "Metz",
+          "Metz"
+         ],
+         "heure": [
+          7,
+          9
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "affiche": [
+     "5"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : le nom de la colonne doit être exact.",
+    "fichiers": [
+     "donnees/scans.csv"
+    ]
+   }
+  },
+  {
+   "consigne": "Il y a 5 colis différents, mais ce code n'en garde que 4. Où est passé A5 ?",
+   "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\npropre = scans.drop_duplicates(subset=[\"ville\"])\nprint(len(propre))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "propre": {
+      "$tableau": {
+       "colis": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5"
+       ],
+       "ville": [
+        "Reims",
+        "Lille",
+        "Lyon",
+        "Paris",
+        "Reims"
+       ],
+       "heure": [
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     }
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/scans.csv": "donnees/scans_b.csv"
+      },
+      "attendus": {
+       "propre": {
+        "$tableau": {
+         "colis": [
+          "B1",
+          "B2"
+         ],
+         "ville": [
+          "Metz",
+          "Metz"
+         ],
+         "heure": [
+          7,
+          9
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "affiche": [
+     "5"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : A5 partait de Reims, comme A1. Comparer sur la ville l'effaçait.",
+    "fichiers": [
+     "donnees/scans.csv"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lis donnees/scans.csv dans scans. Compte les lignes répétées à l'identique dans nb_doubles. Garde dans par_colis une seule ligne par colis : la dernière. Affiche nb_doubles.",
+  "indices": [
+   "nb_doubles = scans.duplicated().sum()",
+   "subset=[\"colis\"] pour comparer sur le colis.",
+   "keep=\"last\" pour garder la dernière ligne."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_doubles": 2,
+    "par_colis": {
+     "$tableau": {
+      "colis": [
+       "A1",
+       "A2",
+       "A4",
+       "A3",
+       "A5"
+      ],
+      "ville": [
+       "Reims",
+       "Lille",
+       "Paris",
+       "Lyon",
+       "Reims"
+      ],
+      "heure": [
+       8,
+       14,
+       11,
+       10,
+       12
+      ]
+     }
+    }
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/scans.csv": "donnees/scans_b.csv"
+     },
+     "attendus": {
+      "nb_doubles": 1,
+      "par_colis": {
+       "$tableau": {
+        "colis": [
+         "B1",
+         "B2"
+        ],
+        "ville": [
+         "Metz",
+         "Metz"
+        ],
+        "heure": [
+         16,
+         9
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "affiche": [
+    "nb_doubles"
+   ],
+   "erreurs": [],
+   "bravo": "C'est juste : une ligne par colis, et tu sais combien de lignes étaient répétées.",
+   "fichiers": [
+    "donnees/scans.csv"
+   ]
+  }
+ }
 }

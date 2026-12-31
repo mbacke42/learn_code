@@ -1,9 +1,9 @@
 {
- "module": "Ingénierie de données",
+ "module": "Outils",
  "langage": "docker",
  "attente": "Docker répond…",
  "id": 452,
- "etape": 6,
+ "etape": 13,
  "numero": 2,
  "titre": "Comment les conteneurs se parlent-ils ?",
  "sujet": "le réseau du projet, le nom du service comme adresse",
@@ -30,7 +30,7 @@
   ]
  },
  "intro": "Compose branche tous les services d'un projet sur un même réseau privé. Sur ce réseau, chaque service est joignable par son nom : depuis le traitement etl, la base s'appelle db. Ici, etl lit un fichier de livraisons, calcule le retard moyen par ville et l'écrit dans PostgreSQL : un petit pipeline ETL.",
- "deja": "compose.yaml (leçon 451), Dockerfile et requirements (étape 3).",
+ "deja": "compose.yaml (leçon 451), Dockerfile et requirements (étape « Docker : écrire un Dockerfile »).",
  "nouveau": "Joindre un service par son nom, construire une image avec build:, passer l'adresse de la base par une variable, et vérifier le résultat dans la base.",
  "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:",
  "explications": {

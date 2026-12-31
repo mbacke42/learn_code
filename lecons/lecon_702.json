@@ -1,0 +1,286 @@
+{
+ "id": 702,
+ "module": "Ingénierie de données",
+ "etape": 2,
+ "etape_titre": "Modéliser les données",
+ "numero": 2,
+ "titre": "Comment répondre à une question avec un schéma en étoile ?",
+ "intro": "Le directeur demande : « quel est le retard moyen par ville ? ». La ville n'est pas dans les faits, elle est dans la dimension clients. On met la table de faits au centre et on colle autour d'elle les dimensions dont la question a besoin : clients, et une dimension des dates (le jour de la semaine, le mois). Dessiné, ça fait une étoile. C'est le modèle qu'on construit dans Power BI.",
+ "deja": "La leçon précédente : faits, dimensions et clés.",
+ "nouveau": "Construire une dimension des dates, coller plusieurs dimensions aux faits, puis regrouper par une colonne de dimension.",
+ "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\npar_ville = etoile.groupby(\"ville\")[\"retard\"].mean().round(1)\nprint(par_ville)\nprint(etoile.groupby(\"jour_semaine\")[\"poids\"].sum())",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "La table de faits : une ligne par livraison, avec client_id.",
+   "morceaux": [
+    [
+     "livraisons",
+     "le centre de l'étoile"
+    ]
+   ],
+   "sans": "il n'y a pas de faits."
+  },
+  "4": {
+   "fr": "La dimension clients, avec la ville.",
+   "morceaux": [
+    [
+     "clients",
+     "client_id, nom et ville"
+    ]
+   ],
+   "sans": "on ne connaît pas les villes."
+  },
+  "5": {
+   "fr": "Les noms des jours, dans l'ordre de pandas : lundi vaut 0.",
+   "morceaux": [
+    [
+     "JOURS",
+     "une simple liste"
+    ]
+   ],
+   "sans": "on ne peut pas écrire les jours en français."
+  },
+  "6": {
+   "fr": "La dimension des dates : une ligne par jour présent dans les faits.",
+   "morceaux": [
+    [
+     "unique()",
+     "chaque date une seule fois"
+    ]
+   ],
+   "sans": "on ne peut pas regrouper par jour de la semaine."
+  },
+  "7": {
+   "fr": "On décrit chaque date : son jour de la semaine.",
+   "morceaux": [
+    [
+     "to_datetime",
+     "transforme le texte « 2026-12-01 » en vraie date"
+    ],
+    [
+     "dayofweek",
+     "0 pour lundi, 6 pour dimanche"
+    ],
+    [
+     "map",
+     "remplace chaque numéro par son nom"
+    ]
+   ],
+   "sans": "la dimension des dates ne dit rien de plus que les faits."
+  },
+  "8": {
+   "fr": "L'étoile : les faits au centre, et chaque dimension collée par sa clé.",
+   "morceaux": [
+    [
+     "on=\"client_id\"",
+     "la clé des clients"
+    ],
+    [
+     "on=\"jour\"",
+     "la clé des dates"
+    ]
+   ],
+   "sans": "la ville et le jour de la semaine restent dans d'autres tables."
+  },
+  "9": {
+   "fr": "La question du directeur : un paquet par ville, et la moyenne des retards.",
+   "morceaux": [
+    [
+     "ville",
+     "vient de la dimension clients"
+    ],
+    [
+     "retard",
+     "vient des faits"
+    ]
+   ],
+   "sans": "pas de réponse."
+  },
+  "10": {
+   "fr": "Épernay est la ville qui attend le plus : 15 minutes en moyenne.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "11": {
+   "fr": "Une autre question, sans rien refaire : le poids livré par jour de la semaine.",
+   "morceaux": [
+    [
+     "jour_semaine",
+     "vient de la dimension des dates"
+    ]
+   ],
+   "sans": "tu ne vois pas que l'étoile répond à plusieurs questions."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "livraisons a 8 lignes. Chaque client_id existe dans clients.",
+   "ligne": "livraisons.merge(clients, on=\"client_id\")",
+   "question": "Combien de lignes a le résultat ?",
+   "choix": [
+    [
+     "3",
+     "Non : on ne regroupe pas, on colle."
+    ],
+    [
+     "8",
+     "Oui : chaque livraison trouve son client. Les faits gardent leur nombre de lignes."
+    ],
+    [
+     "24",
+     "Non : merge ne fait pas toutes les combinaisons, il apparie par la clé."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le 2026-12-01 est un mardi.",
+   "ligne": "pd.to_datetime(\"2026-12-01\").dayofweek",
+   "question": "Que vaut-il ?",
+   "choix": [
+    [
+     "1",
+     "Oui : lundi vaut 0, donc mardi vaut 1."
+    ],
+    [
+     "2",
+     "Non : pandas commence à 0 pour lundi."
+    ],
+    [
+     "mardi",
+     "Non : dayofweek donne un numéro. C'est map qui met le nom."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On veut le retard moyen par mois.",
+   "ligne": "Dans quelle table ajouter la colonne mois ?",
+   "question": "Où ?",
+   "choix": [
+    [
+     "Dans les faits",
+     "Possible, mais on répéterait le mois sur chaque livraison."
+    ],
+    [
+     "Dans la dimension des dates",
+     "Oui : une fois par date, puis on regroupe dans l'étoile."
+    ],
+    [
+     "Dans clients",
+     "Non : le mois décrit la date, pas le client."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la dimension des dates et l'étoile.",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].___()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.___.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"___\").merge(dates, on=\"jour\")\npar_ville = etoile.groupby(\"ville\")[\"retard\"].___().round(1)\nprint(par_ville)\nprint(etoile.groupby(\"jour_semaine\")[\"poids\"].sum())",
+  "trous": [
+   {
+    "ok": [
+     "unique"
+    ],
+    "indice": "Chaque date une seule fois : quelle méthode ?"
+   },
+   {
+    "ok": [
+     "dayofweek"
+    ],
+    "indice": "Le numéro du jour dans la semaine, avec .dt."
+   },
+   {
+    "ok": [
+     "client_id"
+    ],
+    "indice": "La clé qui relie les faits aux clients."
+   },
+   {
+    "ok": [
+     "mean"
+    ],
+    "indice": "Le directeur veut le retard… moyen : quelle méthode ?"
+   }
+  ],
+  "bravo": "C'est juste : une étoile, et une question qui se lit dans les dimensions."
+ },
+ "reparer": [
+  {
+   "consigne": "L'étoile a moins de lignes que les faits : une livraison a disparu. La dimension des dates a été faite à partir d'une liste de jours incomplète. Répare-la pour qu'elle vienne des faits.",
+   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": [\"2026-12-01\", \"2026-12-02\"]})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\nnb_lignes = len(etoile)\nprint(nb_lignes)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nb_lignes": 8
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : la dimension des dates vient des faits, donc chaque livraison y trouve son jour.",
+    "requis": [
+     [
+      "unique\\(\\)",
+      "Prends les jours des faits : livraisons[\"jour\"].unique()."
+     ]
+    ],
+    "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\nnb_lignes = len(etoile)\nprint(nb_lignes)"
+   }
+  },
+  {
+   "consigne": "On veut le poids livré par ville, mais le code regroupe par client_id. Répare la dernière ligne de calcul.",
+   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\npar_ville = etoile.groupby(\"client_id\")[\"poids\"].sum().to_dict()\nprint(par_ville)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "par_ville": {
+      "Reims": 290,
+      "Tagnon": 350,
+      "Épernay": 860
+     }
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : on regroupe par une colonne de la dimension, ici la ville.",
+    "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\npar_ville = etoile.groupby(\"ville\")[\"poids\"].sum().to_dict()\nprint(par_ville)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Avec l'étoile de la leçon (faits, clients et dates), calcule nb_par_jour : le nombre de livraisons par jour de la semaine, en dictionnaire. Puis retard_mercredi : le retard moyen des livraisons du mercredi.",
+  "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\n",
+  "indices": [
+   "D'abord l'étoile : livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")",
+   "etoile.groupby(\"jour_semaine\")[\"livraison\"].count().to_dict()",
+   "Filtre etoile[\"jour_semaine\"] == \"mercredi\", puis [\"retard\"].mean()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_par_jour": {
+     "jeudi": 2,
+     "mardi": 3,
+     "mercredi": 3
+    },
+    "retard_mercredi": 10.0
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : deux questions, une seule étoile.",
+   "requis": [
+    [
+     "merge",
+     "Construis l'étoile avec merge."
+    ]
+   ],
+   "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\nnb_par_jour = etoile.groupby(\"jour_semaine\")[\"livraison\"].count().to_dict()\nretard_mercredi = etoile[etoile[\"jour_semaine\"] == \"mercredi\"][\"retard\"].mean()"
+  }
+ }
+}

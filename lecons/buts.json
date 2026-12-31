@@ -827,5 +827,527 @@
    "partie": "ecrire",
    "numero": 0
   }
+ },
+ "801": {
+  "phrase": "Descendre jusqu'aux fichiers de données du projet, et les voir.",
+  "explication": "Le terminal est toujours « dans » un dossier : pwd le dit, ls montre ce qu'il contient, cd change de dossier.",
+  "etapes": [
+   {
+    "ligne": 3,
+    "texte": "entrer dans projet_livraisons",
+    "court": "cd projet"
+   },
+   {
+    "ligne": 6,
+    "texte": "descendre dans donnees",
+    "court": "cd donnees"
+   },
+   {
+    "ligne": 7,
+    "texte": "voir les fichiers CSV",
+    "court": "ls"
+   }
+  ]
+ },
+ "802": {
+  "phrase": "Passer du dossier donnees à Telechargements, et viser des fichiers d'où que tu sois.",
+  "explication": ".. remonte d'un cran, ~ ramène chez toi, / commence un chemin absolu.",
+  "etapes": [
+   {
+    "ligne": 3,
+    "texte": "remonter avec ..",
+    "court": "cd .."
+   },
+   {
+    "ligne": 5,
+    "texte": "passer dans Telechargements",
+    "court": "cd ../Telechargements"
+   },
+   {
+    "ligne": 8,
+    "texte": "lister avec un chemin absolu",
+    "court": "chemin absolu"
+   }
+  ]
+ },
+ "803": {
+  "phrase": "Voir le projet en détail : tailles, fichiers cachés, et tout l'arbre.",
+  "explication": "Une option (-l, -a) change ce que montre la commande.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "les détails avec ls -l",
+    "court": "ls -l"
+   },
+   {
+    "ligne": 3,
+    "texte": "les fichiers cachés avec ls -a",
+    "court": "ls -a"
+   },
+   {
+    "ligne": 5,
+    "texte": "tout l'arbre avec tree",
+    "court": "tree"
+   }
+  ]
+ },
+ "811": {
+  "phrase": "Préparer la place des résultats et des archives dans le projet.",
+  "explication": "mkdir crée un dossier, -p tout un chemin, touch un fichier vide.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "créer resultats",
+    "court": "mkdir"
+   },
+   {
+    "ligne": 3,
+    "texte": "créer rapport.txt",
+    "court": "touch"
+   },
+   {
+    "ligne": 4,
+    "texte": "créer archives/2026/decembre",
+    "court": "mkdir -p"
+   }
+  ]
+ },
+ "812": {
+  "phrase": "Ranger Telechargements : l'export dans le projet, une copie des notes, une photo renommée.",
+  "explication": "cp copie (l'original reste), mv déplace ou renomme.",
+  "etapes": [
+   {
+    "ligne": 3,
+    "texte": "déplacer l'export",
+    "court": "mv"
+   },
+   {
+    "ligne": 4,
+    "texte": "copier les notes",
+    "court": "cp"
+   },
+   {
+    "ligne": 5,
+    "texte": "renommer la photo",
+    "court": "mv (renommer)"
+   }
+  ]
+ },
+ "813": {
+  "phrase": "Vider Telechargements en mettant d'abord les CSV à l'abri dans le projet.",
+  "explication": "Le joker *.csv vise plusieurs fichiers ; rm efface pour de bon.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "regarder ce que *.csv attrape",
+    "court": "ls *.csv"
+   },
+   {
+    "ligne": 3,
+    "texte": "copier les CSV dans le projet",
+    "court": "cp *.csv"
+   },
+   {
+    "ligne": 4,
+    "texte": "effacer les CSV d'ici",
+    "court": "rm *.csv"
+   }
+  ]
+ },
+ "821": {
+  "phrase": "Connaître les fichiers de données sans les ouvrir : colonnes, début, fin, nombre de lignes.",
+  "explication": "head et tail montrent un bout, wc -l compte.",
+  "etapes": [
+   {
+    "ligne": 3,
+    "texte": "le début avec head",
+    "court": "head"
+   },
+   {
+    "ligne": 4,
+    "texte": "la fin avec tail",
+    "court": "tail"
+   },
+   {
+    "ligne": 6,
+    "texte": "compter les lignes",
+    "court": "wc -l"
+   }
+  ]
+ },
+ "822": {
+  "phrase": "Retrouver, compter et exclure des lignes dans les fichiers de livraisons.",
+  "explication": "grep garde les lignes qui contiennent un mot ; ses options comptent, inversent, numérotent.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "les livraisons de Marc",
+    "court": "grep"
+   },
+   {
+    "ligne": 3,
+    "texte": "les compter",
+    "court": "grep -c"
+   },
+   {
+    "ligne": 5,
+    "texte": "tout sauf Reims",
+    "court": "grep -v"
+   }
+  ]
+ },
+ "823": {
+  "phrase": "Retrouver les CSV où qu'ils soient, puis n'en garder que les colonnes utiles.",
+  "explication": "find cherche des fichiers par leur nom ; cut garde des colonnes.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "trouver les CSV",
+    "court": "find"
+   },
+   {
+    "ligne": 4,
+    "texte": "garder la colonne des chauffeurs",
+    "court": "cut -f 4"
+   },
+   {
+    "ligne": 5,
+    "texte": "garder deux colonnes",
+    "court": "cut -f 1,6"
+   }
+  ]
+ },
+ "831": {
+  "phrase": "Répondre à des questions sur les livraisons en branchant les commandes.",
+  "explication": "Le tuyau | envoie la sortie d'une commande dans la suivante.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "compter les livraisons de Marc",
+    "court": "grep | wc"
+   },
+   {
+    "ligne": 4,
+    "texte": "les chauffeurs de Reims",
+    "court": "grep | cut"
+   },
+   {
+    "ligne": 5,
+    "texte": "compter sans l'en-tête",
+    "court": "tail | grep"
+   }
+  ]
+ },
+ "832": {
+  "phrase": "Compter les livraisons de chaque chauffeur, et trouver le plus chargé.",
+  "explication": "cut | tail | sort | uniq -c : un groupby en une ligne.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "ranger les chauffeurs",
+    "court": "sort"
+   },
+   {
+    "ligne": 4,
+    "texte": "compter par chauffeur",
+    "court": "uniq -c"
+   },
+   {
+    "ligne": 5,
+    "texte": "le plus chargé",
+    "court": "sort -rn | head"
+   }
+  ]
+ },
+ "833": {
+  "phrase": "Enregistrer les livraisons de Marc et Lina, et le comptage par chauffeur, dans des fichiers.",
+  "explication": "> écrit dans un fichier en le remplaçant, >> ajoute à la fin.",
+  "etapes": [
+   {
+    "ligne": 3,
+    "texte": "écrire les livraisons de Marc",
+    "court": ">"
+   },
+   {
+    "ligne": 4,
+    "texte": "ajouter celles de Lina",
+    "court": ">>"
+   },
+   {
+    "ligne": 6,
+    "texte": "enregistrer le comptage",
+    "court": "| … >"
+   }
+  ]
+ },
+ "841": {
+  "phrase": "Ranger le chemin et le nombre de livraisons dans des variables, et préparer un réglage pour les programmes.",
+  "explication": "NOM=valeur range, $NOM relit, export partage.",
+  "etapes": [
+   {
+    "ligne": 1,
+    "texte": "ranger le chemin",
+    "court": "FICHIER="
+   },
+   {
+    "ligne": 4,
+    "texte": "ranger le nombre de livraisons",
+    "court": "N=$(…)"
+   },
+   {
+    "ligne": 6,
+    "texte": "exporter SEUIL",
+    "court": "export"
+   }
+  ]
+ },
+ "842": {
+  "phrase": "Ranger le comptage dans un script, et le lancer pour Marc puis pour Lina.",
+  "explication": "Un script est un fichier de commandes ; $1 reçoit la valeur donnée au lancement.",
+  "etapes": [
+   {
+    "ligne": 2,
+    "texte": "écrire rapport.sh",
+    "court": "script"
+   },
+   {
+    "ligne": 7,
+    "texte": "le lancer avec bash",
+    "court": "bash"
+   },
+   {
+    "ligne": 8,
+    "texte": "le rendre exécutable",
+    "court": "chmod +x"
+   },
+   {
+    "ligne": 9,
+    "texte": "le lancer avec ./",
+    "court": "./"
+   }
+  ]
+ },
+ "843": {
+  "phrase": "Lancer le même programme Python avec plusieurs réglages, et garder son résultat.",
+  "explication": "Les valeurs après le nom du fichier arrivent dans sys.argv, les variables exportées dans os.environ.",
+  "etapes": [
+   {
+    "ligne": 14,
+    "texte": "lancer avec un seuil",
+    "court": "python3 retard.py 10"
+   },
+   {
+    "ligne": 16,
+    "texte": "choisir la ville par l'environnement",
+    "court": "export VILLE"
+   },
+   {
+    "ligne": 18,
+    "texte": "garder le résultat",
+    "court": "> fichier"
+   }
+  ]
+ },
+ "901": {
+  "phrase": "Vérifier proba_retard sur trois trajets, et voir pytest les valider.",
+  "explication": "Un test est une fonction test_… qui affirme un résultat avec assert.",
+  "etapes": [
+   {
+    "ligne": 5,
+    "texte": "un trajet court",
+    "court": "100 km"
+   },
+   {
+    "ligne": 9,
+    "texte": "un trajet très long",
+    "court": "500 km"
+   },
+   {
+    "ligne": 13,
+    "texte": "un trajet nul",
+    "court": "0 km"
+   }
+  ]
+ },
+ "902": {
+  "phrase": "Trouver le bug du tarif en lisant ce que disent les tests.",
+  "explication": "Un échec montre ce qui est obtenu et ce qui est attendu : l'écart pointe le bug.",
+  "etapes": [
+   {
+    "ligne": 5,
+    "texte": "lire le premier échec",
+    "court": "1.0 ≠ 6"
+   },
+   {
+    "ligne": 9,
+    "texte": "le cas vide montre ce qui manque",
+    "court": "0 ≠ 5"
+   }
+  ]
+ },
+ "903": {
+  "phrase": "Tester en_retard aux bons endroits : avant, pile sur le seuil, après, et avec un autre seuil.",
+  "explication": "Les bugs se cachent aux limites : on y place ses tests.",
+  "etapes": [
+   {
+    "ligne": 9,
+    "texte": "pile au seuil",
+    "court": "10"
+   },
+   {
+    "ligne": 13,
+    "texte": "juste après",
+    "court": "11"
+   },
+   {
+    "ligne": 17,
+    "texte": "un autre seuil",
+    "court": "seuil=30"
+   }
+  ]
+ },
+ "911": {
+  "phrase": "Vérifier que la moyenne des retards tient bon les jours sans livraison et avec des mesures manquantes.",
+  "explication": "Les cas limites (liste vide, None) révèlent les bugs que les cas normaux cachent.",
+  "etapes": [
+   {
+    "ligne": 12,
+    "texte": "la liste vide",
+    "court": "[]"
+   },
+   {
+    "ligne": 16,
+    "texte": "une valeur manquante",
+    "court": "None"
+   }
+  ]
+ },
+ "912": {
+  "phrase": "Comparer des prix et des taux sans être piégé par les nombres à virgule.",
+  "explication": "pytest.approx compare à une petite tolérance près.",
+  "etapes": [
+   {
+    "ligne": 12,
+    "texte": "voir == échouer pour rien",
+    "court": "=="
+   },
+   {
+    "ligne": 16,
+    "texte": "comparer avec approx",
+    "court": "approx"
+   }
+  ]
+ },
+ "913": {
+  "phrase": "Vérifier que verifier_poids refuse bien les poids impossibles, avec le bon message.",
+  "explication": "pytest.raises réussit seulement si l'erreur attendue arrive.",
+  "etapes": [
+   {
+    "ligne": 16,
+    "texte": "un poids négatif est refusé",
+    "court": "raises"
+   },
+   {
+    "ligne": 21,
+    "texte": "le bon message",
+    "court": "match"
+   }
+  ]
+ },
+ "921": {
+  "phrase": "Vérifier le tarif sur quatre poids avec un seul test.",
+  "explication": "parametrize lance le même test une fois par cas.",
+  "etapes": [
+   {
+    "ligne": 8,
+    "texte": "un test, quatre cas",
+    "court": "parametrize"
+   }
+  ]
+ },
+ "922": {
+  "phrase": "Préparer un petit tableau de livraisons une fois, et le donner à deux tests.",
+  "explication": "Une fixture prépare des données ; un test les reçoit par le nom de son paramètre.",
+  "etapes": [
+   {
+    "ligne": 17,
+    "texte": "recevoir la fixture",
+    "court": "livraisons"
+   },
+   {
+    "ligne": 21,
+    "texte": "un tableau tout neuf",
+    "court": "neuf"
+   }
+  ]
+ },
+ "923": {
+  "phrase": "Vérifier que le fichier des retards est écrit, et qu'il contient les bonnes lignes.",
+  "explication": "tmp_path donne un dossier jetable ; on y écrit, puis on relit.",
+  "etapes": [
+   {
+    "ligne": 17,
+    "texte": "le fichier est écrit",
+    "court": "exists"
+   },
+   {
+    "ligne": 23,
+    "texte": "son contenu est juste",
+    "court": "read_csv"
+   }
+  ]
+ },
+ "931": {
+  "phrase": "Vérifier qu'un tableau de livraisons sale ressort propre, sans abîmer l'original.",
+  "explication": "On met chaque défaut connu dans une fixture, puis on vérifie lignes et valeurs.",
+  "etapes": [
+   {
+    "ligne": 20,
+    "texte": "les bonnes lignes restent",
+    "court": "lignes"
+   },
+   {
+    "ligne": 24,
+    "texte": "les villes sont propres",
+    "court": "villes"
+   },
+   {
+    "ligne": 28,
+    "texte": "l'original est intact",
+    "court": "intact"
+   }
+  ]
+ },
+ "932": {
+  "phrase": "Vérifier que l'API de tarifs répond juste, et refuse les villes inconnues.",
+  "explication": "TestClient envoie les requêtes ; on vérifie le statut et le JSON.",
+  "etapes": [
+   {
+    "ligne": 18,
+    "texte": "une ville connue",
+    "court": "200"
+   },
+   {
+    "ligne": 24,
+    "texte": "une ville inconnue",
+    "court": "404"
+   }
+  ]
+ },
+ "933": {
+  "phrase": "Tester un pipeline de livraisons : l'étape de transformation, puis tout le chemin du CSV brut au rapport.",
+  "explication": "Un test par étape dit où est le bug ; un test de bout en bout dit si tout s'enchaîne.",
+  "etapes": [
+   {
+    "ligne": 30,
+    "texte": "tester une étape",
+    "court": "transformer"
+   },
+   {
+    "ligne": 38,
+    "texte": "tester tout le pipeline",
+    "court": "bout en bout"
+   }
+  ]
  }
 }

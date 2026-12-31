@@ -1,0 +1,204 @@
+{
+ "id": 811,
+ "module": "Outils",
+ "etape": 2,
+ "etape_titre": "Terminal : gérer ses fichiers",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 1,
+ "titre": "Comment créer des dossiers et des fichiers ?",
+ "sujet": "mkdir, mkdir -p, touch",
+ "intro": "Avant de lancer une analyse, on prépare la place : un dossier pour les résultats, un pour les archives. mkdir crée un dossier, touch crée un fichier vide. Avec -p, mkdir crée tout un chemin d'un coup, même les dossiers intermédiaires. C'est ce que fait os.makedirs en Python.",
+ "deja": "Se déplacer, les chemins et les options (étape « Se repérer »).",
+ "nouveau": "mkdir pour un dossier, mkdir -p pour tout un chemin, touch pour un fichier vide.",
+ "code": "cd projet_livraisons\nmkdir resultats\ntouch resultats/rapport.txt\nmkdir -p archives/2026/decembre\nls\ntree",
+ "explications": {
+  "1": {
+   "fr": "On entre dans le projet.",
+   "morceaux": [],
+   "sans": "les dossiers seraient créés dans ~."
+  },
+  "2": {
+   "fr": "Un dossier pour les résultats : regarde-le apparaître dans le dessin.",
+   "morceaux": [
+    [
+     "mkdir",
+     "make directory : crée un dossier"
+    ]
+   ],
+   "sans": "il n'y aurait pas de place pour les résultats."
+  },
+  "3": {
+   "fr": "Un fichier vide dans ce dossier.",
+   "morceaux": [
+    [
+     "touch",
+     "crée un fichier vide (ou met à jour sa date s'il existe)"
+    ]
+   ],
+   "sans": "rapport.txt n'existerait pas."
+  },
+  "4": {
+   "fr": "Trois dossiers emboîtés, d'un seul coup.",
+   "morceaux": [
+    [
+     "-p",
+     "parents : crée aussi les dossiers intermédiaires, sans erreur s'ils existent"
+    ]
+   ],
+   "sans": "sans -p, mkdir refuse : archives n'existe pas encore."
+  },
+  "5": {
+   "fr": "Les nouveaux dossiers sont là.",
+   "morceaux": [],
+   "sans": "tu ne vérifies pas."
+  },
+  "6": {
+   "fr": "L'arbre montre tout l'emboîtement.",
+   "morceaux": [],
+   "sans": "tu ne verrais pas 2026/decembre."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "archives n'existe pas.",
+   "ligne": "mkdir archives/2026",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Les deux dossiers sont créés",
+     "Non : sans -p, il faut que archives existe déjà."
+    ],
+    [
+     "Une erreur",
+     "Oui : No such file or directory. mkdir -p règle ça."
+    ],
+    [
+     "Seulement 2026",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "resultats existe déjà.",
+   "ligne": "mkdir resultats",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Rien",
+     "Non : mkdir se plaint."
+    ],
+    [
+     "Une erreur : File exists",
+     "Oui. Avec -p, il ne dirait rien."
+    ],
+    [
+     "Le dossier est vidé",
+     "Non, jamais : mkdir n'efface rien."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "rapport.txt existe déjà et contient 10 lignes.",
+   "ligne": "touch rapport.txt",
+   "question": "Que deviennent les lignes ?",
+   "choix": [
+    [
+     "Elles sont effacées",
+     "Non : touch ne vide jamais un fichier."
+    ],
+    [
+     "Elles restent",
+     "Oui : touch met seulement à jour la date du fichier."
+    ],
+    [
+     "Elles doublent",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la préparation du projet.",
+  "code": "cd projet_livraisons\n___ resultats\n___ resultats/rapport.txt\nmkdir ___ archives/2026/decembre\nls\n___",
+  "trous": [
+   {
+    "ok": [
+     "mkdir"
+    ],
+    "indice": "Quelle commande crée un dossier ?"
+   },
+   {
+    "ok": [
+     "touch"
+    ],
+    "indice": "Quelle commande crée un fichier vide ?"
+   },
+   {
+    "ok": [
+     "-p"
+    ],
+    "indice": "L'option qui crée aussi les dossiers intermédiaires."
+   },
+   {
+    "ok": [
+     "tree"
+    ],
+    "indice": "Quelle commande dessine l'arbre ?"
+   }
+  ],
+  "bravo": "C'est juste : la place est prête pour les résultats."
+ },
+ "reparer": [
+  {
+   "consigne": "mkdir refuse de créer les dossiers d'archives.",
+   "code": "cd projet_livraisons\nmkdir archives/2026/janvier",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\nmkdir -p archives/2026/janvier",
+    "bravo": "Réparé : -p crée tous les dossiers du chemin."
+   }
+  },
+  {
+   "consigne": "Le fichier de notes a été créé au mauvais endroit : il devait être dans resultats.",
+   "code": "cd projet_livraisons\nmkdir resultats\ntouch notes.txt",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\nmkdir resultats\ntouch resultats/notes.txt",
+    "bravo": "Réparé : le chemin dit où créer le fichier."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans projet_livraisons, crée le dossier modeles, et dedans un fichier vide retard.joblib. Crée aussi tout le chemin rapports/2026/hebdo.",
+  "indices": [
+   "mkdir modeles, puis touch modeles/retard.joblib",
+   "mkdir -p rapports/2026/hebdo"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\nmkdir modeles\ntouch modeles/retard.joblib\nmkdir -p rapports/2026/hebdo",
+   "bravo": "C'est juste : ton projet a la forme d'un vrai projet de data science.",
+   "verifier": [
+    "fichiers"
+   ]
+  }
+ }
+}

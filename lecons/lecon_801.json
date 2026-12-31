@@ -1,0 +1,231 @@
+{
+ "id": 801,
+ "module": "Outils",
+ "etape": 1,
+ "etape_titre": "Terminal : se repérer",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 1,
+ "titre": "Où suis-je, et qu'y a-t-il ici ?",
+ "sujet": "pwd, ls, cd",
+ "intro": "Le terminal, c'est un explorateur de fichiers sans souris. À chaque instant, il est « dans » un dossier : pwd dit lequel, ls montre ce qu'il contient, cd permet d'entrer dans un autre dossier. Docker, Git, les serveurs : tout se pilote comme ça. Ici, le terminal travaille dans un faux dossier personnel, effacé après chaque essai : tu ne peux rien casser.",
+ "deja": "Rien : c'est le point de départ de l'outil.",
+ "nouveau": "pwd (où suis-je ?), ls (qu'y a-t-il ici ?), cd (aller dans un dossier).",
+ "code": "pwd\nls\ncd projet_livraisons\npwd\nls\ncd donnees\nls",
+ "explications": {
+  "1": {
+   "fr": "Où est le terminal en ce moment ? Dans ton dossier personnel.",
+   "morceaux": [
+    [
+     "pwd",
+     "print working directory : affiche le dossier où tu es"
+    ],
+    [
+     "/home/eleve",
+     "ton dossier personnel, qu'on écrit aussi ~"
+    ]
+   ],
+   "sans": "tu tapes des commandes sans savoir où elles agissent."
+  },
+  "2": {
+   "fr": "Ce qu'il y a ici : deux dossiers.",
+   "morceaux": [
+    [
+     "ls",
+     "list : la liste de ce que contient le dossier"
+    ]
+   ],
+   "sans": "tu ne sais pas ce qu'il y a autour de toi."
+  },
+  "3": {
+   "fr": "On entre dans le dossier du projet. Regarde le dessin : « tu es ici » descend d'un cran.",
+   "morceaux": [
+    [
+     "cd",
+     "change directory : va dans ce dossier"
+    ]
+   ],
+   "sans": "les commandes suivantes travailleraient encore dans ~."
+  },
+  "4": {
+   "fr": "La preuve : le chemin s'est allongé.",
+   "morceaux": [
+    [
+     "/home/eleve/projet_livraisons",
+     "chaque / sépare un dossier du suivant"
+    ]
+   ],
+   "sans": "tu ne vérifies pas où tu es."
+  },
+  "5": {
+   "fr": "Le contenu du projet : un README, un script, et un dossier donnees.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le dossier donnees."
+  },
+  "6": {
+   "fr": "On descend encore d'un cran.",
+   "morceaux": [],
+   "sans": "ls montrerait encore le projet."
+  },
+  "7": {
+   "fr": "Les trois fichiers de données.",
+   "morceaux": [
+    [
+     "ls",
+     "liste toujours le dossier où tu es"
+    ]
+   ],
+   "sans": "tu ne vois pas les données."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "Tu es dans ~ (/home/eleve).",
+   "ligne": "cd projet_livraisons puis pwd",
+   "question": "Qu'affiche pwd ?",
+   "choix": [
+    [
+     "/home/eleve",
+     "Non : cd t'a déplacé."
+    ],
+    [
+     "/home/eleve/projet_livraisons",
+     "Oui : le dossier où tu es entré s'ajoute au chemin."
+    ],
+    [
+     "projet_livraisons",
+     "Non : pwd donne le chemin complet."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu es dans ~.",
+   "ligne": "ls",
+   "question": "Voit-on clients.csv ?",
+   "choix": [
+    [
+     "Oui",
+     "Non : il est rangé deux dossiers plus bas."
+    ],
+    [
+     "Non, ls ne montre que le dossier où tu es",
+     "Oui : il faut descendre, ou écrire ls projet_livraisons/donnees."
+    ],
+    [
+     "Ça dépend",
+     "Non : ls montre toujours le dossier actuel, sans regarder dedans."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tu es dans ~.",
+   "ligne": "cd donnees",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "On va dans donnees",
+     "Non : donnees n'est pas ici, il est dans projet_livraisons."
+    ],
+    [
+     "Une erreur : pas de dossier donnees ici",
+     "Oui : cd cherche le nom dans le dossier où tu es."
+    ],
+    [
+     "On reste sur place, sans rien dire",
+     "Non : le terminal se plaint."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la visite du projet.",
+  "code": "___\n___\n___ projet_livraisons\npwd\nls\ncd ___\nls",
+  "trous": [
+   {
+    "ok": [
+     "pwd"
+    ],
+    "indice": "Quelle commande affiche le dossier où tu es ?"
+   },
+   {
+    "ok": [
+     "ls"
+    ],
+    "indice": "Quelle commande liste le contenu ?"
+   },
+   {
+    "ok": [
+     "cd"
+    ],
+    "indice": "Quelle commande change de dossier ?"
+   },
+   {
+    "ok": [
+     "donnees"
+    ],
+    "indice": "Dans quel dossier sont les fichiers CSV ?"
+   }
+  ],
+  "bravo": "C'est juste : pwd, ls, cd, les trois commandes qu'on tape le plus."
+ },
+ "reparer": [
+  {
+   "consigne": "Le terminal refuse d'entrer dans le projet. Regarde bien le nom du dossier avec ls.",
+   "code": "cd projet livraisons\nls",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\nls",
+    "bravo": "Réparé : le nom doit être exact, avec son _ (un espace couperait le nom en deux mots).",
+    "verifier": [
+     "sortie",
+     "cwd"
+    ]
+   }
+  },
+  {
+   "consigne": "On veut voir les fichiers de données, mais le terminal ne trouve pas le dossier.",
+   "code": "ls donnees",
+   "exercice": {
+    "terminal": true,
+    "solution": "ls projet_livraisons/donnees",
+    "bravo": "Réparé : donnees est rangé dans projet_livraisons. On peut écrire tout le chemin, ou y aller avec cd.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Va dans le dossier Telechargements, puis montre ce qu'il contient.",
+  "indices": [
+   "cd Telechargements (attention à la majuscule).",
+   "Puis ls."
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd Telechargements\nls",
+   "bravo": "C'est juste : tu sais te déplacer et regarder autour de toi.",
+   "verifier": [
+    "sortie",
+    "cwd"
+   ]
+  }
+ }
+}

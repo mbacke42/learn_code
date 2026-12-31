@@ -1,0 +1,234 @@
+[
+ {
+  "titre": "Le prix d'une livraison",
+  "consigne": "Ajoute un guichet /prix qui reçoit km (un nombre) et renvoie {\"prix\": 5 + 0,8 × km, arrondi à 2 décimales}.",
+  "indice": "def prix(km: float): return {\"prix\": round(5 + 0.8 * km, 2)}",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/prix\")\ndef prix(km: float):\n    return {\"prix\": round(5 + 0.8 * km, 2)}\n",
+  "pourquoi": "Le type float fait trois choses : il convertit le texte, il refuse ce qui n'est pas un nombre, et il documente le guichet.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prix?km=100').contenu",
+     "attendu": {
+      "prix": 85.0
+     }
+    },
+    {
+     "appel": "demander(app, '/prix?km=12.5').contenu",
+     "attendu": {
+      "prix": 15.0
+     }
+    },
+    {
+     "appel": "demander(app, '/prix?km=abc').statut",
+     "aide": "Donne un type à km : km: float.",
+     "attendu": 422
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Un paramètre dans le chemin",
+  "consigne": "Ajoute un guichet /depots/{nom} qui renvoie {\"depot\": nom, \"ouvert\": True}.",
+  "indice": "@app.get(\"/depots/{nom}\"), puis def depot(nom: str):",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/depots/{nom}\")\ndef depot(nom: str):\n    return {\"depot\": nom, \"ouvert\": True}\n",
+  "pourquoi": "Le nom entre accolades doit être le même que celui du paramètre.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/depots/Tagnon').contenu",
+     "attendu": {
+      "depot": "Tagnon",
+      "ouvert": true
+     }
+    },
+    {
+     "appel": "demander(app, '/depots/Reims').contenu",
+     "attendu": {
+      "depot": "Reims",
+      "ouvert": true
+     }
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Un filtre facultatif",
+  "consigne": "Ajoute /livraisons, qui renvoie la liste des livraisons. Avec ?ville=…, elle ne renvoie que celles de cette ville.",
+  "indice": "def livraisons(ville: str | None = None): si ville est None, tout renvoyer ; sinon filtrer.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nLIVRAISONS = [{\"ville\": \"Reims\", \"retard\": 12}, {\"ville\": \"Lille\", \"retard\": 0}, {\"ville\": \"Reims\", \"retard\": 30}]\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nLIVRAISONS = [{\"ville\": \"Reims\", \"retard\": 12}, {\"ville\": \"Lille\", \"retard\": 0}, {\"ville\": \"Reims\", \"retard\": 30}]\n\n@app.get(\"/livraisons\")\ndef livraisons(ville: str | None = None):\n    if ville is None:\n        return LIVRAISONS\n    return [l for l in LIVRAISONS if l[\"ville\"] == ville]\n",
+  "pourquoi": "Un paramètre avec une valeur par défaut devient facultatif. None veut dire « pas de filtre ».",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/livraisons').contenu",
+     "attendu": [
+      {
+       "ville": "Reims",
+       "retard": 12
+      },
+      {
+       "ville": "Lille",
+       "retard": 0
+      },
+      {
+       "ville": "Reims",
+       "retard": 30
+      }
+     ]
+    },
+    {
+     "appel": "demander(app, '/livraisons?ville=Reims').contenu",
+     "attendu": [
+      {
+       "ville": "Reims",
+       "retard": 12
+      },
+      {
+       "ville": "Reims",
+       "retard": 30
+      }
+     ]
+    },
+    {
+     "appel": "demander(app, '/livraisons?ville=Lyon').contenu",
+     "attendu": []
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Une erreur claire",
+  "consigne": "Ajoute /colis/{numero} : le statut du colis, ou une erreur 404 « colis inconnu ».",
+  "indice": "if numero not in COLIS: raise HTTPException(status_code=404, detail=\"colis inconnu\")",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=404, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n",
+  "pourquoi": "404 dit « ça n'existe pas », 422 « ta question est mal formée », 500 « le serveur a planté ». Bien choisir le code aide celui qui appelle.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/colis/P12').contenu",
+     "attendu": {
+      "numero": "P12",
+      "statut": "en route"
+     }
+    },
+    {
+     "appel": "demander(app, '/colis/P99').statut",
+     "attendu": 404
+    },
+    {
+     "appel": "demander(app, '/colis/P99').contenu",
+     "attendu": {
+      "detail": "colis inconnu"
+     }
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Enregistrer une livraison (POST)",
+  "consigne": "Une question peut aussi envoyer des données, en POST. Décris une livraison avec Pydantic (ville : texte, retard : entier), puis ajoute un guichet POST /livraisons qui l'ajoute à LIVRAISONS et renvoie {\"nombre\": le nombre de livraisons}.",
+  "indice": "class Livraison(BaseModel): ville: str ; retard: int. Puis @app.post(\"/livraisons\") et def ajouter(l: Livraison): LIVRAISONS.append(l.model_dump()).",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nLIVRAISONS = []\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nfrom pydantic import BaseModel\n\nLIVRAISONS = []\n\nclass Livraison(BaseModel):\n    ville: str\n    retard: int\n\n@app.post(\"/livraisons\")\ndef ajouter(l: Livraison):\n    LIVRAISONS.append(l.model_dump())\n    return {\"nombre\": len(LIVRAISONS)}\n",
+  "pourquoi": "Pydantic contrôle le contenu envoyé comme les types contrôlent les paramètres : un retard « abc » est refusé avec 422.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/livraisons', methode='POST', donnees={'ville': 'Lille', 'retard': 0}).contenu",
+     "neuf": true,
+     "attendu": {
+      "nombre": 1
+     }
+    },
+    {
+     "avant": "demander(app, '/livraisons', methode='POST', donnees={'ville': 'A', 'retard': 1})",
+     "appel": "demander(app, '/livraisons', methode='POST', donnees={'ville': 'B', 'retard': 2}).contenu",
+     "attendu": {
+      "nombre": 2
+     },
+     "neuf": true
+    },
+    {
+     "appel": "demander(app, '/livraisons', methode='POST', donnees={'ville': 'Reims', 'retard': 'abc'}).statut",
+     "neuf": true,
+     "attendu": 422
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Le mauvais type",
+  "consigne": "/vitesse?km=120&minutes=90 plante avec une erreur 500. Trouve le type qui ne va pas et répare.",
+  "indice": "Une durée, c'est un nombre : minutes: float, pas str.",
+  "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/vitesse\")\ndef vitesse(km: float, minutes: str):\n    return {\"kmh\": round(km / (minutes / 60), 1)}\n",
+  "solution": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/vitesse\")\ndef vitesse(km: float, minutes: float):\n    return {\"kmh\": round(km / (minutes / 60), 1)}\n",
+  "pourquoi": "Sans le bon type, FastAPI passe le texte tel quel, et c'est ta fonction qui plante. Avec le bon type, la question mal formée est refusée avant.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/vitesse?km=120&minutes=90').contenu",
+     "attendu": {
+      "kmh": 80.0
+     }
+    },
+    {
+     "appel": "demander(app, '/vitesse?km=120&minutes=xx').statut",
+     "attendu": 422
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

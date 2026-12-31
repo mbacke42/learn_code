@@ -1,398 +1,398 @@
 {
-  "id": 114,
-  "module": "Fondements Python pour la data",
-  "etape": 3,
-  "numero": 4,
-  "titre": "Comment trouver les livraisons en retard ?",
-  "intro": "Filtrer, c'est poser une question à chaque ligne et garder celles qui répondent oui. C'est la même idée que ton if dans une boucle, en une ligne.",
-  "deja": "Choisir des colonnes, et les filtres True et False de NumPy.",
-  "nouveau": "Garder les lignes qui remplissent une condition, puis deux conditions à la fois.",
-  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ngrave = commandes[\"retard\"] > 10\nen_retard = commandes[grave]\nreims = commandes[(commandes[\"retard\"] > 10) & (commandes[\"ville\"] == \"Reims\")]\nprint(len(en_retard), len(reims))",
-  "explications": {
-    "1": {
-      "fr": "Charge Pandas.",
-      "morceaux": [
-        [
-          "as pd",
-          "son surnom habituel"
-        ]
-      ],
-      "sans": "pd n'existe pas, et la ligne 3 plante."
-    },
-    "3": {
-      "fr": "Lit le fichier et le range dans un tableau.",
-      "morceaux": [
-        [
-          "commandes",
-          "8 lignes et 4 colonnes"
-        ]
-      ],
-      "sans": "commandes n'existe pas, et la ligne suivante plante."
-    },
-    "4": {
-      "fr": "Pose la question à chaque ligne.",
-      "morceaux": [
-        [
-          "commandes[\"retard\"] > 10",
-          "une réponse True ou False par ligne"
-        ],
-        [
-          "grave",
-          "garde les réponses ; rien n'est encore filtré"
-        ]
-      ],
-      "sans": "grave n'existe pas, et la ligne suivante plante."
-    },
-    "5": {
-      "fr": "Garde les lignes où la réponse est True.",
-      "morceaux": [
-        [
-          "commandes[grave]",
-          "entre les crochets, des réponses et non un nom : Pandas choisit des lignes"
-        ],
-        [
-          "les numéros à gauche",
-          "chaque ligne garde son numéro de départ"
-        ]
-      ],
-      "sans": "en_retard n'existe pas, et print plante."
-    },
-    "6": {
-      "fr": "Pose deux questions à la fois.",
-      "morceaux": [
-        [
-          "&",
-          "« et » : les deux doivent être vraies ; « ou » s'écrit |"
-        ],
-        [
-          "( )",
-          "obligatoires autour de chaque condition"
-        ],
-        [
-          "== \"Reims\"",
-          "deux signes égal pour comparer"
-        ]
-      ],
-      "sans": "reims n'existe pas, et print plante."
-    },
-    "7": {
-      "fr": "Compte les lignes gardées.",
-      "morceaux": [
-        [
-          "len( )",
-          "le nombre de lignes d'un tableau"
-        ]
-      ],
-      "sans": "le tri est fait, mais tu ne vois rien."
-    }
+ "id": 114,
+ "module": "Fondements Python pour la data",
+ "etape": 4,
+ "numero": 4,
+ "titre": "Comment trouver les livraisons en retard ?",
+ "intro": "Filtrer, c'est poser une question à chaque ligne et garder celles qui répondent oui. C'est la même idée que ton if dans une boucle, en une ligne.",
+ "deja": "Choisir des colonnes, et les filtres True et False de NumPy.",
+ "nouveau": "Garder les lignes qui remplissent une condition, puis deux conditions à la fois.",
+ "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ngrave = commandes[\"retard\"] > 10\nen_retard = commandes[grave]\nreims = commandes[(commandes[\"retard\"] > 10) & (commandes[\"ville\"] == \"Reims\")]\nprint(len(en_retard), len(reims))",
+ "explications": {
+  "1": {
+   "fr": "Charge Pandas.",
+   "morceaux": [
+    [
+     "as pd",
+     "son surnom habituel"
+    ]
+   ],
+   "sans": "pd n'existe pas, et la ligne 3 plante."
   },
-  "deviner": [
-    {
-      "avant": "Le tableau a 8 lignes.",
-      "ligne": "grave = commandes[\"retard\"] > 10",
-      "question": "Que contient grave ?",
-      "choix": [
-        [
-          "4 lignes du tableau",
-          "Non : rien n'est encore filtré."
-        ],
-        [
-          "8 réponses True ou False",
-          "Oui : une réponse par ligne. Elles servent ensuite entre les crochets."
-        ],
-        [
-          "Un seul True",
-          "Non : la question est posée à chaque ligne."
-        ]
-      ],
-      "bon": 1
-    },
-    {
-      "avant": "On veut les commandes de Lille.",
-      "ligne": "commandes[commandes[\"ville\"] = \"Lille\"]",
-      "question": "Quel est le problème ?",
-      "choix": [
-        [
-          "Il faut == pour comparer",
-          "Oui : un seul = sert à ranger une valeur."
-        ],
-        [
-          "Il faut enlever les guillemets",
-          "Non : Lille est un texte, il lui faut ses guillemets."
-        ],
-        [
-          "Il n'y a pas de problème",
-          "Non : Python refuse ce code."
-        ]
-      ],
-      "bon": 0
-    },
-    {
-      "avant": "On veut les commandes de Lille ou de Lyon.",
-      "ligne": "(commandes[\"ville\"] == \"Lille\") ___ (commandes[\"ville\"] == \"Lyon\")",
-      "question": "Quel signe faut-il ?",
-      "choix": [
-        [
-          "&",
-          "Non : aucune ville n'est à la fois Lille et Lyon. Il ne resterait rien."
-        ],
-        [
-          "or",
-          "Non : ce mot ne marche pas sur des colonnes entières."
-        ],
-        [
-          "|",
-          "Oui : c'est le « ou » des tableaux."
-        ]
-      ],
-      "bon": 2
-    },
-    {
-      "avant": "On garde les retards de plus de 10 minutes. Les numéros à gauche sont 0, 2, 3 et 7.",
-      "ligne": "0, 2, 3, 7",
-      "question": "Pourquoi pas 0, 1, 2, 3 ?",
-      "choix": [
-        [
-          "C'est une erreur de Pandas",
-          "Non : c'est voulu."
-        ],
-        [
-          "Chaque ligne garde son numéro de départ",
-          "Oui : tu peux toujours retrouver d'où elle vient."
-        ],
-        [
-          "Ce sont les retards",
-          "Non : ce sont des numéros de ligne."
-        ]
-      ],
-      "bon": 1
-    }
-  ],
-  "completer": {
-    "consigne": "On garde les commandes lourdes de Reims.",
-    "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nlourd = commandes[\"poids\"] ___ 50\nreims = commandes[\"ville\"] ___ \"Reims\"\nchoix = commandes[lourd ___ reims]\nprint(len(choix))",
-    "trous": [
-      {
-        "ok": [
-          ">"
-        ],
-        "indice": "Premier trou : le signe « plus grand que »."
-      },
-      {
-        "ok": [
-          "=="
-        ],
-        "indice": "Deuxième trou : comparer, ce n'est pas ranger. Combien de signes égal ?"
-      },
-      {
-        "ok": [
-          "&"
-        ],
-        "indice": "Troisième trou : le « et » des tableaux est un seul signe."
-      }
-    ],
-    "bravo": "C'est juste : deux commandes lourdes à Reims."
+  "3": {
+   "fr": "Lit le fichier et le range dans un tableau.",
+   "morceaux": [
+    [
+     "commandes",
+     "8 lignes et 4 colonnes"
+    ]
+   ],
+   "sans": "commandes n'existe pas, et la ligne suivante plante."
   },
-  "reparer": [
-    {
-      "consigne": "On veut les commandes en retard et lourdes. Ce code plante : lis l'explication et répare-le.",
-      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nchoix = commandes[commandes[\"retard\"] > 10 and commandes[\"poids\"] > 50]\nprint(len(choix))",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "choix": {
-            "$tableau": {
-              "ville": [
-                "Reims",
-                "Lyon"
-              ],
-              "distance": [
-                110,
-                455
-              ],
-              "poids": [
-                70,
-                80
-              ],
-              "retard": [
-                30,
-                22
-              ]
-            }
-          }
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/commandes.csv": "donnees/commandes_b.csv"
-            },
-            "attendus": {
-              "choix": {
-                "$tableau": {
-                  "ville": [
-                    "Nancy",
-                    "Nancy"
-                  ],
-                  "distance": [
-                    75,
-                    71
-                  ],
-                  "poids": [
-                    90,
-                    60
-                  ],
-                  "retard": [
-                    18,
-                    40
-                  ]
-                }
-              }
-            }
-          }
-        ],
-        "affiche": [
-          "2"
-        ],
-        "erreurs": [],
-        "bravo": "Réparé : & à la place de and, et des parenthèses autour de chaque condition.",
-        "fichiers": [
-          "donnees/commandes.csv"
-        ]
-      }
-    },
-    {
-      "consigne": "Celui-ci ne plante pas. Il répond 8, alors que 4 commandes ont plus de 10 minutes de retard.",
-      "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[commandes[\"retard\"] > 10]\nnombre = len(commandes)\nprint(nombre)",
-      "exercice": {
-        "entrees": {},
-        "attendus": {
-          "nombre": 4
-        },
-        "autres": [
-          {
-            "entrees": {},
-            "fichiers": {
-              "donnees/commandes.csv": "donnees/commandes_b.csv"
-            },
-            "attendus": {
-              "nombre": 4
-            }
-          }
-        ],
-        "affiche": [
-          "nombre"
-        ],
-        "erreurs": [
-          {
-            "nom": "nombre",
-            "valeur": 8,
-            "message": "Tu comptes toutes les commandes. Où va le résultat du filtre ?"
-          }
-        ],
-        "bravo": "Réparé : filtrer fabrique un nouveau tableau. Il faut lui donner un nom, sinon il est perdu.",
-        "fichiers": [
-          "donnees/commandes.csv"
-        ]
-      }
-    }
-  ],
-  "ecrire": {
-    "consigne": "Lis donnees/commandes.csv dans commandes. Garde dans loin les commandes de plus de 100 km. Range leur nombre dans nombre et leur retard moyen dans retard_loin. Affiche les deux.",
-    "indices": [
-      "loin = commandes[commandes[\"distance\"] > 100]",
-      "nombre = len(loin)",
-      "Pour la moyenne, pars de loin et non de commandes : loin[\"retard\"].mean()"
+  "4": {
+   "fr": "Pose la question à chaque ligne.",
+   "morceaux": [
+    [
+     "commandes[\"retard\"] > 10",
+     "une réponse True ou False par ligne"
     ],
-    "exercice": {
-      "entrees": {},
-      "attendus": {
-        "loin": {
-          "$tableau": {
-            "ville": [
-              "Lille",
-              "Reims",
-              "Lyon",
-              "Lille",
-              "Paris",
-              "Lyon"
-            ],
-            "distance": [
-              220,
-              110,
-              470,
-              205,
-              140,
-              455
-            ],
-            "poids": [
-              100,
-              70,
-              12,
-              65,
-              30,
-              80
-            ],
-            "retard": [
-              0,
-              30,
-              45,
-              8,
-              0,
-              22
-            ]
-          }
-        },
-        "nombre": 6,
-        "retard_loin": 17.5
-      },
-      "autres": [
-        {
-          "entrees": {},
-          "fichiers": {
-            "donnees/commandes.csv": "donnees/commandes_b.csv"
-          },
-          "attendus": {
-            "loin": {
-              "$tableau": {
-                "ville": [
-                  "Reims",
-                  "Paris"
-                ],
-                "distance": [
-                  130,
-                  145
-                ],
-                "poids": [
-                  45,
-                  25
-                ],
-                "retard": [
-                  11,
-                  16
-                ]
-              }
-            },
-            "nombre": 2,
-            "retard_loin": 13.5
-          }
-        }
-      ],
-      "affiche": [
-        "nombre",
-        "retard_loin"
-      ],
-      "erreurs": [
-        {
-          "nom": "retard_loin",
-          "valeur": 15.0,
-          "message": "15, c'est le retard moyen de toutes les commandes. Pars du tableau loin."
-        }
-      ],
-      "bravo": "C'est juste. Filtrer, puis calculer : c'est la base de presque toutes les analyses.",
-      "fichiers": [
-        "donnees/commandes.csv"
-      ]
-    }
+    [
+     "grave",
+     "garde les réponses ; rien n'est encore filtré"
+    ]
+   ],
+   "sans": "grave n'existe pas, et la ligne suivante plante."
+  },
+  "5": {
+   "fr": "Garde les lignes où la réponse est True.",
+   "morceaux": [
+    [
+     "commandes[grave]",
+     "entre les crochets, des réponses et non un nom : Pandas choisit des lignes"
+    ],
+    [
+     "les numéros à gauche",
+     "chaque ligne garde son numéro de départ"
+    ]
+   ],
+   "sans": "en_retard n'existe pas, et print plante."
+  },
+  "6": {
+   "fr": "Pose deux questions à la fois.",
+   "morceaux": [
+    [
+     "&",
+     "« et » : les deux doivent être vraies ; « ou » s'écrit |"
+    ],
+    [
+     "( )",
+     "obligatoires autour de chaque condition"
+    ],
+    [
+     "== \"Reims\"",
+     "deux signes égal pour comparer"
+    ]
+   ],
+   "sans": "reims n'existe pas, et print plante."
+  },
+  "7": {
+   "fr": "Compte les lignes gardées.",
+   "morceaux": [
+    [
+     "len( )",
+     "le nombre de lignes d'un tableau"
+    ]
+   ],
+   "sans": "le tri est fait, mais tu ne vois rien."
   }
+ },
+ "deviner": [
+  {
+   "avant": "Le tableau a 8 lignes.",
+   "ligne": "grave = commandes[\"retard\"] > 10",
+   "question": "Que contient grave ?",
+   "choix": [
+    [
+     "4 lignes du tableau",
+     "Non : rien n'est encore filtré."
+    ],
+    [
+     "8 réponses True ou False",
+     "Oui : une réponse par ligne. Elles servent ensuite entre les crochets."
+    ],
+    [
+     "Un seul True",
+     "Non : la question est posée à chaque ligne."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On veut les commandes de Lille.",
+   "ligne": "commandes[commandes[\"ville\"] = \"Lille\"]",
+   "question": "Quel est le problème ?",
+   "choix": [
+    [
+     "Il faut == pour comparer",
+     "Oui : un seul = sert à ranger une valeur."
+    ],
+    [
+     "Il faut enlever les guillemets",
+     "Non : Lille est un texte, il lui faut ses guillemets."
+    ],
+    [
+     "Il n'y a pas de problème",
+     "Non : Python refuse ce code."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "On veut les commandes de Lille ou de Lyon.",
+   "ligne": "(commandes[\"ville\"] == \"Lille\") ___ (commandes[\"ville\"] == \"Lyon\")",
+   "question": "Quel signe faut-il ?",
+   "choix": [
+    [
+     "&",
+     "Non : aucune ville n'est à la fois Lille et Lyon. Il ne resterait rien."
+    ],
+    [
+     "or",
+     "Non : ce mot ne marche pas sur des colonnes entières."
+    ],
+    [
+     "|",
+     "Oui : c'est le « ou » des tableaux."
+    ]
+   ],
+   "bon": 2
+  },
+  {
+   "avant": "On garde les retards de plus de 10 minutes. Les numéros à gauche sont 0, 2, 3 et 7.",
+   "ligne": "0, 2, 3, 7",
+   "question": "Pourquoi pas 0, 1, 2, 3 ?",
+   "choix": [
+    [
+     "C'est une erreur de Pandas",
+     "Non : c'est voulu."
+    ],
+    [
+     "Chaque ligne garde son numéro de départ",
+     "Oui : tu peux toujours retrouver d'où elle vient."
+    ],
+    [
+     "Ce sont les retards",
+     "Non : ce sont des numéros de ligne."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "On garde les commandes lourdes de Reims.",
+  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nlourd = commandes[\"poids\"] ___ 50\nreims = commandes[\"ville\"] ___ \"Reims\"\nchoix = commandes[lourd ___ reims]\nprint(len(choix))",
+  "trous": [
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "Premier trou : le signe « plus grand que »."
+   },
+   {
+    "ok": [
+     "=="
+    ],
+    "indice": "Deuxième trou : comparer, ce n'est pas ranger. Combien de signes égal ?"
+   },
+   {
+    "ok": [
+     "&"
+    ],
+    "indice": "Troisième trou : le « et » des tableaux est un seul signe."
+   }
+  ],
+  "bravo": "C'est juste : deux commandes lourdes à Reims."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut les commandes en retard et lourdes. Ce code plante : lis l'explication et répare-le.",
+   "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nchoix = commandes[commandes[\"retard\"] > 10 and commandes[\"poids\"] > 50]\nprint(len(choix))",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "choix": {
+      "$tableau": {
+       "ville": [
+        "Reims",
+        "Lyon"
+       ],
+       "distance": [
+        110,
+        455
+       ],
+       "poids": [
+        70,
+        80
+       ],
+       "retard": [
+        30,
+        22
+       ]
+      }
+     }
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/commandes.csv": "donnees/commandes_b.csv"
+      },
+      "attendus": {
+       "choix": {
+        "$tableau": {
+         "ville": [
+          "Nancy",
+          "Nancy"
+         ],
+         "distance": [
+          75,
+          71
+         ],
+         "poids": [
+          90,
+          60
+         ],
+         "retard": [
+          18,
+          40
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "affiche": [
+     "2"
+    ],
+    "erreurs": [],
+    "bravo": "Réparé : & à la place de and, et des parenthèses autour de chaque condition.",
+    "fichiers": [
+     "donnees/commandes.csv"
+    ]
+   }
+  },
+  {
+   "consigne": "Celui-ci ne plante pas. Il répond 8, alors que 4 commandes ont plus de 10 minutes de retard.",
+   "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[commandes[\"retard\"] > 10]\nnombre = len(commandes)\nprint(nombre)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nombre": 4
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/commandes.csv": "donnees/commandes_b.csv"
+      },
+      "attendus": {
+       "nombre": 4
+      }
+     }
+    ],
+    "affiche": [
+     "nombre"
+    ],
+    "erreurs": [
+     {
+      "nom": "nombre",
+      "valeur": 8,
+      "message": "Tu comptes toutes les commandes. Où va le résultat du filtre ?"
+     }
+    ],
+    "bravo": "Réparé : filtrer fabrique un nouveau tableau. Il faut lui donner un nom, sinon il est perdu.",
+    "fichiers": [
+     "donnees/commandes.csv"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Lis donnees/commandes.csv dans commandes. Garde dans loin les commandes de plus de 100 km. Range leur nombre dans nombre et leur retard moyen dans retard_loin. Affiche les deux.",
+  "indices": [
+   "loin = commandes[commandes[\"distance\"] > 100]",
+   "nombre = len(loin)",
+   "Pour la moyenne, pars de loin et non de commandes : loin[\"retard\"].mean()"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "loin": {
+     "$tableau": {
+      "ville": [
+       "Lille",
+       "Reims",
+       "Lyon",
+       "Lille",
+       "Paris",
+       "Lyon"
+      ],
+      "distance": [
+       220,
+       110,
+       470,
+       205,
+       140,
+       455
+      ],
+      "poids": [
+       100,
+       70,
+       12,
+       65,
+       30,
+       80
+      ],
+      "retard": [
+       0,
+       30,
+       45,
+       8,
+       0,
+       22
+      ]
+     }
+    },
+    "nombre": 6,
+    "retard_loin": 17.5
+   },
+   "autres": [
+    {
+     "entrees": {},
+     "fichiers": {
+      "donnees/commandes.csv": "donnees/commandes_b.csv"
+     },
+     "attendus": {
+      "loin": {
+       "$tableau": {
+        "ville": [
+         "Reims",
+         "Paris"
+        ],
+        "distance": [
+         130,
+         145
+        ],
+        "poids": [
+         45,
+         25
+        ],
+        "retard": [
+         11,
+         16
+        ]
+       }
+      },
+      "nombre": 2,
+      "retard_loin": 13.5
+     }
+    }
+   ],
+   "affiche": [
+    "nombre",
+    "retard_loin"
+   ],
+   "erreurs": [
+    {
+     "nom": "retard_loin",
+     "valeur": 15.0,
+     "message": "15, c'est le retard moyen de toutes les commandes. Pars du tableau loin."
+    }
+   ],
+   "bravo": "C'est juste. Filtrer, puis calculer : c'est la base de presque toutes les analyses.",
+   "fichiers": [
+    "donnees/commandes.csv"
+   ]
+  }
+ }
 }

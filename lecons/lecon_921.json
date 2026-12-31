@@ -1,0 +1,195 @@
+{
+ "id": 921,
+ "module": "Outils",
+ "etape": 18,
+ "etape_titre": "pytest : tester sans se répéter",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 1,
+ "titre": "Comment tester beaucoup de cas sans copier-coller ?",
+ "sujet": "@pytest.mark.parametrize",
+ "intro": "Écrire un test par cas finit en dizaines de fonctions presque identiques. @pytest.mark.parametrize écrit le test une seule fois, avec des paramètres, et donne la liste des cas : pytest lance le test une fois par ligne de la liste, comme si tu avais écrit quatre tests. Dans le rapport, chaque cas apparaît à part, avec ses valeurs : si un seul cas échoue, tu sais lequel.",
+ "deja": "Les étapes « Premiers tests » et « Bien tester ».",
+ "nouveau": "@pytest.mark.parametrize(\"noms\", [cas…]) pour lancer un même test sur plusieurs cas.",
+ "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [\n    (0, 5),\n    (10, 6),\n    (50, 10),\n    (30, 8),\n])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)",
+ "explications": {
+  "8": {
+   "fr": "Un seul test, quatre cas : pytest le lance quatre fois, une par ligne de la liste. Regarde le tableau : chaque cas a sa ligne.",
+   "morceaux": [
+    [
+     "@pytest.mark.parametrize",
+     "« lance ce test avec chacun de ces cas »"
+    ],
+    [
+     "\"poids, attendu\"",
+     "les noms des paramètres, séparés par des virgules"
+    ],
+    [
+     "(10, 6)",
+     "un cas : poids = 10, attendu = 6"
+    ]
+   ],
+   "sans": "il faudrait écrire quatre fonctions presque identiques."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "La liste contient 4 cas.",
+   "ligne": "pytest",
+   "question": "Combien de tests compte-t-il ?",
+   "choix": [
+    [
+     "1",
+     "Non : un test par cas."
+    ],
+    [
+     "4",
+     "Oui : test_prix[0-5], test_prix[10-6]…"
+    ],
+    [
+     "0",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On écrit \"poids, attendu\" mais la fonction s'appelle test_prix(p, a).",
+   "ligne": "pytest",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Ça marche",
+     "Non : les noms doivent être les mêmes."
+    ],
+    [
+     "pytest refuse le test",
+     "Oui : il ne trouve pas les paramètres poids et attendu."
+    ],
+    [
+     "Seul le premier cas tourne",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le cas (10, 7) est faux.",
+   "ligne": "pytest",
+   "question": "Que dit le rapport ?",
+   "choix": [
+    [
+     "Tout le test échoue",
+     "Non."
+    ],
+    [
+     "Seul le cas 10-7 échoue, les trois autres réussissent",
+     "Oui : chaque cas est un test à part."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le test paramétré.",
+  "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.___(\"poids, ___\", [\n    (0, 5),\n    (10, ___),\n    (50, 10),\n    (30, 8),\n])\ndef test_prix(___, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)",
+  "trous": [
+   {
+    "ok": [
+     "parametrize"
+    ],
+    "indice": "Le décorateur qui donne plusieurs cas."
+   },
+   {
+    "ok": [
+     "attendu"
+    ],
+    "indice": "Le second nom de paramètre."
+   },
+   {
+    "ok": [
+     "6"
+    ],
+    "indice": "Le prix de 10 kg."
+   },
+   {
+    "ok": [
+     "poids"
+    ],
+    "indice": "Le premier paramètre."
+   }
+  ],
+  "bravo": "C'est juste : un test, quatre cas."
+ },
+ "reparer": [
+  {
+   "consigne": "pytest ne trouve pas les paramètres : les noms du décorateur et de la fonction ne sont pas les mêmes. Répare.",
+   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (10, 6)])\ndef test_prix(p, a):\n    assert prix_livraison(p) == pytest.approx(a)\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (10, 6)])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)\n",
+    "bravo": "Réparé : les noms correspondent."
+   }
+  },
+  {
+   "consigne": "Trois tests copiés-collés. Remplace-les par un seul test paramétré, test_prix, avec les mêmes cas.",
+   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_0():\n    assert prix_livraison(0) == pytest.approx(5)\n\n\ndef test_10():\n    assert prix_livraison(10) == pytest.approx(6)\n\n\ndef test_50():\n    assert prix_livraison(50) == pytest.approx(10)\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (10, 6), (50, 10)])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)\n",
+    "bravo": "Réparé : trois cas, une seule fonction.",
+    "requis": [
+     [
+      "parametrize",
+      "Utilise @pytest.mark.parametrize."
+     ]
+    ],
+    "interdits": [
+     [
+      "def test_0\\b",
+      "Il reste test_0 : remplace les trois tests."
+     ]
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Avec un seul test paramétré, test_categorie, attrape les trois versions cassées de categorie (léger jusqu'à 50 kg compris, moyen jusqu'à 500 kg compris, sinon lourd).",
+  "code": "import pytest\n\n\ndef categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "@pytest.mark.parametrize(\"poids, attendu\", [(50, \"léger\"), (51, \"moyen\"), …])",
+   "Pile sur chaque limite, et juste après."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "import pytest\n\n\ndef categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [\n    (50, \"léger\"),\n    (51, \"moyen\"),\n    (500, \"moyen\"),\n    (501, \"lourd\"),\n])\ndef test_categorie(poids, attendu):\n    assert categorie(poids) == attendu\n",
+   "bravo": "C'est juste : quatre cas autour des limites, un seul test.",
+   "fonction": "categorie",
+   "mutants": [
+    {
+     "nom": "< 50 au lieu de <= 50",
+     "code": "def categorie(poids):\n    if poids < 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n"
+    },
+    {
+     "nom": "< 500 au lieu de <= 500",
+     "code": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids < 500:\n        return \"moyen\"\n    return \"lourd\"\n"
+    },
+    {
+     "nom": "jamais « lourd »",
+     "code": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    return \"moyen\"\n"
+    }
+   ],
+   "requis": [
+    [
+     "parametrize",
+     "Utilise parametrize."
+    ]
+   ]
+  }
+ }
+}

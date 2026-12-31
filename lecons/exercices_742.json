@@ -1,0 +1,225 @@
+[
+ {
+  "titre": "Attraper une panne",
+  "consigne": "Écris essai_unique(tache) : elle appelle tache() et renvoie son résultat ; si une ConnectionError arrive, elle renvoie \"raté\".",
+  "indice": "try: return tache()  puis  except ConnectionError: return \"raté\"",
+  "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef essai_unique(tache):\n    pass\n",
+  "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef essai_unique(tache):\n    try:\n        return tache()\n    except ConnectionError:\n        return \"raté\"\n",
+  "pourquoi": "try et except transforment une panne en une valeur qu'on peut regarder.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "essais['n'] = 0",
+     "appel": "essai_unique(extraire_api)",
+     "attendu": "raté",
+     "neuf": true
+    },
+    {
+     "avant": "essais['n'] = 2",
+     "appel": "essai_unique(extraire_api)",
+     "attendu": "fichier reçu",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Compter les essais",
+  "consigne": "Avec avec_relances (déjà écrite), lance extraire_api avec 5 essais, puis nb_rates = le nombre de lignes du journal, et appels = essais[\"n\"].",
+  "indice": "resultat = avec_relances(extraire_api, 5), puis len(journal)",
+  "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\n",
+  "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nnb_rates = len(journal)\nappels = essais[\"n\"]\n",
+  "pourquoi": "2 ratés et 3 appels : le journal dit exactement ce qui s'est passé.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_rates": 2,
+    "appels": 3
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "avec_relances\\(",
+     "Lance avec avec_relances."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Un journal avec l'heure",
+  "consigne": "Écris noter(journal, tache, message) : elle ajoute au journal un dictionnaire {\"tache\": …, \"message\": …}, et renvoie le nombre de lignes du journal.",
+  "indice": "journal.append({\"tache\": tache, \"message\": message}), puis return len(journal)",
+  "code": "def noter(journal, tache, message):\n    pass\n",
+  "solution": "def noter(journal, tache, message):\n    journal.append({\"tache\": tache, \"message\": message})\n    return len(journal)\n",
+  "pourquoi": "Un journal en dictionnaires se filtre facilement : toutes les lignes d'une tâche, tous les échecs d'une nuit…",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "noter([], 'charger', 'ok')",
+     "attendu": 1
+    },
+    {
+     "avant": "j = []\nnoter(j, 'extraire', 'raté')",
+     "appel": "noter(j, 'extraire', 'ok')",
+     "puis": "j",
+     "attendu": 2,
+     "puis_attendu": [
+      {
+       "tache": "extraire",
+       "message": "raté"
+      },
+      {
+       "tache": "extraire",
+       "message": "ok"
+      }
+     ],
+     "neuf": true
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Attendre entre deux essais",
+  "consigne": "Écris attentes(tentatives, base) : la liste des secondes d'attente avant chaque nouvel essai, qui doublent à chaque fois : base, base × 2, base × 4… Il y a une attente de moins que de tentatives.",
+  "indice": "[base * 2 ** i for i in range(tentatives - 1)]",
+  "code": "def attentes(tentatives, base):\n    pass\n",
+  "solution": "def attentes(tentatives, base):\n    return [base * 2 ** i for i in range(tentatives - 1)]\n",
+  "pourquoi": "Doubler l'attente laisse au serveur le temps de se remettre, sans le bombarder. Airflow l'appelle retry_exponential_backoff.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "attentes(4, 30)",
+     "attendu": [
+      30,
+      60,
+      120
+     ]
+    },
+    {
+     "appel": "attentes(1, 30)",
+     "attendu": []
+    },
+    {
+     "appel": "attentes(3, 5)",
+     "attendu": [
+      5,
+      10
+     ]
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Ne pas lancer la suite",
+  "consigne": "Écris lancer_pipeline(etapes) : etapes est une liste de couples (nom, fonction). Elle lance chaque fonction dans l'ordre ; si une fonction lève une erreur (n'importe laquelle), elle s'arrête et renvoie {\"ok\": [les noms réussis], \"echec\": le nom de celle qui a échoué}. Si tout marche, \"echec\" vaut None.",
+  "indice": "Une boucle for nom, f in etapes: try: f() ; ok.append(nom)  except Exception: return {…}",
+  "code": "def lancer_pipeline(etapes):\n    pass\n",
+  "solution": "def lancer_pipeline(etapes):\n    ok = []\n    for nom, f in etapes:\n        try:\n            f()\n        except Exception:\n            return {\"ok\": ok, \"echec\": nom}\n        ok.append(nom)\n    return {\"ok\": ok, \"echec\": None}\n",
+  "pourquoi": "Les tâches après l'échec ne tournent pas : on ne charge pas un fichier qui n'a pas été extrait.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "lancer_pipeline([('a', lambda: 1), ('b', lambda: 1 / 0), ('c', lambda: 1)])",
+     "attendu": {
+      "ok": [
+       "a"
+      ],
+      "echec": "b"
+     }
+    },
+    {
+     "appel": "lancer_pipeline([('a', lambda: 1), ('b', lambda: 2)])",
+     "attendu": {
+      "ok": [
+       "a",
+       "b"
+      ],
+      "echec": null
+     }
+    },
+    {
+     "appel": "lancer_pipeline([('x', lambda: int('abc'))])",
+     "attendu": {
+      "ok": [],
+      "echec": "x"
+     }
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Relances et journal, ensemble",
+  "consigne": "Écris avec_relances(tache, tentatives, journal) : comme dans la leçon, mais le journal est un paramètre, et on y note aussi la réussite : \"essai i réussi\". En cas d'échec final, RuntimeError.",
+  "indice": "Dans try : r = tache(), journal.append(f\"essai {i} réussi\"), return r.",
+  "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives, journal):\n    pass\n",
+  "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives, journal):\n    for i in range(1, tentatives + 1):\n        try:\n            r = tache()\n            journal.append(f\"essai {i} réussi\")\n            return r\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n",
+  "pourquoi": "Passer le journal en paramètre, plutôt que de lire une variable globale, rend la fonction testable toute seule.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo.",
+   "appels": [
+    {
+     "avant": "essais['n'] = 0\nj = []",
+     "appel": "avec_relances(extraire_api, 5, j)",
+     "puis": "j",
+     "attendu": "fichier reçu",
+     "puis_attendu": [
+      "essai 1 raté : le serveur du fournisseur ne répond pas",
+      "essai 2 raté : le serveur du fournisseur ne répond pas",
+      "essai 3 réussi"
+     ],
+     "neuf": true
+    },
+    {
+     "avant": "essais['n'] = 0\nj = []",
+     "appel": "avec_relances(extraire_api, 1, j)",
+     "leve": "RuntimeError",
+     "neuf": true
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

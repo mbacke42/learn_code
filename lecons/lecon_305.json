@@ -1,7 +1,7 @@
 {
   "id": 305,
-  "module": "PySpark",
-  "etape": 1,
+  "module": "Ingénierie de données",
+  "etape": 7,
   "numero": 5,
   "type": "projet",
   "titre": "Mini-projet : nettoyer un dossier avec Spark",
@@ -168,7 +168,7 @@
         "pire"
       ],
       "erreurs": [],
-      "bravo": "Bravo, l'étape 1 de PySpark est terminée. Ton nettoyage marche aussi sur un autre dossier : je l'ai essayé.",
+      "bravo": "Bravo, l'étape « PySpark : les bases » est terminée. Ton nettoyage marche aussi sur un autre dossier : je l'ai essayé.",
       "fichiers": [
         "donnees/brut"
       ]

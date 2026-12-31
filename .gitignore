@@ -5,3 +5,4 @@ resultats/
 sauvegarde/
 .DS_Store
 .env
+.pytest_cache/

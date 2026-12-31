@@ -1,7 +1,7 @@
 {
   "id": 304,
-  "module": "PySpark",
-  "etape": 1,
+  "module": "Ingénierie de données",
+  "etape": 7,
   "numero": 4,
   "titre": "Comment créer une colonne ?",
   "intro": "En Pandas, tu écris df[\"heures\"] = …, et le tableau change. Un DataFrame Spark ne change jamais : tu en décris un nouveau, avec une colonne de plus.",

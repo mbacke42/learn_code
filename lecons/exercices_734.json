@@ -1,0 +1,180 @@
+[
+ {
+  "titre": "Charger la dimension",
+  "consigne": "Ouvre une base en mémoire, charge clients dans la table clients avec charger, puis villes = la liste des villes lues dans la base, triées.",
+  "indice": "charger(extraire(…), base, \"clients\"), puis pd.read_sql(\"SELECT ville FROM clients ORDER BY ville\", base)[\"ville\"].tolist()",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\nbase = sqlite3.connect(\":memory:\")\ncharger(extraire(\"donnees/entrepot/clients.csv\"), base, \"clients\")\nvilles = pd.read_sql(\"SELECT ville FROM clients ORDER BY ville\", base)[\"ville\"].tolist()\n",
+  "pourquoi": "La dimension va dans l'entrepôt, à côté des faits : c'est elle qui donne les noms au rapport.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "villes": [
+     "Reims",
+     "Tagnon",
+     "Épernay"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "charger\\(",
+     "Charge avec la fonction charger."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Ce qui attend en quarantaine",
+  "consigne": "Trie l'arrivage avec transformer, puis en_attente = la liste des livraisons de la quarantaine.",
+  "indice": "bons, quarantaine = transformer(extraire(…), extraire(…clients…))",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\nbons, quarantaine = transformer(extraire(\"donnees/entrepot/arrivages.csv\"), extraire(\"donnees/entrepot/clients.csv\"))\nen_attente = quarantaine[\"livraison\"].tolist()\n",
+  "pourquoi": "Le même tri que dans l'étape « La qualité des données », devenu une étape du pipeline.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "en_attente": [
+     "L22",
+     "L23",
+     "L24",
+     "L25"
+    ]
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le rapport par client",
+  "consigne": "Lance le pipeline de la leçon (clients, livraisons, quarantaine), puis rapport : un dictionnaire nom du client → poids total, avec une requête SQL et une jointure.",
+  "indice": "SELECT c.client, SUM(l.poids) AS poids FROM livraisons l JOIN clients c ON l.client_id = c.client_id GROUP BY c.client, puis .set_index(\"client\")[\"poids\"].to_dict()",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\nbase = sqlite3.connect(\":memory:\")\nclients = extraire(\"donnees/entrepot/clients.csv\")\ncharger(clients, base, \"clients\")\nbons, quarantaine = transformer(extraire(\"donnees/entrepot/arrivages.csv\"), clients)\ncharger(bons, base, \"livraisons\")\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\nbase = sqlite3.connect(\":memory:\")\nclients = extraire(\"donnees/entrepot/clients.csv\")\ncharger(clients, base, \"clients\")\nbons, quarantaine = transformer(extraire(\"donnees/entrepot/arrivages.csv\"), clients)\ncharger(bons, base, \"livraisons\")\nrapport = pd.read_sql(\"SELECT c.client, SUM(l.poids) AS poids FROM livraisons l JOIN clients c ON l.client_id = c.client_id GROUP BY c.client\", base).set_index(\"client\")[\"poids\"].to_dict()\n",
+  "pourquoi": "Le même entrepôt répond à une autre question en changeant une seule colonne du GROUP BY.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "rapport": {
+     "Biscuits Reims": 120.0,
+     "Champagne Durand": 510.0
+    }
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "JOIN",
+     "Fais la jointure en SQL, avec JOIN."
+    ]
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Le taux de quarantaine",
+  "consigne": "Écris taux_quarantaine(base), qui renvoie la part des lignes en quarantaine parmi toutes les lignes (livraisons + quarantaine), arrondie à 2 décimales.",
+  "indice": "Deux COUNT(*) avec base.execute(…).fetchone()[0], puis round(q / (l + q), 2)",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef taux_quarantaine(base):\n    pass\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef taux_quarantaine(base):\n    l = base.execute(\"SELECT COUNT(*) FROM livraisons\").fetchone()[0]\n    q = base.execute(\"SELECT COUNT(*) FROM quarantaine\").fetchone()[0]\n    return round(q / (l + q), 2)\n",
+  "pourquoi": "Suivi chaque matin, ce taux dit si le fournisseur s'améliore ou se dégrade.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nj = pd.read_csv('donnees/entrepot/jours/2026-12-01.csv')\nj.to_sql('livraisons', b, index=False)\nj.head(1).to_sql('quarantaine', b, index=False)",
+     "appel": "taux_quarantaine(b)",
+     "attendu": 0.25,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nj = pd.read_csv('donnees/entrepot/jours/2026-12-01.csv')\nj.head(1).to_sql('livraisons', b, index=False)\nj.to_sql('quarantaine', b, index=False)",
+     "appel": "taux_quarantaine(b)",
+     "attendu": 0.75,
+     "neuf": true
+    }
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Deux jours de suite",
+  "consigne": "Lance le pipeline de la leçon pour l'arrivage, puis pour le fichier du 2026-12-02 (mêmes tables). Termine par nb_livraisons : le nombre de lignes de la table livraisons.",
+  "indice": "Deux fois : bons, quarantaine = transformer(…) ; charger(bons, …) ; charger(quarantaine, …)",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\nbase = sqlite3.connect(\":memory:\")\nclients = extraire(\"donnees/entrepot/clients.csv\")\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\nbase = sqlite3.connect(\":memory:\")\nclients = extraire(\"donnees/entrepot/clients.csv\")\nfor chemin in [\"donnees/entrepot/arrivages.csv\", \"donnees/entrepot/jours/2026-12-02.csv\"]:\n    bons, quarantaine = transformer(extraire(chemin), clients)\n    charger(bons, base, \"livraisons\")\n    charger(quarantaine, base, \"quarantaine\")\nnb_livraisons = base.execute(\"SELECT COUNT(*) FROM livraisons\").fetchone()[0]\n",
+  "pourquoi": "Une boucle sur les fichiers : c'est déjà un petit orchestrateur. La partie suivante va plus loin.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {
+    "nb_livraisons": 6
+   },
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste : 3 + 3."
+  },
+  "n": 5,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Rejouer la quarantaine",
+  "consigne": "Le client 7 vient d'être créé. Écris rejouer(base, clients) : elle relit la table quarantaine, la refait passer par transformer, ajoute les lignes devenues bonnes à livraisons, remplace la table quarantaine par ce qui reste encore mauvais (if_exists=\"replace\"), et renvoie la liste des livraisons sauvées.",
+  "indice": "q = pd.read_sql(\"SELECT * FROM quarantaine\", base) ; bons, reste = transformer(q, clients) ; charger(bons, base, \"livraisons\") ; reste.to_sql(\"quarantaine\", base, if_exists=\"replace\", index=False)",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\ndef rejouer(base, clients):\n    pass\n",
+  "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\ndef rejouer(base, clients):\n    q = pd.read_sql(\"SELECT * FROM quarantaine\", base)\n    bons, reste = transformer(q, clients)\n    charger(bons, base, \"livraisons\")\n    reste.to_sql(\"quarantaine\", base, if_exists=\"replace\", index=False)\n    return bons[\"livraison\"].tolist()\n",
+  "pourquoi": "La quarantaine se vide toute seule quand la cause disparaît : personne n'a à retaper la livraison.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : la quarantaine est une salle d'attente, et tu sais la vider.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nc = pd.read_csv('donnees/entrepot/clients.csv')\nbo, qu = transformer(pd.read_csv('donnees/entrepot/arrivages.csv'), c)\ncharger(bo, b, 'livraisons')\ncharger(qu, b, 'quarantaine')\nc2 = pd.concat([c, pd.DataFrame({'client_id': [7], 'client': ['Nouveau'], 'ville': ['Rethel']})])",
+     "appel": "rejouer(b, c2)",
+     "puis": "pd.read_sql('SELECT livraison FROM quarantaine', b)['livraison'].tolist()",
+     "attendu": [
+      "L23"
+     ],
+     "puis_attendu": [
+      "L22",
+      "L24",
+      "L25"
+     ],
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nc = pd.read_csv('donnees/entrepot/clients.csv')\nbo, qu = transformer(pd.read_csv('donnees/entrepot/arrivages.csv'), c)\ncharger(bo, b, 'livraisons')\ncharger(qu, b, 'quarantaine')",
+     "appel": "rejouer(b, c)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": [],
+     "puis_attendu": 3,
+     "neuf": true
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

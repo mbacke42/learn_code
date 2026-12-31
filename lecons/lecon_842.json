@@ -1,0 +1,226 @@
+{
+ "id": 842,
+ "module": "Outils",
+ "etape": 5,
+ "etape_titre": "Terminal : scripts et environnement",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 2,
+ "titre": "Comment ranger des commandes dans un script ?",
+ "sujet": "Scripts bash, $1, chmod +x",
+ "intro": "Quand on tape les mêmes commandes chaque matin, on les range dans un fichier : un script. bash rapport.sh le lance. Le script peut recevoir des valeurs au lancement : $1 est la première, $2 la deuxième. Avec chmod +x, le script devient un programme qu'on lance directement, ./rapport.sh. La première ligne #!/bin/bash dit quel programme doit le lire. cat > fichier <<'EOF' écrit les lignes qui suivent dans le fichier, jusqu'à EOF.",
+ "deja": "Les variables et les redirections (leçons précédentes).",
+ "nouveau": "Écrire un script, le lancer avec bash ou ./ après chmod +x, et lui passer des valeurs avec $1, $2.",
+ "code": "cd projet_livraisons\ncat > rapport.sh <<'EOF'\n#!/bin/bash\necho \"Livraisons de $1 :\"\ngrep -c \"$1\" donnees/livraisons.csv\nEOF\nbash rapport.sh Marc\nchmod +x rapport.sh\n./rapport.sh Lina\nls -l rapport.sh",
+ "explications": {
+  "1": {
+   "fr": "On va dans le projet.",
+   "morceaux": [],
+   "sans": "le script ne trouverait pas donnees/."
+  },
+  "2": {
+   "fr": "On écrit le script : toutes les lignes jusqu'à EOF vont dans rapport.sh.",
+   "morceaux": [
+    [
+     "cat > fichier <<'EOF'",
+     "écrit les lignes suivantes dans le fichier"
+    ],
+    [
+     "#!/bin/bash",
+     "le programme qui lira le script"
+    ],
+    [
+     "$1",
+     "la première valeur donnée au lancement"
+    ]
+   ],
+   "sans": "il n'y aurait pas de script."
+  },
+  "7": {
+   "fr": "On lance le script avec Marc : $1 vaut Marc.",
+   "morceaux": [
+    [
+     "bash script valeur",
+     "lance le script ; la valeur devient $1"
+    ]
+   ],
+   "sans": "le script ne tournerait jamais."
+  },
+  "8": {
+   "fr": "On donne au script le droit d'être lancé comme un programme.",
+   "morceaux": [
+    [
+     "chmod +x",
+     "ajoute le droit d'exécution (x)"
+    ]
+   ],
+   "sans": "./rapport.sh serait refusé : Permission denied."
+  },
+  "9": {
+   "fr": "Lancé directement, avec Lina : $1 vaut Lina.",
+   "morceaux": [
+    [
+     "./",
+     "« le fichier d'ici » : le terminal ne cherche pas les programmes dans le dossier où tu es, sauf si on le dit"
+    ]
+   ],
+   "sans": "tu ne verrais pas la deuxième façon de lancer un script."
+  },
+  "10": {
+   "fr": "Le x dans -rwxr-xr-x : le droit d'exécution.",
+   "morceaux": [],
+   "sans": "tu ne vois pas le changement de droits."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "rapport.sh contient grep -c \"$1\" donnees/livraisons.csv",
+   "ligne": "bash rapport.sh Awa",
+   "question": "Que vaut $1 ?",
+   "choix": [
+    [
+     "rapport.sh",
+     "Non : $0 serait le nom du script."
+    ],
+    [
+     "Awa",
+     "Oui : la première valeur après le nom du script."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le script n'a pas reçu chmod +x.",
+   "ligne": "./rapport.sh Marc",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Il tourne",
+     "Non."
+    ],
+    [
+     "Permission denied",
+     "Oui : chmod +x rapport.sh, ou bash rapport.sh Marc."
+    ],
+    [
+     "Il s'efface",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le script fait cd donnees.",
+   "ligne": "Après bash script.sh, tu tapes pwd.",
+   "question": "Où es-tu ?",
+   "choix": [
+    [
+     "Dans donnees",
+     "Non : le script tourne à part."
+    ],
+    [
+     "Là où tu étais avant",
+     "Oui : le cd du script ne change pas ton terminal."
+    ],
+    [
+     "Dans ~",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la création et le lancement du script.",
+  "code": "cd projet_livraisons\ncat > rapport.sh <<'EOF'\n#!/bin/bash\necho \"Livraisons de $1 :\"\ngrep -c \"$1\" donnees/livraisons.csv\nEOF\n___ rapport.sh Marc\n___ ___ rapport.sh\n___rapport.sh Lina\nls -l rapport.sh",
+  "trous": [
+   {
+    "ok": [
+     "bash"
+    ],
+    "indice": "La commande qui lance un script."
+   },
+   {
+    "ok": [
+     "chmod"
+    ],
+    "indice": "La commande qui change les droits."
+   },
+   {
+    "ok": [
+     "+x"
+    ],
+    "indice": "Le droit d'exécution."
+   },
+   {
+    "ok": [
+     "./"
+    ],
+    "indice": "Le préfixe pour lancer un fichier d'ici."
+   }
+  ],
+  "bravo": "C'est juste : tes commandes sont rangées, et le script accepte une valeur."
+ },
+ "reparer": [
+  {
+   "consigne": "Le script est refusé : Permission denied.",
+   "code": "cd projet_livraisons\ncat > rapport.sh <<'EOF'\n#!/bin/bash\necho \"Livraisons de $1 :\"\ngrep -c \"$1\" donnees/livraisons.csv\nEOF\n./rapport.sh Marc",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\ncat > rapport.sh <<'EOF'\n#!/bin/bash\necho \"Livraisons de $1 :\"\ngrep -c \"$1\" donnees/livraisons.csv\nEOF\nchmod +x rapport.sh\n./rapport.sh Marc",
+    "bravo": "Réparé : chmod +x une fois, puis ./ marche.",
+    "verifier": [
+     "sortie",
+     "exec"
+    ]
+   }
+  },
+  {
+   "consigne": "Le script compte toujours Marc, quelle que soit la valeur donnée. Utilise $1 dans le script.",
+   "code": "cd projet_livraisons\ncat > compte.sh <<'EOF'\ngrep -c Marc donnees/livraisons.csv\nEOF\nbash compte.sh Lina",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons\ncat > compte.sh <<'EOF'\ngrep -c \"$1\" donnees/livraisons.csv\nEOF\nbash compte.sh Lina",
+    "bravo": "Réparé : $1 reçoit la valeur donnée au lancement.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans projet_livraisons, écris le script ville.sh : il reçoit une ville ($1), affiche « Ville : » suivi de la ville, puis le nombre de livraisons de cette ville dans donnees/export_tms.csv (grep -c). Rends-le exécutable, puis lance-le pour Reims et pour Tagnon avec ./.",
+  "indices": [
+   "cat > ville.sh <<'EOF' … EOF, avec echo \"Ville : $1\" et grep -c \"$1\" donnees/export_tms.csv",
+   "chmod +x ville.sh",
+   "./ville.sh Reims puis ./ville.sh Tagnon"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\ncat > ville.sh <<'EOF'\n#!/bin/bash\necho \"Ville : $1\"\ngrep -c \"$1\" donnees/export_tms.csv\nEOF\nchmod +x ville.sh\n./ville.sh Reims\n./ville.sh Tagnon",
+   "bravo": "C'est juste : un script réutilisable, pour n'importe quelle ville.",
+   "verifier": [
+    "sortie",
+    "exec"
+   ]
+  }
+ }
+}

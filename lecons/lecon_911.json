@@ -1,0 +1,193 @@
+{
+ "id": 911,
+ "module": "Outils",
+ "etape": 17,
+ "etape_titre": "pytest : bien tester",
+ "langage": "pytest",
+ "attente": "pytest lance les tests…",
+ "pytest": {},
+ "numero": 1,
+ "titre": "Quels cas limites tester ?",
+ "sujet": "Liste vide, valeur manquante, zéro",
+ "intro": "En data, les fichiers réels sont pleins de surprises : un jour sans livraison (liste vide), une mesure oubliée (None). Une fonction qui marche sur les cas normaux peut planter ou mentir sur ces cas-là. On les appelle les cas limites, et ce sont eux qu'il faut tester en premier : la liste vide, une seule valeur, une valeur manquante, que des valeurs manquantes.",
+ "deja": "Les leçons de l'étape « Premiers tests ».",
+ "nouveau": "Tester les cas limites : liste vide, None, un seul élément.",
+ "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_cas_normal():\n    assert moyenne_retard([10, 20]) == 15\n\n\ndef test_liste_vide():\n    assert moyenne_retard([]) == 0\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, None, 20]) == 15\n\n\ndef test_que_des_manquantes():\n    assert moyenne_retard([None, None]) == 0",
+ "explications": {
+  "8": {
+   "fr": "Le cas normal : la moyenne de 10 et 20.",
+   "morceaux": [],
+   "sans": "tu ne saurais pas si le calcul de base marche."
+  },
+  "12": {
+   "fr": "Un jour sans livraison : la fonction renvoie 0 au lieu de planter sur une division par zéro.",
+   "morceaux": [
+    [
+     "[]",
+     "la liste vide : le cas limite le plus fréquent"
+    ]
+   ],
+   "sans": "le tableau de bord planterait le premier jour férié."
+  },
+  "16": {
+   "fr": "Une mesure manquante est ignorée : moyenne de 10 et 20, pas de 10, 0 et 20.",
+   "morceaux": [
+    [
+     "None",
+     "la valeur manquante, souvent un NaN dans pandas"
+    ]
+   ],
+   "sans": "un None compté comme 0 ferait baisser la moyenne en silence."
+  },
+  "20": {
+   "fr": "Que des valeurs manquantes : comme une liste vide.",
+   "morceaux": [],
+   "sans": "ce cas planterait."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "La fonction n'a pas la ligne if not valeurs.",
+   "ligne": "moyenne_retard([])",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Elle renvoie 0",
+     "Non."
+    ],
+    [
+     "ZeroDivisionError",
+     "Oui : 0 / 0. test_liste_vide l'aurait vu."
+    ],
+    [
+     "Elle renvoie None",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Une version compte les None comme 0.",
+   "ligne": "moyenne_retard([10, None, 20])",
+   "question": "Que renvoie-t-elle ?",
+   "choix": [
+    [
+     "15",
+     "Non : (10 + 0 + 20) / 3."
+    ],
+    [
+     "10",
+     "Oui : une moyenne fausse, sans aucune erreur. Le pire des bugs."
+    ],
+    [
+     "Une erreur",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Tous tes tests utilisent des listes de 3 nombres sans None.",
+   "ligne": "Que risques-tu ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "Rien",
+     "Non."
+    ],
+    [
+     "Rater les bugs des cas limites",
+     "Oui : ce sont eux qui arrivent en production."
+    ],
+    [
+     "Des tests trop lents",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète les cas limites.",
+  "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_cas_normal():\n    assert moyenne_retard([___]) == 15\n\n\ndef test_liste_vide():\n    assert moyenne_retard(___) == 0\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, ___, 20]) == 15\n\n\ndef test_que_des_manquantes():\n    assert moyenne_retard([None, None]) == ___",
+  "trous": [
+   {
+    "ok": [
+     "10, 20"
+    ],
+    "indice": "Les deux valeurs du cas normal."
+   },
+   {
+    "ok": [
+     "[]"
+    ],
+    "indice": "La liste vide."
+   },
+   {
+    "ok": [
+     "None"
+    ],
+    "indice": "La valeur manquante."
+   },
+   {
+    "ok": [
+     "0"
+    ],
+    "indice": "Que des None : comme une liste vide."
+   }
+  ],
+  "bravo": "C'est juste : les cas limites sont couverts."
+ },
+ "reparer": [
+  {
+   "consigne": "La fonction plante sur une liste vide. Répare-la (les tests sont justes).",
+   "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_liste_vide():\n    assert moyenne_retard([]) == 0\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_liste_vide():\n    assert moyenne_retard([]) == 0\n",
+    "bravo": "Réparé : la liste vide renvoie 0.",
+    "caches": "def test_cache():\n    assert moyenne_retard([None]) == 0\n    assert moyenne_retard([4, 6]) == 5\n"
+   }
+  },
+  {
+   "consigne": "La fonction compte les None comme 0 : la moyenne est fausse. Répare-la.",
+   "code": "def moyenne_retard(retards):\n    valeurs = [r or 0 for r in retards]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, None, 20]) == 15\n",
+   "exercice": {
+    "tests_py": true,
+    "solution": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, None, 20]) == 15\n",
+    "bravo": "Réparé : les valeurs manquantes sont ignorées, pas remplacées par 0.",
+    "caches": "def test_cache():\n    assert moyenne_retard([0, None, 30]) == 15\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "nb_retards(retards, seuil=10) compte les livraisons de plus de 10 minutes de retard, en ignorant les None. Écris les tests qui attrapent ses trois versions cassées : elle plante sur un None, elle compte pile 10 comme un retard, elle ignore le seuil.",
+  "code": "def nb_retards(retards, seuil=10):\n    return sum(1 for r in retards if r is not None and r > seuil)\n\n\ndef test_a_ecrire():\n    pass\n",
+  "indices": [
+   "Une liste avec un None : [5, None, 30] doit donner 1.",
+   "Pile au seuil : [10] donne 0.",
+   "Un autre seuil : nb_retards([20], seuil=30) donne 0."
+  ],
+  "exercice": {
+   "tests_py": true,
+   "solution": "def nb_retards(retards, seuil=10):\n    return sum(1 for r in retards if r is not None and r > seuil)\n\n\ndef test_avec_none():\n    assert nb_retards([5, None, 30]) == 1\n\n\ndef test_pile_au_seuil():\n    assert nb_retards([10]) == 0\n\n\ndef test_autre_seuil():\n    assert nb_retards([20], seuil=30) == 0\n",
+   "bravo": "C'est juste : cas limites et seuil, tout est couvert.",
+   "fonction": "nb_retards",
+   "min_tests": 2,
+   "mutants": [
+    {
+     "nom": "plante sur un None",
+     "code": "def nb_retards(retards, seuil=10):\n    return sum(1 for r in retards if r > seuil)\n"
+    },
+    {
+     "nom": ">= au lieu de >",
+     "code": "def nb_retards(retards, seuil=10):\n    return sum(1 for r in retards if r is not None and r >= seuil)\n"
+    },
+    {
+     "nom": "ignore le seuil",
+     "code": "def nb_retards(retards, seuil=10):\n    return sum(1 for r in retards if r is not None and r > 10)\n"
+    }
+   ]
+  }
+ }
+}

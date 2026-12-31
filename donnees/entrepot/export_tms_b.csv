@@ -1,0 +1,6 @@
+livraison,jour,client,ville_client,chauffeur,poids,retard
+L11,2026-12-04,Fromagerie Rethel,Rethel,Paul,60,20
+L12,2026-12-04,Biscuits Reims,Reims,Paul,140,0
+L13,2026-12-05,Fromagerie Rethel,Rethel,Awa,75,5
+L14,2026-12-05,Garage Bazancourt,Bazancourt,Lina,500,40
+L15,2026-12-06,Biscuits Reims,Reims,Awa,95,0

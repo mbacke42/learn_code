@@ -1,0 +1,323 @@
+{
+ "id": 734,
+ "module": "Ingénierie de données",
+ "etape": 5,
+ "etape_titre": "Les pipelines ETL",
+ "numero": 4,
+ "titre": "Mini-projet : le pipeline du matin",
+ "intro": "Tout ce que tu as appris dans cette partie, réuni. Le matin, l'arrivage tombe. Le pipeline extrait le fichier, le contrôle avec les règles de qualité, charge les bonnes lignes dans l'entrepôt et les douteuses en quarantaine, à côté de la dimension clients. Puis le tableau de bord du directeur se calcule en une requête SQL, avec une jointure en étoile.",
+ "deja": "Les étapes « Modéliser les données » et « La qualité des données », et les trois leçons d'avant.",
+ "nouveau": "Assembler un pipeline complet : dimension, faits, quarantaine, et le rapport en SQL sur l'entrepôt.",
+ "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\nclients = extraire(\"donnees/entrepot/clients.csv\")\ncharger(clients, base, \"clients\")\nbons, quarantaine = transformer(extraire(\"donnees/entrepot/arrivages.csv\"), clients)\ncharger(bons, base, \"livraisons\")\ncharger(quarantaine, base, \"quarantaine\")\nrapport = pd.read_sql(\"SELECT c.ville, COUNT(*) AS livraisons, SUM(l.poids) AS poids FROM livraisons l JOIN clients c ON l.client_id = c.client_id GROUP BY c.ville\", base)\nprint(rapport)\nprint(pd.read_sql(\"SELECT livraison FROM quarantaine\", base)[\"livraison\"].tolist())",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "2": {
+   "fr": "Et sqlite3.",
+   "morceaux": [],
+   "sans": "il n'y a pas d'entrepôt."
+  },
+  "4": {
+   "fr": "E : extraire.",
+   "morceaux": [],
+   "sans": "rien n'est lu."
+  },
+  "5": {
+   "fr": "Le fichier, tel quel.",
+   "morceaux": [],
+   "sans": "extraire ne renvoie rien."
+  },
+  "7": {
+   "fr": "T : transformer reçoit aussi la dimension, pour repérer les clés orphelines.",
+   "morceaux": [],
+   "sans": "on ne pourrait pas repérer L23."
+  },
+  "8": {
+   "fr": "Les copies exactes partent.",
+   "morceaux": [],
+   "sans": "L22 serait en double."
+  },
+  "9": {
+   "fr": "Les 4 règles de l'étape « La qualité des données ».",
+   "morceaux": [],
+   "sans": "aucune ligne n'est triée."
+  },
+  "10": {
+   "fr": "Deux tableaux : les bonnes lignes et la quarantaine.",
+   "morceaux": [
+    [
+     "return a, b",
+     "une fonction peut renvoyer deux valeurs"
+    ]
+   ],
+   "sans": "la quarantaine serait perdue."
+  },
+  "12": {
+   "fr": "L : charger reçoit le nom de la table.",
+   "morceaux": [
+    [
+     "table",
+     "livraisons, quarantaine ou clients : la même fonction pour les trois"
+    ]
+   ],
+   "sans": "il faudrait une fonction par table."
+  },
+  "13": {
+   "fr": "Écrit à la suite.",
+   "morceaux": [],
+   "sans": "rien n'est écrit."
+  },
+  "15": {
+   "fr": "L'entrepôt.",
+   "morceaux": [],
+   "sans": "pas de base."
+  },
+  "16": {
+   "fr": "La dimension clients.",
+   "morceaux": [],
+   "sans": "on ne peut pas repérer les orphelins."
+  },
+  "17": {
+   "fr": "Elle est chargée dans l'entrepôt, pour la jointure du rapport.",
+   "morceaux": [],
+   "sans": "le rapport ne connaîtrait pas les villes."
+  },
+  "18": {
+   "fr": "L'arrivage est extrait puis trié.",
+   "morceaux": [
+    [
+     "bons, quarantaine =",
+     "on récupère les deux tableaux renvoyés"
+    ]
+   ],
+   "sans": "rien à charger."
+  },
+  "19": {
+   "fr": "Les bonnes lignes vont dans les faits.",
+   "morceaux": [],
+   "sans": "le rapport serait vide."
+  },
+  "20": {
+   "fr": "Les autres en quarantaine, une table à part, pour qu'un humain les regarde.",
+   "morceaux": [],
+   "sans": "les lignes douteuses seraient perdues."
+  },
+  "21": {
+   "fr": "Le rapport du directeur, en une requête : une étoile, en SQL.",
+   "morceaux": [
+    [
+     "JOIN … ON",
+     "colle la dimension aux faits par la clé"
+    ],
+    [
+     "GROUP BY c.ville",
+     "un paquet par ville"
+    ]
+   ],
+   "sans": "pas de rapport."
+  },
+  "22": {
+   "fr": "Le rapport.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "23": {
+   "fr": "Et ce qui attend une vérification.",
+   "morceaux": [],
+   "sans": "personne ne saurait quoi corriger."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "transformer renvoie bons, quarantaine.",
+   "ligne": "bons, quarantaine = transformer(…)",
+   "question": "Que se passe-t-il si on écrit seulement x = transformer(…) ?",
+   "choix": [
+    [
+     "x vaut bons",
+     "Non."
+    ],
+    [
+     "x vaut le couple (bons, quarantaine)",
+     "Oui : un tuple. Il faudrait x[0] et x[1]."
+    ],
+    [
+     "Une erreur",
+     "Non : Python range les deux valeurs dans un tuple."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La quarantaine contient L23, dont le client 7 n'existe pas.",
+   "ligne": "Le lendemain, le client 7 est ajouté à clients.",
+   "question": "Que faire de L23 ?",
+   "choix": [
+    [
+     "La laisser en quarantaine pour toujours",
+     "Non : elle est devenue bonne."
+    ],
+    [
+     "La refaire passer par le pipeline",
+     "Oui : la quarantaine est une salle d'attente, pas une poubelle."
+    ],
+    [
+     "L'effacer",
+     "Non : c'est une vraie livraison."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Le rapport est fait par une requête SQL sur l'entrepôt.",
+   "ligne": "Pourquoi pas en pandas ?",
+   "question": "Qu'en penses-tu ?",
+   "choix": [
+    [
+     "SQL est toujours plus rapide",
+     "Pas forcément."
+    ],
+    [
+     "Power BI et les autres outils lisent l'entrepôt en SQL : le rapport marche pour tous",
+     "Oui : l'entrepôt est le point de rendez-vous."
+    ],
+    [
+     "pandas ne sait pas joindre",
+     "Non : merge le fait très bien."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le pipeline du matin.",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[___], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\nclients = extraire(\"donnees/entrepot/clients.csv\")\ncharger(clients, base, ___)\nbons, quarantaine = transformer(extraire(\"donnees/entrepot/arrivages.csv\"), clients)\ncharger(bons, base, \"livraisons\")\ncharger(quarantaine, base, \"quarantaine\")\nrapport = pd.read_sql(\"SELECT c.ville, COUNT(*) AS livraisons, SUM(l.poids) AS poids FROM livraisons l ___ clients c ON l.client_id = c.client_id ___ c.ville\", base)\nprint(rapport)\nprint(pd.read_sql(\"SELECT livraison FROM quarantaine\", base)[\"livraison\"].tolist())",
+  "trous": [
+   {
+    "ok": [
+     "~mauvais"
+    ],
+    "indice": "Les bonnes lignes sont celles qui ne sont pas mauvaises."
+   },
+   {
+    "ok": [
+     "\"clients\""
+    ],
+    "indice": "Le nom de la table de la dimension."
+   },
+   {
+    "ok": [
+     "JOIN"
+    ],
+    "indice": "Quel mot SQL colle la dimension aux faits ?"
+   },
+   {
+    "ok": [
+     "GROUP BY"
+    ],
+    "indice": "Un paquet par ville : quels mots SQL ?"
+   }
+  ],
+  "bravo": "C'est juste : un pipeline complet, de l'arrivage au rapport."
+ },
+ "reparer": [
+  {
+   "consigne": "transformer ne renvoie que les bonnes lignes : la quarantaine est perdue. Fais-la renvoyer les deux tableaux, les bons puis la quarantaine.",
+   "code": "import pandas as pd\nimport sqlite3\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais]\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : rien ne se perd, tout est trié.",
+    "appels": [
+     {
+      "appel": "transformer(pd.read_csv('donnees/entrepot/arrivages.csv'), pd.read_csv('donnees/entrepot/clients.csv'))[1]['livraison'].tolist()",
+      "attendu": [
+       "L22",
+       "L23",
+       "L24",
+       "L25"
+      ]
+     },
+     {
+      "appel": "transformer(pd.read_csv('donnees/entrepot/arrivages.csv'), pd.read_csv('donnees/entrepot/clients.csv'))[0].shape[0]",
+      "attendu": 3
+     }
+    ],
+    "solution": "import pandas as pd\nimport sqlite3\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n"
+   }
+  },
+  {
+   "consigne": "Le rapport affiche des villes en double, une par livraison : il manque le regroupement. Répare la requête.",
+   "code": "import pandas as pd\nimport sqlite3\n\nbase = sqlite3.connect(\":memory:\")\npd.read_csv(\"donnees/entrepot/clients.csv\").to_sql(\"clients\", base, index=False)\npd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\").to_sql(\"livraisons\", base, index=False)\nvilles = pd.read_sql(\"SELECT c.ville FROM livraisons l JOIN clients c ON l.client_id = c.client_id ORDER BY c.ville\", base)[\"ville\"].tolist()\nprint(villes)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "villes": [
+      "Reims",
+      "Épernay"
+     ]
+    },
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : GROUP BY fait un paquet par ville.",
+    "solution": "import pandas as pd\nimport sqlite3\n\nbase = sqlite3.connect(\":memory:\")\npd.read_csv(\"donnees/entrepot/clients.csv\").to_sql(\"clients\", base, index=False)\npd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\").to_sql(\"livraisons\", base, index=False)\nvilles = pd.read_sql(\"SELECT c.ville, COUNT(*) AS n FROM livraisons l JOIN clients c ON l.client_id = c.client_id GROUP BY c.ville ORDER BY c.ville\", base)[\"ville\"].tolist()\nprint(villes)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris pipeline(chemin, base, clients) avec les trois fonctions de la leçon : elle trie l'arrivage, charge les bonnes lignes dans livraisons et les autres dans quarantaine, puis renvoie un dictionnaire {\"chargees\": …, \"quarantaine\": …} avec les deux nombres de lignes.",
+  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\ndef pipeline(chemin, base, clients):\n    pass\n",
+  "indices": [
+   "bons, quarantaine = transformer(extraire(chemin), clients)",
+   "charger(bons, base, \"livraisons\") et charger(quarantaine, base, \"quarantaine\")",
+   "return {\"chargees\": len(bons), \"quarantaine\": len(quarantaine)}"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Bravo : ton pipeline du matin est complet.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nc = pd.read_csv('donnees/entrepot/clients.csv')",
+     "appel": "pipeline('donnees/entrepot/arrivages.csv', b, c)",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM quarantaine', b)['n'][0]",
+     "attendu": {
+      "chargees": 3,
+      "quarantaine": 4
+     },
+     "puis_attendu": 4,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nc = pd.read_csv('donnees/entrepot/clients.csv')",
+     "appel": "pipeline('donnees/entrepot/jours/2026-12-02.csv', b, c)",
+     "attendu": {
+      "chargees": 3,
+      "quarantaine": 0
+     },
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nc = pd.read_csv('donnees/entrepot/clients.csv').head(1)",
+     "appel": "pipeline('donnees/entrepot/jours/2026-12-01.csv', b, c)",
+     "attendu": {
+      "chargees": 2,
+      "quarantaine": 1
+     },
+     "neuf": true
+    }
+   ],
+   "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n\ndef charger(df, base, table):\n    df.to_sql(table, base, if_exists=\"append\", index=False)\n\n\ndef pipeline(chemin, base, clients):\n    bons, quarantaine = transformer(extraire(chemin), clients)\n    charger(bons, base, \"livraisons\")\n    charger(quarantaine, base, \"quarantaine\")\n    return {\"chargees\": len(bons), \"quarantaine\": len(quarantaine)}\n"
+  }
+ }
+}

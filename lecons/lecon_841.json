@@ -1,0 +1,245 @@
+{
+ "id": 841,
+ "module": "Outils",
+ "etape": 5,
+ "etape_titre": "Terminal : scripts et environnement",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 1,
+ "titre": "Comment ranger une valeur dans une variable ?",
+ "sujet": "NOM=valeur, $NOM, $(…), export, env",
+ "intro": "Taper dix fois le même long chemin, c'est risqué. On le range une fois dans une variable : FICHIER=… (sans espace autour du =), puis $FICHIER le remplace partout. $( … ) range le résultat d'une commande. Et export rend une variable visible des programmes qu'on lance : c'est une variable d'environnement, exactement ce que tu as passé à Docker avec -e et ce que ton programme lit avec os.environ.",
+ "deja": "Le tuyau et wc -l (étape « Enchaîner les commandes »).",
+ "nouveau": "Les variables (NOM=valeur, $NOM), le résultat d'une commande avec $( … ), export et env.",
+ "code": "FICHIER=projet_livraisons/donnees/livraisons.csv\necho $FICHIER\nhead -n 2 $FICHIER\nN=$(tail -n +2 $FICHIER | wc -l)\necho \"Livraisons : $N\"\nexport SEUIL=10\nenv",
+ "explications": {
+  "1": {
+   "fr": "On range le chemin du fichier dans une variable.",
+   "morceaux": [
+    [
+     "FICHIER=…",
+     "pas d'espace autour du = : sinon le terminal croit que FICHIER est une commande"
+    ]
+   ],
+   "sans": "il faudrait retaper le chemin à chaque fois."
+  },
+  "2": {
+   "fr": "$FICHIER est remplacé par sa valeur avant que echo ne la voie.",
+   "morceaux": [
+    [
+     "$",
+     "« la valeur de »"
+    ]
+   ],
+   "sans": "tu ne vérifies pas ce que contient la variable."
+  },
+  "3": {
+   "fr": "La variable marche dans n'importe quelle commande.",
+   "morceaux": [],
+   "sans": "il faudrait retaper le chemin."
+  },
+  "4": {
+   "fr": "On range le résultat d'une commande : le nombre de livraisons.",
+   "morceaux": [
+    [
+     "$( … )",
+     "lance la commande et met son résultat à la place"
+    ]
+   ],
+   "sans": "le nombre ne serait qu'affiché, pas gardé."
+  },
+  "5": {
+   "fr": "Une variable dans un texte entre guillemets doubles est remplacée.",
+   "morceaux": [
+    [
+     "\"…$N…\"",
+     "entre guillemets doubles, $N est remplacé ; entre apostrophes, non"
+    ]
+   ],
+   "sans": "tu ne vois pas le résultat."
+  },
+  "6": {
+   "fr": "Une variable d'environnement : les programmes lancés d'ici la verront.",
+   "morceaux": [
+    [
+     "export",
+     "rend la variable visible des programmes lancés (Python, un script…)"
+    ]
+   ],
+   "sans": "un script Python ne verrait pas SEUIL."
+  },
+  "7": {
+   "fr": "Les variables d'environnement : HOME, USER, PATH… et SEUIL.",
+   "morceaux": [
+    [
+     "PATH",
+     "les dossiers où le terminal cherche les commandes"
+    ],
+    [
+     "HOME",
+     "ton dossier personnel"
+    ]
+   ],
+   "sans": "tu ne vois pas l'environnement."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "On tape VILLE = Reims, avec des espaces.",
+   "ligne": "Que se passe-t-il ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "La variable est créée",
+     "Non."
+    ],
+    [
+     "Erreur : VILLE: command not found",
+     "Oui : avec les espaces, le terminal cherche une commande VILLE."
+    ],
+    [
+     "VILLE vaut « = Reims »",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "VILLE=Reims",
+   "ligne": "echo 'Ville : $VILLE'",
+   "question": "Qu'affiche-t-on ?",
+   "choix": [
+    [
+     "Ville : Reims",
+     "Non : entre apostrophes, rien n'est remplacé."
+    ],
+    [
+     "Ville : $VILLE",
+     "Oui. Avec des guillemets doubles, on aurait Reims."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "SEUIL=10, sans export.",
+   "ligne": "Un script Python lit os.environ.get(\"SEUIL\")",
+   "question": "Que reçoit-il ?",
+   "choix": [
+    [
+     "\"10\"",
+     "Non : sans export, la variable reste dans le terminal."
+    ],
+    [
+     "None",
+     "Oui : il faut export SEUIL=10."
+    ],
+    [
+     "10, le nombre",
+     "Non : même exportée, ce serait du texte."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète l'utilisation des variables.",
+  "code": "FICHIER=projet_livraisons/donnees/livraisons.csv\necho ___FICHIER\nhead -n 2 $FICHIER\nN=___tail -n +2 $FICHIER | wc -l)\n___ \"Livraisons : $N\"\n___ SEUIL=10\nenv",
+  "trous": [
+   {
+    "ok": [
+     "$"
+    ],
+    "indice": "Le symbole qui donne la valeur d'une variable."
+   },
+   {
+    "ok": [
+     "$("
+    ],
+    "indice": "Ce qui ouvre le résultat d'une commande."
+   },
+   {
+    "ok": [
+     "echo"
+    ],
+    "indice": "La commande qui affiche un texte."
+   },
+   {
+    "ok": [
+     "export"
+    ],
+    "indice": "Le mot qui rend la variable visible des programmes."
+   }
+  ],
+  "bravo": "C'est juste : une valeur rangée une fois, utilisée partout."
+ },
+ "reparer": [
+  {
+   "consigne": "La variable n'est pas créée : le terminal se plaint.",
+   "code": "VILLE = Reims\ngrep $VILLE projet_livraisons/donnees/export_tms.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "VILLE=Reims\ngrep $VILLE projet_livraisons/donnees/export_tms.csv",
+    "bravo": "Réparé : NOM=valeur, tout collé.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  },
+  {
+   "consigne": "On veut afficher « Fichier : » suivi du chemin, mais le texte s'affiche tel quel.",
+   "code": "FICHIER=projet_livraisons/donnees/livraisons.csv\necho 'Fichier : $FICHIER'",
+   "exercice": {
+    "terminal": true,
+    "solution": "FICHIER=projet_livraisons/donnees/livraisons.csv\necho \"Fichier : $FICHIER\"",
+    "bravo": "Réparé : entre guillemets doubles, la variable est remplacée.",
+    "verifier": [
+     "sortie"
+    ]
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Range le nom d'un chauffeur dans la variable CHAUFFEUR (Awa), puis dans N le nombre de ses livraisons dans livraisons.csv (avec grep -c et $( … )). Affiche enfin : Awa : 3 livraisons, en utilisant les deux variables.",
+  "indices": [
+   "CHAUFFEUR=Awa",
+   "N=$(grep -c $CHAUFFEUR projet_livraisons/donnees/livraisons.csv)",
+   "echo \"$CHAUFFEUR : $N livraisons\""
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "CHAUFFEUR=Awa\nN=$(grep -c $CHAUFFEUR projet_livraisons/donnees/livraisons.csv)\necho \"$CHAUFFEUR : $N livraisons\"",
+   "bravo": "C'est juste : deux variables, un message.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$\\(",
+     "Range le nombre avec $( … )."
+    ],
+    [
+     "\\$CHAUFFEUR",
+     "Utilise $CHAUFFEUR dans la commande."
+    ]
+   ]
+  }
+ }
+}

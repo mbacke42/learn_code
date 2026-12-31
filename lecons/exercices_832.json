@@ -1,0 +1,98 @@
+[
+ {
+  "titre": "Les villes, une fois chacune",
+  "consigne": "Affiche la liste des villes de export_tms.csv (colonne 4), sans l'en-tête, chaque ville une seule fois.",
+  "indice": "cut | tail | sort | uniq",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq",
+  "pourquoi": "sort -u fait la même chose en une commande : sort et uniq ensemble.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq",
+   "bravo": "Juste."
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Livraisons par jour",
+  "consigne": "Compte les livraisons de chaque jour dans livraisons.csv (colonne 2).",
+  "indice": "cut -f 2 | tail -n +2 | sort | uniq -c",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | tail -n +2 | sort | uniq -c",
+  "pourquoi": "La même formule marche pour n'importe quelle colonne.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | tail -n +2 | sort | uniq -c",
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Combien de clients différents ?",
+  "consigne": "Compte le nombre de clients différents dans export_tms.csv (colonne 3) : un seul nombre.",
+  "indice": "… | sort | uniq | wc -l",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 3 export_tms.csv | tail -n +2 | sort | uniq | wc -l",
+  "pourquoi": "C'est le nunique() de pandas.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 3 export_tms.csv | tail -n +2 | sort | uniq | wc -l",
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Les plus lourdes d'abord",
+  "consigne": "Affiche les poids de livraisons.csv (colonne 5), sans l'en-tête, du plus lourd au plus léger.",
+  "indice": "sort -rn",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 5 livraisons.csv | tail -n +2 | sort -rn",
+  "pourquoi": "Sans -n, 80 passerait devant 310 : « 8 » vient après « 3 » dans l'ordre du texte.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 5 livraisons.csv | tail -n +2 | sort -rn",
+   "bravo": "Juste.",
+   "pieges": [
+    [
+     "cd projet_livraisons/donnees\ncut -d , -f 5 livraisons.csv | tail -n +2 | sort -r",
+     "Il manque -n : sort range comme du texte, et 80 passe devant 310."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "La plus lourde, ligne entière",
+  "consigne": "Affiche la ligne entière de la livraison la plus lourde de livraisons.csv, en triant le fichier sur la colonne 5.",
+  "indice": "sort -t , -k 5 -n … | tail -n 1",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\nsort -t , -k 5 -n livraisons.csv | tail -n 1",
+  "pourquoi": "-t et -k trient tout le fichier sur une colonne, en gardant les lignes entières.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\nsort -t , -k 5 -n livraisons.csv | tail -n 1",
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le classement des clients",
+  "consigne": "Classe les clients de export_tms.csv (colonne 3) par nombre de livraisons, du plus au moins livré.",
+  "indice": "… | uniq -c | sort -rn",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ncut -d , -f 3 export_tms.csv | tail -n +2 | sort | uniq -c | sort -rn",
+  "pourquoi": "Un classement complet, en une ligne, sans ouvrir Python.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 3 export_tms.csv | tail -n +2 | sort | uniq -c | sort -rn",
+   "bravo": "Bravo : tu connais la formule par cœur."
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

@@ -1,7 +1,7 @@
 {
   "id": 303,
-  "module": "PySpark",
-  "etape": 1,
+  "module": "Ingénierie de données",
+  "etape": 7,
   "numero": 3,
   "titre": "Comment choisir et ranger les lignes ?",
   "intro": "Tu connais ces gestes avec Pandas. Avec Spark, chaque ouvrier filtre sa partition dans son coin. Mais pour ranger toutes les lignes, les ouvriers doivent se parler.",

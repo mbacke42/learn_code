@@ -1,0 +1,223 @@
+{
+ "id": 832,
+ "module": "Outils",
+ "etape": 4,
+ "etape_titre": "Terminal : enchaîner les commandes",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 2,
+ "titre": "Comment compter par catégorie en une ligne ?",
+ "sujet": "sort, uniq, uniq -c, sort -rn",
+ "intro": "« Combien de livraisons par chauffeur ? » C'est un groupby, et le terminal le fait avec un tuyau : on garde la colonne (cut), on enlève l'en-tête (tail), on range (sort), puis uniq -c compte les lignes identiques qui se suivent. sort -rn range ensuite du plus grand au plus petit. C'est la formule la plus célèbre du terminal, à connaître par cœur.",
+ "deja": "Le tuyau |, cut et tail -n +2 (leçon précédente).",
+ "nouveau": "sort pour ranger, uniq pour enlever les répétitions, uniq -c pour compter, sort -rn pour classer, sort -t -k pour trier sur une colonne.",
+ "code": "cd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq -c\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c | sort -rn | head -n 1\nsort -t , -k 6 -n livraisons.csv | tail -n 1",
+ "explications": {
+  "1": {
+   "fr": "On va dans le dossier des données.",
+   "morceaux": [],
+   "sans": "les fichiers ne seraient pas trouvés."
+  },
+  "2": {
+   "fr": "Les chauffeurs, rangés : les mêmes noms se retrouvent côte à côte.",
+   "morceaux": [
+    [
+     "sort",
+     "range les lignes par ordre alphabétique"
+    ]
+   ],
+   "sans": "les répétitions seraient éparpillées."
+  },
+  "3": {
+   "fr": "Chaque chauffeur une seule fois.",
+   "morceaux": [
+    [
+     "uniq",
+     "enlève les lignes identiques qui se suivent : d'où le sort avant"
+    ]
+   ],
+   "sans": "tu verrais chaque nom plusieurs fois."
+  },
+  "4": {
+   "fr": "Le nombre de livraisons de chaque chauffeur : un groupby en une ligne.",
+   "morceaux": [
+    [
+     "uniq -c",
+     "compte chaque groupe de lignes identiques"
+    ]
+   ],
+   "sans": "tu saurais qui, mais pas combien."
+  },
+  "5": {
+   "fr": "Le chauffeur le plus chargé, dans l'autre fichier.",
+   "morceaux": [
+    [
+     "sort -rn",
+     "range les nombres, du plus grand au plus petit"
+    ],
+    [
+     "head -n 1",
+     "le premier : le maximum"
+    ]
+   ],
+   "sans": "tu devrais lire toute la liste."
+  },
+  "6": {
+   "fr": "La livraison la plus en retard : trier tout le fichier sur la 6e colonne, puis prendre la dernière.",
+   "morceaux": [
+    [
+     "-t ,",
+     "le séparateur des colonnes"
+    ],
+    [
+     "-k 6",
+     "trier sur la 6e colonne"
+    ],
+    [
+     "-n",
+     "comme des nombres"
+    ]
+   ],
+   "sans": "le tri se ferait sur le début de la ligne."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "La colonne vaut : Awa, Marc, Awa.",
+   "ligne": "uniq, sans sort avant",
+   "question": "Qu'obtient-on ?",
+   "choix": [
+    [
+     "Awa, Marc",
+     "Non : uniq n'enlève que les répétitions qui se suivent."
+    ],
+    [
+     "Awa, Marc, Awa",
+     "Oui : il faut sort avant uniq."
+    ],
+    [
+     "Marc",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Les retards valent 5, 30, 15.",
+   "ligne": "sort, sans -n",
+   "question": "Dans quel ordre ?",
+   "choix": [
+    [
+     "5, 15, 30",
+     "Non : sans -n, sort range comme du texte."
+    ],
+    [
+     "15, 30, 5",
+     "Oui : « 1 » avant « 3 » avant « 5 », comme dans un dictionnaire. -n règle ça."
+    ],
+    [
+     "30, 15, 5",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "uniq -c affiche :  3 Awa, 2 Lina, 3 Marc",
+   "ligne": "| sort -rn | head -n 1",
+   "question": "Qu'affiche-t-on ?",
+   "choix": [
+    [
+     "2 Lina",
+     "Non : -r range du plus grand au plus petit."
+    ],
+    [
+     "Un des deux chauffeurs à 3",
+     "Oui : il y a égalité, on ne garde que le premier."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le comptage par chauffeur.",
+  "code": "cd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv | tail -n +2 | ___\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | ___\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq ___\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c | sort ___ | head -n 1\nsort -t , -k 6 -n livraisons.csv | tail -n 1",
+  "trous": [
+   {
+    "ok": [
+     "sort"
+    ],
+    "indice": "La commande qui range."
+   },
+   {
+    "ok": [
+     "uniq"
+    ],
+    "indice": "La commande qui enlève les répétitions."
+   },
+   {
+    "ok": [
+     "-c"
+    ],
+    "indice": "L'option de uniq qui compte."
+   },
+   {
+    "ok": [
+     "-rn"
+    ],
+    "indice": "Les options de sort pour classer les nombres du plus grand au plus petit."
+   }
+  ],
+  "bravo": "C'est juste : cut | tail | sort | uniq -c, la formule à connaître par cœur."
+ },
+ "reparer": [
+  {
+   "consigne": "Le comptage par ville donne plusieurs fois la même ville : il manque une étape.",
+   "code": "cd projet_livraisons/donnees\ncut -d , -f 4 export_tms.csv | tail -n +2 | uniq -c",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c",
+    "bravo": "Réparé : sort range d'abord, pour que uniq trouve les répétitions côte à côte."
+   }
+  },
+  {
+   "consigne": "On veut le chauffeur qui a le moins de livraisons, mais on obtient celui qui en a le plus.",
+   "code": "cd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq -c | sort -rn | head -n 1",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq -c | sort -n | head -n 1",
+    "bravo": "Réparé : sans -r, le plus petit vient en premier."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Dans export_tms.csv : le nombre de livraisons par ville (colonne 4), puis la ville qui en a le plus.",
+  "indices": [
+   "cut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c",
+   "Ajoute | sort -rn | head -n 1 pour la plus chargée."
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c | sort -rn | head -n 1",
+   "bravo": "C'est juste : un groupby et un idxmax, en terminal."
+  }
+ }
+}

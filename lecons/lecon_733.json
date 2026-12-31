@@ -1,0 +1,342 @@
+{
+ "id": 733,
+ "module": "Ingénierie de données",
+ "etape": 5,
+ "etape_titre": "Les pipelines ETL",
+ "numero": 3,
+ "titre": "Comment ne charger que les nouveaux jours ?",
+ "intro": "Chaque nuit, un nouveau fichier arrive dans le dossier : 2026-12-01.csv, 2026-12-02.csv… Tout recharger chaque nuit marche au début, puis devient de plus en plus long. Un chargement incrémental ne prend que ce qui est nouveau. Pour savoir où il en est, il regarde dans l'entrepôt le dernier jour déjà chargé : on l'appelle le filigrane (watermark). Si une nuit le pipeline n'a pas tourné, la nuit suivante rattrape les deux jours toute seule.",
+ "deja": "La leçon précédente (charger un jour sans doublon), os.listdir (étape « Formats et stockage »), et MAX en SQL.",
+ "nouveau": "Lire le dernier jour chargé, comparer des dates écrites AAAA-MM-JJ, et ne charger que les fichiers plus récents.",
+ "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n\nbase = sqlite3.connect(\":memory:\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\ncharges = []\nfor fichier in sorted(os.listdir(\"donnees/entrepot/jours\")):\n    jour = fichier[:10]\n    if jour > dernier_jour(base):\n        charger(pd.read_csv(\"donnees/entrepot/jours/\" + fichier), base, jour)\n        charges.append(jour)\nprint(charges)\nprint(pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0])",
+ "explications": {
+  "1": {
+   "fr": "os, pour lister les fichiers du dossier.",
+   "morceaux": [],
+   "sans": "os n'existe pas."
+  },
+  "2": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "Et sqlite3.",
+   "morceaux": [],
+   "sans": "il n'y a pas d'entrepôt."
+  },
+  "5": {
+   "fr": "charger, de la leçon précédente : elle efface puis écrit le jour.",
+   "morceaux": [],
+   "sans": "rien n'est chargé."
+  },
+  "6": {
+   "fr": "La table est créée si besoin.",
+   "morceaux": [],
+   "sans": "le DELETE planterait."
+  },
+  "7": {
+   "fr": "Le jour est effacé s'il existait.",
+   "morceaux": [],
+   "sans": "une relance doublerait le jour."
+  },
+  "8": {
+   "fr": "Puis écrit.",
+   "morceaux": [],
+   "sans": "rien n'est écrit."
+  },
+  "10": {
+   "fr": "Le filigrane : jusqu'où est-on déjà allé ?",
+   "morceaux": [],
+   "sans": "on ne sait pas quoi charger."
+  },
+  "11": {
+   "fr": "La table doit exister pour qu'on l'interroge.",
+   "morceaux": [],
+   "sans": "la première nuit, la requête planterait."
+  },
+  "12": {
+   "fr": "Le plus grand jour de la table, ou un texte vide si elle est vide.",
+   "morceaux": [
+    [
+     "MAX(jour)",
+     "le dernier jour chargé"
+    ],
+    [
+     "or \"\"",
+     "la table vide renvoie None ; \"\" est plus petit que n'importe quel jour"
+    ]
+   ],
+   "sans": "la comparaison avec None planterait."
+  },
+  "14": {
+   "fr": "L'entrepôt.",
+   "morceaux": [],
+   "sans": "pas de base."
+  },
+  "15": {
+   "fr": "Le premier jour a déjà été chargé hier soir.",
+   "morceaux": [],
+   "sans": "tout serait nouveau."
+  },
+  "16": {
+   "fr": "La liste des jours chargés cette nuit.",
+   "morceaux": [],
+   "sans": "on ne saurait pas ce qui a été fait."
+  },
+  "17": {
+   "fr": "On parcourt les fichiers du dossier, dans l'ordre.",
+   "morceaux": [
+    [
+     "sorted",
+     "les dates AAAA-MM-JJ se rangent dans l'ordre du calendrier"
+    ]
+   ],
+   "sans": "aucun fichier n'est regardé."
+  },
+  "18": {
+   "fr": "Le jour se lit dans le nom du fichier.",
+   "morceaux": [
+    [
+     "[:10]",
+     "« 2026-12-02.csv » donne « 2026-12-02 »"
+    ]
+   ],
+   "sans": "on ne connaît pas le jour."
+  },
+  "19": {
+   "fr": "Seulement s'il est plus récent que le filigrane.",
+   "morceaux": [
+    [
+     "> entre deux textes",
+     "marche pour les dates écrites AAAA-MM-JJ, pas pour JJ/MM/AAAA"
+    ]
+   ],
+   "sans": "chaque fichier serait rechargé."
+  },
+  "20": {
+   "fr": "On charge ce jour-là.",
+   "morceaux": [],
+   "sans": "rien n'est chargé."
+  },
+  "21": {
+   "fr": "Et on le note.",
+   "morceaux": [],
+   "sans": "le compte rendu serait vide."
+  },
+  "22": {
+   "fr": "2026-12-02 et 2026-12-03 : le premier jour, déjà présent, a été sauté.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "23": {
+   "fr": "8 lignes : 3 + 3 + 2.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "La table contient déjà le 2026-12-01 et le 2026-12-02.",
+   "ligne": "dernier_jour(base)",
+   "question": "Que renvoie-t-elle ?",
+   "choix": [
+    [
+     "\"2026-12-02\"",
+     "Oui : MAX du texte, et l'ordre AAAA-MM-JJ est celui du calendrier."
+    ],
+    [
+     "\"2026-12-01\"",
+     "Non : c'est le plus petit."
+    ],
+    [
+     "2",
+     "Non : c'est le jour entier, en texte."
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "avant": "Le pipeline n'a pas tourné le 2 ni le 3 décembre (serveur éteint).",
+   "ligne": "Le 4 au soir, il tourne avec les fichiers du 2, du 3 et du 4.",
+   "question": "Que charge-t-il ?",
+   "choix": [
+    [
+     "Seulement le 4",
+     "Non : il compare au filigrane, qui est resté au 1er."
+    ],
+    [
+     "Le 2, le 3 et le 4",
+     "Oui : il rattrape tout seul les jours manqués."
+    ],
+    [
+     "Rien",
+     "Non : trois jours sont plus récents que le filigrane."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "Les fichiers s'appellent 01-12-2026.csv, 02-12-2026.csv, 01-01-2027.csv.",
+   "ligne": "On les compare comme du texte.",
+   "question": "Que se passe-t-il le 1er janvier ?",
+   "choix": [
+    [
+     "Tout va bien",
+     "Non : « 01-01-2027 » est plus petit que « 02-12-2026 » en texte."
+    ],
+    [
+     "Le 1er janvier n'est jamais chargé",
+     "Oui : c'est pour ça qu'on écrit toujours les dates AAAA-MM-JJ."
+    ],
+    [
+     "Une erreur",
+     "Non : Python compare sans rien dire."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le chargement incrémental.",
+  "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT ___(jour) FROM livraisons\").fetchone()[0] or \"\"\n\nbase = sqlite3.connect(\":memory:\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\ncharges = []\nfor fichier in sorted(os.___(\"donnees/entrepot/jours\")):\n    jour = fichier[:___]\n    if jour ___ dernier_jour(base):\n        charger(pd.read_csv(\"donnees/entrepot/jours/\" + fichier), base, jour)\n        charges.append(jour)\nprint(charges)\nprint(pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0])",
+  "trous": [
+   {
+    "ok": [
+     "MAX"
+    ],
+    "indice": "Le dernier jour de la table : quelle fonction SQL ?"
+   },
+   {
+    "ok": [
+     "listdir"
+    ],
+    "indice": "Quelle fonction de os donne la liste des fichiers d'un dossier ?"
+   },
+   {
+    "ok": [
+     "10"
+    ],
+    "indice": "Combien de caractères fait AAAA-MM-JJ ?"
+   },
+   {
+    "ok": [
+     ">"
+    ],
+    "indice": "On charge seulement si le jour est plus… que le filigrane : quel signe ?"
+   }
+  ],
+  "bravo": "C'est juste : le pipeline ne charge que ce qu'il n'a pas encore vu."
+ },
+ "reparer": [
+  {
+   "consigne": "Quand la table est vide, dernier_jour renvoie None, et la comparaison jour > None plante. Répare-la.",
+   "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0]\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : or \"\" donne un point de départ plus petit que tous les jours.",
+    "appels": [
+     {
+      "avant": "b = sqlite3.connect(':memory:')",
+      "appel": "dernier_jour(b)",
+      "aide": "La table est vide : on attend \"\", pas None.",
+      "attendu": "",
+      "neuf": true
+     },
+     {
+      "avant": "b = sqlite3.connect(':memory:')\npd.read_csv('donnees/entrepot/jours/2026-12-02.csv').to_sql('livraisons', b, index=False)",
+      "appel": "dernier_jour(b)",
+      "attendu": "2026-12-02",
+      "neuf": true
+     }
+    ],
+    "solution": "import os\nimport pandas as pd\nimport sqlite3\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n"
+   }
+  },
+  {
+   "consigne": "nouveaux(dossier, dernier) doit renvoyer les jours plus récents que dernier, mais elle renvoie les plus anciens. Répare la comparaison.",
+   "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef nouveaux(dossier, dernier):\n    return [f[:10] for f in sorted(os.listdir(dossier)) if f[:10] < dernier]\n",
+   "exercice": {
+    "entrees": {},
+    "attendus": {},
+    "autres": [],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : on charge ce qui vient après le filigrane.",
+    "appels": [
+     {
+      "appel": "nouveaux('donnees/entrepot/jours', '2026-12-01')",
+      "attendu": [
+       "2026-12-02",
+       "2026-12-03"
+      ]
+     },
+     {
+      "appel": "nouveaux('donnees/entrepot/jours', '')",
+      "attendu": [
+       "2026-12-01",
+       "2026-12-02",
+       "2026-12-03"
+      ]
+     },
+     {
+      "appel": "nouveaux('donnees/entrepot/jours', '2026-12-03')",
+      "attendu": []
+     }
+    ],
+    "solution": "import os\nimport pandas as pd\nimport sqlite3\n\ndef nouveaux(dossier, dernier):\n    return [f[:10] for f in sorted(os.listdir(dossier)) if f[:10] > dernier]\n"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Mets la boucle de la leçon dans une fonction incremental(base, dossier) : elle charge chaque fichier plus récent que le filigrane, et renvoie la liste des jours chargés.",
+  "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n\ndef incremental(base, dossier):\n    pass\n",
+  "indices": [
+   "charges = [], puis for fichier in sorted(os.listdir(dossier)):",
+   "jour = fichier[:10] ; if jour > dernier_jour(base): …",
+   "charger(pd.read_csv(dossier + \"/\" + fichier), base, jour), charges.append(jour), et return charges à la fin."
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ton chargement incrémental rattrape tout seul les jours manqués.",
+   "appels": [
+    {
+     "avant": "b = sqlite3.connect(':memory:')",
+     "appel": "incremental(b, 'donnees/entrepot/jours')",
+     "puis": "pd.read_sql('SELECT COUNT(*) AS n FROM livraisons', b)['n'][0]",
+     "attendu": [
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+     ],
+     "puis_attendu": 8,
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\nincremental(b, 'donnees/entrepot/jours')",
+     "appel": "incremental(b, 'donnees/entrepot/jours')",
+     "aide": "Le deuxième lancement ne doit rien recharger : la liste est vide.",
+     "attendu": [],
+     "neuf": true
+    },
+    {
+     "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-02.csv'), b, '2026-12-02')",
+     "appel": "incremental(b, 'donnees/entrepot/jours')",
+     "attendu": [
+      "2026-12-03"
+     ],
+     "neuf": true
+    }
+   ],
+   "solution": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n\ndef incremental(base, dossier):\n    charges = []\n    for fichier in sorted(os.listdir(dossier)):\n        jour = fichier[:10]\n        if jour > dernier_jour(base):\n            charger(pd.read_csv(dossier + \"/\" + fichier), base, jour)\n            charges.append(jour)\n    return charges\n"
+  }
+ }
+}

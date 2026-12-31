@@ -1,6 +1,6 @@
 {
- "module": "Ingénierie de données",
- "etape": 3,
+ "module": "Outils",
+ "etape": 10,
  "langage": "docker",
  "attente": "Docker construit l'image…",
  "id": 421,
@@ -26,7 +26,7 @@
   ]
  },
  "intro": "Jusqu'ici, tu lançais des images toutes faites. Pour ton propre programme, tu écris un Dockerfile : la recette de l'image, une instruction par ligne. Ici, l'appli construit l'image pour toi (docker build -t retards .), puis lance un conteneur (docker run --rm retards). Le bouton « Fichiers du projet » montre le dossier.",
- "deja": "Image, conteneur, docker run, --rm et la commande après l'image (étape 2).",
+ "deja": "Image, conteneur, docker run, --rm et la commande après l'image (étape « Docker : image et conteneur »).",
  "nouveau": "Écrire un Dockerfile : partir d'une image avec FROM, choisir un dossier avec WORKDIR, copier son code avec COPY, et dire quoi lancer avec CMD.",
  "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY retards.py .\nCMD [\"python\", \"retards.py\"]",
  "explications": {

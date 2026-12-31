@@ -1,0 +1,197 @@
+[
+ {
+  "titre": "Charger le modèle au démarrage",
+  "consigne": "Charge le modèle dans la variable modele, une seule fois, juste sous app = FastAPI(). Le guichet est déjà écrit.",
+  "indice": "modele = joblib.load(\"modele.joblib\")",
+  "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
+  "pourquoi": "La fonction lit modele, une variable de dehors : c'est voulu ici, comme une configuration chargée au démarrage.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+     "attendu": {
+      "proba_retard": 0.789
+     }
+    }
+   ]
+  },
+  "n": 1,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Le guichet de prévision",
+  "consigne": "Le modèle est chargé. Écris le guichet /prevoir qui reçoit distance et trafic (des nombres) et renvoie {\"proba_retard\": …} arrondi à 3 décimales.",
+  "indice": "modele.predict_proba([[distance, trafic]])[0, 1]",
+  "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
+  "pourquoi": "Toute l'API tient en quatre lignes : le décorateur, la fonction, la prédiction, la réponse.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+     "attendu": {
+      "proba_retard": 0.789
+     }
+    },
+    {
+     "appel": "demander(app, '/prevoir?distance=30&trafic=10').contenu",
+     "attendu": {
+      "proba_retard": 0.0
+     }
+    },
+    {
+     "appel": "demander(app, '/prevoir?distance=abc&trafic=10').statut",
+     "attendu": 422
+    }
+   ]
+  },
+  "n": 2,
+  "niveau": "Facile"
+ },
+ {
+  "titre": "Une décision pour l'équipe",
+  "consigne": "Ajoute à la réponse une clé decision : « retard probable » si la probabilité dépasse le seuil, « a l'heure » sinon. Le seuil est un paramètre facultatif, 0.5 par défaut.",
+  "indice": "def prevoir(distance: float, trafic: float, seuil: float = 0.5):",
+  "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float, seuil: float = 0.5):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    decision = \"retard probable\" if proba > seuil else \"a l'heure\"\n    return {\"proba_retard\": round(proba, 3), \"decision\": decision}\n",
+  "pourquoi": "Une probabilité, c'est pour les data scientists. Une décision, c'est pour le dépôt. Le seuil reste réglable : ?seuil=0.8 pour n'alerter que sur les cas sûrs.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+     "attendu": {
+      "proba_retard": 0.789,
+      "decision": "retard probable"
+     }
+    },
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80&seuil=0.9').contenu",
+     "attendu": {
+      "proba_retard": 0.789,
+      "decision": "a l'heure"
+     }
+    }
+   ]
+  },
+  "n": 3,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Trop de chargements",
+  "consigne": "Le modèle est rechargé à chaque question (regarde le compteur). Répare.",
+  "indice": "Sors joblib.load de la fonction, et place-le sous app = FastAPI().",
+  "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    modele = joblib.load(\"modele.joblib\")\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nfor d in [50, 120, 250]:\n    print(demander(app, f\"/prevoir?distance={d}&trafic=60\").contenu)\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n\nfor d in [50, 120, 250]:\n    print(demander(app, f\"/prevoir?distance={d}&trafic=60\").contenu)\n",
+  "pourquoi": "Charger, c'est lire un fichier et reconstruire le modèle : sur un gros modèle, des secondes. On le fait une fois.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+     "attendu": {
+      "proba_retard": 0.789
+     }
+    }
+   ],
+   "interdits": [
+    [
+     "def prevoir[\\s\\S]*joblib\\.load",
+     "joblib.load est encore dans la fonction : place-le sous app = FastAPI()."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Moyen"
+ },
+ {
+  "titre": "Refuser une distance négative",
+  "consigne": "Une distance négative n'a pas de sens : fais répondre l'API 400 avec le message « distance négative ».",
+  "indice": "if distance < 0: raise HTTPException(status_code=400, detail=\"distance négative\")",
+  "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    if distance < 0:\n        raise HTTPException(status_code=400, detail=\"distance négative\")\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
+  "pourquoi": "422 : FastAPI refuse ce qui n'est pas un nombre. 400 : toi, tu refuses un nombre qui n'a pas de sens. Le modèle n'est jamais interrogé avec n'importe quoi.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir?distance=-5&trafic=10').statut",
+     "attendu": 400
+    },
+    {
+     "appel": "demander(app, '/prevoir?distance=-5&trafic=10').contenu",
+     "attendu": {
+      "detail": "distance négative"
+     }
+    },
+    {
+     "appel": "demander(app, '/prevoir?distance=120&trafic=80').contenu",
+     "attendu": {
+      "proba_retard": 0.789
+     }
+    }
+   ]
+  },
+  "n": 5,
+  "niveau": "Difficile"
+ },
+ {
+  "titre": "Toute la tournée en une question",
+  "consigne": "Le dépôt veut prévoir toute la tournée du matin d'un coup. Ajoute un guichet POST /prevoir_tournee qui reçoit une liste de livraisons (distance, trafic) et renvoie la liste des probabilités.",
+  "indice": "class Livraison(BaseModel): distance: float ; trafic: float. Puis def tournee(livraisons: list[Livraison]): et une probabilité par livraison.",
+  "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\nfrom pydantic import BaseModel\n",
+  "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\nfrom pydantic import BaseModel\n\nclass Livraison(BaseModel):\n    distance: float\n    trafic: float\n\n@app.post(\"/prevoir_tournee\")\ndef tournee(livraisons: list[Livraison]):\n    X = [[l.distance, l.trafic] for l in livraisons]\n    return [round(p, 3) for p in modele.predict_proba(X)[:, 1]]\n",
+  "pourquoi": "Une seule question pour toute la tournée : le modèle calcule toutes les probabilités d'un coup, c'est bien plus rapide que 30 questions.",
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "Juste.",
+   "appels": [
+    {
+     "appel": "demander(app, '/prevoir_tournee', methode='POST', donnees=[{'distance': 120, 'trafic': 80}, {'distance': 30, 'trafic': 10}]).contenu",
+     "attendu": [
+      0.789,
+      0.0
+     ]
+    },
+    {
+     "appel": "demander(app, '/prevoir_tournee', methode='POST', donnees=[]).contenu",
+     "attendu": "Internal Server Error"
+    }
+   ]
+  },
+  "n": 6,
+  "niveau": "Difficile"
+ }
+]

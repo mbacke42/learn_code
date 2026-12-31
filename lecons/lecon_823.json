@@ -1,0 +1,214 @@
+{
+ "id": 823,
+ "module": "Outils",
+ "etape": 3,
+ "etape_titre": "Terminal : lire et chercher",
+ "langage": "terminal",
+ "attente": "Le terminal répond…",
+ "terminal": {
+  "arbre": {
+   "projet_livraisons/donnees/livraisons.csv": "@donnees/entrepot/livraisons.csv",
+   "projet_livraisons/donnees/clients.csv": "@donnees/entrepot/clients.csv",
+   "projet_livraisons/donnees/export_tms.csv": "@donnees/entrepot/export_tms.csv",
+   "projet_livraisons/analyse.py": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/livraisons.csv\")\nprint(livraisons[\"retard\"].mean())\n",
+   "projet_livraisons/README.md": "# Projet livraisons\n\nAnalyse des retards des dépôts de Reims et Tagnon.\n",
+   "Telechargements/export_mardi.csv": "@donnees/entrepot/jours/2026-12-01.csv",
+   "Telechargements/export_mercredi.csv": "@donnees/entrepot/jours/2026-12-02.csv",
+   "Telechargements/facture_decembre.pdf": "(une facture)\n",
+   "Telechargements/photo_camion.jpg": "(une photo)\n",
+   "Telechargements/notes.txt": "appeler le dépôt de Tagnon\nvérifier les retards de Marc\n"
+  }
+ },
+ "numero": 3,
+ "titre": "Comment retrouver un fichier, et ne garder que certaines colonnes ?",
+ "sujet": "find, cut -d -f",
+ "intro": "Où est passé ce CSV ? find le cherche dans tous les sous-dossiers, par son nom. Et pour un CSV, cut garde seulement certaines colonnes : -d dit le séparateur (la virgule), -f dit les numéros de colonnes à garder. C'est le df[[\"chauffeur\", \"retard\"]] du terminal.",
+ "deja": "Les jokers, head, grep (leçons précédentes).",
+ "nouveau": "find -name et -type pour chercher des fichiers ; cut -d -f pour garder des colonnes.",
+ "code": "find . -name \"*.csv\"\nfind . -type d\ncd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv\ncut -d , -f 1,6 livraisons.csv\nhead -n 1 export_tms.csv",
+ "explications": {
+  "1": {
+   "fr": "Tous les fichiers CSV, dans tous les sous-dossiers.",
+   "morceaux": [
+    [
+     "find .",
+     "cherche à partir d'ici (le point)"
+    ],
+    [
+     "-name \"*.csv\"",
+     "par le nom ; les guillemets laissent le joker à find"
+    ]
+   ],
+   "sans": "il faudrait fouiller chaque dossier avec ls."
+  },
+  "2": {
+   "fr": "Tous les dossiers.",
+   "morceaux": [
+    [
+     "-type d",
+     "seulement les dossiers ; -type f pour les fichiers"
+    ]
+   ],
+   "sans": "tu ne verrais pas la forme du rangement."
+  },
+  "3": {
+   "fr": "On va dans le dossier des données.",
+   "morceaux": [],
+   "sans": "cut ne trouverait pas les fichiers."
+  },
+  "4": {
+   "fr": "La 4e colonne : les chauffeurs, en-tête compris.",
+   "morceaux": [
+    [
+     "-d ,",
+     "le séparateur est la virgule"
+    ],
+    [
+     "-f 4",
+     "garde la 4e colonne"
+    ]
+   ],
+   "sans": "tu verrais toutes les colonnes."
+  },
+  "5": {
+   "fr": "Deux colonnes : le numéro de livraison et le retard.",
+   "morceaux": [
+    [
+     "-f 1,6",
+     "les colonnes 1 et 6"
+    ]
+   ],
+   "sans": "tu ne verrais qu'une colonne."
+  },
+  "6": {
+   "fr": "Pour savoir quel numéro donner à cut, on regarde d'abord l'en-tête.",
+   "morceaux": [],
+   "sans": "tu devinerais les numéros de colonnes."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "L'en-tête est livraison,jour,client_id,chauffeur,poids,retard",
+   "ligne": "cut -d , -f 5 livraisons.csv",
+   "question": "Quelle colonne ?",
+   "choix": [
+    [
+     "chauffeur",
+     "Non : c'est la 4e."
+    ],
+    [
+     "poids",
+     "Oui : on compte à partir de 1."
+    ],
+    [
+     "retard",
+     "Non : c'est la 6e."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On écrit find . -name *.csv, sans guillemets, dans un dossier qui contient a.csv.",
+   "ligne": "Que reçoit find ?",
+   "question": "Quoi ?",
+   "choix": [
+    [
+     "*.csv",
+     "Non : le terminal remplace le joker avant."
+    ],
+    [
+     "a.csv : il ne cherche plus que ce nom-là",
+     "Oui : c'est pour ça qu'on met des guillemets."
+    ],
+    [
+     "Rien",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "cut -d , -f 2-4 livraisons.csv",
+   "ligne": "Quelles colonnes ?",
+   "question": "Lesquelles ?",
+   "choix": [
+    [
+     "2 et 4",
+     "Non : le tiret veut dire « de… à »."
+    ],
+    [
+     "2, 3 et 4",
+     "Oui."
+    ],
+    [
+     "Toutes sauf 2 à 4",
+     "Non."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète la recherche et le découpage.",
+  "code": "find . ___ \"*.csv\"\nfind . ___ d\ncd projet_livraisons/donnees\ncut ___ , -f 4 livraisons.csv\ncut -d , ___ 1,6 livraisons.csv\nhead -n 1 export_tms.csv",
+  "trous": [
+   {
+    "ok": [
+     "-name"
+    ],
+    "indice": "L'option de find qui cherche par le nom."
+   },
+   {
+    "ok": [
+     "-type"
+    ],
+    "indice": "L'option de find qui choisit fichiers ou dossiers."
+   },
+   {
+    "ok": [
+     "-d"
+    ],
+    "indice": "L'option de cut qui donne le séparateur."
+   },
+   {
+    "ok": [
+     "-f"
+    ],
+    "indice": "L'option de cut qui donne les colonnes."
+   }
+  ],
+  "bravo": "C'est juste : find pour trouver, cut pour découper."
+ },
+ "reparer": [
+  {
+   "consigne": "On veut la liste des chauffeurs, mais cut renvoie les lignes entières.",
+   "code": "cd projet_livraisons/donnees\ncut -f 4 livraisons.csv",
+   "exercice": {
+    "terminal": true,
+    "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv",
+    "bravo": "Réparé : sans -d, cut cherche des tabulations, pas des virgules."
+   }
+  },
+  {
+   "consigne": "On cherche tous les fichiers Python de ton dossier, mais find ne regarde que les CSV.",
+   "code": "find . -name \"*.csv\"",
+   "exercice": {
+    "terminal": true,
+    "solution": "find . -name \"*.py\"",
+    "bravo": "Réparé : le motif dit ce qu'on cherche."
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Cherche tous les fichiers dont le nom commence par export (où qu'ils soient), puis affiche les colonnes client et ville_client (3 et 4) de export_tms.csv.",
+  "indices": [
+   "find . -name \"export*\"",
+   "cut -d , -f 3,4 projet_livraisons/donnees/export_tms.csv"
+  ],
+  "exercice": {
+   "terminal": true,
+   "solution": "find . -name \"export*\"\ncut -d , -f 3,4 projet_livraisons/donnees/export_tms.csv",
+   "bravo": "C'est juste."
+  }
+ }
+}

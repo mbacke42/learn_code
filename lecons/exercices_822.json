@@ -1,0 +1,104 @@
+[
+ {
+  "titre": "Les livraisons d'Awa",
+  "consigne": "Affiche les livraisons d'Awa dans livraisons.csv.",
+  "indice": "grep Awa",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv",
+  "pourquoi": "grep affiche les lignes entières.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv",
+   "bravo": "Juste."
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Combien à Épernay ?",
+  "consigne": "Compte les livraisons d'Épernay dans export_tms.csv.",
+  "indice": "grep -c",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep -c Épernay export_tms.csv",
+  "pourquoi": "-c répond directement par un nombre.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep -c Épernay export_tms.csv",
+   "bravo": "Juste."
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Les jours précis",
+  "consigne": "Affiche les livraisons du 2026-12-02 dans livraisons.csv, avec leur numéro de ligne.",
+  "indice": "grep -n",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep -n 2026-12-02 livraisons.csv",
+  "pourquoi": "grep cherche n'importe quel morceau de texte, pas seulement un mot.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep -n 2026-12-02 livraisons.csv",
+   "bravo": "Juste."
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Ce qui reste à faire",
+  "consigne": "Dans ~/Telechargements/notes.txt, affiche les lignes qui contiennent « Marc », sans tenir compte des majuscules.",
+  "indice": "grep -i marc",
+  "code": null,
+  "solution": "grep -i marc ~/Telechargements/notes.txt",
+  "pourquoi": "-i évite de rater « MARC » ou « marc ».",
+  "exercice": {
+   "terminal": true,
+   "solution": "grep -i marc ~/Telechargements/notes.txt",
+   "bravo": "Juste.",
+   "requis": [
+    [
+     "-i",
+     "Utilise -i."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Tout sauf l'en-tête",
+  "consigne": "Affiche les lignes de clients.csv qui ne contiennent pas client_id (donc sans l'en-tête).",
+  "indice": "grep -v client_id",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep -v client_id clients.csv",
+  "pourquoi": "-v sert souvent à retirer l'en-tête, ou des lignes de bruit.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep -v client_id clients.csv",
+   "bravo": "Juste."
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Les retards de 30 minutes",
+  "consigne": "Dans livraisons.csv, les retards sont en dernière colonne. Affiche les lignes qui finissent par ,30 (le signe $ veut dire « fin de ligne » pour grep).",
+  "indice": "grep \",30$\" livraisons.csv : les guillemets protègent le $.",
+  "code": null,
+  "solution": "cd projet_livraisons/donnees\ngrep \",30$\" livraisons.csv",
+  "pourquoi": "grep comprend les expressions régulières : $ pour la fin de ligne, ^ pour le début. Sans $, un retard de 300 passerait aussi.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons/donnees\ngrep \",30$\" livraisons.csv",
+   "bravo": "Bravo : ta première expression régulière.",
+   "requis": [
+    [
+     "\\$",
+     "Utilise $ pour dire « fin de ligne »."
+    ]
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

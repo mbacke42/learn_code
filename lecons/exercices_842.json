@@ -1,0 +1,136 @@
+[
+ {
+  "titre": "Un script d'une ligne",
+  "consigne": "Dans ~, écris le script bonjour.sh qui affiche « Bonjour ! », puis lance-le avec bash.",
+  "indice": "cat > bonjour.sh <<'EOF' … EOF, puis bash bonjour.sh",
+  "code": null,
+  "solution": "cat > bonjour.sh <<'EOF'\necho \"Bonjour !\"\nEOF\nbash bonjour.sh",
+  "pourquoi": "Un script, c'est simplement un fichier de commandes.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > bonjour.sh <<'EOF'\necho \"Bonjour !\"\nEOF\nbash bonjour.sh",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "bash bonjour\\.sh",
+     "Lance le script avec bash bonjour.sh."
+    ]
+   ]
+  },
+  "n": 1,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Une valeur au lancement",
+  "consigne": "Écris salut.sh qui affiche « Salut » suivi de la valeur reçue, puis lance-le avec bash et la valeur Awa.",
+  "indice": "echo \"Salut $1\" dans le script.",
+  "code": null,
+  "solution": "cat > salut.sh <<'EOF'\necho \"Salut $1\"\nEOF\nbash salut.sh Awa",
+  "pourquoi": "$1, c'est la première valeur écrite après le nom du script.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > salut.sh <<'EOF'\necho \"Salut $1\"\nEOF\nbash salut.sh Awa",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$1",
+     "Le script doit utiliser $1."
+    ]
+   ]
+  },
+  "n": 2,
+  "niveau": "Échauffement"
+ },
+ {
+  "titre": "Exécutable",
+  "consigne": "Écris date.sh qui affiche « Rapport du 31 décembre », rends-le exécutable, puis lance-le avec ./.",
+  "indice": "chmod +x date.sh, puis ./date.sh",
+  "code": null,
+  "solution": "cat > date.sh <<'EOF'\n#!/bin/bash\necho \"Rapport du 31 décembre\"\nEOF\nchmod +x date.sh\n./date.sh",
+  "pourquoi": "chmod +x ne se fait qu'une fois : le droit reste.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > date.sh <<'EOF'\n#!/bin/bash\necho \"Rapport du 31 décembre\"\nEOF\nchmod +x date.sh\n./date.sh",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie",
+    "exec"
+   ]
+  },
+  "n": 3,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Deux valeurs",
+  "consigne": "Écris cherche.sh qui reçoit un mot ($1) et un fichier ($2), et affiche les lignes du fichier qui contiennent le mot. Lance-le pour Lina dans projet_livraisons/donnees/livraisons.csv.",
+  "indice": "grep \"$1\" \"$2\" dans le script.",
+  "code": null,
+  "solution": "cat > cherche.sh <<'EOF'\ngrep \"$1\" \"$2\"\nEOF\nbash cherche.sh Lina projet_livraisons/donnees/livraisons.csv",
+  "pourquoi": "$2 est la deuxième valeur, $3 la troisième, etc.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > cherche.sh <<'EOF'\ngrep \"$1\" \"$2\"\nEOF\nbash cherche.sh Lina projet_livraisons/donnees/livraisons.csv",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$2",
+     "Le script doit utiliser $2."
+    ]
+   ]
+  },
+  "n": 4,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Combien de valeurs ?",
+  "consigne": "Écris compte_args.sh qui affiche « Reçu : » suivi du nombre de valeurs reçues ($#), puis lance-le avec trois valeurs : a b c.",
+  "indice": "echo \"Reçu : $#\"",
+  "code": null,
+  "solution": "cat > compte_args.sh <<'EOF'\necho \"Reçu : $#\"\nEOF\nbash compte_args.sh a b c",
+  "pourquoi": "$# sert à vérifier qu'on a bien donné toutes les valeurs attendues.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cat > compte_args.sh <<'EOF'\necho \"Reçu : $#\"\nEOF\nbash compte_args.sh a b c",
+   "bravo": "Juste.",
+   "verifier": [
+    "sortie"
+   ],
+   "requis": [
+    [
+     "\\$#",
+     "Le script doit utiliser $#."
+    ]
+   ]
+  },
+  "n": 5,
+  "niveau": "Entraînement"
+ },
+ {
+  "titre": "Le rapport du matin",
+  "consigne": "Dans projet_livraisons, écris matin.sh : il crée le dossier resultats (mkdir -p), y enregistre le nombre de livraisons par chauffeur (le tuyau de l'étape précédente) dans par_chauffeur.txt, puis affiche ce fichier. Rends-le exécutable et lance-le deux fois de suite avec ./ (mkdir -p évite l'erreur la deuxième fois).",
+  "indice": "Dans le script : mkdir -p resultats ; cut … | tail -n +2 | sort | uniq -c > resultats/par_chauffeur.txt ; cat resultats/par_chauffeur.txt",
+  "code": null,
+  "solution": "cd projet_livraisons\ncat > matin.sh <<'EOF'\n#!/bin/bash\nmkdir -p resultats\ncut -d , -f 4 donnees/livraisons.csv | tail -n +2 | sort | uniq -c > resultats/par_chauffeur.txt\ncat resultats/par_chauffeur.txt\nEOF\nchmod +x matin.sh\n./matin.sh\n./matin.sh",
+  "pourquoi": "Un script qu'on peut relancer sans erreur : c'est la même idée que l'idempotence des pipelines ETL.",
+  "exercice": {
+   "terminal": true,
+   "solution": "cd projet_livraisons\ncat > matin.sh <<'EOF'\n#!/bin/bash\nmkdir -p resultats\ncut -d , -f 4 donnees/livraisons.csv | tail -n +2 | sort | uniq -c > resultats/par_chauffeur.txt\ncat resultats/par_chauffeur.txt\nEOF\nchmod +x matin.sh\n./matin.sh\n./matin.sh",
+   "bravo": "Bravo : ton premier script de production.",
+   "verifier": [
+    "sortie",
+    "exec"
+   ]
+  },
+  "n": 6,
+  "niveau": "Défi"
+ }
+]

@@ -1,0 +1,317 @@
+{
+ "id": 713,
+ "module": "Ingénierie de données",
+ "etape": 3,
+ "etape_titre": "La qualité des données",
+ "numero": 3,
+ "titre": "Que faire des lignes qui ne passent pas les règles ?",
+ "intro": "On ne jette pas une ligne douteuse : on la met en quarantaine, une table à part qu'un humain viendra regarder. Les bonnes lignes, elles, partent vers l'entrepôt. Il reste une règle que la leçon précédente n'avait pas : une livraison pour un client qui n'existe pas dans la dimension, une clé orpheline. Et si presque tout le fichier est faux, ce n'est plus quelques erreurs : le fournisseur a un problème, on arrête tout.",
+ "deja": "Les deux leçons précédentes, et les dimensions (étape « Modéliser les données »).",
+ "nouveau": "Repérer les clés orphelines avec isin, séparer les bonnes lignes de la quarantaine, et arrêter le chargement avec raise au-delà d'un seuil.",
+ "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\narrivages = arrivages.drop_duplicates()\norphelins = ~arrivages[\"client_id\"].isin(clients[\"client_id\"])\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0) | (arrivages[\"retard\"] > 240) | orphelins\nquarantaine = arrivages[mauvais]\nbons = arrivages[~mauvais]\ntaux = len(quarantaine) / len(arrivages)\nif taux > 0.6:\n    raise ValueError(f\"Chargement arrêté : {taux:.0%} de lignes en erreur\")\nprint(bons[\"livraison\"].tolist())\nprint(quarantaine[\"livraison\"].tolist(), round(taux, 2))",
+ "explications": {
+  "1": {
+   "fr": "On prend pandas.",
+   "morceaux": [],
+   "sans": "pd n'existe pas."
+  },
+  "3": {
+   "fr": "L'arrivage du matin.",
+   "morceaux": [],
+   "sans": "il n'y a rien à trier."
+  },
+  "4": {
+   "fr": "La dimension clients : les clients qui existent.",
+   "morceaux": [
+    [
+     "1, 2, 3",
+     "les seuls client_id permis"
+    ]
+   ],
+   "sans": "on ne peut pas repérer les orphelins."
+  },
+  "5": {
+   "fr": "D'abord les copies exactes : on les retire sans débat, ce sont les mêmes livraisons.",
+   "morceaux": [
+    [
+     "7 lignes",
+     "la copie de L22 a disparu"
+    ]
+   ],
+   "sans": "L22 serait chargée deux fois."
+  },
+  "6": {
+   "fr": "Les clés orphelines : un client_id absent de la dimension.",
+   "morceaux": [
+    [
+     "isin",
+     "True si la valeur est dans la liste"
+    ],
+    [
+     "~",
+     "inverse : True si elle n'y est pas"
+    ],
+    [
+     "L23",
+     "son client 7 n'existe pas"
+    ]
+   ],
+   "sans": "la livraison L23 disparaîtrait de tous les tableaux par client, sans que personne ne le sache."
+  },
+  "7": {
+   "fr": "Une ligne est mauvaise si elle casse au moins une règle.",
+   "morceaux": [
+    [
+     "|",
+     "ou : une seule règle cassée suffit"
+    ]
+   ],
+   "sans": "aucune ligne n'est triée."
+  },
+  "8": {
+   "fr": "La quarantaine : les lignes à faire vérifier.",
+   "morceaux": [
+    [
+     "arrivages[mauvais]",
+     "le filtre garde les True"
+    ]
+   ],
+   "sans": "les lignes douteuses seraient perdues."
+  },
+  "9": {
+   "fr": "Les bonnes lignes : celles qui partent vers l'entrepôt.",
+   "morceaux": [
+    [
+     "~mauvais",
+     "tout le reste"
+    ]
+   ],
+   "sans": "rien ne serait chargé."
+  },
+  "10": {
+   "fr": "La part des lignes en erreur.",
+   "morceaux": [
+    [
+     "4 / 7",
+     "0,57"
+    ]
+   ],
+   "sans": "on ne sait pas si c'est grave."
+  },
+  "11": {
+   "fr": "Le seuil : au-delà de 60 %, on arrête.",
+   "morceaux": [
+    [
+     "0.6",
+     "un choix du métier : à écrire avec ton responsable"
+    ]
+   ],
+   "sans": "un fichier entièrement faux serait chargé à moitié."
+  },
+  "13": {
+   "fr": "Les bonnes lignes : L21, L22 (la copie remplie) et L26.",
+   "morceaux": [],
+   "sans": "rien ne s'affiche."
+  },
+  "14": {
+   "fr": "La quarantaine et le taux : 57 %, sous le seuil, le chargement continue.",
+   "morceaux": [],
+   "sans": "tu ne vois pas ce qui a été mis de côté."
+  }
+ },
+ "deviner": [
+  {
+   "avant": "clients a les client_id 1, 2 et 3.",
+   "ligne": "arrivages[\"client_id\"].isin(clients[\"client_id\"])",
+   "question": "Que vaut-il pour L23, dont le client_id vaut 7 ?",
+   "choix": [
+    [
+     "True",
+     "Non : 7 n'est pas dans la liste."
+    ],
+    [
+     "False",
+     "Oui : avec ~ devant, il devient True, et L23 part en quarantaine."
+    ],
+    [
+     "NaN",
+     "Non : isin répond toujours True ou False."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "On change le seuil à 0.5.",
+   "ligne": "taux vaut 0,57.",
+   "question": "Que se passe-t-il ?",
+   "choix": [
+    [
+     "Le chargement continue",
+     "Non : 0,57 dépasse 0,5."
+    ],
+    [
+     "raise arrête le programme avec le message",
+     "Oui : rien n'est chargé, et le message explique pourquoi."
+    ],
+    [
+     "Les bonnes lignes sont chargées, pas les autres",
+     "Non : raise arrête tout, tout de suite."
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "avant": "La règle des orphelins est oubliée.",
+   "ligne": "On charge bons dans l'entrepôt, puis on fait l'étoile avec merge.",
+   "question": "Que devient L23 ?",
+   "choix": [
+    [
+     "Elle apparaît sans nom de client",
+     "Non : merge garde seulement les clés trouvées des deux côtés."
+    ],
+    [
+     "Elle disparaît des tableaux par client, sans erreur",
+     "Oui : c'est le pire, car personne ne s'en rend compte."
+    ],
+    [
+     "Une erreur s'affiche",
+     "Non : merge ne dit rien."
+    ]
+   ],
+   "bon": 1
+  }
+ ],
+ "completer": {
+  "consigne": "Complète le tri entre bonnes lignes et quarantaine.",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\narrivages = arrivages.___()\norphelins = ~arrivages[\"client_id\"].___(clients[\"client_id\"])\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0) | (arrivages[\"retard\"] > 240) | orphelins\nquarantaine = arrivages[mauvais]\nbons = arrivages[___mauvais]\ntaux = len(quarantaine) / len(arrivages)\nif taux > 0.6:\n    ___ ValueError(f\"Chargement arrêté : {taux:.0%} de lignes en erreur\")\nprint(bons[\"livraison\"].tolist())\nprint(quarantaine[\"livraison\"].tolist(), round(taux, 2))",
+  "trous": [
+   {
+    "ok": [
+     "drop_duplicates"
+    ],
+    "indice": "On retire d'abord les copies exactes."
+   },
+   {
+    "ok": [
+     "isin"
+    ],
+    "indice": "Quelle méthode teste si une valeur est dans une liste ?"
+   },
+   {
+    "ok": [
+     "~"
+    ],
+    "indice": "Les bonnes lignes sont celles qui ne sont pas mauvaises : quel symbole inverse ?"
+   },
+   {
+    "ok": [
+     "raise"
+    ],
+    "indice": "Quel mot arrête le programme avec une erreur ?"
+   }
+  ],
+  "bravo": "C'est juste : rien n'est perdu, tout est trié, et un fichier trop faux arrête le chargement."
+ },
+ "reparer": [
+  {
+   "consigne": "On cherche les livraisons dont le client n'existe pas, mais le code renvoie celles dont le client existe. Répare la ligne orphelins.",
+   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\norphelins = arrivages[\"client_id\"].isin(clients[\"client_id\"])\nliste = arrivages[orphelins][\"livraison\"].tolist()\nprint(liste)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "liste": [
+      "L23"
+     ]
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+      },
+      "attendus": {
+       "liste": [
+        "L32",
+        "L32"
+       ]
+      }
+     }
+    ],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : ~ devant isin, pour garder ceux qui ne sont pas dans la dimension.",
+    "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\norphelins = ~arrivages[\"client_id\"].isin(clients[\"client_id\"])\nliste = arrivages[orphelins][\"livraison\"].tolist()\nprint(liste)"
+   }
+  },
+  {
+   "consigne": "Le tri garde L23, dont le client n'existe pas, et L25, avec 600 minutes de retard. Ajoute les deux règles qui manquent à mauvais.",
+   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0)\nbons = arrivages[~mauvais]\nnb_bons = len(bons)\nprint(nb_bons)",
+   "exercice": {
+    "entrees": {},
+    "attendus": {
+     "nb_bons": 4
+    },
+    "autres": [
+     {
+      "entrees": {},
+      "fichiers": {
+       "donnees/entrepot/arrivages.csv": "donnees/entrepot/arrivages_b.csv"
+      },
+      "attendus": {
+       "nb_bons": 2
+      }
+     }
+    ],
+    "affiche": [],
+    "erreurs": [],
+    "bravo": "Réparé : chaque règle oubliée laisse passer une sorte d'erreur.",
+    "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0) | (arrivages[\"retard\"] > 240) | ~arrivages[\"client_id\"].isin(clients[\"client_id\"])\nbons = arrivages[~mauvais]\nnb_bons = len(bons)\nprint(nb_bons)"
+   }
+  }
+ ],
+ "ecrire": {
+  "consigne": "Écris trier(df, clients) : elle retire les copies exactes, puis renvoie deux tableaux, les bonnes lignes et la quarantaine (dans cet ordre), avec les 4 règles de la leçon.",
+  "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n\ndef trier(df, clients):\n    pass\n",
+  "indices": [
+   "df = df.drop_duplicates() au début.",
+   "mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])",
+   "return df[~mauvais], df[mauvais]"
+  ],
+  "exercice": {
+   "entrees": {},
+   "attendus": {},
+   "autres": [],
+   "affiche": [],
+   "erreurs": [],
+   "bravo": "C'est juste : ta fonction trie n'importe quel arrivage.",
+   "appels": [
+    {
+     "appel": "trier(arrivages, clients)[0]['livraison'].tolist()",
+     "attendu": [
+      "L21",
+      "L22",
+      "L26"
+     ]
+    },
+    {
+     "appel": "trier(arrivages, clients)[1]['livraison'].tolist()",
+     "attendu": [
+      "L22",
+      "L23",
+      "L24",
+      "L25"
+     ]
+    },
+    {
+     "appel": "trier(arrivages.head(3), clients)[0].shape[0]",
+     "attendu": 1
+    },
+    {
+     "appel": "trier(arrivages, clients[clients['client_id'] < 3])[1].shape[0]",
+     "attendu": 4
+    }
+   ],
+   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n\ndef trier(df, clients):\n    df = df.drop_duplicates()\n    mauvais = df[\"poids\"].isna() | (df[\"poids\"] < 0) | (df[\"retard\"] > 240) | ~df[\"client_id\"].isin(clients[\"client_id\"])\n    return df[~mauvais], df[mauvais]\n"
+  }
+ }
+}
