@@ -26,7 +26,7 @@
       "sans": "la base ne sait pas où chercher."
     },
     "3": {
-      "fr": "Colle à chaque client ses livraisons.",
+      "fr": "Coller à chaque client ses livraisons.",
       "morceaux": [
         [
           "ON",
@@ -62,7 +62,7 @@
       "sans": "la base refuse : elle ne sait pas quel nom afficher."
     },
     "1": {
-      "fr": "Affiche une ligne par client.",
+      "fr": "Afficher une ligne par client.",
       "morceaux": [
         [
           "c.nom",
@@ -72,7 +72,7 @@
       "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
     },
     "5": {
-      "fr": "Range du client le plus livré au moins livré.",
+      "fr": "Ranger du client le plus livré au moins livré.",
       "morceaux": [
         [
           "c.nom",
@@ -114,7 +114,7 @@
         ],
         [
           "3",
-          "Oui : ses informations sont répétées. Attention si tu additionnes ensuite une colonne de clients."
+          "Oui : ses informations sont répétées. Attention si on additionne ensuite une colonne de clients."
         ],
         [
           "4",
@@ -228,9 +228,9 @@
     }
   ],
   "ecrire": {
-    "consigne": "Prépare le bilan par ville.\nPour chaque ville de client, affiche ville, clients (le nombre de clients, même sans livraison), livraisons (leur nombre) et ca (le total des prix, 0 s'il n'y en a aucun).\nToutes les villes doivent apparaître.\nRange du plus gros ca au plus petit, puis par ville.\nUn outil en plus : COALESCE(valeur, 0) remplace NULL par 0.",
+    "consigne": "Préparer le bilan par ville.\nPour chaque ville de client, afficher ville, clients (le nombre de clients, même sans livraison), livraisons (leur nombre) et ca (le total des prix, 0 s'il n'y en a aucun).\nToutes les villes doivent apparaître.\nRanger du plus gros ca au plus petit, puis par ville.\nUn outil en plus : COALESCE(valeur, 0) remplace NULL par 0.",
     "indices": [
-      "Pars de clients, avec un LEFT JOIN vers livraisons.",
+      "Partir de clients, avec un LEFT JOIN vers livraisons.",
       "Un client est répété à chaque livraison : pour compter les clients, il faut COUNT(DISTINCT c.id).",
       "COALESCE(SUM(l.prix), 0) AS ca"
     ],
@@ -244,7 +244,7 @@
           "Un client qui a quatre livraisons est compté quatre fois. Il faut compter les clients différents."
         ]
       ],
-      "bravo": "C'est juste : tu as évité le piège des clients comptés plusieurs fois."
+      "bravo": "C'est juste : on a évité le piège des clients comptés plusieurs fois."
     }
   }
 }

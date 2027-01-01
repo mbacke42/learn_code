@@ -1,19 +1,19 @@
 [
  {
   "titre": "Trop vite dans la zone d'attente",
-  "consigne": "analyse.py est modifié et déjà dans la zone d'attente, mais tu ne veux pas encore l'enregistrer. Retire-le de la zone d'attente, sans perdre ta modification, puis vérifie avec git status.",
+  "consigne": "analyse.py est modifié et déjà dans la zone d'attente, mais on ne veut pas encore l'enregistrer. Le retirer de la zone d'attente, sans perdre la modification, puis vérifier avec git status.",
   "indice": "git restore --staged analyse.py",
   "solution": "git restore --staged analyse.py\ngit status",
-  "pourquoi": "La modification est toujours dans ton dossier : tu l'enregistreras plus tard.",
+  "pourquoi": "La modification est toujours dans le dossier : on l'enregistrera plus tard.",
   "exercice": {
    "git": true,
    "solution": "git restore --staged analyse.py\ngit status",
-   "bravo": "Juste : la zone d'attente est vide, et ton travail est intact.",
+   "bravo": "Juste : la zone d'attente est vide, et le travail est intact.",
    "preparer": "git init\necho \"# Retards de livraison\" > README.md\necho \"import pandas as pd\" > analyse.py\ngit add .\ngit commit -m \"Premier état du projet\"\necho \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit commit -am \"Lit les données\"\necho \"df = df.dropna()\" >> analyse.py\ngit add analyse.py",
    "pieges": [
     [
      "git restore analyse.py\ngit status",
-     "Ta modification a disparu : git restore sans --staged a effacé le changement. Pour seulement vider la zone d'attente, ajoute --staged."
+     "La modification a disparu : git restore sans --staged a effacé le changement. Pour seulement vider la zone d'attente, ajouter --staged."
     ]
    ]
   },
@@ -23,10 +23,10 @@
  },
  {
   "titre": "Une version plus ancienne",
-  "consigne": "Remets analyse.py comme il était au commit « Lit les données » (deux commits avant HEAD), sans créer de commit. Affiche-le ensuite.",
+  "consigne": "Remettre analyse.py comme il était au commit « Lit les données » (deux commits avant HEAD), sans créer de commit. L'afficher ensuite.",
   "indice": "git restore --source=HEAD~2 analyse.py",
   "solution": "git restore --source=HEAD~2 analyse.py\ncat analyse.py",
-  "pourquoi": "--source choisit le commit d'où vient la version. Rien n'est enregistré : tu peux encore changer d'avis.",
+  "pourquoi": "--source choisit le commit d'où vient la version. Rien n'est enregistré : on peut encore changer d'avis.",
   "exercice": {
    "git": true,
    "solution": "git restore --source=HEAD~2 analyse.py\ncat analyse.py",
@@ -35,7 +35,7 @@
    "requis": [
     [
      "--source[= ]\\S+",
-     "Choisis le commit d'origine avec --source=HEAD~2."
+     "Choisir le commit d'origine avec --source=HEAD~2."
     ]
    ]
   },

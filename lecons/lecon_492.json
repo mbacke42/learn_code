@@ -11,7 +11,7 @@
  "titre": "Comment rapatrier une branche dans main ?",
  "sujet": "git merge, commit de fusion",
  "intro": "L'essai de la médiane est concluant : on le rapatrie dans main avec git merge. Si main n'a pas bougé entre-temps, Git avance simplement l'étiquette (une avance rapide). Si main a aussi avancé, Git crée un commit de fusion, qui a deux parents : un sur chaque branche.",
- "deja": "Les branches, git switch et git log. La branche essai-mediane existe déjà, avec un commit, et tu es sur main.",
+ "deja": "Les branches, git switch et git log. La branche essai-mediane existe déjà, avec un commit, et on est sur main.",
  "nouveau": "git merge, l'avance rapide, le commit de fusion, et git branch -d.",
  "code": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit merge --no-edit essai-mediane\ngit log --oneline --graph -n 4\ngit branch -d essai-mediane\ngit branch",
  "explications": {
@@ -26,11 +26,11 @@
    "sans": "la fusion serait une simple avance rapide."
   },
   "3": {
-   "fr": "Rapatrie essai-mediane dans main. Les deux branches ont avancé et touchent des fichiers différents : Git les combine et crée un commit de fusion.",
+   "fr": "Rapatrier essai-mediane dans main. Les deux branches ont avancé et touchent des fichiers différents : Git les combine et crée un commit de fusion.",
    "morceaux": [
     [
      "git merge branche",
-     "rapatrie la branche dans celle où tu es"
+     "rapatrie la branche dans celle où on est"
     ],
     [
      "--no-edit",
@@ -51,7 +51,7 @@
      "dessine les branches"
     ]
    ],
-   "sans": "tu ne vois pas la fusion."
+   "sans": "on ne voit pas la fusion."
   },
   "5": {
    "fr": "La branche a servi : on la supprime. Ses commits restent dans main.",
@@ -66,7 +66,7 @@
   "6": {
    "fr": "Il ne reste que main, qui contient tout.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas le résultat."
+   "sans": "on ne vérifie pas le résultat."
   }
  },
  "deviner": [
@@ -121,7 +121,7 @@
     ],
     [
      "Il refuse : la branche a des commits qui ne sont nulle part ailleurs",
-     "Oui : -d protège ton travail. -D force la suppression, si tu es vraiment sûr."
+     "Oui : -d protège le travail. -D force la suppression, si on est vraiment sûr."
     ],
     [
      "Il la fusionne d'abord",
@@ -132,7 +132,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : rapatrier la branche, puis la supprimer.",
+  "consigne": "Remplir ce qui manque : rapatrier la branche, puis la supprimer.",
   "code": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit ___ --no-edit essai-mediane\ngit log --oneline --graph -n 4\ngit branch ___ essai-mediane\ngit branch",
   "trous": [
    {
@@ -152,7 +152,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code refuse de supprimer la branche. Lis l'erreur : qu'a-t-on oublié de faire avant ?",
+   "consigne": "Ce code refuse de supprimer la branche. Lire l'erreur : qu'a-t-on oublié de faire avant ?",
    "code": "echo \"Équipe data, Reims\" >> README.md\ngit commit -am \"Ajoute l'équipe au README\"\ngit branch -d essai-mediane\ngit merge --no-edit essai-mediane\ngit branch",
    "exercice": {
     "git": true,
@@ -162,9 +162,9 @@
   }
  ],
  "ecrire": {
-  "consigne": "La branche rapport ajoute les résultats au README. Rapatrie-la dans main, puis supprime-la.",
+  "consigne": "La branche rapport ajoute les résultats au README. La rapatrier dans main, puis la supprimer.",
   "indices": [
-   "Tu es déjà sur main.",
+   "On est déjà sur main.",
    "git merge rapport",
    "git branch -d rapport"
   ],

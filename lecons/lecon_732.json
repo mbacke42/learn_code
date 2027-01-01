@@ -86,7 +86,7 @@
      "le DELETE retire les 3 lignes, puis on réécrit les mêmes 3"
     ]
    ],
-   "sans": "tu ne vois pas que la relance est sans danger."
+   "sans": "on ne voit pas que la relance est sans danger."
   },
   "13": {
    "fr": "Toujours 3 lignes : le pipeline est idempotent.",
@@ -172,7 +172,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le chargement idempotent.",
+  "consigne": "Compléter le chargement idempotent.",
   "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE ___ livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"___ FROM livraisons WHERE jour = ___\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"___\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\njour1 = pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\")\ncharger(jour1, base, \"2026-12-01\")\ncharger(jour1, base, \"2026-12-01\")\nprint(pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0])\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-02.csv\"), base, \"2026-12-02\")\nprint(pd.read_sql(\"SELECT jour, COUNT(*) AS n FROM livraisons GROUP BY jour\", base))",
   "trous": [
    {
@@ -204,7 +204,7 @@
  },
  "reparer": [
   {
-   "consigne": "Relancer le même jour double les lignes. Ajoute l'effacement du jour avant l'écriture.",
+   "consigne": "Relancer le même jour double les lignes. Ajouter l'effacement du jour avant l'écriture.",
    "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
    "exercice": {
     "entrees": {},
@@ -212,7 +212,7 @@
     "autres": [],
     "affiche": [],
     "erreurs": [],
-    "bravo": "Réparé : effacer, puis écrire. Ton pipeline est idempotent.",
+    "bravo": "Réparé : effacer, puis écrire. Le pipeline est idempotent.",
     "appels": [
      {
       "avant": "b = sqlite3.connect(':memory:')\ncharger(pd.read_csv('donnees/entrepot/jours/2026-12-01.csv'), b, '2026-12-01')",
@@ -228,7 +228,7 @@
    }
   },
   {
-   "consigne": "Charger le deuxième jour efface le premier. Répare la ligne DELETE.",
+   "consigne": "Charger le deuxième jour efface le premier. Réparer la ligne DELETE.",
    "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons\")\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
    "exercice": {
     "entrees": {},
@@ -253,7 +253,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Une autre façon d'être idempotent : écris charger(df, base), qui crée la table si besoin, efface une à une les livraisons de df déjà présentes (par leur numéro), puis écrit df.",
+  "consigne": "Une autre façon d'être idempotent : écrire charger(df, base), qui crée la table si besoin, efface une à une les livraisons de df déjà présentes (par leur numéro), puis écrit df.",
   "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base):\n    pass\n",
   "indices": [
    "base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")",

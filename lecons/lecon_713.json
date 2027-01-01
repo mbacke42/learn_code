@@ -103,7 +103,7 @@
    "morceaux": [
     [
      "0.6",
-     "un choix du métier : à écrire avec ton responsable"
+     "un choix du métier : à écrire avec le responsable"
     ]
    ],
    "sans": "un fichier entièrement faux serait chargé à moitié."
@@ -116,7 +116,7 @@
   "14": {
    "fr": "La quarantaine et le taux : 57 %, sous le seuil, le chargement continue.",
    "morceaux": [],
-   "sans": "tu ne vois pas ce qui a été mis de côté."
+   "sans": "on ne voit pas ce qui a été mis de côté."
   }
  },
  "deviner": [
@@ -182,7 +182,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le tri entre bonnes lignes et quarantaine.",
+  "consigne": "Compléter le tri entre bonnes lignes et quarantaine.",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\narrivages = arrivages.___()\norphelins = ~arrivages[\"client_id\"].___(clients[\"client_id\"])\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0) | (arrivages[\"retard\"] > 240) | orphelins\nquarantaine = arrivages[mauvais]\nbons = arrivages[___mauvais]\ntaux = len(quarantaine) / len(arrivages)\nif taux > 0.6:\n    ___ ValueError(f\"Chargement arrêté : {taux:.0%} de lignes en erreur\")\nprint(bons[\"livraison\"].tolist())\nprint(quarantaine[\"livraison\"].tolist(), round(taux, 2))",
   "trous": [
    {
@@ -214,7 +214,7 @@
  },
  "reparer": [
   {
-   "consigne": "On cherche les livraisons dont le client n'existe pas, mais le code renvoie celles dont le client existe. Répare la ligne orphelins.",
+   "consigne": "On cherche les livraisons dont le client n'existe pas, mais le code renvoie celles dont le client existe. Réparer la ligne orphelins.",
    "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\norphelins = arrivages[\"client_id\"].isin(clients[\"client_id\"])\nliste = arrivages[orphelins][\"livraison\"].tolist()\nprint(liste)",
    "exercice": {
     "entrees": {},
@@ -244,7 +244,7 @@
    }
   },
   {
-   "consigne": "Le tri garde L23, dont le client n'existe pas, et L25, avec 600 minutes de retard. Ajoute les deux règles qui manquent à mauvais.",
+   "consigne": "Le tri garde L23, dont le client n'existe pas, et L25, avec 600 minutes de retard. Ajouter les deux règles qui manquent à mauvais.",
    "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nmauvais = arrivages[\"poids\"].isna() | (arrivages[\"poids\"] < 0)\nbons = arrivages[~mauvais]\nnb_bons = len(bons)\nprint(nb_bons)",
    "exercice": {
     "entrees": {},
@@ -270,7 +270,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris trier(df, clients) : elle retire les copies exactes, puis renvoie deux tableaux, les bonnes lignes et la quarantaine (dans cet ordre), avec les 4 règles de la leçon.",
+  "consigne": "Écrire trier(df, clients) : elle retire les copies exactes, puis renvoie deux tableaux, les bonnes lignes et la quarantaine (dans cet ordre), avec les 4 règles de la leçon.",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n\ndef trier(df, clients):\n    pass\n",
   "indices": [
    "df = df.drop_duplicates() au début.",
@@ -283,7 +283,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ta fonction trie n'importe quel arrivage.",
+   "bravo": "C'est juste : la fonction trie n'importe quel arrivage.",
    "appels": [
     {
      "appel": "trier(arrivages, clients)[0]['livraison'].tolist()",

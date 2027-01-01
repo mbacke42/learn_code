@@ -4,13 +4,13 @@
  "etape": 5,
  "numero": 4,
  "titre": "Comment calculer une nouvelle information ?",
- "intro": "Le fichier donne le retard en minutes, mais tu veux savoir s'il est grave. Cette information n'existe pas encore : tu vas la fabriquer, pour toutes les lignes à la fois.",
+ "intro": "Le fichier donne le retard en minutes, mais on veut savoir s'il est grave. Cette information n'existe pas encore : on va la fabriquer, pour toutes les lignes à la fois.",
  "deja": "Calculer sur une colonne, et poser une condition à chaque ligne.",
  "nouveau": "Ajouter une colonne à partir des autres : un calcul, un vrai ou faux, une étiquette.",
  "code": "import numpy as np\nimport pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ncommandes[\"heures\"] = commandes[\"retard\"] / 60\ncommandes[\"loin\"] = commandes[\"distance\"] > 200\ncommandes[\"niveau\"] = np.where(commandes[\"retard\"] > 10, \"grave\", \"ok\")\nprint(commandes[\"loin\"].sum())",
  "explications": {
   "1": {
-   "fr": "Charge NumPy, pour np.where à la ligne 7.",
+   "fr": "Charger NumPy, pour np.where à la ligne 7.",
    "morceaux": [
     [
      "as np",
@@ -20,7 +20,7 @@
    "sans": "np n'existe pas, et la ligne 7 plante."
   },
   "2": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -40,7 +40,7 @@
    "sans": "commandes n'existe pas, et la ligne suivante plante."
   },
   "5": {
-   "fr": "Ajoute une colonne avec le retard en heures.",
+   "fr": "Ajouter une colonne avec le retard en heures.",
    "morceaux": [
     [
      "commandes[\"heures\"] =",
@@ -54,7 +54,7 @@
    "sans": "la colonne heures n'existe pas, mais le reste marche."
   },
   "6": {
-   "fr": "Ajoute une colonne vrai ou faux.",
+   "fr": "Ajouter une colonne vrai ou faux.",
    "morceaux": [
     [
      "> 200",
@@ -64,7 +64,7 @@
    "sans": "la colonne loin n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Ajoute une étiquette choisie ligne par ligne.",
+   "fr": "Ajouter une étiquette choisie ligne par ligne.",
    "morceaux": [
     [
      "np.where( )",
@@ -82,14 +82,14 @@
    "sans": "la colonne niveau n'existe pas, mais le reste marche."
   },
   "8": {
-   "fr": "Compte les trajets longs.",
+   "fr": "Compter les trajets longs.",
    "morceaux": [
     [
      "sum()",
      "True compte pour 1, False pour 0"
     ]
    ],
-   "sans": "les colonnes sont là, mais tu ne vois rien à l'écran."
+   "sans": "les colonnes sont là, mais on ne voit rien à l'écran."
   }
  },
  "deviner": [
@@ -104,7 +104,7 @@
     ],
     [
      "L'ancienne colonne est remplacée",
-     "Oui : et si tu relances cette ligne, les prix doublent encore. Un nouveau nom est plus sûr."
+     "Oui : et si on relance cette ligne, les prix doublent encore. Un nouveau nom est plus sûr."
     ],
     [
      "Python refuse",
@@ -454,7 +454,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/commandes.csv dans commandes. Ajoute une colonne cout : 0.5 euro par km, plus 0.1 euro par kilo. Ajoute une colonne cher, vraie quand le coût dépasse 60. Range le nombre de commandes chères dans nb_chers et affiche-le.",
+  "consigne": "Lire donnees/commandes.csv dans commandes. Ajouter une colonne cout : 0.5 euro par km, plus 0.1 euro par kilo. Ajouter une colonne cher, vraie quand le coût dépasse 60. Ranger le nombre de commandes chères dans nb_chers et l'afficher.",
   "indices": [
    "commandes[\"cout\"] = commandes[\"distance\"] * 0.5 + commandes[\"poids\"] * 0.1",
    "commandes[\"cher\"] = commandes[\"cout\"] > 60",
@@ -596,7 +596,7 @@
     "nb_chers"
    ],
    "erreurs": [],
-   "bravo": "C'est juste : tu fabriques tes propres colonnes, et c'est ce qui fait souvent la qualité d'un modèle.",
+   "bravo": "C'est juste : on fabrique ses propres colonnes, et c'est ce qui fait souvent la qualité d'un modèle.",
    "fichiers": [
     "donnees/commandes.csv"
    ]

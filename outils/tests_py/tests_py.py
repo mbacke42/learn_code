@@ -17,10 +17,10 @@ sys.path.insert(0, os.path.join(RACINE, "outils", "modules"))
 from commun import verifier, ecrire  # noqa: E402
 from modules import reorganiser  # noqa: E402
 
-BUTS = {"pytest : premiers tests": "Tu sauras écrire un test, le lancer avec pytest et lire ce qu'il dit quand il échoue.",
-        "pytest : bien tester": "Tu sauras choisir les bons cas : les cas limites, les nombres à virgule avec approx, les erreurs avec raises.",
-        "pytest : tester sans se répéter": "Tu sauras tester beaucoup de cas en peu de lignes, et préparer des données de test réutilisables.",
-        "pytest : tester un projet data": "Tu sauras tester une fonction pandas, une étape de pipeline et une API, comme dans un vrai projet."}
+BUTS = {"pytest : premiers tests": "Objectif : écrire un test, le lancer avec pytest et lire ce qu'il dit quand il échoue.",
+        "pytest : bien tester": "Objectif : choisir les bons cas : les cas limites, les nombres à virgule avec approx, les erreurs avec raises.",
+        "pytest : tester sans se répéter": "Objectif : tester beaucoup de cas en peu de lignes, et préparer des données de test réutilisables.",
+        "pytest : tester un projet data": "Objectif : tester une fonction pandas, une étape de pipeline et une API, comme dans un vrai projet."}
 
 if __name__ == "__main__":
     noms = [f"lecons_{x}" for x in sys.argv[1:]] or [n[:-3] for n in sorted(os.listdir(ICI)) if n.startswith("lecons_") and n.endswith(".py")]

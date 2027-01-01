@@ -16,7 +16,7 @@
    "sans": "pd n'existe pas."
   },
   "3": {
-   "fr": "L'arrivage du matin : 8 lignes. Regarde-les dans le dessin avant de lire la suite.",
+   "fr": "L'arrivage du matin : 8 lignes. Les regarder dans le dessin avant de lire la suite.",
    "morceaux": [
     [
      "NaN",
@@ -51,7 +51,7 @@
      "L22 revient trois fois : une fois vide, deux fois remplie"
     ]
    ],
-   "sans": "tu ne verrais qu'un seul des deux doublons de L22."
+   "sans": "on ne verrait qu'un seul des deux doublons de L22."
   },
   "6": {
    "fr": "Les poids vides.",
@@ -96,7 +96,7 @@
      "on décide ensuite : réparer, mettre de côté, ou arrêter le chargement"
     ]
    ],
-   "sans": "tu ne vois pas le rapport."
+   "sans": "on ne voit pas le rapport."
   }
  },
  "deviner": [
@@ -147,7 +147,7 @@
    "choix": [
     [
      "Oui, c'est sûrement une faute de frappe",
-     "Non : tu n'en sais rien. Deviner, c'est inventer une donnée."
+     "Non : on n'en sait rien. Deviner, c'est inventer une donnée."
     ],
     [
      "Le signaler et le mettre de côté",
@@ -162,7 +162,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le rapport de qualité.",
+  "consigne": "Compléter le rapport de qualité.",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\ndoublons = arrivages.___().sum()\ncles_doublees = arrivages[\"livraison\"].duplicated().sum()\nvides = arrivages[\"poids\"].___().sum()\nnegatifs = (arrivages[\"poids\"] ___ 0).sum()\ntrop_longs = (arrivages[\"retard\"] ___ 240).sum()\nprint(len(arrivages), \"lignes\")\nprint(doublons, cles_doublees, vides, negatifs, trop_longs)",
   "trous": [
    {
@@ -190,11 +190,11 @@
     "indice": "Un retard impossible dépasse 240."
    }
   ],
-  "bravo": "C'est juste : tu comptes chaque sorte de problème avant de charger."
+  "bravo": "C'est juste : on compte chaque sorte de problème avant de charger."
  },
  "reparer": [
   {
-   "consigne": "Le contrôle des vides compte toutes les cases remplies au lieu des vides. Répare-le.",
+   "consigne": "Le contrôle des vides compte toutes les cases remplies au lieu des vides. Le réparer.",
    "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nvides = arrivages[\"poids\"].notna().sum()\nprint(vides)",
    "exercice": {
     "entrees": {},
@@ -219,7 +219,7 @@
    }
   },
   {
-   "consigne": "Ce contrôle compte les poids nuls, alors qu'on cherche les poids négatifs. Répare la condition.",
+   "consigne": "Ce contrôle compte les poids nuls, alors qu'on cherche les poids négatifs. Réparer la condition.",
    "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nnegatifs = (arrivages[\"poids\"] == 0).sum()\nprint(negatifs)",
    "exercice": {
     "entrees": {},
@@ -245,7 +245,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Complète le rapport : retards_vides (le nombre de retards vides), gros_colis (le nombre de poids au-dessus de 250 kg) et jours (le nombre de jours différents).",
+  "consigne": "Compléter le rapport : retards_vides (le nombre de retards vides), gros_colis (le nombre de poids au-dessus de 250 kg) et jours (le nombre de jours différents).",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "indices": [
    "arrivages[\"retard\"].isna().sum()",
@@ -274,7 +274,7 @@
    ],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ton rapport marche sur n'importe quel arrivage.",
+   "bravo": "C'est juste : le rapport marche sur n'importe quel arrivage.",
    "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nretards_vides = arrivages[\"retard\"].isna().sum()\ngros_colis = (arrivages[\"poids\"] > 250).sum()\njours = arrivages[\"jour\"].nunique()"
   }
  }

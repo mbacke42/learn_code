@@ -1,7 +1,7 @@
 [
  {
   "titre": "Voir avant d'effacer",
-  "consigne": "Montre tous les fichiers .csv du dossier donnees du projet, avec un joker.",
+  "consigne": "Montrer tous les fichiers .csv du dossier donnees du projet, avec un joker.",
   "indice": "ls projet_livraisons/donnees/*.csv",
   "code": null,
   "solution": "ls projet_livraisons/donnees/*.csv",
@@ -19,11 +19,11 @@
  },
  {
   "titre": "Effacer un fichier",
-  "consigne": "Efface le fichier notes.txt de Telechargements.",
+  "consigne": "Effacer le fichier notes.txt de Telechargements.",
   "indice": "rm, puis le chemin.",
   "code": null,
   "solution": "rm Telechargements/notes.txt",
-  "pourquoi": "rm ne demande rien : vérifie le nom avant d'appuyer sur Entrée.",
+  "pourquoi": "rm ne demande rien : vérifier le nom avant d'appuyer sur Entrée.",
   "exercice": {
    "terminal": true,
    "solution": "rm Telechargements/notes.txt",
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Tous les exports",
-  "consigne": "Efface les deux exports de Telechargements avec un seul rm et un joker qui ne vise que les noms qui commencent par export.",
+  "consigne": "Effacer les deux exports de Telechargements avec un seul rm et un joker qui ne vise que les noms qui commencent par export.",
   "indice": "export*",
   "code": null,
   "solution": "rm Telechargements/export*",
@@ -52,7 +52,7 @@
    "requis": [
     [
      "rm \\S*export\\*",
-     "Utilise un joker qui commence par export."
+     "Utiliser un joker qui commence par export."
     ]
    ]
   },
@@ -61,7 +61,7 @@
  },
  {
   "titre": "Copier tous les CSV",
-  "consigne": "Crée ~/sauvegarde, puis copies-y tous les fichiers .csv de projet_livraisons/donnees en une commande.",
+  "consigne": "Créer ~/sauvegarde, puis copies-y tous les fichiers .csv de projet_livraisons/donnees en une commande.",
   "indice": "cp …/*.csv sauvegarde",
   "code": null,
   "solution": "mkdir sauvegarde\ncp projet_livraisons/donnees/*.csv sauvegarde",
@@ -76,7 +76,7 @@
    "requis": [
     [
      "\\*\\.csv",
-     "Utilise le joker *.csv."
+     "Utiliser le joker *.csv."
     ]
    ]
   },
@@ -85,7 +85,7 @@
  },
  {
   "titre": "Effacer un dossier",
-  "consigne": "Crée le dossier ~/brouillon avec un fichier dedans (brouillon/essai.py), puis efface tout le dossier.",
+  "consigne": "Créer le dossier ~/brouillon avec un fichier dedans (brouillon/essai.py), puis effacer tout le dossier.",
   "indice": "rm -r brouillon",
   "code": null,
   "solution": "mkdir brouillon\ntouch brouillon/essai.py\nrm -r brouillon",
@@ -100,7 +100,7 @@
    "requis": [
     [
      "rm -r",
-     "Efface le dossier avec rm -r."
+     "Effacer le dossier avec rm -r."
     ]
    ]
   },
@@ -109,7 +109,7 @@
  },
  {
   "titre": "Le ménage complet",
-  "consigne": "Dans Telechargements : déplace tous les .csv dans ~/projet_livraisons/donnees, efface tous les fichiers .jpg et .pdf (une commande rm avec deux jokers), puis montre ce qui reste.",
+  "consigne": "Dans Telechargements : déplacer tous les .csv dans ~/projet_livraisons/donnees, efface tous les fichiers .jpg et .pdf (une commande rm avec deux jokers), puis montrer ce qui reste.",
   "indice": "rm *.jpg *.pdf",
   "code": null,
   "solution": "cd Telechargements\nmv *.csv ~/projet_livraisons/donnees\nrm *.jpg *.pdf\nls",
@@ -121,7 +121,7 @@
    "requis": [
     [
      "rm \\*\\.\\w+ \\*\\.\\w+",
-     "Efface avec une seule commande rm et deux jokers."
+     "Effacer avec une seule commande rm et deux jokers."
     ]
    ]
   },

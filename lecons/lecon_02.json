@@ -16,11 +16,11 @@
   },
   "explications": {
     "1": {
-      "fr": "Crée une liste de quatre retards.",
+      "fr": "Créer une liste de quatre retards.",
       "morceaux": [
         [
           "retards",
-          "le nom que tu choisis"
+          "le nom qu'on choisit"
         ],
         [
           "=",
@@ -34,7 +34,7 @@
       "sans": "Python ne connaît pas retards, et la boucle plante."
     },
     "2": {
-      "fr": "Prépare un total qui part de zéro.",
+      "fr": "Préparer un total qui part de zéro.",
       "morceaux": [
         [
           "total",
@@ -70,7 +70,7 @@
       "sans": "la ligne décalée en dessous n'a plus de boucle, et Python refuse le code."
     },
     "4": {
-      "fr": "Ajoute le retard en cours au total.",
+      "fr": "Ajouter le retard en cours au total.",
       "morceaux": [
         [
           "total + retard",
@@ -84,7 +84,7 @@
       "sans": "la boucle est vide, et Python refuse le code."
     },
     "5": {
-      "fr": "Divise le total par le nombre de livraisons.",
+      "fr": "Diviser le total par le nombre de livraisons.",
       "morceaux": [
         [
           "len(retards)",
@@ -102,14 +102,14 @@
       "sans": "moyenne n'existe pas, et print plante."
     },
     "6": {
-      "fr": "Affiche la moyenne à l'écran.",
+      "fr": "Afficher la moyenne à l'écran.",
       "morceaux": [
         [
           "print( )",
           "montre ce qu'on met entre les parenthèses"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -209,7 +209,7 @@
         "ok": [
           "poids"
         ],
-        "indice": "Deuxième trou : quelle liste veux-tu parcourir ?"
+        "indice": "Deuxième trou : quelle liste veut-on parcourir ?"
       },
       {
         "ok": [
@@ -218,11 +218,11 @@
         "indice": "Troisième trou : comment s'appelle l'élément en cours ?"
       }
     ],
-    "bravo": "C'est juste : le total vaut 210 et la moyenne 70.0. Regarde ton code tourner en dessous."
+    "bravo": "C'est juste : le total vaut 210 et la moyenne 70.0. Regarder le code tourner en dessous."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "retards = [12, 0, 25, 7]\ntotal = 0\nfor retard in retards\n    total = total + retard\nprint(total)",
       "exercice": {
         "entree": {
@@ -275,7 +275,7 @@
         "erreurs": [
           {
             "valeur": 7,
-            "message": "total vaut 7 : seul le dernier retard est compté. Avance ligne par ligne et regarde ce qui arrive à total à chaque tour."
+            "message": "total vaut 7 : seul le dernier retard est compté. Avancer ligne par ligne et regarder ce qui arrive à total à chaque tour."
           }
         ],
         "bravo": "Réparé : total = 0 doit être avant la boucle, sinon le total repart de zéro à chaque tour."
@@ -283,10 +283,10 @@
     }
   ],
   "ecrire": {
-    "consigne": "Voici des distances en kilomètres : 150, 45, 230 et 95. Range-les dans une liste appelée distances, calcule la distance moyenne dans moyenne, puis affiche-la.",
+    "consigne": "Voici des distances en kilomètres : 150, 45, 230 et 95. Les ranger dans une liste appelée distances, calcule la distance moyenne dans moyenne, puis l'afficher.",
     "indices": [
-      "Commence par créer la liste distances, avec des crochets.",
-      "Il te faut un total qui part de zéro, puis une boucle for qui ajoute chaque distance.",
+      "Commencer par créer la liste distances, avec des crochets.",
+      "Il faut un total qui part de zéro, puis une boucle for qui ajoute chaque distance.",
       "Après la boucle, sans décalage, divise le total par len(distances)."
     ],
     "exercice": {
@@ -319,10 +319,10 @@
         },
         {
           "valeur": 23.75,
-          "message": "Tu n'as compté que la dernière distance. Dans la boucle, garde l'ancien total et ajoute la distance."
+          "message": "On n'a compté que la dernière distance. Dans la boucle, garder l'ancien total et ajoute la distance."
         }
       ],
-      "bravo": "C'est juste, et ton code marche aussi avec une autre liste : je l'ai essayé avec cinq distances."
+      "bravo": "C'est juste, et le code marche aussi avec une autre liste : c'est vérifié avec cinq distances."
     }
   },
   "module": "Fondements Python pour la data",

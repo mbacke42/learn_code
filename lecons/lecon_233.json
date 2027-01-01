@@ -5,12 +5,12 @@
   "numero": 3,
   "type": "projet",
   "titre": "Mini-projet : expliquer une décision",
-  "intro": "Ton responsable demande : « Quelle livraison est la plus risquée, et pourquoi ? » Tu réponds avec des chiffres.",
+  "intro": "Le responsable demande : « Quelle livraison est la plus risquée, et pourquoi ? » On répond avec des chiffres.",
   "deja": "L'importance par permutation et SHAP.",
   "nouveau": "Passer d'un modèle à une phrase que tout le monde comprend.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/risques.csv, prédis retard avec toutes les autres colonnes. Modèle : XGBoost, 60 arbres, taux de 0.1, profondeur 3, random_state=0. Sépare avec test_size=0.3 et random_state=2.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/risques.csv, prédire retard avec toutes les autres colonnes. Modèle : XGBoost, 60 arbres, taux de 0.1, profondeur 3, random_state=0. Séparer avec test_size=0.3 et random_state=2.",
     "objectifs": [
       [
         "score",
@@ -30,7 +30,7 @@
       ],
       [
         "message",
-        "La phrase « Livraison … : 0.99, surtout à cause de … », fabriquée avec tes variables, puis affichée"
+        "La phrase « Livraison … : 0.99, surtout à cause de … », fabriquée avec les variables, puis affichée"
       ]
     ],
     "indices": [
@@ -48,12 +48,12 @@
         "message"
       ],
       "split": "test_size=0.3 et random_state=2",
-      "bravo": "Bravo, l'étape 3 est terminée : tu sais passer d'un modèle à une explication claire pour quelqu'un qui ne code pas.",
+      "bravo": "Bravo, l'étape 3 est terminée : on sait passer d'un modèle à une explication claire pour quelqu'un qui ne code pas.",
       "aides": {
-        "score": "Vérifie les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0.",
-        "principale": "Vérifie n_repeats=20, random_state=0 et les données de test.",
+        "score": "Vérifier les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0.",
+        "principale": "Vérifier n_repeats=20, random_state=0 et les données de test.",
         "pire": "C'est la position de la plus grande probabilité.",
-        "cause": "Cherche la plus grande valeur, sans abs, dans valeurs[pire].values.",
+        "cause": "Chercher la plus grande valeur, sans abs, dans valeurs[pire].values.",
         "message": "Respecte la ponctuation de l'exemple, avec deux chiffres après la virgule."
       },
       "affiche": [

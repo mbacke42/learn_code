@@ -10,7 +10,7 @@
   "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nlent = colis.join(villes, on=\"ville\", how=\"left\")\nrapide = colis.join(F.broadcast(villes), on=\"ville\", how=\"left\")\nmanque = rapide.filter(F.col(\"agence\").isNull()).count()\nprint(rapide.count(), manque)",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "fr": "Charger l'outil qui démarre Spark, et ses fonctions.",
       "morceaux": [
         [
           "SparkSession",
@@ -24,11 +24,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -38,7 +38,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -100,13 +100,13 @@
         ],
         [
           "à savoir",
-          "d'habitude, Spark choisit seul le broadcast pour un tableau de moins de 10 Mo ; ici, je l'ai désactivé pour te montrer la différence"
+          "d'habitude, Spark choisit seul le broadcast pour un tableau de moins de 10 Mo ; ici, je l'ai désactivé pour montrer la différence"
         ]
       ],
       "sans": "rapide n'existe pas, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Compte les livraisons sans agence.",
+      "fr": "Compter les livraisons sans agence.",
       "morceaux": [
         [
           "isNull()",
@@ -120,14 +120,14 @@
       "sans": "manque n'existe pas, et print plante."
     },
     "9": {
-      "fr": "Vérifie la taille du résultat.",
+      "fr": "Vérifier la taille du résultat.",
       "morceaux": [
         [
           "10",
           "autant qu'au départ : rien n'est perdu ni doublé"
         ]
       ],
-      "sans": "tu ne vérifies pas ta jointure : c'est le meilleur moyen de rater une erreur."
+      "sans": "on ne vérifie pas la jointure : c'est le meilleur moyen de rater une erreur."
     }
   },
   "deviner": [
@@ -178,7 +178,7 @@
       "choix": [
         [
           "Elles sont doublées",
-          "Oui : comme avec Pandas. Vérifie que la clé est unique, ou utilise dropDuplicates([\"ville\"]) avant."
+          "Oui : comme avec Pandas. Vérifier que la clé est unique, ou utiliser dropDuplicates([\"ville\"]) avant."
         ],
         [
           "Spark garde la première",
@@ -545,7 +545,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark. Lis donnees/colis dans colis et donnees/villes.csv dans villes. Réunis-les dans ensemble, en gardant tous les colis et en copiant le petit tableau partout. Range le nombre de colis sans agence dans sans_agence. Fabrique par_agence : le retard moyen de chaque agence, dans une colonne moyenne. Affiche par_agence avec show, puis sans_agence.",
+    "consigne": "Démarrer Spark. Lire donnees/colis dans colis et donnees/villes.csv dans villes. Les réunir dans ensemble, en gardant tous les colis et en copiant le petit tableau partout. Ranger le nombre de colis sans agence dans sans_agence. Fabriquer par_agence : le retard moyen de chaque agence, dans une colonne moyenne. Afficher par_agence avec show, puis sans_agence.",
     "indices": [
       "colis.join(F.broadcast(villes), on=\"ville\", how=\"left\")",
       "sans_agence = ensemble.filter(F.col(\"agence\").isNull()).count()",
@@ -728,7 +728,7 @@
           "message": "0 : le colis sans agence a disparu pendant la jointure. Il manque how=\"left\"."
         }
       ],
-      "bravo": "C'est juste : tous les colis sont là, et tu sais combien n'ont pas d'agence.",
+      "bravo": "C'est juste : tous les colis sont là, et on sait combien n'ont pas d'agence.",
       "fichiers": [
         "donnees/colis",
         "donnees/villes.csv"

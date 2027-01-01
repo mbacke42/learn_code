@@ -342,7 +342,7 @@ const FIGURES = {
     const fl = (d, c = C.soft) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8" marker-end="url(#fl-ag)"/>`;
     return svgFig(720, 225, "La boucle d'un agent : question, le modèle choisit un outil, le programme l'exécute, le résultat revient au modèle, jusqu'à la réponse",
       `<defs><marker id="fl-ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker></defs>` +
-      boite(20, 90, 110, "question", C.ink) + fl("M130 112 L195 112") + boite(200, 90, 150, "le modèle décide", C.hot) + fl("M350 100 L470 50") + boite(475, 26, 200, "ton code exécute l'outil", C.g1) +
+      boite(20, 90, 110, "question", C.ink) + fl("M130 112 L195 112") + boite(200, 90, 150, "le modèle décide", C.hot) + fl("M350 100 L470 50") + boite(475, 26, 200, "le code exécute l'outil", C.g1) +
       fl("M575 70 C 575 150, 420 160, 330 136") + txt(600, 112, "résultat ou erreur", C.g1, "start", 12) + fl("M350 124 L470 182") + boite(475, 162, 200, "réponse finale", C.g3) +
       txt(410, 70, "un outil ?", C.soft, "middle", 12) + txt(395, 175, "plus d'outil", C.soft, "middle", 12) + txt(275, 76, "tours ≤ 5", C.hot, "middle", 12));
   },
@@ -377,7 +377,7 @@ const groupesDe = (liste) => [...new Set(liste.map((c) => c.groupe))].map((g) =>
 const ICO_GROUPE = { "Statistiques": ["sigma", "var(--g1)"], "Maths pour le ML": ["ruler", "var(--g3)"], "Théorie du ML": ["brain", "var(--g2)"] };
 async function ouvrirCours() {
   if (!COURS) {
-    try { COURS = await (await fetch("/static/contenus/cours.json")).json(); } catch (e) { $("cours-page").innerHTML = '<p class="soft">Les cours n\'ont pas pu être chargés. Relance l\'application.</p>'; return; }
+    try { COURS = await (await fetch("/static/contenus/cours.json")).json(); } catch (e) { $("cours-page").innerHTML = '<p class="soft">Les cours n\'ont pas pu être chargés. Relancer l\'application.</p>'; return; }
   }
   if (!COURS.some((c) => c.id === chapitreIci)) chapitreIci = COURS[0].id;
   if (!parcoursCache || !parcoursCache.length) { try { parcoursCache = await api("parcours"); } catch (e) { /* les liens garderont leur numéro */ } }
@@ -421,7 +421,7 @@ function rendreCours() {
     ${lecons.map((l) => `<a href="#lecon" data-lecon="${l.id}"><small>Leçon</small>${tit(l.titre)}</a>`).join("")}
     ${c.voir.map((v) => COURS.find((x) => x.id === v)).filter(Boolean).map((x) => `<a href="#cours" data-chap="${x.id}"><small>Cours</small>${esc(x.titre)}</a>`).join("")}
     ${simu || lecons.length || c.voir.length ? "</div>" : ""}
-    <label class="docs-label" for="cours-notes">Mes notes</label><textarea id="cours-notes" class="notes" rows="6" placeholder="Écris ce que tu retiens…">${esc(notes[c.id] || "")}</textarea><span class="soft petit toc-cache">Gardées sur cet ordinateur.</span>`;
+    <label class="docs-label" for="cours-notes">Mes notes</label><textarea id="cours-notes" class="notes" rows="6" placeholder="Points à retenir…">${esc(notes[c.id] || "")}</textarea><span class="soft petit toc-cache">Gardées sur cet ordinateur.</span>`;
   $("cours-notes").oninput = (e) => { const n = memoire.lire("ap-notes-cours", {}); n[c.id] = e.target.value; memoire.ecrire("ap-notes-cours", n); };
   $("cours-toc").querySelectorAll("[data-simu]").forEach((a) => { a.onclick = (e) => { e.preventDefault(); simuIci = a.dataset.simu; memoire.ecrire("ap-simu", simuIci); aller("simulateurs"); }; });
   $("cours-toc").querySelectorAll("[data-lecon]").forEach((a) => { a.onclick = (e) => { e.preventDefault(); ouvrirLeconParId(+a.dataset.lecon); }; });
@@ -464,7 +464,7 @@ const SIMULATEURS = [
       { k: "n", type: "range", label: "Livraisons par moyenne", min: 1, max: 30, step: 1, val: 1, fmt: (v) => v },
       { k: "loi", type: "seg", label: "Forme des retards", val: "uni", options: [["uni", "Uniformes"], ["asy", "Surtout courts"], ["deux", "Deux pics"]] },
     ],
-    essayer: ["Choisis « Surtout courts » et monte jusqu'à 10 : la bosse se redresse.", "Passe de 4 à 16 livraisons : la cloche devient deux fois plus étroite.", "Avec « Deux pics », il faut un peu plus de livraisons, mais la cloche arrive quand même."],
+    essayer: ["Choisir « Surtout courts » et monter jusqu'à 10 : la bosse se redresse.", "Passer de 4 à 16 livraisons : la cloche devient deux fois plus étroite.", "Avec « Deux pics », il faut un peu plus de livraisons, mais la cloche arrive quand même."],
     calc(p) {
       const K = 30, base = [];
       for (let k = 0; k < K; k++) base.push(p.loi === "uni" ? 1 : p.loi === "asy" ? Math.exp(-k / 6) : gauss(k, 5, 2.5) + gauss(k, 24, 2.5));
@@ -495,7 +495,7 @@ const SIMULATEURS = [
       { k: "niv", type: "seg", label: "Niveau de confiance", val: "95", options: [["90", "90 %"], ["95", "95 %"], ["99", "99 %"]] },
       { k: "tirer", type: "bouton", label: "Nouveaux échantillons" },
     ],
-    essayer: ["Clique plusieurs fois sur « Nouveaux échantillons » : environ 1 intervalle sur 20 rate μ à 95 %.", "Passe à 99 % : les intervalles s'allongent, ils ratent moins souvent.", "Multiplie n par 4 : les intervalles deviennent deux fois plus courts."],
+    essayer: ["Cliquer plusieurs fois sur « Nouveaux échantillons » : environ 1 intervalle sur 20 rate μ à 95 %.", "Passer à 99 % : les intervalles s'allongent, ils ratent moins souvent.", "Multiplier n par 4 : les intervalles deviennent deux fois plus courts."],
     agir(k, p, e) { e.graine = (e.graine || 1) + 1; },
     calc(p, e) {
       const r = hasard(1000 + (e.graine || 1)), mu = 12, sigma = 7.4, N = 25, z = { 90: 1.645, 95: 1.96, 99: 2.576 }[p.niv], df = p.n - 1;
@@ -519,7 +519,7 @@ const SIMULATEURS = [
       { k: "d", type: "range", label: "Écart observé entre les dépôts", min: 0, max: 6, step: 0.1, val: 2, fmt: (v) => virgule(v) + " min" },
       { k: "n", type: "range", label: "Livraisons par dépôt", min: 10, max: 300, step: 10, val: 40, fmt: (v) => v },
     ],
-    essayer: ["Garde un écart de 2 min et passe de 40 à 300 livraisons : le même écart devient significatif.", "Cherche l'écart qui donne p ≈ 0,05 avec 40 livraisons.", "Un petit écart avec beaucoup de données peut être significatif sans compter vraiment pour le métier."],
+    essayer: ["Garder un écart de 2 min et passer de 40 à 300 livraisons : le même écart devient significatif.", "Chercher l'écart qui donne p ≈ 0,05 avec 40 livraisons.", "Un petit écart avec beaucoup de données peut être significatif sans compter vraiment pour le métier."],
     calc(p) {
       const sigma = 7.4, se = sigma * Math.sqrt(2 / p.n), z = p.d / se, pv = 2 * (1 - phi(z)), L = Math.max(4 * se, p.d * 1.25, 1);
       const X = (x) => 360 + (x / L) * 320, Y = (y) => 220 - y * 185, f = (x) => gauss(x, 0, se);
@@ -536,12 +536,12 @@ const SIMULATEURS = [
   },
   {
     id: "gradient", groupe: "Maths pour le ML", titre: "Le taux d'apprentissage", cours: "descente",
-    lead: "La descente de gradient cherche le poids qui rend l'erreur la plus petite (ici, w = 3). Change la taille des pas et regarde si elle y arrive, lentement, en rebondissant, ou pas du tout.",
+    lead: "La descente de gradient cherche le poids qui rend l'erreur la plus petite (ici, w = 3). Changer la taille des pas et regarder si elle y arrive, lentement, en rebondissant, ou pas du tout.",
     params: [
       { k: "eta", type: "range", label: "Taux d'apprentissage η", min: 0.02, max: 1.1, step: 0.01, val: 0.1, fmt: (v) => virgule(v, 2) },
       { k: "w0", type: "range", label: "Poids de départ", min: -2, max: 8, step: 0.5, val: -1, fmt: (v) => virgule(v) },
     ],
-    essayer: ["η = 0,02 : chaque pas est minuscule, 12 pas ne suffisent pas.", "Entre 0,5 et 1 : les pas sautent de l'autre côté mais se rapprochent.", "Au-delà de 1 : chaque pas t'éloigne, l'erreur explose."],
+    essayer: ["η = 0,02 : chaque pas est minuscule, 12 pas ne suffisent pas.", "Entre 0,5 et 1 : les pas sautent de l'autre côté mais se rapprochent.", "Au-delà de 1 : chaque pas éloigne, l'erreur explose."],
     calc(p) {
       const L = (w) => (w - 3) ** 2 + 1, ws = [p.w0];
       for (let i = 0; i < 12; i++) ws.push(ws[i] - p.eta * 2 * (ws[i] - 3));
@@ -563,12 +563,12 @@ const SIMULATEURS = [
   },
   {
     id: "surapprentissage", groupe: "Théorie du ML", titre: "Le sur-apprentissage", cours: "surapprentissage",
-    lead: "Un modèle trop simple rate la forme des données. Un modèle trop souple apprend aussi le bruit. Monte la complexité du modèle et compare l'erreur sur les données d'entraînement et sur des données nouvelles.",
+    lead: "Un modèle trop simple rate la forme des données. Un modèle trop souple apprend aussi le bruit. Monter la complexité du modèle et comparer l'erreur sur les données d'entraînement et sur des données nouvelles.",
     params: [
       { k: "deg", type: "range", label: "Complexité (degré du polynôme)", min: 1, max: 12, step: 1, val: 3, fmt: (v) => v },
       { k: "nb", type: "seg", label: "Données d'entraînement", val: "15", options: [["15", "15 points"], ["60", "60 points"]] },
     ],
-    essayer: ["Degré 1 : une droite, l'erreur est grande partout (sous-apprentissage).", "Degré 12 avec 15 points : la courbe passe par tous les points mais l'erreur test s'envole.", "Passe à 60 points : le même degré 12 se calme. Plus de données, moins de par-cœur."],
+    essayer: ["Degré 1 : une droite, l'erreur est grande partout (sous-apprentissage).", "Degré 12 avec 15 points : la courbe passe par tous les points mais l'erreur test s'envole.", "Passer à 60 points : le même degré 12 se calme. Plus de données, moins de par-cœur."],
     calc(p, e) {
       const cle = p.nb;
       if (e.cle !== cle) {
@@ -595,12 +595,12 @@ const SIMULATEURS = [
   },
   {
     id: "seuil", groupe: "Théorie du ML", titre: "Le seuil de classification", cours: "metriques",
-    lead: "Le modèle donne à chaque livraison un score de risque d'avarie. Au-dessus du seuil, on lance une alerte. Déplace le seuil et regarde ce que tu gagnes et ce que tu perds.",
+    lead: "Le modèle donne à chaque livraison un score de risque d'avarie. Au-dessus du seuil, on lance une alerte. Déplacer le seuil et regarder ce qu'on gagne et ce qu'on perd.",
     params: [
       { k: "s", type: "range", label: "Seuil d'alerte", min: 0.05, max: 0.95, step: 0.01, val: 0.5, fmt: (v) => virgule(v, 2) },
       { k: "part", type: "seg", label: "Part d'avaries", val: "10", options: [["50", "50 %"], ["10", "10 %"], ["2", "2 %"]] },
     ],
-    essayer: ["Baisse le seuil : tu trouves presque toutes les avaries, mais les fausses alertes explosent.", "Passe à 2 % d'avaries avec le même seuil : la précision s'effondre alors que le rappel ne bouge pas.", "Cherche le seuil qui donne le meilleur F1."],
+    essayer: ["Baisser le seuil : on trouve presque toutes les avaries, mais les fausses alertes explosent.", "Passer à 2 % d'avaries avec le même seuil : la précision s'effondre alors que le rappel ne bouge pas.", "Chercher le seuil qui donne le meilleur F1."],
     calc(p) {
       const N = 1000, Na = (N * p.part) / 100, Nn = N - Na, mA = 0.65, sA = 0.15, mN = 0.3, sN = 0.13;
       const vp = Na * (1 - phi((p.s - mA) / sA)), fp = Nn * (1 - phi((p.s - mN) / sN)), fn = Na - vp;
@@ -615,7 +615,7 @@ const SIMULATEURS = [
           `${aire(fN, p.s, 1, C.hot)}${aire(fA, 0, p.s, C.g2)}<path d="${courbe(fN, 0, 1, X, Y)}" fill="none" stroke="${C.g1}" stroke-width="2"/><path d="${courbe(fA, 0, 1, X, Y)}" fill="none" stroke="${C.hot}" stroke-width="2"/>
           ${ligne(X(p.s), 225, X(p.s), 22, C.ink, 2)}${txt(X(p.s), 16, "seuil", C.ink)}${ligne(30, 225, 450, 225, C.line)}${txt(X(0.3), 246, "livraisons normales", C.g1)}${txt(X(0.72), 246, "avaries", C.hot)}
           <rect x="520" y="35" width="180" height="180" fill="none" stroke="${C.line}"/>${ligne(520, 215, 700, 35, C.line, 1, "4 4")}<path d="${roc}" fill="none" stroke="${C.g1}" stroke-width="2"/>${point(RX(fp / Nn), RY(rap), 5.5, C.hot)}${txt(610, 246, "courbe ROC")}${txt(520, 26, "rappel ↑", C.soft, "start", 11)}`),
-        legende: "Chaque courbe est à sa propre échelle. Rose clair : les fausses alertes. Orange clair : les avaries manquées. Le point sur la courbe ROC, c'est ton seuil.",
+        legende: "Chaque courbe est à sa propre échelle. Rose clair : les fausses alertes. Orange clair : les avaries manquées. Le point sur la courbe ROC, c'est le seuil.",
         chiffres: [["Avaries trouvées", `${n0(vp)} / ${n0(Na)}`], ["Fausses alertes", n0(fp)], ["Précision", pc(prec)], ["Rappel", pc(rap)], ["F1", virgule(f1, 2)]],
         vois: `Sur 1 000 livraisons, ${n0(vp + fp)} alertes : ${n0(vp)} vraies avaries et ${n0(fp)} fausses alertes. Quand le modèle crie « avarie », il a raison ${pc(prec)} du temps, et il trouve ${pc(rap)} des avaries.`,
       };
@@ -623,12 +623,12 @@ const SIMULATEURS = [
   },
   {
     id: "knn", groupe: "Machine learning", titre: "Les k plus proches voisins", cours: "knn",
-    lead: "Chaque zone colorée montre ce que k-NN prédirait pour une nouvelle livraison placée là. Change le nombre de voisins et regarde la frontière se lisser, et l'exactitude sur des données nouvelles évoluer.",
+    lead: "Chaque zone colorée montre ce que k-NN prédirait pour une nouvelle livraison placée là. Changer le nombre de voisins et regarder la frontière se lisser, et l'exactitude sur des données nouvelles évoluer.",
     params: [
       { k: "k", type: "range", label: "Nombre de voisins k", min: 1, max: 41, step: 2, val: 1, fmt: (v) => v },
       { k: "poids", type: "seg", label: "Vote", val: "uniforme", options: [["uniforme", "Une voix chacun"], ["distance", "Pondéré par la distance"]] },
     ],
-    essayer: ["k = 1 : la frontière fait des îlots autour de chaque point, et l'entraînement est parfait à 100 %.", "Monte jusqu'à 15 : la frontière se lisse et l'exactitude test grimpe.", "k = 41 : la frontière devient trop raide et l'exactitude test redescend."],
+    essayer: ["k = 1 : la frontière fait des îlots autour de chaque point, et l'entraînement est parfait à 100 %.", "Monter jusqu'à 15 : la frontière se lisse et l'exactitude test grimpe.", "k = 41 : la frontière devient trop raide et l'exactitude test redescend."],
     calc(p, e) {
       if (!e.train) {
         const r = hasard(31), tire = (n) => Array.from({ length: n }, () => { const x = r() * 10, y = r() * 10, vrai = y > 5 + 2.2 * Math.sin(x * 0.7) ? 1 : 0; return [x, y, r() < 0.15 ? 1 - vrai : vrai]; });
@@ -655,7 +655,7 @@ const SIMULATEURS = [
   },
   {
     id: "svm", groupe: "Machine learning", titre: "La marge d'un SVM", cours: "svm",
-    lead: "Le SVM cherche la frontière avec la plus large marge. C fixe le prix d'un point mal placé : change-le et regarde la marge s'élargir ou se resserrer, et les vecteurs de support changer.",
+    lead: "Le SVM cherche la frontière avec la plus large marge. C fixe le prix d'un point mal placé : le changer et regarde la marge s'élargir ou se resserrer, et les vecteurs de support changer.",
     params: [
       { k: "logC", type: "range", label: "Prix d'une erreur C", min: -2, max: 2, step: 0.25, val: 0, fmt: (v) => { const c = 10 ** v; return c < 1 ? virgule(c, 2) : virgule(c, c < 10 ? 1 : 0); } },
       { k: "donnees", type: "seg", label: "Données", val: "melange", options: [["separe", "Bien séparées"], ["melange", "Qui se chevauchent"]] },
@@ -690,14 +690,14 @@ const SIMULATEURS = [
   },
   {
     id: "kmeans", groupe: "Machine learning", titre: "K-means pas à pas", cours: "kmeans",
-    lead: "K-means place k centres, donne chaque client au centre le plus proche, puis déplace chaque centre au milieu de ses clients. Avance étape par étape et regarde les groupes se former.",
+    lead: "K-means place k centres, donne chaque client au centre le plus proche, puis déplace chaque centre au milieu de ses clients. Avancer étape par étape et regarder les groupes se former.",
     params: [
       { k: "k", type: "range", label: "Nombre de groupes k", min: 2, max: 6, step: 1, val: 3, fmt: (v) => v },
       { k: "pas", type: "bouton", label: "Une étape", principal: true },
       { k: "fin", type: "bouton", label: "Jusqu'au bout" },
       { k: "nouveau", type: "bouton", label: "Autres centres de départ" },
     ],
-    essayer: ["Avance une étape à la fois : les centres bougent beaucoup au début, puis presque plus.", "Essaie k = 2 et k = 5 sur ces données : l'inertie baisse toujours, mais les groupes ont-ils encore un sens ?", "Change les centres de départ : avec k = 3 on retombe toujours sur les mêmes groupes ; avec k = 5, le résultat et l'inertie changent d'un essai à l'autre."],
+    essayer: ["Avancer une étape à la fois : les centres bougent beaucoup au début, puis presque plus.", "Essayer k = 2 et k = 5 sur ces données : l'inertie baisse toujours, mais les groupes ont-ils encore un sens ?", "Changer les centres de départ : avec k = 3 on retombe toujours sur les mêmes groupes ; avec k = 5, le résultat et l'inertie changent d'un essai à l'autre."],
     agir(k, p, e) {
       if (k === "nouveau") { e.depart = (e.depart || 0) + 1; e.k = null; return; }
       const tours = k === "fin" ? 50 : 1;
@@ -721,18 +721,18 @@ const SIMULATEURS = [
         svg: svgFig(720, 262, `K-means avec k = ${p.k}, étape ${e.etape}${e.stable ? ", groupes stables" : ""}`, `<rect x="120" y="15" width="480" height="235" fill="none" stroke="${C.line}"/>${traces}${pts}${centres}`),
         legende: "Les ronds sont les clients, les carrés sont les centres. Les pointillés montrent le chemin de chaque centre.",
         chiffres: [["Étape", e.etape], ["Inertie", inertie === null ? "—" : virgule(inertie, 0)], ["État", e.stable ? "stable" : e.etape ? "en cours" : "pas commencé", false]],
-        vois: e.etape === 0 ? `Les ${p.k} centres partent de clients tirés au hasard. Clique sur « Une étape » : chaque client rejoindra le centre le plus proche.` : e.stable ? `Plus aucun client ne change de groupe : K-means s'arrête après ${e.etape} étapes. L'inertie mesure la distance totale entre les clients et leur centre.` : `Étape ${e.etape} : les clients ont rejoint le centre le plus proche, puis chaque centre est allé au milieu de son groupe.`,
+        vois: e.etape === 0 ? `Les ${p.k} centres partent de clients tirés au hasard. Cliquer sur « Une étape » : chaque client rejoindra le centre le plus proche.` : e.stable ? `Plus aucun client ne change de groupe : K-means s'arrête après ${e.etape} étapes. L'inertie mesure la distance totale entre les clients et leur centre.` : `Étape ${e.etape} : les clients ont rejoint le centre le plus proche, puis chaque centre est allé au milieu de son groupe.`,
       };
     },
   },
   {
     id: "attention", groupe: "IA générative", titre: "L'attention", cours: "transformers",
-    lead: "Chaque ligne dit comment un mot répartit son attention entre les mots de la phrase. Choisis un mot, puis change la netteté des scores : c'est l'effet de la division par √d et de la taille des vecteurs.",
+    lead: "Chaque ligne dit comment un mot répartit son attention entre les mots de la phrase. Choisir un mot, puis changer la netteté des scores : c'est l'effet de la division par √d et de la taille des vecteurs.",
     params: [
       { k: "mot", type: "seg", label: "Le mot qui regarde", val: "3", options: [["0", "le"], ["1", "colis"], ["2", "est"], ["3", "abîmé"]] },
       { k: "nettete", type: "range", label: "Netteté des scores", min: 0.2, max: 4, step: 0.1, val: 1, fmt: (v) => "× " + virgule(v) },
     ],
-    essayer: ["Choisis « abîmé » : il regarde surtout « colis », le nom qu'il qualifie.", "Monte la netteté à 4 : presque tout le poids va sur un seul mot. C'est ce qui arriverait sans la division par √d.", "Baisse-la à 0,2 : chaque mot regarde tous les autres à peu près autant, il ne distingue plus rien."],
+    essayer: ["Choisir « abîmé » : il regarde surtout « colis », le nom qu'il qualifie.", "Monter la netteté à 4 : presque tout le poids va sur un seul mot. C'est ce qui arriverait sans la division par √d.", "Baisse-la à 0,2 : chaque mot regarde tous les autres à peu près autant, il ne distingue plus rien."],
     calc(p) {
       const mots = ["le", "colis", "est", "abîmé"], Q = [[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]], K = [[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]];
       const P = Q.map((q) => { const s = K.map((k) => (p.nettete * (q[0] * k[0] + q[1] * k[1])) / Math.SQRT2), m = Math.max(...s), e = s.map((x) => Math.exp(x - m)), t = e.reduce((a, b) => a + b, 0); return e.map((x) => x / t); });
@@ -745,14 +745,14 @@ const SIMULATEURS = [
       return {
         svg: svgFig(720, 262, `Poids d'attention du mot « ${mots[i]} » : il regarde surtout « ${mots[j]} » (${pc(ligneP[j])})`, cases + labels + txt(BX + 165, 28, `l'attention de « ${mots[i]} »`, C.ink, "middle", 13) + barres),
         legende: "À gauche, tous les poids : une ligne par mot qui regarde. À droite, la ligne du mot choisi.",
-        chiffres: [["Regarde surtout", mots[j], false], ["Avec un poids de", pc(ligneP[j])], ["Somme de la ligne", virgule(ligneP.reduce((a, b) => a + b, 0), 2)]],
+        chiffres: [["Regarder surtout", mots[j], false], ["Avec un poids de", pc(ligneP[j])], ["Somme de la ligne", virgule(ligneP.reduce((a, b) => a + b, 0), 2)]],
         vois: p.nettete >= 3 ? `Avec des scores très nets, « ${mots[i]} » met ${pc(ligneP[j])} de son attention sur un seul mot : la softmax devient presque un « tout ou rien », et l'entraînement apprend mal. C'est pour l'éviter qu'on divise par √d.` : p.nettete <= 0.4 ? `Avec des scores écrasés, « ${mots[i]} » regarde tous les mots presque autant : l'attention ne sert plus à relier les mots.` : `« ${mots[i]} » répartit son attention, avec ${pc(ligneP[j])} sur « ${mots[j]} ». Chaque ligne fait toujours 100 % : c'est la softmax.`,
       };
     },
   },
   {
     id: "temperature", groupe: "IA générative", titre: "La température et le top-p", cours: "transformers",
-    lead: "Après « le camion », le modèle hésite entre plusieurs mots. La température change les écarts entre leurs probabilités ; le top-p écarte les mots les moins probables. Tire 50 fois pour voir ce que le modèle écrirait.",
+    lead: "Après « le camion », le modèle hésite entre plusieurs mots. La température change les écarts entre leurs probabilités ; le top-p écarte les mots les moins probables. Tirer 50 fois pour voir ce que le modèle écrirait.",
     params: [
       { k: "contexte", type: "seg", label: "Mot précédent", val: "camion", options: [["camion", "le camion…"], ["chauffeur", "le chauffeur…"], ["colis", "le colis…"]] },
       { k: "T", type: "range", label: "Température", min: 0.1, max: 3, step: 0.1, val: 1, fmt: (v) => virgule(v) },
@@ -780,13 +780,13 @@ const SIMULATEURS = [
   },
   {
     id: "recherche", groupe: "IA générative", titre: "La recherche dans un RAG", cours: "rag",
-    lead: "Les procédures sont découpées en morceaux, puis classées selon leur ressemblance avec la question. Change la taille des morceaux et le nombre k de passages gardés : le bon passage est-il parmi ceux qu'on donnera au modèle ?",
+    lead: "Les procédures sont découpées en morceaux, puis classées selon leur ressemblance avec la question. Changer la taille des morceaux et le nombre k de passages gardés : le bon passage est-il parmi ceux qu'on donnera au modèle ?",
     params: [
       { k: "q", type: "seg", label: "Question", val: "0", options: [["0", "retard"], ["1", "réserves"], ["2", "surgelés"], ["4", "Tagnon"], ["6", "parking"]] },
       { k: "taille", type: "range", label: "Taille maximale d'un morceau", min: 10, max: 60, step: 5, val: 30, fmt: (v) => v + " mots" },
       { k: "k", type: "range", label: "Passages gardés k", min: 1, max: 6, step: 1, val: 3, fmt: (v) => v },
     ],
-    essayer: ["Question « Tagnon » : le bon passage arrive premier, même avec k = 1.", "Monte la taille à 60 : les morceaux deviennent des procédures entières, et le contexte envoyé grossit.", "Question « parking » : aucun passage ne contient la réponse. Le modèle doit pouvoir dire « je ne sais pas »."],
+    essayer: ["Question « Tagnon » : le bon passage arrive premier, même avec k = 1.", "Monter la taille à 60 : les morceaux deviennent des procédures entières, et le contexte envoyé grossit.", "Question « parking » : aucun passage ne contient la réponse. Le modèle doit pouvoir dire « je ne sais pas »."],
     calc(p, e) {
       if (!IA_DEMO) return { svg: svgFig(720, 60, "Chargement", txt(360, 35, "Chargement des procédures…")), legende: "", chiffres: [], vois: "" };
       const vides = new Set("le la les l un une des de du d et ou a à au aux en dans par pour sur avec sans est sont ce cet cette ces se sa son ses qui que qu il elle ils on y ne pas plus chaque tout tous être combien comment quelle quel quels quelles faut".split(" "));
@@ -821,7 +821,7 @@ const SIMULATEURS = [
   },
   {
     id: "agent", groupe: "IA générative", titre: "La boucle d'un agent", cours: "agents",
-    lead: "Un vrai déroulé de l'agent SQL de la leçon 611, tour par tour. Avance pas à pas : ce que le modèle demande, ce que la base répond, et comment il se corrige après une erreur.",
+    lead: "Un vrai déroulé de l'agent SQL de la leçon 611, tour par tour. Avancer pas à pas : ce que le modèle demande, ce que la base répond, et comment il se corrige après une erreur.",
     params: [
       { k: "q", type: "seg", label: "Question", val: "0", options: [["0", "retard par ville"], ["1", "livraisons en retard"], ["2", "météo à Paris"]] },
       { k: "pas", type: "bouton", label: "Étape suivante", principal: true },
@@ -846,7 +846,7 @@ const SIMULATEURS = [
         svg: svgFig(720, Math.max(80, 20 + vues.length * 56), `Déroulé de l'agent, étape ${n} sur ${tr.etapes.length}`, cartes),
         legende: "Chaque carte est un message de l'historique. Le modèle relit tout l'historique à chaque tour.",
         chiffres: [["Étape", `${n} / ${tr.etapes.length}`], ["Appels au modèle", appels], ["Coût (prix fictifs)", virgule(cout * 1000, 3) + " m€"], ["État", fini ? "terminé" : "en cours", false]],
-        vois: dern.qui === "question" ? "La conversation commence par la question. Clique sur « Étape suivante » : le modèle va décider s'il a besoin d'un outil." : dern.qui === "outil" ? "Le modèle n'exécute rien : il demande à ton programme de lancer cette requête. Ton code peut vérifier qu'elle est en lecture seule avant de l'exécuter." : dern.qui === "resultat" ? (dern.erreur ? "La base renvoie une erreur. Elle est ajoutée à l'historique comme un résultat normal : au prochain tour, le modèle la lira et corrigera sa requête." : "Le résultat est ajouté à l'historique. Au prochain tour, le modèle s'en sert pour écrire sa réponse.") : `L'agent a fini en ${appels} appel${appels > 1 ? "s" : ""} au modèle. Chaque tour coûte : c'est pourquoi on limite le nombre de tours.`,
+        vois: dern.qui === "question" ? "La conversation commence par la question. Cliquer sur « Étape suivante » : le modèle va décider s'il a besoin d'un outil." : dern.qui === "outil" ? "Le modèle n'exécute rien : il demande au programme de lancer cette requête. Le code peut vérifier qu'elle est en lecture seule avant de l'exécuter." : dern.qui === "resultat" ? (dern.erreur ? "La base renvoie une erreur. Elle est ajoutée à l'historique comme un résultat normal : au prochain tour, le modèle la lira et corrigera sa requête." : "Le résultat est ajouté à l'historique. Au prochain tour, le modèle s'en sert pour écrire sa réponse.") : `L'agent a fini en ${appels} appel${appels > 1 ? "s" : ""} au modèle. Chaque tour coûte : c'est pourquoi on limite le nombre de tours.`,
       };
     },
   },
@@ -878,7 +878,7 @@ function rendreSimulateur() {
     <div class="sim"><div class="sim-ctrl">${ctrl}</div><div class="sim-fig" id="simu-fig"></div><p class="sim-legende" id="simu-legende"></p><div class="chiffres" id="simu-chiffres" aria-live="polite" aria-atomic="true"></div></div>`;
   const ids = [...new Set([...(s.lecons || []), ...((cours && cours.lecons) || [])])];
   const lecons = ids.map((id) => (parcoursCache || []).find((l) => l.id === id) || { id, titre: "Leçon " + id });
-  $("simu-toc").innerHTML = `<div class="docs-label">Ce que tu vois</div><p class="simu-vois" id="simu-vois"></p>
+  $("simu-toc").innerHTML = `<div class="docs-label">Ce qu'on voit</div><p class="simu-vois" id="simu-vois"></p>
     <div class="docs-label">À essayer</div><ul class="essayer">${s.essayer.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
     ${cours || lecons.length ? `<div class="docs-label">Pour aller plus loin</div><div class="toc-liens">${cours ? `<a href="#cours" data-chap="${cours.id}"><small>Cours</small>${esc(cours.titre)}</a>` : ""}${lecons.map((l) => `<a href="#lecon" data-lecon="${l.id}"><small>Leçon</small>${tit(l.titre)}</a>`).join("")}</div>` : ""}`;
   $("simu-toc").querySelectorAll("[data-chap]").forEach((a) => { a.onclick = (ev) => { ev.preventDefault(); chapitreIci = a.dataset.chap; memoire.ecrire("ap-cours", chapitreIci); aller("cours"); }; });
@@ -902,7 +902,7 @@ let AIDE = null;
 let ficheIci = memoire.lire("ap-aide", "pandas");
 async function ouvrirAide() {
   if (!AIDE) {
-    try { AIDE = await (await fetch("/static/contenus/aide.json")).json(); } catch (e) { $("aide-page").innerHTML = '<p class="soft">Les aide-mémoire n\'ont pas pu être chargés. Relance l\'application.</p>'; return; }
+    try { AIDE = await (await fetch("/static/contenus/aide.json")).json(); } catch (e) { $("aide-page").innerHTML = '<p class="soft">Les aide-mémoire n\'ont pas pu être chargés. Relancer l\'application.</p>'; return; }
   }
   if (!COURS) { try { COURS = await (await fetch("/static/contenus/cours.json")).json(); } catch (e) { /* lien vers le cours absent */ } }
   if (!AIDE.some((f) => f.id === ficheIci)) ficheIci = AIDE[0].id;
@@ -932,7 +932,7 @@ function rendreAide() {
       const zone = document.createElement("textarea"); zone.value = code; zone.style.position = "fixed"; zone.style.opacity = "0"; document.body.appendChild(zone); zone.select();
       try { ok = document.execCommand("copy"); } catch (e2) { ok = false; } zone.remove();
     }
-    $("aide-copier").textContent = ok ? "Copié" : "Copie refusée"; $("aide-etat").textContent = ok ? "Le code de la fiche est dans le presse-papiers, avec une explication en commentaire sur chaque ligne." : "Le navigateur a refusé la copie. Sélectionne le code à la main.";
+    $("aide-copier").textContent = ok ? "Copié" : "Copie refusée"; $("aide-etat").textContent = ok ? "Le code de la fiche est dans le presse-papiers, avec une explication en commentaire sur chaque ligne." : "Le navigateur a refusé la copie. Sélectionner le code à la main.";
     setTimeout(() => { if ($("aide-copier")) $("aide-copier").textContent = "Copier le code"; }, 1800);
   };
 }

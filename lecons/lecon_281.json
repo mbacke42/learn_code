@@ -4,7 +4,7 @@
   "etape": 7,
   "numero": 1,
   "titre": "Comment deviner ce qu'on ne voit pas ?",
-  "intro": "Tu as 200 durées, mais la colonne « ville ou campagne » a disparu. L'algorithme EM retrouve les deux moyennes quand même.",
+  "intro": "On a 200 durées, mais la colonne « ville ou campagne » a disparu. L'algorithme EM retrouve les deux moyennes quand même.",
   "deja": "K-means : chacun rejoint un centre, puis les centres bougent.",
   "nouveau": "Faire la même chose en douceur, avec des probabilités : c'est l'algorithme EM.",
   "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
@@ -22,7 +22,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge NumPy.",
+      "fr": "Charger NumPy.",
       "morceaux": [
         [
           "np",
@@ -32,7 +32,7 @@
       "sans": "np n'existe pas, et le calcul plante."
     },
     "2": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -56,7 +56,7 @@
       "sans": "x n'existe pas, et le calcul plante."
     },
     "5": {
-      "fr": "Devine deux moyennes de départ, volontairement mauvaises.",
+      "fr": "Deviner deux moyennes de départ, volontairement mauvaises.",
       "morceaux": [
         [
           "m1",
@@ -74,7 +74,7 @@
       "sans": "m1 et m2 n'existent pas, et le calcul plante."
     },
     "6": {
-      "fr": "Fixe l'étalement des durées, supposé connu.",
+      "fr": "Fixer l'étalement des durées, supposé connu.",
       "morceaux": [
         [
           "s",
@@ -94,7 +94,7 @@
       "sans": "p n'existe pas, et le calcul plante."
     },
     "8": {
-      "fr": "Répète deux étapes : E, puis M.",
+      "fr": "Répéter deux étapes : E, puis M.",
       "morceaux": [
         [
           "E",
@@ -150,7 +150,7 @@
       "sans": "r n'existe pas, et la ligne suivante plante."
     },
     "12": {
-      "fr": "Étape M : recalcule la moyenne du groupe 1.",
+      "fr": "Étape M : recalculer la moyenne du groupe 1.",
       "morceaux": [
         [
           "r * x",
@@ -164,7 +164,7 @@
       "sans": "m1 ne bouge jamais : le groupe 1 reste à sa valeur de départ."
     },
     "13": {
-      "fr": "Recalcule la moyenne du groupe 2.",
+      "fr": "Recalculer la moyenne du groupe 2.",
       "morceaux": [
         [
           "1 - r",
@@ -174,7 +174,7 @@
       "sans": "m2 ne bouge jamais : le groupe 2 reste à sa valeur de départ."
     },
     "14": {
-      "fr": "Recalcule la part du groupe 1.",
+      "fr": "Recalculer la part du groupe 1.",
       "morceaux": [
         [
           "r.mean()",
@@ -184,14 +184,14 @@
       "sans": "p reste à 0.5, et les moyennes sont un peu fausses."
     },
     "15": {
-      "fr": "Affiche les deux moyennes et la part.",
+      "fr": "Afficher les deux moyennes et la part.",
       "morceaux": [
         [
           "à comparer",
           "les données ont été fabriquées autour de 24 et 47 minutes, avec 65 % de livraisons en ville"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -258,7 +258,7 @@
     {
       "avant": "À chaque tour d'EM, comment évolue la qualité de l'ajustement ?",
       "ligne": "un tour de plus",
-      "question": "Choisis la bonne réponse.",
+      "question": "Choisir la bonne réponse.",
       "choix": [
         [
           "Elle ne baisse jamais",
@@ -266,7 +266,7 @@
         ],
         [
           "Elle monte et descend",
-          "Non : pas avec EM. Tu verras ce comportement avec MCEM."
+          "Non : pas avec EM. On verra ce comportement avec MCEM."
         ],
         [
           "Elle est toujours parfaite à la fin",
@@ -277,7 +277,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète les étapes E et M.",
+    "consigne": "Compléter les étapes E et M.",
     "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + ___)\n    m1 = (___ * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.___()\nprint(m1, m2, p)",
     "trous": [
       {
@@ -299,11 +299,11 @@
         "indice": "Troisième trou : « moyenne » en anglais."
       }
     ],
-    "bravo": "C'est juste. Rejoue les tours en dessous : les deux cloches trouvent leur place."
+    "bravo": "C'est juste. Rejouer les tours en dessous : les deux cloches trouvent leur place."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"durée\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nfor tour in range(15):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    r = a / (a + b)\n    m1 = (r * x).sum() / r.sum()\n    m2 = ((1 - r) * x).sum() / (1 - r).sum()\n    p = r.mean()\nprint(m1, m2, p)",
       "exercice": {
         "calcul": true,
@@ -329,7 +329,7 @@
           "p"
         ],
         "aides": {
-          "m1": "Regarde la ligne qui calcule m2 : elle fausse tout le reste.",
+          "m1": "Regarder la ligne qui calcule m2 : elle fausse tout le reste.",
           "m2": "Quelle probabilité correspond au groupe 2 ?"
         },
         "bravo": "Réparé : le groupe 2 utilise la probabilité restante, 1 - r."
@@ -337,7 +337,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Le fichier donnees/attentes.csv contient 180 temps d'attente (colonne attente), de deux types inconnus. Écris EM avec m1 = 2.0, m2 = 10.0, s = 3 et p = 0.5 au départ, pendant 20 tours. Affiche m1, m2 et p à la fin.",
+    "consigne": "Le fichier donnees/attentes.csv contient 180 temps d'attente (colonne attente), de deux types inconnus. Écrire EM avec m1 = 2.0, m2 = 10.0, s = 3 et p = 0.5 au départ, pendant 20 tours. Afficher m1, m2 et p à la fin.",
     "indices": [
       "Les calculs sont les mêmes que dans la leçon : seuls le fichier et les valeurs de départ changent.",
       "Étape E : a, b, puis r = a / (a + b).",
@@ -352,7 +352,7 @@
         "p"
       ],
       "aides": {
-        "m1": "Vérifie le fichier, les valeurs de départ et les 20 tours."
+        "m1": "Vérifier le fichier, les valeurs de départ et les 20 tours."
       },
       "bravo": "C'est juste : deux types d'attente, autour de 8 et 19 minutes, retrouvés sans aucune étiquette."
     }

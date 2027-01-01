@@ -1,7 +1,7 @@
 [
  {
   "titre": "L'en-tête",
-  "consigne": "Affiche seulement la première ligne de livraisons.csv : les noms de colonnes.",
+  "consigne": "Afficher seulement la première ligne de livraisons.csv : les noms de colonnes.",
   "indice": "head -n 1",
   "code": null,
   "solution": "cd projet_livraisons/donnees\nhead -n 1 livraisons.csv",
@@ -16,7 +16,7 @@
  },
  {
   "titre": "Tout un petit fichier",
-  "consigne": "Affiche tout le fichier notes.txt de Telechargements.",
+  "consigne": "Afficher tout le fichier notes.txt de Telechargements.",
   "indice": "cat ~/Telechargements/notes.txt",
   "code": null,
   "solution": "cat ~/Telechargements/notes.txt",
@@ -31,7 +31,7 @@
  },
  {
   "titre": "Les dernières livraisons",
-  "consigne": "Affiche les 3 dernières lignes de export_tms.csv.",
+  "consigne": "Afficher les 3 dernières lignes de export_tms.csv.",
   "indice": "tail -n 3",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ntail -n 3 export_tms.csv",
@@ -46,7 +46,7 @@
  },
  {
   "titre": "Combien de clients ?",
-  "consigne": "Compte les lignes de clients.csv.",
+  "consigne": "Compter les lignes de clients.csv.",
   "indice": "wc -l",
   "code": null,
   "solution": "cd projet_livraisons/donnees\nwc -l clients.csv",
@@ -61,7 +61,7 @@
  },
  {
   "titre": "Sans l'en-tête",
-  "consigne": "Affiche livraisons.csv sans sa première ligne : toutes les lignes à partir de la deuxième.",
+  "consigne": "Afficher livraisons.csv sans sa première ligne : toutes les lignes à partir de la deuxième.",
   "indice": "tail -n +2 commence à la ligne 2.",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ntail -n +2 livraisons.csv",
@@ -76,7 +76,7 @@
  },
  {
   "titre": "Le tour des exports",
-  "consigne": "Dans ~/Telechargements, affiche les 2 premières lignes de chaque export avec une seule commande head, puis compte les lignes de tous les CSV.",
+  "consigne": "Dans ~/Telechargements, afficher les 2 premières lignes de chaque export avec une seule commande head, puis compte les lignes de tous les CSV.",
   "indice": "head accepte plusieurs fichiers, et le joker *.csv aussi.",
   "code": null,
   "solution": "cd ~/Telechargements\nhead -n 2 *.csv\nwc -l *.csv",

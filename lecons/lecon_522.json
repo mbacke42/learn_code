@@ -4,7 +4,7 @@
   "etape": 4,
   "numero": 5,
   "titre": "Quand arrêter l'entraînement ?",
-  "intro": "Plutôt que de deviner le bon nombre d'epochs, on laisse Keras surveiller val_loss. EarlyStopping arrête l'entraînement quand val_loss ne s'améliore plus depuis patience epochs, et restore_best_weights remet les poids de la meilleure epoch. Ton TP3 utilise aussi ModelCheckpoint, qui enregistre le meilleur réseau dans un fichier pendant l'entraînement.",
+  "intro": "Plutôt que de deviner le bon nombre d'epochs, on laisse Keras surveiller val_loss. EarlyStopping arrête l'entraînement quand val_loss ne s'améliore plus depuis patience epochs, et restore_best_weights remet les poids de la meilleure epoch. Le TP3 utilise aussi ModelCheckpoint, qui enregistre le meilleur réseau dans un fichier pendant l'entraînement.",
   "deja": "Le sur-apprentissage (520) et ses freins (521).",
   "nouveau": "Les callbacks, EarlyStopping, patience et restore_best_weights.",
   "objectif": "On demande 150 epochs, mais l'entraînement s'arrête vers l'epoch 20 : la meilleure était la 10, et Keras a attendu 10 epochs de plus pour en être sûr.",
@@ -35,7 +35,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -45,7 +45,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -55,7 +55,7 @@
       "sans": "np n'existe pas."
     },
     "3": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -65,7 +65,7 @@
       "sans": "pd n'existe pas."
     },
     "4": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -75,7 +75,7 @@
       "sans": "le découpage plante."
     },
     "5": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -85,7 +85,7 @@
       "sans": "la normalisation plante."
     },
     "7": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -125,7 +125,7 @@
       "sans": "y n'existe pas."
     },
     "11": {
-      "fr": "Garde un quart pour le test.",
+      "fr": "Garder un quart pour le test.",
       "morceaux": [
         [
           "X_test",
@@ -165,7 +165,7 @@
       "sans": "données brutes."
     },
     "15": {
-      "fr": "Transforme le test.",
+      "fr": "Transformer le test.",
       "morceaux": [
         [
           "transform",
@@ -225,7 +225,7 @@
       "sans": "pas de réponse."
     },
     "21": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "adam",
@@ -253,7 +253,7 @@
       "sans": "arret n'existe pas."
     },
     "23": {
-      "fr": "Entraîne, avec le surveillant.",
+      "fr": "Entraîner, avec le surveillant.",
       "morceaux": [
         [
           "epochs=150",
@@ -301,14 +301,14 @@
       "sans": "pas de score."
     },
     "27": {
-      "fr": "Affiche l'arrêt, la meilleure epoch et la précision.",
+      "fr": "Afficher l'arrêt, la meilleure epoch et la précision.",
       "morceaux": [
         [
           "20",
           "environ : 10 + 10 de patience"
         ]
       ],
-      "sans": "tu ne vois pas le résultat."
+      "sans": "on ne voit pas le résultat."
     }
   },
   "deviner": [
@@ -394,7 +394,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'arrêt anticipé.",
+    "consigne": "Compléter l'arrêt anticipé.",
     "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nX_train, y_train = X_train[:200], y_train[:200]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(64, activation=\"relu\"))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\narret = keras.callbacks.___(monitor=\"val_loss\", patience=10, ___=True)\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_split=0.25, ___=[arret])\nepochs_faites = len(historique.history[\"loss\"])\nmeilleure = int(np.argmin(historique.history[\"val_loss\"])) + 1\nperte, precision = model.evaluate(X_test, y_test)\nprint(epochs_faites, meilleure, precision)",
     "trous": [
       {
@@ -420,7 +420,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais l'entraînement va jusqu'à 150 epochs. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais l'entraînement va jusqu'à 150 epochs. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nX_train, y_train = X_train[:200], y_train[:200]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(64, activation=\"relu\"))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\narret = keras.callbacks.EarlyStopping(monitor=\"val_loss\", patience=10, restore_best_weights=True)\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_split=0.25)\nepochs_faites = len(historique.history[\"loss\"])\nmeilleure = int(np.argmin(historique.history[\"val_loss\"])) + 1\nperte, precision = model.evaluate(X_test, y_test)\nprint(epochs_faites, meilleure, precision)",
       "exercice": {
         "entrees": {},
@@ -446,11 +446,11 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ]
         ],
         "requis": [
@@ -460,11 +460,11 @@
           ],
           [
             "monitor\\s*=\\s*[\\\"']val_loss",
-            "Surveille val_loss : c'est elle qui remonte quand le réseau apprend par cœur."
+            "Surveiller val_loss : c'est elle qui remonte quand le réseau apprend par cœur."
           ]
         ],
         "hors_bornes": {
-          "epochs_faites": "L'entraînement va jusqu'au bout : l'arrêt anticipé ne se déclenche pas. Vérifie que EarlyStopping est bien donné à fit, dans callbacks=[...]."
+          "epochs_faites": "L'entraînement va jusqu'au bout : l'arrêt anticipé ne se déclenche pas. Vérifier que EarlyStopping est bien donné à fit, dans callbacks=[...]."
         },
         "keras": {
           "couches": [
@@ -490,7 +490,7 @@
       }
     },
     {
-      "consigne": "Celui-ci s'arrête, mais il garde un réseau qui a déjà commencé à apprendre par cœur. Trouve pourquoi.",
+      "consigne": "Celui-ci s'arrête, mais il garde un réseau qui a déjà commencé à apprendre par cœur. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nX_train, y_train = X_train[:200], y_train[:200]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(64, activation=\"relu\"))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\narret = keras.callbacks.EarlyStopping(monitor=\"val_loss\", patience=10)\nhistorique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_split=0.25, callbacks=[arret])\nepochs_faites = len(historique.history[\"loss\"])\nmeilleure = int(np.argmin(historique.history[\"val_loss\"])) + 1\nperte, precision = model.evaluate(X_test, y_test)\nprint(epochs_faites, meilleure, precision)",
       "exercice": {
         "entrees": {},
@@ -516,11 +516,11 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ]
         ],
         "requis": [
@@ -530,11 +530,11 @@
           ],
           [
             "monitor\\s*=\\s*[\\\"']val_loss",
-            "Surveille val_loss : c'est elle qui remonte quand le réseau apprend par cœur."
+            "Surveiller val_loss : c'est elle qui remonte quand le réseau apprend par cœur."
           ]
         ],
         "hors_bornes": {
-          "epochs_faites": "L'entraînement va jusqu'au bout : l'arrêt anticipé ne se déclenche pas. Vérifie que EarlyStopping est bien donné à fit, dans callbacks=[...]."
+          "epochs_faites": "L'entraînement va jusqu'au bout : l'arrêt anticipé ne se déclenche pas. Vérifier que EarlyStopping est bien donné à fit, dans callbacks=[...]."
         },
         "keras": {
           "couches": [
@@ -561,7 +561,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Reprends le code de la leçon avec une patience de 5 au lieu de 10, sans rien changer d'autre. Range le nombre d'epochs faites dans epochs_faites et affiche-le.",
+    "consigne": "Reprendre le code de la leçon avec une patience de 5 au lieu de 10, sans rien changer d'autre. Ranger le nombre d'epochs faites dans epochs_faites et l'afficher.",
     "indices": [
       "patience=5",
       "epochs_faites = len(historique.history[\"loss\"])",
@@ -587,21 +587,21 @@
       "interdits": [
         [
           "fit_transform\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ],
         [
           "\\.fit\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ]
       ],
       "requis": [
         [
           "patience\\s*=\\s*5\\b",
-          "Prends patience=5."
+          "Prendre patience=5."
         ],
         [
           "restore_best_weights\\s*=\\s*True",
-          "Garde restore_best_weights=True."
+          "Garder restore_best_weights=True."
         ]
       ],
       "bravo": "C'est juste : l'entraînement s'arrête vers l'epoch 15, plus tôt qu'avec une patience de 10.",

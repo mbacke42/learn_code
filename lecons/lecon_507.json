@@ -7,7 +7,7 @@
   "intro": "Pour faire baisser la perte, on regarde la pente : si elle est positive, on recule ; si elle est négative, on avance. Chaque pas vaut taux × pente. C'est la descente de gradient. Ici, le coût (w − 3)² a son minimum en w = 3.",
   "deja": "La perte : un nombre qui dit à quel point on se trompe.",
   "nouveau": "La descente de gradient, et le rôle du taux d'apprentissage.",
-  "objectif": "Bouge le taux : petit, la descente est lente ; trop grand, w saute par-dessus le minimum, puis s'envole.",
+  "objectif": "Bouger le taux : petit, la descente est lente ; trop grand, w saute par-dessus le minimum, puis s'envole.",
   "code": "w = 0.0\ntaux = 0.1\nfor etape in range(15):\n    cout = (w - 3) ** 2\n    pente = 2 * (w - 3)\n    w = w - taux * pente\nprint(w, cout)",
   "dessin": {
     "descente": {
@@ -131,14 +131,14 @@
       "sans": "w ne bouge jamais."
     },
     "7": {
-      "fr": "Affiche le w final et le dernier coût.",
+      "fr": "Afficher le w final et le dernier coût.",
       "morceaux": [
         [
           "2.89",
           "w est presque arrivé en 3"
         ]
       ],
-      "sans": "tu ne vois pas le résultat."
+      "sans": "on ne voit pas le résultat."
     }
   },
   "deviner": [
@@ -224,7 +224,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la descente de gradient.",
+    "consigne": "Compléter la descente de gradient.",
     "code": "w = 0.0\ntaux = 0.1\nfor etape in ___(15):\n    cout = (w - 3) ** 2\n    pente = ___ * (w - 3)\n    w = w ___ taux * pente\nprint(w, cout)",
     "trous": [
       {
@@ -250,7 +250,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code ne plante pas, mais w s'éloigne du minimum. Trouve pourquoi.",
+      "consigne": "Ce code ne plante pas, mais w s'éloigne du minimum. Trouver pourquoi.",
       "code": "w = 0.0\ntaux = 0.1\nfor etape in range(15):\n    cout = (w - 3) ** 2\n    pente = 2 * (w - 3)\n    w = w + taux * pente\nprint(w, cout)",
       "exercice": {
         "entrees": {
@@ -287,7 +287,7 @@
       }
     },
     {
-      "consigne": "Celui-ci descend bien, mais vers le mauvais endroit. Trouve pourquoi.",
+      "consigne": "Celui-ci descend bien, mais vers le mauvais endroit. Trouver pourquoi.",
       "code": "w = 0.0\ntaux = 0.1\nfor etape in range(15):\n    cout = (w - 3) ** 2\n    pente = 2 * (w + 3)\n    w = w - taux * pente\nprint(w, cout)",
       "exercice": {
         "entrees": {
@@ -325,11 +325,11 @@
     }
   ],
   "ecrire": {
-    "consigne": "Fais descendre le coût (w + 2) ** 2 + 1. Pars de w = 5.0, avec taux = 0.2 et 20 pas. À chaque pas, calcule la pente 2 * (w + 2), puis fais le pas. Affiche le w final.",
+    "consigne": "Faire descendre le coût (w + 2) ** 2 + 1. Partir de w = 5.0, avec taux = 0.2 et 20 pas. À chaque pas, calcule la pente 2 * (w + 2), puis faire le pas. Afficher le w final.",
     "indices": [
       "Le même code, avec un autre coût et une autre pente.",
       "La pente est la dérivée du coût : le + 1 disparaît.",
-      "Le minimum est en w = −2 : tu dois en être très près."
+      "Le minimum est en w = −2 : on doit en être très près."
     ],
     "suivre": [
       "w"

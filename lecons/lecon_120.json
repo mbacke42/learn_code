@@ -9,8 +9,8 @@
  "deja": "Convertir, remplir, enlever les doubles et créer des colonnes.",
  "nouveau": "Enchaîner les étapes d'un nettoyage, dans le bon ordre.",
  "ecrire": {
-  "titre": "À toi de jouer",
-  "consigne": "Nettoie donnees/export.csv dans cet ordre. 1 : compte, puis enlève les lignes répétées à l'identique. 2 : convertis date en dates et poids en nombres. 3 : remplis les retards vides avec la médiane. 4 : enlève les lignes où il reste un trou. Ton programme doit marcher aussi avec un autre export.",
+  "titre": "À faire",
+  "consigne": "Nettoyer donnees/export.csv dans cet ordre. 1 : compter, puis enlever les lignes répétées à l'identique. 2 : convertir date en dates et poids en nombres. 3 : remplir les retards vides avec la médiane. 4 : enlever les lignes où il reste un trou. Le programme doit marcher aussi avec un autre export.",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/export.csv\")\nprint(export)\n",
   "objectifs": [
    [
@@ -124,10 +124,10 @@
     {
      "nom": "doubles",
      "valeur": 0,
-     "message": "Tu comptes après avoir enlevé les doubles. Compte d'abord."
+     "message": "On compte après avoir enlevé les doubles. Compter d'abord."
     }
    ],
-   "bravo": "Bravo, l'étape « Nettoyer » est terminée. Ton nettoyage marche aussi sur un autre export : je l'ai essayé.",
+   "bravo": "Bravo, l'étape « Nettoyer » est terminée. Le nettoyage marche aussi sur un autre export : c'est vérifié.",
    "fichiers": [
     "donnees/export.csv"
    ]

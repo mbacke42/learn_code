@@ -9,13 +9,13 @@
  "numero": 1,
  "titre": "Comment tester beaucoup de cas sans copier-coller ?",
  "sujet": "@pytest.mark.parametrize",
- "intro": "Écrire un test par cas finit en dizaines de fonctions presque identiques. @pytest.mark.parametrize écrit le test une seule fois, avec des paramètres, et donne la liste des cas : pytest lance le test une fois par ligne de la liste, comme si tu avais écrit quatre tests. Dans le rapport, chaque cas apparaît à part, avec ses valeurs : si un seul cas échoue, tu sais lequel.",
+ "intro": "Écrire un test par cas finit en dizaines de fonctions presque identiques. @pytest.mark.parametrize écrit le test une seule fois, avec des paramètres, et donne la liste des cas : pytest lance le test une fois par ligne de la liste, comme si on avait écrit quatre tests. Dans le rapport, chaque cas apparaît à part, avec ses valeurs : si un seul cas échoue, on sait lequel.",
  "deja": "Les étapes « Premiers tests » et « Bien tester ».",
  "nouveau": "@pytest.mark.parametrize(\"noms\", [cas…]) pour lancer un même test sur plusieurs cas.",
  "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [\n    (0, 5),\n    (10, 6),\n    (50, 10),\n    (30, 8),\n])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)",
  "explications": {
   "8": {
-   "fr": "Un seul test, quatre cas : pytest le lance quatre fois, une par ligne de la liste. Regarde le tableau : chaque cas a sa ligne.",
+   "fr": "Un seul test, quatre cas : pytest le lance quatre fois, une par ligne de la liste. Regarder le tableau : chaque cas a sa ligne.",
    "morceaux": [
     [
      "@pytest.mark.parametrize",
@@ -96,7 +96,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le test paramétré.",
+  "consigne": "Compléter le test paramétré.",
   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.___(\"poids, ___\", [\n    (0, 5),\n    (10, ___),\n    (50, 10),\n    (30, 8),\n])\ndef test_prix(___, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)",
   "trous": [
    {
@@ -137,7 +137,7 @@
    }
   },
   {
-   "consigne": "Trois tests copiés-collés. Remplace-les par un seul test paramétré, test_prix, avec les mêmes cas.",
+   "consigne": "Trois tests copiés-collés. Les remplacer par un seul test paramétré, test_prix, avec les mêmes cas.",
    "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_0():\n    assert prix_livraison(0) == pytest.approx(5)\n\n\ndef test_10():\n    assert prix_livraison(10) == pytest.approx(6)\n\n\ndef test_50():\n    assert prix_livraison(50) == pytest.approx(10)\n",
    "exercice": {
     "tests_py": true,
@@ -146,13 +146,13 @@
     "requis": [
      [
       "parametrize",
-      "Utilise @pytest.mark.parametrize."
+      "Utiliser @pytest.mark.parametrize."
      ]
     ],
     "interdits": [
      [
       "def test_0\\b",
-      "Il reste test_0 : remplace les trois tests."
+      "Il reste test_0 : remplacer les trois tests."
      ]
     ]
    }
@@ -187,7 +187,7 @@
    "requis": [
     [
      "parametrize",
-     "Utilise parametrize."
+     "Utiliser parametrize."
     ]
    ]
   }

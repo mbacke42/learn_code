@@ -41,7 +41,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -51,7 +51,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -61,7 +61,7 @@
       "sans": "pd n'existe pas."
     },
     "3": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -71,7 +71,7 @@
       "sans": "le découpage plante."
     },
     "4": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -111,7 +111,7 @@
       "sans": "y n'existe pas."
     },
     "9": {
-      "fr": "Garde un quart pour le test.",
+      "fr": "Garder un quart pour le test.",
       "morceaux": [
         [
           "stratify=y",
@@ -141,7 +141,7 @@
       "sans": "données brutes."
     },
     "12": {
-      "fr": "Transforme le test.",
+      "fr": "Transformer le test.",
       "morceaux": [
         [
           "transform",
@@ -161,7 +161,7 @@
       "sans": "pertes n'existe pas."
     },
     "14": {
-      "fr": "Essaie 6 taux, chacun 10 fois plus grand que le précédent ou presque.",
+      "fr": "Essayer 6 taux, chacun 10 fois plus grand que le précédent ou presque.",
       "morceaux": [
         [
           "0.0001",
@@ -235,7 +235,7 @@
       "sans": "pas de réponse."
     },
     "21": {
-      "fr": "Compile avec SGD et le taux du tour.",
+      "fr": "Compiler avec SGD et le taux du tour.",
       "morceaux": [
         [
           "learning_rate=taux",
@@ -245,7 +245,7 @@
       "sans": "fit refuse."
     },
     "22": {
-      "fr": "Entraîne 30 epochs.",
+      "fr": "Entraîner 30 epochs.",
       "morceaux": [
         [
           "epochs=30",
@@ -265,7 +265,7 @@
       "sans": "perte n'existe pas."
     },
     "24": {
-      "fr": "Range la perte de ce taux.",
+      "fr": "Ranger la perte de ce taux.",
       "morceaux": [
         [
           "pertes[taux]",
@@ -275,7 +275,7 @@
       "sans": "le résultat est perdu."
     },
     "25": {
-      "fr": "Affiche les six pertes.",
+      "fr": "Afficher les six pertes.",
       "morceaux": [
         [
           "0.72",
@@ -286,7 +286,7 @@
           "à 1 : le plus bas"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -372,7 +372,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la comparaison des taux.",
+    "consigne": "Compléter la comparaison des taux.",
     "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, ___]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(___=taux))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"___\"][-1]\n    pertes[taux] = perte\nprint(pertes)",
     "trous": [
       {
@@ -398,7 +398,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais les six courbes sont identiques. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais les six courbes sont identiques. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, 3.0]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(learning_rate=0.01))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[taux] = perte\nprint(pertes)",
       "exercice": {
         "entrees": {},
@@ -428,15 +428,15 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "(?m)^keras\\.utils\\.set_random_seed",
-            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Le fixer au début de chaque tour."
           ]
         ],
         "keras": {
@@ -463,14 +463,14 @@
         "requis": [
           [
             "learning_rate\\s*=\\s*taux",
-            "Le taux du tour n'est pas utilisé : SGD reçoit toujours 0.01. Donne-lui learning_rate=taux."
+            "Le taux du tour n'est pas utilisé : SGD reçoit toujours 0.01. Lui donner learning_rate=taux."
           ]
         ],
         "bravo": "Réparé : chaque réseau descend avec le taux de son tour."
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais il ne reste qu'un taux dans pertes. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais il ne reste qu'un taux dans pertes. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor taux in [0.0001, 0.001, 0.01, 0.1, 1.0, 3.0]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(8, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=keras.optimizers.SGD(learning_rate=taux))\n    historique = model.fit(X_train, y_train, epochs=30, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\npertes[taux] = perte\nprint(pertes)",
       "exercice": {
         "entrees": {},
@@ -500,15 +500,15 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "(?m)^keras\\.utils\\.set_random_seed",
-            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Le fixer au début de chaque tour."
           ]
         ],
         "keras": {
@@ -537,7 +537,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Entraîne une seule fois le même réseau avec un taux qui décroît. Sur le diabète normalisé, après keras.utils.set_random_seed(1), crée plan = keras.optimizers.schedules.ExponentialDecay(0.5, decay_steps=15, decay_rate=0.9), compile le réseau Dense(12, relu), Dense(8, relu), Dense(1, sigmoid) avec keras.optimizers.SGD(learning_rate=plan), et entraîne 30 epochs par paquets de 32. Range la dernière perte dans perte et affiche-la.",
+    "consigne": "Entraîner une seule fois le même réseau avec un taux qui décroît. Sur le diabète normalisé, après keras.utils.set_random_seed(1), crée plan = keras.optimizers.schedules.ExponentialDecay(0.5, decay_steps=15, decay_rate=0.9), compile le réseau Dense(12, relu), Dense(8, relu), Dense(1, sigmoid) avec keras.optimizers.SGD(learning_rate=plan), et entraîne 30 epochs par paquets de 32. Ranger la dernière perte dans perte et l'afficher.",
     "indices": [
       "Le plan remplace le nombre : SGD(learning_rate=plan).",
       "decay_steps compte les corrections, pas les epochs : ici 18 corrections par epoch.",
@@ -563,11 +563,11 @@
       "interdits": [
         [
           "fit_transform\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ],
         [
           "\\.fit\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ]
       ],
       "requis": [

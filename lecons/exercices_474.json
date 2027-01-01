@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le dernier commit",
-  "consigne": "Affiche le détail du dernier commit.",
+  "consigne": "Afficher le détail du dernier commit.",
   "indice": "git show, avec ou sans HEAD.",
   "solution": "git show",
   "pourquoi": "Sans rien d'autre, git show montre HEAD : le dernier commit.",
@@ -20,7 +20,7 @@
  },
  {
   "titre": "Qui a touché au script ?",
-  "consigne": "Affiche, une ligne par commit, l'historique du seul fichier analyse.py.",
+  "consigne": "Afficher, une ligne par commit, l'historique du seul fichier analyse.py.",
   "indice": "git log --oneline -- analyse.py",
   "solution": "git log --oneline -- analyse.py",
   "pourquoi": "Les quatre commits l'ont touché ; avec README.md, il n'y en aurait qu'un.",
@@ -44,7 +44,7 @@
  },
  {
   "titre": "Retrouver le nettoyage",
-  "consigne": "Affiche le détail du commit qui enlève les retards négatifs, sans écrire son hash : compte depuis HEAD.",
+  "consigne": "Afficher le détail du commit qui enlève les retards négatifs, sans écrire son hash : compter depuis HEAD.",
   "indice": "C'est l'avant-dernier : HEAD~1.",
   "solution": "git show HEAD~1",
   "pourquoi": "HEAD~1 désigne le parent de HEAD : un nom qui marche dans n'importe quel dépôt.",

@@ -14,15 +14,15 @@ Dans un terminal ouvert dans ce dossier :
 docker compose up --build
 ```
 
-Puis ouvre http://localhost:8765. La première construction prend plusieurs minutes : Python, Java, Git,
+Puis ouvrir http://localhost:8765. La première construction prend plusieurs minutes : Python, Java, Git,
 Spark et les bibliothèques de machine learning et de réseaux de neurones (Keras avec JAX) pèsent environ
 2,5 à 3,5 Go. Les fois suivantes, `docker compose up` suffit.
 
 - Toutes les leçons marchent, sans rien installer d'autre.
-- Ta progression est rangée dans le dossier `sauvegarde/`, sur ton ordinateur. Elle survit quand tu reconstruis l'image.
-- Après une modification du code ou des leçons, relance avec `--build`.
+- La progression est rangée dans le dossier `sauvegarde/`, sur l'ordinateur. Elle survit quand on reconstruit l'image.
+- Après une modification du code ou des leçons, relancer avec `--build`.
 - Pour arrêter : Ctrl + C, ou `docker compose down`.
-- L'application reste accessible seulement depuis ton ordinateur.
+- L'application reste accessible seulement depuis l'ordinateur.
 
 ### 2. Avec Python, directement
 
@@ -33,29 +33,29 @@ prend plusieurs minutes ; elles vont dans le dossier `.venv`, rien n'est ajouté
 | Système | Ce qu'il faut faire |
 |---|---|
 | **Mac** | Dans le terminal (ou celui de VS Code), depuis ce dossier : `bash lancer.sh`. Python et Git viennent avec les outils de développement d'Apple : s'ils manquent, le Mac propose de les installer. |
-| **Windows** | Double-clique sur `lancer.bat` (ou tape `lancer.bat` dans un terminal ouvert dans ce dossier). Pendant l'installation de Python, coche « Add python.exe to PATH ». Pour Git, installe « Git for Windows ». |
+| **Windows** | Double-cliquer sur `lancer.bat` (ou taper `lancer.bat` dans un terminal ouvert dans ce dossier). Pendant l'installation de Python, cocher « Add python.exe to PATH ». Pour Git, installer « Git for Windows ». |
 | **Linux** | `bash lancer.sh`. Si besoin : `sudo apt install python3-venv git` (Debian, Ubuntu). |
 
-L'application s'ouvre dans ton navigateur : http://127.0.0.1:8765. Pour l'arrêter : Ctrl + C.
+L'application s'ouvre dans le navigateur : http://127.0.0.1:8765. Pour l'arrêter : Ctrl + C.
 
 Ce qu'il faut savoir selon le système :
 
 - **PySpark a besoin de Java.** Il est installé tout seul dans `.venv` sur Mac, sur Windows et sur les PC Linux
-  (processeurs Intel ou AMD). Sur un Linux à processeur ARM, installe Java 17 : `sudo apt install openjdk-17-jre-headless`.
+  (processeurs Intel ou AMD). Sur un Linux à processeur ARM, installer Java 17 : `sudo apt install openjdk-17-jre-headless`.
 - **Sous Windows, Spark ne sait pas écrire de fichiers** sans un outil en plus (winutils). Les leçons PySpark
-  marchent, sauf l'écriture du mini-projet final : pour celui-là, utilise Docker.
+  marchent, sauf l'écriture du mini-projet final : pour celui-là, utiliser Docker.
 - **XGBoost sur Mac** a besoin d'un composant que `lancer.sh` relie tout seul. Si un message le demande : `brew install libomp`.
 
 Les deux façons ne partagent pas la même progression : `progression.json` pour l'une,
-`sauvegarde/progression.json` pour l'autre. Pour passer de l'une à l'autre, copie ce fichier.
+`sauvegarde/progression.json` pour l'autre. Pour passer de l'une à l'autre, copier ce fichier.
 
 ## Partager l'application
 
 Partage le dossier sans `.venv`, `progression.json` ni `sauvegarde/` : chacun recrée les siens au premier
 lancement. Avec Git, c'est automatique (ils sont dans `.gitignore`), et `.gitattributes` garde des fins de
-ligne justes entre Mac, Windows et Linux. En zip, supprime ces trois éléments avant de compresser.
+ligne justes entre Mac, Windows et Linux. En zip, supprimer ces trois éléments avant de compresser.
 
-Si un camarade a une erreur, demande-lui le message complet affiché dans le terminal.
+Si un camarade a une erreur, lui demander le message complet affiché dans le terminal.
 
 ## Les fichiers
 
@@ -63,16 +63,16 @@ Si un camarade a une erreur, demande-lui le message complet affiché dans le ter
 |---|---|
 | `lancer.sh`, `lancer.bat` | Installent les bibliothèques si besoin, puis lancent l'application (Mac et Linux ; Windows) |
 | `mac_xgboost.sh` | Relie XGBoost à un composant déjà présent dans ce dossier (Mac) |
-| `app.py` | Le serveur : reçoit ton code, renvoie le résultat, garde ta progression |
-| `moteur.py` | Exécute ton code ligne par ligne et explique chaque ligne |
+| `app.py` | Le serveur : reçoit le code, renvoie le résultat, garde la progression |
+| `moteur.py` | Exécute le code ligne par ligne et explique chaque ligne |
 | `dessins.py` | Suit scikit-learn et Keras pour dessiner le modèle à chaque étape |
 | `ouvrier_keras.py` | Garde Keras chargé entre deux exécutions : la première prend 10 à 20 secondes, les suivantes quelques secondes |
 | `moteur_spark.py` | Démarre Spark, et prépare le dessin du plan et des partitions |
-| `moteur_sql.py` | Exécute tes requêtes SQL et montre chaque étape |
-| `donnees/` | Les données des leçons. Les réseaux de neurones utilisent celles de tes TP : sonar, graines, diabète, logements. Les autres sont inventées : livraisons, retards, pannes, clients, adresses, trajets, capteurs, quartiers, durées, attentes, commandes, tournées, départs, relevés, scans, export, courses, villes, délais, mois, et les dossiers colis et brut pour PySpark, sql pour le SQL |
-| `lecons/` | Les leçons et leurs exercices, en texte : tu peux les modifier |
+| `moteur_sql.py` | Exécute les requêtes SQL et montre chaque étape |
+| `donnees/` | Les données des leçons. Les réseaux de neurones utilisent celles des TP : sonar, graines, diabète, logements. Les autres sont inventées : livraisons, retards, pannes, clients, adresses, trajets, capteurs, quartiers, durées, attentes, commandes, tournées, départs, relevés, scans, export, courses, villes, délais, mois, et les dossiers colis et brut pour PySpark, sql pour le SQL |
+| `lecons/` | Les leçons et leurs exercices, en texte : on peut les modifier |
 | `lecons/lexique.json` | Le lexique : 172 notions, chacune avec sa définition, à quoi elle sert concrètement, un exemple chiffré, ce qu'il ne faut pas confondre et les leçons où la voir |
-| `outils/lexique/` | Le programme qui écrit `lexique.json` : une fiche par notion, rangées par thème. Pour ajouter ou corriger une notion, modifie le fichier du thème, puis lance `python3 outils/lexique/lexique.py` |
+| `outils/lexique/` | Le programme qui écrit `lexique.json` : une fiche par notion, rangées par thème. Pour ajouter ou corriger une notion, modifier le fichier du thème, puis lance `python3 outils/lexique/lexique.py` |
 | `moteur_docker.py` | Un Docker simulé pour les leçons Docker : il suit les vraies règles (images, conteneurs, ports, variables, volumes) et répond comme le vrai, mais instantanément et sans internet |
 | `moteur_docker_image.py` | La construction des images du Docker simulé : le Dockerfile, ses couches et son cache, pip, et le vrai code Python lancé dans un conteneur (scripts, API FastAPI) |
 | `moteur_projet.py` | Les missions Python du projet Docker : le modèle enregistré avec joblib et l'API FastAPI, exécutés pour de vrai |
@@ -81,14 +81,14 @@ Si un camarade a une erreur, demande-lui le message complet affiché dans le ter
 | `outils/docker/` | Les programmes qui écrivent les leçons Docker et vérifient chaque exercice avec le simulateur |
 | `moteur_git.py` | Les leçons Git : le vrai Git, lancé dans un dossier temporaire isolé, avec un faux GitHub ; il lit l'état du dépôt après chaque commande pour le dessin |
 | `outils/git/` | Les programmes qui écrivent les leçons Git et vérifient chaque exercice avec le vrai Git |
-| `outils/cours/`, `outils/aide/` | Les programmes qui écrivent `static/contenus/cours.json` (les cours ; les modèles sont dans `outils/cours/modeles.py`) et `static/contenus/aide.json` (les aide-mémoire). Pour corriger un texte, modifie le programme puis lance `python3 outils/cours/cours.py` ou `python3 outils/aide/aide.py` |
+| `outils/cours/`, `outils/aide/` | Les programmes qui écrivent `static/contenus/cours.json` (les cours ; les modèles sont dans `outils/cours/modeles.py`) et `static/contenus/aide.json` (les aide-mémoire). Pour corriger un texte, modifier le programme puis lance `python3 outils/cours/cours.py` ou `python3 outils/aide/aide.py` |
 | `bibliotheque/ia/` | La bibliothèque des leçons d'IA : tokeniseur BPE, embeddings de démonstration, LLM simulé, base de documents, outils d'agent |
 | `donnees/ia/` | Les procédures inventées de l'entreprise, 200 réclamations de clients classées (`reclamations.csv`, écrit par `outils/ia/reclamations.py`), des messages et le jeu de test des leçons d'IA |
 | `outils/ia/` | Les programmes qui écrivent les leçons d'IA et vérifient chaque exercice avec le vrai moteur (`python3 outils/ia/ia.py`) |
-| `bibliotheque/web/` | La bibliothèque des leçons d'API : `demander(app, "/adresse")` interroge ton application FastAPI comme curl, sans lancer de serveur, et une petite API de suivi des colis toute faite |
+| `bibliotheque/web/` | La bibliothèque des leçons d'API : `demander(app, "/adresse")` interroge l'application FastAPI comme curl, sans lancer de serveur, et une petite API de suivi des colis toute faite |
 | `outils/api/` | Les programmes qui écrivent l'étape « Construire une API » (leçons 435 à 439, avant le projet Docker) et vérifient chaque exercice avec le vrai FastAPI (`python3 outils/api/api.py`) |
 | `outils/terminal/` | Les programmes qui écrivent l'outil Terminal (leçons 801 à 843) et vérifient chaque exercice avec le vrai moteur du terminal (`python3 outils/terminal/terminal.py`) |
-| `moteur_pytest.py` | Les leçons pytest : lance le vrai pytest sur ton fichier de tests, dans un processus à part, et prépare le tableau des tests ; il vérifie aussi que tes tests attrapent des versions cassées de la fonction |
+| `moteur_pytest.py` | Les leçons pytest : lance le vrai pytest sur le fichier de tests, dans un processus à part, et prépare le tableau des tests ; il vérifie aussi que les tests attrapent des versions cassées de la fonction |
 | `outils/tests_py/` | Les programmes qui écrivent l'outil pytest (leçons 901 à 933) et vérifient chaque exercice avec le vrai pytest (`python3 outils/tests_py/tests_py.py`) |
 | `outils/modules/` | Range les leçons dans les modules et les étapes : « Outils » (Terminal, Git, Docker, FastAPI, pytest) et « Ingénierie de données » (SQL, modélisation, qualité, formats, ETL, orchestration, PySpark). Les autres générateurs le relancent tout seuls ; à la main : `python3 outils/modules/modules.py` |
 | `outils/donnees/` | Les programmes qui écrivent les étapes d'ingénierie de données entre le SQL et PySpark (leçons 701 à 743) et vérifient chaque exercice avec le vrai moteur (`python3 outils/donnees/donnees.py`) |
@@ -97,48 +97,48 @@ Si un camarade a une erreur, demande-lui le message complet affiché dans le ter
 | `static/rubriques.js` | Les pages Cours, Simulateurs et Aide-mémoire. Les simulateurs y sont calculés directement, sans serveur |
 | `static/katex/` | KaTeX, qui affiche les formules de maths, avec sa licence libre |
 | `static/` | La page : HTML, CSS, JavaScript. Les polices (Rubik pour les titres, Inter pour le texte, JetBrains Mono pour le code) sont dans `static/polices/`, avec leur licence libre : l'appli n'a pas besoin d'internet pour les afficher |
-| `resultats/` | Créé par les leçons qui écrivent des fichiers (Parquet, partitions, le dernier projet PySpark). Tu peux le supprimer |
+| `resultats/` | Créé par les leçons qui écrivent des fichiers (Parquet, partitions, le dernier projet PySpark). On peut le supprimer |
 | `Dockerfile`, `compose.yaml` | Pour lancer l'application dans Docker |
 | `.gitignore`, `.gitattributes` | Ce que Git ne garde pas, et les fins de ligne selon le système |
-| `progression.json` | Créé quand tu réussis une étape. Supprime-le pour repartir de zéro |
+| `progression.json` | Créé quand on réussit une étape. Le supprimer pour repartir de zéro |
 
 Supprimer `.venv` enlève tout ce qui a été installé, et `lancer.sh` ou `lancer.bat` le recrée.
 
-Ton code s'exécute vraiment sur ton ordinateur, comme dans un terminal. Ne colle pas dans
-« Mon code » un programme que tu ne connais pas.
+Le code s'exécute vraiment sur l'ordinateur, comme dans un terminal. Ne pas coller dans
+« Mon code » un programme inconnu.
 
 ## Les leçons Terminal
 
-Dans le module « Outils », outil Terminal : c'est le premier, et il se fait dès la fin des Fondements. Tu tapes des commandes
+Dans le module « Outils », outil Terminal : c'est le premier, et il se fait dès la fin des Fondements. On tape des commandes
 (pwd, cd, ls, mkdir, cp, mv, rm, cat, head, grep, sort, uniq, cut, le tuyau |, > et >>, les variables, les scripts, python3), une par ligne.
 Le terminal est simulé en Python (moteur_terminal.py) : il travaille sur de vrais fichiers, dans un dossier personnel temporaire
 (/home/eleve) effacé après chaque essai. Il marche pareil sur Mac, Windows et Linux, même sans bash. Le dessin montre l'arbre
-des dossiers, l'endroit où tu es, ce qui apparaît ou disparaît, et chaque étage d'un tuyau.
+des dossiers, l'endroit où on est, ce qui apparaît ou disparaît, et chaque étage d'un tuyau.
 
 ## Les leçons pytest
 
-Dans le module « Outils », outil pytest : il se fait après les Fondements (et la leçon 932 utilise FastAPI). Tu écris des tests
+Dans le module « Outils », outil pytest : il se fait après les Fondements (et la leçon 932 utilise FastAPI). On écrit des tests
 (assert, approx, raises, parametrize, fixtures, tmp_path, TestClient) sur les fonctions des livraisons, et l'appli lance le vrai pytest.
 Le dessin montre chaque test, réussi ou échoué, avec ce qui a été obtenu et ce qui était attendu. Dans les exercices « attrape le bug »,
-l'appli remplace ta fonction par des versions cassées : tes tests doivent les faire échouer toutes.
+l'appli remplace la fonction par des versions cassées : les tests doivent les faire échouer toutes.
 
 ## Les leçons Docker
 
-Dans le module « Outils », outil Docker (chaque outil se débloque indépendamment des autres). Tu tapes des commandes `docker` (et `curl` pour tester un
-port), une par ligne. Le Docker de l'appli est simulé : rien n'est installé ni téléchargé sur ton ordinateur,
+Dans le module « Outils », outil Docker (chaque outil se débloque indépendamment des autres). On tape des commandes `docker` (et `curl` pour tester un
+port), une par ligne. Le Docker de l'appli est simulé : rien n'est installé ni téléchargé sur l'ordinateur,
 et chaque commande montre ce qu'elle change sur la machine : les images, les conteneurs, les ports, les volumes.
-Les messages sont ceux du vrai Docker, expliqués en français. Pour essayer en vrai, installe Docker Desktop.
+Les messages sont ceux du vrai Docker, expliqués en français. Pour essayer en vrai, installer Docker Desktop.
 
 Le parcours Docker : image et conteneur, écrire un Dockerfile, ports, variables et volumes, l'étape « Construire une API » avec FastAPI, le projet
-« Mettre ton modèle de retard en Docker » (une vraie API FastAPI), Docker Compose, puis les bonnes pratiques
+« Mettre le modèle de retard en Docker » (une vraie API FastAPI), Docker Compose, puis les bonnes pratiques
 et un mini-projet ETL. Le code Python des conteneurs tourne pour de vrai ; la base PostgreSQL est simulée.
 
 ## Les leçons Git
 
-Dans le module « Outils », outil Git : tu peux le commencer dès la fin des Fondements. Tu tapes des commandes `git` (et `echo`, `cat`, `ls`,
+Dans le module « Outils », outil Git : on peut le commencer dès la fin des Fondements. On tape des commandes `git` (et `echo`, `cat`, `ls`,
 `mkdir`, `rm`, `mv`, `cd` pour les fichiers), une par ligne. C'est le vrai Git, lancé dans un dossier
-temporaire effacé après chaque exécution : tes vrais projets ne sont jamais touchés. Le dessin montre les
-trois zones (ton dossier, la zone d'attente, le dépôt), le graphe des commits et ses branches, et un faux
+temporaire effacé après chaque exécution : les vrais projets ne sont jamais touchés. Le dessin montre les
+trois zones (le dossier, la zone d'attente, le dépôt), le graphe des commits et ses branches, et un faux
 GitHub pour `push`, `pull` et `clone`, sans compte ni internet.
 
 Pour que tout le monde voie la même chose sur Mac, Windows et Linux, l'appli ignore la configuration Git de
@@ -150,7 +150,7 @@ Le parcours Git a trois étapes de quatre leçons :
 - **Premiers pas** : créer un dépôt, enregistrer des versions, choisir ce qui part dans un commit, relire l'historique.
 - **Voir et défaire** : `git diff`, `git restore`, `git revert`, `git commit --amend`, le fichier `.gitignore`.
 - **Les branches et GitHub** : `git switch -c`, `git merge`, régler un conflit, puis `push`, `clone` et `pull`
-  avec un faux GitHub (tu joues aussi le collègue, dans un deuxième dossier).
+  avec un faux GitHub (on joue aussi le collègue, dans un deuxième dossier).
 
 ## Les leçons d'ingénierie d'IA
 
@@ -177,7 +177,7 @@ exercices. Il a les défauts des vrais modèles (réponses vagues à un prompt v
 contexte, injections de prompt), pour qu'on apprenne à s'en protéger. Le tokeniseur, la recherche dans
 les documents, l'attention et les requêtes SQL sont, eux, de vrais calculs.
 
-Pour essayer un vrai modèle dans le Bac à sable, crée un fichier `.env` dans le dossier de l'appli
+Pour essayer un vrai modèle dans le Bac à sable, créer un fichier `.env` dans le dossier de l'appli
 (il n'est jamais envoyé sur Git) :
 
 ```
@@ -186,7 +186,7 @@ IA_CLE_API=ta-clé
 IA_MODELE=le-nom-du-modèle
 ```
 
-puis écris `llm = ia.LLM("vrai")`. Le vrai modèle répond aux textes ; les outils des agents restent ceux
+puis écrire `llm = ia.LLM("vrai")`. Le vrai modèle répond aux textes ; les outils des agents restent ceux
 du modèle simulé. Cette partie n'a pas pu être testée avec une vraie clé.
 
 ## Cours, simulateurs et aide-mémoire
@@ -200,7 +200,7 @@ Trois onglets en haut, à côté du parcours :
   comment il apprend, les réglages qui comptent, forces et faiblesses, le code et les questions d'entretien.
   Puis 7 chapitres d'IA générative (Transformers, embeddings, RAG, agents, évaluation, fine-tuning et LoRA,
   mise en production), et enfin les fondations : 12 chapitres de statistiques, de maths pour le ML et de théorie du ML. À droite : le sommaire, des liens vers les leçons qui mettent
-  le chapitre en pratique, et tes notes (gardées sur ton ordinateur).
+  le chapitre en pratique, et les notes (gardées sur l'ordinateur).
 - **Simulateurs** : 13 expériences à manipuler avec des curseurs : le théorème central limite,
   l'intervalle de confiance, la p-value, le taux d'apprentissage, le sur-apprentissage,
   le seuil de classification, les k plus proches voisins, la marge d'un SVM, K-means pas à pas,
@@ -210,8 +210,8 @@ Trois onglets en haut, à côté du parcours :
 
 ## Le lexique
 
-Dans les textes des leçons, les mots du lexique sont soulignés en pointillés : passe la souris dessus pour
-la définition courte, clique pour la fiche complète. Dans le code, clique sur un mot (`Dropout`, `groupby`…) :
+Dans les textes des leçons, les mots du lexique sont soulignés en pointillés : passer la souris dessus pour
+la définition courte, cliquer pour la fiche complète. Dans le code, cliquer sur un mot (`Dropout`, `groupby`…) :
 une étiquette ouvre sa fiche. L'onglet « Lexique » les montre toutes, avec une recherche et un filtre par thème.
 Les notions de Docker et de Git ne sont soulignées que dans leurs leçons : « image », « dépôt » ou « branche »
 veulent dire autre chose ailleurs. Quand un mot a deux fiches (`merge` : la jointure de pandas, la fusion
@@ -219,9 +219,9 @@ de Git), c'est celle de la leçon en cours qui s'ouvre.
 
 ## Comment on avance
 
-Le bouton de l'accueil ouvre toujours la bonne leçon : d'abord les révisions, puis la suite.
+La page d'accueil présente l'appli et propose une recherche (⌘ K sur Mac, Ctrl K ailleurs, depuis n'importe quelle page) dans les leçons, le lexique, les cours et les aide-mémoire. Sa carte « Reprendre » ouvre toujours la bonne leçon : d'abord les révisions, puis la suite.
 Une leçon s'ouvre quand la précédente est réussie. L'ordre est dans `lecons/parcours.json`.
 
 ## Licence
 
-Licence MIT (voir le fichier `LICENSE`) : tu peux utiliser, modifier et partager cette application, à condition de garder la mention du nom de l'auteur, Pape Ndiogou SEYE. Les polices et KaTeX gardent leur propre licence libre.
+Licence MIT (voir le fichier `LICENSE`) : on peut utiliser, modifier et partager cette application, à condition de garder la mention du nom de l'auteur, Pape Ndiogou SEYE. Les polices et KaTeX gardent leur propre licence libre.

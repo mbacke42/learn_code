@@ -47,7 +47,7 @@
   {
    "avant": "client.get(\"/tarif/Reims\")",
    "ligne": "Faut-il lancer uvicorn avant ?",
-   "question": "Qu'en penses-tu ?",
+   "question": "Qu'en pense-t-on ?",
    "choix": [
     [
      "Oui",
@@ -106,7 +106,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les tests de l'API.",
+  "consigne": "Compléter les tests de l'API.",
   "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = ___(app)\n\n\ndef test_ville_connue():\n    reponse = client.___(\"/tarif/Reims\")\n    assert reponse.status_code == ___\n    assert reponse.json() == {\"ville\": \"Reims\", \"prix\": 5}\n\n\ndef test_ville_inconnue():\n    reponse = client.get(\"/tarif/Paris\")\n    assert reponse.status_code == ___",
   "trous": [
    {
@@ -138,7 +138,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce test vérifie seulement le statut : la version qui renvoie le prix de Reims partout passerait. Vérifie aussi le prix de Tagnon.",
+   "consigne": "Ce test vérifie seulement le statut : la version qui renvoie le prix de Reims partout passerait. Vérifier aussi le prix de Tagnon.",
    "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_tagnon():\n    reponse = client.get(\"/tarif/Tagnon\")\n    assert reponse.status_code == 200\n",
    "exercice": {
     "tests_py": true,
@@ -154,7 +154,7 @@
    }
   },
   {
-   "consigne": "L'API renvoie un prix de 0 pour une ville inconnue au lieu d'une erreur 404. Répare la route (le test est juste).",
+   "consigne": "L'API renvoie un prix de 0 pour une ville inconnue au lieu d'une erreur 404. Réparer la route (le test est juste).",
    "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    return {\"ville\": ville, \"prix\": TARIFS.get(ville, 0)}\n\n\nclient = TestClient(app)\n\n\ndef test_ville_inconnue():\n    assert client.get(\"/tarif/Paris\").status_code == 404\n",
    "exercice": {
     "tests_py": true,
@@ -165,11 +165,11 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris les tests de l'API qui attrapent ses trois versions cassées : elle donne un prix de 0 aux villes inconnues, elle renvoie le prix de Reims partout, elle oublie la ville dans la réponse.",
+  "consigne": "Écrire les tests de l'API qui attrapent ses trois versions cassées : elle donne un prix de 0 aux villes inconnues, elle renvoie le prix de Reims partout, elle oublie la ville dans la réponse.",
   "code": "from fastapi import FastAPI, HTTPException\nfrom fastapi.testclient import TestClient\n\napp = FastAPI()\nTARIFS = {\"Reims\": 5, \"Tagnon\": 8}\n\n\n@app.get(\"/tarif/{ville}\")\ndef tarif(ville: str):\n    if ville not in TARIFS:\n        raise HTTPException(status_code=404, detail=\"ville inconnue\")\n    return {\"ville\": ville, \"prix\": TARIFS[ville]}\n\n\nclient = TestClient(app)\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "Une ville inconnue doit donner 404.",
-   "Vérifie le JSON complet de Tagnon : {\"ville\": \"Tagnon\", \"prix\": 8}."
+   "Vérifier le JSON complet de Tagnon : {\"ville\": \"Tagnon\", \"prix\": 8}."
   ],
   "exercice": {
    "tests_py": true,

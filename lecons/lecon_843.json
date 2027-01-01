@@ -22,7 +22,7 @@
  "numero": 3,
  "titre": "Comment lancer un programme Python avec des réglages ?",
  "sujet": "python3 fichier.py, sys.argv, os.environ",
- "intro": "Dans un vrai projet, on ne lance pas un script Python depuis Jupyter : on le lance dans le terminal, avec des réglages. Les valeurs écrites après le nom du fichier arrivent dans sys.argv (sys.argv[1] est la première). Les variables exportées arrivent dans os.environ. C'est exactement comme ça que Docker, un orchestrateur ou un collègue lanceront ton code.",
+ "intro": "Dans un vrai projet, on ne lance pas un script Python depuis Jupyter : on le lance dans le terminal, avec des réglages. Les valeurs écrites après le nom du fichier arrivent dans sys.argv (sys.argv[1] est la première). Les variables exportées arrivent dans os.environ. C'est exactement comme ça que Docker, un orchestrateur ou un collègue lanceront le code.",
  "deja": "Les scripts, les variables et export (leçons précédentes), et les fonctions Python.",
  "nouveau": "python3 fichier.py valeur, sys.argv pour les valeurs, os.environ pour les variables exportées, et > pour garder le résultat.",
  "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py 10\npython3 retard.py 0\nexport VILLE=Épernay\npython3 retard.py 0\npython3 retard.py 0 > resultats_epernay.txt\ncat resultats_epernay.txt",
@@ -74,7 +74,7 @@
   "17": {
    "fr": "Le programme voit maintenant VILLE : seulement Épernay.",
    "morceaux": [],
-   "sans": "tu ne verrais pas l'effet de la variable."
+   "sans": "on ne verrait pas l'effet de la variable."
   },
   "18": {
    "fr": "La sortie du programme part dans un fichier, comme pour n'importe quelle commande.",
@@ -84,7 +84,7 @@
   "19": {
    "fr": "On relit le fichier.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas le résultat."
+   "sans": "on ne vérifie pas le résultat."
   }
  },
  "deviner": [
@@ -150,7 +150,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les lancements.",
+  "consigne": "Compléter les lancements.",
   "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\n___ retard.py 10\npython3 retard.py ___\n___ VILLE=Épernay\npython3 retard.py 0\npython3 retard.py 0 ___ resultats_epernay.txt\ncat resultats_epernay.txt",
   "trous": [
    {
@@ -207,16 +207,16 @@
   }
  ],
  "ecrire": {
-  "consigne": "Dans projet_livraisons, écris le programme moyenne.py : il reçoit le nom d'un chauffeur (sys.argv[1]) et affiche son retard moyen dans donnees/livraisons.csv, sous la forme « Marc : 6.7 minutes » (arrondi à 1 décimale). Lance-le pour Marc puis pour Awa.",
+  "consigne": "Dans projet_livraisons, écrire le programme moyenne.py : il reçoit le nom d'un chauffeur (sys.argv[1]) et affiche son retard moyen dans donnees/livraisons.csv, sous la forme « Marc : 6.7 minutes » (arrondi à 1 décimale). Le lancer pour Marc puis pour Awa.",
   "indices": [
    "import csv, sys ; nom = sys.argv[1]",
-   "Avec csv.DictReader, garde les lignes où l[\"chauffeur\"] == nom, puis fais la moyenne de int(l[\"retard\"]).",
+   "Avec csv.DictReader, garder les lignes où l[\"chauffeur\"] == nom, puis faire la moyenne de int(l[\"retard\"]).",
    "print(f\"{nom} : {round(moyenne, 1)} minutes\")"
   ],
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons\ncat > moyenne.py <<'EOF'\nimport csv\nimport sys\n\nnom = sys.argv[1]\nwith open(\"donnees/livraisons.csv\") as f:\n    retards = [int(l[\"retard\"]) for l in csv.DictReader(f) if l[\"chauffeur\"] == nom]\nprint(f\"{nom} : {round(sum(retards) / len(retards), 1)} minutes\")\nEOF\npython3 moyenne.py Marc\npython3 moyenne.py Awa",
-   "bravo": "C'est juste : ton programme se règle depuis le terminal.",
+   "bravo": "C'est juste : le programme se règle depuis le terminal.",
    "verifier": [
     "sortie"
    ],

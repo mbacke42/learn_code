@@ -5,7 +5,7 @@
  "numero": 1,
  "titre": "Combien coûte mon assistant, et comment le rendre moins cher ?",
  "etapes_max": 3000,
- "intro": "En production, les mêmes questions reviennent tout le temps : « à quelle heure ouvre le dépôt ? » arrive vingt fois par jour. Inutile de payer le modèle vingt fois. Un cache garde les réponses déjà données : la deuxième fois, la réponse est gratuite et instantanée. Tu vas coder ce cache, mesurer ce qu'il fait gagner sur une journée de 100 questions, et comparer le prix d'un grand et d'un petit modèle.",
+ "intro": "En production, les mêmes questions reviennent tout le temps : « à quelle heure ouvre le dépôt ? » arrive vingt fois par jour. Inutile de payer le modèle vingt fois. Un cache garde les réponses déjà données : la deuxième fois, la réponse est gratuite et instantanée. On va coder ce cache, mesurer ce qu'il fait gagner sur une journée de 100 questions, et comparer le prix d'un grand et d'un petit modèle.",
  "deja": "Les dictionnaires, les fonctions et le coût des réponses.",
  "nouveau": "Le cache, la clé normalisée, le taux de réussite du cache, et le calcul du coût mensuel.",
  "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\nsans_cache = sum(llm.repondre(q).cout for q in journee)\nprint(len(cache), \"appels au modèle pour\", len(journee), \"questions\")\nprint(\"coût avec cache :\", round(sum(couts), 4), \"| sans cache :\", round(sans_cache, 4))",
@@ -66,7 +66,7 @@
    "sans": "deux façons d'écrire la même question seraient payées deux fois."
   },
   "11": {
-   "fr": "Remplace toute suite de caractères qui ne sont pas des lettres ou des chiffres par un espace.",
+   "fr": "Remplacer toute suite de caractères qui ne sont pas des lettres ou des chiffres par un espace.",
    "morceaux": [
     [
      "\\W+",
@@ -123,12 +123,12 @@
   "21": {
    "fr": "8 appels au modèle pour 100 questions.",
    "morceaux": [],
-   "sans": "tu ne vois pas l'effet."
+   "sans": "on ne voit pas l'effet."
   },
   "22": {
    "fr": "Le coût est divisé par plus de 10.",
    "morceaux": [],
-   "sans": "tu ne vois pas le gain."
+   "sans": "on ne voit pas le gain."
   }
  },
  "deviner": [
@@ -194,7 +194,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : le test du cache, puis la sauvegarde de la réponse.",
+  "consigne": "Remplir ce qui manque : le test du cache, puis la sauvegarde de la réponse.",
   "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c ___ cache:\n        return cache[c], 0.0\n    r = llm.repondre(question)\n    ___[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\nsans_cache = sum(llm.repondre(q).cout for q in journee)\nprint(len(cache), \"appels au modèle pour\", len(journee), \"questions\")\nprint(\"coût avec cache :\", round(sum(couts), 4), \"| sans cache :\", round(sans_cache, 4))",
   "trous": [
    {
@@ -330,7 +330,7 @@
    }
   },
   {
-   "consigne": "Ce code ne plante pas, mais le coût « avec cache » est le même que sans. Regarde ce que renvoie une question déjà posée.",
+   "consigne": "Ce code ne plante pas, mais le coût « avec cache » est le même que sans. Regarder ce que renvoie une question déjà posée.",
    "code": "import ia\nimport re\nimport json\nimport numpy as np\nllm = ia.LLM()\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nrng = np.random.default_rng(0)\njournee = [jeu[i][\"question\"] for i in rng.integers(0, len(jeu), 100)]\ncache = {}\ndef cle(question):\n    return re.sub(r\"\\W+\", \" \", question.lower()).strip()\ndef demander(question):\n    c = cle(question)\n    if c in cache:\n        return cache[c], llm.repondre(question).cout\n    r = llm.repondre(question)\n    cache[c] = r.texte\n    return r.texte, r.cout\ncouts = [demander(q)[1] for q in journee]\nsans_cache = sum(llm.repondre(q).cout for q in journee)\nprint(len(cache), \"appels au modèle pour\", len(journee), \"questions\")\nprint(\"coût avec cache :\", round(sum(couts), 4), \"| sans cache :\", round(sans_cache, 4))",
    "exercice": {
     "entrees": {},
@@ -447,9 +447,9 @@
   }
  ],
  "ecrire": {
-  "consigne": "Améliore la clé du cache : écris cle(question) qui met en minuscules, retire les accents, remplace toute suite de caractères hors lettres et chiffres par un espace, et retire les espaces au début et à la fin.",
+  "consigne": "Améliore la clé du cache : écrire cle(question) qui met en minuscules, retire les accents, remplace toute suite de caractères hors lettres et chiffres par un espace, et retire les espaces au début et à la fin.",
   "indices": [
-   "unicodedata.normalize(\"NFD\", …) sépare les lettres de leurs accents ; garde les caractères dont la catégorie n'est pas \"Mn\".",
+   "unicodedata.normalize(\"NFD\", …) sépare les lettres de leurs accents ; garder les caractères dont la catégorie n'est pas \"Mn\".",
    "re.sub(r\"\\W+\", \" \", q).strip()"
   ],
   "exercice": {

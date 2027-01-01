@@ -854,7 +854,7 @@
   },
   {
     "id": "filtre",
-    "terme": "Filtre (masque booléen)",
+    "terme": "Filtrer (masque booléen)",
     "theme": "pandas",
     "variantes": [
       "filtrer",
@@ -1429,13 +1429,13 @@
     "terme": "Simulation (Monte Carlo)",
     "theme": "Statistiques",
     "variantes": [
-      "Monte Carlo",
+      "Monter Carlo",
       "Monte-Carlo",
       "simulation",
       "simuler"
     ],
     "sensible": [
-      "Monte Carlo",
+      "Monter Carlo",
       "Monte-Carlo"
     ],
     "code": [],
@@ -3211,7 +3211,7 @@
     "code": [
       "softmax"
     ],
-    "definition": "Transforme une liste de scores en probabilités positives dont la somme fait 1 : chaque score passe par l'exponentielle, puis on divise par le total.",
+    "definition": "Transformer une liste de scores en probabilités positives dont la somme fait 1 : chaque score passe par l'exponentielle, puis on divise par le total.",
     "utilite": "La sortie d'un réseau qui choisit entre plusieurs classes (type de panne, catégorie de colis). On lit directement la probabilité de chaque classe.",
     "exemple": "Scores 2,0 ; 1,0 ; 0,1 → probabilités 0,66 ; 0,24 ; 0,10.\nSomme : 1. La classe 1 l'emporte avec 66 %.",
     "confondre": [
@@ -3855,7 +3855,7 @@
     "code": [],
     "definition": "Faire glisser un petit filtre (par exemple 3 × 3) sur toute l'image ; à chaque position, on multiplie case par case et on additionne. Le résultat, une nouvelle image, est la carte de caractéristiques.",
     "utilite": "Un filtre repère le même motif (un bord, un coin) partout dans l'image avec très peu de poids. Les réseaux apprennent eux-mêmes leurs filtres.",
-    "exemple": "Bout d'image : colonnes 0 | 0 | 9 sur trois lignes. Filtre « bord vertical » : −1 | 0 | 1 sur trois lignes.\nSomme des produits : 3 × (0 × −1 + 0 × 0 + 9 × 1) = 27 : un bord fort est détecté.",
+    "exemple": "Bout d'image : colonnes 0 | 0 | 9 sur trois lignes. Filtrer « bord vertical » : −1 | 0 | 1 sur trois lignes.\nSomme des produits : 3 × (0 × −1 + 0 × 0 + 9 × 1) = 27 : un bord fort est détecté.",
     "confondre": [
       [
         "conv2d",
@@ -4860,7 +4860,7 @@
       "rmi"
     ],
     "definition": "Un modèle figé qui contient tout ce qu'il faut pour lancer un programme : un petit système, Python, les bibliothèques et le code. Une image ne change jamais.",
-    "utilite": "Garantir qu'un programme de data tourne pareil partout : sur ton ordinateur, sur le serveur du dépôt, dans le cloud. On la construit une fois avec docker build, puis on en lance autant de conteneurs qu'on veut.",
+    "utilite": "Garantir qu'un programme de data tourne pareil partout : sur l'ordinateur, sur le serveur du dépôt, dans le cloud. On la construit une fois avec docker build, puis on en lance autant de conteneurs qu'on veut.",
     "exemple": "python:3.12-slim pèse environ 125 Mo. Avec pandas et ses dépendances (105 Mo), l'image du rapport pèse 230 Mo.\ndocker images les liste, avec leur taille.",
     "confondre": [
       [
@@ -5061,7 +5061,7 @@
     "confondre": [
       [
         "image_docker",
-        "Le registre range les images ; ton ordinateur en garde une copie."
+        "Le registre range les images ; l'ordinateur en garde une copie."
       ]
     ],
     "lecons": [
@@ -5123,8 +5123,8 @@
       "-p",
       "--publish"
     ],
-    "definition": "Le lien entre un port de ton ordinateur et un port du conteneur : -p port_ordinateur:port_conteneur. Sans lui, un programme qui tourne dans un conteneur n'est pas joignable depuis ton ordinateur.",
-    "utilite": "Ouvrir dans ton navigateur un notebook, un tableau de bord ou une API qui tourne dans un conteneur. EXPOSE, dans le Dockerfile, ne fait que documenter le port.",
+    "definition": "Le lien entre un port de l'ordinateur et un port du conteneur : -p port_ordinateur:port_conteneur. Sans lui, un programme qui tourne dans un conteneur n'est pas joignable depuis l'ordinateur.",
+    "utilite": "Ouvrir dans le navigateur un notebook, un tableau de bord ou une API qui tourne dans un conteneur. EXPOSE, dans le Dockerfile, ne fait que documenter le port.",
     "exemple": "docker run -d -p 8080:80 nginx → http://localhost:8080 mène au port 80 du conteneur.\nUn deuxième conteneur sur 8080 : erreur, port déjà pris ; on prend -p 8081:80.",
     "confondre": [
       [
@@ -5200,7 +5200,7 @@
     "confondre": [
       [
         "dossier_monte",
-        "-v ./dossier:/chemin monte un dossier de ton ordinateur ; -v nom:/chemin un volume géré par Docker."
+        "-v ./dossier:/chemin monte un dossier de l'ordinateur ; -v nom:/chemin un volume géré par Docker."
       ]
     ],
     "sensible": [],
@@ -5228,13 +5228,13 @@
       "bind mount"
     ],
     "code": [],
-    "definition": "Un dossier de ton ordinateur qui apparaît dans le conteneur : -v ./donnees:/app/donnees. Le conteneur lit tes fichiers, et ce qu'il écrit apparaît chez toi.",
+    "definition": "Un dossier de l'ordinateur qui apparaît dans le conteneur : -v ./donnees:/app/donnees. Le conteneur lit les fichiers, et ce qu'il écrit apparaît en local.",
     "utilite": "Donner des données à un traitement sans les copier dans l'image, et récupérer ses résultats (un CSV, un rapport) une fois le conteneur disparu.",
-    "exemple": "docker run --rm -v ./donnees:/app/donnees -v ./sorties:/app/sorties export\n→ export.py lit donnees/livraisons.csv et écrit sorties/resume.csv, qui reste sur ton ordinateur.",
+    "exemple": "docker run --rm -v ./donnees:/app/donnees -v ./sorties:/app/sorties export\n→ export.py lit donnees/livraisons.csv et écrit sorties/resume.csv, qui reste sur l'ordinateur.",
     "confondre": [
       [
         "volume_docker",
-        "Le volume est rangé par Docker ; le dossier monté, c'est ton dossier."
+        "Le volume est rangé par Docker ; le dossier monté, c'est le dossier."
       ]
     ],
     "sensible": [],
@@ -5367,7 +5367,7 @@
     "confondre": [
       [
         "port_publie",
-        "-p ouvre un conteneur à ton ordinateur ; le réseau relie les conteneurs entre eux."
+        "-p ouvre un conteneur à l'ordinateur ; le réseau relie les conteneurs entre eux."
       ]
     ],
     "sensible": [],
@@ -5410,7 +5410,7 @@
     "lecons": [
       {
         "id": 441,
-        "titre": "Projet : mettre ton modèle de retard en Docker",
+        "titre": "Projet : mettre le modèle de retard en Docker",
         "module": "Outils"
       }
     ]
@@ -5444,7 +5444,7 @@
     "lecons": [
       {
         "id": 441,
-        "titre": "Projet : mettre ton modèle de retard en Docker",
+        "titre": "Projet : mettre le modèle de retard en Docker",
         "module": "Outils"
       }
     ]
@@ -5509,7 +5509,7 @@
       ],
       [
         "push_pull",
-        "Un commit reste sur ton ordinateur tant que tu ne fais pas git push."
+        "Un commit reste sur l'ordinateur tant qu'on ne fait pas git push."
       ]
     ],
     "sensible": [],
@@ -5618,7 +5618,7 @@
       "--amend"
     ],
     "definition": "Trois façons de revenir en arrière. git restore annule une modification pas encore enregistrée. git revert crée un commit qui fait l'inverse d'un autre. git commit --amend refait le dernier commit.",
-    "utilite": "Réparer sans paniquer. Pour un commit déjà partagé, toujours git revert : l'historique des collègues ne bouge pas. --amend seulement pour un commit encore chez toi.",
+    "utilite": "Réparer sans paniquer. Pour un commit déjà partagé, toujours git revert : l'historique des collègues ne bouge pas. --amend seulement pour un commit encore en local.",
     "exemple": "git restore analyse.py → le fichier redevient comme au dernier commit (ce qui n'était pas enregistré est perdu).\ngit revert --no-edit HEAD → un commit « Revert … » annule le dernier.\ngit commit --amend -m \"Compte les livraisons\" → corrige le message du dernier commit.",
     "confondre": [
       [
@@ -5685,7 +5685,7 @@
       "branch",
       "switch"
     ],
-    "definition": "Une ligne d'histoire à part. Une branche est une étiquette qui avance avec tes commits ; main est la branche principale.",
+    "definition": "Une ligne d'histoire à part. Une branche est une étiquette qui avance avec les commits ; main est la branche principale.",
     "utilite": "Essayer une idée (la médiane au lieu de la moyenne, un nouveau modèle) sans toucher à la version qui marche. Si l'idée est bonne on la fusionne, sinon on supprime la branche.",
     "exemple": "git switch -c essai-mediane → crée la branche et y va.\ngit switch main → revient sur main : les fichiers redeviennent ceux de main.\ngit branch → la liste, avec * devant la branche actuelle.",
     "confondre": [
@@ -5764,8 +5764,8 @@
       "--abort"
     ],
     "definition": "Deux branches ont changé la même ligne : Git ne peut pas choisir. Il met les deux versions dans le fichier, entre des marques <<<<<<<, ======= et >>>>>>>.",
-    "utilite": "Ce n'est pas une erreur : c'est Git qui te demande de décider. Tu gardes la bonne version (ou un mélange), tu enlèves les marques, puis git add et git commit.",
-    "exemple": "<<<<<<< HEAD\ndf = df[df['retard'] > 0]\n=======\ndf = df[df['retard'] >= 5]\n>>>>>>> seuil\nAu-dessus, ta branche ; en dessous, celle qu'on fusionne. git merge --abort annule tout.",
+    "utilite": "Ce n'est pas une erreur : c'est Git qui demande de décider. On garde la bonne version (ou un mélange), on enlève les marques, puis git add et git commit.",
+    "exemple": "<<<<<<< HEAD\ndf = df[df['retard'] > 0]\n=======\ndf = df[df['retard'] >= 5]\n>>>>>>> seuil\nAu-dessus, la branche courante ; en dessous, celle qu'on fusionne. git merge --abort annule tout.",
     "confondre": [
       [
         "fusion",
@@ -5801,13 +5801,13 @@
       "remote",
       "fetch"
     ],
-    "definition": "GitHub garde une copie du dépôt en ligne. git push y envoie tes commits, git pull récupère ceux des autres, git clone copie tout le dépôt chez quelqu'un d'autre.",
+    "definition": "GitHub garde une copie du dépôt en ligne. git push y envoie les commits, git pull récupère ceux des autres, git clone copie tout le dépôt chez quelqu'un d'autre.",
     "utilite": "Travailler à plusieurs sur le même projet, garder une sauvegarde hors de son ordinateur, faire relire son code avant de le fusionner.",
     "exemple": "git remote add origin https://github.com/awa/retards.git → enregistre l'adresse.\ngit push -u origin main → envoie main.\ngit pull → récupère et fusionne le travail des collègues. À faire avant de commencer.",
     "confondre": [
       [
         "commit",
-        "git commit enregistre chez toi ; git push partage."
+        "git commit enregistre en local ; git push partage."
       ]
     ],
     "lecons": [
@@ -6165,9 +6165,9 @@
       "outil",
       "schema"
     ],
-    "definition": "Le modèle ne lance rien lui-même : il répond « appelle l'outil X avec ces arguments ». Ton code exécute l'outil, puis renvoie le résultat au modèle.",
-    "utilite": "Brancher le modèle sur des données vivantes et sûres : une requête SQL sur les livraisons, la météo, le suivi d'un colis. Ton code garde la main : il vérifie les arguments et refuse ce qui est dangereux.",
-    "exemple": "On décrit l'outil : nom executer_sql, un argument requete (texte), « lecture seule ».\nLe modèle répond : {\"outil\": \"executer_sql\", \"arguments\": {\"requete\": \"SELECT COUNT(*) FROM livraisons WHERE retard > 30\"}}\nTon code lance la requête et renvoie le chiffre au modèle, qui rédige la réponse.",
+    "definition": "Le modèle ne lance rien lui-même : il répond « appelle l'outil X avec ces arguments ». Le code exécute l'outil, puis renvoie le résultat au modèle.",
+    "utilite": "Brancher le modèle sur des données vivantes et sûres : une requête SQL sur les livraisons, la météo, le suivi d'un colis. Le code garde la main : il vérifie les arguments et refuse ce qui est dangereux.",
+    "exemple": "On décrit l'outil : nom executer_sql, un argument requete (texte), « lecture seule ».\nLe modèle répond : {\"outil\": \"executer_sql\", \"arguments\": {\"requete\": \"SELECT COUNT(*) FROM livraisons WHERE retard > 30\"}}\nLe code lance la requête et renvoie le chiffre au modèle, qui rédige la réponse.",
     "confondre": [
       [
         "agent_ia",
@@ -6339,7 +6339,7 @@
     "confondre": [
       [
         "prompt",
-        "Le prompt est écrit par toi ; l'injection arrive cachée dans les données."
+        "Le prompt est écrit par le développeur ; l'injection arrive cachée dans les données."
       ]
     ],
     "sensible": [],

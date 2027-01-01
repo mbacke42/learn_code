@@ -7,7 +7,7 @@
   "intro": "Si tous les poids partent de zéro, les neurones d'une même couche calculent la même chose, reçoivent la même correction, et restent identiques pour toujours : c'est la symétrie. On tire donc les poids au hasard, avec une taille bien choisie (Glorot ou He). Le code est aussi écrit en tableaux : Z = X @ W + b calcule toute une couche, pour tous les exemples, d'un coup.",
   "deja": "La rétropropagation, et le réseau à deux neurones cachés de l'étape 1.",
   "nouveau": "La symétrie, l'initialisation de Glorot et de He, et le calcul vectorisé Z = X @ W + b.",
-  "objectif": "Avec depart = 0, les poids bougent mais ecart reste à 0 : les deux neurones cachés restent jumeaux. Pousse depart vers 1 : ils se séparent.",
+  "objectif": "Avec depart = 0, les poids bougent mais ecart reste à 0 : les deux neurones cachés restent jumeaux. Pousser depart vers 1 : ils se séparent.",
   "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.sqrt(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X @ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2.T) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 - taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
   "dessin": {
     "suivre": [
@@ -40,7 +40,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -148,7 +148,7 @@
       "sans": "taux n'existe pas."
     },
     "12": {
-      "fr": "Répète l'apprentissage 20 fois.",
+      "fr": "Répéter l'apprentissage 20 fois.",
       "morceaux": [
         [
           "epoch",
@@ -202,7 +202,7 @@
       "sans": "dH n'existe pas."
     },
     "17": {
-      "fr": "Corrige tous les poids de sortie d'un coup.",
+      "fr": "Corriger tous les poids de sortie d'un coup.",
       "morceaux": [
         [
           "H.T @ dS",
@@ -212,7 +212,7 @@
       "sans": "W2 ne bouge pas."
     },
     "18": {
-      "fr": "Corrige le biais de sortie.",
+      "fr": "Corriger le biais de sortie.",
       "morceaux": [
         [
           "dS.sum(axis=0)",
@@ -222,7 +222,7 @@
       "sans": "b2 ne bouge pas."
     },
     "19": {
-      "fr": "Corrige les poids cachés.",
+      "fr": "Corriger les poids cachés.",
       "morceaux": [
         [
           "X.T @ dH",
@@ -232,7 +232,7 @@
       "sans": "W1 ne bouge pas."
     },
     "20": {
-      "fr": "Corrige les biais cachés.",
+      "fr": "Corriger les biais cachés.",
       "morceaux": [
         [
           "dH.sum(axis=0)",
@@ -242,7 +242,7 @@
       "sans": "b1 ne bouge pas."
     },
     "21": {
-      "fr": "Mesure à quel point les deux neurones cachés sont différents.",
+      "fr": "Mesurer à quel point les deux neurones cachés sont différents.",
       "morceaux": [
         [
           "W1[:, 0] - W1[:, 1]",
@@ -256,24 +256,24 @@
       "sans": "la courbe n'a rien à montrer."
     },
     "22": {
-      "fr": "Affiche les poids cachés.",
+      "fr": "Afficher les poids cachés.",
       "morceaux": [
         [
           "deux colonnes",
           "une par neurone caché"
         ]
       ],
-      "sans": "tu ne vois pas W1."
+      "sans": "on ne voit pas W1."
     },
     "23": {
-      "fr": "Affiche l'écart entre les deux neurones.",
+      "fr": "Afficher l'écart entre les deux neurones.",
       "morceaux": [
         [
           "0.0",
           "avec depart = 0 : des jumeaux parfaits"
         ]
       ],
-      "sans": "tu ne vois pas l'écart."
+      "sans": "on ne voit pas l'écart."
     }
   },
   "deviner": [
@@ -359,7 +359,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le réseau vectorisé.",
+    "consigne": "Compléter le réseau vectorisé.",
     "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.___(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X ___ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2.___) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 - taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
     "trous": [
       {
@@ -385,7 +385,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante au premier tour. Répare-le.",
+      "consigne": "Ce code plante au premier tour. Le réparer.",
       "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.sqrt(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X @ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 - taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
       "exercice": {
         "entrees": {
@@ -434,7 +434,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais la couche cachée apprend à l'envers. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais la couche cachée apprend à l'envers. Trouver pourquoi.",
       "code": "import numpy as np\n\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])\ny = np.array([[0], [1], [1], [1]])\nrng = np.random.default_rng(0)\ndepart = 0\nW1 = depart * rng.normal(0, np.sqrt(2 / (2 + 2)), (2, 2))\nb1 = np.zeros(2)\nW2 = depart * rng.normal(0, np.sqrt(2 / (2 + 1)), (2, 1))\nb2 = np.zeros(1)\ntaux = 1.0\nfor epoch in range(20):\n    H = 1 / (1 + np.exp(-(X @ W1 + b1)))\n    S = 1 / (1 + np.exp(-(H @ W2 + b2)))\n    dS = (S - y) * S * (1 - S)\n    dH = (dS @ W2.T) * H * (1 - H)\n    W2 = W2 - taux * H.T @ dS\n    b2 = b2 - taux * dS.sum(axis=0)\n    W1 = W1 + taux * X.T @ dH\n    b1 = b1 - taux * dH.sum(axis=0)\n    ecart = np.abs(W1[:, 0] - W1[:, 1]).sum()\nprint(W1)\nprint(ecart)",
       "exercice": {
         "entrees": {
@@ -484,7 +484,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Deux exemples à 3 entrées : X = np.array([[1.0, 2.0, 0.5], [0.0, 1.0, 3.0]]). Avec rng = np.random.default_rng(42), crée W1 de forme (3, 4) avec l'initialisation de He (moyenne 0, écart-type np.sqrt(2 / 3)) et b1 = np.zeros(4). Calcule Z = X @ W1 + b1, puis A = np.maximum(0, Z), l'activation ReLU.",
+    "consigne": "Deux exemples à 3 entrées : X = np.array([[1.0, 2.0, 0.5], [0.0, 1.0, 3.0]]). Avec rng = np.random.default_rng(42), créer W1 de forme (3, 4) avec l'initialisation de He (moyenne 0, écart-type np.sqrt(2 / 3)) et b1 = np.zeros(4). Calculer Z = X @ W1 + b1, puis A = np.maximum(0, Z), l'activation ReLU.",
     "indices": [
       "W1 = rng.normal(0, np.sqrt(2 / 3), (3, 4))",
       "Z a 2 lignes (les exemples) et 4 colonnes (les neurones).",

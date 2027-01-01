@@ -4,13 +4,13 @@
  "etape": 5,
  "numero": 3,
  "titre": "Pourquoi ai-je des lignes en double ?",
- "intro": "Un colis scanné deux fois compte deux fois dans tes totaux. Avant d'enlever quoi que ce soit, il faut décider ce que « en double » veut dire.",
+ "intro": "Un colis scanné deux fois compte deux fois dans les totaux. Avant d'enlever quoi que ce soit, il faut décider ce que « en double » veut dire.",
  "deja": "Filtrer avec True et False, et nettoyer des cases vides.",
  "nouveau": "Repérer les lignes répétées, les enlever, et garder une seule ligne par colis.",
  "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\ndoubles = scans.duplicated()\npropre = scans.drop_duplicates()\nderniers = scans.drop_duplicates(subset=[\"colis\"], keep=\"last\")\nprint(doubles.sum(), len(propre), len(derniers))",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -34,7 +34,7 @@
    "sans": "scans n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Cherche les lignes déjà vues plus haut.",
+   "fr": "Chercher les lignes déjà vues plus haut.",
    "morceaux": [
     [
      "duplicated()",
@@ -48,7 +48,7 @@
    "sans": "doubles n'existe pas, et print plante."
   },
   "5": {
-   "fr": "Enlève les lignes identiques.",
+   "fr": "Enlever les lignes identiques.",
    "morceaux": [
     [
      "drop_duplicates()",
@@ -62,7 +62,7 @@
    "sans": "propre n'existe pas, et print plante."
   },
   "6": {
-   "fr": "Garde une seule ligne par colis : la dernière.",
+   "fr": "Garder une seule ligne par colis : la dernière.",
    "morceaux": [
     [
      "subset=[\"colis\"]",
@@ -76,14 +76,14 @@
    "sans": "derniers n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Affiche les trois nombres.",
+   "fr": "Afficher les trois nombres.",
    "morceaux": [
     [
      "2, 6, 5",
      "2 lignes répétées, 6 lignes différentes, 5 colis"
     ]
    ],
-   "sans": "tout est calculé, mais tu ne vois rien."
+   "sans": "tout est calculé, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -138,7 +138,7 @@
     ],
     [
      "On enlève une vraie commande",
-     "Oui : même jour et même prix ne veut pas dire même commande. Compare sur un vrai identifiant."
+     "Oui : même jour et même prix ne veut pas dire même commande. Comparer sur un vrai identifiant."
     ],
     [
      "Le code plante",
@@ -191,11 +191,11 @@
     "indice": "Troisième trou : le signe qui donne le nombre de lignes enlevées."
    }
   ],
-  "bravo": "C'est juste : 2 lignes enlevées. Vérifie toujours combien de lignes tu perds."
+  "bravo": "C'est juste : 2 lignes enlevées. Vérifier toujours combien de lignes on perd."
  },
  "reparer": [
   {
-   "consigne": "On veut une ligne par colis. Ce code plante : lis le message et corrige.",
+   "consigne": "On veut une ligne par colis. Ce code plante : lire le message et corriger.",
    "code": "import pandas as pd\n\nscans = pd.read_csv(\"donnees/scans.csv\")\npropre = scans.drop_duplicates(subset=[\"coli\"])\nprint(len(propre))",
    "exercice": {
     "entrees": {},
@@ -332,7 +332,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/scans.csv dans scans. Compte les lignes répétées à l'identique dans nb_doubles. Garde dans par_colis une seule ligne par colis : la dernière. Affiche nb_doubles.",
+  "consigne": "Lire donnees/scans.csv dans scans. Compter les lignes répétées à l'identique dans nb_doubles. Garder dans par_colis une seule ligne par colis : la dernière. Afficher nb_doubles.",
   "indices": [
    "nb_doubles = scans.duplicated().sum()",
    "subset=[\"colis\"] pour comparer sur le colis.",
@@ -399,7 +399,7 @@
     "nb_doubles"
    ],
    "erreurs": [],
-   "bravo": "C'est juste : une ligne par colis, et tu sais combien de lignes étaient répétées.",
+   "bravo": "C'est juste : une ligne par colis, et on sait combien de lignes étaient répétées.",
    "fichiers": [
     "donnees/scans.csv"
    ]

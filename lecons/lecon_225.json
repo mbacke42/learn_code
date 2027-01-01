@@ -9,12 +9,12 @@
   "deja": "L'arbre, la forêt, XGBoost et leurs réglages.",
   "nouveau": "Prouver, avec des chiffres, que la complexité en vaut la peine.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration. Sépare une seule fois, avec test_size=0.3 et random_state=3. Mets random_state=0 dans l'arbre, la forêt et XGBoost.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/pannes.csv, prédire panne à partir de temperature et vibration. Séparer une seule fois, avec test_size=0.3 et random_state=3. Mettre random_state=0 dans l'arbre, la forêt et XGBoost.",
     "objectifs": [
       [
         "score_base",
-        "Le score de test de la régression logistique, ton modèle de base"
+        "Le score de test de la régression logistique, le modèle de base"
       ],
       [
         "score_arbre",
@@ -48,11 +48,11 @@
         "gain"
       ],
       "split": "test_size=0.3 et random_state=3",
-      "bravo": "Bravo, l'étape 2 est terminée : tu as montré, chiffres à l'appui, ce que XGBoost apporte vraiment sur ces données.",
+      "bravo": "Bravo, l'étape 2 est terminée : on a montré, chiffres à l'appui, ce que XGBoost apporte vraiment sur ces données.",
       "aides": {
-        "score_arbre": "Vérifie max_depth=3 et random_state=0.",
-        "score_foret": "Vérifie n_estimators=100 et random_state=0.",
-        "score_xgb": "Vérifie n_estimators=50, learning_rate=0.1, max_depth=3 et random_state=0.",
+        "score_arbre": "Vérifier max_depth=3 et random_state=0.",
+        "score_foret": "Vérifier n_estimators=100 et random_state=0.",
+        "score_xgb": "Vérifier n_estimators=50, learning_rate=0.1, max_depth=3 et random_state=0.",
         "gain": "C'est score_xgb moins score_base."
       },
       "affiche": [

@@ -1,4 +1,4 @@
-"""Écrit et vérifie l'étape « Construire une API » (leçons 435 à 439), juste avant le projet « mettre ton modèle en Docker ».
+"""Écrit et vérifie l'étape « Construire une API » (leçons 435 à 439), juste avant le projet « mettre le modèle en Docker ».
 
 Lance depuis la racine du projet : python outils/api/api.py
 Chaque leçon est jouée avec le vrai moteur et le vrai FastAPI ; chaque solution doit passer et chaque code de départ échouer.
@@ -15,7 +15,7 @@ os.chdir(os.path.dirname(os.path.dirname(ICI)))
 import lecons_api as A  # noqa: E402
 from commun_fn import verifier, ecrire  # noqa: E402
 
-BUT = "Tu sauras écrire une API FastAPI qui reçoit des paramètres, sert ton modèle et se teste avant d'être livrée."
+BUT = "Objectif : écrire une API FastAPI qui reçoit des paramètres, sert le modèle et se teste avant d'être livrée."
 TEXTES = {"lecons/lecon_441.json": [("et les étapes Docker 2 à 4.", "les étapes Docker sur les images et les ports, et l'étape « Construire une API ».")],
           "lecons/parcours.json": [("les Fondements (étape 3 : les tableaux)", "les Fondements (étape « Les tableaux »)")]}
 

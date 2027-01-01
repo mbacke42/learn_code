@@ -74,7 +74,7 @@
   {
    "avant": "On a 4 tests qui vérifient en_retard(0), en_retard(1), en_retard(2), en_retard(3).",
    "ligne": "Sont-ils utiles ?",
-   "question": "Qu'en penses-tu ?",
+   "question": "Qu'en pense-t-on ?",
    "choix": [
     [
      "Oui, plus il y en a, mieux c'est",
@@ -113,7 +113,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les cas autour du seuil.",
+  "consigne": "Compléter les cas autour du seuil.",
   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_livraison_a_l_heure():\n    assert en_retard(0) is ___\n\n\ndef test_pile_au_seuil():\n    assert en_retard(___) is False\n\n\ndef test_juste_apres_le_seuil():\n    assert en_retard(11) is ___\n\n\ndef test_seuil_change():\n    assert en_retard(20, ___=30) is False",
   "trous": [
    {
@@ -145,7 +145,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ces tests ne vérifient pas la limite : un bug >= passerait. Ajoute un test pile au seuil.",
+   "consigne": "Ces tests ne vérifient pas la limite : un bug >= passerait. Ajouter un test pile au seuil.",
    "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_tres_en_retard():\n    assert en_retard(60) is True\n",
    "exercice": {
     "tests_py": true,
@@ -161,7 +161,7 @@
    }
   },
   {
-   "consigne": "Le paramètre seuil n'est jamais testé : une version qui l'ignore passerait. Ajoute un test qui l'utilise.",
+   "consigne": "Le paramètre seuil n'est jamais testé : une version qui l'ignore passerait. Ajouter un test qui l'utilise.",
    "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_apres():\n    assert en_retard(11) is True\n",
    "exercice": {
     "tests_py": true,
@@ -178,7 +178,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "La fonction categorie(poids) range un colis : « léger » jusqu'à 50 kg compris, « moyen » jusqu'à 500 kg compris, sinon « lourd ». Écris les tests autour des deux limites (au moins 4).",
+  "consigne": "La fonction categorie(poids) range un colis : « léger » jusqu'à 50 kg compris, « moyen » jusqu'à 500 kg compris, sinon « lourd ». Écrire les tests autour des deux limites (au moins 4).",
   "code": "def categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "Pour chaque limite : pile dessus, et juste après.",

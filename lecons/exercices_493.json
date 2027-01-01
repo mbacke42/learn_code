@@ -1,8 +1,8 @@
 [
  {
   "titre": "Garder les deux",
-  "consigne": "Les branches main et auteur ont chacune ajouté une ligne Auteur à la fin du README. Fusionne auteur, et règle le conflit en gardant une seule ligne : Auteurs : Awa et Karim. Termine la fusion avec le message « Ajoute les deux auteurs ».",
-  "indice": "Après git merge auteur, réécris README.md avec ses deux lignes : # Retards de livraison, puis Auteurs : Awa et Karim.",
+  "consigne": "Les branches main et auteur ont chacune ajouté une ligne Auteur à la fin du README. Fusionner auteur, et règle le conflit en gardant une seule ligne : Auteurs : Awa et Karim. Terminer la fusion avec le message « Ajoute les deux auteurs ».",
+  "indice": "Après git merge auteur, réécrire README.md avec ses deux lignes : # Retards de livraison, puis Auteurs : Awa et Karim.",
   "solution": "git merge auteur\ncat > README.md <<'EOF'\n# Retards de livraison\nAuteurs : Awa et Karim\nEOF\ngit add README.md\ngit commit -m \"Ajoute les deux auteurs\"",
   "pourquoi": "Résoudre un conflit, ce n'est pas toujours choisir un camp : souvent, on combine les deux.",
   "exercice": {
@@ -17,7 +17,7 @@
  },
  {
   "titre": "Revenir en arrière",
-  "consigne": "Lance la fusion de seuil, constate le conflit, puis annule toute la fusion pour revenir à l'état d'avant. Termine par git status.",
+  "consigne": "Lancer la fusion de seuil, constate le conflit, puis annule toute la fusion pour revenir à l'état d'avant. Terminer par git status.",
   "indice": "git merge seuil, puis git merge --abort, puis git status",
   "solution": "git merge seuil\ngit merge --abort\ngit status",
   "pourquoi": "--abort remet tout comme avant : utile quand le conflit demande d'en parler d'abord avec l'équipe.",

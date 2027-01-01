@@ -57,7 +57,7 @@
    "morceaux": [
     [
      "rm",
-     "remove : efface, sans corbeille"
+     "remove : effacer, sans corbeille"
     ]
    ],
    "sans": "les doublons resteraient."
@@ -70,7 +70,7 @@
   "6": {
    "fr": "Il ne reste que les notes.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   },
   "7": {
    "fr": "Un dossier pour essayer rmdir.",
@@ -155,7 +155,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le nettoyage.",
+  "consigne": "Compléter le nettoyage.",
   "code": "cd Telechargements\nls ___\n___ *.csv ../projet_livraisons/donnees\n___ *.csv\nrm photo_camion.jpg facture_decembre.pdf\nls\nmkdir vide\n___ vide",
   "trous": [
    {
@@ -196,7 +196,7 @@
    }
   },
   {
-   "consigne": "On voulait effacer seulement les exports, mais tout Telechargements y passe. Corrige le joker.",
+   "consigne": "On voulait effacer seulement les exports, mais tout Telechargements y passe. Corriger le joker.",
    "code": "cd Telechargements\nrm *",
    "exercice": {
     "terminal": true,
@@ -212,7 +212,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Dans Telechargements, regarde d'abord avec ls ce que le joker *.csv attrape. Déplace ensuite tous ces fichiers dans ~/projet_livraisons/donnees (d'un coup), puis efface photo_camion.jpg.",
+  "consigne": "Dans Telechargements, regarder d'abord avec ls ce que le joker *.csv attrape. Déplacer ensuite tous ces fichiers dans ~/projet_livraisons/donnees (d'un coup), puis effacer photo_camion.jpg.",
   "indices": [
    "ls *.csv",
    "mv *.csv ~/projet_livraisons/donnees",
@@ -225,11 +225,11 @@
    "requis": [
     [
      "ls \\*\\.csv",
-     "Commence par regarder avec ls *.csv."
+     "Commencer par regarder avec ls *.csv."
     ],
     [
      "mv \\*\\.csv",
-     "Déplace avec le joker *.csv."
+     "Déplacer avec le joker *.csv."
     ]
    ]
   }

@@ -50,7 +50,7 @@
      "enlève les lignes identiques qui se suivent : d'où le sort avant"
     ]
    ],
-   "sans": "tu verrais chaque nom plusieurs fois."
+   "sans": "on verrait chaque nom plusieurs fois."
   },
   "4": {
    "fr": "Le nombre de livraisons de chaque chauffeur : un groupby en une ligne.",
@@ -60,7 +60,7 @@
      "compte chaque groupe de lignes identiques"
     ]
    ],
-   "sans": "tu saurais qui, mais pas combien."
+   "sans": "on saurait qui, mais pas combien."
   },
   "5": {
    "fr": "Le chauffeur le plus chargé, dans l'autre fichier.",
@@ -74,7 +74,7 @@
      "le premier : le maximum"
     ]
    ],
-   "sans": "tu devrais lire toute la liste."
+   "sans": "on devrait lire toute la liste."
   },
   "6": {
    "fr": "La livraison la plus en retard : trier tout le fichier sur la 6e colonne, puis prendre la dernière.",
@@ -158,7 +158,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le comptage par chauffeur.",
+  "consigne": "Compléter le comptage par chauffeur.",
   "code": "cd projet_livraisons/donnees\ncut -d , -f 4 livraisons.csv | tail -n +2 | ___\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | ___\ncut -d , -f 4 livraisons.csv | tail -n +2 | sort | uniq ___\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c | sort ___ | head -n 1\nsort -t , -k 6 -n livraisons.csv | tail -n 1",
   "trous": [
    {
@@ -212,7 +212,7 @@
   "consigne": "Dans export_tms.csv : le nombre de livraisons par ville (colonne 4), puis la ville qui en a le plus.",
   "indices": [
    "cut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq -c",
-   "Ajoute | sort -rn | head -n 1 pour la plus chargée."
+   "Ajouter | sort -rn | head -n 1 pour la plus chargée."
   ],
   "exercice": {
    "terminal": true,

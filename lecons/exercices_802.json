@@ -1,7 +1,7 @@
 [
  {
   "titre": "Remonter de deux crans",
-  "consigne": "Va dans projet_livraisons/donnees, puis remonte de deux crans d'un coup, et affiche où tu es.",
+  "consigne": "Aller dans projet_livraisons/donnees, puis remonter de deux crans d'un coup, et afficher où on est.",
   "indice": "cd ../.. remonte de deux crans.",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncd ../..\npwd",
@@ -17,7 +17,7 @@
    "requis": [
     [
      "cd \\.\\./\\.\\.",
-     "Remonte avec cd ../.., en une seule commande."
+     "Remonter avec cd ../.., en une seule commande."
     ]
    ]
   },
@@ -26,8 +26,8 @@
  },
  {
   "titre": "Le README d'à côté",
-  "consigne": "Va dans Telechargements. Sans en bouger, liste le fichier README.md du projet avec un chemin relatif.",
-  "indice": "Remonte d'abord : ../projet_livraisons/README.md",
+  "consigne": "Aller dans Telechargements. Sans en bouger, liste le fichier README.md du projet avec un chemin relatif.",
+  "indice": "Remonter d'abord : ../projet_livraisons/README.md",
   "code": null,
   "solution": "cd Telechargements\nls ../projet_livraisons/README.md",
   "pourquoi": "Un chemin relatif peut remonter puis redescendre.",
@@ -41,7 +41,7 @@
    "requis": [
     [
      "\\.\\./",
-     "Utilise un chemin relatif, avec .."
+     "Utiliser un chemin relatif, avec .."
     ]
    ]
   },
@@ -50,11 +50,11 @@
  },
  {
   "titre": "De partout",
-  "consigne": "Va dans projet_livraisons/donnees, puis liste Telechargements avec un chemin qui commence par ~.",
+  "consigne": "Aller dans projet_livraisons/donnees, puis liste Telechargements avec un chemin qui commence par ~.",
   "indice": "~/Telechargements",
   "code": null,
   "solution": "cd projet_livraisons/donnees\nls ~/Telechargements",
-  "pourquoi": "Avec ~, pas besoin de compter les .. : le chemin part toujours de chez toi.",
+  "pourquoi": "Avec ~, pas besoin de compter les .. : le chemin part toujours de en local.",
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons/donnees\nls ~/Telechargements",
@@ -65,7 +65,7 @@
    "requis": [
     [
      "~/Telechargements",
-     "Écris le chemin avec ~ au début."
+     "Écrire le chemin avec ~ au début."
     ]
    ]
   },
@@ -74,7 +74,7 @@
  },
  {
   "titre": "Aller-retour",
-  "consigne": "Va dans Telechargements, puis dans projet_livraisons/donnees en une seule commande cd avec un chemin relatif, puis affiche où tu es.",
+  "consigne": "Aller dans Telechargements, puis dans projet_livraisons/donnees en une seule commande cd avec un chemin relatif, puis afficher où on est.",
   "indice": "Depuis Telechargements : ../projet_livraisons/donnees",
   "code": null,
   "solution": "cd Telechargements\ncd ../projet_livraisons/donnees\npwd",
@@ -90,7 +90,7 @@
    "requis": [
     [
      "cd \\.\\./",
-     "Utilise un chemin relatif qui commence par .."
+     "Utiliser un chemin relatif qui commence par .."
     ]
    ]
   },
@@ -99,7 +99,7 @@
  },
  {
   "titre": "Le chemin absolu d'un fichier",
-  "consigne": "Sans bouger de ~, affiche le chemin absolu du dossier donnees : va dedans avec un chemin absolu, puis pwd.",
+  "consigne": "Sans bouger de ~, afficher le chemin absolu du dossier donnees : aller dedans avec un chemin absolu, puis pwd.",
   "indice": "cd /home/eleve/projet_livraisons/donnees",
   "code": null,
   "solution": "cd /home/eleve/projet_livraisons/donnees\npwd",
@@ -115,7 +115,7 @@
    "requis": [
     [
      "cd /home",
-     "Va dans le dossier avec un chemin absolu."
+     "Aller dans le dossier avec un chemin absolu."
     ]
    ]
   },
@@ -124,7 +124,7 @@
  },
  {
   "titre": "Trois chemins, un fichier",
-  "consigne": "Va dans projet_livraisons. Liste le fichier donnees/clients.csv trois fois : avec un chemin relatif, puis avec ~, puis avec un chemin absolu.",
+  "consigne": "Aller dans projet_livraisons. Liste le fichier donnees/clients.csv trois fois : avec un chemin relatif, puis avec ~, puis avec un chemin absolu.",
   "indice": "donnees/clients.csv, ~/projet_livraisons/donnees/clients.csv, /home/eleve/projet_livraisons/donnees/clients.csv",
   "code": null,
   "solution": "cd projet_livraisons\nls donnees/clients.csv\nls ~/projet_livraisons/donnees/clients.csv\nls /home/eleve/projet_livraisons/donnees/clients.csv",

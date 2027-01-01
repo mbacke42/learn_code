@@ -1,4 +1,4 @@
-"""Les missions Python du projet « Mettre ton modèle en Docker » : entraîner et enregistrer le modèle,
+"""Les missions Python du projet « Mettre le modèle en Docker » : entraîner et enregistrer le modèle,
 puis écrire l'API FastAPI. Le code de l'élève est exécuté pour de vrai, dans un dossier temporaire."""
 import asyncio
 import contextlib
@@ -61,20 +61,20 @@ def corriger_entrainer(code, ex, executer, propre):
         r["verdict"] = {"ok": ok, "t": t}
         return r
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if not existe:
         if autres:
-            return rep(False, f"Le modèle est enregistré dans {autres[0]}, mais l'API attend le fichier modele.joblib : garde exactement ce nom.")
-        return rep(False, "Le modèle n'est pas enregistré dans un fichier. Termine par joblib.dump(modele, \"modele.joblib\").")
+            return rep(False, f"Le modèle est enregistré dans {autres[0]}, mais l'API attend le fichier modele.joblib : garder exactement ce nom.")
+        return rep(False, "Le modèle n'est pas enregistré dans un fichier. Terminer par joblib.dump(modele, \"modele.joblib\").")
     if isinstance(m, Exception) or not hasattr(m, "predict"):
         return rep(False, "modele.joblib ne contient pas un modèle scikit-learn : c'est le modèle entraîné qu'il faut donner à joblib.dump, pas les données.")
     if type(m).__name__ != "LogisticRegression":
         return rep(False, f"Le fichier contient un {type(m).__name__} ; on attend une LogisticRegression.")
     cols = list(getattr(m, "feature_names_in_", []))
     if not hasattr(m, "coef_"):
-        return rep(False, "Le modèle enregistré n'a pas été entraîné : appelle modele.fit(X, y) avant joblib.dump.")
+        return rep(False, "Le modèle enregistré n'a pas été entraîné : appeler modele.fit(X, y) avant joblib.dump.")
     if "retard" in cols:
-        return rep(False, "X contient la colonne retard, c'est-à-dire la réponse : le modèle n'a plus rien à deviner. Enlève-la.")
+        return rep(False, "X contient la colonne retard, c'est-à-dire la réponse : le modèle n'a plus rien à deviner. L'enlever.")
     if cols != ["distance", "trafic"]:
         return rep(False, f"Le modèle a appris sur {', '.join(cols) or 'des colonnes sans nom'} ; l'API lui donnera distance et trafic, dans cet ordre : X = df[[\"distance\", \"trafic\"]].")
     ref = reference()
@@ -132,7 +132,7 @@ def corriger_api(code, ex, executer, propre):
         r["verdict"] = {"ok": ok, "t": t}
         return r
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if app is None:
         return rep(False, "Il manque l'application : app = FastAPI(). C'est elle que uvicorn lancera, sous le nom app.")
     if type(app).__name__ != "FastAPI":
@@ -140,12 +140,12 @@ def corriger_api(code, ex, executer, propre):
     texte = "".join(f"\nGET {u} → statut {s}\n{c}\n" for u, s, c, _ in reponses)
     r["sortie"] = (r.get("sortie") or "") + texte
     if r.get("steps"):
-        r["steps"][-1]["out"] = (r["steps"][-1].get("out") or "") + "(l'appli appelle ton API)" + texte
+        r["steps"][-1]["out"] = (r["steps"][-1].get("out") or "") + "(l'appli appelle l'API)" + texte
     for (u, s, c, err), (s0, c0, _) in zip(reponses, attendues):
         if s == 404:
-            return rep(False, "L'API ne connaît pas l'adresse /prevoir. Vérifie le décorateur : @app.get(\"/prevoir\").")
+            return rep(False, "L'API ne connaît pas l'adresse /prevoir. Vérifier le décorateur : @app.get(\"/prevoir\").")
         if s == 405:
-            return rep(False, "L'adresse /prevoir existe, mais pas pour une demande GET : utilise @app.get, pas @app.post.")
+            return rep(False, "L'adresse /prevoir existe, mais pas pour une demande GET : utiliser @app.get, pas @app.post.")
         if s == 422:
             return rep(False, "L'API refuse les paramètres (422). La fonction doit recevoir distance et trafic, avec leur type : def prevoir(distance: float, trafic: float).")
         if s == 500:
@@ -158,9 +158,9 @@ def corriger_api(code, ex, executer, propre):
             return rep(False, "La fonction doit renvoyer un dictionnaire, par exemple {\"proba_retard\": …}.")
         for k in j0:
             if k not in j:
-                return rep(False, f"La réponse n'a pas de clé {k} : renvoie un dictionnaire avec " + ", ".join(j0) + ".")
+                return rep(False, f"La réponse n'a pas de clé {k} : renvoyer un dictionnaire avec " + ", ".join(j0) + ".")
             if isinstance(j0[k], (int, float)) and not isinstance(j[k], (int, float)):
-                return rep(False, f"{k} doit être un nombre. Pense à float(…) : FastAPI ne sait pas renvoyer certains nombres de numpy.")
+                return rep(False, f"{k} doit être un nombre. Penser à float(…) : FastAPI ne sait pas renvoyer certains nombres de numpy.")
         if j.get("proba_retard") in (0, 1) and j0["proba_retard"] not in (0, 1):
             return rep(False, "proba_retard vaut 0 ou 1 : c'est la classe prévue. On veut la probabilité : modele.predict_proba(x)[0, 1].")
         if abs(float(j["proba_retard"]) - float(j0["proba_retard"])) > 0.002:

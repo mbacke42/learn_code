@@ -62,7 +62,7 @@
    "sans": "l'express coûte le même prix."
   },
   "5": {
-   "fr": "Renvoie le prix arrondi au centime.",
+   "fr": "Renvoyer le prix arrondi au centime.",
    "morceaux": [
     [
      "round(total, 2)",
@@ -106,7 +106,7 @@
    "sans": "pro n'existe pas."
   },
   "10": {
-   "fr": "Affiche les trois prix.",
+   "fr": "Afficher les trois prix.",
    "morceaux": [
     [
      "82.0 123.0 62.0",
@@ -179,7 +179,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la fonction et l'appel express.",
+  "consigne": "Compléter la fonction et l'appel express.",
   "code": "def prix(km, poids, tarif=___, express=False):\n    total = km * tarif + poids * 0.1\n    if ___:\n        total = total * 1.5\n    return round(total, 2)\n\nnormal = prix(100, 20)\nrapide = prix(100, 20, ___=True)\npro = prix(km=100, poids=20, tarif=0.6)\nprint(normal, rapide, pro)",
   "trous": [
    {
@@ -260,10 +260,10 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris cout_trajet(km, conso=30, prix_litre=1.8), qui renvoie le coût du carburant arrondi à 2 décimales (km × conso / 100 × prix_litre). Range dans a le coût de 200 km avec les réglages par défaut, et dans b le coût de 200 km avec un litre à 2 €. Affiche a et b.",
+  "consigne": "Écrire cout_trajet(km, conso=30, prix_litre=1.8), qui renvoie le coût du carburant arrondi à 2 décimales (km × conso / 100 × prix_litre). Ranger dans a le coût de 200 km avec les réglages par défaut, et dans b le coût de 200 km avec un litre à 2 €. Afficher a et b.",
   "indices": [
    "La première ligne : def cout_trajet(km, conso=30, prix_litre=1.8):",
-   "Pour b, nomme le réglage : cout_trajet(200, prix_litre=2.0)"
+   "Pour b, nommer le réglage : cout_trajet(200, prix_litre=2.0)"
   ],
   "exercice": {
    "entrees": {},

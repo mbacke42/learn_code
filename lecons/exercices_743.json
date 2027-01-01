@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le lendemain",
-  "consigne": "Écris lendemain(texte) : elle reçoit un jour en AAAA-MM-JJ et renvoie le jour suivant, au même format.",
+  "consigne": "Écrire lendemain(texte) : elle reçoit un jour en AAAA-MM-JJ et renvoie le jour suivant, au même format.",
   "indice": "(date.fromisoformat(texte) + timedelta(days=1)).isoformat()",
   "code": "from datetime import date, timedelta\n\ndef lendemain(texte):\n    pass\n",
   "solution": "from datetime import date, timedelta\n\ndef lendemain(texte):\n    return (date.fromisoformat(texte) + timedelta(days=1)).isoformat()\n",
@@ -33,7 +33,7 @@
  },
  {
   "titre": "Combien de jours de retard ?",
-  "consigne": "Écris jours_manques(dernier_succes, aujourd_hui) : le nombre de jours à rattraper (deux dates reçues).",
+  "consigne": "Écrire jours_manques(dernier_succes, aujourd_hui) : le nombre de jours à rattraper (deux dates reçues).",
   "indice": "(aujourd_hui - dernier_succes).days",
   "code": "from datetime import date, timedelta\n\ndef jours_manques(dernier_succes, aujourd_hui):\n    pass\n",
   "solution": "from datetime import date, timedelta\n\ndef jours_manques(dernier_succes, aujourd_hui):\n    return (aujourd_hui - dernier_succes).days\n",
@@ -65,8 +65,8 @@
  },
  {
   "titre": "Seulement les jours ouvrés",
-  "consigne": "Le dépôt est fermé le samedi et le dimanche. Écris jours_ouvres(debut, fin) : la liste des jours de debut à fin compris (deux dates), en AAAA-MM-JJ, sans les samedis et dimanches.",
-  "indice": "Une boucle while comme dans la leçon ; garde j seulement si j.weekday() < 5 (lundi vaut 0, samedi 5).",
+  "consigne": "Le dépôt est fermé le samedi et le dimanche. Écrire jours_ouvres(debut, fin) : la liste des jours de debut à fin compris (deux dates), en AAAA-MM-JJ, sans les samedis et dimanches.",
+  "indice": "Une boucle while comme dans la leçon ; garder j seulement si j.weekday() < 5 (lundi vaut 0, samedi 5).",
   "code": "from datetime import date, timedelta\n\ndef jours_ouvres(debut, fin):\n    pass\n",
   "solution": "from datetime import date, timedelta\n\ndef jours_ouvres(debut, fin):\n    jours = []\n    j = debut\n    while j <= fin:\n        if j.weekday() < 5:\n            jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n",
   "pourquoi": "En cron, c'est « 0 6 * * 1-5 » : à 6 h, du lundi au vendredi.",
@@ -103,7 +103,7 @@
  },
  {
   "titre": "Lire une règle cron simple",
-  "consigne": "Écris heure_cron(regle), qui lit une règle cron « minute heure * * * » et renvoie l'heure de lancement en texte HH:MM. « 0 6 * * * » donne « 06:00 ».",
+  "consigne": "Écrire heure_cron(regle), qui lit une règle cron « minute heure * * * » et renvoie l'heure de lancement en texte HH:MM. « 0 6 * * * » donne « 06:00 ».",
   "indice": "minute, heure = regle.split()[:2], puis f\"{int(heure):02d}:{int(minute):02d}\"",
   "code": "def heure_cron(regle):\n    pass\n",
   "solution": "def heure_cron(regle):\n    minute, heure = regle.split()[:2]\n    return f\"{int(heure):02d}:{int(minute):02d}\"\n",
@@ -135,7 +135,7 @@
  },
  {
   "titre": "Avancer l'état seulement si ça marche",
-  "consigne": "Le pipeline du 2026-12-03 échoue (déjà écrit dans pipeline). Fais la boucle de rattrapage de la leçon du 1er au 5 décembre, en t'arrêtant au premier échec (try, except Exception, break). Termine par dernier = etat[\"dernier_succes\"].isoformat().",
+  "consigne": "Le pipeline du 2026-12-03 échoue (déjà écrit dans pipeline). Faire la boucle de rattrapage de la leçon du 1er au 5 décembre, en arrêtant au premier échec (try, except Exception, break). Terminer par dernier = etat[\"dernier_succes\"].isoformat().",
   "indice": "Dans la boucle : try: pipeline(jour) except Exception: break ; puis seulement après, avance l'état.",
   "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef pipeline(jour):\n    if jour == \"2026-12-03\":\n        raise ConnectionError(\"serveur éteint\")\n\netat = {\"dernier_succes\": date(2026, 12, 1)}\n",
   "solution": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef pipeline(jour):\n    if jour == \"2026-12-03\":\n        raise ConnectionError(\"serveur éteint\")\n\netat = {\"dernier_succes\": date(2026, 12, 1)}\nfor jour in jours_a_lancer(etat[\"dernier_succes\"], date(2026, 12, 5)):\n    try:\n        pipeline(jour)\n    except Exception:\n        break\n    etat[\"dernier_succes\"] = date.fromisoformat(jour)\ndernier = etat[\"dernier_succes\"].isoformat()\n",
@@ -152,7 +152,7 @@
    "requis": [
     [
      "break",
-     "Arrête la boucle au premier échec avec break."
+     "Arrêter la boucle au premier échec avec break."
     ]
    ]
   },
@@ -161,8 +161,8 @@
  },
  {
   "titre": "Le petit orchestrateur complet",
-  "consigne": "Écris nuit(etat, aujourd_hui, taches) : taches est un dictionnaire nom → (dépendances, fonction). Pour chaque jour à rattraper, elle lance toutes les tâches dans l'ordre de leurs dépendances, chaque fonction recevant le jour. Si une tâche lève une erreur, la nuit s'arrête. Elle renvoie le journal : une liste de textes « jour nom ».",
-  "indice": "Calcule l'ordre une fois (comme ordre, avec les dépendances taches[nom][0]), puis deux boucles : les jours, puis les tâches. Un seul try autour des deux boucles suffit ; avance l'état après chaque jour complet.",
+  "consigne": "Écrire nuit(etat, aujourd_hui, taches) : taches est un dictionnaire nom → (dépendances, fonction). Pour chaque jour à rattraper, elle lance toutes les tâches dans l'ordre de leurs dépendances, chaque fonction recevant le jour. Si une tâche lève une erreur, la nuit s'arrête. Elle renvoie le journal : une liste de textes « jour nom ».",
+  "indice": "Calculer l'ordre une fois (comme ordre, avec les dépendances taches[nom][0]), puis deux boucles : les jours, puis les tâches. Un seul try autour des deux boucles suffit ; avancer l'état après chaque jour complet.",
   "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef nuit(etat, aujourd_hui, taches):\n    pass\n",
   "solution": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef nuit(etat, aujourd_hui, taches):\n    fait = []\n    while len(fait) < len(taches):\n        fait = fait + [n for n, (avant, f) in taches.items() if n not in fait and all(a in fait for a in avant)]\n    journal = []\n    try:\n        for jour in jours_a_lancer(etat[\"dernier_succes\"], aujourd_hui):\n            for nom in fait:\n                taches[nom][1](jour)\n                journal.append(f\"{jour} {nom}\")\n            etat[\"dernier_succes\"] = date.fromisoformat(jour)\n    except Exception:\n        pass\n    return journal\n",
   "pourquoi": "Ordre des tâches, rattrapage des jours, arrêt au premier échec, état qui n'avance qu'après une réussite : c'est le travail d'Airflow, en vingt lignes.",

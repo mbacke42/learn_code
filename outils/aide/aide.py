@@ -49,7 +49,7 @@ FICHES = [
         ],
         "pieges": [
             "& et | entre deux conditions, chacune entre parenthèses",
-            "dropna() rend une copie : écris df = df.dropna()",
+            "dropna() rend une copie : écrire df = df.dropna()",
             "loc inclut la fin, iloc non",
             "Pour modifier des lignes choisies : df.loc[condition, \"col\"] = valeur",
         ],
@@ -95,7 +95,7 @@ FICHES = [
         "pieges": [
             "a * b multiplie case par case ; le produit matriciel s'écrit a @ b",
             "std() divise par n ; pour un échantillon : std(ddof=1)",
-            "a[1:3] est une vue : la modifier modifie a. Utilise .copy()",
+            "a[1:3] est une vue : la modifier modifie a. Utiliser .copy()",
         ],
     },
     {
@@ -137,7 +137,7 @@ FICHES = [
             ]],
         ],
         "pieges": [
-            "Ne mélange pas plt.plot et ax.plot : choisis ax partout",
+            "Ne mélange pas plt.plot et ax.plot : choisir ax partout",
             "savefig avant show : après show, la figure est vide",
             "Des barres dont l'axe ne part pas de 0 exagèrent les écarts",
         ],
@@ -179,7 +179,7 @@ FICHES = [
         ],
         "pieges": [
             "fit sur l'entraînement seulement ; le test ne sert qu'à la toute fin",
-            "Normaliser avant de découper fait fuiter le test : mets le scaler dans le Pipeline",
+            "Normaliser avant de découper fait fuiter le test : mettre le scaler dans le Pipeline",
             "Dans une grille, le nom du réglage est étape__paramètre (deux soulignés)",
         ],
     },
@@ -261,8 +261,8 @@ FICHES = [
         ],
         "pieges": [
             "WHERE filtre les lignes, HAVING filtre les groupes",
-            "= NULL ne marche jamais : écris IS NULL",
-            "Un JOIN qui multiplie les lignes : vérifie que la clé est unique",
+            "= NULL ne marche jamais : écrire IS NULL",
+            "Un JOIN qui multiplie les lignes : vérifier que la clé est unique",
             "Un LEFT JOIN suivi d'un WHERE sur la table de droite redevient un JOIN",
         ],
     },
@@ -306,7 +306,7 @@ FICHES = [
         "pieges": [
             "Rien ne se calcule avant une action : show, count, collect, write",
             "& et | entre deux conditions, chacune entre parenthèses, comme en pandas",
-            "collect() ramène tout sur ta machine : réserve-le aux petits résultats",
+            "collect() ramène tout sur la machine : le réserver aux petits résultats",
         ],
     },
     {
@@ -346,7 +346,7 @@ FICHES = [
         ],
         "pieges": [
             "Jamais de mot de passe, de clé ni de données clients dans un commit",
-            "git add . ajoute tout : regarde git status d'abord",
+            "git add . ajoute tout : regarder git status d'abord",
             "amend et reset réécrivent l'historique : pas sur ce qui est déjà partagé",
         ],
     },
@@ -357,7 +357,7 @@ FICHES = [
         "blocs": [
             ["Conteneurs", "hot", [
                 ['docker run --rm python:3.12-slim python -c "print(1)"', "lancer, puis supprimer"],
-                ["docker run -d --name web -p 8080:80 nginx", "en arrière-plan, port 8080 chez toi"],
+                ["docker run -d --name web -p 8080:80 nginx", "en arrière-plan, port 8080 en local"],
                 ["docker ps / docker ps -a", "ceux qui tournent / tous"],
                 ["docker logs web", "ce qu'il a affiché"],
                 ["docker stop web; docker rm web", "arrêter, puis supprimer"],
@@ -388,10 +388,10 @@ FICHES = [
             ]],
         ],
         "pieges": [
-            "Copie requirements.txt avant le code, sinon chaque modification réinstalle tout",
-            "-p hôte:conteneur : 8080:80 veut dire port 8080 chez toi",
-            "Un conteneur s'arrête quand sa commande se termine : lis docker logs",
-            "Pas de secret dans le Dockerfile : passe-le par une variable",
+            "Copier requirements.txt avant le code, sinon chaque modification réinstalle tout",
+            "-p hôte:conteneur : 8080:80 veut dire port 8080 en local",
+            "Un conteneur s'arrête quand sa commande se termine : lire docker logs",
+            "Pas de secret dans le Dockerfile : le passer par une variable",
         ],
     },
     {
@@ -471,8 +471,8 @@ FICHES = [
         ],
         "pieges": [
             "Jamais de clé d'API dans le code ni dans Git : une variable d'environnement, et .env dans .gitignore",
-            "Un modèle sans contexte invente avec assurance : donne-lui les documents (RAG)",
-            "json.loads plante si le modèle ajoute une phrase : demande « uniquement en JSON » et valide",
+            "Un modèle sans contexte invente avec assurance : lui donner les documents (RAG)",
+            "json.loads plante si le modèle ajoute une phrase : demander « uniquement en JSON » et valide",
             "Jamais de secret dans un prompt : une injection peut le faire sortir",
         ],
     },
@@ -499,7 +499,7 @@ FICHES = [
                 ["@outil def statut(numero: int): \"\"\"Donne le statut…\"\"\"", "un outil décrit pour le modèle"],
                 ["for tour in range(5):", "le garde-fou : 5 tours au plus"],
                 ["if reponse.outil is None: break", "plus d'outil demandé : réponse finale"],
-                ["resultat = executer(reponse.outil)", "TON code exécute, après vérification"],
+                ["resultat = executer(reponse.outil)", "le code de l'application exécute, après vérification"],
                 ['messages.append({"role": "outil", "content": str(resultat)})', "le résultat, même une erreur, revient au modèle"],
             ]],
             ["Évaluer", "g2", [
@@ -511,10 +511,10 @@ FICHES = [
             ]],
         ],
         "pieges": [
-            "Si la recherche rate le bon passage, le modèle ne peut pas répondre : évalue la recherche à part",
+            "Si la recherche rate le bon passage, le modèle ne peut pas répondre : évaluer la recherche à part",
             "Plus de passages (k) = plus de tokens et plus de bruit",
             "Un agent lit des contenus extérieurs : moindre privilège et validation humaine des actions sensibles",
-            "Ne règle pas ton prompt sur le jeu de test lui-même : garde des questions de côté",
+            "Ne règle pas le prompt sur le jeu de test lui-même : garder des questions de côté",
         ],
     },
 ]

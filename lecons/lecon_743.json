@@ -174,7 +174,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le rattrapage.",
+  "consigne": "Compléter le rattrapage.",
   "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + ___(days=1)\n    while j ___ aujourd_hui:\n        jours.append(j.___())\n        j = j + timedelta(days=1)\n    return jours\n\netat = {\"dernier_succes\": date(2026, 12, 1)}\na_faire = jours_a_lancer(etat[\"dernier_succes\"], date(2026, 12, 4))\nfor jour in a_faire:\n    print(\"pipeline du\", jour)\n    etat[\"dernier_succes\"] = date.___(jour)\nprint(a_faire)\nprint(etat[\"dernier_succes\"].isoformat())",
   "trous": [
    {
@@ -206,7 +206,7 @@
  },
  "reparer": [
   {
-   "consigne": "Le jour même n'est jamais lancé : la boucle s'arrête la veille. Répare la condition.",
+   "consigne": "Le jour même n'est jamais lancé : la boucle s'arrête la veille. Réparer la condition.",
    "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j < aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n",
    "exercice": {
     "entrees": {},
@@ -267,7 +267,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris orchestrer(etat, aujourd_hui, pipeline) : elle lance pipeline(jour) pour chaque jour à rattraper ; après chaque réussite, elle avance etat[\"dernier_succes\"]. Au premier échec (n'importe quelle erreur), elle s'arrête. Elle renvoie la liste des jours réussis.",
+  "consigne": "Écrire orchestrer(etat, aujourd_hui, pipeline) : elle lance pipeline(jour) pour chaque jour à rattraper ; après chaque réussite, elle avance etat[\"dernier_succes\"]. Au premier échec (n'importe quelle erreur), elle s'arrête. Elle renvoie la liste des jours réussis.",
   "code": "from datetime import date, timedelta\n\ndef jours_a_lancer(dernier_succes, aujourd_hui):\n    jours = []\n    j = dernier_succes + timedelta(days=1)\n    while j <= aujourd_hui:\n        jours.append(j.isoformat())\n        j = j + timedelta(days=1)\n    return jours\n\ndef orchestrer(etat, aujourd_hui, pipeline):\n    pass\n",
   "indices": [
    "for jour in jours_a_lancer(etat[\"dernier_succes\"], aujourd_hui):",
@@ -280,7 +280,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "Bravo : tu as écrit un petit Airflow, avec l'ordre, les relances et le rattrapage.",
+   "bravo": "Bravo : on a écrit un petit Airflow, avec l'ordre, les relances et le rattrapage.",
    "appels": [
     {
      "avant": "e = {'dernier_succes': date(2026, 12, 1)}",

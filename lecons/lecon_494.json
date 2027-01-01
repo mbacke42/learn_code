@@ -10,13 +10,13 @@
  "numero": 4,
  "titre": "Comment travailler à plusieurs avec GitHub ?",
  "sujet": "git remote, push, clone, pull",
- "intro": "GitHub garde une copie du dépôt sur internet. git push y envoie tes commits ; git clone copie le dépôt chez un collègue ; git pull récupère ce que les autres ont envoyé. Ici, le GitHub est faux et tout se passe sur ton ordinateur : tu joues aussi le rôle du collègue, dans le dossier ~/collegue.",
+ "intro": "GitHub garde une copie du dépôt sur internet. git push y envoie les commits ; git clone copie le dépôt chez un collègue ; git pull récupère ce que les autres ont envoyé. Ici, le GitHub est faux et tout se passe sur l'ordinateur : on joue aussi le rôle du collègue, dans le dossier ~/collegue.",
  "deja": "Les commits et les branches.",
  "nouveau": "git remote add, git push -u, git clone, git pull : le travail à plusieurs.",
  "code": "git remote add origin https://github.com/awa/retards.git\ngit push -u origin main\ncd ..\ngit clone https://github.com/awa/retards.git collegue\ncd collegue\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraisons\"\ngit push\ncd ../projet\ngit pull\ngit log --oneline -n 2",
  "explications": {
   "1": {
-   "fr": "Enregistre l'adresse du dépôt sur GitHub, sous le nom origin.",
+   "fr": "Enregistrer l'adresse du dépôt sur GitHub, sous le nom origin.",
    "morceaux": [
     [
      "git remote add origin adresse",
@@ -30,11 +30,11 @@
    "sans": "Git ne saurait pas où envoyer."
   },
   "2": {
-   "fr": "Envoie la branche main sur GitHub. -u relie ta branche à celle de GitHub : la prochaine fois, git push suffira.",
+   "fr": "Envoyer la branche main sur GitHub. -u relie la branche à celle de GitHub : la prochaine fois, git push suffira.",
    "morceaux": [
     [
      "git push",
-     "envoie tes commits"
+     "envoie les commits"
     ],
     [
      "-u",
@@ -51,7 +51,7 @@
      "remonte d'un dossier"
     ]
    ],
-   "sans": "le collègue serait dans ton dossier."
+   "sans": "le collègue serait dans le dossier."
   },
   "4": {
    "fr": "Le collègue copie le dépôt : tous les fichiers et tout l'historique, dans le dossier collegue.",
@@ -81,37 +81,37 @@
   "8": {
    "fr": "Il l'envoie sur GitHub. Sa copie, venue d'un clone, sait déjà où envoyer.",
    "morceaux": [],
-   "sans": "ton dépôt ne pourrait pas le récupérer."
+   "sans": "le dépôt ne pourrait pas le récupérer."
   },
   "9": {
-   "fr": "On revient dans ton projet.",
+   "fr": "On revient dans le projet.",
    "morceaux": [
     [
      "cd ../projet",
      "remonte, puis entre dans projet"
     ]
    ],
-   "sans": "tu resterais chez le collègue."
+   "sans": "on resterait chez le collègue."
   },
   "10": {
-   "fr": "Récupère ce qui a été envoyé sur GitHub et le fusionne dans ta branche.",
+   "fr": "Récupérer ce qui a été envoyé sur GitHub et le fusionne dans la branche.",
    "morceaux": [
     [
      "git pull",
      "récupère (fetch) puis fusionne (merge)"
     ]
    ],
-   "sans": "tu n'aurais pas le travail du collègue."
+   "sans": "on n'aurait pas le travail du collègue."
   },
   "11": {
-   "fr": "Le commit du collègue est maintenant chez toi.",
+   "fr": "Le commit du collègue est maintenant en local.",
    "morceaux": [
     [
      "origin/main",
-     "où en est main sur GitHub, vu de chez toi"
+     "où en est main sur GitHub, vu de en local"
     ]
    ],
-   "sans": "tu ne vérifies pas que tu l'as reçu."
+   "sans": "on ne vérifie pas qu'on l'a reçu."
   }
  },
  "deviner": [
@@ -125,12 +125,12 @@
      "Non : un commit est d'abord local."
     ],
     [
-     "Seulement sur ton ordinateur",
-     "Oui : git commit enregistre chez toi, git push partage. On peut travailler sans internet et envoyer plus tard."
+     "Seulement sur l'ordinateur",
+     "Oui : git commit enregistre en local, git push partage. On peut travailler sans internet et envoyer plus tard."
     ],
     [
      "Nulle part",
-     "Non : ils sont bien enregistrés, chez toi."
+     "Non : ils sont bien enregistrés, en local."
     ]
    ],
    "bon": 1
@@ -158,33 +158,33 @@
   {
    "avant": "Toi et ton collègue avez modifié la même ligne, chacun de votre côté. Il a poussé en premier.",
    "ligne": "git push",
-   "question": "Que se passe-t-il quand tu pousses ?",
+   "question": "Que se passe-t-il quand on pousse ?",
    "choix": [
     [
-     "GitHub refuse : il faut d'abord git pull, et régler le conflit chez toi",
+     "GitHub refuse : il faut d'abord git pull, et régler le conflit en local",
      "Oui : GitHub n'accepte que ce qui prolonge son historique. On récupère, on fusionne, puis on pousse."
     ],
     [
-     "Ta version écrase la sienne",
+     "La version écrase la sienne",
      "Non : GitHub protège son travail."
     ],
     [
      "GitHub fusionne tout seul",
-     "Non : c'est chez toi que se règlent les conflits."
+     "Non : c'est en local que se règlent les conflits."
     ]
    ],
    "bon": 0
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : envoyer sur GitHub, puis récupérer le travail du collègue.",
+  "consigne": "Remplir ce qui manque : envoyer sur GitHub, puis récupérer le travail du collègue.",
   "code": "git remote add origin https://github.com/awa/retards.git\ngit ___ -u origin main\ncd ..\ngit clone https://github.com/awa/retards.git collegue\ncd collegue\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraisons\"\ngit push\ncd ../projet\ngit ___\ngit log --oneline -n 2",
   "trous": [
    {
     "ok": [
      "push"
     ],
-    "indice": "Premier trou : la commande qui envoie tes commits."
+    "indice": "Premier trou : la commande qui envoie les commits."
    },
    {
     "ok": [
@@ -193,7 +193,7 @@
     "indice": "Deuxième trou : la commande qui récupère ceux des autres."
    }
   ],
-  "bravo": "C'est juste : push pour partager, pull pour récupérer. Fais git pull avant de commencer à travailler."
+  "bravo": "C'est juste : push pour partager, pull pour récupérer. Faire git pull avant de commencer à travailler."
  },
  "reparer": [
   {
@@ -207,7 +207,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Envoie ton projet sur https://github.com/karim/retards.git : enregistre l'adresse sous le nom origin, envoie la branche main en la reliant, puis affiche les serveurs enregistrés.",
+  "consigne": "Envoyer le projet sur https://github.com/karim/retards.git : enregistrer l'adresse sous le nom origin, envoie la branche main en la reliant, puis afficher les serveurs enregistrés.",
   "indices": [
    "git remote add origin https://github.com/karim/retards.git",
    "git push -u origin main",
@@ -216,7 +216,7 @@
   "exercice": {
    "git": true,
    "solution": "git remote add origin https://github.com/karim/retards.git\ngit push -u origin main\ngit remote -v",
-   "bravo": "C'est juste : ton projet est sur GitHub.",
+   "bravo": "C'est juste : le projet est sur GitHub.",
    "sortie": [
     "origin\\s+https://github\\.com/karim/retards\\.git"
    ],

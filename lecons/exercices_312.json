@@ -1,11 +1,11 @@
 [
   {
     "titre": "L'évolution des prix",
-    "consigne": "Pour chaque livraison, calcule avant (le prix de la livraison précédente du même client, par jour puis par id) et evolution, la différence entre les deux.\nFabrique suivi, avec exactement client_id, id, prix, avant et evolution. Affiche-le.",
+    "consigne": "Pour chaque livraison, calculer avant (le prix de la livraison précédente du même client, par jour puis par id) et evolution, la différence entre les deux.\nFabriquer suivi, avec exactement client_id, id, prix, avant et evolution. L'afficher.",
     "indice": "Le select doit venir après les calculs, car la fenêtre a besoin de jour.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nsuivi = livraisons.withColumn(\"avant\", F.lag(\"prix\").over(o))\nsuivi = suivi.withColumn(\"evolution\", F.col(\"prix\") - F.col(\"avant\"))\nsuivi = suivi.select(\"client_id\", \"id\", \"prix\", \"avant\", \"evolution\")\nsuivi.show()",
-    "pourquoi": "Choisis les colonnes à la fin : si tu enlèves jour trop tôt, la fenêtre ne peut plus ranger.",
+    "pourquoi": "Choisir les colonnes à la fin : si on enlève jour trop tôt, la fenêtre ne peut plus ranger.",
     "exercice": {
       "entrees": {},
       "attendus": {
@@ -222,7 +222,7 @@
   },
   {
     "titre": "Le chiffre d'affaires cumulé de chaque chauffeur",
-    "consigne": "Pour chaque livraison qui a un chauffeur, calcule cumul : la somme de ses prix depuis le début, celle-ci comprise, par jour puis par id.\nFabrique cumuls, avec exactement chauffeur_id, id, prix et cumul. Affiche-le.",
+    "consigne": "Pour chaque livraison qui a un chauffeur, calculer cumul : la somme de ses prix depuis le début, celle-ci comprise, par jour puis par id.\nFabriquer cumuls, avec exactement chauffeur_id, id, prix et cumul. L'afficher.",
     "indice": "F.sum avec une fenêtre rangée.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\ncumuls = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\ncumuls = cumuls.withColumn(\"cumul\", F.sum(\"prix\").over(o)).select(\"chauffeur_id\", \"id\", \"prix\", \"cumul\")\ncumuls.show()",
@@ -399,7 +399,7 @@
   },
   {
     "titre": "Le rythme des commandes",
-    "consigne": "Pour chaque livraison, calcule attente : le nombre de jours depuis la livraison précédente du même client. Puis alerte : « oui » si l'attente dépasse 10 jours, « non » sinon, y compris pour la première livraison.\nFabrique attentes, avec exactement client_id, id, attente et alerte. Affiche-le.\nUn outil en plus : F.datediff(fin, debut) compte les jours.",
+    "consigne": "Pour chaque livraison, calculer attente : le nombre de jours depuis la livraison précédente du même client. Puis alerte : « oui » si l'attente dépasse 10 jours, « non » sinon, y compris pour la première livraison.\nFabriquer attentes, avec exactement client_id, id, attente et alerte. L'afficher.\nUn outil en plus : F.datediff(fin, debut) compte les jours.",
     "indice": "La date d'avant : F.lag(\"jour\").over(o)",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nattentes = livraisons.withColumn(\"attente\", F.datediff(\"jour\", F.lag(\"jour\").over(o)))\nattentes = attentes.withColumn(\"alerte\", F.when(F.col(\"attente\") > 10, \"oui\").otherwise(\"non\"))\nattentes = attentes.select(\"client_id\", \"id\", \"attente\", \"alerte\")\nattentes.show()",
@@ -584,7 +584,7 @@
   },
   {
     "titre": "La livraison suivante",
-    "consigne": "Pour chaque livraison qui a un chauffeur, trouve suivant : l'id de la livraison suivante de ce chauffeur, par jour puis par id, et ecart : le nombre de jours jusqu'à elle.\nFabrique suite, avec exactement chauffeur_id, id, suivant et ecart. Affiche-le.",
+    "consigne": "Pour chaque livraison qui a un chauffeur, trouver suivant : l'id de la livraison suivante de ce chauffeur, par jour puis par id, et ecart : le nombre de jours jusqu'à elle.\nFabriquer suite, avec exactement chauffeur_id, id, suivant et ecart. L'afficher.",
     "indice": "F.lead est le contraire de F.lag.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nsuite = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nsuite = suite.withColumn(\"suivant\", F.lead(\"id\").over(o))\nsuite = suite.withColumn(\"ecart\", F.datediff(F.lead(\"jour\").over(o), \"jour\")).select(\"chauffeur_id\", \"id\", \"suivant\", \"ecart\")\nsuite.show()",
@@ -761,7 +761,7 @@
   },
   {
     "titre": "La tendance des retards",
-    "consigne": "Pour chaque chauffeur, parmi ses livraisons au retard connu, calcule mobile : la moyenne de cette livraison et des deux précédentes, par jour puis par id, arrondie à une décimale. Calcule aussi vues : le nombre de livraisons utilisées dans cette moyenne.\nFabrique tendance, avec exactement chauffeur_id, id, retard, mobile et vues. Ne garde que les livraisons qui ont un chauffeur. Affiche-le.",
+    "consigne": "Pour chaque chauffeur, parmi ses livraisons au retard connu, calcule mobile : la moyenne de cette livraison et des deux précédentes, par jour puis par id, arrondie à une décimale. Calculer aussi vues : le nombre de livraisons utilisées dans cette moyenne.\nFabriquer tendance, avec exactement chauffeur_id, id, retard, mobile et vues. Ne garde que les livraisons qui ont un chauffeur. L'afficher.",
     "indice": "rowsBetween(-2, 0) sur la fenêtre, puis la même fenêtre pour F.count(\"*\").",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\").rowsBetween(-2, 0)\ntendance = livraisons.filter(F.col(\"retard\").isNotNull() & F.col(\"chauffeur_id\").isNotNull())\ntendance = tendance.withColumn(\"mobile\", F.round(F.avg(\"retard\").over(o), 1)).withColumn(\"vues\", F.count(\"*\").over(o))\ntendance = tendance.select(\"chauffeur_id\", \"id\", \"retard\", \"mobile\", \"vues\")\ntendance.show()",
@@ -962,7 +962,7 @@
   },
   {
     "titre": "La courbe de novembre",
-    "consigne": "Calcule le chiffre d'affaires de chaque jour de novembre 2026, puis cumul (depuis le début du mois) et avancement : le pourcentage du total de novembre déjà atteint, arrondi à une décimale.\nFabrique courbe, avec exactement jour, ca, cumul et avancement. Affiche-le.",
+    "consigne": "Calculer le chiffre d'affaires de chaque jour de novembre 2026, puis cumul (depuis le début du mois) et avancement : le pourcentage du total de novembre déjà atteint, arrondi à une décimale.\nFabriquer courbe, avec exactement jour, ca, cumul et avancement. L'afficher.",
     "indice": "D'abord un groupBy par jour, ensuite les fenêtres.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nnovembre = livraisons.filter((F.col(\"jour\") >= \"2026-11-01\") & (F.col(\"jour\") <= \"2026-11-30\"))\npar_jour = novembre.groupBy(\"jour\").agg(F.sum(\"prix\").alias(\"ca\"))\ncourbe = par_jour.withColumn(\"cumul\", F.sum(\"ca\").over(Window.orderBy(\"jour\")))\ncourbe = courbe.withColumn(\"avancement\", F.round(100 * F.col(\"cumul\") / F.sum(\"ca\").over(Window.partitionBy()), 1))\ncourbe.show()",
@@ -1083,7 +1083,7 @@
   },
   {
     "titre": "Trois retards qui montent",
-    "consigne": "Trouve les livraisons où le retard augmente pour la deuxième fois de suite chez le même chauffeur, parmi les retards connus et les livraisons qui ont un chauffeur, rangées par jour puis par id.\nFabrique montees, avec exactement chauffeur_id, id, avant2, avant1 et retard. Affiche-le.\nUn outil en plus : F.lag(\"retard\", 2) remonte de deux lignes.",
+    "consigne": "Trouver les livraisons où le retard augmente pour la deuxième fois de suite chez le même chauffeur, parmi les retards connus et les livraisons qui ont un chauffeur, rangées par jour puis par id.\nFabriquer montees, avec exactement chauffeur_id, id, avant2, avant1 et retard. L'afficher.\nUn outil en plus : F.lag(\"retard\", 2) remonte de deux lignes.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nconnus = livraisons.filter(F.col(\"retard\").isNotNull() & F.col(\"chauffeur_id\").isNotNull())\nmontees = connus.withColumn(\"avant2\", F.lag(\"retard\", 2).over(o)).withColumn(\"avant1\", F.lag(\"retard\", 1).over(o))\nmontees = montees.filter((F.col(\"retard\") > F.col(\"avant1\")) & (F.col(\"avant1\") > F.col(\"avant2\")))\nmontees = montees.select(\"chauffeur_id\", \"id\", \"avant2\", \"avant1\", \"retard\")\nmontees.show()",
@@ -1159,7 +1159,7 @@
   },
   {
     "titre": "Les vagues de commandes",
-    "consigne": "Une nouvelle « vague » commence quand un client n'a rien commandé depuis plus de 7 jours. Numérote les vagues de chaque client : 1 pour la première, puis 2, 3…\nFabrique vagues, avec exactement client_id, id et vague. Affiche-le.\nPiste : marque d'abord chaque livraison qui ouvre une vague avec 1, les autres avec 0, puis fais un cumul de ces marques.",
+    "consigne": "Une nouvelle « vague » commence quand un client n'a rien commandé depuis plus de 7 jours. Numérote les vagues de chaque client : 1 pour la première, puis 2, 3…\nFabriquer vagues, avec exactement client_id, id et vague. L'afficher.\nPiste : marque d'abord chaque livraison qui ouvre une vague avec 1, les autres avec 0, puis faire un cumul de ces marques.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"client_id\").orderBy(\"jour\", \"id\")\nmarques = livraisons.withColumn(\"nouvelle\", F.when(F.datediff(\"jour\", F.lag(\"jour\").over(o)) > 7, 1).otherwise(0))\nvagues = marques.withColumn(\"vague\", 1 + F.sum(\"nouvelle\").over(o.rowsBetween(Window.unboundedPreceding, Window.currentRow)))\nvagues = vagues.select(\"client_id\", \"id\", \"vague\")\nvagues.show()",
@@ -1308,7 +1308,7 @@
   },
   {
     "titre": "La plus forte hausse",
-    "consigne": "Question d'entretien : pour chaque chauffeur, trouve la livraison où son retard a le plus augmenté par rapport à sa livraison précédente. Ne regarde que les retards connus et les livraisons qui ont un chauffeur, rangées par jour puis par id. À égalité, le plus petit id.\nFabrique pires, avec exactement chauffeur_id, id et hausse. Affiche-le.",
+    "consigne": "Question d'entretien : pour chaque chauffeur, trouve la livraison où son retard a le plus augmenté par rapport à sa livraison précédente. Ne regarde que les retards connus et les livraisons qui ont un chauffeur, rangées par jour puis par id. À égalité, le plus petit id.\nFabriquer pires, avec exactement chauffeur_id, id et hausse. L'afficher.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\no = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nconnus = livraisons.filter(F.col(\"retard\").isNotNull() & F.col(\"chauffeur_id\").isNotNull())\nhausses = connus.withColumn(\"hausse\", F.col(\"retard\") - F.lag(\"retard\").over(o)).filter(F.col(\"hausse\").isNotNull())\npires = hausses.withColumn(\"rang\", F.row_number().over(Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"hausse\").desc(), \"id\")))\npires = pires.filter(F.col(\"rang\") == 1).select(\"chauffeur_id\", \"id\", \"hausse\")\npires.show()",
@@ -1382,11 +1382,11 @@
   },
   {
     "titre": "Le tableau de bord des agences",
-    "consigne": "Pour chaque mois et chaque agence qui a livré ce mois-là, calcule ca, rang (celui de l'agence dans le mois, 1 pour le plus gros ca, avec des ex aequo), avant (son ca du mois précédent dans ce tableau) et evolution, en pourcentage arrondi à une décimale.\nFabrique tableau, avec exactement mois (au format 2026-11), agence, ca, rang, avant et evolution. Affiche-le.\nUn outil en plus : F.date_format(\"jour\", \"yyyy-MM\") donne le mois.",
+    "consigne": "Pour chaque mois et chaque agence qui a livré ce mois-là, calculer ca, rang (celui de l'agence dans le mois, 1 pour le plus gros ca, avec des ex aequo), avant (son ca du mois précédent dans ce tableau) et evolution, en pourcentage arrondi à une décimale.\nFabriquer tableau, avec exactement mois (au format 2026-11), agence, ca, rang, avant et evolution. L'afficher.\nUn outil en plus : F.date_format(\"jour\", \"yyyy-MM\") donne le mois.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\nequipe = chauffeurs.select(F.col(\"id\").alias(\"chauffeur_id\"), \"agence\")\navec = livraisons.join(equipe, on=\"chauffeur_id\").withColumn(\"mois\", F.date_format(\"jour\", \"yyyy-MM\"))\npar_mois = avec.groupBy(\"mois\", \"agence\").agg(F.sum(\"prix\").alias(\"ca\"))\ntableau = par_mois.withColumn(\"rang\", F.rank().over(Window.partitionBy(\"mois\").orderBy(F.col(\"ca\").desc())))\ntableau = tableau.withColumn(\"avant\", F.lag(\"ca\").over(Window.partitionBy(\"agence\").orderBy(\"mois\")))\ntableau = tableau.withColumn(\"evolution\", F.round(100 * (F.col(\"ca\") - F.col(\"avant\")) / F.col(\"avant\"), 1))\ntableau = tableau.select(\"mois\", \"agence\", \"ca\", \"rang\", \"avant\", \"evolution\")\ntableau.show()",
-    "pourquoi": "Deux fenêtres, deux découpages : par mois pour comparer les agences, par agence pour comparer les mois. Tu sais maintenant écrire cette analyse dans les deux langages.",
+    "pourquoi": "Deux fenêtres, deux découpages : par mois pour comparer les agences, par agence pour comparer les mois. On sait maintenant écrire cette analyse dans les deux langages.",
     "exercice": {
       "entrees": {},
       "attendus": {

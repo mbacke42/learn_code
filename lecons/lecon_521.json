@@ -41,7 +41,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -51,7 +51,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -61,7 +61,7 @@
       "sans": "pd n'existe pas."
     },
     "3": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -71,7 +71,7 @@
       "sans": "le découpage plante."
     },
     "4": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -111,7 +111,7 @@
       "sans": "y n'existe pas."
     },
     "9": {
-      "fr": "Garde 40 % pour la validation.",
+      "fr": "Garder 40 % pour la validation.",
       "morceaux": [
         [
           "X_val",
@@ -151,7 +151,7 @@
       "sans": "données brutes."
     },
     "13": {
-      "fr": "Transforme la validation.",
+      "fr": "Transformer la validation.",
       "morceaux": [
         [
           "transform",
@@ -239,7 +239,7 @@
       "sans": "pas de couche cachée."
     },
     "21": {
-      "fr": "Ajoute Dropout seulement pour l'essai Dropout.",
+      "fr": "Ajouter Dropout seulement pour l'essai Dropout.",
       "morceaux": [
         [
           "if dropout",
@@ -299,7 +299,7 @@
       "sans": "pas de réponse."
     },
     "27": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "accuracy",
@@ -309,7 +309,7 @@
       "sans": "fit refuse."
     },
     "28": {
-      "fr": "Entraîne 150 epochs.",
+      "fr": "Entraîner 150 epochs.",
       "morceaux": [
         [
           "validation_data",
@@ -343,7 +343,7 @@
       "sans": "ecart n'existe pas."
     },
     "31": {
-      "fr": "Range l'écart de cet essai.",
+      "fr": "Ranger l'écart de cet essai.",
       "morceaux": [
         [
           "ecarts[nom]",
@@ -353,7 +353,7 @@
       "sans": "le résultat est perdu."
     },
     "32": {
-      "fr": "Affiche les trois écarts.",
+      "fr": "Afficher les trois écarts.",
       "morceaux": [
         [
           "1.49",
@@ -364,7 +364,7 @@
           "environ, avec L2"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -450,7 +450,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète les deux freins.",
+    "consigne": "Compléter les deux freins.",
     "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nX_train, y_train = X_train[:150], y_train[:150]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\necarts = {}\nfor nom, l2, dropout in [(\"sans frein\", 0, 0), (\"L2\", 0.01, 0), (\"Dropout\", 0, 0.3)]:\n    keras.utils.set_random_seed(1)\n    frein = keras.regularizers.___(l2) if l2 else None\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(64, activation=\"relu\", ___=frein))\n    if dropout:\n        model.add(keras.layers.___(dropout))\n    model.add(keras.layers.Dense(32, activation=\"relu\", kernel_regularizer=frein))\n    if dropout:\n        model.add(keras.layers.Dropout(dropout))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    historique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_data=(X_val, y_val))\n    precision_val = historique.history[\"val_accuracy\"][-1]\n    ecart = historique.history[\"val_loss\"][-1] - historique.history[\"loss\"][-1]\n    ecarts[nom] = ecart\nprint(ecarts)",
     "trous": [
       {
@@ -476,7 +476,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais L2 ne freine rien. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais L2 ne freine rien. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nX_train, y_train = X_train[:150], y_train[:150]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\necarts = {}\nfor nom, l2, dropout in [(\"sans frein\", 0, 0), (\"L2\", 0.01, 0), (\"Dropout\", 0, 0.3)]:\n    keras.utils.set_random_seed(1)\n    frein = keras.regularizers.l2(l2) if l2 else None\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(64, activation=\"relu\"))\n    if dropout:\n        model.add(keras.layers.Dropout(dropout))\n    model.add(keras.layers.Dense(32, activation=\"relu\"))\n    if dropout:\n        model.add(keras.layers.Dropout(dropout))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    historique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_data=(X_val, y_val))\n    precision_val = historique.history[\"val_accuracy\"][-1]\n    ecart = historique.history[\"val_loss\"][-1] - historique.history[\"loss\"][-1]\n    ecarts[nom] = ecart\nprint(ecarts)",
       "exercice": {
         "entrees": {},
@@ -503,11 +503,11 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_val",
-            "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+            "Le scaler apprend sur la validation : c'est une fuite. Utiliser scaler.transform(X_val)."
           ],
           [
             "(?m)^keras\\.utils\\.set_random_seed",
-            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Le fixer au début de chaque tour."
           ]
         ],
         "keras": {
@@ -543,14 +543,14 @@
         "requis": [
           [
             "kernel_regularizer\\s*=\\s*frein",
-            "Le frein L2 est créé, mais aucune couche ne s'en sert. Donne-le aux couches cachées : kernel_regularizer=frein."
+            "Le frein L2 est créé, mais aucune couche ne s'en sert. Le donner aux couches cachées : kernel_regularizer=frein."
           ]
         ],
         "bravo": "Réparé : un frein ne sert que s'il est donné aux couches."
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais l'essai Dropout n'éteint aucun neurone. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais l'essai Dropout n'éteint aucun neurone. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_val, y_train, y_val = train_test_split(X, y, test_size=0.4, stratify=y, random_state=1)\nX_train, y_train = X_train[:150], y_train[:150]\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\necarts = {}\nfor nom, l2, dropout in [(\"sans frein\", 0, 0), (\"L2\", 0.01, 0), (\"Dropout\", 0, 0)]:\n    keras.utils.set_random_seed(1)\n    frein = keras.regularizers.l2(l2) if l2 else None\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(64, activation=\"relu\", kernel_regularizer=frein))\n    if dropout:\n        model.add(keras.layers.Dropout(dropout))\n    model.add(keras.layers.Dense(32, activation=\"relu\", kernel_regularizer=frein))\n    if dropout:\n        model.add(keras.layers.Dropout(dropout))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    historique = model.fit(X_train, y_train, epochs=150, batch_size=16, validation_data=(X_val, y_val))\n    precision_val = historique.history[\"val_accuracy\"][-1]\n    ecart = historique.history[\"val_loss\"][-1] - historique.history[\"loss\"][-1]\n    ecarts[nom] = ecart\nprint(ecarts)",
       "exercice": {
         "entrees": {},
@@ -577,11 +577,11 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_val",
-            "Le scaler apprend sur la validation : c'est une fuite. Utilise scaler.transform(X_val)."
+            "Le scaler apprend sur la validation : c'est une fuite. Utiliser scaler.transform(X_val)."
           ],
           [
             "(?m)^keras\\.utils\\.set_random_seed",
-            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+            "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Le fixer au début de chaque tour."
           ]
         ],
         "keras": {
@@ -619,7 +619,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Combine les deux freins. Dans le code de la leçon, remplace les trois essais par deux : (\"sans frein\", 0, 0) et (\"L2 et Dropout\", 0.01, 0.3). Garde le reste à l'identique. ecarts doit contenir les deux écarts, et ecart celui du dernier essai.",
+    "consigne": "Combiner les deux freins. Dans le code de la leçon, remplacer les trois essais par deux : (\"sans frein\", 0, 0) et (\"L2 et Dropout\", 0.01, 0.3). Garder le reste à l'identique. ecarts doit contenir les deux écarts, et ecart celui du dernier essai.",
     "indices": [
       "La liste des essais : [(\"sans frein\", 0, 0), (\"L2 et Dropout\", 0.01, 0.3)]",
       "Le reste du code ne change pas.",
@@ -652,13 +652,13 @@
       "interdits": [
         [
           "(?m)^keras\\.utils\\.set_random_seed",
-          "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Fixe-le au début de chaque tour."
+          "Le hasard est fixé une seule fois, avant la boucle : chaque réseau part d'un tirage différent, et la comparaison n'est pas juste. Le fixer au début de chaque tour."
         ]
       ],
       "requis": [
         [
           "kernel_regularizer\\s*=\\s*frein",
-          "Donne le frein L2 aux couches cachées : kernel_regularizer=frein."
+          "Donner le frein L2 aux couches cachées : kernel_regularizer=frein."
         ]
       ],
       "bravo": "C'est juste : l'écart passe d'environ 1.49 à 0.41.",

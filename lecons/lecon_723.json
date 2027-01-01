@@ -77,7 +77,7 @@
      "le nom dit la valeur : on l'appelle le rangement « Hive »"
     ]
    ],
-   "sans": "tu ne vois pas le rangement."
+   "sans": "on ne voit pas le rangement."
   },
   "11": {
    "fr": "Un dossier par mois.",
@@ -182,7 +182,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le rangement par mois.",
+  "consigne": "Compléter le rangement par mois.",
   "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].___[:7]\nshutil.___(\"resultats/historique\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique' (FORMAT PARQUET, ___ (mois))\")\ndossiers = sorted(os.listdir(\"resultats/historique\"))\nprint(dossiers)\ndecembre = duckdb.sql(\"SELECT * FROM 'resultats/historique/mois=2026-12/*.parquet'\").df()\nprint(len(decembre))\ntotal = duckdb.sql(\"SELECT mois, SUM(poids) AS poids FROM read_parquet('resultats/historique/*/*.parquet', ___=true) GROUP BY mois ORDER BY mois\").df()\nprint(total)",
   "trous": [
    {
@@ -214,7 +214,7 @@
  },
  "reparer": [
   {
-   "consigne": "Le rangement crée un dossier par jour au lieu d'un par mois. Répare la colonne de partition.",
+   "consigne": "Le rangement crée un dossier par jour au lieu d'un par mois. Réparer la colonne de partition.",
    "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique_r1\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique_r1' (FORMAT PARQUET, PARTITION_BY (jour))\")\ndossiers = sorted(os.listdir(\"resultats/historique_r1\"))\nprint(dossiers)",
    "exercice": {
     "entrees": {},
@@ -233,7 +233,7 @@
    }
   },
   {
-   "consigne": "On veut les livraisons de novembre, mais la requête lit le dossier d'octobre. Répare le chemin.",
+   "consigne": "On veut les livraisons de novembre, mais la requête lit le dossier d'octobre. Réparer le chemin.",
    "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/historique_r2\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/historique_r2' (FORMAT PARQUET, PARTITION_BY (mois))\")\nnovembre = duckdb.sql(\"SELECT * FROM 'resultats/historique_r2/mois=2026-10/*.parquet'\").df()\nnb = len(novembre)\nprint(nb)",
    "exercice": {
     "entrees": {},
@@ -249,7 +249,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Range l'historique par client dans resultats/par_client (efface d'abord l'ancien rangement). Termine par dossiers (la liste triée des sous-dossiers) et nb_client_2 (le nombre de livraisons du client 2, en ne lisant que son dossier).",
+  "consigne": "Ranger l'historique par client dans resultats/par_client (efface d'abord l'ancien rangement). Terminer par dossiers (la liste triée des sous-dossiers) et nb_client_2 (le nombre de livraisons du client 2, en ne lisant que son dossier).",
   "code": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\n",
   "indices": [
    "shutil.rmtree(\"resultats/par_client\", ignore_errors=True), puis COPY … TO 'resultats/par_client' (FORMAT PARQUET, PARTITION_BY (client_id))",
@@ -273,7 +273,7 @@
    "requis": [
     [
      "PARTITION_BY",
-     "Range avec PARTITION_BY."
+     "Ranger avec PARTITION_BY."
     ]
    ],
    "solution": "import duckdb\nimport os\nimport shutil\nimport pandas as pd\n\nhistorique = pd.read_csv(\"donnees/entrepot/historique.csv\")\nhistorique[\"mois\"] = historique[\"jour\"].str[:7]\nshutil.rmtree(\"resultats/par_client\", ignore_errors=True)\nduckdb.sql(\"COPY (SELECT * FROM historique) TO 'resultats/par_client' (FORMAT PARQUET, PARTITION_BY (client_id))\")\ndossiers = sorted(os.listdir(\"resultats/par_client\"))\nnb_client_2 = len(duckdb.sql(\"SELECT * FROM 'resultats/par_client/client_id=2/*.parquet'\").df())"

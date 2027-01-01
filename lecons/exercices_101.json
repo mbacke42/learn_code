@@ -1,7 +1,7 @@
 [
   {
     "titre": "Une première variable",
-    "consigne": "Crée une variable colis qui vaut 12, puis affiche-la.",
+    "consigne": "Créer une variable colis qui vaut 12, puis l'afficher.",
     "indice": "Le nom à gauche, le signe =, la valeur à droite. Ensuite, print.",
     "code": null,
     "solution": "colis = 12\nprint(colis)",
@@ -23,8 +23,8 @@
   },
   {
     "titre": "Une réduction",
-    "consigne": "Un envoi coûte 80 euros, avec 15 euros de réduction. Crée prix et reduction. Calcule prix_final, puis affiche-le.",
-    "indice": "Utilise les deux variables dans le calcul, pas les nombres.",
+    "consigne": "Un envoi coûte 80 euros, avec 15 euros de réduction. Créer prix et reduction. Calculer prix_final, puis l'afficher.",
+    "indice": "Utiliser les deux variables dans le calcul, pas les nombres.",
     "code": null,
     "solution": "prix = 80\nreduction = 15\nprix_final = prix - reduction\nprint(prix_final)",
     "pourquoi": "En écrivant prix - reduction, et non 80 - 15, le calcul reste juste si le prix change.",
@@ -58,7 +58,7 @@
   },
   {
     "titre": "Des kilomètres par semaine",
-    "consigne": "Un camion fait 30 km par jour, pendant 5 jours. Crée km_par_jour et jours. Calcule total_km, puis affiche-le.",
+    "consigne": "Un camion fait 30 km par jour, pendant 5 jours. Créer km_par_jour et jours. Calculer total_km, puis l'afficher.",
     "indice": "Le signe de la multiplication est l'étoile : *",
     "code": null,
     "solution": "km_par_jour = 30\njours = 5\ntotal_km = km_par_jour * jours\nprint(total_km)",
@@ -93,7 +93,7 @@
   },
   {
     "titre": "Des minutes en heures",
-    "consigne": "Convertis minutes en heures, dans heures. Fabrique ensuite message, qui vaut exactement : Durée : 1.5 h. Affiche message.",
+    "consigne": "Convertir minutes en heures, dans heures. Fabriquer ensuite message, qui vaut exactement : Durée : 1.5 h. Afficher message.",
     "indice": "Le message commence par la lettre f, juste avant les guillemets. Les accolades { } insèrent une variable.",
     "code": "minutes = 90\n",
     "solution": "minutes = 90\nheures = minutes / 60\nmessage = f\"Durée : {heures} h\"\nprint(message)",
@@ -128,7 +128,7 @@
   },
   {
     "titre": "Le coût d'un trajet",
-    "consigne": "Calcule cout_total : le prix de tous les litres, plus le péage. Affiche-le.",
+    "consigne": "Calculer cout_total : le prix de tous les litres, plus le péage. L'afficher.",
     "indice": "Deux calculs en une ligne : une multiplication, puis une addition.",
     "code": "prix_litre = 1.8\nlitres = 50\npeage = 22.5\n",
     "solution": "prix_litre = 1.8\nlitres = 50\npeage = 22.5\ncout_total = prix_litre * litres + peage\nprint(cout_total)",
@@ -165,7 +165,7 @@
   },
   {
     "titre": "Un nom complet",
-    "consigne": "Fabrique nom_complet : le prénom, un espace, puis le nom. Affiche-le.",
+    "consigne": "Fabriquer nom_complet : le prénom, un espace, puis le nom. L'afficher.",
     "indice": "Avec des textes, + les colle l'un à l'autre. L'espace est lui aussi un texte : \" \"",
     "code": "prenom = \"Awa\"\nnom = \"Diop\"\n",
     "solution": "prenom = \"Awa\"\nnom = \"Diop\"\nnom_complet = prenom + \" \" + nom\nprint(nom_complet)",
@@ -206,7 +206,7 @@
   },
   {
     "titre": "Attention à l'ordre des calculs",
-    "consigne": "Trois trajets ont duré a, b et c minutes. Calcule leur durée moyenne dans moyenne, en une seule ligne, sans liste. Affiche-la.",
+    "consigne": "Trois trajets ont duré a, b et c minutes. Calculer leur durée moyenne dans moyenne, en une seule ligne, sans liste. L'afficher.",
     "indice": "Python divise avant d'additionner. Comment lui demander de faire l'addition d'abord ?",
     "code": "a = 10\nb = 14\nc = 18\n",
     "solution": "a = 10\nb = 14\nc = 18\nmoyenne = (a + b + c) / 3\nprint(moyenne)",
@@ -249,7 +249,7 @@
   },
   {
     "titre": "Une hausse, puis une baisse",
-    "consigne": "Un prix augmente de taux pour cent : range le résultat dans apres_hausse. Puis ce nouveau prix baisse du même pourcentage : range le résultat dans apres_baisse. Affiche apres_baisse. Avant de lancer : revient-on au prix de départ ?",
+    "consigne": "Un prix augmente de taux pour cent : ranger le résultat dans apres_hausse. Puis ce nouveau prix baisse du même pourcentage : ranger le résultat dans apres_baisse. Afficher apres_baisse. Avant de lancer : revient-on au prix de départ ?",
     "indice": "10 % de prix, c'est prix * 10 / 100. La baisse se calcule sur apres_hausse, pas sur prix.",
     "code": "prix = 200\ntaux = 10\n",
     "solution": "prix = 200\ntaux = 10\napres_hausse = prix + prix * taux / 100\napres_baisse = apres_hausse - apres_hausse * taux / 100\nprint(apres_baisse)",
@@ -282,7 +282,7 @@
         {
           "nom": "apres_baisse",
           "valeur": 200.0,
-          "message": "200 : tu as calculé la baisse sur l'ancien prix. Elle porte sur apres_hausse."
+          "message": "200 : on a calculé la baisse sur l'ancien prix. Elle porte sur apres_hausse."
         }
       ],
       "bravo": "Juste : 198, et pas 200. La baisse porte sur un prix plus élevé."
@@ -292,7 +292,7 @@
   },
   {
     "titre": "Échanger deux variables",
-    "consigne": "Échange les valeurs de a et b : à la fin, a doit contenir l'ancienne valeur de b, et b l'ancienne valeur de a. Affiche a. N'écris pas les valeurs à la main.",
+    "consigne": "Échange les valeurs de a et b : à la fin, a doit contenir l'ancienne valeur de b, et b l'ancienne valeur de a. Afficher a. N'écris pas les valeurs à la main.",
     "indice": null,
     "code": "a = 5\nb = 8\n",
     "solution": "a = 5\nb = 8\nancien_a = a\na = b\nb = ancien_a\nprint(a)",
@@ -329,7 +329,7 @@
   },
   {
     "titre": "Deux heures et quart",
-    "consigne": "Transforme une durée en minutes en texte lisible. Pour 135, range 2 dans heures, 15 dans reste, et « 2 h 15 min » dans texte. Affiche texte. Deux outils en plus : 135 // 60 donne 2, la division sans la virgule ; 135 % 60 donne 15, ce qui reste.",
+    "consigne": "Transformer une durée en minutes en texte lisible. Pour 135, ranger 2 dans heures, 15 dans reste, et « 2 h 15 min » dans texte. Afficher texte. Deux outils en plus : 135 // 60 donne 2, la division sans la virgule ; 135 % 60 donne 15, ce qui reste.",
     "indice": null,
     "code": "minutes = 135\n",
     "solution": "minutes = 135\nheures = minutes // 60\nreste = minutes % 60\ntexte = f\"{heures} h {reste} min\"\nprint(texte)",

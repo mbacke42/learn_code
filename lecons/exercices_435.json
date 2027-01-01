@@ -1,7 +1,7 @@
 [
  {
   "titre": "Découper une adresse",
-  "consigne": "Range dans chemin la partie avant le ?, et dans ville la valeur du paramètre ville.",
+  "consigne": "Ranger dans chemin la partie avant le ?, et dans ville la valeur du paramètre ville.",
   "indice": "adresse.split(\"?\") coupe en deux. Puis la deuxième partie : \"ville=Lyon\".split(\"=\")[1].",
   "code": "adresse = \"/retards?ville=Lyon\"\n",
   "solution": "adresse = \"/retards?ville=Lyon\"\nchemin, parametres = adresse.split(\"?\")\nville = parametres.split(\"=\")[1]\nprint(chemin, ville)\n",
@@ -22,7 +22,7 @@
  },
  {
   "titre": "Écrire l'adresse",
-  "consigne": "Range dans adresse l'adresse du suivi du colis P7, demande-la à api_colis, puis range dans ville la ville du colis.",
+  "consigne": "Ranger dans adresse l'adresse du suivi du colis P7, la demander à api_colis, puis ranger dans ville la ville du colis.",
   "indice": "adresse = \"/colis/P7\". Puis demander(api_colis, adresse).contenu[\"ville\"].",
   "code": "from web import demander, api_colis\n\n",
   "solution": "from web import demander, api_colis\n\nadresse = \"/colis/P7\"\nville = demander(api_colis, adresse).contenu[\"ville\"]\nprint(ville)\n",
@@ -43,7 +43,7 @@
  },
  {
   "titre": "Est-il livré ?",
-  "consigne": "Range dans livre True si le colis P7 a le statut « livré », False sinon.",
+  "consigne": "Ranger dans livre True si le colis P7 a le statut « livré », False sinon.",
   "indice": "livre = demander(...).contenu[\"statut\"] == \"livré\"",
   "code": "from web import demander, api_colis\n\n",
   "solution": "from web import demander, api_colis\n\nlivre = demander(api_colis, \"/colis/P7\").contenu[\"statut\"] == \"livré\"\nprint(livre)\n",
@@ -63,7 +63,7 @@
  },
  {
   "titre": "Les gros retards de Lyon",
-  "consigne": "Demande les retards de Lyon, puis range dans nb_gros le nombre de retards de plus de 10 minutes.",
+  "consigne": "Demander les retards de Lyon, puis ranger dans nb_gros le nombre de retards de plus de 10 minutes.",
   "indice": "La liste est dans contenu[\"retards\"]. Puis len([r for r in retards if r > 10]).",
   "code": "from web import demander, api_colis\n\n",
   "solution": "from web import demander, api_colis\n\nretards = demander(api_colis, \"/retards?ville=Lyon\").contenu[\"retards\"]\nnb_gros = len([r for r in retards if r > 10])\nprint(nb_gros)\n",
@@ -83,7 +83,7 @@
  },
  {
   "titre": "Les codes de réponse",
-  "consigne": "Pour chaque colis de la liste, demande son suivi et range le statut HTTP (200, 404…) dans la liste codes.",
+  "consigne": "Pour chaque colis de la liste, demander son suivi et range le statut HTTP (200, 404…) dans la liste codes.",
   "indice": "codes = [demander(api_colis, \"/colis/\" + n).statut for n in numeros]",
   "code": "from web import demander, api_colis\n\nnumeros = [\"P12\", \"P99\", \"P7\"]\n",
   "solution": "from web import demander, api_colis\n\nnumeros = [\"P12\", \"P99\", \"P7\"]\ncodes = [demander(api_colis, \"/colis/\" + n).statut for n in numeros]\nprint(codes)\n",
@@ -107,7 +107,7 @@
  },
  {
   "titre": "Un paramètre mal nommé",
-  "consigne": "L'API répond 422 : la question est mal formée. Le paramètre doit s'appeler exactement comme l'API l'attend (regarde le guichet dans le dessin). Corrige, puis range la liste des retards dans retards_lyon.",
+  "consigne": "L'API répond 422 : la question est mal formée. Le paramètre doit s'appeler exactement comme l'API l'attend (regarde le guichet dans le dessin). Corriger, puis ranger la liste des retards dans retards_lyon.",
   "indice": "Les noms de paramètres respectent les majuscules : ville, pas Ville.",
   "code": "from web import demander, api_colis\n\nr = demander(api_colis, \"/retards?Ville=Lyon\")\nprint(r.statut, r.contenu)\n",
   "solution": "from web import demander, api_colis\n\nr = demander(api_colis, \"/retards?ville=Lyon\")\nretards_lyon = r.contenu[\"retards\"]\nprint(retards_lyon)\n",

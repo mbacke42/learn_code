@@ -198,7 +198,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le chargement incrémental.",
+  "consigne": "Compléter le chargement incrémental.",
   "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT ___(jour) FROM livraisons\").fetchone()[0] or \"\"\n\nbase = sqlite3.connect(\":memory:\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\ncharges = []\nfor fichier in sorted(os.___(\"donnees/entrepot/jours\")):\n    jour = fichier[:___]\n    if jour ___ dernier_jour(base):\n        charger(pd.read_csv(\"donnees/entrepot/jours/\" + fichier), base, jour)\n        charges.append(jour)\nprint(charges)\nprint(pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0])",
   "trous": [
    {
@@ -230,7 +230,7 @@
  },
  "reparer": [
   {
-   "consigne": "Quand la table est vide, dernier_jour renvoie None, et la comparaison jour > None plante. Répare-la.",
+   "consigne": "Quand la table est vide, dernier_jour renvoie None, et la comparaison jour > None plante. La réparer.",
    "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0]\n",
    "exercice": {
     "entrees": {},
@@ -258,7 +258,7 @@
    }
   },
   {
-   "consigne": "nouveaux(dossier, dernier) doit renvoyer les jours plus récents que dernier, mais elle renvoie les plus anciens. Répare la comparaison.",
+   "consigne": "nouveaux(dossier, dernier) doit renvoyer les jours plus récents que dernier, mais elle renvoie les plus anciens. Réparer la comparaison.",
    "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef nouveaux(dossier, dernier):\n    return [f[:10] for f in sorted(os.listdir(dossier)) if f[:10] < dernier]\n",
    "exercice": {
     "entrees": {},
@@ -293,7 +293,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Mets la boucle de la leçon dans une fonction incremental(base, dossier) : elle charge chaque fichier plus récent que le filigrane, et renvoie la liste des jours chargés.",
+  "consigne": "Mettre la boucle de la leçon dans une fonction incremental(base, dossier) : elle charge chaque fichier plus récent que le filigrane, et renvoie la liste des jours chargés.",
   "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n\ndef incremental(base, dossier):\n    pass\n",
   "indices": [
    "charges = [], puis for fichier in sorted(os.listdir(dossier)):",
@@ -306,7 +306,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ton chargement incrémental rattrape tout seul les jours manqués.",
+   "bravo": "C'est juste : le chargement incrémental rattrape tout seul les jours manqués.",
    "appels": [
     {
      "avant": "b = sqlite3.connect(':memory:')",

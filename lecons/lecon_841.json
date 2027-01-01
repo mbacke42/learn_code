@@ -22,7 +22,7 @@
  "numero": 1,
  "titre": "Comment ranger une valeur dans une variable ?",
  "sujet": "NOM=valeur, $NOM, $(…), export, env",
- "intro": "Taper dix fois le même long chemin, c'est risqué. On le range une fois dans une variable : FICHIER=… (sans espace autour du =), puis $FICHIER le remplace partout. $( … ) range le résultat d'une commande. Et export rend une variable visible des programmes qu'on lance : c'est une variable d'environnement, exactement ce que tu as passé à Docker avec -e et ce que ton programme lit avec os.environ.",
+ "intro": "Taper dix fois le même long chemin, c'est risqué. On le range une fois dans une variable : FICHIER=… (sans espace autour du =), puis $FICHIER le remplace partout. $( … ) range le résultat d'une commande. Et export rend une variable visible des programmes qu'on lance : c'est une variable d'environnement, exactement ce qu'on a passé à Docker avec -e et ce que le programme lit avec os.environ.",
  "deja": "Le tuyau et wc -l (étape « Enchaîner les commandes »).",
  "nouveau": "Les variables (NOM=valeur, $NOM), le résultat d'une commande avec $( … ), export et env.",
  "code": "FICHIER=projet_livraisons/donnees/livraisons.csv\necho $FICHIER\nhead -n 2 $FICHIER\nN=$(tail -n +2 $FICHIER | wc -l)\necho \"Livraisons : $N\"\nexport SEUIL=10\nenv",
@@ -45,7 +45,7 @@
      "« la valeur de »"
     ]
    ],
-   "sans": "tu ne vérifies pas ce que contient la variable."
+   "sans": "on ne vérifie pas ce que contient la variable."
   },
   "3": {
    "fr": "La variable marche dans n'importe quelle commande.",
@@ -70,7 +70,7 @@
      "entre guillemets doubles, $N est remplacé ; entre apostrophes, non"
     ]
    ],
-   "sans": "tu ne vois pas le résultat."
+   "sans": "on ne voit pas le résultat."
   },
   "6": {
    "fr": "Une variable d'environnement : les programmes lancés d'ici la verront.",
@@ -91,10 +91,10 @@
     ],
     [
      "HOME",
-     "ton dossier personnel"
+     "le dossier personnel"
     ]
    ],
-   "sans": "tu ne vois pas l'environnement."
+   "sans": "on ne voit pas l'environnement."
   }
  },
  "deviner": [
@@ -160,7 +160,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète l'utilisation des variables.",
+  "consigne": "Compléter l'utilisation des variables.",
   "code": "FICHIER=projet_livraisons/donnees/livraisons.csv\necho ___FICHIER\nhead -n 2 $FICHIER\nN=___tail -n +2 $FICHIER | wc -l)\n___ \"Livraisons : $N\"\n___ SEUIL=10\nenv",
   "trous": [
    {
@@ -217,7 +217,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Range le nom d'un chauffeur dans la variable CHAUFFEUR (Awa), puis dans N le nombre de ses livraisons dans livraisons.csv (avec grep -c et $( … )). Affiche enfin : Awa : 3 livraisons, en utilisant les deux variables.",
+  "consigne": "Ranger le nom d'un chauffeur dans la variable CHAUFFEUR (Awa), puis dans N le nombre de ses livraisons dans livraisons.csv (avec grep -c et $( … )). Afficher enfin : Awa : 3 livraisons, en utilisant les deux variables.",
   "indices": [
    "CHAUFFEUR=Awa",
    "N=$(grep -c $CHAUFFEUR projet_livraisons/donnees/livraisons.csv)",
@@ -233,11 +233,11 @@
    "requis": [
     [
      "\\$\\(",
-     "Range le nombre avec $( … )."
+     "Ranger le nombre avec $( … )."
     ],
     [
      "\\$CHAUFFEUR",
-     "Utilise $CHAUFFEUR dans la commande."
+     "Utiliser $CHAUFFEUR dans la commande."
     ]
    ]
   }

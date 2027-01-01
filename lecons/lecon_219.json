@@ -7,7 +7,7 @@
   "intro": "Le MAE dit de combien le modèle se trompe en moyenne. Mais une seule grosse erreur, comme un camion bloqué trois heures, peut compter plus que dix petites. Le RMSE la remarque, et le R² dit si le modèle fait mieux que de répondre toujours la moyenne.",
   "deja": "Entraîner une régression linéaire et mesurer son erreur avec le MAE.",
   "nouveau": "Le RMSE, le R², et lire les erreurs une par une.",
-  "objectif": "Bouge le curseur : une seule livraison bloquée fait grimper le RMSE bien plus vite que le MAE, et le R² baisse.",
+  "objectif": "Bouger le curseur : une seule livraison bloquée fait grimper le RMSE bien plus vite que le MAE, et le R² baisse.",
   "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\ndf.loc[22, \"duree\"] = 240\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nmae = mean_absolute_error(y_test, y_pred)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(mae, rmse, r2)",
   "curseurs": [
     {
@@ -39,7 +39,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -49,7 +49,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -59,7 +59,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge la régression linéaire.",
+      "fr": "Charger la régression linéaire.",
       "morceaux": [
         [
           "LinearRegression",
@@ -69,7 +69,7 @@
       "sans": "le modèle n'existe pas."
     },
     "4": {
-      "fr": "Charge les trois mesures d'erreur.",
+      "fr": "Charger les trois mesures d'erreur.",
       "morceaux": [
         [
           "mean_squared_error",
@@ -93,7 +93,7 @@
       "sans": "il n'y a aucune donnée."
     },
     "7": {
-      "fr": "Fixe la durée de la livraison n° 22.",
+      "fr": "Fixer la durée de la livraison n° 22.",
       "morceaux": [
         [
           "240",
@@ -107,7 +107,7 @@
       "sans": "la livraison garde sa vraie durée : tout se passe comme à 240."
     },
     "8": {
-      "fr": "Garde la colonne qui sert à prédire.",
+      "fr": "Garder la colonne qui sert à prédire.",
       "morceaux": [
         [
           "X",
@@ -117,7 +117,7 @@
       "sans": "X n'existe pas, et la séparation plante."
     },
     "9": {
-      "fr": "Garde la réponse à prédire.",
+      "fr": "Garder la réponse à prédire.",
       "morceaux": [
         [
           "y",
@@ -127,7 +127,7 @@
       "sans": "y n'existe pas, et la séparation plante."
     },
     "10": {
-      "fr": "Garde 12 livraisons pour le test.",
+      "fr": "Garder 12 livraisons pour le test.",
       "morceaux": [
         [
           "random_state=0",
@@ -137,7 +137,7 @@
       "sans": "il n'y a pas de test, et la suite plante."
     },
     "11": {
-      "fr": "Crée une droite vide.",
+      "fr": "Créer une droite vide.",
       "morceaux": [
         [
           "model",
@@ -205,7 +205,7 @@
       "sans": "r2 n'existe pas, et print plante."
     },
     "17": {
-      "fr": "Affiche les trois mesures.",
+      "fr": "Afficher les trois mesures.",
       "morceaux": [
         [
           "mae et rmse",
@@ -216,7 +216,7 @@
           "sans unité"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -302,7 +302,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le RMSE et le R².",
+    "consigne": "Compléter le RMSE et le R².",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nmae = mean_absolute_error(y_test, y_pred)\nrmse = ___(y_test, y_pred) ** ___\nr2 = ___(y_test, y_pred)\nprint(mae, rmse, r2)",
     "trous": [
       {
@@ -329,7 +329,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante à la ligne du R². Répare-le.",
+      "consigne": "Ce code plante à la ligne du R². Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
@@ -350,7 +350,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais rmse ne ressemble pas à un nombre. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais rmse ne ressemble pas à un nombre. Trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0,5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nrmse = mean_squared_error(y_test, y_pred) ** 0.5\nr2 = r2_score(y_test, y_pred)\nprint(rmse, r2)",
@@ -372,7 +372,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/livraisons.csv, prédis le carburant (colonne carburant) à partir de la distance, avec une régression linéaire. Sépare avec test_size=0.3 et random_state=0. Range le RMSE dans rmse et le R² dans r2, puis affiche-les.",
+    "consigne": "Avec donnees/livraisons.csv, prédire le carburant (colonne carburant) à partir de la distance, avec une régression linéaire. Séparer avec test_size=0.3 et random_state=0. Ranger le RMSE dans rmse et le R² dans r2, puis les afficher.",
     "indices": [
       "y = df[\"carburant\"]",
       "rmse = mean_squared_error(y_test, y_pred) ** 0.5",

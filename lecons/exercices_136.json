@@ -1,7 +1,7 @@
 [
  {
   "titre": "Trier par distance",
-  "consigne": "Écris distance(l), qui renvoie la distance d'une livraison (position 1), puis range dans proches les livraisons triées de la plus proche à la plus loin.",
+  "consigne": "Écrire distance(l), qui renvoie la distance d'une livraison (position 1), puis range dans proches les livraisons triées de la plus proche à la plus loin.",
   "indice": "def distance(l): return l[1]. Puis proches = sorted(livraisons, key=distance).",
   "code": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\n",
   "solution": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\n\ndef distance(l):\n    return l[1]\n\nproches = sorted(livraisons, key=distance)\nprint(proches)\n",
@@ -40,7 +40,7 @@
  },
  {
   "titre": "La plus proche, avec une lambda",
-  "consigne": "Range dans proche la livraison la plus proche, avec min et une lambda.",
+  "consigne": "Ranger dans proche la livraison la plus proche, avec min et une lambda.",
   "indice": "min accepte aussi key= : min(livraisons, key=lambda l: l[1]).",
   "code": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\n",
   "solution": "livraisons = [(\"Lyon\", 470), (\"Reims\", 95), (\"Lille\", 220)]\nproche = min(livraisons, key=lambda l: l[1])\nprint(proche)\n",
@@ -60,7 +60,7 @@
    "requis": [
     [
      "lambda",
-     "Utilise une lambda dans key=."
+     "Utiliser une lambda dans key=."
     ]
    ]
   },
@@ -69,7 +69,7 @@
  },
  {
   "titre": "Appliquer une fonction à chaque valeur",
-  "consigne": "Range dans heures les retards convertis en heures, avec map et une lambda (minutes / 60).",
+  "consigne": "Ranger dans heures les retards convertis en heures, avec map et une lambda (minutes / 60).",
   "indice": "heures = list(map(lambda m: m / 60, retards))",
   "code": "retards = [30, 90, 15]\n",
   "solution": "retards = [30, 90, 15]\nheures = list(map(lambda m: m / 60, retards))\nprint(heures)\n",
@@ -90,7 +90,7 @@
    "requis": [
     [
      "map\\(",
-     "Utilise map(…)."
+     "Utiliser map(…)."
     ]
    ]
   },
@@ -99,11 +99,11 @@
  },
  {
   "titre": "Une fonction qui reçoit une fonction",
-  "consigne": "Écris appliquer(f, valeurs), qui renvoie la liste des f(v) pour chaque valeur. Exemple : appliquer(lambda x: x * 2, [1, 2]) == [2, 4].",
+  "consigne": "Écrire appliquer(f, valeurs), qui renvoie la liste des f(v) pour chaque valeur. Exemple : appliquer(lambda x: x * 2, [1, 2]) == [2, 4].",
   "indice": "return [f(v) for v in valeurs] : f est une fonction, on l'appelle avec des parenthèses.",
   "code": "def appliquer(f, valeurs):\n    pass\n",
   "solution": "def appliquer(f, valeurs):\n    return [f(v) for v in valeurs]\n",
-  "pourquoi": "Tu viens d'écrire ton propre map. C'est ce que font apply et agg : ils reçoivent ta fonction et l'appellent pour toi.",
+  "pourquoi": "On vient d'écrire son propre map. C'est ce que font apply et agg : ils reçoivent la fonction et l'appellent.",
   "exercice": {
    "entrees": {},
    "attendus": {},
@@ -137,7 +137,7 @@
  },
  {
   "titre": "Un décorateur qui note les appels",
-  "consigne": "journal est un décorateur : il emballe une fonction pour noter chaque appel dans la liste APPELS. Mets-le au-dessus de prix avec @journal, puis appelle prix(10) et prix(20).",
+  "consigne": "journal est un décorateur : il emballe une fonction pour noter chaque appel dans la liste APPELS. Le mettre au-dessus de prix avec @journal, puis appeler prix(10) et prix(20).",
   "indice": "La ligne @journal se place juste au-dessus de def prix(km):. Ensuite, deux appels.",
   "code": "APPELS = []\n\ndef journal(f):\n    def emballee(x):\n        APPELS.append(f\"{f.__name__}({x})\")\n        return f(x)\n    return emballee\n\ndef prix(km):\n    return km * 0.8\n",
   "solution": "APPELS = []\n\ndef journal(f):\n    def emballee(x):\n        APPELS.append(f\"{f.__name__}({x})\")\n        return f(x)\n    return emballee\n\n@journal\ndef prix(km):\n    return km * 0.8\n\nprix(10)\nprix(20)\nprint(APPELS)\n",
@@ -166,7 +166,7 @@
  },
  {
   "titre": "Filtrer avec une règle au choix",
-  "consigne": "Écris filtrer(livraisons, regle), qui renvoie les livraisons pour lesquelles regle(l) est vrai. Exemple : filtrer(livraisons, lambda l: l[1] > 10).",
+  "consigne": "Écrire filtrer(livraisons, regle), qui renvoie les livraisons pour lesquelles regle(l) est vrai. Exemple : filtrer(livraisons, lambda l: l[1] > 10).",
   "indice": "return [l for l in livraisons if regle(l)]",
   "code": "def filtrer(livraisons, regle):\n    pass\n",
   "solution": "def filtrer(livraisons, regle):\n    return [l for l in livraisons if regle(l)]\n",

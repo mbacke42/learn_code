@@ -17,11 +17,11 @@ sys.path.insert(0, os.path.join(RACINE, "outils", "modules"))
 from commun import verifier, ecrire  # noqa: E402
 from modules import reorganiser  # noqa: E402
 
-BUTS = {"Terminal : se repérer": "Tu sauras où tu es, ce qu'il y a autour, et désigner n'importe quel fichier par son chemin.",
-        "Terminal : gérer ses fichiers": "Tu sauras créer, copier, déplacer, renommer et effacer des fichiers, un par un ou par paquets.",
-        "Terminal : lire et chercher": "Tu sauras regarder un fichier de données sans l'ouvrir, compter ses lignes et retrouver ce que tu cherches.",
-        "Terminal : enchaîner les commandes": "Tu sauras répondre à une question sur un CSV en une ligne, en reliant les commandes par des tuyaux.",
-        "Terminal : scripts et environnement": "Tu sauras ranger tes commandes dans un script, lui passer des réglages, et lancer un programme Python avec des arguments."}
+BUTS = {"Terminal : se repérer": "Objectif : où on est, ce qu'il y a autour, et désigner n'importe quel fichier par son chemin.",
+        "Terminal : gérer ses fichiers": "Objectif : créer, copier, déplacer, renommer et effacer des fichiers, un par un ou par paquets.",
+        "Terminal : lire et chercher": "Objectif : regarder un fichier de données sans l'ouvrir, compter ses lignes et retrouver ce qu'on cherche.",
+        "Terminal : enchaîner les commandes": "Objectif : répondre à une question sur un CSV en une ligne, en reliant les commandes par des tuyaux.",
+        "Terminal : scripts et environnement": "Objectif : ranger les commandes dans un script, lui passer des réglages, et lancer un programme Python avec des arguments."}
 
 if __name__ == "__main__":
     noms = [f"lecons_{x}" for x in sys.argv[1:]] or [n[:-3] for n in sorted(os.listdir(ICI)) if n.startswith("lecons_") and n.endswith(".py")]

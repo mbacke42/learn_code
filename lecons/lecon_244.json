@@ -22,7 +22,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -32,7 +32,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge Affinity Propagation.",
+      "fr": "Charger Affinity Propagation.",
       "morceaux": [
         [
           "propagation d'affinité",
@@ -62,7 +62,7 @@
       "sans": "X n'existe pas, et fit plante."
     },
     "6": {
-      "fr": "Fixe les règles de l'élection.",
+      "fr": "Fixer les règles de l'élection.",
       "morceaux": [
         [
           "preference=-10000",
@@ -84,7 +84,7 @@
       "morceaux": [
         [
           "message 1",
-          "« tu ferais un bon représentant pour moi »"
+          "« ce point ferait un bon représentant »"
         ],
         [
           "message 2",
@@ -98,7 +98,7 @@
       "sans": "le modèle reste vide, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Retrouve les chefs élus.",
+      "fr": "Retrouver les chefs élus.",
       "morceaux": [
         [
           "cluster_centers_indices_",
@@ -112,7 +112,7 @@
       "sans": "chefs n'existe pas, et la ligne suivante plante."
     },
     "9": {
-      "fr": "Compte les groupes : un par chef.",
+      "fr": "Compter les groupes : un par chef.",
       "morceaux": [
         [
           "len(chefs)",
@@ -122,21 +122,21 @@
       "sans": "nb_groupes n'existe pas, et print plante."
     },
     "10": {
-      "fr": "Affiche le nombre de groupes.",
+      "fr": "Afficher le nombre de groupes.",
       "morceaux": [
         [
           "print( )",
           "montre le résultat"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
     {
       "avant": "On compare avec K-medoids.",
       "ligne": "AffinityPropagation()",
-      "question": "Qu'est-ce que tu n'as plus à choisir ?",
+      "question": "Qu'est-ce qu'on n'a plus à choisir ?",
       "choix": [
         [
           "Le nombre de groupes",
@@ -144,7 +144,7 @@
         ],
         [
           "Les colonnes",
-          "Non : c'est toujours à toi de choisir X."
+          "Non : c'est toujours il reste à choisir X."
         ],
         [
           "Les données",
@@ -156,7 +156,7 @@
     {
       "avant": "Tu passes la préférence de -10000 à -500.",
       "ligne": "preference=-500",
-      "question": "Combien de chefs obtiens-tu ?",
+      "question": "Combien de chefs obtient-on ?",
       "choix": [
         [
           "Plus qu'avant",
@@ -215,7 +215,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'élection.",
+    "consigne": "Compléter l'élection.",
     "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(___=-5000, ___=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = ___(chefs)\nprint(nb_groupes)",
     "trous": [
       {
@@ -241,7 +241,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le : damping devait valoir 0.9.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer : damping devait valoir 0.9.",
       "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-10000, damping=9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
       "exercice": {
         "groupes": true,
@@ -251,12 +251,12 @@
         ],
         "bravo": "Réparé : damping est une proportion, entre 0.5 et 1.",
         "aides": {
-          "nb_groupes": "Vérifie preference, damping=0.9, max_iter=500 et random_state=0."
+          "nb_groupes": "Vérifier preference, damping=0.9, max_iter=500 et random_state=0."
         }
       }
     },
     {
-      "consigne": "On attend 3 groupes, mais celui-ci en trouve 10. Trouve le réglage fautif : la préférence devait valoir -10000.",
+      "consigne": "On attend 3 groupes, mais celui-ci en trouve 10. Trouver le réglage fautif : la préférence devait valoir -10000.",
       "code": "import pandas as pd\nfrom sklearn.cluster import AffinityPropagation\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = AffinityPropagation(preference=-500, damping=0.9, max_iter=500, random_state=0)\nmodel.fit(X)\nchefs = df.iloc[model.cluster_centers_indices_]\nnb_groupes = len(chefs)\nprint(nb_groupes)",
       "exercice": {
         "groupes": true,
@@ -266,13 +266,13 @@
         ],
         "bravo": "Réparé : une préférence plus négative donne moins de chefs.",
         "aides": {
-          "nb_groupes": "Vérifie preference, damping=0.9, max_iter=500 et random_state=0."
+          "nb_groupes": "Vérifier preference, damping=0.9, max_iter=500 et random_state=0."
         }
       }
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/segments.csv, mets visites et montant dans X, puis utilise Affinity Propagation avec preference=-5000, damping=0.9, max_iter=500 et random_state=0. Range le nombre de groupes trouvés dans nb_groupes, puis affiche-le.",
+    "consigne": "Avec donnees/segments.csv, mettre visites et montant dans X, puis utilise Affinity Propagation avec preference=-5000, damping=0.9, max_iter=500 et random_state=0. Ranger le nombre de groupes trouvés dans nb_groupes, puis l'afficher.",
     "indices": [
       "L'import : from sklearn.cluster import AffinityPropagation",
       "Quatre réglages entre les parenthèses, séparés par des virgules.",
@@ -286,7 +286,7 @@
       ],
       "bravo": "C'est juste : 4 groupes, le même nombre qu'avec K-means, mais cette fois sans l'avoir demandé.",
       "aides": {
-        "nb_groupes": "Vérifie preference, damping=0.9, max_iter=500 et random_state=0."
+        "nb_groupes": "Vérifier preference, damping=0.9, max_iter=500 et random_state=0."
       }
     }
   }

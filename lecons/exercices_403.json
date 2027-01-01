@@ -1,7 +1,7 @@
 [
   {
     "titre": "Les gros retards, avec des noms",
-    "consigne": "Affiche id, client (son nom), chauffeur (son nom) et retard, pour les livraisons de plus de 15 minutes de retard.\nRange du plus grand retard au plus petit, puis par id.",
+    "consigne": "Afficher id, client (son nom), chauffeur (son nom) et retard, pour les livraisons de plus de 15 minutes de retard.\nRanger du plus grand retard au plus petit, puis par id.",
     "indice": "Deux JOIN à la suite, chacun avec son ON.",
     "code": null,
     "solution": "SELECT l.id, c.nom AS client, ch.nom AS chauffeur, l.retard\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nWHERE l.retard > 15\nORDER BY l.retard DESC, l.id",
@@ -18,7 +18,7 @@
   },
   {
     "titre": "Quel secteur rapporte ?",
-    "consigne": "Pour chaque secteur de client, affiche secteur, clients (les clients différents qui ont été livrés), livraisons, ca et prix_km : le prix au kilomètre de tout le secteur, arrondi à deux décimales.\nRange du plus gros ca au plus petit, puis par secteur.",
+    "consigne": "Pour chaque secteur de client, afficher secteur, clients (les clients différents qui ont été livrés), livraisons, ca et prix_km : le prix au kilomètre de tout le secteur, arrondi à deux décimales.\nRanger du plus gros ca au plus petit, puis par secteur.",
     "indice": "Pour le prix au kilomètre du secteur : tout l'argent, divisé par tous les kilomètres.",
     "code": null,
     "solution": "SELECT c.secteur, COUNT(DISTINCT c.id) AS clients, COUNT(*) AS livraisons, SUM(l.prix) AS ca, ROUND(SUM(l.prix) / SUM(l.distance), 2) AS prix_km\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nGROUP BY c.secteur\nORDER BY ca DESC, c.secteur",
@@ -35,7 +35,7 @@
   },
   {
     "titre": "Le planning des chauffeurs",
-    "consigne": "Affiche tous les chauffeurs, même ceux qui n'ont encore rien livré : nom, agence, nombre (leurs livraisons), km (le total, 0 s'il n'y en a aucun) et derniere, la date de leur dernière livraison.\nRange du plus grand nombre de livraisons au plus petit, puis par nom.",
+    "consigne": "Afficher tous les chauffeurs, même ceux qui n'ont encore rien livré : nom, agence, nombre (leurs livraisons), km (le total, 0 s'il n'y en a aucun) et derniere, la date de leur dernière livraison.\nRanger du plus grand nombre de livraisons au plus petit, puis par nom.",
     "indice": "COUNT(l.id) et non COUNT(*), sinon un chauffeur sans livraison en a une.",
     "code": null,
     "solution": "SELECT ch.nom, ch.agence, COUNT(l.id) AS nombre, COALESCE(SUM(l.distance), 0) AS km, MAX(l.jour) AS derniere\nFROM chauffeurs AS ch\nLEFT JOIN livraisons AS l ON l.chauffeur_id = ch.id\nGROUP BY ch.nom, ch.agence\nORDER BY nombre DESC, ch.nom",
@@ -47,7 +47,7 @@
       "pieges": [
         [
           "SELECT ch.nom, ch.agence, COUNT(*) AS nombre, COALESCE(SUM(l.distance), 0) AS km, MAX(l.jour) AS derniere FROM chauffeurs AS ch LEFT JOIN livraisons AS l ON l.chauffeur_id = ch.id GROUP BY ch.nom, ch.agence",
-          "COUNT(*) compte la ligne vide créée par LEFT JOIN. Compte une colonne de livraisons."
+          "COUNT(*) compte la ligne vide créée par LEFT JOIN. Compter une colonne de livraisons."
         ]
       ],
       "bravo": "Juste : personne n'est oublié."
@@ -57,7 +57,7 @@
   },
   {
     "titre": "Les livraisons hors de la zone",
-    "consigne": "Un chauffeur devrait livrer les clients de la ville de son agence. Trouve les livraisons où ce n'est pas le cas.\nAffiche id, client, ville_client, agence et surcout : 0.4 euro par kilomètre, arrondi à une décimale.\nRange du surcoût le plus élevé au plus bas, puis par id.",
+    "consigne": "Un chauffeur devrait livrer les clients de la ville de son agence. Trouver les livraisons où ce n'est pas le cas.\nAfficher id, client, ville_client, agence et surcout : 0.4 euro par kilomètre, arrondi à une décimale.\nRanger du surcoût le plus élevé au plus bas, puis par id.",
     "indice": "La ville est dans clients, l'agence dans chauffeurs.",
     "code": null,
     "solution": "SELECT l.id, c.nom AS client, c.ville AS ville_client, ch.agence, ROUND(l.distance * 0.4, 1) AS surcout\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nWHERE c.ville <> ch.agence\nORDER BY surcout DESC, l.id",
@@ -74,8 +74,8 @@
   },
   {
     "titre": "Les clients sans nouvelle",
-    "consigne": "Trouve les clients qui n'ont eu aucune livraison depuis le 4 décembre 2026 compris, même ceux qui n'ont jamais été livrés.\nAffiche nom, ville et secteur. Range par ville, puis par nom.\nUtilise un LEFT JOIN.",
-    "indice": "Mets la date dans ON. Ensuite, garde les clients pour qui aucune livraison n'a été trouvée : WHERE l.id IS NULL.",
+    "consigne": "Trouver les clients qui n'ont eu aucune livraison depuis le 4 décembre 2026 compris, même ceux qui n'ont jamais été livrés.\nAfficher nom, ville et secteur. Ranger par ville, puis par nom.\nUtiliser un LEFT JOIN.",
+    "indice": "Mettre la date dans ON. Ensuite, garder les clients pour qui aucune livraison n'a été trouvée : WHERE l.id IS NULL.",
     "code": null,
     "solution": "SELECT c.nom, c.ville, c.secteur\nFROM clients AS c\nLEFT JOIN livraisons AS l ON l.client_id = c.id AND l.jour >= '2026-12-04'\nWHERE l.id IS NULL\nORDER BY c.ville, c.nom",
     "pourquoi": "On colle les livraisons récentes, puis on garde les clients pour qui rien n'a été collé. On appelle ça une anti-jointure.",
@@ -86,17 +86,17 @@
       "pieges": [
         [
           "SELECT c.nom, c.ville, c.secteur FROM clients AS c LEFT JOIN livraisons AS l ON l.client_id = c.id WHERE l.id IS NULL",
-          "Tu trouves les clients jamais livrés. Il manque ceux dont la dernière livraison est plus ancienne."
+          "On trouve les clients jamais livrés. Il manque ceux dont la dernière livraison est plus ancienne."
         ]
       ],
-      "bravo": "Juste : tu as cherché ce qui manque."
+      "bravo": "Juste : on a cherché ce qui manque."
     },
     "n": 5,
     "niveau": "Moyen"
   },
   {
     "titre": "Les chauffeurs récents sur le terrain",
-    "consigne": "On veut suivre les livraisons faites par des chauffeurs qui avaient moins de 1500 jours d'ancienneté ce jour-là.\nAffiche id, chauffeur, client, anciennete (en jours, le jour de la livraison) et ponctuel : « oui » si le retard est d'au plus 10 minutes, « non » s'il est plus grand, « inconnu » s'il n'est pas noté.\nRange par id.\nUn outil en plus : jour - embauche donne un nombre de jours.",
+    "consigne": "On veut suivre les livraisons faites par des chauffeurs qui avaient moins de 1500 jours d'ancienneté ce jour-là.\nAfficher id, chauffeur, client, anciennete (en jours, le jour de la livraison) et ponctuel : « oui » si le retard est d'au plus 10 minutes, « non » s'il est plus grand, « inconnu » s'il n'est pas noté.\nRanger par id.\nUn outil en plus : jour - embauche donne un nombre de jours.",
     "indice": null,
     "code": null,
     "solution": "SELECT l.id, ch.nom AS chauffeur, c.nom AS client, l.jour - ch.embauche AS anciennete,\n    CASE WHEN l.retard IS NULL THEN 'inconnu' WHEN l.retard <= 10 THEN 'oui' ELSE 'non' END AS ponctuel\nFROM livraisons AS l\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nJOIN clients AS c ON c.id = l.client_id\nWHERE l.jour - ch.embauche < 1500\nORDER BY l.id",
@@ -108,7 +108,7 @@
       "pieges": [
         [
           "SELECT l.id, ch.nom AS chauffeur, c.nom AS client, l.jour - ch.embauche AS anciennete, CASE WHEN l.retard <= 10 THEN 'oui' ELSE 'non' END AS ponctuel FROM livraisons AS l JOIN chauffeurs AS ch ON ch.id = l.chauffeur_id JOIN clients AS c ON c.id = l.client_id WHERE l.jour - ch.embauche < 1500",
-          "Un retard inconnu tombe dans ELSE, et tu accuses le chauffeur sans preuve."
+          "Un retard inconnu tombe dans ELSE, et on accuse le chauffeur sans preuve."
         ]
       ],
       "bravo": "Juste, y compris pour les retards inconnus."
@@ -118,7 +118,7 @@
   },
   {
     "titre": "Le travail de proximité",
-    "consigne": "Pour chaque agence qui a fait au moins une livraison, affiche agence, livraisons, locales (celles faites pour un client de la même ville), part_locale en pourcentage arrondi à une décimale, et retard_moyen arrondi à une décimale.\nRange de la part_locale la plus élevée à la plus basse, puis par agence.",
+    "consigne": "Pour chaque agence qui a fait au moins une livraison, afficher agence, livraisons, locales (celles faites pour un client de la même ville), part_locale en pourcentage arrondi à une décimale, et retard_moyen arrondi à une décimale.\nRanger de la part_locale la plus élevée à la plus basse, puis par agence.",
     "indice": null,
     "code": null,
     "solution": "SELECT ch.agence, COUNT(*) AS livraisons,\n    COUNT(*) FILTER (WHERE c.ville = ch.agence) AS locales,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE c.ville = ch.agence) / COUNT(*), 1) AS part_locale,\n    ROUND(AVG(l.retard), 1) AS retard_moyen\nFROM livraisons AS l\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nJOIN clients AS c ON c.id = l.client_id\nGROUP BY ch.agence\nORDER BY part_locale DESC, ch.agence",
@@ -135,7 +135,7 @@
   },
   {
     "titre": "Deux livraisons le même jour",
-    "consigne": "Trouve les journées où un même chauffeur a fait deux livraisons.\nAffiche chauffeur, jour, premiere et seconde (les deux id, le plus petit d'abord) et km, la distance totale des deux.\nChaque couple doit apparaître une seule fois. Range par jour, puis par premiere.\nUne table peut être jointe à elle-même, avec deux alias différents.",
+    "consigne": "Trouver les journées où un même chauffeur a fait deux livraisons.\nAfficher chauffeur, jour, premiere et seconde (les deux id, le plus petit d'abord) et km, la distance totale des deux.\nChaque couple doit apparaître une seule fois. Ranger par jour, puis par premiere.\nUne table peut être jointe à elle-même, avec deux alias différents.",
     "indice": null,
     "code": null,
     "solution": "SELECT ch.nom AS chauffeur, a.jour, a.id AS premiere, b.id AS seconde, a.distance + b.distance AS km\nFROM livraisons AS a\nJOIN livraisons AS b ON b.chauffeur_id = a.chauffeur_id AND b.jour = a.jour AND b.id > a.id\nJOIN chauffeurs AS ch ON ch.id = a.chauffeur_id\nORDER BY a.jour, premiere",
@@ -157,11 +157,11 @@
   },
   {
     "titre": "Servis par plusieurs mains",
-    "consigne": "Question d'entretien : trouve les clients servis par au moins deux chauffeurs différents.\nAffiche nom, chauffeurs (leur nombre) et liste : les noms des chauffeurs, dans l'ordre alphabétique, séparés par une virgule et un espace.\nRange par nom.\nUn outil en plus : STRING_AGG(DISTINCT nom, ', ' ORDER BY nom) colle les textes d'un paquet.",
+    "consigne": "Question d'entretien : trouver les clients servis par au moins deux chauffeurs différents.\nAfficher nom, chauffeurs (leur nombre) et liste : les noms des chauffeurs, dans l'ordre alphabétique, séparés par une virgule et un espace.\nRanger par nom.\nUn outil en plus : STRING_AGG(DISTINCT nom, ', ' ORDER BY nom) colle les textes d'un paquet.",
     "indice": null,
     "code": null,
     "solution": "SELECT c.nom, COUNT(DISTINCT ch.id) AS chauffeurs, STRING_AGG(DISTINCT ch.nom, ', ' ORDER BY ch.nom) AS liste\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nGROUP BY c.nom\nHAVING COUNT(DISTINCT ch.id) >= 2\nORDER BY c.nom",
-    "pourquoi": "Sans DISTINCT, un client livré trois fois par Awa aurait « trois chauffeurs ». En entretien, dis à voix haute ce que tu comptes : des lignes, ou des chauffeurs ?",
+    "pourquoi": "Sans DISTINCT, un client livré trois fois par Awa aurait « trois chauffeurs ». En entretien, dire à voix haute ce qu'on compte : des lignes, ou des chauffeurs ?",
     "exercice": {
       "sql": true,
       "solution": "SELECT c.nom, COUNT(DISTINCT ch.id) AS chauffeurs, STRING_AGG(DISTINCT ch.nom, ', ' ORDER BY ch.nom) AS liste\nFROM livraisons AS l\nJOIN clients AS c ON c.id = l.client_id\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nGROUP BY c.nom\nHAVING COUNT(DISTINCT ch.id) >= 2\nORDER BY c.nom",
@@ -169,7 +169,7 @@
       "pieges": [
         [
           "SELECT c.nom, COUNT(ch.id) AS chauffeurs, STRING_AGG(DISTINCT ch.nom, ', ' ORDER BY ch.nom) AS liste FROM livraisons AS l JOIN clients AS c ON c.id = l.client_id JOIN chauffeurs AS ch ON ch.id = l.chauffeur_id GROUP BY c.nom HAVING COUNT(ch.id) >= 2",
-          "Tu comptes des livraisons, pas des chauffeurs différents."
+          "On compte des livraisons, pas des chauffeurs différents."
         ]
       ],
       "bravo": "Juste. Oublier DISTINCT est l'erreur la plus fréquente ici."
@@ -179,7 +179,7 @@
   },
   {
     "titre": "La fiche complète des clients",
-    "consigne": "Prépare la liste que le directeur ouvrira chaque lundi. Tous les clients doivent y être.\nAffiche nom, ville, livraisons, ca (0 s'il n'y en a pas), derniere (la date) et statut :\n• « jamais livre » sans aucune livraison ;\n• « a surveiller » si le retard moyen dépasse 20 ;\n• « ok » sinon.\nRange du plus gros ca au plus petit, puis par nom.",
+    "consigne": "Préparer la liste que le directeur ouvrira chaque lundi. Tous les clients doivent y être.\nAfficher nom, ville, livraisons, ca (0 s'il n'y en a pas), derniere (la date) et statut :\n• « jamais livre » sans aucune livraison ;\n• « a surveiller » si le retard moyen dépasse 20 ;\n• « ok » sinon.\nRanger du plus gros ca au plus petit, puis par nom.",
     "indice": null,
     "code": null,
     "solution": "SELECT c.nom, c.ville, COUNT(l.id) AS livraisons, COALESCE(SUM(l.prix), 0) AS ca, MAX(l.jour) AS derniere,\n    CASE WHEN COUNT(l.id) = 0 THEN 'jamais livre' WHEN AVG(l.retard) > 20 THEN 'a surveiller' ELSE 'ok' END AS statut\nFROM clients AS c\nLEFT JOIN livraisons AS l ON l.client_id = c.id\nGROUP BY c.nom, c.ville\nORDER BY ca DESC, c.nom",

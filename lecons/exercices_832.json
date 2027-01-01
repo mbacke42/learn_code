@@ -1,7 +1,7 @@
 [
  {
   "titre": "Les villes, une fois chacune",
-  "consigne": "Affiche la liste des villes de export_tms.csv (colonne 4), sans l'en-tête, chaque ville une seule fois.",
+  "consigne": "Afficher la liste des villes de export_tms.csv (colonne 4), sans l'en-tête, chaque ville une seule fois.",
   "indice": "cut | tail | sort | uniq",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 4 export_tms.csv | tail -n +2 | sort | uniq",
@@ -16,7 +16,7 @@
  },
  {
   "titre": "Livraisons par jour",
-  "consigne": "Compte les livraisons de chaque jour dans livraisons.csv (colonne 2).",
+  "consigne": "Compter les livraisons de chaque jour dans livraisons.csv (colonne 2).",
   "indice": "cut -f 2 | tail -n +2 | sort | uniq -c",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | tail -n +2 | sort | uniq -c",
@@ -31,7 +31,7 @@
  },
  {
   "titre": "Combien de clients différents ?",
-  "consigne": "Compte le nombre de clients différents dans export_tms.csv (colonne 3) : un seul nombre.",
+  "consigne": "Compter le nombre de clients différents dans export_tms.csv (colonne 3) : un seul nombre.",
   "indice": "… | sort | uniq | wc -l",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 3 export_tms.csv | tail -n +2 | sort | uniq | wc -l",
@@ -46,7 +46,7 @@
  },
  {
   "titre": "Les plus lourdes d'abord",
-  "consigne": "Affiche les poids de livraisons.csv (colonne 5), sans l'en-tête, du plus lourd au plus léger.",
+  "consigne": "Afficher les poids de livraisons.csv (colonne 5), sans l'en-tête, du plus lourd au plus léger.",
   "indice": "sort -rn",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 5 livraisons.csv | tail -n +2 | sort -rn",
@@ -67,7 +67,7 @@
  },
  {
   "titre": "La plus lourde, ligne entière",
-  "consigne": "Affiche la ligne entière de la livraison la plus lourde de livraisons.csv, en triant le fichier sur la colonne 5.",
+  "consigne": "Afficher la ligne entière de la livraison la plus lourde de livraisons.csv, en triant le fichier sur la colonne 5.",
   "indice": "sort -t , -k 5 -n … | tail -n 1",
   "code": null,
   "solution": "cd projet_livraisons/donnees\nsort -t , -k 5 -n livraisons.csv | tail -n 1",
@@ -90,7 +90,7 @@
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons/donnees\ncut -d , -f 3 export_tms.csv | tail -n +2 | sort | uniq -c | sort -rn",
-   "bravo": "Bravo : tu connais la formule par cœur."
+   "bravo": "Bravo : on connaît la formule par cœur."
   },
   "n": 6,
   "niveau": "Défi"

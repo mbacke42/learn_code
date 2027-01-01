@@ -27,7 +27,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge NumPy.",
+      "fr": "Charger NumPy.",
       "morceaux": [
         [
           "np",
@@ -37,7 +37,7 @@
       "sans": "np n'existe pas, et le calcul plante."
     },
     "2": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -61,7 +61,7 @@
       "sans": "x n'existe pas, et le calcul plante."
     },
     "5": {
-      "fr": "Devine deux moyennes de départ, volontairement mauvaises.",
+      "fr": "Deviner deux moyennes de départ, volontairement mauvaises.",
       "morceaux": [
         [
           "m1",
@@ -79,7 +79,7 @@
       "sans": "m1 et m2 n'existent pas, et le calcul plante."
     },
     "6": {
-      "fr": "Fixe l'étalement des durées, supposé connu.",
+      "fr": "Fixer l'étalement des durées, supposé connu.",
       "morceaux": [
         [
           "s",
@@ -113,7 +113,7 @@
       "sans": "n_tirages n'existe pas, et le tirage plante."
     },
     "9": {
-      "fr": "Prépare le hasard.",
+      "fr": "Préparer le hasard.",
       "morceaux": [
         [
           "default_rng(0)",
@@ -123,7 +123,7 @@
       "sans": "hasard n'existe pas, et le tirage plante."
     },
     "10": {
-      "fr": "Répète : simuler, puis recalculer.",
+      "fr": "Répéter : simuler, puis recalculer.",
       "morceaux": [
         [
           "E remplacée",
@@ -157,7 +157,7 @@
       "sans": "b n'existe pas, et la ligne suivante plante."
     },
     "13": {
-      "fr": "Tire au sort le groupe de chaque durée.",
+      "fr": "Tirer au sort le groupe de chaque durée.",
       "morceaux": [
         [
           "hasard.random(…)",
@@ -193,7 +193,7 @@
       "sans": "poids n'existe pas, et la ligne suivante plante."
     },
     "15": {
-      "fr": "Recalcule la moyenne du groupe 1.",
+      "fr": "Recalculer la moyenne du groupe 1.",
       "morceaux": [
         [
           "poids",
@@ -203,7 +203,7 @@
       "sans": "m1 ne bouge jamais : le groupe 1 reste à sa valeur de départ."
     },
     "16": {
-      "fr": "Recalcule la moyenne du groupe 2.",
+      "fr": "Recalculer la moyenne du groupe 2.",
       "morceaux": [
         [
           "1 - poids",
@@ -213,7 +213,7 @@
       "sans": "m2 ne bouge jamais : le groupe 2 reste à sa valeur de départ."
     },
     "17": {
-      "fr": "Recalcule la part du groupe 1.",
+      "fr": "Recalculer la part du groupe 1.",
       "morceaux": [
         [
           "poids.mean()",
@@ -223,14 +223,14 @@
       "sans": "p reste à 0.5, et les moyennes sont un peu fausses."
     },
     "18": {
-      "fr": "Affiche les trois résultats.",
+      "fr": "Afficher les trois résultats.",
       "morceaux": [
         [
           "à comparer",
           "EM trouvait environ 24.4, 46.4 et 0.65"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -316,7 +316,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la simulation, avec 100 tirages.",
+    "consigne": "Compléter la simulation, avec 100 tirages.",
     "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 100\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.___((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=___)\n    m1 = (___ * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
     "trous": [
       {
@@ -342,7 +342,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import numpy as np\nimport pandas as pd\n\nx = pd.read_csv(\"donnees/durees.csv\")[\"duree\"].values\nm1, m2 = 10.0, 20.0\ns = 6\np = 0.5\nn_tirages = 50\nhasard = np.random.default_rng(0)\nfor tour in range(20):\n    a = p * np.exp(-(x - m1) ** 2 / (2 * s ** 2))\n    b = (1 - p) * np.exp(-(x - m2) ** 2 / (2 * s ** 2))\n    z = hasard.random((n_tirages, len(x))) < a / (a + b)\n    poids = z.mean(axis=1)\n    m1 = (poids * x).sum() / poids.sum()\n    m2 = ((1 - poids) * x).sum() / (1 - poids).sum()\n    p = poids.mean()\nprint(m1, m2, p)",
       "exercice": {
         "calcul": true,
@@ -375,7 +375,7 @@
           "p"
         ],
         "aides": {
-          "m1": "À quoi compares-tu les nombres tirés au hasard ?"
+          "m1": "À quoi compare-t-on les nombres tirés au hasard ?"
         },
         "bravo": "Réparé : chaque durée est maintenant tirée selon sa propre probabilité.",
         "marge": 1.5,
@@ -389,7 +389,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Reprends donnees/attentes.csv (colonne attente), et écris MCEM avec 50 tirages : m1 = 2.0, m2 = 10.0, s = 3, p = 0.5 au départ, pendant 20 tours, avec np.random.default_rng(1). Affiche m1, m2 et p à la fin. Un petit écart avec la correction est normal : c'est du hasard.",
+    "consigne": "Reprendre donnees/attentes.csv (colonne attente), et écrire MCEM avec 50 tirages : m1 = 2.0, m2 = 10.0, s = 3, p = 0.5 au départ, pendant 20 tours, avec np.random.default_rng(1). Afficher m1, m2 et p à la fin. Un petit écart avec la correction est normal : c'est du hasard.",
     "indices": [
       "hasard = np.random.default_rng(1), avant la boucle.",
       "z = hasard.random((50, len(x))) < a / (a + b)",
@@ -404,9 +404,9 @@
         "p"
       ],
       "aides": {
-        "m1": "Vérifie le fichier, les valeurs de départ et les 20 tours."
+        "m1": "Vérifier le fichier, les valeurs de départ et les 20 tours."
       },
-      "bravo": "Bravo, tu as terminé le module de machine learning. Tu as écrit MCEM à la main, et tu retrouves presque exactement le résultat d'EM.",
+      "bravo": "Bravo, on a terminé le module de machine learning. On a écrit MCEM à la main, et on retrouve presque exactement le résultat d'EM.",
       "marge": 0.4,
       "contient": [
         [

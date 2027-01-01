@@ -1,7 +1,7 @@
 [
  {
   "titre": "Extraire",
-  "consigne": "Écris extraire(chemin), qui lit le fichier CSV et renvoie le tableau.",
+  "consigne": "Écrire extraire(chemin), qui lit le fichier CSV et renvoie le tableau.",
   "indice": "return pd.read_csv(chemin)",
   "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    pass\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n",
@@ -33,7 +33,7 @@
  },
  {
   "titre": "Transformer",
-  "consigne": "Écris transformer(df), qui retire les copies exactes et garde seulement les poids remplis et positifs (0 compris).",
+  "consigne": "Écrire transformer(df), qui retire les copies exactes et garde seulement les poids remplis et positifs (0 compris).",
   "indice": "drop_duplicates(), puis df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]",
   "code": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    pass\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n",
@@ -67,7 +67,7 @@
  },
  {
   "titre": "Charger",
-  "consigne": "Écris charger(df, base), qui écrit df dans la table livraisons de la base, à la suite de ce qui y est déjà.",
+  "consigne": "Écrire charger(df, base), qui écrit df dans la table livraisons de la base, à la suite de ce qui y est déjà.",
   "indice": "df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)",
   "code": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base):\n    pass\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
@@ -103,7 +103,7 @@
  },
  {
   "titre": "Une transformation qui calcule",
-  "consigne": "Écris transformer(df), qui renvoie df avec une colonne en_retard : True si le retard dépasse 10 minutes.",
+  "consigne": "Écrire transformer(df), qui renvoie df avec une colonne en_retard : True si le retard dépasse 10 minutes.",
   "indice": "return df.assign(en_retard=df[\"retard\"] > 10)",
   "code": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    pass\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    return df.assign(en_retard=df[\"retard\"] > 10)\n",
@@ -139,7 +139,7 @@
  },
  {
   "titre": "Lancer le pipeline",
-  "consigne": "Les trois fonctions sont écrites. Ouvre une base en mémoire, fais passer le fichier du 2026-12-02 par le pipeline, puis nb = le nombre de lignes de la table livraisons.",
+  "consigne": "Les trois fonctions sont écrites. Ouvrir une base en mémoire, faire passer le fichier du 2026-12-02 par le pipeline, puis nb = le nombre de lignes de la table livraisons.",
   "indice": "base = sqlite3.connect(\":memory:\"), puis charger(transformer(extraire(…)), base), puis pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0]",
   "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\ncharger(transformer(extraire(\"donnees/entrepot/jours/2026-12-02.csv\")), base)\nnb = pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0]\n",
@@ -156,7 +156,7 @@
    "requis": [
     [
      "charger\\(",
-     "Lance le pipeline avec charger(transformer(extraire(…)), base)."
+     "Lancer le pipeline avec charger(transformer(extraire(…)), base)."
     ]
    ]
   },
@@ -165,7 +165,7 @@
  },
  {
   "titre": "Le pipeline en une fonction",
-  "consigne": "Écris pipeline(chemin, base), qui enchaîne extraire, transformer et charger, puis renvoie le nombre de lignes chargées par cet appel.",
+  "consigne": "Écrire pipeline(chemin, base), qui enchaîne extraire, transformer et charger, puis renvoie le nombre de lignes chargées par cet appel.",
   "indice": "propre = transformer(extraire(chemin)), charger(propre, base), return len(propre)",
   "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef pipeline(chemin, base):\n    pass\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef pipeline(chemin, base):\n    propre = transformer(extraire(chemin))\n    charger(propre, base)\n    return len(propre)\n",

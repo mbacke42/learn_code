@@ -47,7 +47,7 @@
    "choix": [
     [
      "Rien : il faut appeler livraisons()",
-     "Non : pytest l'appelle pour toi."
+     "Non : pytest l'appelle."
     ],
     [
      "Le DataFrame renvoyé par la fixture",
@@ -102,7 +102,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la fixture et son test.",
+  "consigne": "Compléter la fixture et son test.",
   "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\n@pytest.___\ndef livraisons():\n    return pd.___({\n        \"ville\": [\"Reims\", \"Tagnon\", \"Reims\"],\n        \"retard\": [5, 30, 15],\n    })\n\n\ndef test_reims(___):\n    assert retard_moyen(livraisons, \"Reims\") == ___\n\n\ndef test_tagnon(livraisons):\n    assert retard_moyen(livraisons, \"Tagnon\") == 30",
   "trous": [
    {
@@ -143,7 +143,7 @@
    }
   },
   {
-   "consigne": "Le même tableau est recopié dans deux tests. Mets-le dans une fixture livraisons, et fais-la recevoir par les deux tests.",
+   "consigne": "Le même tableau est recopié dans deux tests. Le mettre dans une fixture livraisons, et la faire recevoir par les deux tests.",
    "code": "import pandas as pd\nimport pytest\n\n\ndef retard_moyen(df, ville):\n    return df.loc[df[\"ville\"] == ville, \"retard\"].mean()\n\n\ndef test_reims():\n    df = pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"retard\": [5, 30, 15]})\n    assert retard_moyen(df, \"Reims\") == 10\n\n\ndef test_tagnon():\n    df = pd.DataFrame({\"ville\": [\"Reims\", \"Tagnon\", \"Reims\"], \"retard\": [5, 30, 15]})\n    assert retard_moyen(df, \"Tagnon\") == 30\n",
    "exercice": {
     "tests_py": true,
@@ -152,7 +152,7 @@
     "requis": [
      [
       "@pytest\\.fixture",
-      "Écris une fixture."
+      "Écrire une fixture."
      ],
      [
       "def test_reims\\(livraisons\\)",
@@ -170,11 +170,11 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris une fixture colis (un DataFrame avec une colonne poids : 10, 600, 40) et un test qui vérifie que nb_lourds(colis) vaut 1. Il doit attraper deux versions cassées : seuil à 50 au lieu de 500, et >= au lieu de >.",
+  "consigne": "Écrire une fixture colis (un DataFrame avec une colonne poids : 10, 600, 40) et un test qui vérifie que nb_lourds(colis) vaut 1. Il doit attraper deux versions cassées : seuil à 50 au lieu de 500, et >= au lieu de >.",
   "code": "import pandas as pd\nimport pytest\n\n\ndef nb_lourds(df):\n    return int((df[\"poids\"] > 500).sum())\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "@pytest.fixture\ndef colis():\n    return pd.DataFrame({\"poids\": [10, 600, 40]})",
-   "Pour attraper >=, ajoute un colis de 500 kg tout pile : [10, 600, 40, 500] donne toujours 1."
+   "Pour attraper >=, ajouter un colis de 500 kg tout pile : [10, 600, 40, 500] donne toujours 1."
   ],
   "exercice": {
    "tests_py": true,
@@ -183,7 +183,7 @@
    "requis": [
     [
      "@pytest\\.fixture",
-     "Écris une fixture."
+     "Écrire une fixture."
     ]
    ],
    "fonction": "nb_lourds",

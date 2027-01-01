@@ -5,12 +5,12 @@
   "numero": 5,
   "type": "projet",
   "titre": "Mini-projet : le résumé d'une livraison",
-  "intro": "Tout ce que tu as appris dans l'étape 1, réuni dans un seul programme.",
+  "intro": "Tout ce qu'on a appris dans l'étape 1, réuni dans un seul programme.",
   "deja": "Les variables, les listes, les dictionnaires et les conditions.",
   "nouveau": "Les combiner, sans modèle à suivre.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Le dictionnaire livraison est déjà écrit. Il contient une ville et ses trois derniers retards, en minutes. Complète le programme pour atteindre les quatre objectifs.",
+    "titre": "À faire",
+    "consigne": "Le dictionnaire livraison est déjà écrit. Il contient une ville et ses trois derniers retards, en minutes. Compléter le programme pour atteindre les quatre objectifs.",
     "code": "livraison = {\"ville\": \"Paris\", \"retards\": [10, 0, 35]}\n",
     "objectifs": [
       [
@@ -27,13 +27,13 @@
       ],
       [
         "resume",
-        "La phrase « Paris : 15.0 min, à surveiller », fabriquée avec tes variables, puis affichée"
+        "La phrase « Paris : 15.0 min, à surveiller », fabriquée avec les variables, puis affichée"
       ]
     ],
     "indices": [
-      "livraison[\"retards\"] est une liste : tu peux la ranger dans une variable retards pour écrire moins.",
+      "livraison[\"retards\"] est une liste : on peut la ranger dans une variable retards pour écrire moins.",
       "sum, len et max marchent sur cette liste, comme dans la leçon 2.",
-      "Pour resume, commence par f\" puis glisse la ville, la moyenne et le statut entre accolades."
+      "Pour resume, commencer par f\" puis glisse la ville, la moyenne et le statut entre accolades."
     ],
     "exercice": {
       "entrees": {
@@ -113,10 +113,10 @@
         {
           "nom": "retard_moyen",
           "valeur": 45,
-          "message": "45, c'est le total des retards. Divise-le par leur nombre."
+          "message": "45, c'est le total des retards. Le diviser par leur nombre."
         }
       ],
-      "bravo": "Bravo, l'étape « Le langage » est terminée. Ton programme marche aussi avec trois autres livraisons : je l'ai essayé."
+      "bravo": "Bravo, l'étape « Le langage » est terminée. Le programme marche aussi avec trois autres livraisons : c'est vérifié."
     }
   }
 }

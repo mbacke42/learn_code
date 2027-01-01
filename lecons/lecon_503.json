@@ -7,7 +7,7 @@
   "intro": "XOR répond 1 quand une seule des deux entrées vaut 1. Aucune droite ne sépare (0, 1) et (1, 0) de (0, 0) et (1, 1) : un perceptron seul ne peut pas apprendre XOR, même avec des milliers d'epochs.",
   "deja": "La règle d'apprentissage du perceptron.",
   "nouveau": "La séparation linéaire, et la limite d'un neurone seul.",
-  "objectif": "Avance pas à pas : la droite tourne, mais il reste toujours des points mal classés. Augmente les epochs : rien ne change.",
+  "objectif": "Avancer pas à pas : la droite tourne, mais il reste toujours des points mal classés. Augmente les epochs : rien ne change.",
   "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 0]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nhistorique = []\nfor epoch in range(6):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    historique.append(fautes)\nprint(historique)",
   "dessin": {
     "logique": {
@@ -110,7 +110,7 @@
       "sans": "taux n'existe pas, et la correction plante."
     },
     "8": {
-      "fr": "Répète l'apprentissage 6 fois.",
+      "fr": "Répéter l'apprentissage 6 fois.",
       "morceaux": [
         [
           "range(6)",
@@ -200,7 +200,7 @@
       "sans": "pas de correction."
     },
     "18": {
-      "fr": "Corrige le premier poids.",
+      "fr": "Corriger le premier poids.",
       "morceaux": [
         [
           "taux * erreur * x1",
@@ -210,7 +210,7 @@
       "sans": "w1 reste à 0 pour toujours."
     },
     "19": {
-      "fr": "Corrige le deuxième poids.",
+      "fr": "Corriger le deuxième poids.",
       "morceaux": [
         [
           "* x2",
@@ -220,7 +220,7 @@
       "sans": "w2 reste à 0 pour toujours."
     },
     "20": {
-      "fr": "Corrige le biais.",
+      "fr": "Corriger le biais.",
       "morceaux": [
         [
           "taux * erreur",
@@ -230,7 +230,7 @@
       "sans": "le seuil ne bouge jamais."
     },
     "21": {
-      "fr": "Compte l'erreur.",
+      "fr": "Compter l'erreur.",
       "morceaux": [
         [
           "abs(erreur)",
@@ -250,7 +250,7 @@
       "sans": "append plante."
     },
     "22": {
-      "fr": "Garde le nombre de fautes de l'epoch.",
+      "fr": "Garder le nombre de fautes de l'epoch.",
       "morceaux": [
         [
           "append(fautes)",
@@ -260,14 +260,14 @@
       "sans": "historique reste vide."
     },
     "23": {
-      "fr": "Affiche les fautes, epoch après epoch.",
+      "fr": "Afficher les fautes, epoch après epoch.",
       "morceaux": [
         [
           "[2, 3, 4, 4, 4, 4]",
           "les fautes ne baissent jamais : la droite tourne en rond"
         ]
       ],
-      "sans": "tu ne vois pas l'échec."
+      "sans": "on ne voit pas l'échec."
     }
   },
   "deviner": [
@@ -353,7 +353,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'apprentissage sur XOR.",
+    "consigne": "Compléter l'apprentissage sur XOR.",
     "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, ___]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nhistorique = []\nfor epoch in range(6):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + ___(erreur)\n    historique.___(fautes)\nprint(historique)",
     "trous": [
       {
@@ -379,7 +379,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante à la fin de la première epoch. Répare-le.",
+      "consigne": "Ce code plante à la fin de la première epoch. Le réparer.",
       "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 0]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(6):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    historique.append(fautes)\nprint(historique)",
       "exercice": {
         "entrees": {
@@ -474,7 +474,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais les fautes montent sans arrêt. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais les fautes montent sans arrêt. Trouver pourquoi.",
       "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 0]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nhistorique = []\nfautes = 0\nfor epoch in range(6):\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    historique.append(fautes)\nprint(historique)",
       "exercice": {
         "entrees": {
@@ -570,7 +570,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Fais apprendre la porte XNOR, l'inverse de XOR (vrais = [1, 0, 0, 1]), à un perceptron qui part de poids nuls, avec taux = 0.5 et 6 epochs. Range le nombre de fautes de chaque epoch dans la liste historique, puis affiche-la.",
+    "consigne": "Faire apprendre la porte XNOR, l'inverse de XOR (vrais = [1, 0, 0, 1]), à un perceptron qui part de poids nuls, avec taux = 0.5 et 6 epochs. Ranger le nombre de fautes de chaque epoch dans la liste historique, puis l'afficher.",
     "indices": [
       "historique = [] avant la boucle des epochs.",
       "fautes = 0 au début de chaque epoch.",

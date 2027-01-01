@@ -10,7 +10,7 @@
   "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nlda = LinearDiscriminantAnalysis()\nlda.fit(X_train, y_train)\nscore_lda = lda.score(X_test, y_test)\nqda = QuadraticDiscriminantAnalysis()\nqda.fit(X_train, y_train)\nscore_qda = qda.score(X_test, y_test)\nprint(score_lda, score_qda)",
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -20,7 +20,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -30,7 +30,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge les deux modèles à comparer.",
+      "fr": "Charger les deux modèles à comparer.",
       "morceaux": [
         [
           "LinearDiscriminantAnalysis",
@@ -92,7 +92,7 @@
       "sans": "il n'y a pas de données de test, et la suite plante."
     },
     "9": {
-      "fr": "Crée un modèle LDA vide.",
+      "fr": "Créer un modèle LDA vide.",
       "morceaux": [
         [
           "lda",
@@ -112,7 +112,7 @@
       "sans": "LDA reste vide, et son score plante."
     },
     "11": {
-      "fr": "Mesure LDA sur le test.",
+      "fr": "Mesurer LDA sur le test.",
       "morceaux": [
         [
           "score(X_test, y_test)",
@@ -126,7 +126,7 @@
       "sans": "score_lda n'existe pas, et print plante."
     },
     "12": {
-      "fr": "Crée un modèle QDA vide.",
+      "fr": "Créer un modèle QDA vide.",
       "morceaux": [
         [
           "qda",
@@ -154,7 +154,7 @@
       "sans": "QDA reste vide, et son score plante."
     },
     "14": {
-      "fr": "Mesure QDA sur les mêmes camions.",
+      "fr": "Mesurer QDA sur les mêmes camions.",
       "morceaux": [
         [
           "score(X_test, y_test)",
@@ -164,14 +164,14 @@
       "sans": "score_qda n'existe pas, et print plante."
     },
     "15": {
-      "fr": "Affiche les deux scores côte à côte.",
+      "fr": "Afficher les deux scores côte à côte.",
       "morceaux": [
         [
           "print(a, b)",
           "affiche plusieurs valeurs, séparées par un espace"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -257,7 +257,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le modèle QDA.",
+    "consigne": "Compléter le modèle QDA.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nqda = ___()\nqda.fit(___, y_train)\nscore = qda.___(X_test, y_test)\nprint(score)",
     "trous": [
       {
@@ -279,11 +279,11 @@
         "indice": "Troisième trou : le raccourci qui prédit et mesure en une fois."
       }
     ],
-    "bravo": "C'est juste. Regarde la frontière entourer les camions sains."
+    "bravo": "C'est juste. Regarder la frontière entourer les camions sains."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante, et le message est trompeur. Répare-le.",
+      "consigne": "Ce code plante, et le message est trompeur. Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nqda = QuadraticDiscriminantAnalysis\nqda.fit(X_train, y_train)\nscore = qda.score(X_test, y_test)\nprint(score)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nqda = QuadraticDiscriminantAnalysis()\nqda.fit(X_train, y_train)\nscore = qda.score(X_test, y_test)\nprint(score)",
@@ -296,7 +296,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais il triche. Trouve où.",
+      "consigne": "Celui-ci ne plante pas, mais il triche. Trouver où.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nqda = QuadraticDiscriminantAnalysis()\nqda.fit(X, y)\nscore = qda.score(X_test, y_test)\nprint(score)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nqda = QuadraticDiscriminantAnalysis()\nqda.fit(X_train, y_train)\nscore = qda.score(X_test, y_test)\nprint(score)",
@@ -310,9 +310,9 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration, avec QDA. Utilise test_size=0.25 et random_state=1. Range la part de bonnes réponses dans score, puis affiche-la.",
+    "consigne": "Avec donnees/pannes.csv, prédire panne à partir de temperature et vibration, avec QDA. Utiliser test_size=0.25 et random_state=1. Ranger la part de bonnes réponses dans score, puis l'afficher.",
     "indices": [
-      "Trois imports suffisent si tu utilises le raccourci qda.score(...).",
+      "Trois imports suffisent si on utilise le raccourci qda.score(...).",
       "L'import : from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis",
       "score = qda.score(X_test, y_test)"
     ],
@@ -322,7 +322,7 @@
         "score"
       ],
       "split": "test_size=0.25 et random_state=1",
-      "bravo": "C'est juste. Compare avec la régression logistique sur les mêmes camions : la frontière courbe change tout.",
+      "bravo": "C'est juste. Comparer avec la régression logistique sur les mêmes camions : la frontière courbe change tout.",
       "aides": {}
     }
   }

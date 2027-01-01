@@ -1,10 +1,10 @@
 [
  {
   "titre": "Un fichier déjà suivi",
-  "consigne": "donnees.csv a été enregistré par erreur dans un commit. Arrête de le suivre sans le supprimer de ton dossier, ajoute la règle *.csv dans .gitignore, et enregistre le tout avec le message « Ne suit plus les données ».",
+  "consigne": "donnees.csv a été enregistré par erreur dans un commit. Arrêter de le suivre sans le supprimer du dossier, ajoute la règle *.csv dans .gitignore, et enregistrer le tout avec le message « Ne suit plus les données ».",
   "indice": "git rm --cached donnees.csv, puis le .gitignore, puis git add .gitignore et le commit.",
   "solution": "git rm --cached donnees.csv\necho \"*.csv\" > .gitignore\ngit add .gitignore\ngit commit -m \"Ne suit plus les données\"",
-  "pourquoi": "Le fichier reste dans ton dossier, mais n'est plus dans les prochains commits. Attention : il reste dans les anciens commits, ce qui compte pour un secret.",
+  "pourquoi": "Le fichier reste dans le dossier, mais n'est plus dans les prochains commits. Attention : il reste dans les anciens commits, ce qui compte pour un secret.",
   "exercice": {
    "git": true,
    "solution": "git rm --cached donnees.csv\necho \"*.csv\" > .gitignore\ngit add .gitignore\ngit commit -m \"Ne suit plus les données\"",
@@ -13,7 +13,7 @@
    "pieges": [
     [
      "rm donnees.csv\necho \"*.csv\" > .gitignore\ngit add .\ngit commit -m \"Ne suit plus les données\"",
-     "Tu as supprimé le fichier de ton dossier : git rm --cached arrête le suivi sans rien effacer."
+     "On a supprimé le fichier du dossier : git rm --cached arrête le suivi sans rien effacer."
     ]
    ]
   },
@@ -23,7 +23,7 @@
  },
  {
   "titre": "Tout sauf un exemple",
-  "consigne": "Ignore tous les fichiers .csv, sauf exemple.csv, qu'on veut garder dans le projet. Enregistre .gitignore et exemple.csv avec le message « Garde seulement l'exemple ».",
+  "consigne": "Ignorer tous les fichiers .csv, sauf exemple.csv, qu'on veut garder dans le projet. Enregistrer .gitignore et exemple.csv avec le message « Garde seulement l'exemple ».",
   "indice": "Une règle qui commence par ! fait une exception : !exemple.csv",
   "solution": "echo \"*.csv\" > .gitignore\necho \"!exemple.csv\" >> .gitignore\ngit add .gitignore exemple.csv\ngit commit -m \"Garde seulement l'exemple\"",
   "pourquoi": "Le ! crée une exception à la règle d'au-dessus : l'ordre des lignes compte.",
@@ -35,7 +35,7 @@
    "requis": [
     [
      "!exemple\\.csv",
-     "Ajoute l'exception !exemple.csv."
+     "Ajouter l'exception !exemple.csv."
     ]
    ]
   },

@@ -1,7 +1,7 @@
 [
  {
   "titre": "Les lignes en double",
-  "consigne": "Compte les lignes identiques de l'arrivage : nb_doublons.",
+  "consigne": "Compter les lignes identiques de l'arrivage : nb_doublons.",
   "indice": "arrivages.duplicated().sum()",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nnb_doublons = arrivages.duplicated().sum()\n",
@@ -28,7 +28,7 @@
    "requis": [
     [
      "duplicated",
-     "Utilise duplicated."
+     "Utiliser duplicated."
     ]
    ]
   },
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Les clés répétées",
-  "consigne": "Donne la liste des numéros de livraison qui apparaissent plus d'une fois, chacun une seule fois : repetees.",
+  "consigne": "Donner la liste des numéros de livraison qui apparaissent plus d'une fois, chacun une seule fois : repetees.",
   "indice": "arrivages[arrivages[\"livraison\"].duplicated()][\"livraison\"].unique().tolist()",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nrepetees = arrivages[arrivages[\"livraison\"].duplicated()][\"livraison\"].unique().tolist()\n",
@@ -71,7 +71,7 @@
  },
  {
   "titre": "Les vides de chaque colonne",
-  "consigne": "Fais un dictionnaire colonne → nombre de cases vides, pour toutes les colonnes : vides.",
+  "consigne": "Faire un dictionnaire colonne → nombre de cases vides, pour toutes les colonnes : vides.",
   "indice": "arrivages.isna().sum().to_dict()",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nvides = arrivages.isna().sum().to_dict()\n",
@@ -113,7 +113,7 @@
  },
  {
   "titre": "Le taux de remplissage",
-  "consigne": "Calcule la part des poids remplis, en pourcentage arrondi à 1 décimale : remplissage.",
+  "consigne": "Calculer la part des poids remplis, en pourcentage arrondi à 1 décimale : remplissage.",
   "indice": "arrivages[\"poids\"].notna().mean() * 100, puis round(…, 1)",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nremplissage = round(arrivages[\"poids\"].notna().mean() * 100, 1)\n",
@@ -143,7 +143,7 @@
  },
  {
   "titre": "Toutes les valeurs impossibles",
-  "consigne": "Donne la liste des livraisons dont le poids est négatif ou le retard dépasse 240 : impossibles.",
+  "consigne": "Donner la liste des livraisons dont le poids est négatif ou le retard dépasse 240 : impossibles.",
   "indice": "Deux conditions entre parenthèses, reliées par | (ou).",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nimpossibles = arrivages[(arrivages[\"poids\"] < 0) | (arrivages[\"retard\"] > 240)][\"livraison\"].tolist()\n",
@@ -178,7 +178,7 @@
  },
  {
   "titre": "Le rapport complet",
-  "consigne": "Fais le rapport en un dictionnaire rapport, avec les clés lignes, doublons, vides (poids vides), negatifs et trop_longs (retard au-dessus de 240). Chaque valeur est un entier : entoure chaque compte de int(…).",
+  "consigne": "Faire le rapport en un dictionnaire rapport, avec les clés lignes, doublons, vides (poids vides), negatifs et trop_longs (retard au-dessus de 240). Chaque valeur est un entier : entoure chaque compte de int(…).",
   "indice": "rapport = {\"lignes\": len(arrivages), \"doublons\": int(arrivages.duplicated().sum()), …}",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\nrapport = {\"lignes\": len(arrivages), \"doublons\": int(arrivages.duplicated().sum()), \"vides\": int(arrivages[\"poids\"].isna().sum()), \"negatifs\": int((arrivages[\"poids\"] < 0).sum()), \"trop_longs\": int((arrivages[\"retard\"] > 240).sum())}\n",

@@ -30,7 +30,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -40,7 +40,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge DBSCAN.",
+      "fr": "Charger DBSCAN.",
       "morceaux": [
         [
           "DBSCAN",
@@ -70,7 +70,7 @@
       "sans": "X n'existe pas, et fit plante."
     },
     "6": {
-      "fr": "Fixe les deux règles du voisinage.",
+      "fr": "Fixer les deux règles du voisinage.",
       "morceaux": [
         [
           "eps=1.5",
@@ -88,7 +88,7 @@
       "sans": "model n'existe pas, et fit plante."
     },
     "7": {
-      "fr": "Avance de proche en proche.",
+      "fr": "Avancer de proche en proche.",
       "morceaux": [
         [
           "le cercle",
@@ -106,7 +106,7 @@
       "sans": "le modèle reste vide, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Garde le numéro de chaque adresse.",
+      "fr": "Garder le numéro de chaque adresse.",
       "morceaux": [
         [
           "0, 1, 2…",
@@ -120,7 +120,7 @@
       "sans": "labels n'existe pas, et la ligne suivante plante."
     },
     "9": {
-      "fr": "Compte les groupes.",
+      "fr": "Compter les groupes.",
       "morceaux": [
         [
           "labels.max() + 1",
@@ -130,7 +130,7 @@
       "sans": "nb_groupes n'existe pas, et print plante."
     },
     "10": {
-      "fr": "Compte les adresses isolées.",
+      "fr": "Compter les adresses isolées.",
       "morceaux": [
         [
           "labels == -1",
@@ -144,14 +144,14 @@
       "sans": "nb_isoles n'existe pas, et print plante."
     },
     "11": {
-      "fr": "Affiche les deux nombres.",
+      "fr": "Afficher les deux nombres.",
       "morceaux": [
         [
           "print(a, b)",
           "deux valeurs, séparées par un espace"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -210,7 +210,7 @@
         ],
         [
           "Il refuserait de répondre",
-          "Non : il répond toujours, et c'est à toi de te méfier."
+          "Non : il répond toujours, et il faut s'en méfier."
         ]
       ],
       "bon": 1
@@ -237,7 +237,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète DBSCAN, avec un voisinage de 2 km.",
+    "consigne": "Compléter DBSCAN, avec un voisinage de 2 km.",
     "code": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(___=2, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + ___\nnb_isoles = (labels == ___).sum()\nprint(nb_groupes, nb_isoles)",
     "trous": [
       {
@@ -263,7 +263,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.cluster import DBSCAN\n\ndf = pd.read_csv(\"donnees/adresses.csv\")\nX = df[[\"est_km\", \"nord_km\"]]\nmodel = DBSCAN(eps=-1.5, min_samples=5)\nmodel.fit(X)\nlabels = model.labels_\nnb_groupes = labels.max() + 1\nnb_isoles = (labels == -1).sum()\nprint(nb_groupes, nb_isoles)",
       "exercice": {
         "groupes": true,
@@ -274,7 +274,7 @@
         ],
         "bravo": "Réparé : une distance est toujours positive.",
         "aides": {
-          "nb_groupes": "Vérifie eps et min_samples. Le plus grand numéro de groupe, plus 1.",
+          "nb_groupes": "Vérifier eps et min_samples. Le plus grand numéro de groupe, plus 1.",
           "nb_isoles": "Les points isolés portent le numéro -1."
         },
         "affiche": [
@@ -295,7 +295,7 @@
         ],
         "bravo": "Réparé : avec les groupes 0 et 1, le plus grand numéro est 1, mais il y a bien 2 groupes.",
         "aides": {
-          "nb_groupes": "Vérifie eps et min_samples. Le plus grand numéro de groupe, plus 1.",
+          "nb_groupes": "Vérifier eps et min_samples. Le plus grand numéro de groupe, plus 1.",
           "nb_isoles": "Les points isolés portent le numéro -1."
         },
         "affiche": [
@@ -306,7 +306,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Reviens aux clients de donnees/clients.csv, avec commandes et panier dans X. Utilise DBSCAN avec eps=5 et min_samples=5. Range le nombre de groupes dans nb_groupes et le nombre de clients isolés dans nb_isoles, puis affiche les deux.",
+    "consigne": "Revenir aux clients de donnees/clients.csv, avec commandes et panier dans X. Utiliser DBSCAN avec eps=5 et min_samples=5. Ranger le nombre de groupes dans nb_groupes et le nombre de clients isolés dans nb_isoles, puis afficher les deux.",
     "indices": [
       "DBSCAN(eps=5, min_samples=5), puis model.fit(X)",
       "Le plus grand numéro, plus 1, donne le nombre de groupes.",
@@ -321,7 +321,7 @@
       ],
       "bravo": "C'est juste : trois groupes, et les clients exceptionnels restent à part au lieu de tirer un centre vers eux.",
       "aides": {
-        "nb_groupes": "Vérifie eps et min_samples. Le plus grand numéro de groupe, plus 1.",
+        "nb_groupes": "Vérifier eps et min_samples. Le plus grand numéro de groupe, plus 1.",
         "nb_isoles": "Les points isolés portent le numéro -1."
       },
       "affiche": [

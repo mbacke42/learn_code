@@ -7,7 +7,7 @@
   "intro": "Au lieu de choisir les poids à la main, le perceptron les trouve seul. Il part de zéro, regarde chaque exemple, et corrige ses poids à chaque erreur. Une epoch, c'est un passage sur tous les exemples.",
   "deja": "Le neurone : somme pondérée, biais et seuil.",
   "nouveau": "La règle d'apprentissage du perceptron, le taux d'apprentissage et les epochs.",
-  "objectif": "Avance pas à pas : à chaque erreur, la droite bouge. Après 4 epochs, les 4 points sont bien classés.",
+  "objectif": "Avancer pas à pas : à chaque erreur, la droite bouge. Après 4 epochs, les 4 points sont bien classés.",
   "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
   "dessin": {
     "logique": {
@@ -114,7 +114,7 @@
       "sans": "taux n'existe pas, et la correction plante."
     },
     "7": {
-      "fr": "Répète l'apprentissage plusieurs fois.",
+      "fr": "Répéter l'apprentissage plusieurs fois.",
       "morceaux": [
         [
           "epoch",
@@ -212,7 +212,7 @@
       "sans": "le perceptron ne sait pas dans quel sens corriger."
     },
     "17": {
-      "fr": "Corrige le premier poids.",
+      "fr": "Corriger le premier poids.",
       "morceaux": [
         [
           "taux * erreur * x1",
@@ -222,7 +222,7 @@
       "sans": "w1 reste à 0 pour toujours."
     },
     "18": {
-      "fr": "Corrige le deuxième poids.",
+      "fr": "Corriger le deuxième poids.",
       "morceaux": [
         [
           "* x2",
@@ -232,7 +232,7 @@
       "sans": "w2 reste à 0 pour toujours."
     },
     "19": {
-      "fr": "Corrige le biais.",
+      "fr": "Corriger le biais.",
       "morceaux": [
         [
           "taux * erreur",
@@ -242,7 +242,7 @@
       "sans": "le seuil ne bouge jamais."
     },
     "20": {
-      "fr": "Compte l'erreur.",
+      "fr": "Compter l'erreur.",
       "morceaux": [
         [
           "abs(erreur)",
@@ -252,24 +252,24 @@
       "sans": "on ne sait pas quand l'apprentissage est fini."
     },
     "21": {
-      "fr": "Affiche le nombre de fautes de l'epoch.",
+      "fr": "Afficher le nombre de fautes de l'epoch.",
       "morceaux": [
         [
           "1, 2, 1, 0",
           "à la 4e epoch, plus aucune faute"
         ]
       ],
-      "sans": "tu ne vois pas la progression."
+      "sans": "on ne voit pas la progression."
     },
     "22": {
-      "fr": "Affiche les poids appris.",
+      "fr": "Afficher les poids appris.",
       "morceaux": [
         [
           "0.5 0.5 0.0",
           "la droite x1 + x2 = 0 décalée : c'est la porte OU"
         ]
       ],
-      "sans": "tu ne vois pas le résultat."
+      "sans": "on ne voit pas le résultat."
     }
   },
   "deviner": [
@@ -355,7 +355,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la règle d'apprentissage.",
+    "consigne": "Compléter la règle d'apprentissage.",
     "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - ___\n        w1 = w1 + ___ * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * ___\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
     "trous": [
       {
@@ -381,7 +381,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante dès le premier exemple. Répare-le.",
+      "consigne": "Ce code plante dès le premier exemple. Le réparer.",
       "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees(i)\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = vrais[i] - sortie\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
       "exercice": {
         "entrees": {
@@ -468,7 +468,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais le perceptron n'apprend jamais OU. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais le perceptron n'apprend jamais OU. Trouver pourquoi.",
       "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nvrais = [0, 1, 1, 1]\nw1 = 0.0\nw2 = 0.0\nb = 0.0\ntaux = 0.5\nfor epoch in range(4):\n    fautes = 0\n    for i in range(4):\n        x1, x2 = entrees[i]\n        somme = w1 * x1 + w2 * x2 + b\n        if somme > 0:\n            sortie = 1\n        else:\n            sortie = 0\n        erreur = sortie - vrais[i]\n        w1 = w1 + taux * erreur * x1\n        w2 = w2 + taux * erreur * x2\n        b = b + taux * erreur\n        fautes = fautes + abs(erreur)\n    print(epoch, fautes)\nprint(w1, w2, b)",
       "exercice": {
         "entrees": {
@@ -556,7 +556,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Fais apprendre la porte ET (vrais = [0, 0, 0, 1]) à un perceptron qui part de w1 = 0.0, w2 = 0.0 et b = 0.0, avec taux = 0.5 et 6 epochs, sur les mêmes entrees. Garde les noms w1, w2 et b, puis affiche-les.",
+    "consigne": "Faire apprendre la porte ET (vrais = [0, 0, 0, 1]) à un perceptron qui part de w1 = 0.0, w2 = 0.0 et b = 0.0, avec taux = 0.5 et 6 epochs, sur les mêmes entrees. Garder les noms w1, w2 et b, puis les afficher.",
     "indices": [
       "Deux boucles : for epoch in range(6), puis for i in range(4).",
       "erreur = vrais[i] - sortie",

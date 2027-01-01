@@ -1,7 +1,7 @@
 [
   {
     "titre": "« De qui dépend-on vraiment ? »",
-    "consigne": "On veut savoir si quelques clients font presque tout le chiffre d'affaires.\nPour chaque client livré, affiche nom, ca, part (son pourcentage du total, arrondi à une décimale), cumul (le pourcentage du total fait par lui et tous les clients plus gros que lui, arrondi à une décimale) et noyau : « oui » tant que les clients plus gros que lui ne font pas encore 70 % du total, sinon « non ».\nRange du plus gros ca au plus petit, puis par nom.",
+    "consigne": "On veut savoir si quelques clients font presque tout le chiffre d'affaires.\nPour chaque client livré, afficher nom, ca, part (son pourcentage du total, arrondi à une décimale), cumul (le pourcentage du total fait par lui et tous les clients plus gros que lui, arrondi à une décimale) et noyau : « oui » tant que les clients plus gros que lui ne font pas encore 70 % du total, sinon « non ».\nRanger du plus gros ca au plus petit, puis par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT c.nom, SUM(l.prix) AS ca\n    FROM livraisons AS l\n    JOIN clients AS c ON c.id = l.client_id\n    GROUP BY c.nom\n), cumulees AS (\n    SELECT nom, ca, SUM(ca) OVER () AS total, SUM(ca) OVER (ORDER BY ca DESC, nom) AS jusque\n    FROM par_client\n)\nSELECT nom, ca, ROUND(100.0 * ca / total, 1) AS part, ROUND(100.0 * jusque / total, 1) AS cumul,\n    CASE WHEN (jusque - ca) < 0.7 * total THEN 'oui' ELSE 'non' END AS noyau\nFROM cumulees\nORDER BY ca DESC, nom",
@@ -18,7 +18,7 @@
   },
   {
     "titre": "« À qui confier les urgences ? »",
-    "consigne": "On cherche le chauffeur le plus fiable, sans se laisser tromper par ceux qui ont peu roulé.\nPour chaque chauffeur qui a au moins trois retards connus, affiche nom, agence, connues, ponctualite (le pourcentage de retards d'au plus 10 minutes, arrondi à une décimale), pire (son plus grand retard) et rang : 1 pour la meilleure ponctualité. Les ex aequo ont le même rang, sans trou ensuite.\nRange par rang, puis par nom.",
+    "consigne": "On cherche le chauffeur le plus fiable, sans se laisser tromper par ceux qui ont peu roulé.\nPour chaque chauffeur qui a au moins trois retards connus, afficher nom, agence, connues, ponctualite (le pourcentage de retards d'au plus 10 minutes, arrondi à une décimale), pire (son plus grand retard) et rang : 1 pour la meilleure ponctualité. Les ex aequo ont le même rang, sans trou ensuite.\nRanger par rang, puis par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH bilan AS (\n    SELECT ch.nom, ch.agence, COUNT(l.retard) AS connues,\n        ROUND(100.0 * COUNT(*) FILTER (WHERE l.retard <= 10) / COUNT(l.retard), 1) AS ponctualite,\n        MAX(l.retard) AS pire\n    FROM livraisons AS l\n    JOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\n    GROUP BY ch.nom, ch.agence\n    HAVING COUNT(l.retard) >= 3\n)\nSELECT nom, agence, connues, ponctualite, pire, DENSE_RANK() OVER (ORDER BY ponctualite DESC) AS rang\nFROM bilan\nORDER BY rang, nom",
@@ -35,7 +35,7 @@
   },
   {
     "titre": "« Où perd-on de l'argent ? »",
-    "consigne": "Un trajet coûte 0.9 euro par kilomètre, plus 15 euros fixes, plus 0.05 euro par kilo.\nPour chaque couple ville de client et mois (2026-11), affiche ville, mois, livraisons, ca, marge (arrondie à une décimale) et taux : la marge en pourcentage du ca, arrondi à une décimale.\nGarde seulement les lignes dont le taux est inférieur à 45 %.\nRange du taux le plus bas au plus élevé, puis par ville, puis par mois.",
+    "consigne": "Un trajet coûte 0.9 euro par kilomètre, plus 15 euros fixes, plus 0.05 euro par kilo.\nPour chaque couple ville de client et mois (2026-11), afficher ville, mois, livraisons, ca, marge (arrondie à une décimale) et taux : la marge en pourcentage du ca, arrondi à une décimale.\nGarder seulement les lignes dont le taux est inférieur à 45 %.\nRanger du taux le plus bas au plus élevé, puis par ville, puis par mois.",
     "indice": null,
     "code": null,
     "solution": "WITH couts AS (\n    SELECT c.ville, strftime(l.jour, '%Y-%m') AS mois, l.prix, 0.9 * l.distance + 15 + 0.05 * l.poids AS cout\n    FROM livraisons AS l\n    JOIN clients AS c ON c.id = l.client_id\n), bilan AS (\n    SELECT ville, mois, COUNT(*) AS livraisons, SUM(prix) AS ca, SUM(prix) - SUM(cout) AS marge\n    FROM couts\n    GROUP BY ville, mois\n)\nSELECT ville, mois, livraisons, ca, ROUND(marge, 1) AS marge, ROUND(100.0 * marge / ca, 1) AS taux\nFROM bilan\nWHERE 100.0 * marge / ca < 45\nORDER BY taux, ville, mois",
@@ -52,7 +52,7 @@
   },
   {
     "titre": "« Quels clients risquent de partir ? »",
-    "consigne": "Un client est à risque s'il n'a pas été livré depuis plus de 5 jours, ou si son retard moyen dépasse 20 minutes. Le jour de référence est celui de la livraison la plus récente de toute la base.\nAffiche nom, derniere (sa dernière livraison), silence (le nombre de jours jusqu'au jour de référence), retard_moyen (arrondi à une décimale) et raison : « les deux », « silence » ou « retards ».\nNe garde que les clients à risque, parmi ceux qui ont déjà été livrés.\nRange du plus long silence au plus court, puis par nom.",
+    "consigne": "Un client est à risque s'il n'a pas été livré depuis plus de 5 jours, ou si son retard moyen dépasse 20 minutes. Le jour de référence est celui de la livraison la plus récente de toute la base.\nAfficher nom, derniere (sa dernière livraison), silence (le nombre de jours jusqu'au jour de référence), retard_moyen (arrondi à une décimale) et raison : « les deux », « silence » ou « retards ».\nNe garde que les clients à risque, parmi ceux qui ont déjà été livrés.\nRanger du plus long silence au plus court, puis par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH reference AS (\n    SELECT MAX(jour) AS jour FROM livraisons\n), bilan AS (\n    SELECT c.nom, MAX(l.jour) AS derniere, (SELECT jour FROM reference) - MAX(l.jour) AS silence, AVG(l.retard) AS moyen\n    FROM livraisons AS l\n    JOIN clients AS c ON c.id = l.client_id\n    GROUP BY c.nom\n)\nSELECT nom, derniere, silence, ROUND(moyen, 1) AS retard_moyen,\n    CASE WHEN silence > 5 AND moyen > 20 THEN 'les deux' WHEN silence > 5 THEN 'silence' ELSE 'retards' END AS raison\nFROM bilan\nWHERE silence > 5 OR moyen > 20\nORDER BY silence DESC, nom",
@@ -69,7 +69,7 @@
   },
   {
     "titre": "« Résume-moi chaque agence en une ligne »",
-    "consigne": "Dernière question, la plus complète. Pour chaque agence, même sans livraison, affiche :\n• agence ;\n• chauffeurs : leur nombre, actifs ou non ;\n• livraisons et ca, 0 s'il n'y en a pas ;\n• vedette : le nom du chauffeur qui a le plus gros ca de l'agence (à égalité, le premier par ordre alphabétique), ou « aucune » si personne n'a livré ;\n• part_vedette : le pourcentage du ca de l'agence fait par la vedette, arrondi à une décimale, vide si personne n'a livré.\nRange du plus gros ca au plus petit, puis par agence.",
+    "consigne": "Dernière question, la plus complète. Pour chaque agence, même sans livraison, affiche :\n• agence ;\n• chauffeurs : leur nombre, actifs ou non ;\n• livraisons et ca, 0 s'il n'y en a pas ;\n• vedette : le nom du chauffeur qui a le plus gros ca de l'agence (à égalité, le premier par ordre alphabétique), ou « aucune » si personne n'a livré ;\n• part_vedette : le pourcentage du ca de l'agence fait par la vedette, arrondi à une décimale, vide si personne n'a livré.\nRanger du plus gros ca au plus petit, puis par agence.",
     "indice": null,
     "code": null,
     "solution": "WITH par_chauffeur AS (\n    SELECT ch.agence, ch.nom, COUNT(l.id) AS livraisons, COALESCE(SUM(l.prix), 0) AS ca\n    FROM chauffeurs AS ch\n    LEFT JOIN livraisons AS l ON l.chauffeur_id = ch.id\n    GROUP BY ch.agence, ch.nom\n), classes AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY agence ORDER BY ca DESC, nom) AS rang\n    FROM par_chauffeur\n), par_agence AS (\n    SELECT agence, COUNT(*) AS chauffeurs, SUM(livraisons) AS livraisons, SUM(ca) AS ca\n    FROM par_chauffeur\n    GROUP BY agence\n)\nSELECT a.agence, a.chauffeurs, a.livraisons, a.ca,\n    CASE WHEN a.ca > 0 THEN v.nom ELSE 'aucune' END AS vedette,\n    CASE WHEN a.ca > 0 THEN ROUND(100.0 * v.ca / a.ca, 1) END AS part_vedette\nFROM par_agence AS a\nJOIN classes AS v ON v.agence = a.agence AND v.rang = 1\nORDER BY a.ca DESC, a.agence",
@@ -79,7 +79,7 @@
       "solution": "WITH par_chauffeur AS (\n    SELECT ch.agence, ch.nom, COUNT(l.id) AS livraisons, COALESCE(SUM(l.prix), 0) AS ca\n    FROM chauffeurs AS ch\n    LEFT JOIN livraisons AS l ON l.chauffeur_id = ch.id\n    GROUP BY ch.agence, ch.nom\n), classes AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY agence ORDER BY ca DESC, nom) AS rang\n    FROM par_chauffeur\n), par_agence AS (\n    SELECT agence, COUNT(*) AS chauffeurs, SUM(livraisons) AS livraisons, SUM(ca) AS ca\n    FROM par_chauffeur\n    GROUP BY agence\n)\nSELECT a.agence, a.chauffeurs, a.livraisons, a.ca,\n    CASE WHEN a.ca > 0 THEN v.nom ELSE 'aucune' END AS vedette,\n    CASE WHEN a.ca > 0 THEN ROUND(100.0 * v.ca / a.ca, 1) END AS part_vedette\nFROM par_agence AS a\nJOIN classes AS v ON v.agence = a.agence AND v.rang = 1\nORDER BY a.ca DESC, a.agence",
       "ordre": true,
       "pieges": [],
-      "bravo": "Bravo, tu as terminé le module SQL. Cette requête réunit tout : jointures, groupes, étages et fenêtres."
+      "bravo": "Bravo, on a terminé le module SQL. Cette requête réunit tout : jointures, groupes, étages et fenêtres."
     },
     "niveau": "Question",
     "n": 5

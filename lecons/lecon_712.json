@@ -86,7 +86,7 @@
      "le nom et les lignes, ensemble"
     ]
    ],
-   "sans": "tu ne vois rien."
+   "sans": "on ne voit rien."
   },
   "13": {
    "fr": "Et les livraisons qui la cassent.",
@@ -96,7 +96,7 @@
      "juste les numéros, pour les lire facilement"
     ]
    ],
-   "sans": "tu ne sais pas qui corriger."
+   "sans": "on ne sait pas qui corriger."
   }
  },
  "deviner": [
@@ -147,7 +147,7 @@
    "choix": [
     [
      "Oui, il est parfait",
-     "Non : il respecte tes règles, rien de plus. Un contrôle oublié ne trouvera rien."
+     "Non : il respecte les règles, rien de plus. Un contrôle oublié ne trouvera rien."
     ],
     [
      "Il passe les règles qu'on a écrites",
@@ -162,7 +162,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les règles et leur application.",
+  "consigne": "Compléter les règles et leur application.",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    return df[df[colonne].___()]\n\ndef entre(df, colonne, mini, maxi):\n    return df[(df[colonne] < mini) ___ (df[colonne] > maxi)]\n\nproblemes = {\"poids vide\": non_vide(arrivages, \"poids\"), \"poids impossible\": ___(arrivages, \"poids\", 0, 2000), \"retard impossible\": entre(arrivages, \"retard\", 0, 240)}\nfor regle, lignes in problemes.___():\n    print(regle, lignes[\"livraison\"].tolist())",
   "trous": [
    {
@@ -194,7 +194,7 @@
  },
  "reparer": [
   {
-   "consigne": "La règle entre renvoie les lignes dans les bornes, au lieu de celles qui en sortent. Répare-la.",
+   "consigne": "La règle entre renvoie les lignes dans les bornes, au lieu de celles qui en sortent. La réparer.",
    "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef entre(df, colonne, mini, maxi):\n    return df[(df[colonne] >= mini) & (df[colonne] <= maxi)]\n",
    "exercice": {
     "entrees": {},
@@ -251,7 +251,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris la règle unique(df, colonne), qui renvoie toutes les lignes dont la valeur de colonne apparaît plus d'une fois (toutes les copies, y compris la première).",
+  "consigne": "Écrire la règle unique(df, colonne), qui renvoie toutes les lignes dont la valeur de colonne apparaît plus d'une fois (toutes les copies, y compris la première).",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef unique(df, colonne):\n    pass\n",
   "indices": [
    "duplicated(keep=False) marque toutes les copies, la première aussi.",
@@ -263,7 +263,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ta règle attrape les trois lignes de L22.",
+   "bravo": "C'est juste : la règle attrape les trois lignes de L22.",
    "appels": [
     {
      "appel": "unique(arrivages, 'livraison')['livraison'].tolist()",

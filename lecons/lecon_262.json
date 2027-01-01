@@ -3,7 +3,7 @@
   "module": "Machine learning",
   "etape": 6,
   "numero": 2,
-  "attente": "UMAP se prépare : compte 10 à 20 secondes à chaque exécution…",
+  "attente": "UMAP se prépare : compter 10 à 20 secondes à chaque exécution…",
   "titre": "Comment garder les voisins ensemble ?",
   "intro": "L'ACP cherche un bon angle de vue. UMAP fait autre chose : il redessine la carte pour que les voisins restent voisins.",
   "deja": "L'ACP, qui mélange encore les cinq gammes.",
@@ -31,7 +31,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -41,7 +41,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge la mise à l'échelle.",
+      "fr": "Charger la mise à l'échelle.",
       "morceaux": [
         [
           "StandardScaler",
@@ -51,7 +51,7 @@
       "sans": "Python ne connaît pas StandardScaler."
     },
     "3": {
-      "fr": "Charge UMAP.",
+      "fr": "Charger UMAP.",
       "morceaux": [
         [
           "umap",
@@ -61,7 +61,7 @@
       "sans": "umap n'existe pas, et la ligne 9 plante."
     },
     "4": {
-      "fr": "Charge une note pour la carte.",
+      "fr": "Charger une note pour la carte.",
       "morceaux": [
         [
           "trustworthiness",
@@ -81,7 +81,7 @@
       "sans": "il n'y a aucune donnée, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Garde les neuf mesures, sans la gamme.",
+      "fr": "Garder les neuf mesures, sans la gamme.",
       "morceaux": [
         [
           "drop(columns=\"gamme\")",
@@ -109,7 +109,7 @@
       "sans": "Z n'existe pas, et la suite plante."
     },
     "9": {
-      "fr": "Fixe les réglages de la carte.",
+      "fr": "Fixer les réglages de la carte.",
       "morceaux": [
         [
           "n_neighbors=15",
@@ -145,7 +145,7 @@
       "sans": "carte n'existe pas, et la ligne suivante plante."
     },
     "11": {
-      "fr": "Vérifie que les voisins sont restés voisins.",
+      "fr": "Vérifier que les voisins sont restés voisins.",
       "morceaux": [
         [
           "Z, carte",
@@ -159,14 +159,14 @@
       "sans": "confiance n'existe pas, et print plante."
     },
     "12": {
-      "fr": "Affiche cette note.",
+      "fr": "Afficher cette note.",
       "morceaux": [
         [
           "à comparer",
           "l'ACP obtenait environ 0.85 sur ces données"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -205,7 +205,7 @@
         ],
         [
           "Il contient deux fois plus de points",
-          "Non : compte-les, ne te fie pas à la surface."
+          "Non : les compter, ne fie pas à la surface."
         ]
       ],
       "bon": 1
@@ -213,7 +213,7 @@
     {
       "avant": "Tu veux savoir quelle colonne explique l'axe horizontal.",
       "ligne": "model.fit_transform(Z)",
-      "question": "Quelle méthode utilises-tu ?",
+      "question": "Quelle méthode utilise-t-on ?",
       "choix": [
         [
           "UMAP",
@@ -241,14 +241,14 @@
         ],
         [
           "Non",
-          "Oui : fixe random_state, et vérifie que les groupes restent les mêmes avec plusieurs valeurs."
+          "Oui : fixer random_state, et vérifier que les groupes restent les mêmes avec plusieurs valeurs."
         ]
       ],
       "bon": 1
     }
   ],
   "completer": {
-    "consigne": "Complète la carte, avec 30 voisins.",
+    "consigne": "Compléter la carte, avec 30 voisins.",
     "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nimport umap\nfrom sklearn.manifold import trustworthiness\n\ndf = pd.read_csv(\"donnees/capteurs.csv\")\nX = df.drop(columns=\"gamme\")\nZ = StandardScaler().fit_transform(X)\nmodel = umap.___(___=30, min_dist=0.1, random_state=0)\ncarte = model.___(Z)\nconfiance = trustworthiness(Z, carte, n_neighbors=10)\nprint(confiance)",
     "trous": [
       {
@@ -270,11 +270,11 @@
         "indice": "Troisième trou : apprendre et transformer en une fois, comme pour l'ACP."
       }
     ],
-    "bravo": "C'est juste. Rejoue la construction de la carte en dessous."
+    "bravo": "C'est juste. Rejouer la construction de la carte en dessous."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante dès l'import. Répare-le.",
+      "consigne": "Ce code plante dès l'import. Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.manifold import UMAP, trustworthiness\n\ndf = pd.read_csv(\"donnees/capteurs.csv\")\nX = df.drop(columns=\"gamme\")\nZ = StandardScaler().fit_transform(X)\nmodel = UMAP(n_neighbors=15, min_dist=0.1, random_state=0)\ncarte = model.fit_transform(Z)\nconfiance = trustworthiness(Z, carte, n_neighbors=10)\nprint(confiance)",
       "exercice": {
         "groupes": true,
@@ -284,7 +284,7 @@
         ],
         "bravo": "Réparé : UMAP a sa propre bibliothèque, il n'est pas dans scikit-learn.",
         "aides": {
-          "confiance": "Vérifie la mise à l'échelle, puis n_neighbors, min_dist et random_state."
+          "confiance": "Vérifier la mise à l'échelle, puis n_neighbors, min_dist et random_state."
         }
       }
     },
@@ -299,13 +299,13 @@
         ],
         "bravo": "Réparé : UMAP reçoit maintenant les données mises à l'échelle.",
         "aides": {
-          "confiance": "Quelles données donnes-tu à UMAP ?"
+          "confiance": "Quelles données donne-t-on à UMAP ?"
         }
       }
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/capteurs.csv, garde tout sauf gamme, mets à l'échelle, puis construis une carte UMAP avec n_neighbors=30, min_dist=0.3 et random_state=1. Range la fiabilité, calculée avec trustworthiness et n_neighbors=10, dans confiance, puis affiche-la.",
+    "consigne": "Avec donnees/capteurs.csv, garder tout sauf gamme, mettre à l'échelle, puis construire une carte UMAP avec n_neighbors=30, min_dist=0.3 et random_state=1. Ranger la fiabilité, calculée avec trustworthiness et n_neighbors=10, dans confiance, puis l'afficher.",
     "indices": [
       "import umap, puis from sklearn.manifold import trustworthiness",
       "umap.UMAP(n_neighbors=30, min_dist=0.3, random_state=1)",
@@ -319,7 +319,7 @@
       ],
       "bravo": "C'est juste : avec d'autres réglages, la carte change de forme, mais sa fiabilité reste proche.",
       "aides": {
-        "confiance": "Vérifie la mise à l'échelle, puis n_neighbors, min_dist et random_state."
+        "confiance": "Vérifier la mise à l'échelle, puis n_neighbors, min_dist et random_state."
       }
     }
   }

@@ -41,7 +41,7 @@ GROUPES = {"Terminal : se repérer": "Terminal", "Terminal : gérer ses fichiers
 ORDRE_GROUPES = ["Terminal", "Git", "Docker", "FastAPI", "pytest"]
 PASTILLES = {441: "fais d'abord FastAPI"}
 
-CONSEILS = {411: None, 471: "les Fondements suffisent : Git sert dès ton premier projet",
+CONSEILS = {411: None, 471: "les Fondements suffisent : Git sert dès le premier projet",
             301: "les Fondements et l'étape SQL"}
 
 IMG, DF, PORTS, COMP = "« Docker : image et conteneur »", "« Docker : écrire un Dockerfile »", "« Docker : ports, variables et volumes »", "« PySpark : les bases »"
@@ -54,7 +54,7 @@ TEXTES = {
     452: [("(étape 3)", f"(étape {DF})")],
     461: [("(étape 3)", f"(étape {DF})"), ("(étape 4)", f"(étape {PORTS})")],
     462: [("surtout Compose (étape 6)", "surtout Compose")],
-    302: [("Tu le verras à l'étape 2.", "Tu le verras à l'étape « PySpark : regrouper et aller vite ».")],
+    302: [("On le verra à l'étape 2.", "On le verra à l'étape « PySpark : regrouper et aller vite ».")],
     305: [("l'étape 1 de PySpark est terminée", f"l'étape {COMP} est terminée")],
     310: [("comme à l'étape 1 (", f"comme à l'étape {COMP} (")],
     308: [("les requêtes SQL du module Ingénierie de données", "les requêtes SQL de l'étape « SQL »")],

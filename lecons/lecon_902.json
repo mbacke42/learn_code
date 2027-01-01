@@ -36,12 +36,12 @@
      "le cas le plus simple montre souvent le bug le plus clairement"
     ]
    ],
-   "sans": "tu hésiterais entre plusieurs bugs possibles."
+   "sans": "on hésiterait entre plusieurs bugs possibles."
   },
   "13": {
    "fr": "Troisième échec : 5 au lieu de 10. Toujours 5 de moins : il faut ajouter 5 dans la fonction.",
    "morceaux": [],
-   "sans": "tu n'aurais pas la confirmation."
+   "sans": "on n'aurait pas la confirmation."
   }
  },
  "deviner": [
@@ -107,7 +107,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les tests du tarif.",
+  "consigne": "Compléter les tests du tarif.",
   "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\n___ test_colis_de_10_kg():\n    ___ prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == ___\n\n\ndef test_colis_de_50_kg():\n    assert prix_livraison(50) == ___",
   "trous": [
    {
@@ -139,7 +139,7 @@
  },
  "reparer": [
   {
-   "consigne": "Les tests sont justes : répare la fonction.",
+   "consigne": "Les tests sont justes : réparer la fonction.",
    "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\ndef test_colis_de_10_kg():\n    assert prix_livraison(10) == 6\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 5\n",
    "exercice": {
     "tests_py": true,
@@ -149,7 +149,7 @@
    }
   },
   {
-   "consigne": "Quelqu'un a « réparé » en changeant le test. Remets le vrai tarif dans le test, puis répare la fonction.",
+   "consigne": "Quelqu'un a « réparé » en changeant le test. Remettre le vrai tarif dans le test, puis réparer la fonction.",
    "code": "def prix_livraison(poids):\n    return 0.1 * poids\n\n\ndef test_colis_vide():\n    assert prix_livraison(0) == 0\n",
    "exercice": {
     "tests_py": true,
@@ -166,7 +166,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Le tarif change : 8 € de base et 20 centimes par kilo. Écris d'abord deux tests (0 kg donne 8, 10 kg donne 10), puis change la fonction pour qu'ils passent.",
+  "consigne": "Le tarif change : 8 € de base et 20 centimes par kilo. Écrire d'abord deux tests (0 kg donne 8, 10 kg donne 10), puis changer la fonction pour qu'ils passent.",
   "code": "def prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "def test_vide(): assert prix_livraison(0) == 8",

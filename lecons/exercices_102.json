@@ -1,7 +1,7 @@
 [
   {
     "titre": "Le premier de la liste",
-    "consigne": "Range la première ville de la liste dans premiere, puis affiche-la.",
+    "consigne": "Ranger la première ville de la liste dans premiere, puis l'afficher.",
     "indice": "Les positions commencent à 0.",
     "code": "villes = [\"Reims\", \"Lille\", \"Lyon\"]\n",
     "solution": "villes = [\"Reims\", \"Lille\", \"Lyon\"]\npremiere = villes[0]\nprint(premiere)",
@@ -47,11 +47,11 @@
   },
   {
     "titre": "Le poids total",
-    "consigne": "Range la somme des poids dans total, puis affiche-la.",
+    "consigne": "Ranger la somme des poids dans total, puis l'afficher.",
     "indice": "Un mot de trois lettres additionne toute une liste.",
     "code": "poids = [40, 100, 70]\n",
     "solution": "poids = [40, 100, 70]\ntotal = sum(poids)\nprint(total)",
-    "pourquoi": "sum parcourt la liste à ta place.",
+    "pourquoi": "sum parcourt la liste à la place.",
     "exercice": {
       "entrees": {
         "poids": [
@@ -87,7 +87,7 @@
   },
   {
     "titre": "Un retard de plus",
-    "consigne": "Ajoute 20 à la fin de retards. Range ensuite le nombre de retards dans nombre, puis affiche-le.",
+    "consigne": "Ajouter 20 à la fin de retards. Ranger ensuite le nombre de retards dans nombre, puis l'afficher.",
     "indice": "append ajoute à la fin, len compte.",
     "code": "retards = [5, 0, 12]\n",
     "solution": "retards = [5, 0, 12]\nretards.append(20)\nnombre = len(retards)\nprint(nombre)",
@@ -129,7 +129,7 @@
         {
           "nom": "nombre",
           "valeur": 3,
-          "message": "3 : tu as compté avant d'ajouter. L'ordre des lignes compte."
+          "message": "3 : on a compté avant d'ajouter. L'ordre des lignes compte."
         }
       ],
       "bravo": "Juste : quatre retards maintenant."
@@ -139,7 +139,7 @@
   },
   {
     "titre": "L'écart",
-    "consigne": "Calcule dans ecart la différence entre le plus grand et le plus petit retard. Affiche-le.",
+    "consigne": "Calculer dans ecart la différence entre le plus grand et le plus petit retard. L'afficher.",
     "indice": "max donne le plus grand. Son contraire s'appelle min.",
     "code": "retards = [12, 0, 25, 7]\n",
     "solution": "retards = [12, 0, 25, 7]\necart = max(retards) - min(retards)\nprint(ecart)",
@@ -181,7 +181,7 @@
   },
   {
     "titre": "Au-dessus de la moyenne",
-    "consigne": "Calcule la distance moyenne dans moyenne. Puis range dans depassement de combien la plus longue distance dépasse cette moyenne. Affiche depassement.",
+    "consigne": "Calculer la distance moyenne dans moyenne. Puis range dans depassement de combien la plus longue distance dépasse cette moyenne. Afficher depassement.",
     "indice": "La moyenne : la somme, divisée par le nombre d'éléments.",
     "code": "distances = [150, 45, 230, 95]\n",
     "solution": "distances = [150, 45, 230, 95]\nmoyenne = sum(distances) / len(distances)\ndepassement = max(distances) - moyenne\nprint(depassement)",
@@ -224,7 +224,7 @@
   },
   {
     "titre": "Corriger une erreur de saisie",
-    "consigne": "Le troisième temps est faux : 999 au lieu de 50. Corrige-le dans la liste, puis range la moyenne dans moyenne et affiche-la. Un outil en plus : temps[0] = 8 remplacerait la première valeur.",
+    "consigne": "Le troisième temps est faux : 999 au lieu de 50. Le corriger dans la liste, puis ranger la moyenne dans moyenne et l'afficher. Un outil en plus : temps[0] = 8 remplacerait la première valeur.",
     "indice": "Le troisième élément est à la position 2.",
     "code": "temps = [30, 45, 999, 40]\n",
     "solution": "temps = [30, 45, 999, 40]\ntemps[2] = 50\nmoyenne = sum(temps) / len(temps)\nprint(moyenne)",
@@ -277,7 +277,7 @@
   },
   {
     "titre": "Le piège du total",
-    "consigne": "Dans cette liste, la dernière valeur n'est pas une vente : c'est le total des autres. Calcule la vente moyenne dans moyenne, sans compter le total. Affiche-la.",
+    "consigne": "Dans cette liste, la dernière valeur n'est pas une vente : c'est le total des autres. Calculer la vente moyenne dans moyenne, sans compter le total. L'afficher.",
     "indice": "Il y a une valeur de trop. Combien de vraies ventes y a-t-il ? Et leur total est déjà dans la liste.",
     "code": "ventes = [10, 20, 30, 60]\n",
     "solution": "ventes = [10, 20, 30, 60]\ntotal = ventes[-1]\nmoyenne = total / (len(ventes) - 1)\nprint(moyenne)",
@@ -320,7 +320,7 @@
         {
           "nom": "moyenne",
           "valeur": 15.0,
-          "message": "15 : tu divises encore par quatre, alors qu'il n'y a que trois ventes."
+          "message": "15 : on divise encore par quatre, alors qu'il n'y a que trois ventes."
         }
       ],
       "bravo": "Juste : 20, et pas 30."
@@ -330,7 +330,7 @@
   },
   {
     "titre": "La moyenne de deux jours",
-    "consigne": "Réunis les retards de lundi et mardi dans tous, puis calcule leur moyenne dans moyenne. Affiche-la. Attention : faire la moyenne des deux moyennes donne un autre résultat.",
+    "consigne": "Réunir les retards de lundi et mardi dans tous, puis calculer leur moyenne dans moyenne. L'afficher. Attention : faire la moyenne des deux moyennes donne un autre résultat.",
     "indice": "Entre deux listes, + les met bout à bout.",
     "code": "lundi = [12, 0]\nmardi = [25, 7, 3, 1]\n",
     "solution": "lundi = [12, 0]\nmardi = [25, 7, 3, 1]\ntous = lundi + mardi\nmoyenne = sum(tous) / len(tous)\nprint(moyenne)",
@@ -399,7 +399,7 @@
   },
   {
     "titre": "La valeur du milieu",
-    "consigne": "Trouve la médiane : la valeur du milieu, une fois la liste rangée. Range-la dans mediane et affiche-la. La liste a toujours un nombre impair d'éléments. Deux outils en plus : sorted(liste) donne une liste rangée, et 5 // 2 donne 2.",
+    "consigne": "Trouver la médiane : la valeur du milieu, une fois la liste rangée. La ranger dans mediane et l'afficher. La liste a toujours un nombre impair d'éléments. Deux outils en plus : sorted(liste) donne une liste rangée, et 5 // 2 donne 2.",
     "indice": null,
     "code": "valeurs = [30, 10, 50, 20, 45]\n",
     "solution": "valeurs = [30, 10, 50, 20, 45]\nrangees = sorted(valeurs)\nmilieu = len(rangees) // 2\nmediane = rangees[milieu]\nprint(mediane)",
@@ -467,14 +467,14 @@
           "message": "50 est au milieu de la liste de départ. Il faut d'abord la ranger."
         }
       ],
-      "bravo": "Juste. On te demandera sûrement, ensuite, ce qui change avec un nombre pair d'éléments."
+      "bravo": "Juste. On demandera sûrement, ensuite, ce qui change avec un nombre pair d'éléments."
     },
     "n": 9,
     "niveau": "Entretien"
   },
   {
     "titre": "Les deux pires retards",
-    "consigne": "Fabrique une liste top qui contient les deux plus grands retards, le plus grand en premier. Si les deux sont égaux, il faut garder les deux. Affiche top. Un outil en plus : sorted(liste) range du plus petit au plus grand.",
+    "consigne": "Fabriquer une liste top qui contient les deux plus grands retards, le plus grand en premier. Si les deux sont égaux, il faut garder les deux. Afficher top. Un outil en plus : sorted(liste) range du plus petit au plus grand.",
     "indice": null,
     "code": "retards = [25, 7, 12, 25, 3]\n",
     "solution": "retards = [25, 7, 12, 25, 3]\nranges = sorted(retards)\ntop = [ranges[-1], ranges[-2]]\nprint(top)",

@@ -11,7 +11,7 @@
   "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10] - 5\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nbase.trainable = False\nmodel = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -21,7 +21,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe les chiffres.",
+      "fr": "Importer les chiffres.",
       "morceaux": [
         [
           "load_digits",
@@ -31,7 +31,7 @@
       "sans": "pas d'images."
     },
     "3": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -41,7 +41,7 @@
       "sans": "le découpage plante."
     },
     "5": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -51,7 +51,7 @@
       "sans": "les scores changent."
     },
     "6": {
-      "fr": "Charge les chiffres.",
+      "fr": "Charger les chiffres.",
       "morceaux": [
         [
           "chiffres",
@@ -195,7 +195,7 @@
       "sans": "source n'existe pas."
     },
     "20": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "sparse_categorical_crossentropy",
@@ -235,7 +235,7 @@
       "sans": "model n'existe pas."
     },
     "24": {
-      "fr": "Prépare l'entraînement de la tête.",
+      "fr": "Préparer l'entraînement de la tête.",
       "morceaux": [
         [
           "compile",
@@ -245,7 +245,7 @@
       "sans": "fit refuse."
     },
     "25": {
-      "fr": "Entraîne seulement la tête, sur 10 images.",
+      "fr": "Entraîner seulement la tête, sur 10 images.",
       "morceaux": [
         [
           "X_peu",
@@ -345,7 +345,7 @@
       "sans": "pas de réponse."
     },
     "35": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "adam",
@@ -355,7 +355,7 @@
       "sans": "fit refuse."
     },
     "36": {
-      "fr": "Entraîne tout, sur les mêmes 10 images.",
+      "fr": "Entraîner tout, sur les mêmes 10 images.",
       "morceaux": [
         [
           "40 epochs",
@@ -375,7 +375,7 @@
       "sans": "pas de comparaison."
     },
     "38": {
-      "fr": "Affiche les deux scores.",
+      "fr": "Afficher les deux scores.",
       "morceaux": [
         [
           "0.77",
@@ -386,7 +386,7 @@
           "environ, sans"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -472,7 +472,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le transfert.",
+    "consigne": "Compléter le transfert.",
     "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10] - 5\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nbase.___ = False\nmodel = keras.Sequential([___, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(___, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
     "trous": [
       {
@@ -498,7 +498,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais la base apprise est abîmée par les 10 images. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais la base apprise est abîmée par les 10 images. Trouver pourquoi.",
       "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10] - 5\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nmodel = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
       "exercice": {
         "entrees": {},
@@ -539,7 +539,7 @@
       }
     },
     {
-      "consigne": "Ce code tourne, mais la nouvelle tête n'apprend presque rien. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais la nouvelle tête n'apprend presque rien. Trouver pourquoi.",
       "code": "import keras\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nchiffres = load_digits()\nX = chiffres.images[..., None] / 16\ny = chiffres.target\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\navant = y_train < 5\nX_peu, y_peu = X_train[y_train >= 5][:10], y_train[y_train >= 5][:10]\nX_eval, y_eval = X_test[y_test >= 5], y_test[y_test >= 5] - 5\nbase = keras.Sequential()\nbase.add(keras.Input(shape=(8, 8, 1)))\nbase.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.MaxPooling2D(2))\nbase.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nbase.add(keras.layers.Flatten())\nsource = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nsource.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nsource.fit(X_train[avant], y_train[avant], epochs=20, batch_size=32)\nbase.trainable = False\nmodel = keras.Sequential([base, keras.layers.Dense(5, activation=\"softmax\")])\nmodel.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, avec_transfert = model.evaluate(X_eval, y_eval)\nkeras.utils.set_random_seed(1)\nneuf = keras.Sequential()\nneuf.add(keras.Input(shape=(8, 8, 1)))\nneuf.add(keras.layers.Conv2D(16, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.MaxPooling2D(2))\nneuf.add(keras.layers.Conv2D(32, 3, activation=\"relu\", padding=\"same\"))\nneuf.add(keras.layers.Flatten())\nneuf.add(keras.layers.Dense(5, activation=\"softmax\"))\nneuf.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nneuf.fit(X_peu, y_peu, epochs=40, batch_size=8)\nperte, sans_transfert = neuf.evaluate(X_eval, y_eval)\nprint(avec_transfert, sans_transfert)",
       "exercice": {
         "entrees": {},
@@ -577,14 +577,14 @@
           ]
         ],
         "hors_bornes": {
-          "avec_transfert": "Le score est très bas : les réponses vont de 5 à 9, mais la tête n'a que 5 sorties, numérotées de 0 à 4. Retire 5 aux réponses d'entraînement."
+          "avec_transfert": "Le score est très bas : les réponses vont de 5 à 9, mais la tête n'a que 5 sorties, numérotées de 0 à 4. Retirer 5 aux réponses d'entraînement."
         },
         "bravo": "Réparé : la tête a 5 sorties, numérotées de 0 à 4. Les chiffres 5 à 9 doivent devenir 0 à 4."
       }
     }
   ],
   "ecrire": {
-    "consigne": "Ajoute le réglage fin. Garde le code de la leçon jusqu'au score avec transfert, sans le réseau neuf. Puis dégèle la base (base.trainable = True), recompile model avec keras.optimizers.Adam(learning_rate=0.0001), entraîne encore 20 epochs par paquets de 8 sur les 10 images, et range le nouveau score sur X_eval dans affine. Affiche avec_transfert et affine.",
+    "consigne": "Ajouter le réglage fin. Garder le code de la leçon jusqu'au score avec transfert, sans le réseau neuf. Puis dégèle la base (base.trainable = True), recompile model avec keras.optimizers.Adam(learning_rate=0.0001), entraîne encore 20 epochs par paquets de 8 sur les 10 images, et range le nouveau score sur X_eval dans affine. Afficher avec_transfert et affine.",
     "indices": [
       "base.trainable = True",
       "model.compile(loss=\"sparse_categorical_crossentropy\", optimizer=keras.optimizers.Adam(learning_rate=0.0001), metrics=[\"accuracy\"])",
@@ -626,7 +626,7 @@
       "requis": [
         [
           "base\\.trainable\\s*=\\s*False",
-          "Commence par geler la base pour entraîner la tête : base.trainable = False."
+          "Commencer par geler la base pour entraîner la tête : base.trainable = False."
         ],
         [
           "base\\.trainable\\s*=\\s*True",

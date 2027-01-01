@@ -10,7 +10,7 @@
   "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\ndeux = livraisons.filter(F.col(\"chauffeur_id\").isin(1, 4))\nordre = Window.partitionBy(\"chauffeur_id\").orderBy(\"jour\", \"id\")\nsuivi = deux.withColumn(\"avant\", F.lag(\"prix\").over(ordre))\nsuivi = suivi.withColumn(\"cumul\", F.sum(\"prix\").over(ordre))\nsuivi = suivi.withColumn(\"mobile\", F.round(F.avg(\"prix\").over(ordre.rowsBetween(-2, 0)), 1))\nsuivi.select(\"chauffeur_id\", \"id\", \"prix\", \"avant\", \"cumul\", \"mobile\").show()",
   "explications": {
     "1": {
-      "fr": "Charge Spark, l'outil des fenêtres et les fonctions sur les colonnes.",
+      "fr": "Charger Spark, l'outil des fenêtres et les fonctions sur les colonnes.",
       "morceaux": [
         [
           "Window",
@@ -24,7 +24,7 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "getOrCreate()",
@@ -44,7 +44,7 @@
       "sans": "livraisons n'existe pas, et la ligne suivante plante."
     },
     "5": {
-      "fr": "Garde deux chauffeurs, pour que le dessin reste lisible.",
+      "fr": "Garder deux chauffeurs, pour que le dessin reste lisible.",
       "morceaux": [
         [
           "isin(1, 4)",
@@ -64,7 +64,7 @@
       "sans": "ordre n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Va chercher le prix de la livraison précédente.",
+      "fr": "Aller chercher le prix de la livraison précédente.",
       "morceaux": [
         [
           "F.lag(\"prix\")",
@@ -78,11 +78,11 @@
       "sans": "la colonne avant disparaît, et la dernière ligne plante."
     },
     "8": {
-      "fr": "Additionne les prix, du début jusqu'à cette ligne.",
+      "fr": "Additionner les prix, du début jusqu'à cette ligne.",
       "morceaux": [
         [
           "avec orderBy",
-          "la somme devient un cumul : déplace le curseur, la fenêtre grandit"
+          "la somme devient un cumul : déplacer le curseur, la fenêtre grandit"
         ],
         [
           "sans orderBy",
@@ -110,14 +110,14 @@
       "sans": "la colonne mobile disparaît, et la dernière ligne plante."
     },
     "10": {
-      "fr": "Lance le calcul et affiche le résultat.",
+      "fr": "Lancer le calcul et afficher le résultat.",
       "morceaux": [
         [
           "show()",
           "l'action"
         ]
       ],
-      "sans": "rien n'est calculé, et tu ne vois rien."
+      "sans": "rien n'est calculé, et on ne voit rien."
     }
   },
   "deviner": [
@@ -172,7 +172,7 @@
         ],
         [
           "Le cumul compte les deux d'un coup",
-          "Oui : par défaut, les lignes à égalité sont prises ensemble. Ajoute \"id\" à orderBy pour un ordre exact."
+          "Oui : par défaut, les lignes à égalité sont prises ensemble. Ajouter \"id\" à orderBy pour un ordre exact."
         ],
         [
           "Spark refuse",
@@ -938,7 +938,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Pour chaque livraison qui a un chauffeur, calcule km_cumul : les kilomètres du chauffeur depuis sa première livraison, celle-ci comprise, par jour puis par id. Calcule aussi km_total : tous les kilomètres de ce chauffeur.\nFabrique kms, avec exactement chauffeur_id, id, km_cumul et km_total. Affiche-le.",
+    "consigne": "Pour chaque livraison qui a un chauffeur, calculer km_cumul : les kilomètres du chauffeur depuis sa première livraison, celle-ci comprise, par jour puis par id. Calculer aussi km_total : tous les kilomètres de ce chauffeur.\nFabriquer kms, avec exactement chauffeur_id, id, km_cumul et km_total. L'afficher.",
     "indices": [
       "Une même fenêtre de groupes, avec ou sans orderBy.",
       "F.sum(\"distance\").over(w.orderBy(\"jour\", \"id\")) pour le cumul.",

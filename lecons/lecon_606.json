@@ -5,7 +5,7 @@
  "numero": 2,
  "titre": "Comment obtenir une réponse que le code peut utiliser ?",
  "etapes_max": 6000,
- "intro": "Pour ranger une réclamation dans un tableau, il faut plusieurs champs : la catégorie, l'urgence. On demande du JSON. Mais un modèle ajoute souvent du texte autour, se trompe de nom de clé ou invente une valeur. Tu vas écrire le code qui extrait le JSON d'une réponse, le lit sans planter, et le valide avant de s'en servir. C'est la partie la plus importante d'une application avec un LLM.",
+ "intro": "Pour ranger une réclamation dans un tableau, il faut plusieurs champs : la catégorie, l'urgence. On demande du JSON. Mais un modèle ajoute souvent du texte autour, se trompe de nom de clé ou invente une valeur. On va écrire le code qui extrait le JSON d'une réponse, le lit sans planter, et le valide avant de s'en servir. C'est la partie la plus importante d'une application avec un LLM.",
  "deja": "Les dictionnaires, try/except et les expressions régulières (re).",
  "nouveau": "json.loads, l'extraction d'un bloc JSON, JSONDecodeError, et la validation des clés et des valeurs.",
  "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\ndonnees = extraire_json(brut)\nprint(brut)\nprint(donnees[\"categorie\"], donnees[\"urgent\"])",
@@ -44,7 +44,7 @@
    "fr": "Le prompt demande du JSON et donne le nom exact des clés.",
    "morceaux": [
     [
-     "Réponds en JSON avec les clés …",
+     "Répondre en JSON avec les clés …",
      "nommer les clés évite qu'il invente « Catégorie » ou « Urgence »"
     ]
    ],
@@ -58,10 +58,10 @@
   "8": {
    "fr": "Une fonction qui sort le JSON d'une réponse, ou None si c'est impossible.",
    "morceaux": [],
-   "sans": "tu recopierais ce code à chaque appel."
+   "sans": "on recopierait ce code à chaque appel."
   },
   "9": {
-   "fr": "Cherche le premier { et le dernier } : c'est le bloc JSON, même s'il y a du texte autour.",
+   "fr": "Chercher le premier { et le dernier } : c'est le bloc JSON, même s'il y a du texte autour.",
    "morceaux": [
     [
      "r\"\\{.*\\}\"",
@@ -85,7 +85,7 @@
    "sans": "on appellerait .group() sur None : plantage."
   },
   "12": {
-   "fr": "Essaie de lire le JSON. S'il est mal formé, Python lèvera une JSONDecodeError, attrapée par except (lignes 14 et 15, pas jouées ici).",
+   "fr": "Essayer de lire le JSON. S'il est mal formé, Python lèvera une JSONDecodeError, attrapée par except (lignes 14 et 15, pas jouées ici).",
    "morceaux": [
     [
      "try:",
@@ -106,22 +106,22 @@
      "le texte trouvé"
     ]
    ],
-   "sans": "tu n'aurais que du texte."
+   "sans": "on n'aurait que du texte."
   },
   "16": {
    "fr": "Le dictionnaire de la réponse.",
    "morceaux": [],
-   "sans": "tu n'as rien à utiliser."
+   "sans": "on n'a rien à utiliser."
   },
   "17": {
    "fr": "La réponse brute : du texte avant et après le JSON. json.loads(brut) planterait.",
    "morceaux": [],
-   "sans": "tu ne vois pas pourquoi il faut extraire."
+   "sans": "on ne voit pas pourquoi il faut extraire."
   },
   "18": {
    "fr": "Les deux champs, prêts à ranger dans un tableau : colis_abime et True.",
    "morceaux": [],
-   "sans": "tu ne vois pas le résultat."
+   "sans": "on ne voit pas le résultat."
   }
  },
  "deviner": [
@@ -152,11 +152,11 @@
    "choix": [
     [
      "Le modèle choisit ses propres noms de clés, et donnees[\"categorie\"] plante avec une KeyError",
-     "Oui : il écrit « Catégorie » ou « category ». L'exercice 2 te le montre."
+     "Oui : il écrit « Catégorie » ou « category ». L'exercice 2 le montre."
     ],
     [
      "Rien : il devine toujours les bons noms",
-     "Non : il ne lit pas ton code."
+     "Non : il ne lit pas le code."
     ],
     [
      "Il refuse de répondre",
@@ -180,14 +180,14 @@
     ],
     [
      "Ça dépend du modèle",
-     "Non : c'est à ton code de vérifier, quel que soit le modèle."
+     "Non : c'est au code de vérifier, quel que soit le modèle."
     ]
    ],
    "bon": 1
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : la lecture du JSON, puis l'erreur à attraper.",
+  "consigne": "Remplir ce qui manque : la lecture du JSON, puis l'erreur à attraper.",
   "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.___(bloc.group())\n    except json.___:\n        return None\ndonnees = extraire_json(brut)\nprint(brut)\nprint(donnees[\"categorie\"], donnees[\"urgent\"])",
   "trous": [
    {
@@ -207,7 +207,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code plante en lisant la réponse. Lis l'erreur : json.loads reçoit-il du JSON pur ?",
+   "consigne": "Ce code plante en lisant la réponse. Lire l'erreur : json.loads reçoit-il du JSON pur ?",
    "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\ndonnees = json.loads(brut)\nprint(brut)\nprint(donnees[\"categorie\"], donnees[\"urgent\"])",
    "exercice": {
     "entrees": {},
@@ -225,7 +225,7 @@
    }
   },
   {
-   "consigne": "Ce code plante sur la dernière ligne : KeyError. Compare les clés demandées dans le prompt et celles qu'on lit.",
+   "consigne": "Ce code plante sur la dernière ligne : KeyError. Comparer les clés demandées dans le prompt et celles qu'on lit.",
    "code": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\ndonnees = extraire_json(brut)\nprint(brut)\nprint(donnees[\"categorie\"], donnees[\"urgent\"])",
    "exercice": {
     "entrees": {},
@@ -238,17 +238,17 @@
     "autres": [],
     "affiche": [],
     "erreurs": [],
-    "bravo": "Réparé : sans les noms exacts dans le prompt, le modèle choisit « Catégorie » et « Urgence ». Nomme toujours les clés.",
+    "bravo": "Réparé : sans les noms exacts dans le prompt, le modèle choisit « Catégorie » et « Urgence ». Nommer toujours les clés.",
     "solution": "import ia\nimport json\nimport re\nllm = ia.LLM()\ntexte = \"Bonjour, le colis est arrivé écrasé. C'est urgent.\"\nprompt = f\"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds en JSON avec les clés categorie et urgent.\\nRéclamation : {texte}\"\nbrut = llm.repondre(prompt).texte\ndef extraire_json(reponse):\n    bloc = re.search(r\"\\{.*\\}\", reponse, re.S)\n    if bloc is None:\n        return None\n    try:\n        return json.loads(bloc.group())\n    except json.JSONDecodeError:\n        return None\ndonnees = extraire_json(brut)\nprint(brut)\nprint(donnees[\"categorie\"], donnees[\"urgent\"])"
    }
   }
  ],
  "ecrire": {
-  "consigne": "Écris une fonction valider(d) qui renvoie la liste des problèmes d'une réponse déjà lue (une liste vide si tout va bien) : [\"pas un dictionnaire\"] si d n'est pas un dictionnaire ; sinon « il manque categorie » ou « il manque urgent » pour chaque clé absente, « catégorie inconnue » si la catégorie n'est pas dans la liste, et « urgent n'est pas vrai ou faux » si urgent n'est pas un booléen.",
+  "consigne": "Écrire une fonction valider(d) qui renvoie la liste des problèmes d'une réponse déjà lue (une liste vide si tout va bien) : [\"pas un dictionnaire\"] si d n'est pas un dictionnaire ; sinon « il manque categorie » ou « il manque urgent » pour chaque clé absente, « catégorie inconnue » si la catégorie n'est pas dans la liste, et « urgent n'est pas vrai ou faux » si urgent n'est pas un booléen.",
   "indices": [
    "isinstance(d, dict) et isinstance(d[\"urgent\"], bool)",
-   "Vérifie d'abord les clés, puis les valeurs des clés présentes.",
-   "Crée CATEGORIES en haut, avec les 5 catégories."
+   "Vérifier d'abord les clés, puis les valeurs des clés présentes.",
+   "Créer CATEGORIES en haut, avec les 5 catégories."
   ],
   "exercice": {
    "entrees": {},
@@ -256,7 +256,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : avec extraire_json et valider, aucune réponse bizarre ne passe dans ton tableau.",
+   "bravo": "C'est juste : avec extraire_json et valider, aucune réponse bizarre ne passe dans le tableau.",
    "appels": [
     {
      "appel": "valider({\"categorie\": \"froid\", \"urgent\": True})",

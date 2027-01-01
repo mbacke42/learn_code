@@ -75,17 +75,17 @@
   "9": {
    "fr": "8 livraisons, mais 7 lignes résumées : le 2026-12-01, Biscuits Reims avait deux livraisons.",
    "morceaux": [],
-   "sans": "tu ne vois pas la différence de grain."
+   "sans": "on ne voit pas la différence de grain."
   },
   "10": {
-   "fr": "Regarde : le chauffeur a disparu. À ce grain, impossible de savoir qui a livré.",
+   "fr": "Regarder : le chauffeur a disparu. À ce grain, impossible de savoir qui a livré.",
    "morceaux": [
     [
      "pourquoi garder le détail",
      "on peut toujours résumer le détail, jamais l'inverse"
     ]
    ],
-   "sans": "tu ne vois pas la table."
+   "sans": "on ne voit pas la table."
   }
  },
  "deviner": [
@@ -151,7 +151,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les contrôles et la table résumée.",
+  "consigne": "Compléter les contrôles et la table résumée.",
   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ngrain_ok = not livraisons[\"livraison\"].___().any()\ncle_ok = clients[\"client_id\"].___\npar_jour = livraisons.groupby([\"jour\", \"___\"], ___=False)[\"poids\"].sum()\nprint(grain_ok, cle_ok)\nprint(len(livraisons), len(par_jour))\nprint(par_jour)",
   "trous": [
    {
@@ -179,11 +179,11 @@
     "indice": "Quel réglage garde jour et client_id comme colonnes ?"
    }
   ],
-  "bravo": "C'est juste : tu as vérifié le grain et les clés, puis changé de grain en connaissance de cause."
+  "bravo": "C'est juste : on a vérifié le grain et les clés, puis changé de grain en connaissance de cause."
  },
  "reparer": [
   {
-   "consigne": "Le contrôle dit que le grain est bon, alors qu'il ne regarde rien. Compte les doublons de livraison et calcule grain_ok à partir d'eux.",
+   "consigne": "Le contrôle dit que le grain est bon, alors qu'il ne regarde rien. Compter les doublons de livraison et calculer grain_ok à partir d'eux.",
    "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ndoublons = 0\ngrain_ok = True\nprint(doublons, grain_ok)",
    "exercice": {
     "entrees": {},
@@ -198,14 +198,14 @@
     "requis": [
      [
       "duplicated",
-      "Utilise duplicated sur la colonne livraison."
+      "Utiliser duplicated sur la colonne livraison."
      ]
     ],
     "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\ndoublons = livraisons[\"livraison\"].duplicated().sum()\ngrain_ok = not livraisons[\"livraison\"].duplicated().any()\nprint(doublons, grain_ok)"
    }
   },
   {
-   "consigne": "On veut une ligne par client, mais la table a encore une ligne par livraison. Change le grain du groupby.",
+   "consigne": "On veut une ligne par client, mais la table a encore une ligne par livraison. Changer le grain du groupby.",
    "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npar_client = livraisons.groupby([\"client_id\", \"livraison\"], as_index=False)[\"poids\"].sum()\nnb_lignes = len(par_client)\nprint(nb_lignes)",
    "exercice": {
     "entrees": {},
@@ -221,7 +221,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Fais une table par_chauffeur au grain « une ligne par jour et par chauffeur », avec le retard total. Puis nb_lignes, son nombre de lignes, et grain_ok, qui dit si aucun couple (jour, chauffeur) n'apparaît deux fois.",
+  "consigne": "Faire une table par_chauffeur au grain « une ligne par jour et par chauffeur », avec le retard total. Puis nb_lignes, son nombre de lignes, et grain_ok, qui dit si aucun couple (jour, chauffeur) n'apparaît deux fois.",
   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
   "indices": [
    "livraisons.groupby([\"jour\", \"chauffeur\"], as_index=False)[\"retard\"].sum()",
@@ -237,11 +237,11 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : tu as choisi le grain, puis tu l'as vérifié.",
+   "bravo": "C'est juste : on a choisi le grain, puis on l'a vérifié.",
    "requis": [
     [
      "duplicated",
-     "Vérifie le grain avec duplicated."
+     "Vérifier le grain avec duplicated."
     ]
    ],
    "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npar_chauffeur = livraisons.groupby([\"jour\", \"chauffeur\"], as_index=False)[\"retard\"].sum()\nnb_lignes = len(par_chauffeur)\ngrain_ok = not par_chauffeur.duplicated([\"jour\", \"chauffeur\"]).any()"

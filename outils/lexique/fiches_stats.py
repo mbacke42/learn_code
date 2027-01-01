@@ -108,7 +108,7 @@ FICHES = [
      "confondre": [["seuil", "La probabilité vient du modèle ; le seuil est un choix métier qui la transforme en décision."]],
      "voir": [212, 215, 281]},
     {"id": "monte_carlo", "terme": "Simulation (Monte Carlo)", "theme": "Statistiques",
-     "variantes": ["Monte Carlo", "Monte-Carlo", "simulation", "simuler"], "sensible": ["Monte Carlo", "Monte-Carlo"], "code": [],
+     "variantes": ["Monter Carlo", "Monte-Carlo", "simulation", "simuler"], "sensible": ["Monter Carlo", "Monte-Carlo"], "code": [],
      "definition": "Remplacer un calcul difficile par des milliers de tirages au hasard, puis compter ce qui arrive.",
      "utilite": "Estimer un risque quand la formule est trop compliquée : la probabilité qu'une tournée de 12 arrêts dépasse 8 heures, en tirant au hasard la durée de chaque arrêt.",
      "exemple": f"Deux arrêts durent chacun entre 0 et 1 heure, au hasard. Quelle chance que le total dépasse 1 h 30 ?\nSur {N:_} tirages, {dedans:_} dépassent : ≈ {r(p_mc, 3)}.\nLa valeur exacte est 0,125.".replace("_", " "),

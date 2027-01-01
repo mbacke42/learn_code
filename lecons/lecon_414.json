@@ -7,7 +7,7 @@
  "numero": 4,
  "titre": "Comment savoir pourquoi un conteneur s'arrête ?",
  "sujet": "docker logs, code de sortie, commande après l'image",
- "intro": "Un conteneur lancé avec -d n'affiche rien dans ton terminal. S'il s'arrête tout seul, il faut savoir pourquoi : son code de sortie dit si tout s'est bien passé, et docker logs montre tout ce que son programme a écrit.",
+ "intro": "Un conteneur lancé avec -d n'affiche rien dans le terminal. S'il s'arrête tout seul, il faut savoir pourquoi : son code de sortie dit si tout s'est bien passé, et docker logs montre tout ce que son programme a écrit.",
  "deja": "docker run, -d, ps -a et rm (leçons 411 à 413).",
  "nouveau": "Lancer une commande précise dans un conteneur, lire le code de sortie dans docker ps -a, et lire les messages avec docker logs.",
  "code": "docker run --name calcul python:3.12-slim python -c \"print(sum([12, 0, 25, 8]) / 4)\"\ndocker logs calcul\ndocker run --name panne python:3.12-slim python -c \"print(45 / 0)\"\ndocker ps -a\ndocker logs panne",
@@ -34,7 +34,7 @@
      "tout ce que le programme a affiché"
     ]
    ],
-   "sans": "avec -d, tu ne verrais jamais le résultat."
+   "sans": "avec -d, on ne verrait jamais le résultat."
   },
   "3": {
    "fr": "Ce calcul divise par zéro : Python s'arrête avec une erreur, et le conteneur aussi.",
@@ -58,7 +58,7 @@
      "échec ; le nombre vient du programme"
     ]
    ],
-   "sans": "tu ne sais pas lequel a échoué."
+   "sans": "on ne sait pas lequel a échoué."
   },
   "5": {
    "fr": "Les messages de panne montrent l'erreur de Python : division par zéro. C'est le premier réflexe quand un conteneur s'arrête tout seul.",
@@ -68,7 +68,7 @@
      "le message d'erreur"
     ]
    ],
-   "sans": "tu ne sais pas pourquoi il s'est arrêté."
+   "sans": "on ne sait pas pourquoi il s'est arrêté."
   }
  },
  "deviner": [
@@ -83,7 +83,7 @@
     ],
     [
      "Son programme a échoué",
-     "Oui : un code autre que 0 veut dire une erreur. Lis docker logs."
+     "Oui : un code autre que 0 veut dire une erreur. Lire docker logs."
     ],
     [
      "Il tourne depuis 1 seconde",
@@ -134,7 +134,7 @@
   }
  ],
  "completer": {
-  "consigne": "Fais calculer 2 × 21 dans un conteneur appelé calcul, puis relis ses messages.",
+  "consigne": "Faire calculer 2 × 21 dans un conteneur appelé calcul, puis relire ses messages.",
   "code": "docker run --name calcul python:3.12-slim ___ -c \"print(2 * 21)\"\ndocker ___ calcul",
   "trous": [
    {
@@ -178,7 +178,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Avec python:3.12-slim, lance un conteneur appelé moyenne qui calcule et affiche la moyenne de 30, 16 et 5.\nAffiche ensuite ses messages avec la commande prévue pour ça.",
+  "consigne": "Avec python:3.12-slim, lance un conteneur appelé moyenne qui calcule et affiche la moyenne de 30, 16 et 5.\nAfficher ensuite ses messages avec la commande prévue pour ça.",
   "indices": [
    "La moyenne : (30 + 16 + 5) / 3",
    "docker run --name moyenne python:3.12-slim python -c \"print(…)\"",
@@ -192,7 +192,7 @@
    "requis": [
     [
      "docker logs moyenne",
-     "Affiche ensuite les messages du conteneur avec docker logs."
+     "Afficher ensuite les messages du conteneur avec docker logs."
     ]
    ],
    "sortie": [

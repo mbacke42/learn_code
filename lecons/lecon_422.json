@@ -180,7 +180,7 @@
    "choix": [
     [
      "Pour que tout le monde ait la même",
-     "Oui : sans version, une construction dans six mois prendra la dernière, qui peut casser ton code."
+     "Oui : sans version, une construction dans six mois prendra la dernière, qui peut casser le code."
     ],
     [
      "C'est obligatoire pour pip",
@@ -195,7 +195,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète l'installation des bibliothèques.",
+  "consigne": "Compléter l'installation des bibliothèques.",
   "code": "FROM python:3.12-slim\nWORKDIR /app\n___ requirements.txt .\n___ pip install --no-cache-dir ___ requirements.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
   "trous": [
    {
@@ -232,7 +232,7 @@
    }
   },
   {
-   "consigne": "La construction réussit, mais le conteneur s'arrête aussitôt. Lis le message dans la sortie.",
+   "consigne": "La construction réussit, mais le conteneur s'arrête aussitôt. Lire le message dans la sortie.",
    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
    "exercice": {
     "docker": true,
@@ -242,7 +242,7 @@
    }
   },
   {
-   "consigne": "pip refuse d'installer. Lis l'erreur.",
+   "consigne": "pip refuse d'installer. Lire l'erreur.",
    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirement.txt\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCMD [\"python\", \"rapport.py\"]",
    "exercice": {
     "docker": true,
@@ -253,7 +253,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris le Dockerfile complet du rapport, de mémoire :\nPython 3.12 slim, dossier /app ;\ncopie requirements.txt puis installe-le avec pip (sans garder le cache) ;\ncopie rapport.py et le dossier donnees/ ;\nau démarrage, lance python rapport.py.",
+  "consigne": "Écrire le Dockerfile complet du rapport, de mémoire :\nPython 3.12 slim, dossier /app ;\ncopie requirements.txt puis l'installer avec pip (sans garder le cache) ;\ncopie rapport.py et le dossier donnees/ ;\nau démarrage, lance python rapport.py.",
   "indices": [
    "COPY requirements.txt . puis RUN pip install --no-cache-dir -r requirements.txt",
    "COPY rapport.py . et COPY donnees/ donnees/",

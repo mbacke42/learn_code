@@ -4,13 +4,13 @@
   "etape": 7,
   "numero": 3,
   "titre": "Comment choisir et ranger les lignes ?",
-  "intro": "Tu connais ces gestes avec Pandas. Avec Spark, chaque ouvrier filtre sa partition dans son coin. Mais pour ranger toutes les lignes, les ouvriers doivent se parler.",
+  "intro": "On connaît ces gestes avec Pandas. Avec Spark, chaque ouvrier filtre sa partition dans son coin. Mais pour ranger toutes les lignes, les ouvriers doivent se parler.",
   "deja": "Les transformations, les actions, et les filtres de Pandas.",
   "nouveau": "Désigner une colonne avec F.col, combiner des conditions, et voir ce que coûte un tri.",
   "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreims = colis.filter((F.col(\"retard\") > 10) & (F.col(\"ville\") == \"Reims\"))\nfiche = reims.select(\"colis\", \"retard\")\nclassement = fiche.orderBy(F.col(\"retard\").desc())\nclassement.show()",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "fr": "Charger l'outil qui démarre Spark, et ses fonctions.",
       "morceaux": [
         [
           "SparkSession",
@@ -24,11 +24,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -38,7 +38,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -56,7 +56,7 @@
       "sans": "colis n'existe pas, et la ligne suivante plante."
     },
     "5": {
-      "fr": "Garde les colis de Reims qui ont plus de 10 minutes de retard.",
+      "fr": "Garder les colis de Reims qui ont plus de 10 minutes de retard.",
       "morceaux": [
         [
           "F.col(\"retard\")",
@@ -74,7 +74,7 @@
       "sans": "reims n'existe pas, et la ligne suivante plante."
     },
     "6": {
-      "fr": "Garde deux colonnes.",
+      "fr": "Garder deux colonnes.",
       "morceaux": [
         [
           "select",
@@ -84,7 +84,7 @@
       "sans": "fiche n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Range du plus grand retard au plus petit.",
+      "fr": "Ranger du plus grand retard au plus petit.",
       "morceaux": [
         [
           "orderBy",
@@ -102,14 +102,14 @@
       "sans": "classement n'existe pas, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Lance le calcul et affiche le résultat.",
+      "fr": "Lancer le calcul et afficher le résultat.",
       "morceaux": [
         [
           "show()",
           "l'action ; tout le plan s'exécute ici"
         ]
       ],
-      "sans": "rien n'est calculé, et tu ne vois rien."
+      "sans": "rien n'est calculé, et on ne voit rien."
     }
   },
   "deviner": [
@@ -140,7 +140,7 @@
       "choix": [
         [
           "Il faut comparer des lignes de partitions différentes",
-          "Oui : elles voyagent sur le réseau. Range le plus tard possible, quand il reste peu de lignes."
+          "Oui : elles voyagent sur le réseau. Ranger le plus tard possible, quand il reste peu de lignes."
         ],
         [
           "Trier est interdit en Spark",
@@ -222,7 +222,7 @@
   },
   "reparer": [
     {
-      "consigne": "On veut les colis de Reims en retard. Ce code plante sur le filtre : lis l'explication.",
+      "consigne": "On veut les colis de Reims en retard. Ce code plante sur le filtre : lire l'explication.",
       "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nreims = colis.filter(F.col(\"retard\") > 10 and F.col(\"ville\") == \"Reims\")\nreims.show()",
       "exercice": {
         "entrees": {},
@@ -319,7 +319,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark et lis donnees/colis dans colis. Garde dans choix les colis de Lille ou de Lyon. Fabrique classement : les colonnes colis et retard de choix, du plus grand retard au plus petit. Range le nom du premier colis dans premier. Affiche classement avec show, puis premier.",
+    "consigne": "Démarrer Spark et lire donnees/colis dans colis. Garder dans choix les colis de Lille ou de Lyon. Fabriquer classement : les colonnes colis et retard de choix, du plus grand retard au plus petit. Ranger le nom du premier colis dans premier. Afficher classement avec show, puis premier.",
     "indices": [
       "« Ou » s'écrit | entre deux conditions, chacune entre parenthèses.",
       "classement = choix.select(\"colis\", \"retard\").orderBy(F.col(\"retard\").desc())",
@@ -427,7 +427,7 @@
         "premier"
       ],
       "erreurs": [],
-      "bravo": "C'est juste : tu filtres d'abord, tu ranges à la fin, et c'est le bon ordre.",
+      "bravo": "C'est juste : on filtre d'abord, on range à la fin, et c'est le bon ordre.",
       "fichiers": [
         "donnees/colis"
       ]

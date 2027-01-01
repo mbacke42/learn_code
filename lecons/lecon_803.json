@@ -52,7 +52,7 @@
      "la taille en octets"
     ]
    ],
-   "sans": "tu ne vois ni les tailles ni les dossiers."
+   "sans": "on ne voit ni les tailles ni les dossiers."
   },
   "3": {
    "fr": "Tous les fichiers, même cachés.",
@@ -63,7 +63,7 @@
     ],
     [
      ".",
-     "le dossier où tu es"
+     "le dossier où on est"
     ],
     [
      "..",
@@ -88,7 +88,7 @@
    "sans": "il faudrait faire ls dans chaque dossier."
   },
   "6": {
-   "fr": "Retour dans ton dossier personnel.",
+   "fr": "Retour dans le dossier personnel.",
    "morceaux": [
     [
      "cd ~",
@@ -100,7 +100,7 @@
   "7": {
    "fr": "L'arbre d'un seul dossier.",
    "morceaux": [],
-   "sans": "tu verrais tout ton dossier personnel."
+   "sans": "on verrait tout le dossier personnel."
   }
  },
  "deviner": [
@@ -166,7 +166,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la visite détaillée.",
+  "consigne": "Compléter la visite détaillée.",
   "code": "cd projet_livraisons\nls ___\nls ___\nls -l donnees\n___\ncd ___\ntree Telechargements",
   "trous": [
    {
@@ -191,7 +191,7 @@
     "ok": [
      "~"
     ],
-    "indice": "Le raccourci de ton dossier personnel."
+    "indice": "Le raccourci du dossier personnel."
    }
   ],
   "bravo": "C'est juste : -l pour les détails, -a pour tout voir, tree pour l'ensemble."
@@ -223,7 +223,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Montre la liste détaillée de Telechargements, puis l'arbre complet de projet_livraisons, sans bouger de ~.",
+  "consigne": "Montrer la liste détaillée de Telechargements, puis l'arbre complet de projet_livraisons, sans bouger de ~.",
   "indices": [
    "ls -l Telechargements",
    "tree projet_livraisons"

@@ -114,7 +114,7 @@
      "vient de la dimension des dates"
     ]
    ],
-   "sans": "tu ne vois pas que l'étoile répond à plusieurs questions."
+   "sans": "on ne voit pas que l'étoile répond à plusieurs questions."
   }
  },
  "deviner": [
@@ -180,7 +180,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la dimension des dates et l'étoile.",
+  "consigne": "Compléter la dimension des dates et l'étoile.",
   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].___()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.___.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"___\").merge(dates, on=\"jour\")\npar_ville = etoile.groupby(\"ville\")[\"retard\"].___().round(1)\nprint(par_ville)\nprint(etoile.groupby(\"jour_semaine\")[\"poids\"].sum())",
   "trous": [
    {
@@ -212,7 +212,7 @@
  },
  "reparer": [
   {
-   "consigne": "L'étoile a moins de lignes que les faits : une livraison a disparu. La dimension des dates a été faite à partir d'une liste de jours incomplète. Répare-la pour qu'elle vienne des faits.",
+   "consigne": "L'étoile a moins de lignes que les faits : une livraison a disparu. La dimension des dates a été faite à partir d'une liste de jours incomplète. La réparer pour qu'elle vienne des faits.",
    "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": [\"2026-12-01\", \"2026-12-02\"]})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\nnb_lignes = len(etoile)\nprint(nb_lignes)",
    "exercice": {
     "entrees": {},
@@ -226,14 +226,14 @@
     "requis": [
      [
       "unique\\(\\)",
-      "Prends les jours des faits : livraisons[\"jour\"].unique()."
+      "Prendre les jours des faits : livraisons[\"jour\"].unique()."
      ]
     ],
     "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\nnb_lignes = len(etoile)\nprint(nb_lignes)"
    }
   },
   {
-   "consigne": "On veut le poids livré par ville, mais le code regroupe par client_id. Répare la dernière ligne de calcul.",
+   "consigne": "On veut le poids livré par ville, mais le code regroupe par client_id. Réparer la dernière ligne de calcul.",
    "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\npar_ville = etoile.groupby(\"client_id\")[\"poids\"].sum().to_dict()\nprint(par_ville)",
    "exercice": {
     "entrees": {},
@@ -258,7 +258,7 @@
   "indices": [
    "D'abord l'étoile : livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")",
    "etoile.groupby(\"jour_semaine\")[\"livraison\"].count().to_dict()",
-   "Filtre etoile[\"jour_semaine\"] == \"mercredi\", puis [\"retard\"].mean()"
+   "Filtrer etoile[\"jour_semaine\"] == \"mercredi\", puis [\"retard\"].mean()"
   ],
   "exercice": {
    "entrees": {},
@@ -277,7 +277,7 @@
    "requis": [
     [
      "merge",
-     "Construis l'étoile avec merge."
+     "Construire l'étoile avec merge."
     ]
    ],
    "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nJOURS = [\"lundi\", \"mardi\", \"mercredi\", \"jeudi\", \"vendredi\", \"samedi\", \"dimanche\"]\ndates = pd.DataFrame({\"jour\": livraisons[\"jour\"].unique()})\ndates[\"jour_semaine\"] = pd.to_datetime(dates[\"jour\"]).dt.dayofweek.map(lambda i: JOURS[i])\netoile = livraisons.merge(clients, on=\"client_id\").merge(dates, on=\"jour\")\nnb_par_jour = etoile.groupby(\"jour_semaine\")[\"livraison\"].count().to_dict()\nretard_mercredi = etoile[etoile[\"jour_semaine\"] == \"mercredi\"][\"retard\"].mean()"

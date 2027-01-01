@@ -15,7 +15,7 @@
    "aide": "Basse : le modèle répète ses mots favoris. Haute : il varie, jusqu'à l'absurde."
   }
  ],
- "intro": "Un LLM n'écrit jamais une phrase d'un coup. Il choisit un mot, l'ajoute à la fin, et recommence avec la phrase allongée : c'est la génération « autorégressive ». Tu vas écrire cette boucle, voir pourquoi le choix glouton tourne en rond, calculer la probabilité d'une phrase entière, et apprendre à arrêter la génération proprement.",
+ "intro": "Un LLM n'écrit jamais une phrase d'un coup. Il choisit un mot, l'ajoute à la fin, et recommence avec la phrase allongée : c'est la génération « autorégressive ». On va écrire cette boucle, voir pourquoi le choix glouton tourne en rond, calculer la probabilité d'une phrase entière, et apprendre à arrêter la génération proprement.",
  "deja": "La fonction probabilites de la leçon précédente, les boucles for et while.",
  "nouveau": "La boucle de génération, la probabilité d'une phrase (et son logarithme), les conditions d'arrêt, et le cas d'un mot sans suite.",
  "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nrng = np.random.default_rng(0)\ntemperature = 0.7\nphrase = [\"le\", \"camion\"]\nfor _ in range(7):\n    phrase.append(mot_suivant(phrase[-1], temperature, rng))\ntexte = \" \".join(phrase)\nprint(texte)",
@@ -33,15 +33,15 @@
   "3": {
    "fr": "Le petit modèle : les scores du mot suivant, pour chaque mot.",
    "morceaux": [],
-   "sans": "tu n'as pas de scores."
+   "sans": "on n'a pas de scores."
   },
   "4": {
    "fr": "La fonction de la leçon précédente.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas transformer les scores en probabilités."
+   "sans": "on ne pourrait pas transformer les scores en probabilités."
   },
   "5": {
-   "fr": "Divise par la température.",
+   "fr": "Diviser par la température.",
    "morceaux": [],
    "sans": "la température ne servirait à rien."
   },
@@ -51,14 +51,14 @@
    "sans": "les grands scores déborderaient."
   },
   "7": {
-   "fr": "Divise par la somme.",
+   "fr": "Diviser par la somme.",
    "morceaux": [],
    "sans": "les probabilités ne feraient pas 1."
   },
   "8": {
    "fr": "Choisit le mot qui suit un mot donné : c'est un pas de génération.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas avancer d'un mot."
+   "sans": "on ne pourrait pas avancer d'un mot."
   },
   "9": {
    "fr": "Les scores des mots qui peuvent suivre.",
@@ -71,7 +71,7 @@
    "sans": "il n'y a pas de probabilités."
   },
   "11": {
-   "fr": "Tire un mot. str(…) le transforme en texte ordinaire (NumPy renvoie un texte à lui).",
+   "fr": "Tirer un mot. str(…) le transforme en texte ordinaire (NumPy renvoie un texte à lui).",
    "morceaux": [
     [
      "rng.choice(liste, p=p)",
@@ -86,9 +86,9 @@
    "sans": "on ne pourrait pas tirer."
   },
   "13": {
-   "fr": "La température. Déplace le curseur : à 0,1, le modèle répète ses mots favoris ; à 3, il part dans tous les sens.",
+   "fr": "La température. Déplacer le curseur : à 0,1, le modèle répète ses mots favoris ; à 3, il part dans tous les sens.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas régler l'audace du modèle."
+   "sans": "on ne pourrait pas régler l'audace du modèle."
   },
   "14": {
    "fr": "Le début de la phrase : le « prompt ».",
@@ -120,19 +120,19 @@
    "sans": "la phrase ne grandirait pas."
   },
   "17": {
-   "fr": "Colle les mots avec des espaces.",
+   "fr": "Coller les mots avec des espaces.",
    "morceaux": [
     [
      "\" \".join(liste)",
      "une seule chaîne de texte"
     ]
    ],
-   "sans": "tu n'aurais qu'une liste."
+   "sans": "on n'aurait qu'une liste."
   },
   "18": {
    "fr": "La phrase écrite par le modèle. Ici, seul le dernier mot compte pour choisir le suivant ; un vrai LLM regarde tout ce qui précède grâce à l'attention, d'où des phrases bien plus cohérentes.",
    "morceaux": [],
-   "sans": "tu ne vois pas la phrase."
+   "sans": "on ne voit pas la phrase."
   }
  },
  "deviner": [
@@ -198,7 +198,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : le mot de départ de chaque tour, puis l'ajout à la phrase.",
+  "consigne": "Remplir ce qui manque : le mot de départ de chaque tour, puis l'ajout à la phrase.",
   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nrng = np.random.default_rng(0)\ntemperature = 0.7\nphrase = [\"le\", \"camion\"]\nfor _ in range(7):\n    phrase.___(mot_suivant(phrase[___], temperature, rng))\ntexte = \" \".join(phrase)\nprint(texte)",
   "trous": [
    {
@@ -218,7 +218,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code ne plante pas, mais la phrase n'a aucun sens : chaque mot suit « le ». Regarde quel mot sert de départ.",
+   "consigne": "Ce code ne plante pas, mais la phrase n'a aucun sens : chaque mot suit « le ». Regarder quel mot sert de départ.",
    "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nrng = np.random.default_rng(0)\ntemperature = 0.7\nphrase = [\"le\", \"camion\"]\nfor _ in range(7):\n    phrase.append(mot_suivant(phrase[0], temperature, rng))\ntexte = \" \".join(phrase)\nprint(texte)",
    "exercice": {
     "entrees": {},
@@ -233,7 +233,7 @@
    }
   },
   {
-   "consigne": "Ce code plante dans la boucle. Lis l'erreur.",
+   "consigne": "Ce code plante dans la boucle. Lire l'erreur.",
    "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nrng = np.random.default_rng(0)\ntemperature = 0.7\nphrase = [\"le\", \"camion\"]\nfor _ in range(7):\n    phrase = phrase + mot_suivant(phrase[-1], temperature, rng)\ntexte = \" \".join(phrase)\nprint(texte)",
    "exercice": {
     "entrees": {},
@@ -248,7 +248,7 @@
    }
   },
   {
-   "consigne": "Ce code ne plante pas, mais il répète le même mot à chaque tour. Regarde où est créé le hasard.",
+   "consigne": "Ce code ne plante pas, mais il répète le même mot à chaque tour. Regarder où est créé le hasard.",
    "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\ntemperature = 0.7\nphrase = [\"le\", \"camion\"]\nfor _ in range(7):\n    rng = np.random.default_rng(0)\n    phrase.append(mot_suivant(phrase[-1], temperature, rng))\ntexte = \" \".join(phrase)\nprint(texte)",
    "exercice": {
     "entrees": {},
@@ -264,11 +264,11 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris une fonction generer_glouton(debut, n) qui part du mot debut et ajoute n mots, en prenant à chaque fois le mot au plus grand score. Elle renvoie la phrase, les mots séparés par des espaces.",
+  "consigne": "Écrire une fonction generer_glouton(debut, n) qui part du mot debut et ajoute n mots, en prenant à chaque fois le mot au plus grand score. Elle renvoie la phrase, les mots séparés par des espaces.",
   "indices": [
    "phrase = [debut], puis une boucle de n tours.",
    "max(scores, key=scores.get) donne le mot au plus grand score.",
-   "Termine par return \" \".join(phrase)"
+   "Terminer par return \" \".join(phrase)"
   ],
   "exercice": {
    "entrees": {},
@@ -276,7 +276,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste. Regarde la phrase de 8 mots : elle tourne en rond, c'est le défaut du choix glouton.",
+   "bravo": "C'est juste. Regarder la phrase de 8 mots : elle tourne en rond, c'est le défaut du choix glouton.",
    "appels": [
     {
      "appel": "generer_glouton(\"le\", 8)",

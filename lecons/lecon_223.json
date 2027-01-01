@@ -39,7 +39,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -49,7 +49,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -59,7 +59,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge XGBoost.",
+      "fr": "Charger XGBoost.",
       "morceaux": [
         [
           "xgboost",
@@ -121,7 +121,7 @@
       "sans": "il n'y a pas de données de test, et la suite plante."
     },
     "9": {
-      "fr": "Crée un modèle vide, avec trois réglages.",
+      "fr": "Créer un modèle vide, avec trois réglages.",
       "morceaux": [
         [
           "n_estimators=50",
@@ -139,7 +139,7 @@
       "sans": "model n'existe pas, et fit plante."
     },
     "10": {
-      "fr": "Ajoute les arbres un par un.",
+      "fr": "Ajouter les arbres un par un.",
       "morceaux": [
         [
           "au départ",
@@ -181,14 +181,14 @@
       "sans": "score_test n'existe pas, et print plante."
     },
     "13": {
-      "fr": "Affiche les deux notes côte à côte.",
+      "fr": "Afficher les deux notes côte à côte.",
       "morceaux": [
         [
           "print(a, b)",
           "affiche plusieurs valeurs"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -235,7 +235,7 @@
     {
       "avant": "Avec 300 arbres profonds et learning_rate=1 : train 1.0, test plus bas qu'avant.",
       "ligne": "XGBClassifier(…)",
-      "question": "Que fais-tu ?",
+      "question": "Que fait-on ?",
       "choix": [
         [
           "J'ajoute des arbres",
@@ -247,7 +247,7 @@
         ],
         [
           "Je regarde seulement le score d'entraînement",
-          "Non : c'est justement lui qui te trompe ici."
+          "Non : c'est justement lui qui trompe ici."
         ]
       ],
       "bon": 1
@@ -267,14 +267,14 @@
         ],
         [
           "XGBoost est toujours meilleur",
-          "Non : il est souvent très bon, mais il faut le vérifier sur tes données."
+          "Non : il est souvent très bon, mais il faut le vérifier sur les données."
         ]
       ],
       "bon": 1
     }
   ],
   "completer": {
-    "consigne": "Complète le modèle, avec 80 arbres.",
+    "consigne": "Compléter le modèle, avec 80 arbres.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom ___ import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = XGBClassifier(___=80, ___=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
     "trous": [
       {
@@ -296,11 +296,11 @@
         "indice": "Troisième trou : « taux d'apprentissage » en anglais, avec un tiret bas."
       }
     ],
-    "bravo": "C'est juste. Rejoue l'entraînement en dessous, arbre après arbre."
+    "bravo": "C'est juste. Rejouer l'entraînement en dessous, arbre après arbre."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = XGBClassifier(n_estimators=50, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(score)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = XGBClassifier(n_estimators=50, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore = model.score(X_test, y_test)\nprint(score)",
@@ -310,9 +310,9 @@
         "split": "test_size=0.3 et random_state=2",
         "bravo": "Réparé : XGBoost a sa propre bibliothèque, il n'est pas dans scikit-learn.",
         "aides": {
-          "score": "Vérifie n_estimators, learning_rate, max_depth et random_state=0.",
-          "score_train": "Vérifie n_estimators, learning_rate, max_depth et random_state=0.",
-          "score_test": "Vérifie n_estimators, learning_rate, max_depth et random_state=0."
+          "score": "Vérifier n_estimators, learning_rate, max_depth et random_state=0.",
+          "score_train": "Vérifier n_estimators, learning_rate, max_depth et random_state=0.",
+          "score_test": "Vérifier n_estimators, learning_rate, max_depth et random_state=0."
         }
       }
     },
@@ -327,15 +327,15 @@
         "split": "test_size=0.3 et random_state=2",
         "bravo": "Réparé : avec 0.001, 50 arbres ne corrigeaient presque rien.",
         "aides": {
-          "score": "Vérifie n_estimators, learning_rate, max_depth et random_state=0.",
-          "score_train": "Vérifie n_estimators, learning_rate, max_depth et random_state=0.",
-          "score_test": "Vérifie n_estimators, learning_rate, max_depth et random_state=0."
+          "score": "Vérifier n_estimators, learning_rate, max_depth et random_state=0.",
+          "score_train": "Vérifier n_estimators, learning_rate, max_depth et random_state=0.",
+          "score_test": "Vérifier n_estimators, learning_rate, max_depth et random_state=0."
         }
       }
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration, avec XGBoost : 100 arbres, un taux d'apprentissage de 0.05, une profondeur de 2 et random_state=0. Sépare avec test_size=0.3 et random_state=3. Range les notes dans score_train et score_test, puis affiche-les.",
+    "consigne": "Avec donnees/pannes.csv, prédire panne à partir de temperature et vibration, avec XGBoost : 100 arbres, un taux d'apprentissage de 0.05, une profondeur de 2 et random_state=0. Séparer avec test_size=0.3 et random_state=3. Ranger les notes dans score_train et score_test, puis les afficher.",
     "indices": [
       "L'import : from xgboost import XGBClassifier",
       "Les quatre réglages : n_estimators, learning_rate, max_depth, random_state",
@@ -348,11 +348,11 @@
         "score_test"
       ],
       "split": "test_size=0.3 et random_state=3",
-      "bravo": "C'est juste : tu sais entraîner XGBoost et vérifier s'il apprend par cœur.",
+      "bravo": "C'est juste : on sait entraîner XGBoost et vérifier s'il apprend par cœur.",
       "aides": {
-        "score": "Vérifie n_estimators, learning_rate, max_depth et random_state=0.",
-        "score_train": "Vérifie n_estimators, learning_rate, max_depth et random_state=0.",
-        "score_test": "Vérifie n_estimators, learning_rate, max_depth et random_state=0."
+        "score": "Vérifier n_estimators, learning_rate, max_depth et random_state=0.",
+        "score_train": "Vérifier n_estimators, learning_rate, max_depth et random_state=0.",
+        "score_test": "Vérifier n_estimators, learning_rate, max_depth et random_state=0."
       },
       "affiche": [
         "score_train",

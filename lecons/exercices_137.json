@@ -1,7 +1,7 @@
 [
  {
   "titre": "Refuser une distance négative",
-  "consigne": "Écris distance_valide(km), qui lève ValueError si km est négatif, et renvoie km sinon.",
+  "consigne": "Écrire distance_valide(km), qui lève ValueError si km est négatif, et renvoie km sinon.",
   "indice": "if km < 0: raise ValueError(\"distance négative\"). Puis return km.",
   "code": "def distance_valide(km):\n    pass\n",
   "solution": "def distance_valide(km):\n    if km < 0:\n        raise ValueError(\"distance négative\")\n    return km\n",
@@ -34,7 +34,7 @@
  },
  {
   "titre": "Garder ce qui est lisible",
-  "consigne": "Additionne dans somme les nombres lisibles de textes. int(\"x\") lève ValueError : attrape-la pour passer à la suite.",
+  "consigne": "Additionner dans somme les nombres lisibles de textes. int(\"x\") lève ValueError : l'attraper pour passer à la suite.",
   "indice": "for t in textes: try: somme = somme + int(t) / except ValueError: pass",
   "code": "textes = [\"5\", \"x\", \"8\"]\nsomme = 0\n",
   "solution": "textes = [\"5\", \"x\", \"8\"]\nsomme = 0\nfor t in textes:\n    try:\n        somme = somme + int(t)\n    except ValueError:\n        pass\nprint(somme)\n",
@@ -51,7 +51,7 @@
    "requis": [
     [
      "except\\s+ValueError",
-     "Attrape seulement ValueError."
+     "Attraper seulement ValueError."
     ]
    ]
   },
@@ -60,7 +60,7 @@
  },
  {
   "titre": "Une moyenne qui refuse le vide",
-  "consigne": "Écris moyenne(retards), qui lève ValueError(\"liste vide\") pour une liste vide, et renvoie la moyenne sinon.",
+  "consigne": "Écrire moyenne(retards), qui lève ValueError(\"liste vide\") pour une liste vide, et renvoie la moyenne sinon.",
   "indice": "if not retards: raise ValueError(\"liste vide\").",
   "code": "def moyenne(retards):\n    pass\n",
   "solution": "def moyenne(retards):\n    if not retards:\n        raise ValueError(\"liste vide\")\n    return sum(retards) / len(retards)\n",
@@ -90,7 +90,7 @@
  },
  {
   "titre": "Lire une ligne de fichier",
-  "consigne": "Écris lire_ligne(ligne), qui transforme \"Reims;12\" en (\"Reims\", 12). S'il n'y a pas de « ; », elle lève ValueError.",
+  "consigne": "Écrire lire_ligne(ligne), qui transforme \"Reims;12\" en (\"Reims\", 12). S'il n'y a pas de « ; », elle lève ValueError.",
   "indice": "if \";\" not in ligne: raise ValueError(…). Puis ville, retard = ligne.split(\";\") et return ville, int(retard).",
   "code": "def lire_ligne(ligne):\n    pass\n",
   "solution": "def lire_ligne(ligne):\n    if \";\" not in ligne:\n        raise ValueError(\"il manque le ;\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n",
@@ -129,7 +129,7 @@
  },
  {
   "titre": "Compter les lignes rejetées",
-  "consigne": "lire_ligne est écrite. Range dans bonnes les lignes lisibles (les tuples) et dans rejetees le nombre de lignes refusées. Une ligne peut être refusée par lire_ligne, ou par int si le retard n'est pas un nombre : les deux lèvent ValueError.",
+  "consigne": "lire_ligne est écrite. Ranger dans bonnes les lignes lisibles (les tuples) et dans rejetees le nombre de lignes refusées. Une ligne peut être refusée par lire_ligne, ou par int si le retard n'est pas un nombre : les deux lèvent ValueError.",
   "indice": "bonnes = [], rejetees = 0, puis pour chaque ligne : try: bonnes.append(lire_ligne(l)) / except ValueError: rejetees += 1",
   "code": "def lire_ligne(ligne):\n    if \";\" not in ligne:\n        raise ValueError(\"il manque le ;\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n\nfichier = [\"Reims;12\", \"Lille 0\", \"Lyon;abc\", \"Paris;3\"]\n",
   "solution": "def lire_ligne(ligne):\n    if \";\" not in ligne:\n        raise ValueError(\"il manque le ;\")\n    ville, retard = ligne.split(\";\")\n    return ville, int(retard)\n\nfichier = [\"Reims;12\", \"Lille 0\", \"Lyon;abc\", \"Paris;3\"]\nbonnes = []\nrejetees = 0\nfor l in fichier:\n    try:\n        bonnes.append(lire_ligne(l))\n    except ValueError:\n        rejetees += 1\nprint(bonnes, rejetees)\n",
@@ -159,7 +159,7 @@
  },
  {
   "titre": "Un message qui aide",
-  "consigne": "Écris poids_colis(colis), qui renvoie colis[\"poids\"]. Si la clé « poids » manque, Python lève KeyError ; transforme-la en ValueError avec un message qui donne l'id du colis.",
+  "consigne": "Écrire poids_colis(colis), qui renvoie colis[\"poids\"]. Si la clé « poids » manque, Python lève KeyError ; la transformer en ValueError avec un message qui donne l'id du colis.",
   "indice": "try: return colis[\"poids\"] / except KeyError: raise ValueError(f\"poids manquant pour {colis['id']}\")",
   "code": "def poids_colis(colis):\n    pass\n",
   "solution": "def poids_colis(colis):\n    try:\n        return colis[\"poids\"]\n    except KeyError:\n        raise ValueError(f\"poids manquant pour {colis['id']}\")\n",

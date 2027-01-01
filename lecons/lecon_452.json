@@ -55,7 +55,7 @@
    "sans": "etl n'a nulle part où écrire."
   },
   "9": {
-   "fr": "etl est construit à partir du Dockerfile du dossier (build: .). Il reçoit l'adresse de la base par une variable, lit tes données montées, se connecte à db, écrit la table, puis s'arrête : son travail est fini.",
+   "fr": "etl est construit à partir du Dockerfile du dossier (build: .). Il reçoit l'adresse de la base par une variable, lit les données montées, se connecte à db, écrit la table, puis s'arrête : son travail est fini.",
    "morceaux": [
     [
      "build: .",
@@ -88,7 +88,7 @@
      "Oui : le nom du service, sur le réseau du projet."
     ],
     [
-     "L'adresse de ton ordinateur",
+     "L'adresse de l'ordinateur",
      "Non : c'est inutile, et ça ne marche pas partout."
     ]
    ],
@@ -97,7 +97,7 @@
   {
    "avant": "db n'a pas de ports: dans compose.yaml.",
    "ligne": "db:\n    image: postgres:16",
-   "question": "Peut-on joindre la base depuis ton ordinateur ?",
+   "question": "Peut-on joindre la base depuis l'ordinateur ?",
    "choix": [
     [
      "Oui, sur localhost:5432",
@@ -105,11 +105,11 @@
     ],
     [
      "Non, seulement depuis les autres services",
-     "Oui : c'est même plus sûr. Ajoute ports: [\"5432:5432\"] pour y brancher un outil depuis ton ordinateur."
+     "Oui : c'est même plus sûr. Ajouter ports: [\"5432:5432\"] pour y brancher un outil depuis l'ordinateur."
     ],
     [
      "Oui, sur db:5432",
-     "Non : ton ordinateur ne connaît pas le nom db."
+     "Non : l'ordinateur ne connaît pas le nom db."
     ]
    ],
    "bon": 1
@@ -136,7 +136,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le service etl : l'adresse de la base, le dossier de données, et l'ordre de démarrage.",
+  "consigne": "Compléter le service etl : l'adresse de la base, le dossier de données, et l'ordre de démarrage.",
   "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n  etl:\n    build: .\n    environment:\n      DB_HOST: ___\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:___\n    depends_on:\n      - ___",
   "trous": [
    {
@@ -162,7 +162,7 @@
  },
  "reparer": [
   {
-   "consigne": "etl s'arrête avec une erreur de connexion. Lis ses messages : dans un conteneur, localhost, c'est lui-même.",
+   "consigne": "etl s'arrête avec une erreur de connexion. Lire ses messages : dans un conteneur, localhost, c'est lui-même.",
    "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: localhost\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:",
    "exercice": {
     "docker": true,
@@ -182,7 +182,7 @@
    }
   },
   {
-   "consigne": "etl démarre avant la base, et échoue. Fais-le démarrer après db.",
+   "consigne": "etl démarre avant la base, et échoue. Le faire démarrer après db.",
    "code": "services:\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: secret\n    volumes:\n      - ./donnees:/app/donnees\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n\nvolumes:\n  pg:",
    "exercice": {
     "docker": true,
@@ -202,13 +202,13 @@
     "requis": [
      [
       "depends_on",
-      "Ajoute depends_on au service etl."
+      "Ajouter depends_on au service etl."
      ]
     ]
    }
   },
   {
-   "consigne": "etl est refusé par la base. Compare les deux mots de passe.",
+   "consigne": "etl est refusé par la base. Comparer les deux mots de passe.",
    "code": "services:\n  db:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - pg:/var/lib/postgresql/data\n  etl:\n    build: .\n    environment:\n      DB_HOST: db\n      DB_PASSWORD: Secret\n    volumes:\n      - ./donnees:/app/donnees\n    depends_on:\n      - db\n\nvolumes:\n  pg:",
    "exercice": {
     "docker": true,
@@ -229,7 +229,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris de mémoire le compose.yaml du pipeline :\ndb : postgres:16, mot de passe secret, base livraisons, données dans le volume pg ;\netl : construit depuis le dossier, avec DB_HOST et DB_PASSWORD, le dossier ./donnees monté sur /app/donnees, lancé après db.\nDéclare le volume.",
+  "consigne": "Écrire de mémoire le compose.yaml du pipeline :\ndb : postgres:16, mot de passe secret, base livraisons, données dans le volume pg ;\netl : construit depuis le dossier, avec DB_HOST et DB_PASSWORD, le dossier ./donnees monté sur /app/donnees, lancé après db.\nDéclarer le volume.",
   "indices": [
    "build: . pour etl",
    "DB_HOST: db",

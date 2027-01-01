@@ -72,7 +72,7 @@
       "retenir",
       [
        "Une relation à peu près linéaire (sinon transforme une variable, ou ajoute x²).",
-       "Des erreurs indépendantes, de variance constante, à peu près normales : regarde le graphique des résidus.",
+       "Des erreurs indépendantes, de variance constante, à peu près normales : regarder le graphique des résidus.",
        "Pas de variables trop liées entre elles (colinéarité), sinon les coefficients deviennent instables."
       ]
      ],
@@ -91,7 +91,7 @@
        [
         "fit_intercept",
         "ajoute la constante β₀",
-        "laisse True, sauf si tes données sont déjà centrées"
+        "laisse True, sauf si les données sont déjà centrées"
        ],
        [
         "Variables ajoutées",
@@ -424,7 +424,7 @@
      [
       "choisir",
       [
-       "Donne de vraies probabilités, souvent bien calibrées.",
+       "Donner de vraies probabilités, souvent bien calibrées.",
        "Lisible : chaque coefficient multiplie une cote.",
        "Rapide, solide, peu de réglages."
       ],
@@ -568,13 +568,13 @@
        ],
        [
         "ccp_alpha",
-        "l'élagage : coupe les branches qui aident peu",
+        "l'élagage : couper les branches qui aident peu",
         "à régler par validation croisée"
        ],
        [
         "criterion",
         "\"gini\" ou \"entropy\"",
-        "change rarement le résultat ; garde gini"
+        "change rarement le résultat ; garder gini"
        ]
       ]
      ]
@@ -715,7 +715,7 @@
        [
         "max_features",
         "les variables tirées à chaque question",
-        "\"sqrt\" pour classer ; essaie aussi 0,3 à 0,5"
+        "\"sqrt\" pour classer ; essayer aussi 0,3 à 0,5"
        ],
        [
         "min_samples_leaf",
@@ -855,7 +855,7 @@
      ],
      [
       "attention",
-      "Le boosting continue de réduire l'erreur d'entraînement à chaque arbre, et finit par apprendre le bruit. Surveille l'erreur sur un jeu de validation, et arrête quand elle remonte (early stopping)."
+      "Le boosting continue de réduire l'erreur d'entraînement à chaque arbre, et finit par apprendre le bruit. Surveiller l'erreur sur un jeu de validation, et arrêter quand elle remonte (early stopping)."
      ]
     ]
    ],
@@ -1180,12 +1180,12 @@
        [
         "La variante",
         "GaussianNB (nombres), MultinomialNB (comptes de mots), BernoulliNB (présent ou absent)",
-        "choisis d'après la forme de tes variables"
+        "choisis d'après la forme des variables"
        ],
        [
         "alpha",
         "le lissage de Laplace (Multinomial, Bernoulli)",
-        "1 par défaut ; essaie 0,1 à 1"
+        "1 par défaut ; essayer 0,1 à 1"
        ],
        [
         "var_smoothing",
@@ -1195,7 +1195,7 @@
        [
         "priors",
         "impose les fréquences des classes",
-        "laisse-les estimer, sauf si tu connais la vraie proportion"
+        "les laisser estimer, sauf si on connaît la vraie proportion"
        ]
       ]
      ]
@@ -1249,7 +1249,7 @@
        ],
        [
         "Ses probabilités sont-elles fiables ?",
-        "Non : elles sont souvent trop proches de 0 ou de 1. Si tu en as besoin, calibre-les avec CalibratedClassifierCV."
+        "Non : elles sont souvent trop proches de 0 ou de 1. Si on en a besoin, calibre-les avec CalibratedClassifierCV."
        ],
        [
         "Modèle génératif ou discriminant ?",
@@ -1354,7 +1354,7 @@
        [
         "probability",
         "calcule aussi des probabilités",
-        "lent : n'active que si tu en as besoin"
+        "lent : n'active que si on en a besoin"
        ],
        [
         "Mise à l'échelle",
@@ -1522,7 +1522,7 @@
        [
         "n_init",
         "le nombre de lancements",
-        "10 ; garde la meilleure inertie"
+        "10 ; garder la meilleure inertie"
        ],
        [
         "Mise à l'échelle",
@@ -1546,7 +1546,7 @@
       [
        "Simple, rapide, facile à expliquer.",
        "Chaque groupe a un centre lisible : le profil moyen.",
-       "Passe à l'échelle sur de gros volumes."
+       "Passer à l'échelle sur de gros volumes."
       ],
       [
        "Il faut choisir k à l'avance.",
@@ -1620,7 +1620,7 @@
     [
      [
       "p",
-      "Imagine un nuage de points allongé comme un cigare. La première composante est l'axe du cigare : la direction où les points s'étalent le plus. La deuxième lui est perpendiculaire, et ainsi de suite. On garde les premières et on jette le reste, qui contient peu de variance."
+      "Imaginer un nuage de points allongé comme un cigare. La première composante est l'axe du cigare : la direction où les points s'étalent le plus. La deuxième lui est perpendiculaire, et ainsi de suite. On garde les premières et on jette le reste, qui contient peu de variance."
      ],
      [
       "fig",
@@ -1693,7 +1693,7 @@
       "choisir",
       [
        "Réduit le nombre de variables en gardant l'essentiel.",
-       "Supprime les corrélations : composantes indépendantes.",
+       "Supprimer les corrélations : composantes indépendantes.",
        "Rapide, sans réglage difficile, et réversible."
       ],
       [
@@ -1988,7 +1988,7 @@
       "choisir",
       [
        "Brique simple et rapide.",
-       "Avec la sigmoïde, donne une probabilité.",
+       "Avec la sigmoïde, donner une probabilité.",
        "Base de tous les réseaux profonds."
       ],
       [
@@ -2196,7 +2196,7 @@
        "Boîte noire, difficile à expliquer.",
        "Sur données en tableau, souvent battu par le boosting."
       ],
-      "Pour des images, du texte, du son, des séries, ou de très grands jeux de données ; sur un tableau, compare-le toujours au boosting."
+      "Pour des images, du texte, du son, des séries, ou de très grands jeux de données ; sur un tableau, le comparer toujours au boosting."
      ]
     ]
    ],
@@ -2330,7 +2330,7 @@
      ],
      [
       "attention",
-      "Le modèle de Cox suppose que les risques restent proportionnels dans le temps : si un facteur compte beaucoup au début puis plus du tout, l'hypothèse est fausse. Vérifie-la (résidus de Schoenfeld, check_assumptions dans lifelines)."
+      "Le modèle de Cox suppose que les risques restent proportionnels dans le temps : si un facteur compte beaucoup au début puis plus du tout, l'hypothèse est fausse. La vérifier (résidus de Schoenfeld, check_assumptions dans lifelines)."
      ]
     ]
    ],
@@ -2375,7 +2375,7 @@
      [
       "choisir",
       [
-       "Utilise correctement les observations censurées.",
+       "Utiliser correctement les observations censurées.",
        "Répond à « quand ? » et pas seulement à « si ? ».",
        "Hazard ratios lisibles."
       ],
@@ -2496,7 +2496,7 @@
      ],
      [
       "attention",
-      "Un LLM produit le texte le plus plausible, pas le plus vrai. Sur un sujet qu'il ne connaît pas (tes procédures internes, l'actualité récente), il invente une réponse qui en a l'air : c'est une hallucination."
+      "Un LLM produit le texte le plus plausible, pas le plus vrai. Sur un sujet qu'il ne connaît pas (les procédures internes, l'actualité récente), il invente une réponse qui en a l'air : c'est une hallucination."
      ]
     ]
    ],
@@ -2658,7 +2658,7 @@
      ],
      [
       "attention",
-      "Les vecteurs de deux modèles d'embeddings différents ne se comparent pas. Si tu changes de modèle, il faut recalculer les vecteurs de tous les documents."
+      "Les vecteurs de deux modèles d'embeddings différents ne se comparent pas. Si on change de modèle, il faut recalculer les vecteurs de tous les documents."
      ]
     ]
    ],
@@ -2671,7 +2671,7 @@
        [
         "Le modèle d'embeddings",
         "multilingue ou non, petit ou grand",
-        "pour du français, un modèle multilingue ; compare-en deux sur ton propre jeu de questions"
+        "pour du français, un modèle multilingue ; en comparer deux sur son propre jeu de questions"
        ],
        [
         "La dimension",
@@ -2698,7 +2698,7 @@
      [
       "choisir",
       [
-       "Retrouve des textes écrits avec d'autres mots.",
+       "Retrouver des textes écrits avec d'autres mots.",
        "Marche dans plusieurs langues.",
        "Rapide une fois les vecteurs calculés."
       ],
@@ -2768,14 +2768,14 @@
   "groupe": "IA générative",
   "titre": "Le RAG (génération augmentée par recherche)",
   "duree": 12,
-  "lead": "Le RAG fait répondre un modèle à partir de tes propres documents : on cherche les passages utiles, on les met dans le prompt, et on demande une réponse appuyée sur eux, avec ses sources.",
+  "lead": "Le RAG fait répondre un modèle à partir des propres documents : on cherche les passages utiles, on les met dans le prompt, et on demande une réponse appuyée sur eux, avec ses sources.",
   "sections": [
    [
     "L'idée",
     [
      [
       "p",
-      "Un LLM ne connaît ni tes procédures, ni tes contrats, ni les nouvelles de ce matin. Plutôt que de le réentraîner, on lui donne les bons passages au moment de la question. Il y a deux temps : l'indexation (une fois) et la réponse (à chaque question)."
+      "Un LLM ne connaît ni les procédures, ni les contrats, ni les nouvelles de ce matin. Plutôt que de le réentraîner, on lui donne les bons passages au moment de la question. Il y a deux temps : l'indexation (une fois) et la réponse (à chaque question)."
      ],
      [
       "fig",
@@ -2812,7 +2812,7 @@
      ],
      [
       "attention",
-      "Si la recherche rate le bon passage, le meilleur modèle du monde ne pourra pas répondre. La plupart des échecs d'un RAG viennent de la recherche, pas de la génération : évalue-les séparément."
+      "Si la recherche rate le bon passage, le meilleur modèle du monde ne pourra pas répondre. La plupart des échecs d'un RAG viennent de la recherche, pas de la génération : les évaluer séparément."
      ]
     ]
    ],
@@ -2863,7 +2863,7 @@
       ],
       [
        "Dépend entièrement de la qualité de la recherche.",
-       "Ajoute des tokens, donc du coût, à chaque question.",
+       "Ajouter des tokens, donc du coût, à chaque question.",
        "Les documents mal écrits ou contradictoires donnent de mauvaises réponses."
       ],
       "Pour un assistant sur une base documentaire (procédures, support client, juridique, documentation technique). C'est le projet d'IA le plus demandé en entreprise."
@@ -2941,14 +2941,14 @@
   "groupe": "IA générative",
   "titre": "Les agents et les outils",
   "duree": 11,
-  "lead": "Un agent est un modèle qu'on laisse agir en boucle : il choisit un outil, ton programme l'exécute, le modèle lit le résultat et décide de la suite, jusqu'à pouvoir répondre.",
+  "lead": "Un agent est un modèle qu'on laisse agir en boucle : il choisit un outil, le programme l'exécute, le modèle lit le résultat et décide de la suite, jusqu'à pouvoir répondre.",
   "sections": [
    [
     "L'idée",
     [
      [
       "p",
-      "Un modèle seul ne peut ni consulter ta base de données, ni envoyer un mail, ni lancer un calcul. On lui décrit des outils : des fonctions avec un nom, une description et des paramètres. Quand il en a besoin, il demande à en appeler un, avec des arguments. Il ne l'exécute jamais lui-même : c'est ton code qui décide et qui exécute."
+      "Un modèle seul ne peut ni consulter la base de données, ni envoyer un mail, ni lancer un calcul. On lui décrit des outils : des fonctions avec un nom, une description et des paramètres. Quand il en a besoin, il demande à en appeler un, avec des arguments. Il ne l'exécute jamais lui-même : c'est le code qui décide et qui exécute."
      ],
      [
       "fig",
@@ -2962,7 +2962,7 @@
     [
      [
       "code",
-      "messages = [{\"role\": \"user\", \"content\": question}]\nfor tour in range(5):                               # garde-fou : 5 tours au plus\n    reponse = llm.repondre(messages=messages, outils=outils)\n    if reponse.outil is None:                       # plus d'outil demandé : c'est la réponse finale\n        break\n    resultat = executer(reponse.outil)              # TON code exécute, après vérification\n    messages += [{\"role\": \"assistant\", \"outil\": reponse.outil}, {\"role\": \"outil\", \"content\": str(resultat)}]"
+      "messages = [{\"role\": \"user\", \"content\": question}]\nfor tour in range(5):                               # garde-fou : 5 tours au plus\n    reponse = llm.repondre(messages=messages, outils=outils)\n    if reponse.outil is None:                       # plus d'outil demandé : c'est la réponse finale\n        break\n    resultat = executer(reponse.outil)              # le code de l'appli exécute, vérifié\n    messages += [{\"role\": \"assistant\", \"outil\": reponse.outil}, {\"role\": \"outil\", \"content\": str(resultat)}]"
      ],
      [
       "p",
@@ -3130,7 +3130,7 @@
      ],
      [
       "p",
-      "Avec 8 questions et 7 bonnes réponses, $\\hat p = 0{,}875$, mais l'intervalle va d'environ 0,65 à 1 : on ne peut pas distinguer sérieusement deux versions. Avec 200 questions, l'intervalle se resserre à ± 5 points. Ton bagage de statisticien est un vrai atout ici."
+      "Avec 8 questions et 7 bonnes réponses, $\\hat p = 0{,}875$, mais l'intervalle va d'environ 0,65 à 1 : on ne peut pas distinguer sérieusement deux versions. Avec 200 questions, l'intervalle se resserre à ± 5 points. Le bagage de statisticien est un vrai atout ici."
      ]
     ]
    ],
@@ -3148,7 +3148,7 @@
      ],
      [
       "attention",
-      "Ne règle pas ton prompt en regardant le jeu de test lui-même, question par question : tu finirais par l'apprendre par cœur, comme un modèle qui sur-apprend. Garde une partie des questions de côté pour la vérification finale."
+      "Ne règle pas le prompt en regardant le jeu de test lui-même, question par question : on finirait par l'apprendre par cœur, comme un modèle qui sur-apprend. Garder une partie des questions de côté pour la vérification finale."
      ]
     ]
    ],
@@ -3264,7 +3264,7 @@
   "groupe": "IA générative",
   "titre": "Le fine-tuning et LoRA",
   "duree": 10,
-  "lead": "Réentraîner un modèle existant sur ses propres exemples, pour lui apprendre un format, un ton ou une tâche précise. LoRA le fait en n'entraînant qu'une toute petite partie des poids.",
+  "lead": "Réentraîner un modèle existant sur ses propres exemples, pour lui apprendre un format, un l'ou une tâche précise. LoRA le fait en n'entraînant qu'une toute petite partie des poids.",
   "sections": [
    [
     "L'idée",
@@ -3308,7 +3308,7 @@
      ],
      [
       "attention",
-      "Un modèle ajusté peut perdre une partie de ses capacités générales (l'oubli catastrophique) et apprendre par cœur ses exemples. Évalue-le sur un jeu de test séparé, et compare-le toujours au modèle de base avec un bon prompt."
+      "Un modèle ajusté peut perdre une partie de ses capacités générales (l'oubli catastrophique) et apprendre par cœur ses exemples. L'évaluer sur un jeu de test séparé, et le comparer toujours au modèle de base avec un bon prompt."
      ]
     ]
    ],
@@ -3425,7 +3425,7 @@
   "groupe": "IA générative",
   "titre": "Mettre un assistant LLM en production",
   "duree": 10,
-  "lead": "Passer d'un prototype qui marche sur ton ordinateur à un service fiable : maîtriser le coût et le temps de réponse, surveiller, et protéger l'assistant et ses utilisateurs.",
+  "lead": "Passer d'un prototype qui marche sur l'ordinateur à un service fiable : maîtriser le coût et le temps de réponse, surveiller, et protéger l'assistant et ses utilisateurs.",
   "sections": [
    [
     "L'idée",
@@ -3493,7 +3493,7 @@
        [
         "Choix du modèle",
         "grand et cher, ou petit et rapide",
-        "le plus petit modèle qui passe ton jeu de test"
+        "le plus petit modèle qui passe le jeu de test"
        ],
        [
         "max_tokens",
@@ -3530,11 +3530,11 @@
        "Des incidents détectés vite."
       ],
       [
-       "Demande de l'outillage (API, conteneur, suivi).",
+       "Demander de l'outillage (API, conteneur, suivi).",
        "Dépendance à un fournisseur et à ses prix.",
        "La sécurité n'est jamais acquise : il faut la retester."
       ],
-      "Dès qu'un assistant sort de ton ordinateur et touche de vrais utilisateurs."
+      "Dès qu'un assistant sort de l'ordinateur et touche de vrais utilisateurs."
      ]
     ]
    ],
@@ -3613,7 +3613,7 @@
      ],
      [
       "attention",
-      "Avec des valeurs extrêmes (un camion bloqué toute une journée), la moyenne ment sur le cas « typique ». Donne la médiane, ou les deux."
+      "Avec des valeurs extrêmes (un camion bloqué toute une journée), la moyenne ment sur le cas « typique ». Donner la médiane, ou les deux."
      ]
     ]
    ],
@@ -3918,7 +3918,7 @@
      ],
      [
       "attention",
-      "Faire 20 tests au seuil de 5 % donne en moyenne un « effet » par pur hasard. Avec beaucoup de tests, corrige le seuil (Bonferroni : 0,05 divisé par le nombre de tests)."
+      "Faire 20 tests au seuil de 5 % donne en moyenne un « effet » par pur hasard. Avec beaucoup de tests, corriger le seuil (Bonferroni : 0,05 divisé par le nombre de tests)."
      ]
     ]
    ],
@@ -3929,7 +3929,7 @@
       "retenir",
       [
        "La p-value est la probabilité d'un résultat au moins aussi extrême si H₀ est vraie, pas la probabilité que H₀ soit vraie.",
-       "Significatif ne veut pas dire important : regarde aussi la taille de l'effet, en minutes.",
+       "Significatif ne veut pas dire important : regarder aussi la taille de l'effet, en minutes.",
        "Un test non significatif ne prouve pas l'absence d'effet."
       ]
      ]
@@ -3986,7 +3986,7 @@
      ],
      [
       "attention",
-      "L'erreur la plus fréquente : des tailles qui ne s'accordent pas (« shapes not aligned »). Vérifie .shape avant de multiplier."
+      "L'erreur la plus fréquente : des tailles qui ne s'accordent pas (« shapes not aligned »). Vérifier .shape avant de multiplier."
      ]
     ]
    ],
@@ -4138,7 +4138,7 @@
      ],
      [
       "attention",
-      "Normalise les variables avant : si l'une va de 0 à 1 et l'autre de 0 à 10 000, la descente zigzague et avance très lentement."
+      "Normaliser les variables avant : si l'une va de 0 à 1 et l'autre de 0 à 10 000, la descente zigzague et avancer très lentement."
      ]
     ]
    ],
@@ -4261,7 +4261,7 @@
     [
      [
       "attention",
-      "Si une information du test se glisse dans l'entraînement, le score devient trop beau pour être vrai. Exemples : normaliser avant de découper, garder une colonne calculée après coup (« retard constaté »), mélanger des données dans le temps. Mets les traitements dans un Pipeline, et découpe dans le temps pour les séries."
+      "Si une information du test se glisse dans l'entraînement, le score devient trop beau pour être vrai. Exemples : normaliser avant de découper, garder une colonne calculée après coup (« retard constaté »), mélanger des données dans le temps. Mettre les traitements dans un Pipeline, et découper dans le temps pour les séries."
      ],
      [
       "retenir",
@@ -4327,7 +4327,7 @@
       [
        "La régularisation échange un peu de biais contre beaucoup moins de variance.",
        "Lasso met des coefficients à zéro ; Ridge les rétrécit tous.",
-       "Normalise les variables avant de régulariser, sinon la pénalité est injuste."
+       "Normaliser les variables avant de régulariser, sinon la pénalité est injuste."
       ]
      ]
     ]
@@ -4395,7 +4395,7 @@
       [
        "L'exactitude trompe dès que les classes sont déséquilibrées.",
        "Précision : quand je dis « avarie », ai-je raison ? Rappel : combien d'avaries ai-je trouvées ?",
-       "Choisis la métrique avant d'entraîner, d'après le coût des erreurs."
+       "Choisir la métrique avant d'entraîner, d'après le coût des erreurs."
       ]
      ]
     ]

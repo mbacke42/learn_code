@@ -5,12 +5,12 @@
   "numero": 11,
   "type": "projet",
   "titre": "Mini-projet : quel modèle pour prévoir les pannes ?",
-  "intro": "Tu compares trois modèles sur les mêmes camions, puis tu choisis.",
+  "intro": "On compare trois modèles sur les mêmes camions, puis on choisit.",
   "deja": "La régression logistique, LDA, QDA et les mesures.",
-  "nouveau": "Comparer honnêtement plusieurs modèles et justifier ton choix.",
+  "nouveau": "Comparer honnêtement plusieurs modèles et justifier le choix.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration. Sépare une seule fois, avec test_size=0.3 et random_state=2, pour que les trois modèles passent le même test.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/pannes.csv, prédire panne à partir de temperature et vibration. Séparer une seule fois, avec test_size=0.3 et random_state=2, pour que les trois modèles passent le même test.",
     "objectifs": [
       [
         "score_log",
@@ -34,7 +34,7 @@
       ]
     ],
     "indices": [
-      "Crée trois modèles avec trois noms différents : log, lda et qda.",
+      "Créer trois modèles avec trois noms différents : log, lda et qda.",
       "Chaque modèle a son raccourci : log.score(X_test, y_test)",
       "Le rappel demande les prédictions du meilleur : recall_score(y_test, meilleur_modele.predict(X_test))"
     ],
@@ -48,10 +48,10 @@
         "rappel"
       ],
       "split": "test_size=0.3 et random_state=2",
-      "bravo": "Bravo, l'étape 1 du machine learning est terminée : tu as comparé trois modèles sur le même test et choisi avec des chiffres.",
+      "bravo": "Bravo, l'étape 1 du machine learning est terminée : on a comparé trois modèles sur le même test et choisi avec des chiffres.",
       "aides": {
-        "meilleur": "Compare les trois scores et choisis le plus grand.",
-        "rappel": "Calcule-le avec les prédictions du meilleur modèle, et les vraies réponses en premier."
+        "meilleur": "Comparer les trois scores et choisir le plus grand.",
+        "rappel": "Le calculer avec les prédictions du meilleur modèle, et les vraies réponses en premier."
       },
       "affiche": [
         "meilleur",

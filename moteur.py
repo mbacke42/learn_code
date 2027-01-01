@@ -294,20 +294,20 @@ def resume_graphique():
 def juger_graphique(g, att):
     """Renvoie un conseil, ou rien si le graphique est bon."""
     if not g or not g["type"]:
-        return "Il manque le graphique. Vérifie que tu appelles bien une fonction de plt, comme plt.bar."
+        return "Il manque le graphique. Vérifier qu'on appelle bien une fonction de plt, comme plt.bar."
     if g["type"] != att["type"]:
-        return f"On attend un graphique en {att['type']}, et le tien est en {g['type']}."
+        return f"On attend un graphique en {att['type']}, et celui du code est en {g['type']}."
     a, b = g["donnees"], att["donnees"]
     if len(a) > len({x[0] for x in a}) and g["type"] == "barres":
-        return f"Ton graphique contient {len(a)} barres pour {len({x[0] for x in a})} noms : certaines sont cachées derrière les autres. Regroupe avant de dessiner."
+        return f"Le graphique contient {len(a)} barres pour {len({x[0] for x in a})} noms : certaines sont cachées derrière les autres. Regrouper avant de dessiner."
     if len(a) != len(b) or any(str(x[0]) != str(y[0]) or abs(x[1] - y[1]) > 1e-6 for x, y in zip(a, b)):
         return f"Le graphique ne montre pas les bonnes valeurs. On attend {', '.join(f'{x[0]} : {case(x[1])}' for x in b[:6])}."
     if att["titre"] and not g["titre"]:
         return "Il manque un titre, avec plt.title."
     if g["type"] == "barres" and not (g["x"] if g.get("couche") else g["y"]):
-        return f"L'axe des valeurs n'a pas de nom. Ajoute plt.{'xlabel' if g.get('couche') else 'ylabel'}, avec l'unité."
+        return f"L'axe des valeurs n'a pas de nom. Ajouter plt.{'xlabel' if g.get('couche') else 'ylabel'}, avec l'unité."
     if g["type"] == "points" and not (g["x"] and g["y"]):
-        return "Donne un nom aux deux axes, avec plt.xlabel et plt.ylabel."
+        return "Donner un nom aux deux axes, avec plt.xlabel et plt.ylabel."
     return None
 
 def tamis(n, av, res):
@@ -436,14 +436,14 @@ def decrire(n):
     if isinstance(n, ast.Assign):
         c = u(n.targets[0]).strip("()"); v = n.value
         if isinstance(n.targets[0], ast.Subscript):
-            return f"Change une case : {c} reçoit une nouvelle valeur.", morceaux(v)
+            return f"Changer une case : {c} reçoit une nouvelle valeur.", morceaux(v)
         if isinstance(v, ast.List):
-            return f"Crée une liste et la range sous le nom {c}.", [["[ ]", "les crochets fabriquent une liste"], [c + " =", "le nom donné à la liste"]]
+            return f"Créer une liste et la range sous le nom {c}.", [["[ ]", "les crochets fabriquent une liste"], [c + " =", "le nom donné à la liste"]]
         if isinstance(v, ast.Dict):
-            return f"Crée un dictionnaire et le range sous le nom {c}.", [["{ }", "les accolades fabriquent un dictionnaire"], [c + " =", "le nom donné au dictionnaire"]]
+            return f"Créer un dictionnaire et le range sous le nom {c}.", [["{ }", "les accolades fabriquent un dictionnaire"], [c + " =", "le nom donné au dictionnaire"]]
         if isinstance(v, ast.Constant):
-            return f"Range {u(v)} sous le nom {c}.", [[c, "le nom de la variable"], ["=", "range la valeur de droite dans le nom de gauche"], [u(v), "la valeur"]]
-        return f"Calcule la partie droite, puis range le résultat sous le nom {c}.", morceaux(v) + [[c + " =", "le nom qui reçoit le résultat"]]
+            return f"Ranger {u(v)} sous le nom {c}.", [[c, "le nom de la variable"], ["=", "range la valeur de droite dans le nom de gauche"], [u(v), "la valeur"]]
+        return f"Calculer la partie droite, puis ranger le résultat sous le nom {c}.", morceaux(v) + [[c + " =", "le nom qui reçoit le résultat"]]
     if isinstance(n, ast.AugAssign):
         c = u(n.target)
         return f"Met à jour {c} : prend sa valeur actuelle, {OPS.get(type(n.op), 'calcule')} avec {u(n.value)}, et garde le résultat.", [[u(n), "raccourci de " + c + " = " + u(ast.BinOp(n.target, n.op, n.value))]]
@@ -454,23 +454,23 @@ def decrire(n):
     if isinstance(n, ast.If):
         return f"Question : est-ce que {u(n.test)} ? Si oui, Python exécute les lignes décalées en dessous.", morceaux(n.test)
     if isinstance(n, ast.FunctionDef):
-        return f"Fabrique une fonction appelée {n.name}. Son contenu ne s'exécute pas encore : il attend qu'on l'appelle.", [["def", "« définir »"], ["(" + u(n.args) + ")", "ce que la fonction reçoit"]]
+        return f"Fabriquer une fonction appelée {n.name}. Son contenu ne s'exécute pas encore : il attend qu'on l'appelle.", [["def", "« définir »"], ["(" + u(n.args) + ")", "ce que la fonction reçoit"]]
     if isinstance(n, ast.Return):
-        return "Termine la fonction et renvoie ce résultat à la ligne qui l'a appelée.", morceaux(n.value) if n.value else []
+        return "Terminer la fonction et renvoyer ce résultat à la ligne qui l'a appelée.", morceaux(n.value) if n.value else []
     if isinstance(n, (ast.Import, ast.ImportFrom)):
-        return "Charge une bibliothèque : du code déjà écrit par d'autres.", []
+        return "Charger une bibliothèque : du code déjà écrit par d'autres.", []
     if isinstance(n, ast.Break):
         return "Sort de la boucle tout de suite.", []
     if isinstance(n, ast.Continue):
-        return "Passe directement à l'élément suivant.", []
+        return "Passer directement à l'élément suivant.", []
     if isinstance(n, ast.Expr):
         if isinstance(n.value, ast.Call):
             f = n.value.func
             nom = f.id if isinstance(f, ast.Name) else getattr(f, "attr", "")
             if nom == "print":
-                return "Affiche le résultat à l'écran.", morceaux(n.value)
-            return f"Appelle {nom}.", morceaux(n.value)
-        return "Calcule quelque chose, mais ne range le résultat nulle part : il est perdu.", morceaux(n.value)
+                return "Afficher le résultat à l'écran.", morceaux(n.value)
+            return f"Appeler {nom}.", morceaux(n.value)
+        return "Calculer quelque chose, mais ne range le résultat nulle part : il est perdu.", morceaux(n.value)
     return "Python exécute cette instruction.", []
 
 def _bibliotheque(nom):
@@ -501,7 +501,7 @@ def erreur_fr(e, code):
         elif "==" in m or (lig and re.match(r"\s*(if|elif|while)\b.*[^=!<>]=[^=]", (code.split("\n") + [""] * lig)[lig - 1])):
             t = "Pour comparer, on écrit « == ». Un seul « = » sert à ranger une valeur."
         else:
-            t = "Python n'arrive pas à lire cette ligne. Vérifie les parenthèses, les virgules et les « : »."
+            t = "Python n'arrive pas à lire cette ligne. Vérifier les parenthèses, les virgules et les « : »."
         return {"type": type(e).__name__, "ligne": lig, "fr": t, "msg": m}
     for f in traceback.extract_tb(e.__traceback__):
         if f.filename == NOM:
@@ -519,19 +519,19 @@ def erreur_fr(e, code):
             p = []
         source = _bibliotheque(nom)
         if source:
-            t += f"C'est un outil de {source} : charge-le d'abord, avec « from {source} import {nom} » ou en l'ajoutant à la ligne qui importe déjà depuis {source}."
+            t += f"C'est un outil de {source} : le charger d'abord, avec « from {source} import {nom} » ou en l'ajoutant à la ligne qui importe déjà depuis {source}."
         else:
-            t += f"Tu voulais peut-être écrire « {p[0]} » ?" if p else "Il faut le créer avec « = » avant de l'utiliser. Si c'est du texte, mets des guillemets."
+            t += f"On voulait peut-être écrire « {p[0]} » ?" if p else "Il faut le créer avec « = » avant de l'utiliser. Si c'est du texte, mettre des guillemets."
     elif isinstance(e, ZeroDivisionError):
-        t = "Tu divises par zéro, et c'est impossible. Regarde ce que vaut le nombre du bas à ce moment-là."
+        t = "On divise par zéro, et c'est impossible. Regarder ce que vaut le nombre du bas à ce moment-là."
     elif isinstance(e, IndexError):
-        t = "Tu demandes une case qui n'existe pas. Les positions commencent à 0 : une liste de 4 éléments va de 0 à 3."
+        t = "On demande une case qui n'existe pas. Les positions commencent à 0 : une liste de 4 éléments va de 0 à 3."
     elif isinstance(e, KeyError) and "None of" in m and lig and ".fit(" in code.split("\n")[lig - 1]:
-        t = "Cette bibliothèque ne sait pas lire un tableau Pandas. Donne-lui seulement les nombres, avec X.values."
+        t = "Cette bibliothèque ne sait pas lire un tableau Pandas. Lui donner seulement les nombres, avec X.values."
     elif "expected min_ndim=4" in m:
-        t = "Une couche Conv2D attend des images avec un canal : la forme est (hauteur, largeur, canaux), par exemple keras.Input(shape=(8, 8, 1)). Pour des images en gris, ajoute ce canal avec X[..., None]."
+        t = "Une couche Conv2D attend des images avec un canal : la forme est (hauteur, largeur, canaux), par exemple keras.Input(shape=(8, 8, 1)). Pour des images en gris, ajouter ce canal avec X[..., None]."
     elif "Data cardinality is ambiguous" in m:
-        t = "Les entrées et les réponses n'ont pas le même nombre de lignes. Si tu as multiplié les images (augmentation), multiplie aussi les réponses de la même façon."
+        t = "Les entrées et les réponses n'ont pas le même nombre de lignes. Si on a multiplié les images (augmentation), multiplie aussi les réponses de la même façon."
     elif "Invalid filepath extension for saving" in m:
         t = "Le nom du fichier doit finir par .keras : par exemple model.save(\"resultats/diabete.keras\")."
     elif "must end in `.weights.h5`" in m:
@@ -545,83 +545,83 @@ def erreur_fr(e, code):
         f = re.search(r"to have value (\d+).*?shape \(([^)]*)\)", m, re.S)
         t = "Le réseau n'attend pas ce nombre de colonnes en entrée" + (f" : il en attend {f.group(1)}, il reçoit un tableau de forme ({f.group(2)})" if f else "") + ". keras.Input(shape=(n,)) doit avoir autant de valeurs que X a de colonnes."
     elif "could not be broadcast" in m:
-        t = "Tu combines deux listes qui n'ont pas la même longueur. Regarde la ligne qui a fabriqué l'une d'elles."
+        t = "On combine deux listes qui n'ont pas la même longueur. Regarder la ligne qui a fabriqué l'une d'elles."
     elif "time data" in m and "match format" in m:
         t = "Une date n'est pas écrite comme le format l'annonce. %d est le jour, %m le mois et %Y l'année, avec les mêmes barres que dans le fichier."
     elif ".dt accessor" in m:
-        t = "Cette colonne ne contient pas des dates, mais du texte. Convertis-la d'abord avec pd.to_datetime."
+        t = "Cette colonne ne contient pas des dates, mais du texte. La convertir d'abord avec pd.to_datetime."
     elif ".str accessor" in m:
         t = "Cette colonne ne contient pas du texte. Elle a peut-être déjà été convertie."
     elif "to numeric" in m or "agg function failed" in m:
-        t = "Le tableau contient une colonne de texte, et on ne peut pas calculer dessus. Choisis d'abord la colonne de nombres, par exemple tableau[\"retard\"]."
+        t = "Le tableau contient une colonne de texte, et on ne peut pas calculer dessus. Choisir d'abord la colonne de nombres, par exemple tableau[\"retard\"]."
     elif "shape mismatch" in m or "must have same first dimension" in m or "must be the same size" in m:
-        t = "Les deux axes n'ont pas le même nombre de valeurs. Donne-leur la même source."
+        t = "Les deux axes n'ont pas le même nombre de valeurs. Leur donner la même source."
     elif "'height'" in m:
         t = "plt.bar a besoin de deux choses : les noms sous les barres, puis leur hauteur."
     elif "non-finite" in m:
         t = "Il reste des cases vides dans cette colonne, et une case vide ne peut pas devenir un nombre entier. Occupe-toi d'elles d'abord."
     elif "Length of values" in m:
-        t = "Tu donnes une liste qui n'a pas autant de valeurs que le tableau a de lignes."
+        t = "On donne une liste qui n'a pas autant de valeurs que le tableau a de lignes."
     elif "could not convert string to float" in m and not (lig and re.search(r"\.(fit|predict|score)\(", code.split("\n")[lig - 1])):
-        t = "Python ne sait pas lire ce texte comme un nombre. S'il y a une virgule, remplace-la d'abord par un point."
+        t = "Python ne sait pas lire ce texte comme un nombre. S'il y a une virgule, la remplacer d'abord par un point."
     elif "could not convert string to float" in m and ("OneHotEncoder" in code or "ColumnTransformer" in code):
-        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. Ta préparation existe, mais le modèle ne s'en sert pas : mets-les ensemble, model = Pipeline([(\"prep\", prep), (\"modele\", ...)])."
+        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. La préparation existe, mais le modèle ne s'en sert pas : les mettre ensemble, model = Pipeline([(\"prep\", prep), (\"modele\", ...)])."
     elif "could not convert string to float" in m:
-        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. Retire la colonne de texte de X, ou transforme-la en colonnes de 0 et de 1 avec OneHotEncoder."
+        t = "Le modèle a reçu du texte, mais il ne calcule qu'avec des nombres. Retirer la colonne de texte de X, ou la transformer en colonnes de 0 et de 1 avec OneHotEncoder."
     elif "unknown categor" in m:
         inconnue = re.findall(r"\[([^\]]+)\]", m)
-        t = (f"Le modèle rencontre une catégorie qu'il n'a jamais vue à l'entraînement ({inconnue[0]}). " if inconnue else "Le modèle rencontre une catégorie qu'il n'a jamais vue à l'entraînement. ") + "Ajoute handle_unknown=\"ignore\" dans OneHotEncoder : elle aura alors des 0 dans toutes ses colonnes."
+        t = (f"Le modèle rencontre une catégorie qu'il n'a jamais vue à l'entraînement ({inconnue[0]}). " if inconnue else "Le modèle rencontre une catégorie qu'il n'a jamais vue à l'entraînement. ") + "Ajouter handle_unknown=\"ignore\" dans OneHotEncoder : elle aura alors des 0 dans toutes ses colonnes."
     elif isinstance(e, KeyError) and m.startswith("("):
         t = "Pour choisir plusieurs colonnes, il faut deux paires de crochets : tableau[[\"ville\", \"retard\"]]."
     elif "truth value" in m:
-        t = "« if », « and » et « or » attendent une seule réponse, mais une colonne en donne une par ligne. Pour combiner deux conditions, écris & ou |, avec des parenthèses. Pour choisir une valeur à chaque ligne, utilise np.where."
+        t = "« if », « and » et « or » attendent une seule réponse, mais une colonne en donne une par ligne. Pour combiner deux conditions, écrire & ou |, avec des parenthèses. Pour choisir une valeur à chaque ligne, utiliser np.where."
     elif isinstance(e, KeyError):
         m2 = re.findall(r"\['([^']+)'", m)
-        t = f"Le nom {repr(m2[0]) if m2 else m} n'existe pas dans ce dictionnaire ou ce tableau. Vérifie son orthographe."
+        t = f"Le nom {repr(m2[0]) if m2 else m} n'existe pas dans ce dictionnaire ou ce tableau. Vérifier son orthographe."
     elif "libomp" in m or type(e).__name__ == "XGBoostError" and "could not be loaded" in m:
-        t = "XGBoost est installé, mais il lui manque un composant de ton Mac. Dans le terminal, tape : brew install libomp, puis relance l'application."
+        t = "XGBoost est installé, mais il lui manque un composant du Mac. Dans le terminal, taper : brew install libomp, puis relance l'application."
     elif "Invalid parameter" in m:
-        t = "Ce modèle n'a pas de réglage qui porte ce nom. Le message te donne le nom refusé et, souvent, la liste des noms acceptés."
+        t = "Ce modèle n'a pas de réglage qui porte ce nom. Le message donne le nom refusé et, souvent, la liste des noms acceptés."
     elif type(e).__name__ in ("InvalidParameterError", "XGBoostError") or (isinstance(e, ValueError) and "must be" in m):
-        t = "Un réglage du modèle a une valeur impossible. Lis le message : il donne le nom du réglage et les valeurs permises."
+        t = "Un réglage du modèle a une valeur impossible. Lire le message : il donne le nom du réglage et les valeurs permises."
     elif isinstance(e, ImportError) and not isinstance(e, ModuleNotFoundError):
-        t = "Cet outil n'est pas dans cette partie de la bibliothèque. Vérifie le nom du module, juste après from."
+        t = "Cet outil n'est pas dans cette partie de la bibliothèque. Vérifier le nom du module, juste après from."
     elif isinstance(e, ModuleNotFoundError):
-        t = f"La bibliothèque « {e.name} » n'est pas installée. Vérifie d'abord son nom."
+        t = f"La bibliothèque « {e.name} » n'est pas installée. Vérifier d'abord son nom."
     elif isinstance(e, TypeError) and ("concatenate" in m or "unsupported operand" in m):
-        t = "Tu mélanges deux types qui ne vont pas ensemble, par exemple un nombre et un texte, ou un nombre et une liste entière."
+        t = "On mélange deux types qui ne vont pas ensemble, par exemple un nombre et un texte, ou un nombre et une liste entière."
         if "'str' and 'str'" in m:
-            t = "Tu calcules avec deux textes. Même s'ils ressemblent à des nombres ou à des dates, il faut d'abord les convertir."
+            t = "On calcule avec deux textes. Même s'ils ressemblent à des nombres ou à des dates, il faut d'abord les convertir."
         if "NoneType" in m:
             t = "Une des deux valeurs est None, c'est-à-dire rien. Elle vient souvent d'une fonction qui n'a pas de return."
     elif "'NoneType' object is not subscriptable" in m:
         t = "La valeur avant les crochets est None, c'est-à-dire rien. Le tableau est peut-être vide, ou une fonction n'a rien renvoyé."
     elif isinstance(e, TypeError) and "not iterable" in m:
-        t = "« for » a besoin de plusieurs éléments à parcourir, comme une liste. Ici, tu lui donnes une seule valeur."
+        t = "« for » a besoin de plusieurs éléments à parcourir, comme une liste. Ici, on lui donne une seule valeur."
     elif "2D array" in m or "2-dimensional" in m or "2 dimensional" in m:
-        t = "Le modèle attend un tableau pour X, même avec une seule colonne. Utilise deux crochets : df[[\"distance\"]] est un tableau, df[\"distance\"] est une simple colonne."
+        t = "Le modèle attend un tableau pour X, même avec une seule colonne. Utiliser deux crochets : df[[\"distance\"]] est un tableau, df[\"distance\"] est une simple colonne."
     elif "too many values to unpack" in m:
         t = "À droite, il y a plus de valeurs que de noms à gauche. train_test_split(X, y) renvoie quatre morceaux, donc il faut quatre noms."
     elif "mix of" in m and "target" in m:
-        t = "Cette mesure compare des réponses 0 ou 1, mais tu lui donnes des probabilités. Transforme-les d'abord en 0 ou 1."
+        t = "Cette mesure compare des réponses 0 ou 1, mais on lui donne des probabilités. Les transformer d'abord en 0 ou 1."
     elif "invalid literal for int" in m:
-        t = "int sait lire « 25 », mais pas ce texte-là. Regarde la valeur entre guillemets dans le message."
+        t = "int sait lire « 25 », mais pas ce texte-là. Regarder la valeur entre guillemets dans le message."
     elif isinstance(e, TypeError) and "positional argument" in m:
-        t = "Il manque une valeur entre les parenthèses. Si c'est un modèle, vérifie que tu l'as bien créé avec des parenthèses : Nom()."
+        t = "Il manque une valeur entre les parenthèses. Si c'est un modèle, vérifie qu'on l'a bien créé avec des parenthèses : Nom()."
     elif type(e).__name__ == "NotFittedError":
-        t = "Le modèle est encore vide. Appelle fit avant predict."
+        t = "Le modèle est encore vide. Appeler fit avant predict."
     elif isinstance(e, ValueError) and "inconsistent numbers of samples" in m:
-        t = "X et y n'ont pas le même nombre de lignes. Tu as peut-être mélangé des données d'entraînement et de test."
+        t = "X et y n'ont pas le même nombre de lignes. On a peut-être mélangé des données d'entraînement et de test."
     elif isinstance(e, FileNotFoundError):
-        t = "Ce fichier n'existe pas. Vérifie son nom et le dossier."
+        t = "Ce fichier n'existe pas. Vérifier son nom et le dossier."
     elif "novelty" in m or ("LocalOutlierFactor" in m and "predict" in m):
-        t = "Ici, on note les données elles-mêmes, pas de nouvelles données. Utilise fit_predict(X), qui fait tout en une fois."
+        t = "Ici, on note les données elles-mêmes, pas de nouvelles données. Utiliser fit_predict(X), qui fait tout en une fois."
     elif isinstance(e, AttributeError) and lig and re.search(r"\.(fit|predict|score)\(", code.split("\n")[lig - 1]) and "DataFrame" in m:
-        t = "Ton modèle n'a pas été créé. Il manque sûrement les parenthèses : on écrit model = NomDuModele(), avec ( ) à la fin."
+        t = "Le modèle n'a pas été créé. Il manque sûrement les parenthèses : on écrit model = NomDuModele(), avec ( ) à la fin."
     elif isinstance(e, AttributeError):
-        t = "Cette action n'existe pas pour ce type de valeur. Vérifie son nom."
+        t = "Cette action n'existe pas pour ce type de valeur. Vérifier son nom."
     elif isinstance(e, EOFError):
-        t = "« input » ne marche pas ici. Écris directement la valeur dans ton code."
+        t = "« input » ne marche pas ici. Écrire directement la valeur dans le code."
     else:
         t = "Python s'est arrêté sur cette ligne."
     return {"type": type(e).__name__, "ligne": lig, "fr": t, "msg": m}
@@ -898,7 +898,7 @@ def executer(code, arbre=None):
         casse(e)
     except BaseException as e:
         if "PanicException" in type(e).__name__:
-            r["erreur"] = {**erreur_fr(e, code), "fr": "KMedoids attend, par défaut, des distances déjà calculées. Ajoute metric=\"euclidean\" entre ses parenthèses."}
+            r["erreur"] = {**erreur_fr(e, code), "fr": "KMedoids attend, par défaut, des distances déjà calculées. Ajouter metric=\"euclidean\" entre ses parenthèses."}
         else:
             r["erreur"] = {"type": type(e).__name__, "ligne": None, "fr": "Le programme s'est arrêté.", "msg": str(e)}
     finally:
@@ -952,11 +952,11 @@ def corriger(code, ex):
         return isinstance(v, (int, float)) and abs(v - a) < 1e-9
 
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if r["trop"]:
-        return rep(False, "Ton code fait trop d'étapes ou ne s'arrête jamais. Vérifie ta boucle.")
+        return rep(False, "Le code fait trop d'étapes ou ne s'arrête jamais. Vérifier la boucle.")
     if esp.get(ent["nom"]) != ent["valeur"]:
-        return rep(False, f"Commence par la liste : elle doit s'appeler {ent['nom']} et valoir {ent['valeur']}.")
+        return rep(False, f"Commencer par la liste : elle doit s'appeler {ent['nom']} et valoir {ent['valeur']}.")
     if res not in esp:
         return rep(False, f"La liste est bonne. Il manque une variable appelée {res}, qui contient le résultat.")
     v = esp[res]
@@ -974,12 +974,12 @@ def corriger(code, ex):
                 ast.copy_location(x, n)
             break
     if not juste(executer(code, a).get("_esp", {}).get(res), ex["autre"]["attendu"]):
-        return rep(False, "Le résultat est juste pour ces valeurs, mais faux quand je change la liste. Calcule à partir de la liste, sans écrire de résultat à la main.")
+        return rep(False, "Le résultat est juste pour ces valeurs, mais faux quand je change la liste. Calculer à partir de la liste, sans écrire de résultat à la main.")
     if ex.get("affiche") and str(v) not in r["sortie"]:
         return rep(False, f"Le calcul est juste. Il reste à afficher {res} avec print.")
     boucles = [n for n in ast.walk(ast.parse(code, NOM)) if isinstance(n, (ast.For, ast.While))]
     if any(isinstance(x, ast.Call) and getattr(x.func, "id", "") == "print" for b in boucles for x in ast.walk(b)):
-        return rep(False, "Le résultat est juste, mais il s'affiche à chaque tour. Enlève le décalage devant les lignes à faire une seule fois, après la boucle.")
+        return rep(False, "Le résultat est juste, mais il s'affiche à chaque tour. Enlever le décalage devant les lignes à faire une seule fois, après la boucle.")
     return rep(True, ex["bravo"])
 
 
@@ -1038,17 +1038,17 @@ def essayer(esp, appel, attendu):
     nom = appel.split("(")[0]
     if "." in nom:                         # client.get(...) : il suffit que client existe
         if nom.split(".")[0] not in esp:
-            return False, None, f"Il manque {nom.split('.')[0]}. Relis la consigne : il doit être créé dans ton programme."
+            return False, None, f"Il manque {nom.split('.')[0]}. Relis la consigne : il doit être créé dans le programme."
     elif not callable(esp.get(nom)):
         return False, None, f"Il manque une fonction appelée {nom}. Commence par : def {nom}(...):"
     vieux, sys.stdout = sys.stdout, io.StringIO()
     try:
         donne = eval(appel, esp)
     except Exception as e:
-        return False, None, f"J'ai essayé {appel}, et ta fonction plante : {type(e).__name__}. " + (
+        return False, None, f"J'ai essayé {appel}, et la fonction plante : {type(e).__name__}. " + (
             "Elle divise par zéro : prévois ce cas avec un if." if isinstance(e, ZeroDivisionError)
-            else "Utilise seulement ce qu'elle reçoit entre parenthèses." if isinstance(e, NameError)
-            else "Essaie cet appel toi-même pour voir l'erreur.")
+            else "Utiliser seulement ce qu'elle reçoit entre parenthèses." if isinstance(e, NameError)
+            else "Essayer cet appel soi-même pour voir l'erreur.")
     finally:
         sys.stdout = vieux
     if pareil(donne, attendu):
@@ -1056,9 +1056,9 @@ def essayer(esp, appel, attendu):
     api = nom in ("demander",) or nom.startswith("client.")
     if donne is None:
         if api:
-            return False, None, f"J'ai essayé {appel} : ton guichet renvoie null. Sa fonction affiche au lieu de renvoyer, ou il lui manque return."
+            return False, None, f"J'ai essayé {appel} : le guichet renvoie null. Sa fonction affiche au lieu de renvoyer, ou il lui manque return."
         return False, None, f"{nom} ne renvoie rien. Elle doit se terminer par return, avec le résultat. print affiche, mais ne renvoie pas."
-    return False, donne, f"J'ai essayé {appel} : on attend {attendu!r}, mais {'ton API répond' if api else 'ta fonction renvoie'} {court(donne, 90)}."
+    return False, donne, f"J'ai essayé {appel} : on attend {attendu!r}, mais {'l\'API répond' if api else 'la fonction renvoie'} {court(donne, 90)}."
 
 
 def neuf(code):
@@ -1082,11 +1082,11 @@ def essayer_plus(code, esp, c):
     try:
         e2 = neuf(code)
     except Exception as e:
-        return False, f"Ton programme plante : {type(e).__name__}."
+        return False, f"Le programme plante : {type(e).__name__}."
     nom = c["appel"].split("(")[0]
     if "." in nom:
         if nom.split(".")[0] not in e2:
-            return False, f"Il manque {nom.split('.')[0]}. Relis la consigne : il doit être créé dans ton programme."
+            return False, f"Il manque {nom.split('.')[0]}. Relis la consigne : il doit être créé dans le programme."
     elif not callable(e2.get(nom)):
         return False, f"Il manque une fonction appelée {nom}. Commence par : def {nom}(...):"
     vieux, sys.stdout = sys.stdout, io.StringIO()
@@ -1095,21 +1095,21 @@ def essayer_plus(code, esp, c):
             try:
                 exec(c["avant"], e2)
             except Exception as e:
-                return False, f"J'ai préparé l'essai ({court_texte(c['avant'].splitlines()[-1])[:80]}), et ton programme plante : {type(e).__name__} ({court_texte(str(e))[:80]})."
+                return False, f"J'ai préparé l'essai ({court_texte(c['avant'].splitlines()[-1])[:80]}), et le programme plante : {type(e).__name__} ({court_texte(str(e))[:80]})."
         try:
             donne = eval(c["appel"], e2)
         except Exception as e:
             if c.get("leve") and type(e).__name__ == c["leve"]:
                 return True, ""
             if c.get("leve"):
-                return False, f"J'ai essayé {c['appel']} : on attend une erreur {c['leve']}, mais ta fonction lève {type(e).__name__}." + (" " + c["aide"] if c.get("aide") else "")
-            return False, f"J'ai essayé {c['appel']}, et ta fonction plante : {type(e).__name__} ({court_texte(str(e))[:80]})."
+                return False, f"J'ai essayé {c['appel']} : on attend une erreur {c['leve']}, mais la fonction lève {type(e).__name__}." + (" " + c["aide"] if c.get("aide") else "")
+            return False, f"J'ai essayé {c['appel']}, et la fonction plante : {type(e).__name__} ({court_texte(str(e))[:80]})."
         if c.get("leve"):
-            return False, f"J'ai essayé {c['appel']} : on attend que ta fonction refuse avec raise {c['leve']}(...), mais elle renvoie {court(donne, 60)}." + (" " + c["aide"] if c.get("aide") else "")
+            return False, f"J'ai essayé {c['appel']} : on attend que la fonction refuse avec raise {c['leve']}(...), mais elle renvoie {court(donne, 60)}." + (" " + c["aide"] if c.get("aide") else "")
         if "attendu" in c and not pareil(donne, c["attendu"]):
             if donne is None:
                 return False, f"{nom} ne renvoie rien. Elle doit se terminer par return, avec le résultat."
-            qui = "ton API répond" if nom == "demander" or nom.startswith("client.") else "ta fonction renvoie"
+            qui = "l'API répond" if nom == "demander" or nom.startswith("client.") else "la fonction renvoie"
             return False, f"J'ai essayé {(c['avant'] + ' puis ') if c.get('avant') else ''}{c['appel']} : on attend {c['attendu']!r}, mais {qui} {court(donne, 90)}." + (" " + c["aide"] if c.get("aide") else "")
         if "puis" in c:
             try:
@@ -1134,22 +1134,22 @@ def exemples_eleve(code, esp, ex):
     nom, mini = regle["fonction"], regle.get("mini", 2)
     vus = [(m.group(1), m.group(2)) for m in map(EXEMPLE.match, code.split("\n")) if m and m.group(1).startswith(nom + "(")]
     if len(vus) < mini:
-        return (f"À l'étape 3, écris au moins {mini} exemples, chacun sur une ligne de commentaire : # {nom}(...) == résultat. "
-                "Ils te servent à réfléchir avant de coder, et l'appli les utilise pour tester ta fonction.")
+        return (f"À l'étape 3, écrire au moins {mini} exemples, chacun sur une ligne de commentaire : # {nom}(...) == résultat. "
+                "Ils servent à réfléchir avant de coder, et l'appli les utilise pour tester la fonction.")
     vieux, sys.stdout = sys.stdout, io.StringIO()
     try:
         for i, (appel, res) in enumerate(vus, 1):
             try:
                 attendu = eval(res, dict(esp))
             except Exception:
-                return f"Ton exemple n°{i} n'est pas lisible : après ==, écris une valeur Python, par exemple 2, 9.5 ou [12, 25]."
+                return f"L'exemple n°{i} n'est pas lisible : après ==, écrire une valeur Python, par exemple 2, 9.5 ou [12, 25]."
             try:
                 donne = eval(appel, esp)
             except Exception as e:
-                return f"Ton exemple n°{i} : {appel} fait planter ta fonction ({type(e).__name__}). Le dessin rejoue cet appel.", appel
+                return f"L'exemple n°{i} : {appel} fait planter la fonction ({type(e).__name__}). Le dessin rejoue cet appel.", appel
             if not pareil(donne, attendu):
-                return (f"Ton exemple n°{i} dit {appel} == {res}, mais ta fonction renvoie {court(donne, 60)}. "
-                        "Soit ton exemple est faux (refais le calcul à la main), soit ta fonction se trompe : le dessin rejoue cet appel, avance ligne par ligne pour voir où."), appel
+                return (f"L'exemple n°{i} dit {appel} == {res}, mais la fonction renvoie {court(donne, 60)}. "
+                        "Soit l'exemple est faux (refais le calcul à la main), soit la fonction se trompe : le dessin rejoue cet appel, avance ligne par ligne pour voir où."), appel
     finally:
         sys.stdout = vieux
     return None
@@ -1189,13 +1189,13 @@ def corriger_valeurs(code, ex):
         return r
 
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if r["trop"]:
-        return rep(False, "Ton code fait trop d'étapes ou ne s'arrête jamais. Vérifie tes boucles.")
+        return rep(False, "Le code fait trop d'étapes ou ne s'arrête jamais. Vérifier les boucles.")
     arbre = ast.parse(code, NOM)
     for f in ex.get("fichiers", []):
         if not any(isinstance(x, ast.Constant) and x.value == f for x in ast.walk(arbre)):
-            return rep(False, f"Ton programme doit utiliser {f}, écrit exactement comme ça." if "pyspark" in code else f"Ton programme doit lire le fichier {f}, avec pd.read_csv.")
+            return rep(False, f"Le programme doit utiliser {f}, écrit exactement comme ça." if "pyspark" in code else f"Le programme doit lire le fichier {f}, avec pd.read_csv.")
     for motif, message in ex.get("interdits", []):      # ce que les scores ne montrent pas : une fuite de données
         if re.search(motif, code):
             return rep(False, message)
@@ -1206,7 +1206,7 @@ def corriger_valeurs(code, ex):
         n = affectation(arbre, nom)
         if n is not None and nom in ex.get("numpy", []):
             if not (isinstance(n.value, ast.Call) and getattr(n.value.func, "attr", "") == "array" and n.value.args):
-                return rep(False, f"{nom} est une simple liste. Pour calculer sur toutes les cases d'un coup, écris : {nom} = np.array({v!r})")
+                return rep(False, f"{nom} est une simple liste. Pour calculer sur toutes les cases d'un coup, écrire : {nom} = np.array({v!r})")
             n = ast.Assign(n.targets, n.value.args[0])
         if n is None:
             return rep(False, f"Il manque {nom}. Commence par : {nom} = {v!r}")
@@ -1216,8 +1216,8 @@ def corriger_valeurs(code, ex):
             return rep(False, f"Au départ, {nom} doit valoir directement {v!r}.")
         if not pareil(donne, v):
             if isinstance(donne, str) and isinstance(v, (int, float)):
-                return rep(False, f"{nom} contient le texte {donne!r}, pas un nombre. Enlève les guillemets.")
-            return rep(False, f"Au départ, {nom} doit valoir {v!r}. Chez toi, il vaut {court(donne)}.")
+                return rep(False, f"{nom} contient le texte {donne!r}, pas un nombre. Enlever les guillemets.")
+            return rep(False, f"Au départ, {nom} doit valoir {v!r}. Ici, il vaut {court(donne)}.")
     pb = exemples_eleve(code, esp, ex)       # tes exemples d'abord : ce sont tes propres tests
     if pb:
         if isinstance(pb, tuple):
@@ -1241,14 +1241,14 @@ def corriger_valeurs(code, ex):
                 if f["nom"] == nom and pareil(esp[nom], f["valeur"]):
                     return rep(False, f["message"])
             if dire(esp[nom]) == dire(v):
-                return rep(False, f"{nom} a la bonne taille, mais pas les bonnes valeurs. Avance ligne par ligne et cherche où ça part de travers.")
+                return rep(False, f"{nom} a la bonne taille, mais pas les bonnes valeurs. Avancer ligne par ligne et chercher où ça part de travers.")
             return rep(False, f"{nom} vaut {dire(esp[nom])}, mais on attend {dire(v)}. Avance ligne par ligne et cherche où ça part de travers.")
     for nom, cles in ex.get("cles", {}).items():
         if nom not in esp:
             return rep(False, f"Il manque une variable appelée {nom}.")
         donne = [list(k) if isinstance(k, tuple) else k for k in esp[nom]] if isinstance(esp[nom], dict) else None
         if donne != cles:
-            return rep(False, f"{nom} devrait contenir {len(cles)} entrées : {', '.join(map(str, cles))}. Chez toi : {', '.join(map(str, donne)) if donne else 'rien'}.")
+            return rep(False, f"{nom} devrait contenir {len(cles)} entrées : {', '.join(map(str, cles))}. Ici : {', '.join(map(str, donne)) if donne else 'rien'}.")
     if ex.get("keras"):
         pb = verifier_keras(esp, ex["keras"])
         if pb:
@@ -1259,8 +1259,8 @@ def corriger_valeurs(code, ex):
         if not dans_bornes(esp[nom], b):
             v = simple(esp[nom])
             if not isinstance(v, (int, float)) or isinstance(v, bool):
-                return rep(False, f"{nom} doit être un nombre. Chez toi, il vaut {dire(esp[nom])}.")
-            return rep(False, ex.get("hors_bornes", {}).get(nom) or f"{nom} vaut {v:.3f}, mais on attend un résultat entre {b[0]} et {b[1]}. Vérifie tes réglages.")
+                return rep(False, f"{nom} doit être un nombre. Ici, il vaut {dire(esp[nom])}.")
+            return rep(False, ex.get("hors_bornes", {}).get(nom) or f"{nom} vaut {v:.3f}, mais on attend un résultat entre {b[0]} et {b[1]}. Vérifie les réglages.")
     if conseil:
         return rep(False, conseil)
     for cas in ex["autres"]:
@@ -1283,13 +1283,13 @@ def corriger_valeurs(code, ex):
             if r2["erreur"] or not pareil(donne, v):
                 r["objectifs"][nom] = False
                 depart = ", ".join(f"{k} = {x!r}" for k, x in cas["entrees"].items())
-                fin = "ton code plante" if r2["erreur"] else f"{nom} vaut {dire(donne)}"
+                fin = "le code plante" if r2["erreur"] else f"{nom} vaut {dire(donne)}"
                 if cas.get("fichiers"):
                     return rep(False, f"C'est juste avec ce fichier, mais pas avec un autre. Sur mon fichier d'essai, on attend {nom} = {dire(v)}, et {fin}. Calcule le résultat à partir du tableau, sans l'écrire à la main.")
-                return rep(False, f"C'est juste avec ces valeurs, mais pas avec d'autres. Quand je mets {depart}, on attend {nom} = {v!r}, et {fin}. " + ("Relis tes conditions." if any(isinstance(x, ast.If) for x in ast.walk(arbre)) else "Utilise tes variables plutôt qu'un résultat écrit à la main."))
+                return rep(False, f"C'est juste avec ces valeurs, mais pas avec d'autres. Quand je mets {depart}, on attend {nom} = {v!r}, et {fin}. " + ("Relire les conditions." if any(isinstance(x, ast.If) for x in ast.walk(arbre)) else "Utiliser les variables plutôt qu'un résultat écrit à la main."))
         if cas.get("graphique") and juger_graphique(r2.get("_fig"), cas["graphique"]):
             r["objectifs"]["graphique"] = False
-            return rep(False, "Ton graphique est juste avec ce fichier, mais pas avec un autre. Donne-lui tes variables, pas des valeurs écrites à la main.")
+            return rep(False, "Le graphique est juste avec ce fichier, mais pas avec un autre. Lui donner les variables, pas des valeurs écrites à la main.")
     for nom in ex["affiche"]:
         v = att.get(nom, ex["entrees"].get(nom, nom))
         if nom in bornes and isinstance(simple(esp.get(nom)), (int, float)):
@@ -1334,7 +1334,7 @@ def verifier_keras(esp, k):
     voulu = k["couches"]
     texte = " puis ".join(decrire(c) for c in voulu)
     if len(vu) != len(voulu):
-        return f"Ton réseau a {len(vu)} couche{'s' if len(vu) > 1 else ''} (sans compter Input), on en attend {len(voulu)} : {texte}."
+        return f"Le réseau a {len(vu)} couche{'s' if len(vu) > 1 else ''} (sans compter Input), on en attend {len(voulu)} : {texte}."
     for i, (a, b) in enumerate(zip(vu, voulu), 1):
         if a[0] != b[0]:
             return f"La couche {i} est une couche {a[0]}, on attend {decrire(b)}."
@@ -1373,11 +1373,11 @@ def corriger_modele(code, ex):
         return r
 
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if r["trop"]:
-        return rep(False, "Ton code fait trop d'étapes ou ne s'arrête jamais. Vérifie tes boucles.")
+        return rep(False, "Le code fait trop d'étapes ou ne s'arrête jamais. Vérifier les boucles.")
     if not j or not j.split:
-        return rep(False, "Il manque la séparation des données. Utilise train_test_split pour garder des lignes de test.")
+        return rep(False, "Il manque la séparation des données. Utiliser train_test_split pour garder des lignes de test.")
     r0 = executer(ex["solution"])
     ref, bon = r0["_j"], r0["_esp"]
     idx, s, attendu = dessins.index, j.split, ref.split
@@ -1385,44 +1385,44 @@ def corriger_modele(code, ex):
     r["objectifs"] = {n: n in esp and proche(esp[n], bon[n]) for n in noms}
     X, Xb, cible = dessins.colonnes(s["Xa"]), dessins.colonnes(attendu["Xa"]), attendu["ya"].name
     if X and cible in X:
-        return rep(False, f"X contient la colonne {cible}, c'est-à-dire la réponse. Le modèle n'a plus rien à deviner : enlève-la.")
+        return rep(False, f"X contient la colonne {cible}, c'est-à-dire la réponse. Le modèle n'a plus rien à deviner : l'enlever.")
     if X != Xb:
         if X and Xb and all(any(c == x or c.startswith(x + "_") for x in Xb) for c in X):
-            return rep(False, f"Tu as transformé X avant de séparer. Garde X = df[[{', '.join(repr(c) for c in Xb)}]] tel quel, et fais l'encodage dans un Pipeline : il n'apprend que sur l'entraînement.")
+            return rep(False, f"On a transformé X avant de séparer. Garder X = df[[{', '.join(repr(c) for c in Xb)}]] tel quel, et faire l'encodage dans un Pipeline : il n'apprend que sur l'entraînement.")
         return rep(False, f"X doit contenir seulement : {', '.join(Xb)}.")
     if getattr(s["ya"], "name", cible) != cible:
-        return rep(False, f"Tu prédis « {s['ya'].name} », mais on te demande de prédire « {cible} ».")
+        return rep(False, f"On prédit « {s['ya'].name} », mais on demande de prédire « {cible} ».")
     if len(s["Xa"]) + len(s["Xt"]) != len(attendu["Xa"]) + len(attendu["Xt"]):
-        return rep(False, "Tu n'utilises pas le bon fichier. Relis la consigne.")
+        return rep(False, "On n'utilise pas le bon fichier. Relire la consigne.")
     if idx(s["Xt"]) != idx(attendu["Xt"]):
-        return rep(False, "Ajoute random_state dans train_test_split : le tirage sera le même à chaque fois, et je pourrai vérifier." if s["graine"] is None
-                   else f"La séparation n'est pas celle demandée. Utilise {ex.get('split', 'test_size=0.3 et random_state=0')}.")
+        return rep(False, "Ajouter random_state dans train_test_split : le tirage sera le même à chaque fois, et je pourrai vérifier." if s["graine"] is None
+                   else f"La séparation n'est pas celle demandée. Utiliser {ex.get('split', 'test_size=0.3 et random_state=0')}.")
     if ref.fit:
         if not j.fit:
             return rep(False, "Le modèle est encore vide. Il manque fit avec les données d'entraînement.")
         veut, a = type(ref.fit["modele"]).__name__, type(j.fit["modele"]).__name__
         if len(noms) < 3 and a != veut:
-            return rep(False, f"Tu utilises {a}, mais on demande {veut}.")
+            return rep(False, f"On utilise {a}, mais on demande {veut}.")
         if idx(j.fit["X"]) == idx(s["Xt"]):
-            return rep(False, "Ton modèle apprend sur les données de test. Il doit apprendre sur X_train et y_train.")
+            return rep(False, "Le modèle apprend sur les données de test. Il doit apprendre sur X_train et y_train.")
         if idx(j.fit["X"]) != idx(s["Xa"]):
-            return rep(False, "Ton modèle apprend sur toutes les lignes, test compris : il a déjà vu les réponses, donc le résultat ne prouve rien. Donne-lui seulement X_train et y_train.")
+            return rep(False, "Le modèle apprend sur toutes les lignes, test compris : il a déjà vu les réponses, donc le résultat ne prouve rien. Lui donner seulement X_train et y_train.")
     if ref.predict:
         if not j.predict:
             pa = getattr(j, "predit_avant", None)
             if pa:
                 ou = f" (ligne {pa['fit']})" if pa.get("fit") else ""
-                return rep(False, f"Tu entraînes de nouveau le modèle après avoir prédit{ou} : tes prédictions viennent de l'ancien modèle. Supprime ce deuxième fit, ou refais predict après lui.")
+                return rep(False, f"On entraîne de nouveau le modèle après avoir prédit{ou} : les prédictions viennent de l'ancien modèle. Supprimer ce deuxième fit, ou refais predict après lui.")
             return rep(False, "Le modèle a appris. Il manque ses prédictions sur X_test.")
         if idx(s["Xt"]) not in j.vus:
-            return rep(False, "Tu testes le modèle sur des lignes qu'il connaît déjà. Utilise X_test.")
+            return rep(False, "On teste le modèle sur des lignes qu'il connaît déjà. Utiliser X_test.")
     if ref.erreur and ref.erreur["nom"] == "mean_absolute_error" and "mean_absolute_error" not in j.mesures:
         return rep(False, "Les prédictions sont là. Il reste à mesurer l'erreur avec mean_absolute_error(y_test, y_pred).")
     for n in noms:
         if n not in esp:
             return rep(False, f"Il manque une variable appelée {n}.")
         if not proche(esp[n], bon[n]):
-            aide = ex.get("aides", {}).get(n, "Avance ligne par ligne et vérifie que tu compares y_test avec les prédictions sur X_test.")
+            aide = ex.get("aides", {}).get(n, "Avancer ligne par ligne et vérifier qu'on compare y_test avec les prédictions sur X_test.")
             return rep(False, f"{n} vaut {court(esp[n])}, mais on attend {court(bon[n])}. {aide}")
     for n in ex.get("affiche", noms[:1]):
         v = bon[n]
@@ -1443,9 +1443,9 @@ def corriger_calcul(code, ex):
         return r
 
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if r["trop"]:
-        return rep(False, "Ton code fait trop d'étapes ou ne s'arrête jamais. Vérifie tes boucles.")
+        return rep(False, "Le code fait trop d'étapes ou ne s'arrête jamais. Vérifier les boucles.")
     for mot, t in ex.get("contient", []):
         if mot not in code:
             return rep(False, t)
@@ -1458,7 +1458,7 @@ def corriger_calcul(code, ex):
         except (TypeError, ValueError):
             ok = False
         if not ok:
-            return rep(False, f"{n} vaut {court(esp[n])}, mais on attend {'environ ' if marge > 0.01 else ''}{court(bon[n])}. {ex['aides'].get(n, 'Avance pas à pas et compare avec la leçon.')}")
+            return rep(False, f"{n} vaut {court(esp[n])}, mais on attend {'environ ' if marge > 0.01 else ''}{court(bon[n])}. {ex['aides'].get(n, 'Avancer pas à pas et comparer avec la leçon.')}")
     for n in ex["resultats"]:
         v = float(esp[n])
         if not any(abs(float(t) - v) < 0.06 for t in re.findall(r"-?\d+(?:\.\d+)?", r["sortie"])):
@@ -1477,9 +1477,9 @@ def corriger_groupes(code, ex):
         return r
 
     if r["erreur"]:
-        return rep(False, "Python s'est arrêté avant la fin. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "Python s'est arrêté avant la fin. Lire l'explication de l'erreur, corrige et relancer.")
     if r["trop"]:
-        return rep(False, "Ton code fait trop d'étapes ou ne s'arrête jamais. Vérifie tes boucles.")
+        return rep(False, "Le code fait trop d'étapes ou ne s'arrête jamais. Vérifier les boucles.")
     r0 = executer(ex["solution"])
     ref, bon, noms = r0["_j"], r0["_esp"], ex["resultats"]
     r["objectifs"] = {n: n in esp and proche(esp[n], bon[n]) for n in noms}
@@ -1487,19 +1487,19 @@ def corriger_groupes(code, ex):
         return rep(False, "Aucun modèle n'a encore cherché de groupes. Il manque fit(X).")
     X, Xb = dessins.colonnes(j.fit["X"]), dessins.colonnes(ref.fit["X"])
     if X != Xb and (X is None or Xb is None):
-        return rep(False, "Le modèle n'a pas reçu les bonnes données. Donne-lui les colonnes mises à l'échelle avec StandardScaler." if Xb is None else "Donne au modèle le tableau X, avec ses colonnes.")
+        return rep(False, "Le modèle n'a pas reçu les bonnes données. Lui donner les colonnes mises à l'échelle avec StandardScaler." if Xb is None else "Donner au modèle le tableau X, avec ses colonnes.")
     if X != Xb:
-        return rep(False, f"X doit contenir seulement : {', '.join(Xb)}." if set(X or []) != set(Xb) else f"Mets les colonnes dans cet ordre : {', '.join(Xb)}.")
+        return rep(False, f"X doit contenir seulement : {', '.join(Xb)}." if set(X or []) != set(Xb) else f"Mettre les colonnes dans cet ordre : {', '.join(Xb)}.")
     if len(j.fit["X"]) != len(ref.fit["X"]):
-        return rep(False, "Tu n'utilises pas le bon fichier. Relis la consigne.")
+        return rep(False, "On n'utilise pas le bon fichier. Relire la consigne.")
     veut, a = type(ref.fit["modele"]).__name__, type(j.fit["modele"]).__name__
     if a != veut:
-        return rep(False, f"Tu utilises {a}, mais on demande {veut}.")
+        return rep(False, f"On utilise {a}, mais on demande {veut}.")
     for n in noms:
         if n not in esp:
             return rep(False, f"Il manque une variable appelée {n}.")
         if not proche(esp[n], bon[n]):
-            return rep(False, f"{n} vaut {court(esp[n])}, mais on attend {court(bon[n])}. {ex.get('aides', {}).get(n, 'Vérifie les réglages du modèle.')}")
+            return rep(False, f"{n} vaut {court(esp[n])}, mais on attend {court(bon[n])}. {ex.get('aides', {}).get(n, 'Vérifier les réglages du modèle.')}")
     for n in ex.get("affiche", noms[:1]):
         v = bon[n]
         if isinstance(v, (list, str)):

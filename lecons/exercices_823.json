@@ -1,7 +1,7 @@
 [
  {
   "titre": "Tous les fichiers",
-  "consigne": "Affiche tous les fichiers (pas les dossiers) de projet_livraisons.",
+  "consigne": "Afficher tous les fichiers (pas les dossiers) de projet_livraisons.",
   "indice": "find projet_livraisons -type f",
   "code": null,
   "solution": "find projet_livraisons -type f",
@@ -16,7 +16,7 @@
  },
  {
   "titre": "Le script perdu",
-  "consigne": "Retrouve le fichier analyse.py, où qu'il soit dans ton dossier.",
+  "consigne": "Retrouver le fichier analyse.py, où qu'il soit dans le dossier.",
   "indice": "find . -name analyse.py",
   "code": null,
   "solution": "find . -name analyse.py",
@@ -31,7 +31,7 @@
  },
  {
   "titre": "Les jours",
-  "consigne": "Affiche seulement la colonne jour (la 2e) de livraisons.csv.",
+  "consigne": "Afficher seulement la colonne jour (la 2e) de livraisons.csv.",
   "indice": "cut -d , -f 2",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv",
@@ -46,8 +46,8 @@
  },
  {
   "titre": "Chauffeur et retard",
-  "consigne": "Affiche les colonnes chauffeur et retard de livraisons.csv.",
-  "indice": "Regarde l'en-tête pour trouver leurs numéros (4 et 6).",
+  "consigne": "Afficher les colonnes chauffeur et retard de livraisons.csv.",
+  "indice": "Regarder l'en-tête pour trouver leurs numéros (4 et 6).",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 4,6 livraisons.csv",
   "pourquoi": "On regarde l'en-tête avec head -n 1 avant de choisir les numéros.",
@@ -61,7 +61,7 @@
  },
  {
   "titre": "Trois colonnes à la suite",
-  "consigne": "Affiche les colonnes 3 à 5 de export_tms.csv, avec un tiret.",
+  "consigne": "Afficher les colonnes 3 à 5 de export_tms.csv, avec un tiret.",
   "indice": "-f 3-5",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 3-5 export_tms.csv",
@@ -73,7 +73,7 @@
    "requis": [
     [
      "-f ?3-5",
-     "Utilise -f 3-5."
+     "Utiliser -f 3-5."
     ]
    ]
   },
@@ -82,11 +82,11 @@
  },
  {
   "titre": "Inventaire des données",
-  "consigne": "Affiche tous les fichiers .csv de ton dossier personnel, puis l'en-tête de chacun des trois CSV du projet avec une seule commande head.",
+  "consigne": "Afficher tous les fichiers .csv du dossier personnel, puis l'en-tête de chacun des trois CSV du projet avec une seule commande head.",
   "indice": "find . -name \"*.csv\", puis head -n 1 projet_livraisons/donnees/*.csv",
   "code": null,
   "solution": "find . -name \"*.csv\"\nhead -n 1 projet_livraisons/donnees/*.csv",
-  "pourquoi": "En deux commandes, tu sais quels fichiers existent et quelles colonnes ils ont.",
+  "pourquoi": "En deux commandes, on sait quels fichiers existent et quelles colonnes ils ont.",
   "exercice": {
    "terminal": true,
    "solution": "find . -name \"*.csv\"\nhead -n 1 projet_livraisons/donnees/*.csv",

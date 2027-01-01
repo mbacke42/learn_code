@@ -1,7 +1,7 @@
 [
  {
   "titre": "Les livraisons d'Awa",
-  "consigne": "Affiche les livraisons d'Awa dans livraisons.csv.",
+  "consigne": "Afficher les livraisons d'Awa dans livraisons.csv.",
   "indice": "grep Awa",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv",
@@ -16,7 +16,7 @@
  },
  {
   "titre": "Combien à Épernay ?",
-  "consigne": "Compte les livraisons d'Épernay dans export_tms.csv.",
+  "consigne": "Compter les livraisons d'Épernay dans export_tms.csv.",
   "indice": "grep -c",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep -c Épernay export_tms.csv",
@@ -31,7 +31,7 @@
  },
  {
   "titre": "Les jours précis",
-  "consigne": "Affiche les livraisons du 2026-12-02 dans livraisons.csv, avec leur numéro de ligne.",
+  "consigne": "Afficher les livraisons du 2026-12-02 dans livraisons.csv, avec leur numéro de ligne.",
   "indice": "grep -n",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep -n 2026-12-02 livraisons.csv",
@@ -46,7 +46,7 @@
  },
  {
   "titre": "Ce qui reste à faire",
-  "consigne": "Dans ~/Telechargements/notes.txt, affiche les lignes qui contiennent « Marc », sans tenir compte des majuscules.",
+  "consigne": "Dans ~/Telechargements/notes.txt, afficher les lignes qui contiennent « Marc », sans tenir compte des majuscules.",
   "indice": "grep -i marc",
   "code": null,
   "solution": "grep -i marc ~/Telechargements/notes.txt",
@@ -58,7 +58,7 @@
    "requis": [
     [
      "-i",
-     "Utilise -i."
+     "Utiliser -i."
     ]
    ]
   },
@@ -67,7 +67,7 @@
  },
  {
   "titre": "Tout sauf l'en-tête",
-  "consigne": "Affiche les lignes de clients.csv qui ne contiennent pas client_id (donc sans l'en-tête).",
+  "consigne": "Afficher les lignes de clients.csv qui ne contiennent pas client_id (donc sans l'en-tête).",
   "indice": "grep -v client_id",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep -v client_id clients.csv",
@@ -82,7 +82,7 @@
  },
  {
   "titre": "Les retards de 30 minutes",
-  "consigne": "Dans livraisons.csv, les retards sont en dernière colonne. Affiche les lignes qui finissent par ,30 (le signe $ veut dire « fin de ligne » pour grep).",
+  "consigne": "Dans livraisons.csv, les retards sont en dernière colonne. Afficher les lignes qui finissent par ,30 (le signe $ veut dire « fin de ligne » pour grep).",
   "indice": "grep \",30$\" livraisons.csv : les guillemets protègent le $.",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep \",30$\" livraisons.csv",
@@ -90,11 +90,11 @@
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons/donnees\ngrep \",30$\" livraisons.csv",
-   "bravo": "Bravo : ta première expression régulière.",
+   "bravo": "Bravo : la première expression régulière.",
    "requis": [
     [
      "\\$",
-     "Utilise $ pour dire « fin de ligne »."
+     "Utiliser $ pour dire « fin de ligne »."
     ]
    ]
   },

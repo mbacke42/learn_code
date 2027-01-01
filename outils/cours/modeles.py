@@ -37,13 +37,13 @@ def ajouter(chapitre):
         ]],
         ["Les hypothèses", [
             ["retenir", ["Une relation à peu près linéaire (sinon transforme une variable, ou ajoute x²).",
-                         "Des erreurs indépendantes, de variance constante, à peu près normales : regarde le graphique des résidus.",
+                         "Des erreurs indépendantes, de variance constante, à peu près normales : regarder le graphique des résidus.",
                          "Pas de variables trop liées entre elles (colinéarité), sinon les coefficients deviennent instables."]],
             ["attention", "Un coefficient significatif ne prouve pas que x cause y : la régression mesure une association, pas une cause."],
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
-                ["fit_intercept", "ajoute la constante β₀", "laisse True, sauf si tes données sont déjà centrées"],
+                ["fit_intercept", "ajoute la constante β₀", "laisse True, sauf si les données sont déjà centrées"],
                 ["Variables ajoutées", "x², interactions x₁·x₂, logarithme", "c'est le vrai réglage : il rend le modèle plus souple"],
                 ["Mise à l'échelle", "ne change pas les prédictions", "utile seulement pour comparer les coefficients entre eux"],
             ]],
@@ -135,7 +135,7 @@ def ajouter(chapitre):
             ]],
         ]],
         ["Forces et faiblesses", [
-            ["choisir", ["Donne de vraies probabilités, souvent bien calibrées.", "Lisible : chaque coefficient multiplie une cote.", "Rapide, solide, peu de réglages."],
+            ["choisir", ["Donner de vraies probabilités, souvent bien calibrées.", "Lisible : chaque coefficient multiplie une cote.", "Rapide, solide, peu de réglages."],
                         ["Frontière linéaire : il rate les formes courbes, sauf si on ajoute des variables.", "Il faut normaliser les variables.", "Sensible aux variables très corrélées."],
                         "Pour un premier classifieur, quand il faut une probabilité fiable ou expliquer la décision (crédit, médecine, risque)."],
         ]],
@@ -175,8 +175,8 @@ def ajouter(chapitre):
                 ["max_depth", "le nombre maximal de questions à la suite", "commence entre 3 et 8 ; plus profond = plus de sur-apprentissage"],
                 ["min_samples_leaf", "le nombre minimal de lignes dans une feuille", "5 à 50 : évite les feuilles qui ne reposent sur presque rien"],
                 ["min_samples_split", "le nombre minimal de lignes pour couper un nœud", "proche de 2 × min_samples_leaf"],
-                ["ccp_alpha", "l'élagage : coupe les branches qui aident peu", "à régler par validation croisée"],
-                ["criterion", "\"gini\" ou \"entropy\"", "change rarement le résultat ; garde gini"],
+                ["ccp_alpha", "l'élagage : couper les branches qui aident peu", "à régler par validation croisée"],
+                ["criterion", "\"gini\" ou \"entropy\"", "change rarement le résultat ; garder gini"],
             ]],
         ]],
         ["Forces et faiblesses", [
@@ -218,7 +218,7 @@ def ajouter(chapitre):
         ["Les réglages qui comptent", [
             ["reglages", [
                 ["n_estimators", "le nombre d'arbres", "300 à 500 suffisent souvent ; plus d'arbres ne fait jamais sur-apprendre, ça coûte juste du temps"],
-                ["max_features", "les variables tirées à chaque question", "\"sqrt\" pour classer ; essaie aussi 0,3 à 0,5"],
+                ["max_features", "les variables tirées à chaque question", "\"sqrt\" pour classer ; essayer aussi 0,3 à 0,5"],
                 ["min_samples_leaf", "la taille minimale des feuilles", "1 à 10 ; un peu plus lisse les prédictions"],
                 ["max_depth", "la profondeur maximale", "None par défaut ; à limiter si le modèle est trop lourd"],
                 ["oob_score, n_jobs", "la validation gratuite, et tous les cœurs", "oob_score=True, n_jobs=-1"],
@@ -256,7 +256,7 @@ def ajouter(chapitre):
         ["Comment il apprend", [
             ["p", "La forêt réduit la variance en faisant la moyenne d'arbres profonds et indépendants. Le boosting réduit le biais en additionnant des arbres peu profonds, qui dépendent les uns des autres."],
             ["p", "XGBoost, LightGBM et CatBoost sont des versions rapides et régularisées : une pénalité sur les feuilles (reg_lambda), un tirage de lignes et de colonnes à chaque arbre, et la gestion des valeurs manquantes sans les remplir. XGBoost utilise aussi la dérivée seconde de l'erreur pour mieux placer chaque arbre."],
-            ["attention", "Le boosting continue de réduire l'erreur d'entraînement à chaque arbre, et finit par apprendre le bruit. Surveille l'erreur sur un jeu de validation, et arrête quand elle remonte (early stopping)."],
+            ["attention", "Le boosting continue de réduire l'erreur d'entraînement à chaque arbre, et finit par apprendre le bruit. Surveiller l'erreur sur un jeu de validation, et arrêter quand elle remonte (early stopping)."],
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
@@ -352,10 +352,10 @@ def ajouter_suite(chapitre):
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
-                ["La variante", "GaussianNB (nombres), MultinomialNB (comptes de mots), BernoulliNB (présent ou absent)", "choisis d'après la forme de tes variables"],
-                ["alpha", "le lissage de Laplace (Multinomial, Bernoulli)", "1 par défaut ; essaie 0,1 à 1"],
+                ["La variante", "GaussianNB (nombres), MultinomialNB (comptes de mots), BernoulliNB (présent ou absent)", "choisis d'après la forme des variables"],
+                ["alpha", "le lissage de Laplace (Multinomial, Bernoulli)", "1 par défaut ; essayer 0,1 à 1"],
                 ["var_smoothing", "ajoute un peu de variance (Gaussian)", "rarement à toucher"],
-                ["priors", "impose les fréquences des classes", "laisse-les estimer, sauf si tu connais la vraie proportion"],
+                ["priors", "impose les fréquences des classes", "les laisser estimer, sauf si on connaît la vraie proportion"],
             ]],
         ]],
         ["Forces et faiblesses", [
@@ -371,7 +371,7 @@ def ajouter_suite(chapitre):
                 ["Pourquoi « naïf » ?", "Parce qu'il suppose que les variables sont indépendantes les unes des autres une fois la classe connue, ce qui est rarement vrai."],
                 ["Pourquoi marche-t-il quand même ?", "Pour décider, il suffit que la bonne classe ait le plus grand score, même si les probabilités elles-mêmes sont fausses. Le classement reste souvent bon."],
                 ["À quoi sert le lissage de Laplace ?", "À éviter qu'un mot jamais vu dans une classe donne une probabilité nulle, qui annulerait tout le produit."],
-                ["Ses probabilités sont-elles fiables ?", "Non : elles sont souvent trop proches de 0 ou de 1. Si tu en as besoin, calibre-les avec CalibratedClassifierCV."],
+                ["Ses probabilités sont-elles fiables ?", "Non : elles sont souvent trop proches de 0 ou de 1. Si on en a besoin, calibre-les avec CalibratedClassifierCV."],
                 ["Modèle génératif ou discriminant ?", "Génératif : il modélise comment les données sont produites dans chaque classe, P(x | c). La régression logistique est discriminante : elle modélise directement P(c | x)."],
             ]],
         ]],
@@ -400,7 +400,7 @@ def ajouter_suite(chapitre):
                 ["kernel", "\"linear\", \"rbf\", \"poly\"", "\"rbf\" par défaut ; \"linear\" quand il y a beaucoup de variables (texte)"],
                 ["gamma", "la portée d'un point (noyau rbf)", "\"scale\" par défaut ; à régler avec C, ensemble"],
                 ["class_weight", "le poids de chaque classe", "\"balanced\" pour une classe rare"],
-                ["probability", "calcule aussi des probabilités", "lent : n'active que si tu en as besoin"],
+                ["probability", "calcule aussi des probabilités", "lent : n'active que si on en a besoin"],
                 ["Mise à l'échelle", "indispensable", "StandardScaler dans un Pipeline"],
             ]],
         ]],
@@ -450,13 +450,13 @@ def ajouter_suite(chapitre):
             ["reglages", [
                 ["n_clusters", "le nombre de groupes k", "coude, silhouette, et bon sens métier"],
                 ["init", "le placement des centres de départ", "\"k-means++\" (par défaut)"],
-                ["n_init", "le nombre de lancements", "10 ; garde la meilleure inertie"],
+                ["n_init", "le nombre de lancements", "10 ; garder la meilleure inertie"],
                 ["Mise à l'échelle", "indispensable", "StandardScaler : sinon la variable la plus grande décide seule"],
                 ["MiniBatchKMeans", "une version par petits paquets", "pour des millions de lignes"],
             ]],
         ]],
         ["Forces et faiblesses", [
-            ["choisir", ["Simple, rapide, facile à expliquer.", "Chaque groupe a un centre lisible : le profil moyen.", "Passe à l'échelle sur de gros volumes."],
+            ["choisir", ["Simple, rapide, facile à expliquer.", "Chaque groupe a un centre lisible : le profil moyen.", "Passer à l'échelle sur de gros volumes."],
                         ["Il faut choisir k à l'avance.", "Suppose des groupes ronds et de tailles proches.", "Sensible aux valeurs extrêmes et à l'échelle des variables."],
                         "Pour segmenter des clients ou des produits en groupes compacts, quand on a une idée du nombre de groupes."],
         ]],
@@ -477,7 +477,7 @@ def ajouter_suite(chapitre):
     chapitre("acp", NON, "L'analyse en composantes principales (ACP)", 10,
              "Résumer neuf colonnes en deux ou trois nouvelles, en gardant le plus d'information possible. Ces nouvelles colonnes sont des directions où les données varient le plus.", [
         ["L'idée", [
-            ["p", "Imagine un nuage de points allongé comme un cigare. La première composante est l'axe du cigare : la direction où les points s'étalent le plus. La deuxième lui est perpendiculaire, et ainsi de suite. On garde les premières et on jette le reste, qui contient peu de variance."],
+            ["p", "Imaginer un nuage de points allongé comme un cigare. La première composante est l'axe du cigare : la direction où les points s'étalent le plus. La deuxième lui est perpendiculaire, et ainsi de suite. On garde les premières et on jette le reste, qui contient peu de variance."],
             ["fig", "acp", "Le nuage, sa première composante (la plus longue flèche) et la deuxième, perpendiculaire. Projeter sur la première garde ici 88 % de la variance."],
         ]],
         ["La formule", [
@@ -497,7 +497,7 @@ def ajouter_suite(chapitre):
             ]],
         ]],
         ["Forces et faiblesses", [
-            ["choisir", ["Réduit le nombre de variables en gardant l'essentiel.", "Supprime les corrélations : composantes indépendantes.", "Rapide, sans réglage difficile, et réversible."],
+            ["choisir", ["Réduit le nombre de variables en gardant l'essentiel.", "Supprimer les corrélations : composantes indépendantes.", "Rapide, sans réglage difficile, et réversible."],
                         ["Ne voit que des structures linéaires.", "Les composantes sont moins faciles à nommer que les variables.", "Sensible à l'échelle et aux valeurs extrêmes."],
                         "Pour visualiser des données à beaucoup de colonnes, compresser avant un modèle, ou éliminer des variables très corrélées."],
         ]],
@@ -582,7 +582,7 @@ def ajouter_suite(chapitre):
             ]],
         ]],
         ["Forces et faiblesses", [
-            ["choisir", ["Brique simple et rapide.", "Avec la sigmoïde, donne une probabilité.", "Base de tous les réseaux profonds."],
+            ["choisir", ["Brique simple et rapide.", "Avec la sigmoïde, donner une probabilité.", "Base de tous les réseaux profonds."],
                         ["Seul, frontière linéaire uniquement.", "Sensible à l'échelle des entrées.", "La sigmoïde sature : gradients minuscules aux extrémités."],
                         "Pour comprendre les réseaux ; en pratique, on l'utilise dans des couches, pas seul."],
         ]],
@@ -639,7 +639,7 @@ def ajouter_suite(chapitre):
         ["Forces et faiblesses", [
             ["choisir", ["Apprend des relations très complexes.", "Imbattable sur les images, le son, le texte, les séries longues.", "Construit ses propres variables."],
                         ["Beaucoup de données et de réglages nécessaires.", "Boîte noire, difficile à expliquer.", "Sur données en tableau, souvent battu par le boosting."],
-                        "Pour des images, du texte, du son, des séries, ou de très grands jeux de données ; sur un tableau, compare-le toujours au boosting."],
+                        "Pour des images, du texte, du son, des séries, ou de très grands jeux de données ; sur un tableau, le comparer toujours au boosting."],
         ]],
         ["Le code", [
             ["code", "from tensorflow import keras\nmodele = keras.Sequential([\n    keras.Input(shape=(X_train.shape[1],)),\n    keras.layers.Dense(64, activation=\"relu\"),\n    keras.layers.Dropout(0.3),\n    keras.layers.Dense(32, activation=\"relu\"),\n    keras.layers.Dense(1, activation=\"sigmoid\"),\n])\nmodele.compile(optimizer=keras.optimizers.Adam(1e-3), loss=\"binary_crossentropy\", metrics=[\"AUC\"])\narret = keras.callbacks.EarlyStopping(patience=10, restore_best_weights=True)\nmodele.fit(X_train, y_train, validation_split=0.2, epochs=200, batch_size=32, callbacks=[arret])"],
@@ -673,7 +673,7 @@ def ajouter_suite(chapitre):
         ["Comment il apprend", [
             ["p", "Kaplan-Meier ne fait que compter, à chaque panne, la part des camions encore en service qui tombent en panne. Le modèle de Cox maximise une vraisemblance partielle qui compare, à chaque panne, le camion tombé en panne à tous ceux encore à risque : il estime les β sans jamais avoir besoin de h₀(t)."],
             ["p", "Pour comparer deux courbes de Kaplan-Meier, on utilise le test du log-rank. Pour juger un modèle, l'indice de concordance (C-index) : la part des paires de camions où celui qui tombe en panne en premier avait bien le risque prédit le plus élevé (0,5 au hasard, 1 parfait)."],
-            ["attention", "Le modèle de Cox suppose que les risques restent proportionnels dans le temps : si un facteur compte beaucoup au début puis plus du tout, l'hypothèse est fausse. Vérifie-la (résidus de Schoenfeld, check_assumptions dans lifelines)."],
+            ["attention", "Le modèle de Cox suppose que les risques restent proportionnels dans le temps : si un facteur compte beaucoup au début puis plus du tout, l'hypothèse est fausse. La vérifier (résidus de Schoenfeld, check_assumptions dans lifelines)."],
         ]],
         ["Les choix qui comptent", [
             ["reglages", [
@@ -685,7 +685,7 @@ def ajouter_suite(chapitre):
             ]],
         ]],
         ["Forces et faiblesses", [
-            ["choisir", ["Utilise correctement les observations censurées.", "Répond à « quand ? » et pas seulement à « si ? ».", "Hazard ratios lisibles."],
+            ["choisir", ["Utiliser correctement les observations censurées.", "Répond à « quand ? » et pas seulement à « si ? ».", "Hazard ratios lisibles."],
                         ["L'hypothèse des risques proportionnels (Cox) est souvent fragile.", "La censure doit être sans rapport avec le risque.", "Moins d'outils prêts à l'emploi que pour la classification."],
                         "Dès que la réponse est une durée et que certaines durées ne sont pas finies : pannes, départs de clients, délais, maintenance."],
         ]],

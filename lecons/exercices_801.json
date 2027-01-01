@@ -1,11 +1,11 @@
 [
  {
   "titre": "Regarder sans bouger",
-  "consigne": "Montre ce que contient Telechargements, sans y aller.",
+  "consigne": "Montrer ce que contient Telechargements, sans y aller.",
   "indice": "ls accepte un nom de dossier.",
   "code": null,
   "solution": "ls Telechargements",
-  "pourquoi": "ls dossier regarde dans un dossier sans y entrer : tu restes où tu es.",
+  "pourquoi": "ls dossier regarde dans un dossier sans y entrer : on reste où on est.",
   "exercice": {
    "terminal": true,
    "solution": "ls Telechargements",
@@ -20,7 +20,7 @@
  },
  {
   "titre": "Descendre de deux crans",
-  "consigne": "Va dans projet_livraisons/donnees en une seule commande, puis affiche où tu es.",
+  "consigne": "Aller dans projet_livraisons/donnees en une seule commande, puis afficher où on est.",
   "indice": "cd accepte un chemin : dossier/sous-dossier.",
   "code": null,
   "solution": "cd projet_livraisons/donnees\npwd",
@@ -39,7 +39,7 @@
  },
  {
   "titre": "Le contenu du projet",
-  "consigne": "Va dans projet_livraisons et montre son contenu.",
+  "consigne": "Aller dans projet_livraisons et montrer son contenu.",
   "indice": "cd, puis ls.",
   "code": null,
   "solution": "cd projet_livraisons\nls",
@@ -58,7 +58,7 @@
  },
  {
   "titre": "Deux dossiers en une fois",
-  "consigne": "Sans bouger de ~, montre le contenu de Telechargements et celui de projet_livraisons, avec une seule commande ls.",
+  "consigne": "Sans bouger de ~, montrer le contenu de Telechargements et celui de projet_livraisons, avec une seule commande ls.",
   "indice": "ls accepte plusieurs dossiers à la suite.",
   "code": null,
   "solution": "ls Telechargements projet_livraisons",
@@ -82,7 +82,7 @@
  },
  {
   "titre": "Revenir chez soi",
-  "consigne": "Va dans projet_livraisons/donnees, puis reviens dans ton dossier personnel avec cd tout seul, et affiche où tu es.",
+  "consigne": "Aller dans projet_livraisons/donnees, puis revenir dans le dossier personnel avec cd tout seul, et afficher où on est.",
   "indice": "cd sans rien après ramène dans ~.",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncd\npwd",
@@ -98,7 +98,7 @@
    "requis": [
     [
      "^cd\\s*$",
-     "Utilise cd tout seul pour revenir."
+     "Utiliser cd tout seul pour revenir."
     ]
    ]
   },
@@ -107,7 +107,7 @@
  },
  {
   "titre": "La visite complète",
-  "consigne": "Affiche où tu es, va dans projet_livraisons, montre son contenu, puis va dans donnees et montre son contenu.",
+  "consigne": "Afficher où on est, va dans projet_livraisons, montre son contenu, puis va dans donnees et montre son contenu.",
   "indice": "pwd, cd, ls, cd, ls.",
   "code": null,
   "solution": "pwd\ncd projet_livraisons\nls\ncd donnees\nls",

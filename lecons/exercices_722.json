@@ -1,7 +1,7 @@
 [
  {
   "titre": "Écrire en Parquet",
-  "consigne": "Écris livraisons dans resultats/faits_ex1.parquet avec DuckDB, relis-le, puis nb = son nombre de lignes.",
+  "consigne": "Écrire livraisons dans resultats/faits_ex1.parquet avec DuckDB, le relire, puis nb = son nombre de lignes.",
   "indice": "duckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits_ex1.parquet' (FORMAT PARQUET)\")",
   "code": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\n",
   "solution": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits_ex1.parquet' (FORMAT PARQUET)\")\nnb = len(duckdb.sql(\"SELECT * FROM 'resultats/faits_ex1.parquet'\").df())\n",
@@ -18,7 +18,7 @@
    "requis": [
     [
      "FORMAT PARQUET",
-     "Écris le fichier avec FORMAT PARQUET."
+     "Écrire le fichier avec FORMAT PARQUET."
     ]
    ]
   },
@@ -27,11 +27,11 @@
  },
  {
   "titre": "Les dates survivent",
-  "consigne": "clients.parquet est écrit. Relis-le, puis est_date : la colonne premiere_commande relue est-elle une date ?",
+  "consigne": "clients.parquet est écrit. Le relire, puis est_date : la colonne premiere_commande relue est-elle une date ?",
   "indice": "pd.api.types.is_datetime64_any_dtype(relu[\"premiere_commande\"])",
   "code": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nduckdb.sql(\"COPY (SELECT * FROM bons) TO 'resultats/clients.parquet' (FORMAT PARQUET)\")\n",
   "solution": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nduckdb.sql(\"COPY (SELECT * FROM bons) TO 'resultats/clients.parquet' (FORMAT PARQUET)\")\nrelu = duckdb.sql(\"SELECT * FROM 'resultats/clients.parquet'\").df()\nest_date = pd.api.types.is_datetime64_any_dtype(relu[\"premiere_commande\"])\n",
-  "pourquoi": "Compare avec le dernier exercice de la leçon précédente : par le CSV, la réponse était False.",
+  "pourquoi": "Comparer avec le dernier exercice de la leçon précédente : par le CSV, la réponse était False.",
   "exercice": {
    "entrees": {},
    "attendus": {
@@ -47,7 +47,7 @@
  },
  {
   "titre": "Ne lire qu'une colonne",
-  "consigne": "Lis seulement la colonne retard de resultats/faits.parquet : colonnes = la liste des colonnes du résultat, et retards = la liste des retards.",
+  "consigne": "Lire seulement la colonne retard de resultats/faits.parquet : colonnes = la liste des colonnes du résultat, et retards = la liste des retards.",
   "indice": "SELECT retard FROM 'resultats/faits.parquet'",
   "code": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits.parquet' (FORMAT PARQUET)\")\n",
   "solution": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits.parquet' (FORMAT PARQUET)\")\nseul = duckdb.sql(\"SELECT retard FROM 'resultats/faits.parquet'\").df()\ncolonnes = list(seul.columns)\nretards = seul[\"retard\"].tolist()\n",
@@ -76,7 +76,7 @@
    "requis": [
     [
      "parquet",
-     "Lis le fichier Parquet."
+     "Lire le fichier Parquet."
     ]
    ]
   },
@@ -85,7 +85,7 @@
  },
  {
   "titre": "Regrouper sur le fichier",
-  "consigne": "Avec DuckDB, calcule le poids total par client directement sur resultats/faits.parquet, rangé par client_id. Termine par totaux = la liste des poids totaux, en entiers.",
+  "consigne": "Avec DuckDB, calculer le poids total par client directement sur resultats/faits.parquet, rangé par client_id. Terminer par totaux = la liste des poids totaux, en entiers.",
   "indice": "SELECT client_id, SUM(poids) AS poids FROM '…' GROUP BY client_id ORDER BY client_id, puis [\"poids\"].astype(int).tolist()",
   "code": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits.parquet' (FORMAT PARQUET)\")\n",
   "solution": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits.parquet' (FORMAT PARQUET)\")\nt = duckdb.sql(\"SELECT client_id, SUM(poids) AS poids FROM 'resultats/faits.parquet' GROUP BY client_id ORDER BY client_id\").df()\ntotaux = t[\"poids\"].astype(int).tolist()\n",
@@ -106,7 +106,7 @@
    "requis": [
     [
      "GROUP BY",
-     "Regroupe avec GROUP BY, dans la requête."
+     "Regrouper avec GROUP BY, dans la requête."
     ]
    ]
   },
@@ -115,7 +115,7 @@
  },
  {
   "titre": "Comparer les tailles",
-  "consigne": "Écris grand (déjà fait) en CSV et en Parquet dans resultats/, puis plus_petit : le Parquet est-il plus petit que le CSV ? et gain_x2 : est-il au moins 2 fois plus petit ?",
+  "consigne": "Écrire grand (déjà fait) en CSV et en Parquet dans resultats/, puis plus_petit : le Parquet est-il plus petit que le CSV ? et gain_x2 : est-il au moins 2 fois plus petit ?",
   "indice": "os.path.getsize(chemin) donne la taille en octets.",
   "code": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\ngrand = pd.DataFrame({\"jour\": [\"2026-12-01\", \"2026-12-02\"] * 5000, \"poids\": range(10000)})\n",
   "solution": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\ngrand = pd.DataFrame({\"jour\": [\"2026-12-01\", \"2026-12-02\"] * 5000, \"poids\": range(10000)})\ngrand.to_csv(\"resultats/grand_ex5.csv\", index=False)\nduckdb.sql(\"COPY (SELECT * FROM grand) TO 'resultats/grand_ex5.parquet' (FORMAT PARQUET)\")\ntaille_csv = os.path.getsize(\"resultats/grand_ex5.csv\")\ntaille_parquet = os.path.getsize(\"resultats/grand_ex5.parquet\")\nplus_petit = taille_parquet < taille_csv\ngain_x2 = taille_parquet * 2 <= taille_csv\n",
@@ -133,7 +133,7 @@
    "requis": [
     [
      "getsize",
-     "Mesure les tailles avec os.path.getsize."
+     "Mesurer les tailles avec os.path.getsize."
     ]
    ]
   },
@@ -142,7 +142,7 @@
  },
  {
   "titre": "Joindre deux fichiers Parquet",
-  "consigne": "Écris clients.csv en resultats/clients_ex6.parquet. Puis, en une seule requête DuckDB sur les deux fichiers Parquet (faits et clients), calcule le retard moyen par ville, rangé par ville. Termine par villes (la liste des villes) et retards (la liste des retards moyens, arrondis à 1 décimale avec ROUND).",
+  "consigne": "Écrire clients.csv en resultats/clients_ex6.parquet. Puis, en une seule requête DuckDB sur les deux fichiers Parquet (faits et clients), calcule le retard moyen par ville, rangé par ville. Terminer par villes (la liste des villes) et retards (la liste des retards moyens, arrondir à 1 décimale avec ROUND).",
   "indice": "SELECT c.ville, ROUND(AVG(f.retard), 1) AS retard FROM 'resultats/faits.parquet' f JOIN 'resultats/clients_ex6.parquet' c ON f.client_id = c.client_id GROUP BY c.ville ORDER BY c.ville",
   "code": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits.parquet' (FORMAT PARQUET)\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
   "solution": "import duckdb\nimport os\nimport pandas as pd\n\nos.makedirs(\"resultats\", exist_ok=True)\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nduckdb.sql(\"COPY (SELECT * FROM livraisons) TO 'resultats/faits.parquet' (FORMAT PARQUET)\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nduckdb.sql(\"COPY (SELECT * FROM clients) TO 'resultats/clients_ex6.parquet' (FORMAT PARQUET)\")\nt = duckdb.sql(\"SELECT c.ville, ROUND(AVG(f.retard), 1) AS retard FROM 'resultats/faits.parquet' f JOIN 'resultats/clients_ex6.parquet' c ON f.client_id = c.client_id GROUP BY c.ville ORDER BY c.ville\").df()\nvilles = t[\"ville\"].tolist()\nretards = t[\"retard\"].tolist()\n",
@@ -168,7 +168,7 @@
    "requis": [
     [
      "JOIN",
-     "Joins les deux fichiers dans la requête."
+     "Joindre les deux fichiers dans la requête."
     ]
    ]
   },

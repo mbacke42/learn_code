@@ -20,7 +20,7 @@
    "sans": "vitesse n'existe pas."
   },
   "2": {
-   "fr": "Vérifie ce qu'on a reçu avant de calculer. Si la durée est nulle, la ligne suivante refuse : la fonction s'arrête et envoie une erreur avec un message clair.",
+   "fr": "Vérifier ce qu'on a reçu avant de calculer. Si la durée est nulle, la ligne suivante refuse : la fonction s'arrête et envoie une erreur avec un message clair.",
    "morceaux": [
     [
      "minutes <= 0",
@@ -82,7 +82,7 @@
    "sans": "la première erreur arrêterait tout le programme."
   },
   "9": {
-   "fr": "Calcule et affiche la vitesse.",
+   "fr": "Calculer et afficher la vitesse.",
    "morceaux": [
     [
      "vitesse(80, 0)",
@@ -92,7 +92,7 @@
    "sans": "rien ne s'affiche."
   },
   "10": {
-   "fr": "Attrape seulement les ValueError, et donne au message le nom e.",
+   "fr": "Attraper seulement les ValueError, et donner au message le nom e.",
    "morceaux": [
     [
      "except ValueError",
@@ -179,7 +179,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète : la fonction refuse, et la boucle attrape le refus.",
+  "consigne": "Compléter : la fonction refuse, et la boucle attrape le refus.",
   "code": "def vitesse(km, minutes):\n    if minutes <= 0:\n        ___ ValueError(\"la durée doit être positive\")\n    return km / (minutes / 60)\n\nlignes = [(120, 90), (80, 0), (60, 30)]\nfor km, minutes in lignes:\n    ___:\n        print(vitesse(km, minutes))\n    except ___ as e:\n        print(\"Ligne ignorée :\", e)",
   "trous": [
    {
@@ -205,7 +205,7 @@
  },
  "reparer": [
   {
-   "consigne": "poids_kg renvoie -1 pour un poids négatif : quelqu'un finira par additionner ce -1. Fais-la refuser avec raise ValueError(...), puis attrape le refus avec try / except pour afficher « Refusé : » et le message.",
+   "consigne": "poids_kg renvoie -1 pour un poids négatif : quelqu'un finira par additionner ce -1. La faire refuser avec raise ValueError(...), puis attraper le refus avec try / except pour afficher « Refusé : » et le message.",
    "code": "def poids_kg(grammes):\n    if grammes < 0:\n        return -1\n    return grammes / 1000\n\nprint(poids_kg(2500))\nprint(poids_kg(-300))",
    "exercice": {
     "entrees": {},
@@ -231,7 +231,7 @@
     "requis": [
      [
       "except\\s+ValueError",
-      "Attrape le refus avec try: … except ValueError as e: …"
+      "Attraper le refus avec try: … except ValueError as e: …"
      ]
     ],
     "solution": "def poids_kg(grammes):\n    if grammes < 0:\n        raise ValueError(\"poids négatif\")\n    return grammes / 1000\n\nprint(poids_kg(2500))\ntry:\n    print(poids_kg(-300))\nexcept ValueError as e:\n    print(\"Refusé :\", e)"
@@ -259,7 +259,7 @@
     "interdits": [
      [
       "except\\s*:",
-      "except tout seul attrape toutes les erreurs, même les fautes de frappe. Écris except ValueError:"
+      "except tout seul attrape toutes les erreurs, même les fautes de frappe. Écrire except ValueError:"
      ]
     ],
     "solution": "def vitesse(km, minutes):\n    if minutes <= 0:\n        raise ValueError(\"durée nulle\")\n    return km / (minutes / 60)\n\nfor km, minutes in [(120, 90), (60, 30)]:\n    try:\n        print(vitesse(km, minutes))\n    except ValueError:\n        print(\"Ligne ignorée\")"
@@ -267,7 +267,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris lire_retard(texte), qui transforme un texte en nombre entier : \"12\" donne 12, une case vide \"\" donne 0, et un texte illisible lève ValueError (int le fait tout seul). Puis additionne dans total les retards de [\"12\", \"\", \"abc\", \"7\"] : attrape l'erreur pour afficher « Illisible : » et continuer. Affiche total.",
+  "consigne": "Écrire lire_retard(texte), qui transforme un texte en nombre entier : \"12\" donne 12, une case vide \"\" donne 0, et un texte illisible lève ValueError (int le fait tout seul). Puis additionne dans total les retards de [\"12\", \"\", \"abc\", \"7\"] : attraper l'erreur pour afficher « Illisible : » et continuer. Afficher total.",
   "indices": [
    "Dans la fonction : if texte == \"\": return 0, puis return int(texte). int(\"abc\") lève ValueError tout seul.",
    "Dans la boucle : try: total = total + lire_retard(t) / except ValueError: print(\"Illisible :\", t)"

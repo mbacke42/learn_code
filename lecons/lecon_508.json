@@ -4,10 +4,10 @@
   "etape": 2,
   "numero": 3,
   "titre": "D'où vient la correction des poids ?",
-  "intro": "L'exemple chiffré de ton cours : 2 entrées, 2 neurones cachés, 1 sortie. On propage de gauche à droite, on mesure l'erreur, puis on la fait remonter de droite à gauche. Chaque neurone reçoit un delta : sa part de responsabilité dans l'erreur. C'est la rétropropagation.",
+  "intro": "L'exemple chiffré du cours : 2 entrées, 2 neurones cachés, 1 sortie. On propage de gauche à droite, on mesure l'erreur, puis on la fait remonter de droite à gauche. Chaque neurone reçoit un delta : sa part de responsabilité dans l'erreur. C'est la rétropropagation.",
   "deja": "La perte (leçon 506) et la descente de gradient (leçon 507). La sigmoïde est présentée ici, ligne 4.",
   "nouveau": "La rétropropagation, avec la règle de la chaîne : les deltas de la couche cachée viennent du delta de la sortie.",
-  "objectif": "Avance pas à pas : les valeurs avancent vers la droite, puis les deltas (en orange) remontent vers la gauche, et les poids corrigés passent en rose.",
+  "objectif": "Avancer pas à pas : les valeurs avancent vers la droite, puis les deltas (en orange) remontent vers la gauche, et les poids corrigés passent en rose.",
   "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * sortie * (1 - sortie)\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
   "dessin": {
     "reseau": {
@@ -112,7 +112,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe l'exponentielle.",
+      "fr": "Importer l'exponentielle.",
       "morceaux": [
         [
           "exp",
@@ -356,7 +356,7 @@
       "sans": "w3 et w4 ne peuvent pas être corrigés."
     },
     "25": {
-      "fr": "Corrige w5.",
+      "fr": "Corriger w5.",
       "morceaux": [
         [
           "delta_s * h1",
@@ -370,7 +370,7 @@
       "sans": "w5 ne bouge pas."
     },
     "26": {
-      "fr": "Corrige w6.",
+      "fr": "Corriger w6.",
       "morceaux": [
         [
           "delta_s * h2",
@@ -380,7 +380,7 @@
       "sans": "w6 ne bouge pas."
     },
     "27": {
-      "fr": "Corrige le biais de sortie.",
+      "fr": "Corriger le biais de sortie.",
       "morceaux": [
         [
           "taux * delta_s",
@@ -390,7 +390,7 @@
       "sans": "b2 ne bouge pas."
     },
     "28": {
-      "fr": "Corrige w1, avec le delta de h1.",
+      "fr": "Corriger w1, avec le delta de h1.",
       "morceaux": [
         [
           "delta_h1 * x1",
@@ -400,7 +400,7 @@
       "sans": "w1 ne bouge pas."
     },
     "29": {
-      "fr": "Corrige w2.",
+      "fr": "Corriger w2.",
       "morceaux": [
         [
           "delta_h1 * x2",
@@ -410,7 +410,7 @@
       "sans": "w2 ne bouge pas."
     },
     "30": {
-      "fr": "Corrige w3, avec le delta de h2.",
+      "fr": "Corriger w3, avec le delta de h2.",
       "morceaux": [
         [
           "delta_h2 * x1",
@@ -420,7 +420,7 @@
       "sans": "w3 ne bouge pas."
     },
     "31": {
-      "fr": "Corrige w4.",
+      "fr": "Corriger w4.",
       "morceaux": [
         [
           "delta_h2 * x2",
@@ -430,7 +430,7 @@
       "sans": "w4 ne bouge pas."
     },
     "32": {
-      "fr": "Corrige le biais partagé.",
+      "fr": "Corriger le biais partagé.",
       "morceaux": [
         [
           "delta_h1 + delta_h2",
@@ -440,14 +440,14 @@
       "sans": "b1 ne bouge pas."
     },
     "33": {
-      "fr": "Affiche la perte et deux poids corrigés.",
+      "fr": "Afficher la perte et deux poids corrigés.",
       "morceaux": [
         [
           "0.3589",
           "w5, comme dans le cours"
         ]
       ],
-      "sans": "tu ne vois pas le résultat."
+      "sans": "on ne voit pas le résultat."
     }
   },
   "deviner": [
@@ -533,7 +533,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la rétropropagation.",
+    "consigne": "Compléter la rétropropagation.",
     "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * ___ * (1 - sortie)\ndelta_h1 = delta_s * ___ * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * ___\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
     "trous": [
       {
@@ -559,7 +559,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code ne plante pas, mais w1 n'a pas la valeur du cours. Trouve pourquoi.",
+      "consigne": "Ce code ne plante pas, mais w1 n'a pas la valeur du cours. Trouver pourquoi.",
       "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * sortie * (1 - sortie)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
       "exercice": {
         "entrees": {
@@ -624,14 +624,14 @@
           {
             "nom": "w1",
             "valeur": 0.14970012706629177,
-            "message": "w1 n'est pas le bon : delta_h1 est calculé avec le nouveau w5, alors que l'erreur est passée par l'ancien. Calcule tous les deltas avant de corriger les poids."
+            "message": "w1 n'est pas le bon : delta_h1 est calculé avec le nouveau w5, alors que l'erreur est passée par l'ancien. Calculer tous les deltas avant de corriger les poids."
           }
         ],
         "bravo": "Réparé : on calcule d'abord toutes les pentes avec les anciens poids, puis on corrige tout d'un coup."
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais w5 n'est pas celui du cours. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais w5 n'est pas celui du cours. Trouver pourquoi.",
       "code": "from math import exp\n\ndef sigmoide(z):\n    return 1 / (1 + exp(-z))\n\nx1 = 0.05\nx2 = 0.10\nvrai = 0.01\nw1 = 0.15\nw2 = 0.20\nw3 = 0.25\nw4 = 0.30\nw5 = 0.40\nw6 = 0.45\nb1 = 0.35\nb2 = 0.60\ntaux = 0.5\nh1 = sigmoide(w1 * x1 + w2 * x2 + b1)\nh2 = sigmoide(w3 * x1 + w4 * x2 + b1)\nsortie = sigmoide(w5 * h1 + w6 * h2 + b2)\nperte = 0.5 * (vrai - sortie) ** 2\ndelta_s = (sortie - vrai) * (1 - sortie)\ndelta_h1 = delta_s * w5 * h1 * (1 - h1)\ndelta_h2 = delta_s * w6 * h2 * (1 - h2)\nw5 = w5 - taux * delta_s * h1\nw6 = w6 - taux * delta_s * h2\nb2 = b2 - taux * delta_s\nw1 = w1 - taux * delta_h1 * x1\nw2 = w2 - taux * delta_h1 * x2\nw3 = w3 - taux * delta_h2 * x1\nw4 = w4 - taux * delta_h2 * x2\nb1 = b1 - taux * (delta_h1 + delta_h2)\nprint(perte, w5, w1)",
       "exercice": {
         "entrees": {
@@ -704,7 +704,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "On ne garde que le neurone de sortie. Pars de h1 = 0.6, h2 = 0.4, w5 = 0.4, w6 = 0.45, b2 = 0.6, vrai = 0.01 et taux = 0.5. Calcule sortie avec la sigmoïde, puis delta_s, puis corrige w5, w6 et b2.",
+    "consigne": "On ne garde que le neurone de sortie. Partir de h1 = 0.6, h2 = 0.4, w5 = 0.4, w6 = 0.45, b2 = 0.6, vrai = 0.01 et taux = 0.5. Calculer sortie avec la sigmoïde, puis delta_s, puis corriger w5, w6 et b2.",
     "indices": [
       "sortie = 1 / (1 + exp(-(w5 * h1 + w6 * h2 + b2)))",
       "delta_s = (sortie - vrai) * sortie * (1 - sortie)",

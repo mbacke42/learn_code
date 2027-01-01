@@ -4,13 +4,13 @@
  "etape": 4,
  "numero": 4,
  "titre": "Comment trouver les livraisons en retard ?",
- "intro": "Filtrer, c'est poser une question à chaque ligne et garder celles qui répondent oui. C'est la même idée que ton if dans une boucle, en une ligne.",
+ "intro": "Filtrer, c'est poser une question à chaque ligne et garder celles qui répondent oui. C'est la même idée que l'if dans une boucle, en une ligne.",
  "deja": "Choisir des colonnes, et les filtres True et False de NumPy.",
  "nouveau": "Garder les lignes qui remplissent une condition, puis deux conditions à la fois.",
  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\ngrave = commandes[\"retard\"] > 10\nen_retard = commandes[grave]\nreims = commandes[(commandes[\"retard\"] > 10) & (commandes[\"ville\"] == \"Reims\")]\nprint(len(en_retard), len(reims))",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -30,7 +30,7 @@
    "sans": "commandes n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Pose la question à chaque ligne.",
+   "fr": "Poser la question à chaque ligne.",
    "morceaux": [
     [
      "commandes[\"retard\"] > 10",
@@ -44,7 +44,7 @@
    "sans": "grave n'existe pas, et la ligne suivante plante."
   },
   "5": {
-   "fr": "Garde les lignes où la réponse est True.",
+   "fr": "Garder les lignes où la réponse est True.",
    "morceaux": [
     [
      "commandes[grave]",
@@ -58,7 +58,7 @@
    "sans": "en_retard n'existe pas, et print plante."
   },
   "6": {
-   "fr": "Pose deux questions à la fois.",
+   "fr": "Poser deux questions à la fois.",
    "morceaux": [
     [
      "&",
@@ -76,14 +76,14 @@
    "sans": "reims n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Compte les lignes gardées.",
+   "fr": "Compter les lignes gardées.",
    "morceaux": [
     [
      "len( )",
      "le nombre de lignes d'un tableau"
     ]
    ],
-   "sans": "le tri est fait, mais tu ne vois rien."
+   "sans": "le tri est fait, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -158,7 +158,7 @@
     ],
     [
      "Chaque ligne garde son numéro de départ",
-     "Oui : tu peux toujours retrouver d'où elle vient."
+     "Oui : on peut toujours retrouver d'où elle vient."
     ],
     [
      "Ce sont les retards",
@@ -195,7 +195,7 @@
  },
  "reparer": [
   {
-   "consigne": "On veut les commandes en retard et lourdes. Ce code plante : lis l'explication et répare-le.",
+   "consigne": "On veut les commandes en retard et lourdes. Ce code plante : lire l'explication et le réparer.",
    "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nchoix = commandes[commandes[\"retard\"] > 10 and commandes[\"poids\"] > 50]\nprint(len(choix))",
    "exercice": {
     "entrees": {},
@@ -287,7 +287,7 @@
      {
       "nom": "nombre",
       "valeur": 8,
-      "message": "Tu comptes toutes les commandes. Où va le résultat du filtre ?"
+      "message": "On compte toutes les commandes. Où va le résultat du filtre ?"
      }
     ],
     "bravo": "Réparé : filtrer fabrique un nouveau tableau. Il faut lui donner un nom, sinon il est perdu.",
@@ -298,11 +298,11 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/commandes.csv dans commandes. Garde dans loin les commandes de plus de 100 km. Range leur nombre dans nombre et leur retard moyen dans retard_loin. Affiche les deux.",
+  "consigne": "Lire donnees/commandes.csv dans commandes. Garder dans loin les commandes de plus de 100 km. Ranger leur nombre dans nombre et leur retard moyen dans retard_loin. Afficher les deux.",
   "indices": [
    "loin = commandes[commandes[\"distance\"] > 100]",
    "nombre = len(loin)",
-   "Pour la moyenne, pars de loin et non de commandes : loin[\"retard\"].mean()"
+   "Pour la moyenne, partir de loin et non de commandes : loin[\"retard\"].mean()"
   ],
   "exercice": {
    "entrees": {},
@@ -386,7 +386,7 @@
     {
      "nom": "retard_loin",
      "valeur": 15.0,
-     "message": "15, c'est le retard moyen de toutes les commandes. Pars du tableau loin."
+     "message": "15, c'est le retard moyen de toutes les commandes. Partir du tableau loin."
     }
    ],
    "bravo": "C'est juste. Filtrer, puis calculer : c'est la base de presque toutes les analyses.",

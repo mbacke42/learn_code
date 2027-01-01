@@ -4,7 +4,7 @@
  "etape": 4,
  "numero": 2,
  "titre": "Comment faire répondre le modèle avec ses sources ?",
- "intro": "Tu sais retrouver les bons passages. Il reste à les donner au modèle avec des règles claires : répondre seulement avec le contexte, citer le passage utilisé, et dire « Je ne sais pas » quand la réponse n'y est pas. Tu vas écrire ce prompt, lire la citation dans la réponse pour retrouver le document d'origine, et vérifier que le modèle n'invente rien. Ici, la recherche est celle de la bibliothèque, qui fait ce que tu as codé à la leçon précédente.",
+ "intro": "On sait retrouver les bons passages. Il reste à les donner au modèle avec des règles claires : répondre seulement avec le contexte, citer le passage utilisé, et dire « Je ne sais pas » quand la réponse n'y est pas. On va écrire ce prompt, lire la citation dans la réponse pour retrouver le document d'origine, et vérifier que le modèle n'invente rien. Ici, la recherche est celle de la bibliothèque, qui fait ce qu'on a codé à la leçon précédente.",
  "deja": "La recherche de la leçon précédente, les f-strings et re.",
  "nouveau": "Le prompt RAG, les passages numérotés, la lecture des citations, et le refus de répondre hors du contexte.",
  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
@@ -25,7 +25,7 @@
    "sans": "il n'y a personne à qui parler."
   },
   "4": {
-   "fr": "Une base de passages : la même idée que ta recherche de la leçon 607, déjà prête.",
+   "fr": "Une base de passages : la même idée que la recherche de la leçon 607, déjà prête.",
    "morceaux": [
     [
      "ia.BaseVectorielle()",
@@ -52,7 +52,7 @@
   "7": {
    "fr": "Le gabarit du prompt RAG.",
    "morceaux": [],
-   "sans": "tu recopierais le prompt à chaque question."
+   "sans": "on recopierait le prompt à chaque question."
   },
   "8": {
    "fr": "Les passages, numérotés [1], [2], [3], un par ligne. Les numéros permettent au modèle de citer.",
@@ -91,7 +91,7 @@
   "12": {
    "fr": "La réponse, avec le numéro du passage utilisé entre crochets.",
    "morceaux": [],
-   "sans": "tu n'as pas de réponse."
+   "sans": "on n'a pas de réponse."
   },
   "13": {
    "fr": "Les numéros cités dans la réponse, en nombres.",
@@ -105,7 +105,7 @@
      "texte → nombre"
     ]
    ],
-   "sans": "tu ne pourrais pas retrouver la source."
+   "sans": "on ne pourrait pas retrouver la source."
   },
   "14": {
    "fr": "Le document d'origine du premier passage cité. Attention au décalage : [1] est le passage 0 de la liste.",
@@ -115,17 +115,17 @@
      "le numéro cité, moins 1"
     ]
    ],
-   "sans": "tu ne pourrais pas montrer d'où vient la réponse."
+   "sans": "on ne pourrait pas montrer d'où vient la réponse."
   },
   "15": {
    "fr": "« Le client dispose de 3 jours ouvrables… [1] » : la réponse exacte, avec sa citation.",
    "morceaux": [],
-   "sans": "tu ne vois pas la réponse."
+   "sans": "on ne voit pas la réponse."
   },
   "16": {
    "fr": "La procédure colis_abime : l'utilisateur peut aller vérifier.",
    "morceaux": [],
-   "sans": "tu ne vois pas la source."
+   "sans": "on ne voit pas la source."
   }
  },
  "deviner": [
@@ -144,7 +144,7 @@
     ],
     [
      "Le bon délai : 3 jours",
-     "Non : il ne connaît pas les procédures de ton entreprise."
+     "Non : il ne connaît pas les procédures de l'entreprise."
     ]
    ],
    "bon": 1
@@ -191,7 +191,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : la numérotation des passages, puis la position du passage cité dans la liste.",
+  "consigne": "Remplir ce qui manque : la numérotation des passages, puis la position du passage cité dans la liste.",
   "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + ___}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - ___][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
   "trous": [
    {
@@ -211,7 +211,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code ne plante pas, mais il annonce la mauvaise source. Regarde la ligne 14.",
+   "consigne": "Ce code ne plante pas, mais il annonce la mauvaise source. Regarder la ligne 14.",
    "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source entre crochets.\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0]][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
    "exercice": {
     "entrees": {},
@@ -226,7 +226,7 @@
    }
   },
   {
-   "consigne": "Ce code plante sur la ligne 14 : la réponse ne contient aucune citation. Compare le prompt à celui de la leçon.",
+   "consigne": "Ce code plante sur la ligne 14 : la réponse ne contient aucune citation. Comparer le prompt à celui de la leçon.",
    "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef prompt_rag(question, passages):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(passages))\n    return f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ».\\nContexte :\\n{contexte}\\nQuestion : {question}\"\nquestion = \"Combien de jours le client a-t-il pour confirmer ses réserves ?\"\npassages = base.chercher(question, k=3)\nreponse = llm.repondre(prompt_rag(question, passages)).texte\ncitations = [int(n) for n in re.findall(r\"\\[(\\d+)\\]\", reponse)]\nsource = passages[citations[0] - 1][\"source\"]\nprint(reponse)\nprint(\"source :\", source)",
    "exercice": {
     "entrees": {},
@@ -242,9 +242,9 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris une fonction repondre(question) qui cherche les 3 passages les plus proches, interroge le modèle avec prompt_rag, et renvoie un dictionnaire {\"reponse\": le texte, \"source\": la source du premier passage cité, ou None s'il n'y a aucune citation}.",
+  "consigne": "Écrire une fonction repondre(question) qui cherche les 3 passages les plus proches, interroge le modèle avec prompt_rag, et renvoie un dictionnaire {\"reponse\": le texte, \"source\": la source du premier passage cité, ou None s'il n'y a aucune citation}.",
   "indices": [
-   "Reprends les lignes 11 à 14 de la leçon, dans la fonction.",
+   "Reprendre les lignes 11 à 14 de la leçon, dans la fonction.",
    "… if citations else None",
    "return {\"reponse\": texte, \"source\": source}"
   ],
@@ -254,7 +254,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ton assistant répond, cite, et sait se taire.",
+   "bravo": "C'est juste : l'assistant répond, cite, et sait se taire.",
    "appels": [
     {
      "appel": "repondre(\"À quelle heure ouvre le dépôt de Tagnon ?\")",

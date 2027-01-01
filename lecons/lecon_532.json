@@ -35,7 +35,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -45,7 +45,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -55,7 +55,7 @@
       "sans": "np n'existe pas."
     },
     "3": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -65,7 +65,7 @@
       "sans": "pd n'existe pas."
     },
     "5": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -125,7 +125,7 @@
       "sans": "coupe n'existe pas."
     },
     "11": {
-      "fr": "Coupe dans le temps.",
+      "fr": "Couper dans le temps.",
       "morceaux": [
         [
           "X[coupe:]",
@@ -155,7 +155,7 @@
       "sans": "pas de normalisation."
     },
     "14": {
-      "fr": "Normalise, et ajoute une dimension.",
+      "fr": "Normaliser, et ajouter une dimension.",
       "morceaux": [
         [
           "[..., None]",
@@ -185,7 +185,7 @@
       "sans": "erreurs n'existe pas."
     },
     "17": {
-      "fr": "Essaie les deux réseaux récurrents.",
+      "fr": "Essayer les deux réseaux récurrents.",
       "morceaux": [
         [
           "nom",
@@ -275,7 +275,7 @@
       "sans": "pas de prévision."
     },
     "26": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "mean_squared_error",
@@ -285,7 +285,7 @@
       "sans": "fit refuse."
     },
     "27": {
-      "fr": "Entraîne 80 epochs.",
+      "fr": "Entraîner 80 epochs.",
       "morceaux": [
         [
           "(y_train - moyenne) / ecart",
@@ -315,7 +315,7 @@
       "sans": "erreur n'existe pas."
     },
     "30": {
-      "fr": "Range l'erreur.",
+      "fr": "Ranger l'erreur.",
       "morceaux": [
         [
           "erreurs[nom]",
@@ -325,7 +325,7 @@
       "sans": "le résultat est perdu."
     },
     "31": {
-      "fr": "Affiche la référence et les deux erreurs.",
+      "fr": "Afficher la référence et les deux erreurs.",
       "morceaux": [
         [
           "7.9",
@@ -336,7 +336,7 @@
           "environ, pour le LSTM"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -422,7 +422,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète les réseaux récurrents.",
+    "consigne": "Compléter les réseaux récurrents.",
     "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., ___]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    if nom == \"LSTM\":\n        model.add(keras.layers.___(16))\n    else:\n        model.add(keras.layers.___(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel() * ecart + moyenne\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
     "trous": [
       {
@@ -448,7 +448,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais ses erreurs sont énormes, plus de 100 colis. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais ses erreurs sont énormes, plus de 100 colis. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., None]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    if nom == \"LSTM\":\n        model.add(keras.layers.LSTM(16))\n    else:\n        model.add(keras.layers.GRU(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel()\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
       "exercice": {
         "entrees": {
@@ -487,7 +487,7 @@
         "interdits": [
           [
             "train_test_split",
-            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
           ],
           [
             "(X_test|X|serie)\\.(mean|std)\\(\\)",
@@ -507,7 +507,7 @@
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais il compare deux fois le même réseau. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais il compare deux fois le même réseau. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nX_train = ((X_train - moyenne) / ecart)[..., None]\nX_test = ((X_test - moyenne) / ecart)[..., None]\nerreurs = {}\nfor nom in [\"LSTM\", \"GRU\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(fenetre, 1)))\n    model.add(keras.layers.LSTM(16))\n    model.add(keras.layers.Dense(1))\n    model.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\n    model.fit(X_train, (y_train - moyenne) / ecart, epochs=80, batch_size=32, validation_split=0.2)\n    prevus = model.predict(X_test).ravel() * ecart + moyenne\n    erreur = np.mean(np.abs(prevus - y_test))\n    erreurs[nom] = erreur\nprint(reference, erreurs)",
       "exercice": {
         "entrees": {
@@ -546,7 +546,7 @@
         "interdits": [
           [
             "train_test_split",
-            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
           ],
           [
             "(X_test|X|serie)\\.(mean|std)\\(\\)",
@@ -564,9 +564,9 @@
     }
   ],
   "ecrire": {
-    "consigne": "Empile deux GRU. Garde la préparation de la leçon, mais n'essaie qu'un réseau : GRU(16, return_sequences=True), puis GRU(8), puis Dense(1). Même compilation, 80 epochs. Range son erreur moyenne en colis dans erreur, et la référence dans reference.",
+    "consigne": "Empiler deux GRU. Garder la préparation de la leçon, mais n'essaie qu'un réseau : GRU(16, return_sequences=True), puis GRU(8), puis Dense(1). Même compilation, 80 epochs. Ranger son erreur moyenne en colis dans erreur, et la référence dans reference.",
     "indices": [
-      "Une seule boucle n'est plus utile : tu peux écrire le réseau directement.",
+      "Une seule boucle n'est plus utile : on peut écrire le réseau directement.",
       "keras.layers.GRU(16, return_sequences=True)",
       "erreur = np.mean(np.abs(prevus - y_test))"
     ],
@@ -612,7 +612,7 @@
       "interdits": [
         [
           "train_test_split",
-          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
         ],
         [
           "(X_test|X|serie)\\.(mean|std)\\(\\)",

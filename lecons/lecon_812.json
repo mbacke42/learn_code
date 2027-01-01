@@ -70,12 +70,12 @@
   "6": {
    "fr": "Telechargements : l'export est parti, la photo a changé de nom, les notes sont restées.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   },
   "7": {
    "fr": "L'export est bien arrivé dans brut.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas l'arrivée."
+   "sans": "on ne vérifie pas l'arrivée."
   }
  },
  "deviner": [
@@ -141,7 +141,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le rangement.",
+  "consigne": "Compléter le rangement.",
   "code": "cd Telechargements\n___ ../projet_livraisons/donnees/brut\n___ export_mardi.csv ../projet_livraisons/donnees/brut\n___ notes.txt ../projet_livraisons\n___ photo_camion.jpg camion.jpg\nls\nls ../projet_livraisons/donnees/brut",
   "trous": [
    {
@@ -192,7 +192,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Range Telechargements : crée le dossier ~/projet_livraisons/donnees/brut, déplaces-y les deux exports (mardi et mercredi), copie notes.txt dans ~/projet_livraisons, et renomme facture_decembre.pdf en facture_2026_12.pdf.",
+  "consigne": "Ranger Telechargements : créer le dossier ~/projet_livraisons/donnees/brut, déplaces-y les deux exports (mardi et mercredi), copie notes.txt dans ~/projet_livraisons, et renommer facture_decembre.pdf en facture_2026_12.pdf.",
   "indices": [
    "mkdir ~/projet_livraisons/donnees/brut",
    "mv peut déplacer plusieurs fichiers d'un coup vers un dossier.",

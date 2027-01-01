@@ -90,7 +90,7 @@
      "la taille sur le disque"
     ]
    ],
-   "sans": "tu ne compares pas."
+   "sans": "on ne compare pas."
   }
  },
  "deviner": [
@@ -101,7 +101,7 @@
    "choix": [
     [
      "python:3.12",
-     "Pas en général : environ 1 Go, avec des outils de compilation dont tu n'as pas besoin."
+     "Pas en général : environ 1 Go, avec des outils de compilation dont on n'a pas besoin."
     ],
     [
      "python:3.12-slim",
@@ -125,7 +125,7 @@
     ],
     [
      "Il est copié dans l'image",
-     "Oui : 850 Mo de plus, et des bibliothèques compilées pour ton ordinateur, inutiles sous Linux."
+     "Oui : 850 Mo de plus, et des bibliothèques compilées pour l'ordinateur, inutiles sous Linux."
     ],
     [
      "La construction échoue",
@@ -156,7 +156,7 @@
   }
  ],
  "completer": {
-  "consigne": "Exclus l'environnement virtuel, puis reconstruis et affiche les images.",
+  "consigne": "Exclus l'environnement virtuel, puis reconstruire et affiche les images.",
   "code": "cat > .dockerignore <<'EOF'\n___\ndonnees/brut/\nEOF\ndocker build -t rapport .\ndocker ___",
   "trous": [
    {
@@ -202,7 +202,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Crée un .dockerignore qui exclut .venv/, donnees/brut/ et tous les notebooks (*.ipynb).\nConstruis ensuite l'image sous le nom rapport:leger, et affiche les images.",
+  "consigne": "Créer un .dockerignore qui exclut .venv/, donnees/brut/ et tous les notebooks (*.ipynb).\nConstruire ensuite l'image sous le nom rapport:leger, et afficher les images.",
   "indices": [
    "cat > .dockerignore <<'EOF'",
    "une règle par ligne, puis EOF seul sur sa ligne",

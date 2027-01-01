@@ -147,8 +147,8 @@
      "Oui : par défaut, un conteneur tourne en root. D'où RUN useradd et USER."
     ],
     [
-     "ton utilisateur de l'ordinateur",
-     "Non : le conteneur ne connaît pas tes comptes."
+     "l'utilisateur de l'ordinateur",
+     "Non : le conteneur ne connaît pas les comptes."
     ],
     [
      "personne",
@@ -168,7 +168,7 @@
     ],
     [
      "Elle peut changer de version du jour au lendemain",
-     "Oui : un jour, latest passe à une nouvelle version de Python, et ton image ne se construit plus pareil."
+     "Oui : un jour, latest passe à une nouvelle version de Python, et l'image ne se construit plus pareil."
     ],
     [
      "Elle n'existe pas",
@@ -179,7 +179,7 @@
   }
  ],
  "completer": {
-  "consigne": "Fais tourner le programme sous l'utilisateur appli.",
+  "consigne": "Faire tourner le programme sous l'utilisateur appli.",
   "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nRUN ___ --create-home appli\n___ appli\nCMD [\"python\", \"export.py\"]",
   "trous": [
    {
@@ -200,7 +200,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce Dockerfile contient un mot de passe. Enlève-le : il sera passé au lancement.",
+   "consigne": "Ce Dockerfile contient un mot de passe. L'enlever : il sera passé au lancement.",
    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nENV DB_PASSWORD=secret\nRUN useradd --create-home appli\nUSER appli\nCMD [\"python\", \"export.py\"]",
    "exercice": {
     "docker": true,
@@ -210,13 +210,13 @@
     "interdits": [
      [
       "PASSWORD",
-      "Il reste un mot de passe dans le Dockerfile : supprime la ligne ENV. Il sera passé au lancement avec -e."
+      "Il reste un mot de passe dans le Dockerfile : supprimer la ligne ENV. Il sera passé au lancement avec -e."
      ]
     ]
    }
   },
   {
-   "consigne": "Le programme tourne en root. Ajoute un utilisateur appli et utilise-le.",
+   "consigne": "Le programme tourne en root. Ajouter un utilisateur appli et l'utiliser.",
    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY export.py .\nCMD [\"python\", \"export.py\"]",
    "exercice": {
     "docker": true,
@@ -238,7 +238,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris de mémoire le Dockerfile propre de l'export :\npython:3.12-slim, /app, requirements.txt installé sans cache, export.py ;\nun utilisateur appli créé avec useradd --create-home, et utilisé ;\nau démarrage : python export.py.",
+  "consigne": "Écrire de mémoire le Dockerfile propre de l'export :\npython:3.12-slim, /app, requirements.txt installé sans cache, export.py ;\nun utilisateur appli créé avec useradd --create-home, et utilisé ;\nau démarrage : python export.py.",
   "indices": [
    "RUN useradd --create-home appli",
    "USER appli, avant CMD"

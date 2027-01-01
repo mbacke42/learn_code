@@ -22,7 +22,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -32,7 +32,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -52,7 +52,7 @@
       "sans": "il n'y a aucune donnée, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Garde toutes les colonnes, sauf la réponse.",
+      "fr": "Garder toutes les colonnes, sauf la réponse.",
       "morceaux": [
         [
           "drop(columns=\"retard\")",
@@ -94,7 +94,7 @@
       "sans": "il n'y a pas de données de test, et la suite plante."
     },
     "10": {
-      "fr": "Crée un modèle XGBoost vide.",
+      "fr": "Créer un modèle XGBoost vide.",
       "morceaux": [
         [
           "les réglages",
@@ -104,7 +104,7 @@
       "sans": "model n'existe pas, et fit plante."
     },
     "11": {
-      "fr": "Entraîne le modèle sur cinq informations à la fois.",
+      "fr": "Entraîner le modèle sur cinq informations à la fois.",
       "morceaux": [
         [
           "à savoir",
@@ -114,7 +114,7 @@
       "sans": "le modèle reste vide, et SHAP plante."
     },
     "3": {
-      "fr": "Charge SHAP.",
+      "fr": "Charger SHAP.",
       "morceaux": [
         [
           "shap",
@@ -124,7 +124,7 @@
       "sans": "shap n'existe pas, et la ligne 12 plante."
     },
     "4": {
-      "fr": "Charge XGBoost.",
+      "fr": "Charger XGBoost.",
       "morceaux": [
         [
           "XGBClassifier",
@@ -134,7 +134,7 @@
       "sans": "Python ne connaît pas XGBClassifier."
     },
     "12": {
-      "fr": "Prépare l'explication du modèle.",
+      "fr": "Préparer l'explication du modèle.",
       "morceaux": [
         [
           "TreeExplainer",
@@ -144,7 +144,7 @@
       "sans": "explainer n'existe pas, et la ligne suivante plante."
     },
     "13": {
-      "fr": "Calcule les contributions pour toutes les livraisons de test.",
+      "fr": "Calculer les contributions pour toutes les livraisons de test.",
       "morceaux": [
         [
           "un point",
@@ -176,7 +176,7 @@
       "sans": "n n'existe pas, et la ligne suivante plante."
     },
     "15": {
-      "fr": "Garde l'explication de cette livraison.",
+      "fr": "Garder l'explication de cette livraison.",
       "morceaux": [
         [
           "départ",
@@ -194,7 +194,7 @@
       "sans": "une n'existe pas, et la recherche de la cause plante."
     },
     "16": {
-      "fr": "Demande la probabilité de retard de cette livraison.",
+      "fr": "Demander la probabilité de retard de cette livraison.",
       "morceaux": [
         [
           "[n, 1]",
@@ -208,7 +208,7 @@
       "sans": "proba n'existe pas, et print plante."
     },
     "17": {
-      "fr": "Trouve l'information qui pèse le plus.",
+      "fr": "Trouver l'information qui pèse le plus.",
       "morceaux": [
         [
           "abs( )",
@@ -226,14 +226,14 @@
       "sans": "cause n'existe pas, et print plante."
     },
     "18": {
-      "fr": "Affiche la probabilité et la cause principale.",
+      "fr": "Afficher la probabilité et la cause principale.",
       "morceaux": [
         [
           "print(a, b)",
           "deux valeurs, séparées par un espace"
         ]
       ],
-      "sans": "tout est calculé, mais tu ne vois rien."
+      "sans": "tout est calculé, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -272,7 +272,7 @@
         ],
         [
           "1.4",
-          "Presque : tu as oublié le point de départ, 0.1."
+          "Presque : on a oublié le point de départ, 0.1."
         ]
       ],
       "bon": 0
@@ -337,11 +337,11 @@
         "indice": "Troisième trou : quel mot donne la position de la plus grande valeur ?"
       }
     ],
-    "bravo": "C'est juste. Regarde les poussées de cette livraison en dessous."
+    "bravo": "C'est juste. Regarder les poussées de cette livraison en dessous."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[5]\ncause = X.columns[abs(une.values).argmax()]\nprint(cause)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nimport shap\nfrom xgboost import XGBClassifier\n\ndf = pd.read_csv(\"donnees/risques.csv\")\nX = df.drop(columns=\"retard\")\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = XGBClassifier(n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nexplainer = shap.TreeExplainer(model)\nvaleurs = explainer(X_test)\nune = valeurs[5]\ncause = X.columns[abs(une.values).argmax()]\nprint(cause)",
@@ -351,7 +351,7 @@
         "split": "test_size=0.3 et random_state=0",
         "bravo": "Réparé : SHAP explique un modèle déjà entraîné. Un modèle vide n'a rien à expliquer.",
         "aides": {
-          "cause": "Vérifie les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0."
+          "cause": "Vérifier les réglages du modèle : n_estimators=60, learning_rate=0.1, max_depth=3, random_state=0."
         }
       }
     },
@@ -372,7 +372,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/risques.csv, prédis retard avec toutes les autres colonnes et XGBoost : 60 arbres, un taux de 0.1, une profondeur de 3 et random_state=0. Sépare avec test_size=0.3 et random_state=1. Explique avec SHAP la livraison de test numéro 3, range dans cause l'information qui pèse le plus, en valeur absolue, puis affiche-la.",
+    "consigne": "Avec donnees/risques.csv, prédire retard avec toutes les autres colonnes et XGBoost : 60 arbres, un taux de 0.1, une profondeur de 3 et random_state=0. Séparer avec test_size=0.3 et random_state=1. Expliquer avec SHAP la livraison de test numéro 3, range dans cause l'information qui pèse le plus, en valeur absolue, puis l'afficher.",
     "indices": [
       "explainer = shap.TreeExplainer(model), puis valeurs = explainer(X_test)",
       "La livraison numéro 3 : valeurs[3]",
@@ -384,9 +384,9 @@
         "cause"
       ],
       "split": "test_size=0.3 et random_state=1",
-      "bravo": "C'est juste : tu peux maintenant dire à quelqu'un pourquoi le modèle a répondu ça.",
+      "bravo": "C'est juste : on peut maintenant dire à quelqu'un pourquoi le modèle a répondu ça.",
       "aides": {
-        "cause": "Vérifie le numéro de la livraison, abs, et les réglages du modèle."
+        "cause": "Vérifier le numéro de la livraison, abs, et les réglages du modèle."
       }
     }
   }

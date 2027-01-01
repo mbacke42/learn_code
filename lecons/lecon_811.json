@@ -33,11 +33,11 @@
    "sans": "les dossiers seraient créés dans ~."
   },
   "2": {
-   "fr": "Un dossier pour les résultats : regarde-le apparaître dans le dessin.",
+   "fr": "Un dossier pour les résultats : le regarder apparaître dans le dessin.",
    "morceaux": [
     [
      "mkdir",
-     "make directory : crée un dossier"
+     "make directory : créer un dossier"
     ]
    ],
    "sans": "il n'y aurait pas de place pour les résultats."
@@ -57,7 +57,7 @@
    "morceaux": [
     [
      "-p",
-     "parents : crée aussi les dossiers intermédiaires, sans erreur s'ils existent"
+     "parents : créer aussi les dossiers intermédiaires, sans erreur s'ils existent"
     ]
    ],
    "sans": "sans -p, mkdir refuse : archives n'existe pas encore."
@@ -65,12 +65,12 @@
   "5": {
    "fr": "Les nouveaux dossiers sont là.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   },
   "6": {
    "fr": "L'arbre montre tout l'emboîtement.",
    "morceaux": [],
-   "sans": "tu ne verrais pas 2026/decembre."
+   "sans": "on ne verrait pas 2026/decembre."
   }
  },
  "deviner": [
@@ -136,7 +136,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la préparation du projet.",
+  "consigne": "Compléter la préparation du projet.",
   "code": "cd projet_livraisons\n___ resultats\n___ resultats/rapport.txt\nmkdir ___ archives/2026/decembre\nls\n___",
   "trous": [
    {
@@ -187,7 +187,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Dans projet_livraisons, crée le dossier modeles, et dedans un fichier vide retard.joblib. Crée aussi tout le chemin rapports/2026/hebdo.",
+  "consigne": "Dans projet_livraisons, créer le dossier modeles, et dedans un fichier vide retard.joblib. Créer aussi tout le chemin rapports/2026/hebdo.",
   "indices": [
    "mkdir modeles, puis touch modeles/retard.joblib",
    "mkdir -p rapports/2026/hebdo"
@@ -195,7 +195,7 @@
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons\nmkdir modeles\ntouch modeles/retard.joblib\nmkdir -p rapports/2026/hebdo",
-   "bravo": "C'est juste : ton projet a la forme d'un vrai projet de data science.",
+   "bravo": "C'est juste : le projet a la forme d'un vrai projet de data science.",
    "verifier": [
     "fichiers"
    ]

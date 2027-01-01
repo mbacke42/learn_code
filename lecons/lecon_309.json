@@ -4,7 +4,7 @@
   "etape": 8,
   "numero": 4,
   "titre": "Combien de partitions faut-il ?",
-  "intro": "Trop peu de partitions, et des ouvriers n'ont rien à faire. Trop, et Spark passe son temps à les gérer. Déplace le curseur pour voir les lignes se répartir. Ensuite, regarde ce que change cache() quand on utilise deux fois le même tableau.",
+  "intro": "Trop peu de partitions, et des ouvriers n'ont rien à faire. Trop, et Spark passe son temps à les gérer. Déplacer le curseur pour voir les lignes se répartir. Ensuite, regarder ce que change cache() quand on utilise deux fois le même tableau.",
   "deja": "Les partitions, le shuffle et les actions.",
   "nouveau": "Changer le nombre de partitions, et garder un tableau en mémoire.",
   "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nn = 4\nreparti = colis.repartition(n)\nreparti.cache()\nnombre = reparti.count()\ngraves = reparti.filter(F.col(\"retard\") > 10).count()\nprint(nombre, graves)",
@@ -26,7 +26,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "fr": "Charger l'outil qui démarre Spark, et ses fonctions.",
       "morceaux": [
         [
           "SparkSession",
@@ -40,11 +40,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -54,7 +54,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -76,13 +76,13 @@
       "morceaux": [
         [
           "4",
-          "c'est la valeur du curseur ; tu as 3 ouvriers sur cet ordinateur"
+          "c'est la valeur du curseur ; on a 3 ouvriers sur cet ordinateur"
         ]
       ],
       "sans": "n n'existe pas, et la ligne suivante plante."
     },
     "6": {
-      "fr": "Redistribue les lignes dans n partitions.",
+      "fr": "Redistribuer les lignes dans n partitions.",
       "morceaux": [
         [
           "repartition",
@@ -96,7 +96,7 @@
       "sans": "reparti n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Demande de garder ce tableau en mémoire.",
+      "fr": "Demander de garder ce tableau en mémoire.",
       "morceaux": [
         [
           "cache()",
@@ -128,20 +128,20 @@
         ],
         [
           "ensuite",
-          "reparti.unpersist() libère la mémoire quand tu as fini"
+          "reparti.unpersist() libère la mémoire quand on a fini"
         ]
       ],
       "sans": "graves n'existe pas, et print plante."
     },
     "10": {
-      "fr": "Affiche les deux nombres.",
+      "fr": "Afficher les deux nombres.",
       "morceaux": [
         [
           "10 6",
           "ils ne dépendent pas du nombre de partitions"
         ]
       ],
-      "sans": "tout est calculé, mais tu ne vois rien."
+      "sans": "tout est calculé, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -216,7 +216,7 @@
         ],
         [
           "Non",
-          "Oui : cache aide seulement si tu réutilises le tableau."
+          "Oui : cache aide seulement si on réutilise le tableau."
         ],
         [
           "Oui, s'il est très gros",
@@ -319,7 +319,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark et lis donnees/colis dans colis. Redistribue-le en 4 partitions dans reparti, et range le nombre de partitions dans morceaux. Demande à Spark de garder reparti en mémoire. Range son nombre de lignes dans nombre, et le nombre de colis de plus de 10 minutes de retard dans graves. Range reparti.is_cached dans garde, pour vérifier. Affiche morceaux, nombre et graves.",
+    "consigne": "Démarrer Spark et lire donnees/colis dans colis. Le redistribuer en 4 partitions dans reparti, et ranger le nombre de partitions dans morceaux. Demander à Spark de garder reparti en mémoire. Ranger son nombre de lignes dans nombre, et le nombre de colis de plus de 10 minutes de retard dans graves. Ranger reparti.is_cached dans garde, pour vérifier. Afficher morceaux, nombre et graves.",
     "indices": [
       "reparti = colis.repartition(4), puis reparti.rdd.getNumPartitions()",
       "reparti.cache(), avant les deux count.",

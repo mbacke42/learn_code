@@ -13,7 +13,7 @@
  "code": "docker run -d --name web nginx\ndocker ps\ndocker stop web\ndocker ps\ndocker ps -a\ndocker start web\ndocker ps",
  "explications": {
   "1": {
-   "fr": "Docker télécharge nginx et lance le conteneur web en arrière-plan. Il n'affiche que son identifiant, et ton terminal reste libre.",
+   "fr": "Docker télécharge nginx et lance le conteneur web en arrière-plan. Il n'affiche que son identifiant, et le terminal reste libre.",
    "morceaux": [
     [
      "-d",
@@ -24,7 +24,7 @@
      "le nom qu'on utilisera pour stop et start"
     ]
    ],
-   "sans": "ton terminal resterait accroché au serveur : impossible de taper la commande suivante."
+   "sans": "le terminal resterait accroché au serveur : impossible de taper la commande suivante."
   },
   "2": {
    "fr": "web est dans la liste : Up, il tourne.",
@@ -34,7 +34,7 @@
      "en marche depuis tant de secondes"
     ]
    ],
-   "sans": "tu ne vérifies pas qu'il tourne."
+   "sans": "on ne vérifie pas qu'il tourne."
   },
   "3": {
    "fr": "Docker demande au serveur de s'arrêter proprement.",
@@ -58,7 +58,7 @@
      "seulement ce qui tourne"
     ]
    ],
-   "sans": "tu ne vois pas qu'il s'est arrêté."
+   "sans": "on ne voit pas qu'il s'est arrêté."
   },
   "5": {
    "fr": "Avec -a, web est toujours là, arrêté : Exited (0). Arrêté ne veut pas dire supprimé.",
@@ -68,7 +68,7 @@
      "le conteneur garde ses réglages et ses fichiers"
     ]
    ],
-   "sans": "tu pourrais croire qu'il a disparu."
+   "sans": "on pourrait croire qu'il a disparu."
   },
   "6": {
    "fr": "web repart, avec les mêmes réglages. Aucun nouveau conteneur n'est créé.",
@@ -88,14 +88,14 @@
      "en marche"
     ]
    ],
-   "sans": "tu ne vérifies pas qu'il est reparti."
+   "sans": "on ne vérifie pas qu'il est reparti."
   }
  },
  "deviner": [
   {
    "avant": "Sans l'option -d.",
    "ligne": "docker run --name web nginx",
-   "question": "Que se passe-t-il dans ton terminal ?",
+   "question": "Que se passe-t-il dans le terminal ?",
    "choix": [
     [
      "Il reste accroché au serveur",
@@ -154,7 +154,7 @@
   }
  ],
  "completer": {
-  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé web, arrête-le, puis relance-le.",
+  "consigne": "Lancer nginx en arrière-plan dans un conteneur appelé web, l'arrêter, puis le relancer.",
   "code": "docker run ___ --name web nginx\ndocker ___ web\ndocker ___ web",
   "trous": [
    {
@@ -210,7 +210,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé site.\nArrête-le, puis vérifie avec la liste de tous les conteneurs qu'il est bien arrêté.",
+  "consigne": "Lancer nginx en arrière-plan dans un conteneur appelé site.\nL'arrêter, puis vérifier avec la liste de tous les conteneurs qu'il est bien arrêté.",
   "indices": [
    "docker run -d --name site nginx",
    "docker stop site",

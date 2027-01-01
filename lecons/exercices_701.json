@@ -1,7 +1,7 @@
 [
  {
   "titre": "La dimension des villes",
-  "consigne": "Fais une dimension villes avec la seule colonne ville_client, sans répétition. Mets son nombre de lignes dans nb_villes.",
+  "consigne": "Faire une dimension villes avec la seule colonne ville_client, sans répétition. Mettre son nombre de lignes dans nb_villes.",
   "indice": "villes = export[[\"ville_client\"]].drop_duplicates(), puis nb_villes = len(villes)",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
   "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nvilles = export[[\"ville_client\"]].drop_duplicates()\nnb_villes = len(villes)\n",
@@ -28,7 +28,7 @@
    "requis": [
     [
      "drop_duplicates|nunique|unique",
-     "Retire les répétitions : drop_duplicates."
+     "Retirer les répétitions : drop_duplicates."
     ]
    ]
   },
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Les mesures d'une table de faits",
-  "consigne": "livraisons est déjà une table de faits. Calcule le poids total de chaque client_id, en liste dans l'ordre des clés : poids_par_client.",
+  "consigne": "livraisons est déjà une table de faits. Calculer le poids total de chaque client_id, en liste dans l'ordre des clés : poids_par_client.",
   "indice": "livraisons.groupby(\"client_id\")[\"poids\"].sum().tolist()",
   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
   "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\npoids_par_client = livraisons.groupby(\"client_id\")[\"poids\"].sum().tolist()\n",
@@ -58,7 +58,7 @@
    "requis": [
     [
      "groupby",
-     "Regroupe par client_id avec groupby."
+     "Regrouper par client_id avec groupby."
     ]
    ]
   },
@@ -67,7 +67,7 @@
  },
  {
   "titre": "Donner une clé à chaque client",
-  "consigne": "Fais la dimension clients (client et ville_client, sans répétition), puis ajoute client_id qui commence à 1. Termine par ids = clients[\"client_id\"].tolist() et noms = clients[\"client\"].tolist().",
+  "consigne": "Faire la dimension clients (client et ville_client, sans répétition), puis ajouter client_id qui commence à 1. Terminer par ids = clients[\"client_id\"].tolist() et noms = clients[\"client\"].tolist().",
   "indice": "N'oublie pas reset_index(drop=True) : sinon l'index garde les numéros de l'export (0, 1, 3…).",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
   "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nids = clients[\"client_id\"].tolist()\nnoms = clients[\"client\"].tolist()\n",
@@ -115,7 +115,7 @@
  },
  {
   "titre": "Remplacer le nom par la clé",
-  "consigne": "La dimension clients existe déjà dans clients.csv. Colle son client_id sur chaque ligne de l'export (le nom du client est dans la colonne client des deux tableaux). Termine par cles = faits[\"client_id\"].tolist().",
+  "consigne": "La dimension clients existe déjà dans clients.csv. Coller son client_id sur chaque ligne de l'export (le nom du client est dans la colonne client des deux tableaux). Terminer par cles = faits[\"client_id\"].tolist().",
   "indice": "faits = export.merge(clients, on=\"client\")",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
   "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\nfaits = export.merge(clients, on=\"client\")\ncles = faits[\"client_id\"].tolist()\n",
@@ -141,7 +141,7 @@
    "requis": [
     [
      "merge",
-     "Colle les deux tableaux avec merge."
+     "Coller les deux tableaux avec merge."
     ]
    ]
   },
@@ -150,7 +150,7 @@
  },
  {
   "titre": "Retrouver le nom à partir de la clé",
-  "consigne": "Les faits (livraisons) n'ont que client_id. Colle-leur la dimension clients, puis calcule le retard total de « Champagne Durand » : retard_durand.",
+  "consigne": "Les faits (livraisons) n'ont que client_id. Leur coller la dimension clients, puis calculer le retard total de « Champagne Durand » : retard_durand.",
   "indice": "etoile = livraisons.merge(clients, on=\"client_id\"), puis filtre etoile[\"client\"] == \"Champagne Durand\".",
   "code": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\n",
   "solution": "import pandas as pd\n\nlivraisons = pd.read_csv(\"donnees/entrepot/livraisons.csv\")\nclients = pd.read_csv(\"donnees/entrepot/clients.csv\")\netoile = livraisons.merge(clients, on=\"client_id\")\nretard_durand = etoile[etoile[\"client\"] == \"Champagne Durand\"][\"retard\"].sum()\n",
@@ -167,11 +167,11 @@
    "requis": [
     [
      "merge",
-     "Colle la dimension avec merge."
+     "Coller la dimension avec merge."
     ],
     [
      "Champagne Durand",
-     "Filtre sur le nom « Champagne Durand »."
+     "Filtrer sur le nom « Champagne Durand »."
     ]
    ]
   },
@@ -180,8 +180,8 @@
  },
  {
   "titre": "Deux dimensions d'un coup",
-  "consigne": "Range l'export avec deux dimensions : clients (client, ville_client, client_id) et chauffeurs (chauffeur, chauffeur_id). La table faits garde livraison, jour, client_id, chauffeur_id, poids et retard. Termine par colonnes = list(faits.columns) et cles = faits[\"chauffeur_id\"].tolist().",
-  "indice": "Fais chaque dimension comme dans la leçon, puis deux merge à la suite, puis choisis les colonnes.",
+  "consigne": "Ranger l'export avec deux dimensions : clients (client, ville_client, client_id) et chauffeurs (chauffeur, chauffeur_id). La table faits garde livraison, jour, client_id, chauffeur_id, poids et retard. Terminer par colonnes = list(faits.columns) et cles = faits[\"chauffeur_id\"].tolist().",
+  "indice": "Faire chaque dimension comme dans la leçon, puis deux merge à la suite, puis choisir les colonnes.",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
   "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nchauffeurs = export[[\"chauffeur\"]].drop_duplicates().reset_index(drop=True)\nchauffeurs[\"chauffeur_id\"] = chauffeurs.index + 1\nfaits = export.merge(clients, on=[\"client\", \"ville_client\"]).merge(chauffeurs, on=\"chauffeur\")\nfaits = faits[[\"livraison\", \"jour\", \"client_id\", \"chauffeur_id\", \"poids\", \"retard\"]]\ncolonnes = list(faits.columns)\ncles = faits[\"chauffeur_id\"].tolist()\n",
   "pourquoi": "C'est un vrai petit entrepôt : une table de faits au centre, et une dimension par question qu'on se pose (qui ? quel chauffeur ?).",

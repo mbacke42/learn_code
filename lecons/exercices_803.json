@@ -1,7 +1,7 @@
 [
  {
   "titre": "Les tailles",
-  "consigne": "Montre la liste détaillée de projet_livraisons/donnees.",
+  "consigne": "Montrer la liste détaillée de projet_livraisons/donnees.",
   "indice": "ls -l, puis le chemin.",
   "code": null,
   "solution": "ls -l projet_livraisons/donnees",
@@ -19,7 +19,7 @@
  },
  {
   "titre": "Tout, même caché",
-  "consigne": "Montre tout le contenu de Telechargements, même ce qui est caché.",
+  "consigne": "Montrer tout le contenu de Telechargements, même ce qui est caché.",
   "indice": "ls -a",
   "code": null,
   "solution": "ls -a Telechargements",
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Un seul arbre",
-  "consigne": "Dessine l'arbre du dossier donnees du projet.",
+  "consigne": "Dessiner l'arbre du dossier donnees du projet.",
   "indice": "tree, puis le chemin.",
   "code": null,
   "solution": "tree projet_livraisons/donnees",
@@ -73,7 +73,7 @@
  },
  {
   "titre": "Un fichier caché",
-  "consigne": "Crée un fichier caché .env dans projet_livraisons avec touch, puis montre tout le contenu du projet.",
+  "consigne": "Créer un fichier caché .env dans projet_livraisons avec touch, puis montrer tout le contenu du projet.",
   "indice": "touch projet_livraisons/.env, puis ls -a.",
   "code": null,
   "solution": "touch projet_livraisons/.env\nls -a projet_livraisons",
@@ -88,7 +88,7 @@
  },
  {
   "titre": "L'inventaire",
-  "consigne": "Dessine l'arbre de tout ton dossier personnel, puis la liste détaillée de projet_livraisons.",
+  "consigne": "Dessiner l'arbre de tout le dossier personnel, puis la liste détaillée de projet_livraisons.",
   "indice": "tree, puis ls -l projet_livraisons.",
   "code": null,
   "solution": "tree\nls -l projet_livraisons",

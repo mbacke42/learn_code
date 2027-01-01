@@ -4,10 +4,10 @@
   "etape": 3,
   "numero": 5,
   "titre": "Et pour prédire un nombre ?",
-  "intro": "Pour prédire un prix, la sortie est un seul neurone sans activation : il peut sortir n'importe quel nombre. La perte est l'erreur quadratique (MSE), et on suit aussi l'erreur absolue moyenne (MAE), plus facile à lire. C'est le Boston Housing de ton TP1 : le prix médian des logements d'un quartier, en milliers de dollars des années 1970.",
+  "intro": "Pour prédire un prix, la sortie est un seul neurone sans activation : il peut sortir n'importe quel nombre. La perte est l'erreur quadratique (MSE), et on suit aussi l'erreur absolue moyenne (MAE), plus facile à lire. C'est le Boston Housing du TP1 : le prix médian des logements d'un quartier, en milliers de dollars des années 1970.",
   "deja": "La MSE (506), la normalisation et le réseau Keras.",
   "nouveau": "La régression : Dense(1) sans activation, mean_squared_error, mean_absolute_error, et la comparaison à un modèle naïf.",
-  "objectif": "Compare l'erreur moyenne du réseau (environ 3.2) à celle d'un modèle naïf qui prédit toujours le prix moyen (7.0).",
+  "objectif": "Comparer l'erreur moyenne du réseau (environ 3.2) à celle d'un modèle naïf qui prédit toujours le prix moyen (7.0).",
   "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/logements.csv\")\nX = df.drop(columns=\"prix\").values\ny = df[\"prix\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(12,)))\nmodel.add(keras.layers.Dense(20, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\", metrics=[\"mean_absolute_error\"])\nhistorique = model.fit(X_train, y_train, epochs=100, batch_size=16, validation_split=0.2)\nmse, mae = model.evaluate(X_test, y_test)\nnaif = abs(y_test - y_train.mean()).mean()\nprint(mae, naif)\nprevus = model.predict(X_test[:5]).ravel()\nprint(prevus.round(1), y_test[:5])",
   "curseurs": [
     {
@@ -35,7 +35,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -45,7 +45,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -55,7 +55,7 @@
       "sans": "pd n'existe pas."
     },
     "3": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -65,7 +65,7 @@
       "sans": "le découpage plante."
     },
     "4": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -75,7 +75,7 @@
       "sans": "la normalisation plante."
     },
     "6": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -149,7 +149,7 @@
       "sans": "données brutes."
     },
     "13": {
-      "fr": "Transforme le test.",
+      "fr": "Transformer le test.",
       "morceaux": [
         [
           "transform",
@@ -199,7 +199,7 @@
       "sans": "pas de réponse."
     },
     "18": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "mean_squared_error",
@@ -213,7 +213,7 @@
       "sans": "fit refuse."
     },
     "19": {
-      "fr": "Entraîne 100 epochs.",
+      "fr": "Entraîner 100 epochs.",
       "morceaux": [
         [
           "validation_split=0.2",
@@ -223,7 +223,7 @@
       "sans": "pas d'apprentissage."
     },
     "20": {
-      "fr": "Mesure sur le test.",
+      "fr": "Mesurer sur le test.",
       "morceaux": [
         [
           "mse, mae",
@@ -247,14 +247,14 @@
       "sans": "on ne sait pas si le réseau fait mieux que rien."
     },
     "22": {
-      "fr": "Affiche les deux erreurs.",
+      "fr": "Afficher les deux erreurs.",
       "morceaux": [
         [
           "3.2",
           "environ, contre 7.0 pour le modèle naïf"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     },
     "23": {
       "fr": "Les prix prévus pour 5 quartiers.",
@@ -267,14 +267,14 @@
       "sans": "prevus n'existe pas."
     },
     "24": {
-      "fr": "Affiche prévu contre réel.",
+      "fr": "Afficher prévu contre réel.",
       "morceaux": [
         [
           "y_test[:5]",
           "les vrais prix"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -360,7 +360,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le réseau de régression.",
+    "consigne": "Compléter le réseau de régression.",
     "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/logements.csv\")\nX = df.drop(columns=\"prix\").values\ny = df[\"prix\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(12,)))\nmodel.add(keras.layers.Dense(20, activation=\"relu\"))\nmodel.add(keras.layers.Dense(___))\nmodel.compile(loss=\"___\", optimizer=\"adam\", metrics=[\"mean_absolute_error\"])\nhistorique = model.fit(X_train, y_train, epochs=100, batch_size=16, validation_split=0.2)\nmse, mae = model.evaluate(X_test, y_test)\nnaif = abs(y_test - y_train.___()).mean()\nprint(mae, naif)\nprevus = model.predict(X_test[:5]).ravel()\nprint(prevus.round(1), y_test[:5])",
     "trous": [
       {
@@ -386,7 +386,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais toutes ses prévisions sont proches de 1. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais toutes ses prévisions sont proches de 1. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/logements.csv\")\nX = df.drop(columns=\"prix\").values\ny = df[\"prix\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(12,)))\nmodel.add(keras.layers.Dense(20, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\", metrics=[\"mean_absolute_error\"])\nhistorique = model.fit(X_train, y_train, epochs=100, batch_size=16, validation_split=0.2)\nmse, mae = model.evaluate(X_test, y_test)\nnaif = abs(y_test - y_train.mean()).mean()\nprint(mae, naif)\nprevus = model.predict(X_test[:5]).ravel()\nprint(prevus.round(1), y_test[:5])",
       "exercice": {
         "entrees": {},
@@ -427,21 +427,21 @@
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "fit_transform\\(\\s*X\\s*\\)",
-            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
           ]
         ],
         "hors_bornes": {
-          "mae": "L'erreur moyenne est trop grande. Vérifie la sortie (une régression n'a pas d'activation) et la normalisation."
+          "mae": "L'erreur moyenne est trop grande. Vérifier la sortie (une régression n'a pas d'activation) et la normalisation."
         },
         "bravo": "Réparé : une régression n'a pas d'activation en sortie, pour pouvoir sortir n'importe quel prix."
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais sa perte n'est pas faite pour un prix. Répare-le.",
+      "consigne": "Celui-ci tourne, mais sa perte n'est pas faite pour un prix. Le réparer.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/logements.csv\")\nX = df.drop(columns=\"prix\").values\ny = df[\"prix\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(12,)))\nmodel.add(keras.layers.Dense(20, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"mean_absolute_error\"])\nhistorique = model.fit(X_train, y_train, epochs=100, batch_size=16, validation_split=0.2)\nmse, mae = model.evaluate(X_test, y_test)\nnaif = abs(y_test - y_train.mean()).mean()\nprint(mae, naif)\nprevus = model.predict(X_test[:5]).ravel()\nprint(prevus.round(1), y_test[:5])",
       "exercice": {
         "entrees": {},
@@ -482,22 +482,22 @@
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "fit_transform\\(\\s*X\\s*\\)",
-            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
           ]
         ],
         "hors_bornes": {
-          "mae": "L'erreur moyenne est trop grande. Vérifie la sortie (une régression n'a pas d'activation) et la normalisation."
+          "mae": "L'erreur moyenne est trop grande. Vérifier la sortie (une régression n'a pas d'activation) et la normalisation."
         },
         "bravo": "Réparé : binary_crossentropy attend des réponses 0 ou 1. Pour un nombre, c'est la MSE."
       }
     }
   ],
   "ecrire": {
-    "consigne": "Un réseau plus profond sur les logements. Après keras.utils.set_random_seed(1), le même découpage et la même normalisation, construis Dense(32, relu), Dense(16, relu), puis Dense(1) sans activation. mean_squared_error, adam, mean_absolute_error, 100 epochs par paquets de 16 avec validation_split=0.2. Range l'erreur absolue moyenne sur le test dans mae et affiche-la.",
+    "consigne": "Un réseau plus profond sur les logements. Après keras.utils.set_random_seed(1), le même découpage et la même normalisation, construire Dense(32, relu), Dense(16, relu), puis Dense(1) sans activation. mean_squared_error, adam, mean_absolute_error, 100 epochs par paquets de 16 avec validation_split=0.2. Ranger l'erreur absolue moyenne sur le test dans mae et l'afficher.",
     "indices": [
       "Deux couches cachées : 32 puis 16 neurones.",
       "La sortie : keras.layers.Dense(1)",
@@ -547,11 +547,11 @@
         ],
         [
           "\\.fit\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ],
         [
           "fit_transform\\(\\s*X\\s*\\)",
-          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
         ]
       ],
       "bravo": "C'est juste : une erreur moyenne d'environ 2.5, soit environ 2500 dollars."

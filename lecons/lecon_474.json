@@ -10,13 +10,13 @@
  "numero": 4,
  "titre": "Comment relire l'historique ?",
  "sujet": "git log, --oneline, git show, HEAD~1",
- "intro": "L'historique, c'est la liste des commits, du plus récent au plus ancien. Chacun a un identifiant unique (son hash), un auteur, une date et un message. git log le montre ; git show montre le détail d'un commit, ligne par ligne. HEAD désigne le commit où tu es ; HEAD~1 celui d'avant, HEAD~2 encore avant.",
+ "intro": "L'historique, c'est la liste des commits, du plus récent au plus ancien. Chacun a un identifiant unique (son hash), un auteur, une date et un message. git log le montre ; git show montre le détail d'un commit, ligne par ligne. HEAD désigne le commit où on est ; HEAD~1 celui d'avant, HEAD~2 encore avant.",
  "deja": "git add et git commit. Le dépôt a déjà quatre commits : le README et le script, la lecture des données, le nettoyage, le calcul.",
  "nouveau": "git log, git log --oneline, -n, git show, HEAD et HEAD~1, et l'historique d'un seul fichier.",
  "code": "git log\ngit log --oneline\ngit log --oneline -n 2\ngit show HEAD~1\ngit log --oneline -- README.md",
  "explications": {
   "1": {
-   "fr": "L'historique complet, du plus récent au plus ancien : pour chaque commit, son hash (40 caractères), l'auteur, la date et le message. (HEAD -> main) marque où tu es.",
+   "fr": "L'historique complet, du plus récent au plus ancien : pour chaque commit, son hash (40 caractères), l'auteur, la date et le message. (HEAD -> main) marque où on est.",
    "morceaux": [
     [
      "git log",
@@ -28,10 +28,10 @@
     ],
     [
      "HEAD -> main",
-     "tu es sur la branche main, au dernier commit"
+     "on est sur la branche main, au dernier commit"
     ]
    ],
-   "sans": "tu ne vois pas ce qui s'est passé dans le projet."
+   "sans": "on ne voit pas ce qui s'est passé dans le projet."
   },
   "2": {
    "fr": "La version courte : une ligne par commit, le hash raccourci à 7 caractères puis le message. C'est celle qu'on tape le plus souvent.",
@@ -73,7 +73,7 @@
      "ajoutée par ce commit ; - ligne : enlevée"
     ]
    ],
-   "sans": "tu sais qu'un commit existe, mais pas ce qu'il a changé."
+   "sans": "on sait qu'un commit existe, mais pas ce qu'il a changé."
   },
   "5": {
    "fr": "L'historique d'un seul fichier : seulement les commits qui ont changé README.md. Ici, un seul : celui qui l'a créé.",
@@ -83,7 +83,7 @@
      "seulement les commits qui touchent ce fichier"
     ]
    ],
-   "sans": "tu cherches à la main qui a modifié un fichier."
+   "sans": "on cherche à la main qui a modifié un fichier."
   }
  },
  "deviner": [
@@ -113,11 +113,11 @@
    "question": "Quel commit montre-t-il ?",
    "choix": [
     [
-     "Calcule le retard moyen",
+     "Calculer le retard moyen",
      "Non : c'est HEAD lui-même."
     ],
     [
-     "Enlève les retards négatifs",
+     "Enlever les retards négatifs",
      "Non : c'est HEAD~1."
     ],
     [
@@ -169,7 +169,7 @@
   }
  ],
  "completer": {
-  "consigne": "Affiche l'historique en une ligne par commit, puis le détail du dernier commit.",
+  "consigne": "Afficher l'historique en une ligne par commit, puis le détail du dernier commit.",
   "code": "git log ___\ngit ___ HEAD",
   "trous": [
    {
@@ -214,7 +214,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Affiche les 3 derniers commits, une ligne chacun, puis le détail du tout premier commit du dépôt (trois avant HEAD).",
+  "consigne": "Afficher les 3 derniers commits, une ligne chacun, puis le détail du tout premier commit du dépôt (trois avant HEAD).",
   "indices": [
    "git log --oneline -n 3",
    "Trois avant HEAD : HEAD~3."
@@ -222,7 +222,7 @@
   "exercice": {
    "git": true,
    "solution": "git log --oneline -n 3\ngit show HEAD~3",
-   "bravo": "C'est juste : tu sais remonter le temps dans l'historique.",
+   "bravo": "C'est juste : on sait remonter le temps dans l'historique.",
    "sortie": [
     "^[0-9a-f]{7} (\\([^)]*\\) )?Calcule le retard moyen",
     "^\\+# Retards de livraison"

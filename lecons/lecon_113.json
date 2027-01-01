@@ -4,13 +4,13 @@
  "etape": 4,
  "numero": 3,
  "titre": "Comment garder seulement ce qui m'intéresse ?",
- "intro": "Un vrai fichier a souvent 30 colonnes, et tu en utilises trois. Choisir ses colonnes rend tout plus lisible.",
+ "intro": "Un vrai fichier a souvent 30 colonnes, et on en utilise trois. Choisir ses colonnes rend tout plus lisible.",
  "deja": "Ouvrir un fichier et connaître ses colonnes.",
  "nouveau": "Prendre une colonne, en prendre plusieurs, et calculer sur l'une d'elles.",
  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nretards = commandes[\"retard\"]\npetit = commandes[[\"ville\", \"retard\"]]\nmoyenne = commandes[\"retard\"].mean()\nprint(moyenne)",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -62,7 +62,7 @@
    "sans": "petit n'existe pas, mais le reste marche."
   },
   "6": {
-   "fr": "Calcule la moyenne d'une colonne.",
+   "fr": "Calculer la moyenne d'une colonne.",
    "morceaux": [
     [
      "commandes[\"retard\"]",
@@ -76,14 +76,14 @@
    "sans": "moyenne n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Affiche la moyenne.",
+   "fr": "Afficher la moyenne.",
    "morceaux": [
     [
      "moyenne",
      "en minutes"
     ]
    ],
-   "sans": "le calcul est fait, mais tu ne vois rien."
+   "sans": "le calcul est fait, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -197,7 +197,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code plante quand il choisit les colonnes. Lis l'erreur, puis répare-le.",
+   "consigne": "Ce code plante quand il choisit les colonnes. Lire l'erreur, puis le réparer.",
    "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\npetit = commandes[\"ville\", \"retard\"]\nprint(petit)",
    "exercice": {
     "entrees": {},
@@ -290,7 +290,7 @@
      "moyenne"
     ],
     "erreurs": [],
-    "bravo": "Réparé : la ligne 4 remplaçait le tableau complet par un plus petit. Donne un autre nom au résultat.",
+    "bravo": "Réparé : la ligne 4 remplaçait le tableau complet par un plus petit. Donner un autre nom au résultat.",
     "fichiers": [
      "donnees/commandes.csv"
     ]
@@ -325,7 +325,7 @@
       "message": "1785, c'est le total des distances. Quelle colonne contient les poids ?"
      }
     ],
-    "bravo": "Réparé. Python ne pouvait pas deviner que c'était la mauvaise colonne : c'est à toi de vérifier.",
+    "bravo": "Réparé. Python ne pouvait pas deviner que c'était la mauvaise colonne : il faut vérifier.",
     "fichiers": [
      "donnees/commandes.csv"
     ]
@@ -333,7 +333,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/commandes.csv dans commandes. Fabrique un tableau fiche avec les colonnes ville et poids. Range le plus grand poids dans poids_max, puis affiche-le.",
+  "consigne": "Lire donnees/commandes.csv dans commandes. Fabriquer un tableau fiche avec les colonnes ville et poids. Ranger le plus grand poids dans poids_max, puis l'afficher.",
   "indices": [
    "Les deux premières lignes sont les mêmes que dans la leçon.",
    "fiche = commandes[[\"ville\", \"poids\"]]",
@@ -406,10 +406,10 @@
     {
      "nom": "poids_max",
      "valeur": 470,
-     "message": "470, c'est la plus grande distance. Prends la colonne poids."
+     "message": "470, c'est la plus grande distance. Prendre la colonne poids."
     }
    ],
-   "bravo": "C'est juste, et ça marche aussi avec un autre fichier : je l'ai essayé.",
+   "bravo": "C'est juste, et ça marche aussi avec un autre fichier : c'est vérifié.",
    "fichiers": [
     "donnees/commandes.csv"
    ]

@@ -15,7 +15,7 @@
    "curl http://localhost:3000"
   ]
  },
- "intro": "Un vrai projet de data, c'est souvent plusieurs programmes : une base de données, un outil de tableaux de bord, une API, un traitement. Plutôt que d'enchaîner les docker run avec toutes leurs options, on les décrit une fois dans compose.yaml, et une seule commande lance tout. Ici, l'appli lance pour toi docker compose up -d, puis docker compose ps et un curl.",
+ "intro": "Un vrai projet de data, c'est souvent plusieurs programmes : une base de données, un outil de tableaux de bord, une API, un traitement. Plutôt que d'enchaîner les docker run avec toutes leurs options, on les décrit une fois dans compose.yaml, et une seule commande lance tout. Ici, l'appli lance docker compose up -d, puis docker compose ps et un curl.",
  "deja": "docker run avec -p, -e et -v (étape « Docker : ports, variables et volumes »).",
  "nouveau": "Écrire un compose.yaml : un bloc par service, avec image, environment, ports, volumes et depends_on, et les volumes déclarés tout en bas.",
  "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:",
@@ -53,7 +53,7 @@
    "sans": "il n'y a pas de base."
   },
   "9": {
-   "fr": "Le service tableau : Metabase, joignable sur le port 3000 de ton ordinateur, lancé après base.",
+   "fr": "Le service tableau : Metabase, joignable sur le port 3000 de l'ordinateur, lancé après base.",
    "morceaux": [
     [
      "ports:",
@@ -150,7 +150,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le projet : une base, et un tableau de bord sur le port 3000 lancé après elle.",
+  "consigne": "Compléter le projet : une base, et un tableau de bord sur le port 3000 lancé après elle.",
   "code": "services:\n  base:\n    ___: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n  tableau:\n    image: metabase/metabase\n    ___:\n      - \"3000:3000\"\n    ___:\n      - base",
   "trous": [
    {
@@ -176,7 +176,7 @@
  },
  "reparer": [
   {
-   "consigne": "Compose refuse ce fichier. Lis l'erreur : un volume utilisé doit être déclaré.",
+   "consigne": "Compose refuse ce fichier. Lire l'erreur : un volume utilisé doit être déclaré.",
    "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:3000\"\n    depends_on:\n      - base",
    "exercice": {
     "docker": true,
@@ -191,7 +191,7 @@
    }
   },
   {
-   "consigne": "Metabase écoute sur le port 3000 dans son conteneur, mais curl ne reçoit rien sur le port 3000 de ton ordinateur.",
+   "consigne": "Metabase écoute sur le port 3000 dans son conteneur, mais curl ne reçoit rien sur le port 3000 de l'ordinateur.",
    "code": "services:\n  base:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: livraisons\n    volumes:\n      - donnees:/var/lib/postgresql/data\n  tableau:\n    image: metabase/metabase\n    ports:\n      - \"3000:8080\"\n    depends_on:\n      - base\n\nvolumes:\n  donnees:",
    "exercice": {
     "docker": true,
@@ -222,7 +222,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris un compose.yaml avec deux services :\ndb : postgres:16, mot de passe secret (POSTGRES_PASSWORD), ses données dans un volume nommé pgdata ;\nnotebook : jupyter/scipy-notebook, joignable sur le port 8888, lancé après db.\nN'oublie pas de déclarer le volume.",
+  "consigne": "Écrire un compose.yaml avec deux services :\ndb : postgres:16, mot de passe secret (POSTGRES_PASSWORD), ses données dans un volume nommé pgdata ;\nnotebook : jupyter/scipy-notebook, joignable sur le port 8888, lancé après db.\nN'oublie pas de déclarer le volume.",
   "indices": [
    "services:, puis db: et notebook: décalés de deux espaces",
    "volumes:\n      - pgdata:/var/lib/postgresql/data",

@@ -1,7 +1,7 @@
 [
  {
-  "titre": "Ton premier parametrize",
-  "consigne": "Écris test_prix paramétré avec les cas (0, 5), (20, 7) et (100, 15).",
+  "titre": "Le premier parametrize",
+  "consigne": "Écrire test_prix paramétré avec les cas (0, 5), (20, 7) et (100, 15).",
   "indice": "@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (20, 7), (100, 15)])",
   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (20, 7), (100, 15)])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)\n",
@@ -13,7 +13,7 @@
    "requis": [
     [
      "parametrize",
-     "Utilise parametrize."
+     "Utiliser parametrize."
     ],
     [
      "\\(100,\\s*15\\)",
@@ -27,7 +27,7 @@
  },
  {
   "titre": "Trois paramètres",
-  "consigne": "Teste en_retard avec un test paramétré à trois paramètres (minutes, seuil, attendu), qui attrape ses trois versions cassées.",
+  "consigne": "Tester en_retard avec un test paramétré à trois paramètres (minutes, seuil, attendu), qui attrape ses trois versions cassées.",
   "indice": "Les cas : pile au seuil, juste après, et un autre seuil.",
   "code": "import pytest\n\n\ndef en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\n@pytest.mark.parametrize(\"minutes, seuil, attendu\", [\n    (10, 10, False),\n    (11, 10, True),\n    (20, 30, False),\n])\ndef test_en_retard(minutes, seuil, attendu):\n    assert en_retard(minutes, seuil) is attendu\n",
@@ -54,7 +54,7 @@
    "requis": [
     [
      "parametrize",
-     "Utilise parametrize."
+     "Utiliser parametrize."
     ]
    ]
   },
@@ -62,8 +62,8 @@
   "niveau": "Échauffement"
  },
  {
-  "titre": "Ajoute un cas",
-  "consigne": "Le test paramétré oublie le cas d'un colis pile à 500 kg. Ajoute (500, \"moyen\") à la liste pour attraper la version cassée.",
+  "titre": "Ajouter un cas",
+  "consigne": "Le test paramétré oublie le cas d'un colis pile à 500 kg. Ajouter (500, \"moyen\") à la liste pour attraper la version cassée.",
   "indice": "Une ligne de plus dans la liste.",
   "code": "import pytest\n\n\ndef categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(10, \"léger\"), (100, \"moyen\"), (900, \"lourd\")])\ndef test_categorie(poids, attendu):\n    assert categorie(poids) == attendu\n",
   "solution": "import pytest\n\n\ndef categorie(poids):\n    if poids <= 50:\n        return \"léger\"\n    if poids <= 500:\n        return \"moyen\"\n    return \"lourd\"\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(10, \"léger\"), (100, \"moyen\"), (500, \"moyen\"), (900, \"lourd\")])\ndef test_categorie(poids, attendu):\n    assert categorie(poids) == attendu\n",
@@ -85,7 +85,7 @@
  },
  {
   "titre": "Des cas avec None",
-  "consigne": "Teste moyenne_retard avec un test paramétré : [10, 20] donne 15, [] donne 0, [10, None, 20] donne 15, [None] donne 0.",
+  "consigne": "Tester moyenne_retard avec un test paramétré : [10, 20] donne 15, [] donne 0, [10, None, 20] donne 15, [None] donne 0.",
   "indice": "Chaque cas : (retards, attendu).",
   "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\nimport pytest\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\n@pytest.mark.parametrize(\"retards, attendu\", [([10, 20], 15), ([], 0), ([10, None, 20], 15), ([None], 0)])\ndef test_moyenne(retards, attendu):\n    assert moyenne_retard(retards) == attendu\n",
@@ -98,7 +98,7 @@
    "requis": [
     [
      "parametrize",
-     "Utilise parametrize."
+     "Utiliser parametrize."
     ]
    ],
    "fonction": "moyenne_retard",
@@ -118,7 +118,7 @@
  },
  {
   "titre": "Des erreurs paramétrées",
-  "consigne": "verifier_poids lève une ValueError pour un poids négatif ou de plus de 2000 kg. Écris test_poids_refuse, paramétré sur -1, -100 et 2001, qui vérifie l'erreur.",
+  "consigne": "verifier_poids lève une ValueError pour un poids négatif ou de plus de 2000 kg. Écrire test_poids_refuse, paramétré sur -1, -100 et 2001, qui vérifie l'erreur.",
   "indice": "@pytest.mark.parametrize(\"poids\", [-1, -100, 2001]) puis with pytest.raises(ValueError):",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0 or poids > 2000:\n        raise ValueError(\"poids impossible\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0 or poids > 2000:\n        raise ValueError(\"poids impossible\")\n    return poids\n\n\n@pytest.mark.parametrize(\"poids\", [-1, -100, 2001])\ndef test_poids_refuse(poids):\n    with pytest.raises(ValueError):\n        verifier_poids(poids)\n",
@@ -131,11 +131,11 @@
    "requis": [
     [
      "parametrize",
-     "Utilise parametrize."
+     "Utiliser parametrize."
     ],
     [
      "raises",
-     "Vérifie l'erreur avec pytest.raises."
+     "Vérifier l'erreur avec pytest.raises."
     ]
    ],
    "fonction": "verifier_poids",
@@ -151,7 +151,7 @@
  },
  {
   "titre": "Des noms lisibles",
-  "consigne": "Donne un nom à chaque cas avec ids=[\"vide\", \"court\", \"long\"] : le rapport affichera test_prix[vide] au lieu de test_prix[0-5].",
+  "consigne": "Donner un nom à chaque cas avec ids=[\"vide\", \"court\", \"long\"] : le rapport affichera test_prix[vide] au lieu de test_prix[0-5].",
   "indice": "parametrize(\"poids, attendu\", [...], ids=[\"vide\", \"court\", \"long\"])",
   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (10, 6), (100, 15)])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)\n",
   "solution": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\n@pytest.mark.parametrize(\"poids, attendu\", [(0, 5), (10, 6), (100, 15)], ids=[\"vide\", \"court\", \"long\"])\ndef test_prix(poids, attendu):\n    assert prix_livraison(poids) == pytest.approx(attendu)\n",
@@ -163,7 +163,7 @@
    "requis": [
     [
      "ids\\s*=\\s*\\[",
-     "Ajoute ids=[…]."
+     "Ajouter ids=[…]."
     ]
    ]
   },

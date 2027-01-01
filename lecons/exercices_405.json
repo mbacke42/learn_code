@@ -1,7 +1,7 @@
 [
   {
     "titre": "Le classement de chaque chauffeur",
-    "consigne": "Pour chaque livraison qui a un chauffeur, affiche nom (celui du chauffeur), id, prix, rang (son rang parmi les livraisons de ce chauffeur, de la plus chère à la moins chère, puis par id) et meilleur : le prix le plus élevé de ce chauffeur.\nRange par nom, puis par rang.",
+    "consigne": "Pour chaque livraison qui a un chauffeur, afficher nom (celui du chauffeur), id, prix, rang (son rang parmi les livraisons de ce chauffeur, de la plus chère à la moins chère, puis par id) et meilleur : le prix le plus élevé de ce chauffeur.\nRanger par nom, puis par rang.",
     "indice": "Deux OVER différents : l'un avec ORDER BY, l'autre sans.",
     "code": null,
     "solution": "SELECT ch.nom, l.id, l.prix,\n    ROW_NUMBER() OVER (PARTITION BY ch.id ORDER BY l.prix DESC, l.id) AS rang,\n    MAX(l.prix) OVER (PARTITION BY ch.id) AS meilleur\nFROM livraisons AS l\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nORDER BY ch.nom, rang",
@@ -18,11 +18,11 @@
   },
   {
     "titre": "La part de chaque livraison",
-    "consigne": "Pour chaque livraison, affiche client_id, id, prix, part (le pourcentage du total de son client, arrondi à une décimale) et part_totale, le pourcentage du total de l'entreprise, arrondi à une décimale.\nRange par client_id, puis par id.",
+    "consigne": "Pour chaque livraison, afficher client_id, id, prix, part (le pourcentage du total de son client, arrondi à une décimale) et part_totale, le pourcentage du total de l'entreprise, arrondi à une décimale.\nRanger par client_id, puis par id.",
     "indice": "Une fenêtre par client, et une fenêtre vide pour toute l'entreprise.",
     "code": null,
     "solution": "SELECT client_id, id, prix,\n    ROUND(100.0 * prix / SUM(prix) OVER (PARTITION BY client_id), 1) AS part,\n    ROUND(100.0 * prix / SUM(prix) OVER (), 1) AS part_totale\nFROM livraisons\nORDER BY client_id, id",
-    "pourquoi": "OVER () avec des parenthèses vides veut dire « toutes les lignes ». Compare avec l'exercice sur les secteurs de la leçon précédente : c'est bien plus court.",
+    "pourquoi": "OVER () avec des parenthèses vides veut dire « toutes les lignes ». Comparer avec l'exercice sur les secteurs de la leçon précédente : c'est bien plus court.",
     "exercice": {
       "sql": true,
       "solution": "SELECT client_id, id, prix,\n    ROUND(100.0 * prix / SUM(prix) OVER (PARTITION BY client_id), 1) AS part,\n    ROUND(100.0 * prix / SUM(prix) OVER (), 1) AS part_totale\nFROM livraisons\nORDER BY client_id, id",
@@ -35,8 +35,8 @@
   },
   {
     "titre": "Les deux pires retards de chacun",
-    "consigne": "Pour chaque client, garde ses deux plus grands retards connus. À égalité, le plus petit id passe en premier.\nAffiche nom, id, retard et rang. Range par nom, puis par rang.",
-    "indice": "Calcule le rang dans un WITH, puis garde rang <= 2.",
+    "consigne": "Pour chaque client, garder ses deux plus grands retards connus. À égalité, le plus petit id passe en premier.\nAfficher nom, id, retard et rang. Ranger par nom, puis par rang.",
+    "indice": "Calculer le rang dans un WITH, puis garder rang <= 2.",
     "code": null,
     "solution": "WITH rangees AS (\n    SELECT client_id, id, retard,\n        ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY retard DESC, id) AS rang\n    FROM livraisons\n    WHERE retard IS NOT NULL\n)\nSELECT c.nom, r.id, r.retard, r.rang\nFROM rangees AS r\nJOIN clients AS c ON c.id = r.client_id\nWHERE r.rang <= 2\nORDER BY c.nom, r.rang",
     "pourquoi": "Le filtre sur les NULL doit être dans le WITH. Selon la base, un ORDER BY retard DESC peut placer les cases vides en premier, et elles prendraient les bons rangs.",
@@ -52,7 +52,7 @@
   },
   {
     "titre": "Le rythme des commandes",
-    "consigne": "Pour chaque client livré, on veut savoir combien de jours séparent ses livraisons.\nAffiche nom, id, jour, attente : le nombre de jours depuis sa livraison précédente, et alerte, qui vaut « oui » si l'attente dépasse 10 jours et « non » sinon, y compris pour la première livraison.\nRange par nom, puis par jour, puis par id.",
+    "consigne": "Pour chaque client livré, on veut savoir combien de jours séparent ses livraisons.\nAfficher nom, id, jour, attente : le nombre de jours depuis sa livraison précédente, et alerte, qui vaut « oui » si l'attente dépasse 10 jours et « non » sinon, y compris pour la première livraison.\nRanger par nom, puis par jour, puis par id.",
     "indice": "jour - LAG(jour) OVER ( … ) donne un nombre de jours.",
     "code": null,
     "solution": "WITH suivies AS (\n    SELECT client_id, id, jour,\n        jour - LAG(jour) OVER (PARTITION BY client_id ORDER BY jour, id) AS attente\n    FROM livraisons\n)\nSELECT c.nom, s.id, s.jour, s.attente, CASE WHEN s.attente > 10 THEN 'oui' ELSE 'non' END AS alerte\nFROM suivies AS s\nJOIN clients AS c ON c.id = s.client_id\nORDER BY c.nom, s.jour, s.id",
@@ -69,7 +69,7 @@
   },
   {
     "titre": "Le chiffre d'affaires cumulé",
-    "consigne": "Construis la courbe du mois de novembre 2026, jour par jour.\nAffiche jour, ca (le total de ce jour), cumul (depuis le début du mois) et avancement, le pourcentage du total de novembre déjà atteint, arrondi à une décimale.\nUne seule ligne par jour de livraison. Range par jour.",
+    "consigne": "Construire la courbe du mois de novembre 2026, jour par jour.\nAfficher jour, ca (le total de ce jour), cumul (depuis le début du mois) et avancement, le pourcentage du total de novembre déjà atteint, arrondi à une décimale.\nUne seule ligne par jour de livraison. Ranger par jour.",
     "indice": "D'abord un total par jour dans WITH, puis le cumul.",
     "code": null,
     "solution": "WITH par_jour AS (\n    SELECT jour, SUM(prix) AS ca\n    FROM livraisons\n    WHERE jour BETWEEN '2026-11-01' AND '2026-11-30'\n    GROUP BY jour\n)\nSELECT jour, ca,\n    SUM(ca) OVER (ORDER BY jour) AS cumul,\n    ROUND(100.0 * SUM(ca) OVER (ORDER BY jour) / SUM(ca) OVER (), 1) AS avancement\nFROM par_jour\nORDER BY jour",
@@ -86,7 +86,7 @@
   },
   {
     "titre": "La tendance des retards",
-    "consigne": "Un seul mauvais jour ne veut rien dire. Pour chaque chauffeur, calcule une moyenne mobile : la livraison en cours et les deux d'avant, parmi celles dont le retard est connu.\nAffiche nom, id, retard, mobile (arrondie à une décimale) et vues, le nombre de livraisons utilisées dans cette moyenne.\nL'ordre des livraisons est le jour, puis l'id. Range par nom, puis dans cet ordre.",
+    "consigne": "Un seul mauvais jour ne veut rien dire. Pour chaque chauffeur, calculer une moyenne mobile : la livraison en cours et les deux d'avant, parmi celles dont le retard est connu.\nAfficher nom, id, retard, mobile (arrondie à une décimale) et vues, le nombre de livraisons utilisées dans cette moyenne.\nL'ordre des livraisons est le jour, puis l'id. Ranger par nom, puis dans cet ordre.",
     "indice": null,
     "code": null,
     "solution": "SELECT ch.nom, l.id, l.retard,\n    ROUND(AVG(l.retard) OVER (PARTITION BY ch.id ORDER BY l.jour, l.id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS mobile,\n    COUNT(*) OVER (PARTITION BY ch.id ORDER BY l.jour, l.id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS vues\nFROM livraisons AS l\nJOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\nWHERE l.retard IS NOT NULL\nORDER BY ch.nom, l.jour, l.id",
@@ -103,7 +103,7 @@
   },
   {
     "titre": "La dernière livraison de chaque client",
-    "consigne": "Affiche tous les clients, même ceux qui n'ont jamais été livrés, avec le détail de leur dernière livraison (le jour le plus récent, puis le plus grand id).\nColonnes : nom, derniere (l'id), jour, prix et chauffeur, qui vaut « inconnu » si la livraison n'a pas de chauffeur, ou s'il n'y a pas de livraison.\nRange par nom.",
+    "consigne": "Afficher tous les clients, même ceux qui n'ont jamais été livrés, avec le détail de leur dernière livraison (le jour le plus récent, puis le plus grand id).\nColonnes : nom, derniere (l'id), jour, prix et chauffeur, qui vaut « inconnu » si la livraison n'a pas de chauffeur, ou s'il n'y a pas de livraison.\nRanger par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH rangees AS (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY jour DESC, id DESC) AS rang\n    FROM livraisons\n)\nSELECT c.nom, r.id AS derniere, r.jour, r.prix, COALESCE(ch.nom, 'inconnu') AS chauffeur\nFROM clients AS c\nLEFT JOIN rangees AS r ON r.client_id = c.id AND r.rang = 1\nLEFT JOIN chauffeurs AS ch ON ch.id = r.chauffeur_id\nORDER BY c.nom",
@@ -115,7 +115,7 @@
       "pieges": [
         [
           "WITH rangees AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY client_id ORDER BY jour DESC, id DESC) AS rang FROM livraisons) SELECT c.nom, r.id AS derniere, r.jour, r.prix, COALESCE(ch.nom, 'inconnu') AS chauffeur FROM clients AS c LEFT JOIN rangees AS r ON r.client_id = c.id LEFT JOIN chauffeurs AS ch ON ch.id = r.chauffeur_id WHERE r.rang = 1",
-          "Un client jamais livré a disparu : sa condition rang = 1 n'est pas vraie. Mets-la dans ON."
+          "Un client jamais livré a disparu : sa condition rang = 1 n'est pas vraie. La mettre dans ON."
         ]
       ],
       "bravo": "Juste : aucun client oublié, et une seule ligne pour chacun."
@@ -125,7 +125,7 @@
   },
   {
     "titre": "Les trois plus courtes distances",
-    "consigne": "Trouve toutes les livraisons dont la distance fait partie des trois plus petites distances différentes.\nAffiche id, distance, rang (1 pour la plus courte, sans trou après une égalité) et ex_aequo : le nombre de livraisons qui ont exactement cette distance.\nRange par distance, puis par id.",
+    "consigne": "Trouver toutes les livraisons dont la distance fait partie des trois plus petites distances différentes.\nAfficher id, distance, rang (1 pour la plus courte, sans trou après une égalité) et ex_aequo : le nombre de livraisons qui ont exactement cette distance.\nRanger par distance, puis par id.",
     "indice": null,
     "code": null,
     "solution": "WITH classees AS (\n    SELECT id, distance,\n        DENSE_RANK() OVER (ORDER BY distance) AS rang,\n        COUNT(*) OVER (PARTITION BY distance) AS ex_aequo\n    FROM livraisons\n)\nSELECT id, distance, rang, ex_aequo\nFROM classees\nWHERE rang <= 3\nORDER BY distance, id",
@@ -147,7 +147,7 @@
   },
   {
     "titre": "Trois retards qui montent",
-    "consigne": "Question d'entretien : trouve les livraisons où le retard augmente pour la deuxième fois de suite, chez le même chauffeur. Autrement dit, son retard est plus grand que celui d'avant, qui était lui-même plus grand que celui d'encore avant.\nNe regarde que les retards connus, rangés par jour, puis par id.\nAffiche nom, id, avant2, avant1 et retard. Range par id.\nUn outil en plus : LAG(retard, 2) remonte de deux lignes.",
+    "consigne": "Question d'entretien : trouver les livraisons où le retard augmente pour la deuxième fois de suite, chez le même chauffeur. Autrement dit, son retard est plus grand que celui d'avant, qui était lui-même plus grand que celui d'encore avant.\nNe regarde que les retards connus, rangés par jour, puis par id.\nAfficher nom, id, avant2, avant1 et retard. Ranger par id.\nUn outil en plus : LAG(retard, 2) remonte de deux lignes.",
     "indice": null,
     "code": null,
     "solution": "WITH suivies AS (\n    SELECT chauffeur_id, id, retard,\n        LAG(retard, 2) OVER (PARTITION BY chauffeur_id ORDER BY jour, id) AS avant2,\n        LAG(retard, 1) OVER (PARTITION BY chauffeur_id ORDER BY jour, id) AS avant1\n    FROM livraisons\n    WHERE retard IS NOT NULL\n)\nSELECT ch.nom, s.id, s.avant2, s.avant1, s.retard\nFROM suivies AS s\nJOIN chauffeurs AS ch ON ch.id = s.chauffeur_id\nWHERE s.retard > s.avant1 AND s.avant1 > s.avant2\nORDER BY s.id",
@@ -164,7 +164,7 @@
   },
   {
     "titre": "Le tableau de bord des agences",
-    "consigne": "Construis le tableau mensuel du directeur.\nPour chaque mois (2026-11) et chaque agence qui a livré ce mois-là, affiche mois, agence, ca, rang (celui de l'agence dans le mois, 1 pour le plus gros ca), avant (son ca du mois précédent dans ce tableau) et evolution : la hausse ou la baisse en pourcentage, arrondie à une décimale.\nRange par mois, puis par rang, puis par agence.",
+    "consigne": "Construire le tableau mensuel du directeur.\nPour chaque mois (2026-11) et chaque agence qui a livré ce mois-là, afficher mois, agence, ca, rang (celui de l'agence dans le mois, 1 pour le plus gros ca), avant (son ca du mois précédent dans ce tableau) et evolution : la hausse ou la baisse en pourcentage, arrondie à une décimale.\nRanger par mois, puis par rang, puis par agence.",
     "indice": null,
     "code": null,
     "solution": "WITH par_mois AS (\n    SELECT strftime(l.jour, '%Y-%m') AS mois, ch.agence, SUM(l.prix) AS ca\n    FROM livraisons AS l\n    JOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\n    GROUP BY 1, 2\n), compare AS (\n    SELECT mois, agence, ca,\n        RANK() OVER (PARTITION BY mois ORDER BY ca DESC) AS rang,\n        LAG(ca) OVER (PARTITION BY agence ORDER BY mois) AS avant\n    FROM par_mois\n)\nSELECT mois, agence, ca, rang, avant, ROUND(100.0 * (ca - avant) / avant, 1) AS evolution\nFROM compare\nORDER BY mois, rang, agence",
@@ -174,7 +174,7 @@
       "solution": "WITH par_mois AS (\n    SELECT strftime(l.jour, '%Y-%m') AS mois, ch.agence, SUM(l.prix) AS ca\n    FROM livraisons AS l\n    JOIN chauffeurs AS ch ON ch.id = l.chauffeur_id\n    GROUP BY 1, 2\n), compare AS (\n    SELECT mois, agence, ca,\n        RANK() OVER (PARTITION BY mois ORDER BY ca DESC) AS rang,\n        LAG(ca) OVER (PARTITION BY agence ORDER BY mois) AS avant\n    FROM par_mois\n)\nSELECT mois, agence, ca, rang, avant, ROUND(100.0 * (ca - avant) / avant, 1) AS evolution\nFROM compare\nORDER BY mois, rang, agence",
       "ordre": true,
       "pieges": [],
-      "bravo": "Défi réussi. Tu sais écrire la requête d'un vrai tableau de bord."
+      "bravo": "Défi réussi. On sait écrire la requête d'un vrai tableau de bord."
     },
     "n": 10,
     "niveau": "Défi"

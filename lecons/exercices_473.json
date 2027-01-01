@@ -1,7 +1,7 @@
 [
  {
   "titre": "Un raccourci",
-  "consigne": "Ajoute à README.md la ligne Données : retards.csv, puis enregistre-la en une seule commande git, avec le message « Indique les données ».",
+  "consigne": "Ajouter à README.md la ligne Données : retards.csv, puis l'enregistrer en une seule commande git, avec le message « Indique les données ».",
   "indice": "README.md est déjà suivi : git commit -am.",
   "solution": "echo \"Données : retards.csv\" >> README.md\ngit commit -am \"Indique les données\"",
   "pourquoi": "-a ajoute les fichiers déjà suivis qui ont changé : pratique quand tout ce qui a changé va dans le même commit.",
@@ -22,10 +22,10 @@
  },
  {
   "titre": "Garder un changement pour plus tard",
-  "consigne": "Ajoute une ligne à analyse.py (df = pd.read_csv('retards.csv')) et une à README.md (Brouillon).\nEnregistre seulement analyse.py, « Lit les données ». README.md doit rester modifié, pas enregistré.",
+  "consigne": "Ajouter une ligne à analyse.py (df = pd.read_csv('retards.csv')) et une à README.md (Brouillon).\nEnregistrer seulement analyse.py, « Lit les données ». README.md doit rester modifié, pas enregistré.",
   "indice": "git add analyse.py, puis git commit -m … (sans -a).",
   "solution": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Brouillon\" >> README.md\ngit add analyse.py\ngit commit -m \"Lit les données\"",
-  "pourquoi": "Sans -a, le commit ne prend que la zone d'attente : le README modifié attend son tour, dans ton dossier.",
+  "pourquoi": "Sans -a, le commit ne prend que la zone d'attente : le README modifié attend son tour, dans le dossier.",
   "exercice": {
    "git": true,
    "solution": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Brouillon\" >> README.md\ngit add analyse.py\ngit commit -m \"Lit les données\"",
@@ -33,7 +33,7 @@
    "pieges": [
     [
      "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Brouillon\" >> README.md\ngit commit -am \"Lit les données\"",
-     "Le brouillon du README est parti dans le commit : -a prend tous les fichiers suivis. Ajoute seulement analyse.py."
+     "Le brouillon du README est parti dans le commit : -a prend tous les fichiers suivis. Ajouter seulement analyse.py."
     ]
    ]
   },
@@ -43,7 +43,7 @@
  },
  {
   "titre": "La dernière version, pas l'avant-dernière",
-  "consigne": "Ajoute à analyse.py la ligne df = df.dropna(), fais git add, puis ajoute encore print(len(df)).\nLe commit « Nettoie les lignes vides » doit contenir les deux lignes, et le dossier doit être propre à la fin.",
+  "consigne": "Ajouter à analyse.py la ligne df = df.dropna(), faire git add, puis ajouter encore print(len(df)).\nLe commit « Nettoie les lignes vides » doit contenir les deux lignes, et le dossier doit être propre à la fin.",
   "indice": "Après la deuxième ligne, il faut refaire git add (ou utiliser -a).",
   "code": "echo \"df = df.dropna()\" >> analyse.py\ngit add analyse.py\necho \"print(len(df))\" >> analyse.py\n",
   "solution": "echo \"df = df.dropna()\" >> analyse.py\ngit add analyse.py\necho \"print(len(df))\" >> analyse.py\ngit add analyse.py\ngit commit -m \"Nettoie les lignes vides\"",
@@ -55,7 +55,7 @@
    "pieges": [
     [
      "echo \"df = df.dropna()\" >> analyse.py\ngit add analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -m \"Nettoie les lignes vides\"",
-     "Ton commit n'a que la première ligne : la deuxième est arrivée après git add. Refais git add avant git commit."
+     "Le commit n'a que la première ligne : la deuxième est arrivée après git add. Refais git add avant git commit."
     ]
    ]
   },

@@ -7,7 +7,7 @@
   "intro": "Deux neurones cachés tracent chacun une droite : NON ET et OU. Un troisième neurone, ET, répond 1 seulement entre les deux droites. Cette bande contient exactement (0, 1) et (1, 0) : c'est XOR.",
   "deja": "Le neurone, le perceptron, et pourquoi une droite ne suffit pas pour XOR.",
   "nouveau": "La couche cachée : des neurones dont les sorties servent d'entrées au suivant. XOR = ET(NON ET, OU).",
-  "objectif": "Regarde la bande rose entre les deux droites. Bouge les biais : si une droite sort du bon endroit, un point tombe du mauvais côté.",
+  "objectif": "Regarder la bande rose entre les deux droites. Bouger les biais : si une droite sort du bon endroit, un point tombe du mauvais côté.",
   "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return 1\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1, x2)\n    h2 = neurone(ou, x1, x2)\n    sortie = neurone(et, h1, h2)\n    sorties.append(sortie)\nprint(sorties)",
   "dessin": {
     "logique": {
@@ -243,7 +243,7 @@
       "sans": "sortie n'existe pas."
     },
     "17": {
-      "fr": "Range la réponse du réseau.",
+      "fr": "Ranger la réponse du réseau.",
       "morceaux": [
         [
           "append",
@@ -253,14 +253,14 @@
       "sans": "les réponses sont perdues."
     },
     "18": {
-      "fr": "Affiche les réponses.",
+      "fr": "Afficher les réponses.",
       "morceaux": [
         [
           "[0, 1, 1, 0]",
           "c'est XOR"
         ]
       ],
-      "sans": "tu ne vois rien."
+      "sans": "on ne voit rien."
     }
   },
   "deviner": [
@@ -346,7 +346,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le réseau XOR.",
+    "consigne": "Compléter le réseau XOR.",
     "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return ___\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1, x2)\n    h2 = neurone(___, x1, x2)\n    sortie = neurone(et, ___, h2)\n    sorties.append(sortie)\nprint(sorties)",
     "trous": [
       {
@@ -372,7 +372,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante au premier neurone caché. Répare-le.",
+      "consigne": "Ce code plante au premier neurone caché. Le réparer.",
       "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return 1\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1)\n    h2 = neurone(ou, x1, x2)\n    sortie = neurone(et, h1, h2)\n    sorties.append(sortie)\nprint(sorties)",
       "exercice": {
         "entrees": {
@@ -473,7 +473,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais il calcule ET au lieu de XOR. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais il calcule ET au lieu de XOR. Trouver pourquoi.",
       "code": "entrees = [[0, 0], [0, 1], [1, 0], [1, 1]]\nnon_et = [-1, -1, 1.5]\nou = [1, 1, -0.5]\net = [1, 1, -1.5]\n\ndef neurone(poids, a, b):\n    somme = poids[0] * a + poids[1] * b + poids[2]\n    if somme > 0:\n        return 1\n    return 0\n\nsorties = []\nfor x1, x2 in entrees:\n    h1 = neurone(non_et, x1, x2)\n    h2 = neurone(ou, x1, x2)\n    sortie = neurone(et, x1, x2)\n    sorties.append(sortie)\nprint(sorties)",
       "exercice": {
         "entrees": {
@@ -586,7 +586,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec les mêmes entrees et les mêmes poids non_et, ou et et, écris la fonction neurone(poids, a, b) qui renvoie 1 si poids[0] * a + poids[1] * b + poids[2] dépasse 0, sinon 0. Puis calcule la réponse du réseau XOR pour chaque entrée et range-la dans sorties. Affiche sorties.",
+    "consigne": "Avec les mêmes entrees et les mêmes poids non_et, ou et et, écrire la fonction neurone(poids, a, b) qui renvoie 1 si poids[0] * a + poids[1] * b + poids[2] dépasse 0, sinon 0. Puis calcule la réponse du réseau XOR pour chaque entrée et la ranger dans sorties. Afficher sorties.",
     "indices": [
       "def neurone(poids, a, b): puis le calcul de la somme.",
       "Pour chaque entrée : h1 avec non_et, h2 avec ou.",
@@ -687,7 +687,7 @@
         }
       ],
       "erreurs": [],
-      "bravo": "C'est juste : ton premier réseau à deux couches."
+      "bravo": "C'est juste : le premier réseau à deux couches."
     }
   }
 }

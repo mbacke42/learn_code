@@ -7,11 +7,11 @@
   "intro": "Un réseau récurrent lit dans l'ordre et doit tout garder en mémoire. L'attention fait autrement : chaque élément regarde directement tous les autres, et décide lesquels comptent pour lui. Chacun pose une question (Q), montre une clé (K) et porte une valeur (V). Plus une question ressemble à une clé, plus l'élément regarde là. C'est le cœur des Transformers, les réseaux derrière les grands modèles de langage.",
   "deja": "La softmax (506), les produits de matrices (510).",
   "nouveau": "L'auto-attention à la main : scores Q·Kᵀ, division par √d, softmax, moyenne pondérée des valeurs.",
-  "objectif": "Avance pas à pas jusqu'au dessin : chaque ligne montre qui regarde qui. « colis » et « arrivé », qui se ressemblent, se regardent beaucoup.",
+  "objectif": "Avancer pas à pas jusqu'au dessin : chaque ligne montre qui regarde qui. « colis » et « arrivé », qui se ressemblent, se regardent beaucoup.",
   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ K.T / np.sqrt(X.shape[1])\npoids = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nsortie = poids @ V\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
   "explications": {
     "1": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -21,7 +21,7 @@
       "sans": "np n'existe pas."
     },
     "2": {
-      "fr": "Importe matplotlib.",
+      "fr": "Importer matplotlib.",
       "morceaux": [
         [
           "plt",
@@ -123,17 +123,17 @@
       "sans": "sortie n'existe pas."
     },
     "12": {
-      "fr": "Affiche les poids, arrondis.",
+      "fr": "Afficher les poids, arrondir.",
       "morceaux": [
         [
           "0.39",
           "environ : ce que « colis » accorde à « arrivé »"
         ]
       ],
-      "sans": "tu ne vois pas les poids."
+      "sans": "on ne voit pas les poids."
     },
     "13": {
-      "fr": "Dessine la grille des poids.",
+      "fr": "Dessiner la grille des poids.",
       "morceaux": [
         [
           "Reds",
@@ -173,7 +173,7 @@
       "sans": "on ne lit pas les valeurs."
     },
     "17": {
-      "fr": "Affiche le dessin.",
+      "fr": "Afficher le dessin.",
       "morceaux": [
         [
           "show",
@@ -266,7 +266,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'attention.",
+    "consigne": "Compléter l'attention.",
     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ ___.T / np.sqrt(X.shape[1])\npoids = np.___(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nsortie = poids @ ___\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
     "trous": [
       {
@@ -292,7 +292,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais ses lignes de poids ne font pas 1. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais ses lignes de poids ne font pas 1. Trouver pourquoi.",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ K.T / np.sqrt(X.shape[1])\npoids = np.exp(scores) / np.exp(scores).sum()\nsortie = poids @ V\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
       "exercice": {
         "entrees": {},
@@ -384,7 +384,7 @@
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais son attention est trop tranchée. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais son attention est trop tranchée. Trouver pourquoi.",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nmots = [\"le\", \"colis\", \"est\", \"arrivé\"]\nX = np.array([[1.0, 0.0, 0.2], [0.1, 2.0, 0.0], [0.9, 0.2, 0.1], [0.0, 1.8, 0.4]])\nQ = X\nK = X\nV = X\nscores = Q @ K.T\npoids = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nsortie = poids @ V\nprint(poids.round(2))\nplt.imshow(poids, cmap=\"Reds\")\nplt.xticks(range(4), mots)\nplt.yticks(range(4), mots)\nplt.colorbar()\nplt.show()",
       "exercice": {
         "entrees": {},
@@ -477,7 +477,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Le vrai calcul d'un Transformer : Q, K et V viennent de trois matrices de poids. Avec le même X, prends W_q = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 2.0]]), W_k = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]) et W_v = np.eye(3). Calcule Q = X @ W_q, K = X @ W_k, V = X @ W_v, puis les mêmes scores, poids et sortie.",
+    "consigne": "Le vrai calcul d'un Transformer : Q, K et V viennent de trois matrices de poids. Avec le même X, prendre W_q = np.array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 2.0]]), W_k = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]]) et W_v = np.eye(3). Calculer Q = X @ W_q, K = X @ W_k, V = X @ W_v, puis les mêmes scores, poids et sortie.",
     "indices": [
       "Q = X @ W_q, et pareil pour K et V.",
       "Le reste du calcul ne change pas.",

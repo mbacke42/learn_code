@@ -10,7 +10,7 @@
  "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\nmoyenne = delais[\"minutes\"].mean()\nmediane = delais[\"minutes\"].median()\necart_type = delais[\"minutes\"].std()\nprint(moyenne, mediane, ecart_type)\nprint(delais[\"minutes\"].describe())",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -30,7 +30,7 @@
    "sans": "delais n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Calcule la moyenne.",
+   "fr": "Calculer la moyenne.",
    "morceaux": [
     [
      "50",
@@ -44,7 +44,7 @@
    "sans": "moyenne n'existe pas, et print plante."
   },
   "5": {
-   "fr": "Calcule la médiane : la valeur du milieu.",
+   "fr": "Calculer la médiane : la valeur du milieu.",
    "morceaux": [
     [
      "32.5",
@@ -58,7 +58,7 @@
    "sans": "mediane n'existe pas, et print plante."
   },
   "6": {
-   "fr": "Mesure à quel point les valeurs sont étalées autour de la moyenne.",
+   "fr": "Mesurer à quel point les valeurs sont étalées autour de la moyenne.",
    "morceaux": [
     [
      "std",
@@ -72,17 +72,17 @@
    "sans": "ecart_type n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Affiche les trois nombres.",
+   "fr": "Afficher les trois nombres.",
    "morceaux": [
     [
      "moyenne et médiane",
      "très différentes : c'est le signe de valeurs extrêmes"
     ]
    ],
-   "sans": "tu ne vois pas ces trois nombres."
+   "sans": "on ne voit pas ces trois nombres."
   },
   "8": {
-   "fr": "Affiche un résumé complet.",
+   "fr": "Afficher un résumé complet.",
    "morceaux": [
     [
      "describe()",
@@ -93,7 +93,7 @@
      "un quart des valeurs est en dessous du premier, un quart au-dessus du second"
     ]
    ],
-   "sans": "tu ne vois pas le résumé."
+   "sans": "on ne voit pas le résumé."
   }
  },
  "deviner": [
@@ -124,7 +124,7 @@
    "choix": [
     [
      "A",
-     "Oui : ses retards sont tous proches de 20. Tu peux prévenir le client."
+     "Oui : ses retards sont tous proches de 20. On peut prévenir le client."
     ],
     [
      "B",
@@ -148,7 +148,7 @@
     ],
     [
      "Chercher ce qui s'est passé, puis décider",
-     "Oui : erreur de saisie ou vrai problème ? Et si tu l'enlèves, dis-le."
+     "Oui : erreur de saisie ou vrai problème ? Et si on l'enlève, le dire."
     ],
     [
      "La remplacer par la moyenne",
@@ -235,7 +235,7 @@
    }
   },
   {
-   "consigne": "Celui-ci ne plante pas. Tu annonces au client « un trajet ordinaire dure 50 minutes », et pourtant neuf trajets sur dix durent moins de 37 minutes.",
+   "consigne": "Celui-ci ne plante pas. On annonce au client « un trajet ordinaire dure 50 minutes », et pourtant neuf trajets sur dix durent moins de 37 minutes.",
    "code": "import pandas as pd\n\ndelais = pd.read_csv(\"donnees/delais.csv\")\ntypique = delais[\"minutes\"].mean()\nprint(typique)",
    "exercice": {
     "entrees": {},
@@ -271,10 +271,10 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/delais.csv dans delais. Range la médiane des minutes dans mediane, puis les quantiles 0.25 et 0.75 dans q1 et q3. Une valeur est bizarre si elle s'éloigne du paquet central de plus de 1.5 fois sa largeur : sous q1 - 1.5 * (q3 - q1), ou au-dessus de q3 + 1.5 * (q3 - q1). Garde ces lignes dans bizarres. Affiche mediane.",
+  "consigne": "Lire donnees/delais.csv dans delais. Ranger la médiane des minutes dans mediane, puis les quantiles 0.25 et 0.75 dans q1 et q3. Une valeur est bizarre si elle s'éloigne du paquet central de plus de 1.5 fois sa largeur : sous q1 - 1.5 * (q3 - q1), ou au-dessus de q3 + 1.5 * (q3 - q1). Garder ces lignes dans bizarres. Afficher mediane.",
   "indices": [
    "q1 = delais[\"minutes\"].quantile(0.25), et la même chose avec 0.75 pour q3.",
-   "Range la largeur à part : ecart = q3 - q1",
+   "Ranger la largeur à part : ecart = q3 - q1",
    "Deux conditions avec « ou » : delais[(… < …) | (… > …)], avec des parenthèses autour de chacune."
   ],
   "exercice": {
@@ -327,7 +327,7 @@
      "message": "50, c'est la moyenne. La médiane s'écrit .median()."
     }
    ],
-   "bravo": "C'est juste, même quand la valeur bizarre est trop petite : je l'ai essayé. C'est la règle des boîtes à moustaches.",
+   "bravo": "C'est juste, même quand la valeur bizarre est trop petite : c'est vérifié. C'est la règle des boîtes à moustaches.",
    "fichiers": [
     "donnees/delais.csv"
    ]

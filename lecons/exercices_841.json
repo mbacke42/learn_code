@@ -1,11 +1,11 @@
 [
  {
-  "titre": "Ta première variable",
-  "consigne": "Range Tagnon dans la variable VILLE, puis affiche les livraisons de cette ville dans export_tms.csv, avec $VILLE.",
+  "titre": "La première variable",
+  "consigne": "Ranger Tagnon dans la variable VILLE, puis afficher les livraisons de cette ville dans export_tms.csv, avec $VILLE.",
   "indice": "VILLE=Tagnon, puis grep $VILLE …",
   "code": null,
   "solution": "VILLE=Tagnon\ngrep $VILLE projet_livraisons/donnees/export_tms.csv",
-  "pourquoi": "Change Tagnon en Reims : la deuxième ligne reste la même.",
+  "pourquoi": "Changer Tagnon en Reims : la deuxième ligne reste la même.",
   "exercice": {
    "terminal": true,
    "solution": "VILLE=Tagnon\ngrep $VILLE projet_livraisons/donnees/export_tms.csv",
@@ -16,7 +16,7 @@
    "requis": [
     [
      "\\$VILLE",
-     "Utilise $VILLE dans grep."
+     "Utiliser $VILLE dans grep."
     ]
    ]
   },
@@ -25,7 +25,7 @@
  },
  {
   "titre": "Un message",
-  "consigne": "Range ton prénom (Élève) dans PRENOM, puis affiche « Bonjour Élève ! » avec la variable.",
+  "consigne": "Ranger le prénom (Élève) dans PRENOM, puis afficher « Bonjour Élève ! » avec la variable.",
   "indice": "echo \"Bonjour $PRENOM !\"",
   "code": null,
   "solution": "PRENOM=Élève\necho \"Bonjour $PRENOM !\"",
@@ -40,7 +40,7 @@
    "requis": [
     [
      "\\$PRENOM",
-     "Utilise $PRENOM."
+     "Utiliser $PRENOM."
     ]
    ]
   },
@@ -49,7 +49,7 @@
  },
  {
   "titre": "Le résultat d'une commande",
-  "consigne": "Range dans NB le nombre de lignes de clients.csv (avec wc -l < fichier, qui ne donne que le nombre), puis affiche : 4 lignes.",
+  "consigne": "Ranger dans NB le nombre de lignes de clients.csv (avec wc -l < fichier, qui ne donne que le nombre), puis affiche : 4 lignes.",
   "indice": "NB=$(wc -l < projet_livraisons/donnees/clients.csv)",
   "code": null,
   "solution": "NB=$(wc -l < projet_livraisons/donnees/clients.csv)\necho \"$NB lignes\"",
@@ -64,7 +64,7 @@
    "requis": [
     [
      "\\$\\(",
-     "Utilise $( … )."
+     "Utiliser $( … )."
     ]
    ]
   },
@@ -73,7 +73,7 @@
  },
  {
   "titre": "Apostrophes ou guillemets ?",
-  "consigne": "Affiche deux lignes : d'abord '$HOME' entre apostrophes, puis \"$HOME\" entre guillemets doubles.",
+  "consigne": "Afficher deux lignes : d'abord '$HOME' entre apostrophes, puis \"$HOME\" entre guillemets doubles.",
   "indice": "echo '$HOME' puis echo \"$HOME\"",
   "code": null,
   "solution": "echo '$HOME'\necho \"$HOME\"",
@@ -106,7 +106,7 @@
    "requis": [
     [
      "export",
-     "Utilise export."
+     "Utiliser export."
     ]
    ]
   },
@@ -119,7 +119,7 @@
   "indice": "grep $CHAUFFEUR $FICHIER > rapport_$CHAUFFEUR.csv",
   "code": null,
   "solution": "CHAUFFEUR=Marc\nFICHIER=projet_livraisons/donnees/livraisons.csv\ngrep $CHAUFFEUR $FICHIER > rapport_$CHAUFFEUR.csv",
-  "pourquoi": "Change CHAUFFEUR=Marc en Lina : tu obtiens rapport_Lina.csv sans rien toucher d'autre. C'est l'idée d'un script.",
+  "pourquoi": "Changer CHAUFFEUR=Marc en Lina : on obtient rapport_Lina.csv sans rien toucher d'autre. C'est l'idée d'un script.",
   "exercice": {
    "terminal": true,
    "solution": "CHAUFFEUR=Marc\nFICHIER=projet_livraisons/donnees/livraisons.csv\ngrep $CHAUFFEUR $FICHIER > rapport_$CHAUFFEUR.csv",

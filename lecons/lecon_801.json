@@ -22,24 +22,24 @@
  "numero": 1,
  "titre": "Où suis-je, et qu'y a-t-il ici ?",
  "sujet": "pwd, ls, cd",
- "intro": "Le terminal, c'est un explorateur de fichiers sans souris. À chaque instant, il est « dans » un dossier : pwd dit lequel, ls montre ce qu'il contient, cd permet d'entrer dans un autre dossier. Docker, Git, les serveurs : tout se pilote comme ça. Ici, le terminal travaille dans un faux dossier personnel, effacé après chaque essai : tu ne peux rien casser.",
+ "intro": "Le terminal, c'est un explorateur de fichiers sans souris. À chaque instant, il est « dans » un dossier : pwd dit lequel, ls montre ce qu'il contient, cd permet d'entrer dans un autre dossier. Docker, Git, les serveurs : tout se pilote comme ça. Ici, le terminal travaille dans un faux dossier personnel, effacé après chaque essai : on ne peut rien casser.",
  "deja": "Rien : c'est le point de départ de l'outil.",
  "nouveau": "pwd (où suis-je ?), ls (qu'y a-t-il ici ?), cd (aller dans un dossier).",
  "code": "pwd\nls\ncd projet_livraisons\npwd\nls\ncd donnees\nls",
  "explications": {
   "1": {
-   "fr": "Où est le terminal en ce moment ? Dans ton dossier personnel.",
+   "fr": "Où est le terminal en ce moment ? Dans le dossier personnel.",
    "morceaux": [
     [
      "pwd",
-     "print working directory : affiche le dossier où tu es"
+     "print working directory : afficher le dossier où on est"
     ],
     [
      "/home/eleve",
-     "ton dossier personnel, qu'on écrit aussi ~"
+     "le dossier personnel, qu'on écrit aussi ~"
     ]
    ],
-   "sans": "tu tapes des commandes sans savoir où elles agissent."
+   "sans": "on tape des commandes sans savoir où elles agissent."
   },
   "2": {
    "fr": "Ce qu'il y a ici : deux dossiers.",
@@ -49,14 +49,14 @@
      "list : la liste de ce que contient le dossier"
     ]
    ],
-   "sans": "tu ne sais pas ce qu'il y a autour de toi."
+   "sans": "on ne sait pas ce qu'il y a autour de soi."
   },
   "3": {
-   "fr": "On entre dans le dossier du projet. Regarde le dessin : « tu es ici » descend d'un cran.",
+   "fr": "On entre dans le dossier du projet. Regarder le dessin : « position actuelle » descend d'un cran.",
    "morceaux": [
     [
      "cd",
-     "change directory : va dans ce dossier"
+     "change directory : aller dans ce dossier"
     ]
    ],
    "sans": "les commandes suivantes travailleraient encore dans ~."
@@ -69,12 +69,12 @@
      "chaque / sépare un dossier du suivant"
     ]
    ],
-   "sans": "tu ne vérifies pas où tu es."
+   "sans": "on ne vérifie pas où on est."
   },
   "5": {
    "fr": "Le contenu du projet : un README, un script, et un dossier donnees.",
    "morceaux": [],
-   "sans": "tu ne vois pas le dossier donnees."
+   "sans": "on ne voit pas le dossier donnees."
   },
   "6": {
    "fr": "On descend encore d'un cran.",
@@ -86,10 +86,10 @@
    "morceaux": [
     [
      "ls",
-     "liste toujours le dossier où tu es"
+     "liste toujours le dossier où on est"
     ]
    ],
-   "sans": "tu ne vois pas les données."
+   "sans": "on ne voit pas les données."
   }
  },
  "deviner": [
@@ -100,11 +100,11 @@
    "choix": [
     [
      "/home/eleve",
-     "Non : cd t'a déplacé."
+     "Non : cd a déplacé."
     ],
     [
      "/home/eleve/projet_livraisons",
-     "Oui : le dossier où tu es entré s'ajoute au chemin."
+     "Oui : le dossier où on est entré s'ajoute au chemin."
     ],
     [
      "projet_livraisons",
@@ -123,7 +123,7 @@
      "Non : il est rangé deux dossiers plus bas."
     ],
     [
-     "Non, ls ne montre que le dossier où tu es",
+     "Non, ls ne montre que le dossier où on est",
      "Oui : il faut descendre, ou écrire ls projet_livraisons/donnees."
     ],
     [
@@ -144,7 +144,7 @@
     ],
     [
      "Une erreur : pas de dossier donnees ici",
-     "Oui : cd cherche le nom dans le dossier où tu es."
+     "Oui : cd cherche le nom dans le dossier où on est."
     ],
     [
      "On reste sur place, sans rien dire",
@@ -155,14 +155,14 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la visite du projet.",
+  "consigne": "Compléter la visite du projet.",
   "code": "___\n___\n___ projet_livraisons\npwd\nls\ncd ___\nls",
   "trous": [
    {
     "ok": [
      "pwd"
     ],
-    "indice": "Quelle commande affiche le dossier où tu es ?"
+    "indice": "Quelle commande affiche le dossier où on est ?"
    },
    {
     "ok": [
@@ -187,7 +187,7 @@
  },
  "reparer": [
   {
-   "consigne": "Le terminal refuse d'entrer dans le projet. Regarde bien le nom du dossier avec ls.",
+   "consigne": "Le terminal refuse d'entrer dans le projet. Regarder bien le nom du dossier avec ls.",
    "code": "cd projet livraisons\nls",
    "exercice": {
     "terminal": true,
@@ -213,7 +213,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Va dans le dossier Telechargements, puis montre ce qu'il contient.",
+  "consigne": "Aller dans le dossier Telechargements, puis montrer ce qu'il contient.",
   "indices": [
    "cd Telechargements (attention à la majuscule).",
    "Puis ls."
@@ -221,7 +221,7 @@
   "exercice": {
    "terminal": true,
    "solution": "cd Telechargements\nls",
-   "bravo": "C'est juste : tu sais te déplacer et regarder autour de toi.",
+   "bravo": "C'est juste : on sait déplacer et regarder autour de soi.",
    "verifier": [
     "sortie",
     "cwd"

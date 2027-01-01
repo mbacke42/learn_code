@@ -10,7 +10,7 @@
  "code": "import numpy as np\n\nretards = np.array([12, 0, 25, 7])\nplus_cinq = retards + 5\ngraves = retards > 10\ngardes = retards[graves]\nprint(retards.mean(), gardes)",
  "explications": {
   "1": {
-   "fr": "Charge NumPy, la bibliothèque des calculs sur des tableaux.",
+   "fr": "Charger NumPy, la bibliothèque des calculs sur des tableaux.",
    "morceaux": [
     [
      "import numpy",
@@ -24,7 +24,7 @@
    "sans": "np n'existe pas, et la ligne 3 plante."
   },
   "3": {
-   "fr": "Transforme une liste en tableau NumPy.",
+   "fr": "Transformer une liste en tableau NumPy.",
    "morceaux": [
     [
      "[12, 0, 25, 7]",
@@ -38,7 +38,7 @@
    "sans": "retards n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Ajoute 5 à toutes les cases.",
+   "fr": "Ajouter 5 à toutes les cases.",
    "morceaux": [
     [
      "retards + 5",
@@ -52,7 +52,7 @@
    "sans": "plus_cinq n'existe pas, mais le reste marche."
   },
   "5": {
-   "fr": "Pose la même question à toutes les cases.",
+   "fr": "Poser la même question à toutes les cases.",
    "morceaux": [
     [
      "retards > 10",
@@ -66,7 +66,7 @@
    "sans": "graves n'existe pas, et la ligne suivante plante."
   },
   "6": {
-   "fr": "Garde seulement les cases où la réponse est True.",
+   "fr": "Garder seulement les cases où la réponse est True.",
    "morceaux": [
     [
      "retards[ ]",
@@ -80,7 +80,7 @@
    "sans": "gardes n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Affiche la moyenne et les retards gardés.",
+   "fr": "Afficher la moyenne et les retards gardés.",
    "morceaux": [
     [
      "retards.mean()",
@@ -91,7 +91,7 @@
      "« demande au tableau de faire… »"
     ]
    ],
-   "sans": "les calculs sont faits, mais tu ne vois rien."
+   "sans": "les calculs sont faits, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -209,7 +209,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code plante à la ligne 4. Lance-le, lis l'erreur, puis répare-le.",
+   "consigne": "Ce code plante à la ligne 4. Le lancer, lire l'erreur, puis le réparer.",
    "code": "import numpy as np\n\nretards = [12, 0, 25, 7]\nplus_cinq = retards + 5\nprint(plus_cinq)",
    "exercice": {
     "entrees": {
@@ -300,9 +300,9 @@
   }
  ],
  "ecrire": {
-  "consigne": "Crée deux tableaux NumPy : distances avec 150, 45, 230 et 95, et durees avec 2, 1, 4 et 1. Calcule vitesses, puis garde dans rapides les vitesses de plus de 60. Affiche rapides.",
+  "consigne": "Créer deux tableaux NumPy : distances avec 150, 45, 230 et 95, et durees avec 2, 1, 4 et 1. Calculer vitesses, puis garder dans rapides les vitesses de plus de 60. Afficher rapides.",
   "indices": [
-   "Commence par : import numpy as np",
+   "Commencer par : import numpy as np",
    "distances / durees fait tous les calculs d'un coup.",
    "rapides = vitesses[vitesses > 60]"
   ],

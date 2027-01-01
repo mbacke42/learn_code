@@ -21,7 +21,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -31,7 +31,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -41,7 +41,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge l'arbre seul.",
+      "fr": "Charger l'arbre seul.",
       "morceaux": [
         [
           "DecisionTreeClassifier",
@@ -51,7 +51,7 @@
       "sans": "Python ne connaît pas DecisionTreeClassifier."
     },
     "4": {
-      "fr": "Charge la forêt aléatoire.",
+      "fr": "Charger la forêt aléatoire.",
       "morceaux": [
         [
           "sklearn.ensemble",
@@ -109,7 +109,7 @@
       "sans": "il n'y a pas de données de test, et la suite plante."
     },
     "10": {
-      "fr": "Crée un arbre sans limite de profondeur.",
+      "fr": "Créer un arbre sans limite de profondeur.",
       "morceaux": [
         [
           "pas de max_depth",
@@ -139,7 +139,7 @@
       "sans": "score_arbre n'existe pas, et print plante."
     },
     "13": {
-      "fr": "Crée une forêt de 100 arbres.",
+      "fr": "Créer une forêt de 100 arbres.",
       "morceaux": [
         [
           "n_estimators=100",
@@ -149,7 +149,7 @@
       "sans": "foret n'existe pas, et fit plante."
     },
     "14": {
-      "fr": "Entraîne 100 arbres, chacun sur un tirage différent.",
+      "fr": "Entraîner 100 arbres, chacun sur un tirage différent.",
       "morceaux": [
         [
           "le hasard",
@@ -177,14 +177,14 @@
       "sans": "score_foret n'existe pas, et print plante."
     },
     "16": {
-      "fr": "Affiche les deux notes côte à côte.",
+      "fr": "Afficher les deux notes côte à côte.",
       "morceaux": [
         [
           "print(a, b)",
           "affiche plusieurs valeurs"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -239,7 +239,7 @@
         ],
         [
           "C'est plus long, pour un gain souvent faible",
-          "Oui : le score se stabilise vite. Au-delà, tu paies surtout en temps."
+          "Oui : le score se stabilise vite. Au-delà, on paie surtout en temps."
         ],
         [
           "Le score double",
@@ -270,7 +270,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la forêt, avec 50 arbres.",
+    "consigne": "Compléter la forêt, avec 50 arbres.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.___ import RandomForestClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nforet = RandomForestClassifier(___=50, random_state=0)\nforet.fit(X_train, ___)\nscore = foret.score(X_test, y_test)\nprint(score)",
     "trous": [
       {
@@ -292,11 +292,11 @@
         "indice": "Troisième trou : les réponses qui vont avec X_train."
       }
     ],
-    "bravo": "C'est juste. Rejoue l'entraînement en dessous pour voir les arbres s'ajouter."
+    "bravo": "C'est juste. Rejouer l'entraînement en dessous pour voir les arbres s'ajouter."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante dès l'import. Répare-le.",
+      "consigne": "Ce code plante dès l'import. Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import RandomForestClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nforet = RandomForestClassifier(n_estimators=100, random_state=0)\nforet.fit(X_train, y_train)\nscore = foret.score(X_test, y_test)\nprint(score)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nforet = RandomForestClassifier(n_estimators=100, random_state=0)\nforet.fit(X_train, y_train)\nscore = foret.score(X_test, y_test)\nprint(score)",
@@ -306,12 +306,12 @@
         "split": "test_size=0.3 et random_state=2",
         "bravo": "Réparé : la forêt est rangée dans sklearn.ensemble.",
         "aides": {
-          "score": "Vérifie n_estimators et random_state=0 dans le modèle."
+          "score": "Vérifier n_estimators et random_state=0 dans le modèle."
         }
       }
     },
     {
-      "consigne": "On voulait une forêt de 100 arbres, mais le score reste celui d'un arbre seul. Trouve pourquoi.",
+      "consigne": "On voulait une forêt de 100 arbres, mais le score reste celui d'un arbre seul. Trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nforet = RandomForestClassifier(n_estimators=1, random_state=0)\nforet.fit(X_train, y_train)\nscore = foret.score(X_test, y_test)\nprint(score)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nforet = RandomForestClassifier(n_estimators=100, random_state=0)\nforet.fit(X_train, y_train)\nscore = foret.score(X_test, y_test)\nprint(score)",
@@ -321,13 +321,13 @@
         "split": "test_size=0.3 et random_state=2",
         "bravo": "Réparé : une forêt d'un seul arbre, ce n'est pas une forêt.",
         "aides": {
-          "score": "Vérifie n_estimators et random_state=0 dans le modèle."
+          "score": "Vérifier n_estimators et random_state=0 dans le modèle."
         }
       }
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/retards.csv, prédis retard à partir de distance et trafic, avec une forêt de 200 arbres et random_state=0. Sépare avec test_size=0.3 et random_state=0. Range le score de test dans score, puis affiche-le.",
+    "consigne": "Avec donnees/retards.csv, prédire retard à partir de distance et trafic, avec une forêt de 200 arbres et random_state=0. Séparer avec test_size=0.3 et random_state=0. Ranger le score de test dans score, puis l'afficher.",
     "indices": [
       "Attention, le fichier a changé : X contient distance et trafic, y contient retard.",
       "RandomForestClassifier(n_estimators=200, random_state=0)",
@@ -341,7 +341,7 @@
       "split": "test_size=0.3 et random_state=0",
       "bravo": "C'est juste. Sur ces données, la régression logistique faisait aussi bien : un modèle plus gros n'est pas toujours meilleur.",
       "aides": {
-        "score": "Vérifie n_estimators et random_state=0 dans le modèle."
+        "score": "Vérifier n_estimators et random_state=0 dans le modèle."
       }
     }
   }

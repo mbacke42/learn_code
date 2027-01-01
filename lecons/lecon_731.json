@@ -5,7 +5,7 @@
  "etape_titre": "Les pipelines ETL",
  "numero": 1,
  "titre": "Comment écrire un pipeline ETL ?",
- "intro": "Un pipeline ETL, ce sont trois fonctions qui se passent le relais. Extraire : aller chercher les données là où elles sont (un fichier, une API). Transformer : les nettoyer et calculer ce qu'il faut (ton contrôle de qualité vit ici). Charger : les écrire dans l'entrepôt. Ici l'entrepôt est une base SQLite, la base SQL livrée avec Python. Avec trois fonctions séparées, on peut tester, remplacer ou relancer chaque morceau seul.",
+ "intro": "Un pipeline ETL, ce sont trois fonctions qui se passent le relais. Extraire : aller chercher les données là où elles sont (un fichier, une API). Transformer : les nettoyer et calculer ce qu'il faut (le contrôle de qualité vit ici). Charger : les écrire dans l'entrepôt. Ici l'entrepôt est une base SQLite, la base SQL livrée avec Python. Avec trois fonctions séparées, on peut tester, remplacer ou relancer chaque morceau seul.",
  "deja": "Les fonctions (Fondements), le contrôle de qualité (étape « La qualité des données ») et SQL.",
  "nouveau": "Découper un traitement en extraire, transformer et charger, et écrire dans une base avec to_sql.",
  "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    df = df.assign(en_retard=df[\"retard\"] > 10)\n    return df\n\ndef charger(df, base):\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\nbrut = extraire(\"donnees/entrepot/arrivages.csv\")\npropre = transformer(brut)\ncharger(propre, base)\nprint(len(brut), len(propre))\nprint(pd.read_sql(\"SELECT livraison, poids, en_retard FROM livraisons\", base))",
@@ -149,7 +149,7 @@
      "SQLite n'a pas de True et False : il range 1 et 0"
     ]
    ],
-   "sans": "tu ne vérifies pas ce qui a été chargé."
+   "sans": "on ne vérifie pas ce qui a été chargé."
   }
  },
  "deviner": [
@@ -215,7 +215,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les trois étages du pipeline.",
+  "consigne": "Compléter les trois étages du pipeline.",
   "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.___(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].___() & (df[\"poids\"] >= 0)]\n    df = df.assign(en_retard=df[\"retard\"] > 10)\n    return df\n\ndef charger(df, base):\n    df.___(\"livraisons\", base, if_exists=\"___\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\nbrut = extraire(\"donnees/entrepot/arrivages.csv\")\npropre = transformer(brut)\ncharger(propre, base)\nprint(len(brut), len(propre))\nprint(pd.read_sql(\"SELECT livraison, poids, en_retard FROM livraisons\", base))",
   "trous": [
    {
@@ -247,7 +247,7 @@
  },
  "reparer": [
   {
-   "consigne": "La transformation laisse passer les poids négatifs. Répare-la.",
+   "consigne": "La transformation laisse passer les poids négatifs. La réparer.",
    "code": "import pandas as pd\nimport sqlite3\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna()]\n    return df\n",
    "exercice": {
     "entrees": {},
@@ -276,7 +276,7 @@
    }
   },
   {
-   "consigne": "Le pipeline tourne, mais la base est vide : charger n'écrit rien. Répare-la.",
+   "consigne": "Le pipeline tourne, mais la base est vide : charger n'écrit rien. La réparer.",
    "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\ndef transformer(df):\n    df = df.drop_duplicates()\n    df = df[df[\"poids\"].notna() & (df[\"poids\"] >= 0)]\n    return df\n\ndef charger(df, base):\n    df.to_csv(\"livraisons.csv\", index=False)\n\nbase = sqlite3.connect(\":memory:\")\ncharger(transformer(extraire(\"donnees/entrepot/arrivages.csv\")), base)\nnb = pd.read_sql(\"SELECT COUNT(*) AS n FROM livraisons\", base)[\"n\"][0]\nprint(nb)",
    "exercice": {
     "entrees": {},
@@ -292,7 +292,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris les trois fonctions d'un autre pipeline : extraire(chemin) lit le CSV ; transformer(df) garde les retards de 240 minutes au plus, et ajoute la colonne poids_t (le poids en tonnes) ; charger(df, base) écrit dans la table livraisons, à la suite.",
+  "consigne": "Écrire les trois fonctions d'un autre pipeline : extraire(chemin) lit le CSV ; transformer(df) garde les retards de 240 minutes au plus, et ajouter la colonne poids_t (le poids en tonnes) ; charger(df, base) écrit dans la table livraisons, à la suite.",
   "code": "import pandas as pd\nimport sqlite3\n\ndef extraire(chemin):\n    pass\n\ndef transformer(df):\n    pass\n\ndef charger(df, base):\n    pass\n",
   "indices": [
    "return pd.read_csv(chemin)",
@@ -305,7 +305,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ton pipeline a ses trois étages.",
+   "bravo": "C'est juste : le pipeline a ses trois étages.",
    "appels": [
     {
      "appel": "extraire('donnees/entrepot/jours/2026-12-02.csv')['livraison'].tolist()",

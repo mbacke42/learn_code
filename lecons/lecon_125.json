@@ -5,12 +5,12 @@
  "numero": 5,
  "type": "projet",
  "titre": "Mini-projet : comparer des villes",
- "intro": "Ton responsable demande : quelle ville a un vrai problème de retard ? Attention, une livraison a eu 200 minutes de retard à cause d'une panne, et elle peut te faire répondre de travers.",
+ "intro": "Le responsable demande : quelle ville a un vrai problème de retard ? Attention, une livraison a eu 200 minutes de retard à cause d'une panne, et elle peut faire répondre de travers.",
  "deja": "Nettoyer, réunir, regrouper, résumer et dessiner.",
  "nouveau": "Mener une petite analyse complète, et choisir la bonne mesure.",
  "ecrire": {
-  "titre": "À toi de jouer",
-  "consigne": "Pars des fichiers mois.csv et villes.csv. 1 : enlève les lignes répétées. 2 : ajoute l'agence de chaque ville, sans perdre de livraison. 3 : compare les villes avec une mesure qui résiste aux valeurs extrêmes. 4 : montre le résultat en barres. Ton programme doit marcher aussi avec un autre mois.",
+  "titre": "À faire",
+  "consigne": "Partir des fichiers mois.csv et villes.csv. 1 : enlever les lignes répétées. 2 : ajouter l'agence de chaque ville, sans perdre de livraison. 3 : comparer les villes avec une mesure qui résiste aux valeurs extrêmes. 4 : montrer le résultat en barres. Le programme doit marcher aussi avec un autre mois.",
   "code": "import matplotlib.pyplot as plt\nimport pandas as pd\n\nmois = pd.read_csv(\"donnees/mois.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\nprint(mois)\n",
   "objectifs": [
    [
@@ -214,15 +214,15 @@
       "Lyon": 28.0,
       "Lille": 70.66666666666667
      },
-     "message": "Tu as pris la moyenne. Regarde les trois retards de Lille : une seule panne suffit à la tirer vers le haut. Quelle mesure donne la valeur du milieu ?"
+     "message": "On a pris la moyenne. Regarder les trois retards de Lille : une seule panne suffit à la tirer vers le haut. Quelle mesure donne la valeur du milieu ?"
     },
     {
      "nom": "pire",
      "valeur": "Lille",
-     "message": "Lille a surtout eu une grosse panne, de 200 minutes. Prends une mesure qui résiste aux valeurs extrêmes."
+     "message": "Lille a surtout eu une grosse panne, de 200 minutes. Prendre une mesure qui résiste aux valeurs extrêmes."
     }
    ],
-   "bravo": "Bravo, l'étape « Analyser » est terminée. Avec la moyenne, tu aurais accusé Lille à cause d'une seule panne. La médiane montre le vrai problème : Lyon.",
+   "bravo": "Bravo, l'étape « Analyser » est terminée. Avec la moyenne, on aurait accusé Lille à cause d'une seule panne. La médiane montre le vrai problème : Lyon.",
    "fichiers": [
     "donnees/mois.csv",
     "donnees/villes.csv"

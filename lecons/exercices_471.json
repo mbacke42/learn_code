@@ -1,7 +1,7 @@
 [
  {
   "titre": "Deux fichiers non suivis",
-  "consigne": "Crée un dépôt, puis deux fichiers : nettoyage.py qui contient import pandas, et README.md qui contient # Nettoyage.\nTermine par git status.",
+  "consigne": "Créer un dépôt, puis deux fichiers : nettoyage.py qui contient import pandas, et README.md qui contient # Nettoyage.\nTerminer par git status.",
   "indice": "git init, deux echo … > …, puis git status.",
   "solution": "git init\necho \"import pandas\" > nettoyage.py\necho \"# Nettoyage\" > README.md\ngit status",
   "pourquoi": "Les deux fichiers sont « Untracked » : Git les voit, mais aucune photo ne les contient encore.",
@@ -20,10 +20,10 @@
  },
  {
   "titre": "Un dépôt dans un sous-dossier",
-  "consigne": "Crée un dossier rapport, va dedans avec cd, et fais-en un dépôt Git.\nVérifie avec ls -a que .git est bien dans rapport.",
+  "consigne": "Créer un dossier rapport, va dedans avec cd, et en faire un dépôt Git.\nVérifier avec ls -a que .git est bien dans rapport.",
   "indice": "mkdir rapport, cd rapport, git init, ls -a.",
   "solution": "mkdir rapport\ncd rapport\ngit init\nls -a",
-  "pourquoi": "Le dépôt est le dossier où tu tapes git init : ici ~/projet/rapport. Le dossier .git est rangé dedans.",
+  "pourquoi": "Le dépôt est le dossier où on tape git init : ici ~/projet/rapport. Le dossier .git est rangé dedans.",
   "exercice": {
    "git": true,
    "solution": "mkdir rapport\ncd rapport\ngit init\nls -a",
@@ -45,7 +45,7 @@
  },
  {
   "titre": "Deux lignes, et un regard sur le fichier",
-  "consigne": "Crée un dépôt. Écris README.md avec la ligne # Retards, puis ajoute une deuxième ligne : Projet de l'équipe data.\nAffiche le fichier avec cat, puis termine par git status.",
+  "consigne": "Créer un dépôt. Écrire README.md avec la ligne # Retards, puis ajouter une deuxième ligne : Projet de l'équipe data.\nAfficher le fichier avec cat, puis terminer par git status.",
   "indice": "> écrit (et remplace), >> ajoute à la fin.",
   "solution": "git init\necho \"# Retards\" > README.md\necho \"Projet de l'équipe data\" >> README.md\ncat README.md\ngit status",
   "pourquoi": "> remplace tout le fichier, >> ajoute une ligne à la fin. Pour Git, c'est toujours un seul fichier non suivi.",

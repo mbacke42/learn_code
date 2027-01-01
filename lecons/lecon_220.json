@@ -7,7 +7,7 @@
   "intro": "Moins d'un colis sur dix arrive abîmé. Un modèle qui répond toujours « pas d'avarie » a déjà 91 % de bonnes réponses, sans en trouver une seule. Pour juger un modèle sur une classe rare, il faut d'autres mesures : le F1, la courbe ROC et l'AUC.",
   "deja": "La matrice de confusion, la précision, le rappel et le seuil.",
   "nouveau": "Comparer à un modèle naïf, stratify, le F1, la courbe ROC et l'AUC.",
-  "objectif": "Compare naif et exactitude, puis bouge le seuil : le point se déplace sur la courbe ROC, et le F1 change.",
+  "objectif": "Comparer naif et exactitude, puis bouger le seuil : le point se déplace sur la courbe ROC, et le F1 change.",
   "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_curve, roc_auc_score\n\ndf = pd.read_csv(\"donnees/avaries.csv\")\nX = df[[\"poids\", \"distance\", \"manutentions\"]]\ny = df[\"avarie\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nnaif = accuracy_score(y_test, [0] * len(y_test))\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba >= 0.5).astype(int)\nexactitude = accuracy_score(y_test, y_pred)\nmatrice = confusion_matrix(y_test, y_pred)\nf1 = f1_score(y_test, y_pred)\nfpr, tpr, seuils = roc_curve(y_test, proba)\nauc = roc_auc_score(y_test, proba)\nprint(naif, exactitude, f1, auc)",
   "curseurs": [
     {
@@ -43,7 +43,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -53,7 +53,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -63,7 +63,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge la régression logistique.",
+      "fr": "Charger la régression logistique.",
       "morceaux": [
         [
           "LogisticRegression",
@@ -73,7 +73,7 @@
       "sans": "le modèle n'existe pas."
     },
     "4": {
-      "fr": "Charge les mesures.",
+      "fr": "Charger les mesures.",
       "morceaux": [
         [
           "f1_score",
@@ -101,7 +101,7 @@
       "sans": "il n'y a aucune donnée."
     },
     "7": {
-      "fr": "Garde les trois informations connues au départ.",
+      "fr": "Garder les trois informations connues au départ.",
       "morceaux": [
         [
           "manutentions",
@@ -111,7 +111,7 @@
       "sans": "X n'existe pas, et la séparation plante."
     },
     "8": {
-      "fr": "Garde la réponse à deviner.",
+      "fr": "Garder la réponse à deviner.",
       "morceaux": [
         [
           "y",
@@ -121,7 +121,7 @@
       "sans": "y n'existe pas, et la séparation plante."
     },
     "9": {
-      "fr": "Sépare en gardant la même part d'avaries des deux côtés.",
+      "fr": "Séparer en gardant la même part d'avaries des deux côtés.",
       "morceaux": [
         [
           "stratify=y",
@@ -146,10 +146,10 @@
           "91 % : la barre à dépasser, sans rien apprendre"
         ]
       ],
-      "sans": "tu ne sais pas si 92 % est bon ou pas."
+      "sans": "on ne sait pas si 92 % est bon ou pas."
     },
     "11": {
-      "fr": "Crée le modèle.",
+      "fr": "Créer le modèle.",
       "morceaux": [
         [
           "max_iter=1000",
@@ -169,7 +169,7 @@
       "sans": "le modèle reste vide, et predict_proba plante."
     },
     "13": {
-      "fr": "Donne la probabilité d'avarie de chaque colis du test.",
+      "fr": "Donner la probabilité d'avarie de chaque colis du test.",
       "morceaux": [
         [
           "[:, 1]",
@@ -203,17 +203,17 @@
       "sans": "exactitude n'existe pas, et print plante."
     },
     "16": {
-      "fr": "Range les réponses dans un tableau 2 × 2.",
+      "fr": "Ranger les réponses dans un tableau 2 × 2.",
       "morceaux": [
         [
           "matrice",
           "les avaries ratées sont en bas à gauche"
         ]
       ],
-      "sans": "tu ne vois pas où le modèle se trompe."
+      "sans": "on ne voit pas où le modèle se trompe."
     },
     "17": {
-      "fr": "Résume précision et rappel en un nombre.",
+      "fr": "Résumer précision et rappel en un nombre.",
       "morceaux": [
         [
           "f1_score",
@@ -227,7 +227,7 @@
       "sans": "f1 n'existe pas, et print plante."
     },
     "18": {
-      "fr": "Essaie tous les seuils d'un coup.",
+      "fr": "Essayer tous les seuils d'un coup.",
       "morceaux": [
         [
           "roc_curve",
@@ -241,7 +241,7 @@
       "sans": "la courbe ROC n'est pas dessinée."
     },
     "19": {
-      "fr": "Mesure l'aire sous la courbe ROC.",
+      "fr": "Mesurer l'aire sous la courbe ROC.",
       "morceaux": [
         [
           "auc",
@@ -255,14 +255,14 @@
       "sans": "auc n'existe pas, et print plante."
     },
     "20": {
-      "fr": "Affiche les quatre mesures.",
+      "fr": "Afficher les quatre mesures.",
       "morceaux": [
         [
           "naif puis exactitude",
           "presque pareils : l'exactitude trompe sur une classe rare"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -348,7 +348,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la séparation et les deux mesures.",
+    "consigne": "Compléter la séparation et les deux mesures.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_curve, roc_auc_score\n\ndf = pd.read_csv(\"donnees/avaries.csv\")\nX = df[[\"poids\", \"distance\", \"manutentions\"]]\ny = df[\"avarie\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, ___=y)\nnaif = accuracy_score(y_test, [0] * len(y_test))\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba >= 0.5).astype(int)\nf1 = ___(y_test, y_pred)\nauc = ___(y_test, proba)\nprint(naif, f1, auc)",
     "trous": [
       {
@@ -374,7 +374,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante au moment des probabilités. Répare-le.",
+      "consigne": "Ce code plante au moment des probabilités. Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_curve, roc_auc_score\n\ndf = pd.read_csv(\"donnees/avaries.csv\")\nX = df[[\"poids\", \"distance\", \"manutentions\"]]\ny = df[\"avarie\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 2]\ny_pred = (proba >= 0.5).astype(int)\nf1 = f1_score(y_test, y_pred)\nauc = roc_auc_score(y_test, proba)\nprint(f1, auc)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_curve, roc_auc_score\n\ndf = pd.read_csv(\"donnees/avaries.csv\")\nX = df[[\"poids\", \"distance\", \"manutentions\"]]\ny = df[\"avarie\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba >= 0.5).astype(int)\nf1 = f1_score(y_test, y_pred)\nauc = roc_auc_score(y_test, proba)\nprint(f1, auc)",
@@ -395,7 +395,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais l'AUC est trop basse. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais l'AUC est trop basse. Trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_curve, roc_auc_score\n\ndf = pd.read_csv(\"donnees/avaries.csv\")\nX = df[[\"poids\", \"distance\", \"manutentions\"]]\ny = df[\"avarie\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba >= 0.5).astype(int)\nf1 = f1_score(y_test, y_pred)\nauc = roc_auc_score(y_test, y_pred)\nprint(f1, auc)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, confusion_matrix, f1_score, roc_curve, roc_auc_score\n\ndf = pd.read_csv(\"donnees/avaries.csv\")\nX = df[[\"poids\", \"distance\", \"manutentions\"]]\ny = df[\"avarie\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nproba = model.predict_proba(X_test)[:, 1]\ny_pred = (proba >= 0.5).astype(int)\nf1 = f1_score(y_test, y_pred)\nauc = roc_auc_score(y_test, proba)\nprint(f1, auc)",
@@ -417,7 +417,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/avaries.csv, prédis avarie à partir de distance et manutentions seulement. Sépare avec test_size=0.3, random_state=0 et stratify=y. Entraîne une régression logistique (max_iter=1000), annonce une avarie dès que la probabilité atteint 0.3, puis range le F1 dans f1 et l'AUC dans auc, et affiche-les.",
+    "consigne": "Avec donnees/avaries.csv, prédire avarie à partir de distance et manutentions seulement. Séparer avec test_size=0.3, random_state=0 et stratify=y. Entraîner une régression logistique (max_iter=1000), annonce une avarie dès que la probabilité atteint 0.3, puis ranger le F1 dans f1 et l'AUC dans auc, et les afficher.",
     "indices": [
       "proba = model.predict_proba(X_test)[:, 1]",
       "y_pred = (proba >= 0.3).astype(int)",

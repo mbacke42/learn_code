@@ -1,7 +1,7 @@
 [
  {
   "titre": "Une faute dans le message",
-  "consigne": "Le dernier commit s'appelle « Afiche la taille ». Corrige son message en « Affiche la taille », sans créer de nouveau commit.",
+  "consigne": "Le dernier commit s'appelle « Afiche la taille ». Corriger son message en « Affiche la taille », sans créer de nouveau commit.",
   "indice": "git commit --amend -m \"…\"",
   "solution": "git commit --amend -m \"Affiche la taille\"",
   "pourquoi": "--amend remplace le dernier commit : l'historique a toujours 5 commits, avec le bon message.",
@@ -24,7 +24,7 @@
  },
  {
   "titre": "Le fichier oublié",
-  "consigne": "Tu as fait le commit « Affiche la taille », mais oublié d'y mettre ta modification de README.md. Ajoute-la à ce même commit, sans changer son message.",
+  "consigne": "On a fait le commit « Affiche la taille », mais oublié d'y mettre la modification de README.md. L'ajouter à ce même commit, sans changer son message.",
   "indice": "git add README.md, puis git commit --amend --no-edit",
   "solution": "git add README.md\ngit commit --amend --no-edit",
   "pourquoi": "--no-edit garde le message. Le commit contient maintenant les deux fichiers.",
@@ -36,7 +36,7 @@
    "pieges": [
     [
      "git add README.md\ngit commit -m \"Ajoute README\"",
-     "Tu as créé un nouveau commit : il fallait compléter le dernier, avec --amend."
+     "On a créé un nouveau commit : il fallait compléter le dernier, avec --amend."
     ]
    ]
   },

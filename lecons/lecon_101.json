@@ -4,17 +4,17 @@
   "etape": 1,
   "numero": 1,
   "titre": "Comment décrire une livraison ?",
-  "intro": "Tu ranges des informations dans des variables, puis tu calcules avec.",
+  "intro": "On range des informations dans des variables, puis on calcule avec.",
   "deja": "Rien : c'est le départ.",
   "nouveau": "Créer une variable, reconnaître un texte et un nombre, calculer et afficher.",
   "code": "ville = \"Reims\"\ndistance = 150\nduree = 2.5\nvitesse = distance / duree\nmessage = f\"{ville} : {vitesse} km/h\"\nprint(message)",
   "explications": {
     "1": {
-      "fr": "Range le texte Reims sous le nom ville.",
+      "fr": "Ranger le texte Reims sous le nom ville.",
       "morceaux": [
         [
           "ville",
-          "le nom que tu choisis"
+          "le nom qu'on choisit"
         ],
         [
           "=",
@@ -28,7 +28,7 @@
       "sans": "ville n'existe pas, et la ligne 5 plante."
     },
     "2": {
-      "fr": "Range le nombre 150 sous le nom distance.",
+      "fr": "Ranger le nombre 150 sous le nom distance.",
       "morceaux": [
         [
           "150",
@@ -38,7 +38,7 @@
       "sans": "distance n'existe pas, et le calcul plante."
     },
     "3": {
-      "fr": "Range un nombre à virgule.",
+      "fr": "Ranger un nombre à virgule.",
       "morceaux": [
         [
           "2.5",
@@ -48,7 +48,7 @@
       "sans": "duree n'existe pas, et le calcul plante."
     },
     "4": {
-      "fr": "Divise la distance par la durée, puis garde le résultat.",
+      "fr": "Diviser la distance par la durée, puis garder le résultat.",
       "morceaux": [
         [
           "distance / duree",
@@ -62,7 +62,7 @@
       "sans": "vitesse n'existe pas, et la ligne 5 plante."
     },
     "5": {
-      "fr": "Fabrique une phrase avec les valeurs des variables.",
+      "fr": "Fabriquer une phrase avec les valeurs des variables.",
       "morceaux": [
         [
           "f\" \"",
@@ -76,14 +76,14 @@
       "sans": "message n'existe pas, et print plante."
     },
     "6": {
-      "fr": "Affiche la phrase à l'écran.",
+      "fr": "Afficher la phrase à l'écran.",
       "morceaux": [
         [
           "print( )",
           "montre ce qu'on met entre les parenthèses"
         ]
       ],
-      "sans": "tout est calculé, mais tu ne vois rien."
+      "sans": "tout est calculé, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -122,7 +122,7 @@
         ],
         [
           "Rien, il plante",
-          "Non : Python accepte. Le problème arrive plus tard, quand tu calcules avec."
+          "Non : Python accepte. Le problème arrive plus tard, quand on calcule avec."
         ]
       ],
       "bon": 1
@@ -142,7 +142,7 @@
         ],
         [
           "Python plante",
-          "Non : coller deux textes est permis. C'est justement un piège, car rien ne te prévient."
+          "Non : coller deux textes est permis. C'est justement un piège, car rien ne prévient."
         ]
       ],
       "bon": 1
@@ -196,7 +196,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "ville = Reims\ndistance = 150\nprint(ville)",
       "exercice": {
         "entrees": {
@@ -243,9 +243,9 @@
     }
   ],
   "ecrire": {
-    "consigne": "Un camion va à Lille. Crée ville (le texte Lille), distance (240) et litres (60). Calcule dans consommation le nombre de litres pour 100 km : les litres divisés par la distance, fois 100. Puis affiche consommation.",
+    "consigne": "Un camion va à Lille. Créer ville (le texte Lille), distance (240) et litres (60). Calculer dans consommation le nombre de litres pour 100 km : les litres divisés par la distance, fois 100. Puis affiche consommation.",
     "indices": [
-      "Commence par trois lignes : ville, distance et litres. Seule la ville a des guillemets.",
+      "Commencer par trois lignes : ville, distance et litres. Seule la ville a des guillemets.",
       "La multiplication s'écrit avec une étoile : *",
       "La ligne du calcul commence par : consommation = litres / ..."
     ],
@@ -277,20 +277,20 @@
         {
           "nom": "consommation",
           "valeur": 0.25,
-          "message": "0.25, c'est la consommation pour 1 km. Multiplie par 100."
+          "message": "0.25, c'est la consommation pour 1 km. Multiplier par 100."
         },
         {
           "nom": "consommation",
           "valeur": 400.0,
-          "message": "Tu as divisé la distance par les litres. C'est l'inverse."
+          "message": "On a divisé la distance par les litres. C'est l'inverse."
         },
         {
           "nom": "consommation",
           "valeur": 4.0,
-          "message": "Tu as divisé la distance par les litres. C'est l'inverse, et il faut multiplier par 100."
+          "message": "On a divisé la distance par les litres. C'est l'inverse, et il faut multiplier par 100."
         }
       ],
-      "bravo": "C'est juste, et ton calcul marche aussi avec un autre camion : je l'ai essayé."
+      "bravo": "C'est juste, et le calcul marche aussi avec un autre camion : c'est vérifié."
     }
   }
 }

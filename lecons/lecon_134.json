@@ -4,7 +4,7 @@
  "etape": 3,
  "numero": 4,
  "titre": "Qu'est-ce qu'une fonction voit, et qu'est-ce qu'elle change ?",
- "intro": "Chaque appel ouvre sa propre boîte : les variables créées dedans n'existent pas dehors. Mais une liste qu'on donne à une fonction n'est pas copiée : la fonction travaille sur la même liste. Si elle la modifie, ta liste change aussi, dehors. C'est la même question qu'avec pandas : est-ce que je modifie mon tableau, ou j'en fabrique un nouveau ?",
+ "intro": "Chaque appel ouvre sa propre boîte : les variables créées dedans n'existent pas dehors. Mais une liste qu'on donne à une fonction n'est pas copiée : la fonction travaille sur la même liste. Si elle la modifie, la liste change aussi, dehors. C'est la même question qu'avec pandas : est-ce que je modifie mon tableau, ou j'en fabrique un nouveau ?",
  "deja": "Écrire une fonction, ses paramètres et return.",
  "nouveau": "Les variables locales, les variables de dehors, et la différence entre renvoyer une nouvelle liste et modifier celle qu'on reçoit.",
  "code": "seuil = 10\n\ndef marquer(retards):\n    graves = []\n    for r in retards:\n        if r > seuil:\n            graves.append(r)\n    retards.append(0)\n    return graves\n\nsemaine = [12, 3, 25]\ngraves = marquer(semaine)\nprint(graves, semaine)",
@@ -44,13 +44,13 @@
    "morceaux": [
     [
      "retards",
-     "la même liste que semaine, dehors : regarde le dessin"
+     "la même liste que semaine, dehors : regarder le dessin"
     ]
    ],
    "sans": "rien n'est parcouru."
   },
   "6": {
-   "fr": "Compare au seuil de dehors.",
+   "fr": "Comparer au seuil de dehors.",
    "morceaux": [
     [
      "seuil",
@@ -60,7 +60,7 @@
    "sans": "tous les retards seraient gardés."
   },
   "7": {
-   "fr": "Garde le retard grave dans la liste locale.",
+   "fr": "Garder le retard grave dans la liste locale.",
    "morceaux": [
     [
      "graves.append(r)",
@@ -70,7 +70,7 @@
    "sans": "graves reste vide."
   },
   "8": {
-   "fr": "Ajoute 0 à la liste reçue… donc à semaine, dehors. C'est un effet de bord : souvent un bug.",
+   "fr": "Ajouter 0 à la liste reçue… donc à semaine, dehors. C'est un effet de bord : souvent un bug.",
    "morceaux": [
     [
      "retards.append(0)",
@@ -84,7 +84,7 @@
    "sans": "semaine resterait [12, 3, 25], ce qu'on veut en général."
   },
   "9": {
-   "fr": "Renvoie la liste des graves ; la boîte de la fonction disparaît.",
+   "fr": "Renvoyer la liste des graves ; la boîte de la fonction disparaît.",
    "morceaux": [
     [
      "return graves",
@@ -104,7 +104,7 @@
    "sans": "semaine n'existe pas."
   },
   "12": {
-   "fr": "Appelle la fonction : retards et semaine désignent la même liste pendant l'appel.",
+   "fr": "Appeler la fonction : retards et semaine désignent la même liste pendant l'appel.",
    "morceaux": [
     [
      "graves =",
@@ -114,7 +114,7 @@
    "sans": "graves n'existe pas dehors."
   },
   "13": {
-   "fr": "Affiche le résultat… et semaine, qui a pris un 0 au passage.",
+   "fr": "Afficher le résultat… et semaine, qui a pris un 0 au passage.",
    "morceaux": [
     [
      "[12, 3, 25, 0]",
@@ -176,7 +176,7 @@
     ],
     [
      "[1, 2, 9]",
-     "Oui : la fonction a modifié ta liste. Parfois c'est voulu (comme list.append), souvent c'est un bug."
+     "Oui : la fonction a modifié la liste. Parfois c'est voulu (comme list.append), souvent c'est un bug."
     ],
     [
      "Une erreur",
@@ -187,7 +187,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la fonction.",
+  "consigne": "Compléter la fonction.",
   "code": "seuil = 10\n\ndef marquer(retards):\n    graves = ___\n    for r in retards:\n        if r > seuil:\n            graves.append(r)\n    retards.___(0)\n    return ___\n\nsemaine = [12, 3, 25]\ngraves = marquer(semaine)\nprint(graves, semaine)",
   "trous": [
    {
@@ -278,7 +278,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris ajouter_tva(prix), qui renvoie une nouvelle liste avec chaque prix multiplié par 1.2 (arrondi à 2 décimales), sans modifier la liste reçue. Teste-la avec ht = [10, 20] : range le résultat dans avec_tva, puis affiche ht et avec_tva.",
+  "consigne": "Écrire ajouter_tva(prix), qui renvoie une nouvelle liste avec chaque prix multiplié par 1.2 (arrondi à 2 décimales), sans modifier la liste reçue. La tester avec ht = [10, 20] : ranger le résultat dans avec_tva, puis afficher ht et avec_tva.",
   "indices": [
    "Dans la fonction : ttc = [], une boucle, ttc.append(round(p * 1.2, 2)), puis return ttc.",
    "Dehors : avec_tva = ajouter_tva(ht). ht doit rester [10, 20]."

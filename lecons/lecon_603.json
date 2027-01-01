@@ -4,20 +4,20 @@
  "etape": 2,
  "numero": 1,
  "titre": "Comment le modèle relie-t-il les mots entre eux ?",
- "intro": "La moyenne de l'étape 1 oublie qui fait quoi : dans « le colis est abîmé », c'est le colis qui est abîmé. L'attention règle ça : chaque mot pose une question (Q), chaque mot offre une clé (K), et la ressemblance entre les deux décide combien un mot regarde l'autre. Chaque mot reçoit alors un mélange des valeurs (V) des mots qu'il regarde. Tu vas coder la softmax et l'attention, le cœur des Transformers.",
+ "intro": "La moyenne de l'étape 1 oublie qui fait quoi : dans « le colis est abîmé », c'est le colis qui est abîmé. L'attention règle ça : chaque mot pose une question (Q), chaque mot offre une clé (K), et la ressemblance entre les deux décide combien un mot regarde l'autre. Chaque mot reçoit alors un mélange des valeurs (V) des mots qu'il regarde. On va coder la softmax et l'attention, le cœur des Transformers.",
  "deja": "Les tableaux NumPy, le produit matriciel @ et la transposée .T.",
  "nouveau": "L'attention : requêtes, clés, valeurs, la division par √d, la softmax ligne par ligne, et le masque des modèles qui écrivent.",
  "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\nprint(np.round(poids, 2))\nprint(\"« abîmé » regarde surtout :\", mots[poids[3].argmax()])\nprint(\"nouveau vecteur de « abîmé » :\", np.round(sortie[3], 2))",
  "explications": {
   "1": {
-   "fr": "Charge NumPy.",
+   "fr": "Charger NumPy.",
    "morceaux": [],
    "sans": "np.array n'existe pas."
   },
   "2": {
    "fr": "Les 4 mots de la phrase.",
    "morceaux": [],
-   "sans": "tu ne sais pas quel mot est lequel."
+   "sans": "on ne sait pas quel mot est lequel."
   },
   "3": {
    "fr": "Les requêtes Q : pour chaque mot, ce qu'il cherche. « abîmé » (dernière ligne) cherche fort sur la 1re colonne. Dans un vrai modèle, Q est calculé à partir des embeddings, avec des poids appris.",
@@ -74,7 +74,7 @@
    "sans": "un score de 1000 donnerait l'infini."
   },
   "8": {
-   "fr": "Divise chaque ligne par sa somme : chaque ligne fait 1.",
+   "fr": "Diviser chaque ligne par sa somme : chaque ligne fait 1.",
    "morceaux": [
     [
      "e.sum(axis=1, keepdims=True)",
@@ -94,7 +94,7 @@
    "sans": "on ne pourrait pas diviser par √d."
   },
   "10": {
-   "fr": "Compare chaque requête à chaque clé : un tableau 4 × 4. Ligne i, colonne j : combien le mot i s'intéresse au mot j. On divise par √d pour que les scores ne grandissent pas avec la taille.",
+   "fr": "Comparer chaque requête à chaque clé : un tableau 4 × 4. Ligne i, colonne j : combien le mot i s'intéresse au mot j. On divise par √d pour que les scores ne grandissent pas avec la taille.",
    "morceaux": [
     [
      "Q @ K.T",
@@ -134,7 +134,7 @@
      "arrondit pour lire"
     ]
    ],
-   "sans": "tu ne vois pas qui regarde qui."
+   "sans": "on ne voit pas qui regarde qui."
   },
   "14": {
    "fr": "Le mot que « abîmé » regarde le plus : colis.",
@@ -144,12 +144,12 @@
      "la position du plus grand poids de la ligne 4"
     ]
    ],
-   "sans": "tu ne lis pas le résultat."
+   "sans": "on ne lit pas le résultat."
   },
   "15": {
    "fr": "« abîmé » contient maintenant l'information de « colis » : c'est ainsi qu'un Transformer sait de quoi parle chaque mot. Un vrai modèle répète ce calcul sur des dizaines de couches.",
    "morceaux": [],
-   "sans": "tu ne vois pas ce que l'attention transmet."
+   "sans": "on ne voit pas ce que l'attention transmet."
   }
  },
  "deviner": [
@@ -215,7 +215,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : la comparaison des requêtes aux clés, puis le mélange des valeurs.",
+  "consigne": "Remplir ce qui manque : la comparaison des requêtes aux clés, puis le mélange des valeurs.",
   "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.___ / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ ___\nprint(np.round(poids, 2))\nprint(\"« abîmé » regarde surtout :\", mots[poids[3].argmax()])\nprint(\"nouveau vecteur de « abîmé » :\", np.round(sortie[3], 2))",
   "trous": [
    {
@@ -235,7 +235,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code plante sur le calcul des scores. Lis l'erreur : les tailles ne vont pas ensemble.",
+   "consigne": "Ce code plante sur le calcul des scores. Lire l'erreur : les tailles ne vont pas ensemble.",
    "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\nprint(np.round(poids, 2))\nprint(\"« abîmé » regarde surtout :\", mots[poids[3].argmax()])\nprint(\"nouveau vecteur de « abîmé » :\", np.round(sortie[3], 2))",
    "exercice": {
     "entrees": {},
@@ -275,7 +275,7 @@
    }
   },
   {
-   "consigne": "Ce code ne plante pas, mais les lignes de poids ne font pas 1 : ce sont les colonnes qui font 1. Regarde la softmax.",
+   "consigne": "Ce code ne plante pas, mais les lignes de poids ne font pas 1 : ce sont les colonnes qui font 1. Regarder la softmax.",
    "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=0, keepdims=True))\n    return e / e.sum(axis=0, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\nprint(np.round(poids, 2))\nprint(\"« abîmé » regarde surtout :\", mots[poids[3].argmax()])\nprint(\"nouveau vecteur de « abîmé » :\", np.round(sortie[3], 2))",
    "exercice": {
     "entrees": {},
@@ -316,11 +316,11 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris une fonction attention(Q, K, V) qui renvoie softmax(Q Kᵀ / √d) V, avec d le nombre de colonnes de Q. Recopie d'abord la softmax de la leçon.",
+  "consigne": "Écrire une fonction attention(Q, K, V) qui renvoie softmax(Q Kᵀ / √d) V, avec d le nombre de colonnes de Q. Recopier d'abord la softmax de la leçon.",
   "indices": [
    "d = Q.shape[1]",
    "Q @ K.T / np.sqrt(d)",
-   "Termine par : return softmax(…) @ V"
+   "Terminer par : return softmax(…) @ V"
   ],
   "exercice": {
    "entrees": {},

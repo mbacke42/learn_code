@@ -10,7 +10,7 @@
   "code": "retards = [12, 0, 25, 7, 45]\nnombre = 0\ngraves = []\nfor retard in retards:\n    if retard > 10:\n        nombre = nombre + 1\n        graves.append(retard)\nprint(nombre, graves)",
   "explications": {
     "1": {
-      "fr": "Crée une liste de cinq retards.",
+      "fr": "Créer une liste de cinq retards.",
       "morceaux": [
         [
           "[ ]",
@@ -20,7 +20,7 @@
       "sans": "retards n'existe pas, et la boucle plante."
     },
     "2": {
-      "fr": "Prépare un compteur à zéro.",
+      "fr": "Préparer un compteur à zéro.",
       "morceaux": [
         [
           "nombre",
@@ -30,7 +30,7 @@
       "sans": "nombre n'existe pas, et l'addition plante."
     },
     "3": {
-      "fr": "Prépare une liste vide.",
+      "fr": "Préparer une liste vide.",
       "morceaux": [
         [
           "[ ]",
@@ -54,7 +54,7 @@
       "sans": "les lignes décalées n'ont plus de boucle, et Python refuse le code."
     },
     "5": {
-      "fr": "Pose la question pour chaque retard.",
+      "fr": "Poser la question pour chaque retard.",
       "morceaux": [
         [
           "un premier décalage",
@@ -68,7 +68,7 @@
       "sans": "plus rien n'est trié : nombre vaut 5 et graves contient tous les retards."
     },
     "6": {
-      "fr": "Ajoute 1 au compteur, seulement si c'est vrai.",
+      "fr": "Ajouter 1 au compteur, seulement si c'est vrai.",
       "morceaux": [
         [
           "un deuxième décalage",
@@ -82,7 +82,7 @@
       "sans": "nombre reste à 0."
     },
     "7": {
-      "fr": "Garde ce retard dans la nouvelle liste.",
+      "fr": "Garder ce retard dans la nouvelle liste.",
       "morceaux": [
         [
           "append",
@@ -96,14 +96,14 @@
       "sans": "graves reste vide."
     },
     "8": {
-      "fr": "Affiche le compteur et la liste.",
+      "fr": "Afficher le compteur et la liste.",
       "morceaux": [
         [
           "pas de décalage",
           "une seule fois, quand la boucle est finie"
         ]
       ],
-      "sans": "le tri est fait, mais tu ne vois rien."
+      "sans": "le tri est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -216,7 +216,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "retards = [12, 0, 25, 7, 45]\nnombre = 0\nfor retard in retards:\n    if retard > 10:\n    nombre = nombre + 1\nprint(nombre)",
       "exercice": {
         "entrees": {
@@ -287,7 +287,7 @@
           {
             "nom": "nombre",
             "valeur": 5,
-            "message": "Tu comptes tous les retards. La ligne du compteur est-elle dans le if ?"
+            "message": "On compte tous les retards. La ligne du compteur est-elle dans le if ?"
           }
         ],
         "bravo": "Réparé : le compteur doit être dans le if, sinon il compte tout le monde."
@@ -295,7 +295,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Crée la liste distances avec 150, 45, 230, 95 et 310. Range dans longues les distances de plus de 100 km, et dans total_longues leur somme. Puis affiche longues et total_longues.",
+    "consigne": "Créer la liste distances avec 150, 45, 230, 95 et 310. Ranger dans longues les distances de plus de 100 km, et dans total_longues leur somme. Puis affiche longues et total_longues.",
     "indices": [
       "Avant la boucle : longues = [] et total_longues = 0",
       "Dans la boucle, un if, puis deux lignes décalées en dessous.",
@@ -356,10 +356,10 @@
         {
           "nom": "total_longues",
           "valeur": 830,
-          "message": "830, c'est la somme de toutes les distances. Additionne seulement dans le if."
+          "message": "830, c'est la somme de toutes les distances. Additionner seulement dans le if."
         }
       ],
-      "bravo": "C'est juste, même quand aucune distance ne dépasse 100 : je l'ai essayé."
+      "bravo": "C'est juste, même quand aucune distance ne dépasse 100 : c'est vérifié."
     }
   }
 }

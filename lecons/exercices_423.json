@@ -1,7 +1,7 @@
 [
  {
   "titre": "Tout refaire",
-  "consigne": "Construis l'image rapport, puis reconstruis-la en refaisant toutes les couches.",
+  "consigne": "Construire l'image rapport, puis la reconstruire en refaisant toutes les couches.",
   "indice": "docker build --no-cache -t rapport .",
   "code": null,
   "solution": "docker build -t rapport .\ndocker build --no-cache -t rapport .",
@@ -13,7 +13,7 @@
    "requis": [
     [
      "--no-cache",
-     "Reconstruis avec --no-cache."
+     "Reconstruire avec --no-cache."
     ]
    ]
   },
@@ -22,7 +22,7 @@
  },
  {
   "titre": "Deux versions de l'image",
-  "consigne": "Construis rapport:v1. Ajoute print('v2') à rapport.py, puis construis rapport:v2. Affiche les images.",
+  "consigne": "Construire rapport:v1. Ajouter print('v2') à rapport.py, puis construire rapport:v2. Afficher les images.",
   "indice": "L'étiquette se met après deux-points : -t rapport:v1.",
   "code": null,
   "solution": "docker build -t rapport:v1 .\necho \"print('v2')\" >> rapport.py\ndocker build -t rapport:v2 .\ndocker images",
@@ -42,7 +42,7 @@
  },
  {
   "titre": "L'histoire de l'image",
-  "consigne": "Construis l'image rapport, puis affiche ses couches avec docker history.",
+  "consigne": "Construire l'image rapport, puis afficher ses couches avec docker history.",
   "indice": "docker history rapport",
   "code": null,
   "solution": "docker build -t rapport .\ndocker history rapport",

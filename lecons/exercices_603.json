@@ -1,7 +1,7 @@
 [
  {
   "titre": "Qui regarde « colis » ?",
-  "consigne": "Avec le code de la leçon (déjà dans le code de départ), trouve quel mot regarde le plus « colis » : c'est la colonne 1 des poids. Range ce mot dans regarde_colis et affiche-le.",
+  "consigne": "Avec le code de la leçon (déjà dans le code de départ), trouver quel mot regarde le plus « colis » : c'est la colonne 1 des poids. Ranger ce mot dans regarde_colis et l'afficher.",
   "indice": "poids[:, 1] est la colonne 1 ; .argmax() donne la ligne du plus grand poids.",
   "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\n",
   "solution": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\nregarde_colis = mots[poids[:, 1].argmax()]\nprint(regarde_colis)",
@@ -23,7 +23,7 @@
  },
  {
   "titre": "Chaque ligne fait 1",
-  "consigne": "Vérifie la softmax : range dans sommes la somme de chaque ligne des poids, et affiche-la.",
+  "consigne": "Vérifier la softmax : ranger dans sommes la somme de chaque ligne des poids, et l'afficher.",
   "indice": "poids.sum(axis=1)",
   "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\n",
   "solution": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\nsommes = poids.sum(axis=1)\nprint(sommes)",
@@ -48,7 +48,7 @@
  },
  {
   "titre": "Sans la division par √d",
-  "consigne": "Calcule poids_brut, les poids sans diviser par √d. Range dans max_brut le plus grand poids de la ligne de « abîmé » sans division, et dans max_normal le même avec la division (les poids de la leçon). Affiche les deux.",
+  "consigne": "Calculer poids_brut, les poids sans diviser par √d. Ranger dans max_brut le plus grand poids de la ligne de « abîmé » sans division, et dans max_normal le même avec la division (les poids de la leçon). Afficher les deux.",
   "indice": "softmax(Q @ K.T), puis poids_brut[3].max()",
   "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\n",
   "solution": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\npoids_brut = softmax(Q @ K.T)\nmax_brut = poids_brut[3].max()\nmax_normal = poids[3].max()\nprint(max_brut, max_normal)",
@@ -73,7 +73,7 @@
  },
  {
   "titre": "Le masque d'un modèle qui écrit",
-  "consigne": "Un modèle qui écrit ne doit pas regarder les mots qui ne sont pas encore écrits. Copie scores, mets −∞ au-dessus de la diagonale (le mot i ne voit que les mots 0 à i), puis applique la softmax. Range le résultat dans poids_masques et affiche-le arrondi.",
+  "consigne": "Un modèle qui écrit ne doit pas regarder les mots qui ne sont pas encore écrits. Copier scores, mettre −∞ au-dessus de la diagonale (le mot i ne voit que les mots 0 à i), puis appliquer la softmax. Ranger le résultat dans poids_masques et l'afficher arrondi.",
   "indice": "scores_masques[np.triu_indices(4, k=1)] = -np.inf ; exp(−∞) vaut 0.",
   "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\n",
   "solution": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\nscores_masques = scores.copy()\nscores_masques[np.triu_indices(4, k=1)] = -np.inf\npoids_masques = softmax(scores_masques)\nprint(np.round(poids_masques, 2))",
@@ -118,7 +118,7 @@
  },
  {
   "titre": "Les requêtes viennent des embeddings",
-  "consigne": "Dans un vrai modèle, Q, K et V sont calculés à partir des embeddings. Empile dans X les vecteurs de « camion », « retard », « colis », « abîmé ». Avec rng = np.random.default_rng(0), tire dans cet ordre Wq, Wk puis Wv, chacun avec rng.normal(size=(8, 2)). Calcule Q = X @ Wq, K = X @ Wk, V = X @ Wv, puis les poids d'attention (d = 2). Range-les dans poids.",
+  "consigne": "Dans un vrai modèle, Q, K et V sont calculés à partir des embeddings. Empiler dans X les vecteurs de « camion », « retard », « colis », « abîmé ». Avec rng = np.random.default_rng(0), tirer dans cet ordre Wq, Wk puis Wv, chacun avec rng.normal(size=(8, 2)). Calculer Q = X @ Wq, K = X @ Wk, V = X @ Wv, puis les poids d'attention (d = 2). Les ranger dans poids.",
   "indice": "Respecte l'ordre des tirages : Wq, puis Wk, puis Wv.",
   "code": null,
   "solution": "import ia\nimport numpy as np\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nX = np.array([ia.vecteur(m) for m in [\"camion\", \"retard\", \"colis\", \"abîmé\"]])\nrng = np.random.default_rng(0)\nWq = rng.normal(size=(8, 2))\nWk = rng.normal(size=(8, 2))\nWv = rng.normal(size=(8, 2))\nQ, K, V = X @ Wq, X @ Wk, X @ Wv\npoids = softmax(Q @ K.T / np.sqrt(2))\nsortie = poids @ V\nprint(np.round(poids, 2))",
@@ -163,7 +163,7 @@
  },
  {
   "titre": "Deux têtes",
-  "consigne": "Un Transformer fait plusieurs attentions en parallèle, les « têtes ». Ici, la tête 0 utilise seulement la colonne 0 de Q, K et V ; la tête 1, la colonne 1 (avec d = 1). Calcule la sortie de chaque tête, puis colle-les côte à côte dans sortie_2tetes (un tableau 4 × 2). Affiche-le arrondi.",
+  "consigne": "Un Transformer fait plusieurs attentions en parallèle, les « têtes ». Ici, la tête 0 utilise seulement la colonne 0 de Q, K et V ; la tête 1, la colonne 1 (avec d = 1). Calculer la sortie de chaque tête, puis les coller côte à côte dans sortie_2tetes (un tableau 4 × 2). L'afficher arrondi.",
   "indice": "Q[:, h:h + 1] garde la colonne h sous forme de tableau 4 × 1. np.concatenate(liste, axis=1) colle les colonnes.",
   "code": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\n",
   "solution": "import numpy as np\nmots = [\"le\", \"colis\", \"est\", \"abîmé\"]\nQ = np.array([[0.2, 0.2], [0.4, 2.0], [0.2, 0.2], [2.0, 0.4]])\nK = np.array([[0.2, 0.0], [2.0, 0.4], [0.2, 0.2], [0.4, 2.0]])\nV = np.array([[0.0, 0.0], [1.0, 0.0], [0.0, 0.1], [0.0, 1.0]])\ndef softmax(x):\n    e = np.exp(x - x.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\nd = Q.shape[1]\nscores = Q @ K.T / np.sqrt(d)\npoids = softmax(scores)\nsortie = poids @ V\ntetes = []\nfor h in range(2):\n    q, k, v = Q[:, h:h + 1], K[:, h:h + 1], V[:, h:h + 1]\n    tetes.append(softmax(q @ k.T / np.sqrt(1)) @ v)\nsortie_2tetes = np.concatenate(tetes, axis=1)\nprint(np.round(sortie_2tetes, 2))",

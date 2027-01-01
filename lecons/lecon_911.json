@@ -17,7 +17,7 @@
   "8": {
    "fr": "Le cas normal : la moyenne de 10 et 20.",
    "morceaux": [],
-   "sans": "tu ne saurais pas si le calcul de base marche."
+   "sans": "on ne saurait pas si le calcul de base marche."
   },
   "12": {
    "fr": "Un jour sans livraison : la fonction renvoie 0 au lieu de planter sur une division par zéro.",
@@ -108,7 +108,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les cas limites.",
+  "consigne": "Compléter les cas limites.",
   "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_cas_normal():\n    assert moyenne_retard([___]) == 15\n\n\ndef test_liste_vide():\n    assert moyenne_retard(___) == 0\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, ___, 20]) == 15\n\n\ndef test_que_des_manquantes():\n    assert moyenne_retard([None, None]) == ___",
   "trous": [
    {
@@ -140,7 +140,7 @@
  },
  "reparer": [
   {
-   "consigne": "La fonction plante sur une liste vide. Répare-la (les tests sont justes).",
+   "consigne": "La fonction plante sur une liste vide. La réparer (les tests sont justes).",
    "code": "def moyenne_retard(retards):\n    valeurs = [r for r in retards if r is not None]\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_liste_vide():\n    assert moyenne_retard([]) == 0\n",
    "exercice": {
     "tests_py": true,
@@ -150,7 +150,7 @@
    }
   },
   {
-   "consigne": "La fonction compte les None comme 0 : la moyenne est fausse. Répare-la.",
+   "consigne": "La fonction compte les None comme 0 : la moyenne est fausse. La réparer.",
    "code": "def moyenne_retard(retards):\n    valeurs = [r or 0 for r in retards]\n    if not valeurs:\n        return 0\n    return sum(valeurs) / len(valeurs)\n\n\ndef test_valeur_manquante():\n    assert moyenne_retard([10, None, 20]) == 15\n",
    "exercice": {
     "tests_py": true,
@@ -161,7 +161,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "nb_retards(retards, seuil=10) compte les livraisons de plus de 10 minutes de retard, en ignorant les None. Écris les tests qui attrapent ses trois versions cassées : elle plante sur un None, elle compte pile 10 comme un retard, elle ignore le seuil.",
+  "consigne": "nb_retards(retards, seuil=10) compte les livraisons de plus de 10 minutes de retard, en ignorant les None. Écrire les tests qui attrapent ses trois versions cassées : elle plante sur un None, elle compte pile 10 comme un retard, elle ignore le seuil.",
   "code": "def nb_retards(retards, seuil=10):\n    return sum(1 for r in retards if r is not None and r > seuil)\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "Une liste avec un None : [5, None, 30] doit donner 1.",

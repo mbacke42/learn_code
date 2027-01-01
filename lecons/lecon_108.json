@@ -4,13 +4,13 @@
   "etape": 2,
   "numero": 3,
   "titre": "Comment réutiliser mon calcul ?",
-  "intro": "Tu calcules la moyenne pour Reims, puis pour Lille, puis pour Lyon. Une fonction s'écrit une fois et sert autant de fois que tu veux.",
+  "intro": "On calcule la moyenne pour Reims, puis pour Lille, puis pour Lyon. Une fonction s'écrit une fois et sert autant de fois qu'on veut.",
   "deja": "Les boucles, les conditions et les listes.",
   "nouveau": "Écrire une fonction, lui donner des valeurs, et récupérer son résultat.",
   "code": "def retard_moyen(retards):\n    total = sum(retards)\n    return total / len(retards)\n\nreims = retard_moyen([12, 0, 25, 7])\nlille = retard_moyen([5, 3])\nprint(reims, lille)",
   "explications": {
     "1": {
-      "fr": "Fabrique une fonction appelée retard_moyen.",
+      "fr": "Fabriquer une fonction appelée retard_moyen.",
       "morceaux": [
         [
           "def",
@@ -18,7 +18,7 @@
         ],
         [
           "retard_moyen",
-          "le nom que tu choisis"
+          "le nom qu'on choisit"
         ],
         [
           "(retards)",
@@ -32,7 +32,7 @@
       "sans": "les lignes décalées n'ont plus de début, et Python refuse le code."
     },
     "2": {
-      "fr": "Additionne les retards reçus.",
+      "fr": "Additionner les retards reçus.",
       "morceaux": [
         [
           "retards",
@@ -46,11 +46,11 @@
       "sans": "total n'existe pas, et la ligne suivante plante."
     },
     "3": {
-      "fr": "Renvoie le résultat à la ligne qui a appelé.",
+      "fr": "Renvoyer le résultat à la ligne qui a appelé.",
       "morceaux": [
         [
           "return",
-          "« renvoyer » : termine la fonction et donne sa réponse"
+          "« renvoyer » : terminer la fonction et donner sa réponse"
         ]
       ],
       "sans": "la fonction ne renvoie rien : reims et lille valent None."
@@ -80,14 +80,14 @@
       "sans": "lille n'existe pas, et print plante."
     },
     "7": {
-      "fr": "Affiche les deux moyennes.",
+      "fr": "Afficher les deux moyennes.",
       "morceaux": [
         [
           "print(a, b)",
           "deux valeurs, séparées par un espace"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -199,7 +199,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante au moment d'additionner. Lance-le, lis l'erreur, puis répare la fonction.",
+      "consigne": "Ce code plante au moment d'additionner. Le lancer, lire l'erreur, puis réparer la fonction.",
       "code": "def vitesse(distance, duree):\n    print(distance / duree)\n\ntotal = vitesse(150, 2) + vitesse(90, 1)\nprint(total)",
       "exercice": {
         "entrees": {},
@@ -246,7 +246,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Écris une fonction consommation(litres, distance) qui renvoie le nombre de litres pour 100 km. Utilise-la pour un camion qui a consommé 60 litres sur 240 km, range le résultat dans camion, puis affiche-le.",
+    "consigne": "Écrire une fonction consommation(litres, distance) qui renvoie le nombre de litres pour 100 km. L'utiliser pour un camion qui a consommé 60 litres sur 240 km, range le résultat dans camion, puis l'afficher.",
     "indices": [
       "La première ligne : def consommation(litres, distance):",
       "Le calcul : litres / distance * 100, renvoyé avec return.",
@@ -265,15 +265,15 @@
         {
           "nom": "camion",
           "valeur": 0.25,
-          "message": "0.25, c'est la consommation pour 1 km. Multiplie par 100."
+          "message": "0.25, c'est la consommation pour 1 km. Multiplier par 100."
         },
         {
           "nom": "camion",
           "valeur": 400.0,
-          "message": "Les deux valeurs sont inversées. Vérifie l'ordre entre parenthèses."
+          "message": "Les deux valeurs sont inversées. Vérifier l'ordre entre parenthèses."
         }
       ],
-      "bravo": "C'est juste : j'ai aussi appelé ta fonction avec d'autres camions, et elle répond bien.",
+      "bravo": "C'est juste : j'ai aussi appelé la fonction avec d'autres camions, et elle répond bien.",
       "appels": [
         {
           "appel": "consommation(60, 240)",

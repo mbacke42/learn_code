@@ -1,7 +1,7 @@
 [
  {
   "titre": "Lancer un programme",
-  "consigne": "Écris bonjour.py qui affiche « Bonjour depuis Python », puis lance-le avec python3.",
+  "consigne": "Écrire bonjour.py qui affiche « Bonjour depuis Python », puis le lancer avec python3.",
   "indice": "cat > bonjour.py <<'EOF' … EOF, puis python3 bonjour.py",
   "code": null,
   "solution": "cat > bonjour.py <<'EOF'\nprint(\"Bonjour depuis Python\")\nEOF\npython3 bonjour.py",
@@ -16,7 +16,7 @@
    "requis": [
     [
      "python3 bonjour\\.py",
-     "Lance-le avec python3 bonjour.py."
+     "Le lancer avec python3 bonjour.py."
     ]
    ]
   },
@@ -25,7 +25,7 @@
  },
  {
   "titre": "Lire une valeur",
-  "consigne": "Écris double.py qui reçoit un nombre dans sys.argv[1] et affiche son double. Lance-le avec 21.",
+  "consigne": "Écrire double.py qui reçoit un nombre dans sys.argv[1] et affiche son double. Le lancer avec 21.",
   "indice": "print(int(sys.argv[1]) * 2), sans oublier import sys.",
   "code": null,
   "solution": "cat > double.py <<'EOF'\nimport sys\nprint(int(sys.argv[1]) * 2)\nEOF\npython3 double.py 21",
@@ -40,7 +40,7 @@
    "requis": [
     [
      "sys\\.argv",
-     "Utilise sys.argv."
+     "Utiliser sys.argv."
     ]
    ]
   },
@@ -49,7 +49,7 @@
  },
  {
   "titre": "Toutes les valeurs",
-  "consigne": "Écris args.py qui affiche la liste des valeurs reçues (sys.argv[1:]). Lance-le avec Reims Tagnon.",
+  "consigne": "Écrire args.py qui affiche la liste des valeurs reçues (sys.argv[1:]). Le lancer avec Reims Tagnon.",
   "indice": "print(sys.argv[1:])",
   "code": null,
   "solution": "cat > args.py <<'EOF'\nimport sys\nprint(sys.argv[1:])\nEOF\npython3 args.py Reims Tagnon",
@@ -67,7 +67,7 @@
  },
  {
   "titre": "Une variable d'environnement",
-  "consigne": "Écris mode.py qui affiche la variable MODE de l'environnement, ou « dev » si elle n'existe pas. Lance-le une fois sans rien, puis après export MODE=prod.",
+  "consigne": "Écrire mode.py qui affiche la variable MODE de l'environnement, ou « dev » si elle n'existe pas. Le lancer une fois sans rien, puis après export MODE=prod.",
   "indice": "print(os.environ.get(\"MODE\", \"dev\"))",
   "code": null,
   "solution": "cat > mode.py <<'EOF'\nimport os\nprint(os.environ.get(\"MODE\", \"dev\"))\nEOF\npython3 mode.py\nexport MODE=prod\npython3 mode.py",
@@ -82,7 +82,7 @@
    "requis": [
     [
      "os\\.environ",
-     "Utilise os.environ."
+     "Utiliser os.environ."
     ]
    ]
   },
@@ -91,7 +91,7 @@
  },
  {
   "titre": "Garder la sortie",
-  "consigne": "Le programme retard.py est déjà écrit (celui de la leçon). Lance-le avec le seuil 5 et enregistre sa sortie dans resultats.txt, puis affiche ce fichier.",
+  "consigne": "Le programme retard.py est déjà écrit (celui de la leçon). Le lancer avec le seuil 5 et enregistrer sa sortie dans resultats.txt, puis afficher ce fichier.",
   "indice": "python3 retard.py 5 > resultats.txt, puis cat resultats.txt",
   "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\n",
   "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\npython3 retard.py 5 > resultats.txt\ncat resultats.txt",
@@ -106,7 +106,7 @@
  },
  {
   "titre": "Un lanceur",
-  "consigne": "Écris lance.sh, un script bash qui exporte VILLE=$1, puis lance python3 retard.py avec le seuil $2 (retard.py est déjà écrit). Lance-le avec bash pour Reims et le seuil 0.",
+  "consigne": "Écrire lance.sh, un script bash qui exporte VILLE=$1, puis lance python3 retard.py avec le seuil $2 (retard.py est déjà écrit). Le lancer avec bash pour Reims et le seuil 0.",
   "indice": "Dans le script : export VILLE=\"$1\" puis python3 retard.py \"$2\"",
   "code": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\n",
   "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\ncat > lance.sh <<'EOF'\nexport VILLE=\"$1\"\npython3 retard.py \"$2\"\nEOF\nbash lance.sh Reims 0",
@@ -114,7 +114,7 @@
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons\ncat > retard.py <<'EOF'\nimport csv\nimport os\nimport sys\n\nseuil = int(sys.argv[1])\nville = os.environ.get(\"VILLE\", \"toutes\")\nwith open(\"donnees/export_tms.csv\", encoding=\"utf-8\") as f:\n    lignes = [l for l in csv.DictReader(f) if ville in (\"toutes\", l[\"ville_client\"])]\nn = sum(1 for l in lignes if int(l[\"retard\"]) > seuil)\nprint(f\"{ville} : {n} livraisons en retard de plus de {seuil} minutes\")\nEOF\ncat > lance.sh <<'EOF'\nexport VILLE=\"$1\"\npython3 retard.py \"$2\"\nEOF\nbash lance.sh Reims 0",
-   "bravo": "Bravo : tu sais lancer ton code comme en production.",
+   "bravo": "Bravo : on sait lancer le code comme en production.",
    "verifier": [
     "sortie"
    ]

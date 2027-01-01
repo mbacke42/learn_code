@@ -4,13 +4,13 @@
   "etape": 7,
   "numero": 4,
   "titre": "Comment créer une colonne ?",
-  "intro": "En Pandas, tu écris df[\"heures\"] = …, et le tableau change. Un DataFrame Spark ne change jamais : tu en décris un nouveau, avec une colonne de plus.",
+  "intro": "En Pandas, on écrit df[\"heures\"] = …, et le tableau change. Un DataFrame Spark ne change jamais : on en décrit un nouveau, avec une colonne de plus.",
   "deja": "Filtrer, choisir et ranger avec F.col.",
   "nouveau": "Ajouter une colonne avec withColumn, choisir une valeur avec when, et convertir un type.",
   "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis = colis.withColumn(\"heures\", F.col(\"retard\") / 60)\ncolis = colis.withColumn(\"niveau\", F.when(F.col(\"retard\") > 10, \"grave\").otherwise(\"ok\"))\ngraves = colis.filter(F.col(\"niveau\") == \"grave\")\ngraves.show()",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "fr": "Charger l'outil qui démarre Spark, et ses fonctions.",
       "morceaux": [
         [
           "SparkSession",
@@ -24,11 +24,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -38,7 +38,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -74,7 +74,7 @@
       "sans": "la colonne heures n'existe pas, mais le reste marche."
     },
     "6": {
-      "fr": "Ajoute une étiquette choisie ligne par ligne.",
+      "fr": "Ajouter une étiquette choisie ligne par ligne.",
       "morceaux": [
         [
           "F.when(question, valeur)",
@@ -92,7 +92,7 @@
       "sans": "la colonne niveau n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Filtre sur la colonne que tu viens de créer.",
+      "fr": "Filtrer sur la colonne qu'on vient de créer.",
       "morceaux": [
         [
           "niveau",
@@ -102,14 +102,14 @@
       "sans": "graves n'existe pas, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Lance le calcul et affiche le résultat.",
+      "fr": "Lancer le calcul et afficher le résultat.",
       "morceaux": [
         [
           "show()",
           "l'action"
         ]
       ],
-      "sans": "rien n'est calculé, et tu ne vois rien."
+      "sans": "rien n'est calculé, et on ne voit rien."
     }
   },
   "deviner": [
@@ -124,7 +124,7 @@
         ],
         [
           "Rien n'est gardé",
-          "Oui : tu as décrit un nouveau tableau, sans lui donner de nom."
+          "Oui : on a décrit un nouveau tableau, sans lui donner de nom."
         ],
         [
           "Spark plante",
@@ -168,7 +168,7 @@
         ],
         [
           "null",
-          "Oui : la valeur disparaît sans message. Remplace d'abord la virgule, puis compte les null."
+          "Oui : la valeur disparaît sans message. Remplacer d'abord la virgule, puis compter les null."
         ]
       ],
       "bon": 2
@@ -218,11 +218,11 @@
         "indice": "Troisième trou : « convertir » dans le langage des bases de données, en quatre lettres."
       }
     ],
-    "bravo": "C'est juste : le schéma affiche maintenant poids: double. Tu en auras besoin pour le mini-projet."
+    "bravo": "C'est juste : le schéma affiche maintenant poids: double. On en aura besoin pour le mini-projet."
   },
   "reparer": [
     {
-      "consigne": "Ce code écrit comme en Pandas, et il plante. Trouve la façon de faire de Spark.",
+      "consigne": "Ce code écrit comme en Pandas, et il plante. Trouver la façon de faire de Spark.",
       "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis[\"heures\"] = colis[\"retard\"] / 60\ncolis.show()",
       "exercice": {
         "entrees": {},
@@ -483,7 +483,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark et lis donnees/colis dans colis. Ajoute une colonne cout : 0.5 euro par kilo, plus 3 euros. Ajoute une colonne type : « lourd » au-dessus de 50 kg, sinon « leger », sans accent. Range le nombre de colis lourds dans nb_lourds. Affiche colis avec show, puis nb_lourds.",
+    "consigne": "Démarrer Spark et lire donnees/colis dans colis. Ajouter une colonne cout : 0.5 euro par kilo, plus 3 euros. Ajouter une colonne type : « lourd » au-dessus de 50 kg, sinon « leger », sans accent. Ranger le nombre de colis lourds dans nb_lourds. Afficher colis avec show, puis nb_lourds.",
     "indices": [
       "colis = colis.withColumn(\"cout\", F.col(\"poids\") * 0.5 + 3)",
       "F.when(F.col(\"poids\") > 50, \"lourd\").otherwise(\"leger\")",

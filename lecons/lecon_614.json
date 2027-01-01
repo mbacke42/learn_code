@@ -93,7 +93,7 @@
   "16": {
    "fr": "L'exactitude des deux versions.",
    "morceaux": [],
-   "sans": "tu ne vois pas le score."
+   "sans": "on ne voit pas le score."
   },
   "17": {
    "fr": "Le rapport de B par catégorie : la précision (quand B dit « retard », a-t-il raison ?) et le rappel (des vrais « retard », combien B en trouve-t-il ?).",
@@ -103,7 +103,7 @@
      "0 au lieu d'un avertissement si une catégorie n'est jamais prédite"
     ]
    ],
-   "sans": "tu ne verrais pas où B se trompe."
+   "sans": "on ne verrait pas où B se trompe."
   }
  },
  "deviner": [
@@ -169,7 +169,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : les exemples viennent de train ; les deux versions sont notées sur test.",
+  "consigne": "Remplir ce qui manque : les exemples viennent de train ; les deux versions sont notées sur test.",
   "code": "import ia\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nCONSIGNE = \"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\"\npieges = ___[[llm.repondre(f\"{CONSIGNE}\\nRéclamation : {t}\").texte != c for t, c in zip(train[\"texte\"], train[\"categorie\"])]].head(3)\nEXEMPLES = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in zip(pieges[\"texte\"], pieges[\"categorie\"]))\ndef version_a(texte):\n    return llm.repondre(f\"{CONSIGNE}\\nRéclamation : {texte}\").texte\ndef version_b(texte):\n    return llm.repondre(f\"{CONSIGNE}\\nExemples :\\n{EXEMPLES}\\n\\nRéclamation : {texte}\").texte\ntest = test.assign(a=[version_a(t) for t in ___[\"texte\"]], b=[version_b(t) for t in test[\"texte\"]])\nprint(\"A :\", (test[\"a\"] == test[\"categorie\"]).mean(), \"| B :\", (test[\"b\"] == test[\"categorie\"]).mean())\nprint(classification_report(test[\"categorie\"], test[\"b\"], zero_division=0))",
   "trous": [
    {
@@ -189,7 +189,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code annonce une version B parfaite : trop beau pour être vrai. Regarde d'où viennent ses exemples.",
+   "consigne": "Ce code annonce une version B parfaite : trop beau pour être vrai. Regarder d'où viennent ses exemples.",
    "code": "import ia\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nCONSIGNE = \"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\"\npieges = test[[llm.repondre(f\"{CONSIGNE}\\nRéclamation : {t}\").texte != c for t, c in zip(test[\"texte\"], test[\"categorie\"])]]\nEXEMPLES = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in zip(pieges[\"texte\"], pieges[\"categorie\"]))\ndef version_a(texte):\n    return llm.repondre(f\"{CONSIGNE}\\nRéclamation : {texte}\").texte\ndef version_b(texte):\n    return llm.repondre(f\"{CONSIGNE}\\nExemples :\\n{EXEMPLES}\\n\\nRéclamation : {texte}\").texte\ntest = test.assign(a=[version_a(t) for t in test[\"texte\"]], b=[version_b(t) for t in test[\"texte\"]])\nprint(\"A :\", (test[\"a\"] == test[\"categorie\"]).mean(), \"| B :\", (test[\"b\"] == test[\"categorie\"]).mean())\nprint(classification_report(test[\"categorie\"], test[\"b\"], zero_division=0))",
    "exercice": {
     "entrees": {},
@@ -467,7 +467,7 @@
    }
   },
   {
-   "consigne": "Ce code compare A et B sur des réclamations différentes. Regarde la ligne 15.",
+   "consigne": "Ce code compare A et B sur des réclamations différentes. Regarder la ligne 15.",
    "code": "import ia\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import classification_report\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\")\ntrain, test = train_test_split(df, test_size=50, stratify=df[\"categorie\"], random_state=0)\nCONSIGNE = \"Catégories : retard, colis_abime, froid, facture, dangereux. Réponds uniquement par la catégorie.\"\npieges = train[[llm.repondre(f\"{CONSIGNE}\\nRéclamation : {t}\").texte != c for t, c in zip(train[\"texte\"], train[\"categorie\"])]].head(3)\nEXEMPLES = \"\\n\".join(f\"Réclamation : {t} -> {c}\" for t, c in zip(pieges[\"texte\"], pieges[\"categorie\"]))\ndef version_a(texte):\n    return llm.repondre(f\"{CONSIGNE}\\nRéclamation : {texte}\").texte\ndef version_b(texte):\n    return llm.repondre(f\"{CONSIGNE}\\nExemples :\\n{EXEMPLES}\\n\\nRéclamation : {texte}\").texte\ntest = test.assign(a=[version_a(t) for t in test[\"texte\"]], b=[version_b(t) for t in train[\"texte\"].head(50)])\nprint(\"A :\", (test[\"a\"] == test[\"categorie\"]).mean(), \"| B :\", (test[\"b\"] == test[\"categorie\"]).mean())\nprint(classification_report(test[\"categorie\"], test[\"b\"], zero_division=0))",
    "exercice": {
     "entrees": {},
@@ -746,7 +746,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris comparer(vraies, a, b) qui reçoit trois listes de même longueur (les vraies catégories, les réponses de A, celles de B) et renvoie le dictionnaire {\"a\": exactitude de A, \"b\": exactitude de B, \"regressions\": nombre de lignes justes pour A et fausses pour B, \"ameliorations\": nombre de lignes fausses pour A et justes pour B}.",
+  "consigne": "Écrire comparer(vraies, a, b) qui reçoit trois listes de même longueur (les vraies catégories, les réponses de A, celles de B) et renvoie le dictionnaire {\"a\": exactitude de A, \"b\": exactitude de B, \"regressions\": nombre de lignes justes pour A et fausses pour B, \"ameliorations\": nombre de lignes fausses pour A et justes pour B}.",
   "indices": [
    "zip(a, b, vraies) avance dans les trois listes.",
    "sum(x == v and y != v for x, y, v in zip(a, b, vraies)) compte les régressions."

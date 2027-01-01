@@ -4,13 +4,13 @@
   "etape": 7,
   "numero": 1,
   "titre": "Pourquoi Spark ?",
-  "intro": "Un fichier de 500 Go ne tient pas dans la mémoire d'un ordinateur. Spark coupe les données en morceaux, les partitions, et plusieurs ouvriers y travaillent en même temps. Ici, tout tourne sur ton ordinateur, avec dix lignes : le code serait le même avec dix milliards.",
+  "intro": "Un fichier de 500 Go ne tient pas dans la mémoire d'un ordinateur. Spark coupe les données en morceaux, les partitions, et plusieurs ouvriers y travaillent en même temps. Ici, tout tourne sur l'ordinateur, avec dix lignes : le code serait le même avec dix milliards.",
   "deja": "Lire un fichier avec Pandas, filtrer et créer une colonne.",
   "nouveau": "Démarrer Spark, lire un dossier entier, et voir comment les lignes sont réparties.",
   "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.printSchema()\ncolis.show()\nnombre = colis.count()\nmorceaux = colis.rdd.getNumPartitions()\nprint(nombre, morceaux)",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark.",
+      "fr": "Charger l'outil qui démarre Spark.",
       "morceaux": [
         [
           "SparkSession",
@@ -20,11 +20,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -34,7 +34,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -56,7 +56,7 @@
       "sans": "colis n'existe pas, et la ligne suivante plante."
     },
     "5": {
-      "fr": "Affiche les colonnes et leur type.",
+      "fr": "Afficher les colonnes et leur type.",
       "morceaux": [
         [
           "integer",
@@ -71,24 +71,24 @@
           "la case peut être vide ; Spark dit null, Pandas dit NaN"
         ]
       ],
-      "sans": "tu travailles sans avoir vérifié les types."
+      "sans": "on travaille sans avoir vérifié les types."
     },
     "6": {
-      "fr": "Affiche les premières lignes.",
+      "fr": "Afficher les premières lignes.",
       "morceaux": [
         [
           "show()",
-          "20 lignes au maximum, sauf si tu demandes un autre nombre"
+          "20 lignes au maximum, sauf si on demande un autre nombre"
         ],
         [
           "avec Pandas",
           "head()"
         ]
       ],
-      "sans": "tu ne vois pas les données."
+      "sans": "on ne voit pas les données."
     },
     "7": {
-      "fr": "Compte les lignes.",
+      "fr": "Compter les lignes.",
       "morceaux": [
         [
           "count()",
@@ -102,7 +102,7 @@
       "sans": "nombre n'existe pas, et print plante."
     },
     "8": {
-      "fr": "Demande le nombre de partitions.",
+      "fr": "Demander le nombre de partitions.",
       "morceaux": [
         [
           "rdd",
@@ -116,14 +116,14 @@
       "sans": "morceaux n'existe pas, et print plante."
     },
     "9": {
-      "fr": "Affiche les deux nombres.",
+      "fr": "Afficher les deux nombres.",
       "morceaux": [
         [
           "10 3",
           "10 lignes, réparties dans 3 partitions"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -241,7 +241,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code compte les lignes comme en Pandas, et il plante. Trouve le mot de Spark.",
+      "consigne": "Ce code compte les lignes comme en Pandas, et il plante. Trouver le mot de Spark.",
       "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nnombre = len(colis)\nprint(nombre)",
       "exercice": {
         "entrees": {},
@@ -306,7 +306,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark dans spark. Lis le dossier donnees/colis dans colis, avec les noms et les types. Range le nombre de lignes dans nombre et le nombre de partitions dans morceaux. Affiche les deux.",
+    "consigne": "Démarrer Spark dans spark. Lire le dossier donnees/colis dans colis, avec les noms et les types. Ranger le nombre de lignes dans nombre et le nombre de partitions dans morceaux. Afficher les deux.",
     "indices": [
       "spark = SparkSession.builder.getOrCreate(), après l'import.",
       "spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)",
@@ -419,7 +419,7 @@
         "morceaux"
       ],
       "erreurs": [],
-      "bravo": "C'est juste : ton premier programme Spark marche, même avec un autre dossier.",
+      "bravo": "C'est juste : le premier programme Spark marche, même avec un autre dossier.",
       "fichiers": [
         "donnees/colis"
       ]

@@ -6,8 +6,8 @@
   "attente": "La base répond…",
   "numero": 1,
   "titre": "Comment interroger une base ?",
-  "intro": "Une entreprise range ses données dans des tables, pas dans des fichiers. SQL est la langue qui permet de leur poser des questions. Tu décris le résultat que tu veux, et la base trouve comment l'obtenir.",
-  "deja": "Rien d'obligatoire. Si tu connais les filtres de Pandas, tu vas reconnaître l'idée.",
+  "intro": "Une entreprise range ses données dans des tables, pas dans des fichiers. SQL est la langue qui permet de leur poser des questions. On décrit le résultat qu'on veut, et la base trouve comment l'obtenir.",
+  "deja": "Rien d'obligatoire. Si on connaît les filtres de Pandas, on va reconnaître l'idée.",
   "nouveau": "Choisir des colonnes, filtrer des lignes, ranger et couper le résultat, et connaître l'ordre réel des étapes.",
   "code": "SELECT id, jour, distance, retard\nFROM livraisons\nWHERE distance > 100 AND retard > 15\nORDER BY retard DESC\nLIMIT 3",
   "explications": {
@@ -26,7 +26,7 @@
       "sans": "la base ne sait pas où chercher, et elle refuse la requête."
     },
     "3": {
-      "fr": "Garde les lignes qui répondent oui aux deux questions.",
+      "fr": "Garder les lignes qui répondent oui aux deux questions.",
       "morceaux": [
         [
           "WHERE",
@@ -41,10 +41,10 @@
           "ni vrai ni faux : la ligne n'est pas gardée"
         ]
       ],
-      "sans": "tu obtiens les trois plus grands retards, mais sans regarder la distance."
+      "sans": "on obtient les trois plus grands retards, mais sans regarder la distance."
     },
     "1": {
-      "fr": "Garde quatre colonnes.",
+      "fr": "Garder quatre colonnes.",
       "morceaux": [
         [
           "SELECT",
@@ -58,7 +58,7 @@
       "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
     },
     "4": {
-      "fr": "Range le résultat, du plus grand retard au plus petit.",
+      "fr": "Ranger le résultat, du plus grand retard au plus petit.",
       "morceaux": [
         [
           "ORDER BY",
@@ -76,14 +76,14 @@
       "sans": "LIMIT garde trois lignes, mais pas forcément les pires."
     },
     "5": {
-      "fr": "Garde seulement les trois premières lignes.",
+      "fr": "Garder seulement les trois premières lignes.",
       "morceaux": [
         [
           "LIMIT",
           "s'applique tout à la fin, une fois le résultat rangé"
         ]
       ],
-      "sans": "tu obtiens toutes les lignes."
+      "sans": "on obtient toutes les lignes."
     }
   },
   "deviner": [
@@ -216,7 +216,7 @@
       }
     },
     {
-      "consigne": "On veut les clients de Reims ou de Lyon qui sont dans le secteur Maison : nom, ville et secteur. Celle-ci garde aussi la boulangerie. Cherche l'erreur de logique.",
+      "consigne": "On veut les clients de Reims ou de Lyon qui sont dans le secteur Maison : nom, ville et secteur. Celle-ci garde aussi la boulangerie. Chercher l'erreur de logique.",
       "code": "SELECT nom, ville, secteur\nFROM clients\nWHERE ville = 'Reims' OR ville = 'Lyon' AND secteur = 'Maison'",
       "exercice": {
         "sql": true,
@@ -227,7 +227,7 @@
       }
     },
     {
-      "consigne": "La base refuse cette requête. Lis l'explication : elle prend un mot pour une colonne.",
+      "consigne": "La base refuse cette requête. Lire l'explication : elle prend un mot pour une colonne.",
       "code": "SELECT nom, ville\nFROM clients\nWHERE ville = \"Lille\"",
       "exercice": {
         "sql": true,
@@ -239,7 +239,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Le responsable veut voir les longs trajets bien payés.\nAffiche id, distance, prix et une colonne prix_km : le prix divisé par la distance, arrondi à deux décimales.\nGarde les livraisons de plus de 100 km qui coûtent au moins 200 euros.\nRange du prix au kilomètre le plus élevé au plus bas.\nUn outil en plus : ROUND(nombre, 2) arrondit à deux décimales.",
+    "consigne": "Le responsable veut voir les longs trajets bien payés.\nAfficher id, distance, prix et une colonne prix_km : le prix divisé par la distance, arrondi à deux décimales.\nGarder les livraisons de plus de 100 km qui coûtent au moins 200 euros.\nRanger du prix au kilomètre le plus élevé au plus bas.\nUn outil en plus : ROUND(nombre, 2) arrondit à deux décimales.",
     "indices": [
       "prix_km : ROUND(prix / distance, 2) AS prix_km",
       "WHERE distance > 100 AND prix >= 200",
@@ -250,7 +250,7 @@
       "solution": "SELECT id, distance, prix, ROUND(prix / distance, 2) AS prix_km\nFROM livraisons\nWHERE distance > 100 AND prix >= 200\nORDER BY prix_km DESC, id",
       "ordre": true,
       "pieges": [],
-      "bravo": "C'est juste. Tu viens d'écrire ta première vraie requête."
+      "bravo": "C'est juste. On vient d'écrire la première vraie requête."
     }
   }
 }

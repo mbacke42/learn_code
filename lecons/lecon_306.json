@@ -10,7 +10,7 @@
   "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\npar_ville = colis.groupBy(\"ville\").agg(F.avg(\"retard\").alias(\"moyenne\"), F.count(\"*\").alias(\"nombre\"))\nclassement = par_ville.orderBy(F.col(\"moyenne\").desc())\nclassement.show()",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark, et ses fonctions.",
+      "fr": "Charger l'outil qui démarre Spark, et ses fonctions.",
       "morceaux": [
         [
           "SparkSession",
@@ -24,11 +24,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -38,7 +38,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -56,7 +56,7 @@
       "sans": "colis n'existe pas, et la ligne suivante plante."
     },
     "5": {
-      "fr": "Calcule deux résultats par ville.",
+      "fr": "Calculer deux résultats par ville.",
       "morceaux": [
         [
           "groupBy(\"ville\")",
@@ -78,24 +78,24 @@
       "sans": "par_ville n'existe pas, et la ligne suivante plante."
     },
     "6": {
-      "fr": "Range les villes, de la plus en retard à la plus ponctuelle.",
+      "fr": "Ranger les villes, de la plus en retard à la plus ponctuelle.",
       "morceaux": [
         [
           "F.col(\"moyenne\")",
-          "la colonne que tu viens de nommer"
+          "la colonne qu'on vient de nommer"
         ]
       ],
       "sans": "classement n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Lance le calcul et affiche le résultat.",
+      "fr": "Lancer le calcul et afficher le résultat.",
       "morceaux": [
         [
           "Paris",
-          "une seule livraison : regarde toujours le nombre à côté de la moyenne"
+          "une seule livraison : regarder toujours le nombre à côté de la moyenne"
         ]
       ],
-      "sans": "rien n'est calculé, et tu ne vois rien."
+      "sans": "rien n'est calculé, et on ne voit rien."
     }
   },
   "deviner": [
@@ -208,7 +208,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code regroupe comme en Pandas, et il plante. Range le retard moyen dans une colonne appelée moyenne, à la façon de Spark.",
+      "consigne": "Ce code regroupe comme en Pandas, et il plante. Ranger le retard moyen dans une colonne appelée moyenne, à la façon de Spark.",
       "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nmoyennes = colis.groupBy(\"ville\")[\"retard\"].mean()\nmoyennes.show()",
       "exercice": {
         "entrees": {},
@@ -327,7 +327,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark et lis donnees/colis dans colis. Fabrique totaux : pour chaque ville, la somme des poids dans une colonne total, et le nombre de colis dans une colonne nombre. Range dans lourde le nom de la ville qui a le plus grand total. Affiche totaux avec show, puis lourde.",
+    "consigne": "Démarrer Spark et lire donnees/colis dans colis. Fabriquer totaux : pour chaque ville, la somme des poids dans une colonne total, et le nombre de colis dans une colonne nombre. Ranger dans lourde le nom de la ville qui a le plus grand total. Afficher totaux avec show, puis lourde.",
     "indices": [
       "colis.groupBy(\"ville\").agg( … , … ) avec deux calculs séparés par une virgule.",
       "F.sum(\"poids\").alias(\"total\") et F.count(\"*\").alias(\"nombre\")",

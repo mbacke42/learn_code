@@ -6,12 +6,12 @@
   "type": "projet",
   "etapes_max": 4000,
   "titre": "Mini-projet : un réseau à la main sur Seeds",
-  "intro": "Le MLP de ton TP1, mais vectorisé avec NumPy : 7 mesures d'une graine de blé, 5 neurones cachés, 3 variétés à reconnaître. Tu écris toi-même la propagation, la softmax, la rétropropagation et la descente de gradient. Keras fera tout ça à ta place à l'étape suivante.",
+  "intro": "Le MLP du TP1, mais vectorisé avec NumPy : 7 mesures d'une graine de blé, 5 neurones cachés, 3 variétés à reconnaître. On écrit soi-même la propagation, la softmax, la rétropropagation et la descente de gradient. Keras fera tout ça à la place à l'étape suivante.",
   "deja": "Toute l'étape : la perte, la descente, la rétropropagation, l'initialisation et les tableaux.",
   "nouveau": "Entraîner un vrai réseau, écrit à la main, sur un vrai jeu de données.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/graines.csv, prédis variete (1, 2 ou 3) à partir des 7 autres colonnes. 1) Mets chaque colonne entre 0 et 1 : (X − min) / (max − min). 2) y = variete − 1, puis train_test_split(test_size=0.3, stratify=y, random_state=1), et Y = np.eye(3)[y_train]. 3) Avec rng = np.random.default_rng(1), tire W1 de forme (7, 5) puis W2 de forme (5, 3) avec Glorot (√(2 / (entrées + sorties))) ; b1 et b2 à zéro. 4) 300 epochs avec taux = 1.0 : couche cachée sigmoïde, sortie softmax, precision = la part des bonnes réponses sur le train (calculée avant la correction), dZ = (P − Y) / len(Y), puis la rétropropagation. 5) Calcule precision_test sur le test.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/graines.csv, prédire variete (1, 2 ou 3) à partir des 7 autres colonnes. 1) Mets chaque colonne entre 0 et 1 : (X − min) / (max − min). 2) y = variete − 1, puis train_test_split(test_size=0.3, stratify=y, random_state=1), et Y = np.eye(3)[y_train]. 3) Avec rng = np.random.default_rng(1), tire W1 de forme (7, 5) puis W2 de forme (5, 3) avec Glorot (√(2 / (entrées + sorties))) ; b1 et b2 à zéro. 4) 300 epochs avec taux = 1.0 : couche cachée sigmoïde, sortie softmax, precision = la part des bonnes réponses sur le train (calculée avant la correction), dZ = (P − Y) / len(Y), puis la rétropropagation. 5) Calcule precision_test sur le test.",
     "objectifs": [
       [
         "precision",

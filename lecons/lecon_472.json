@@ -10,7 +10,7 @@
  "numero": 2,
  "titre": "Comment enregistrer une version ?",
  "sujet": "git add, git commit, les trois zones",
- "intro": "Enregistrer une version se fait en deux temps. git add met un fichier dans la zone d'attente : « celui-là, je veux le garder ». git commit prend une photo de tout ce qui est dans la zone d'attente, avec un message qui dit ce que tu as fait. Le dessin montre les trois zones : ton dossier, la zone d'attente, et le dépôt, où les photos s'accumulent.",
+ "intro": "Enregistrer une version se fait en deux temps. git add met un fichier dans la zone d'attente : « celui-là, je veux le garder ». git commit prend une photo de tout ce qui est dans la zone d'attente, avec un message qui dit ce qu'on a fait. Le dessin montre les trois zones : le dossier, la zone d'attente, et le dépôt, où les photos s'accumulent.",
  "deja": "git init et git status. Le dépôt est déjà créé, avec README.md et analyse.py, encore non suivis.",
  "nouveau": "git add, git commit -m, la zone d'attente, et ce que veut dire un commit.",
  "code": "git status\ngit add README.md\ngit status\ngit commit -m \"Ajoute le README\"\ngit status\ngit add analyse.py\ngit commit -m \"Ajoute le script d'analyse\"",
@@ -23,10 +23,10 @@
      "où en sont les fichiers"
     ]
    ],
-   "sans": "tu pars sans savoir où tu en es."
+   "sans": "on part sans savoir où on en est."
   },
   "2": {
-   "fr": "README.md passe dans la zone d'attente. Il est toujours dans ton dossier, mais Git sait maintenant que tu veux le mettre dans la prochaine photo.",
+   "fr": "README.md passe dans la zone d'attente. Il est toujours dans le dossier, mais Git sait maintenant qu'on veut le mettre dans la prochaine photo.",
    "morceaux": [
     [
      "git add fichier",
@@ -51,7 +51,7 @@
      "un fichier que Git ne connaissait pas"
     ]
    ],
-   "sans": "tu ne vérifies pas ce qui va partir."
+   "sans": "on ne vérifie pas ce qui va partir."
   },
   "4": {
    "fr": "Le premier commit : une photo de la zone d'attente, avec son message. Il reçoit un identifiant unique (son hash, ici 7 caractères). La branche main naît avec lui.",
@@ -62,14 +62,14 @@
     ],
     [
      "-m \"…\"",
-     "le message : ce que tu as fait, en quelques mots"
+     "le message : ce qu'on a fait, en quelques mots"
     ],
     [
      "root-commit",
      "le tout premier commit du dépôt"
     ]
    ],
-   "sans": "rien n'est enregistré : si tu casses README.md, aucune version à retrouver."
+   "sans": "rien n'est enregistré : si on casse README.md, aucune version à retrouver."
   },
   "5": {
    "fr": "Après le commit, la zone d'attente est vide. README.md n'apparaît plus : il est identique à sa photo, donc rien à signaler. Seul analyse.py reste non suivi.",
@@ -79,7 +79,7 @@
      "ne montre que ce qui diffère du dernier commit"
     ]
    ],
-   "sans": "tu ne vois pas que analyse.py n'est toujours pas gardé."
+   "sans": "on ne voit pas que analyse.py n'est toujours pas gardé."
   },
   "6": {
    "fr": "analyse.py passe à son tour dans la zone d'attente.",
@@ -113,12 +113,12 @@
      "Non : rien n'est enregistré tant qu'il n'y a pas de commit."
     ],
     [
-     "Dans ton dossier, et dans la zone d'attente",
+     "Dans le dossier, et dans la zone d'attente",
      "Oui : git add ne déplace rien, il prépare le prochain commit."
     ],
     [
      "Plus nulle part",
-     "Non : ton fichier ne bouge pas."
+     "Non : le fichier ne bouge pas."
     ]
    ],
    "bon": 1
@@ -138,7 +138,7 @@
     ],
     [
      "Tous les fichiers du dossier",
-     "Non : seulement ce que tu y mettras avec git add."
+     "Non : seulement ce qu'on y mettra avec git add."
     ]
    ],
    "bon": 0
@@ -158,7 +158,7 @@
     ],
     [
      "Il supprime analyse.py",
-     "Non : Git ne touche pas à tes fichiers."
+     "Non : Git ne touche pas aux fichiers."
     ]
    ],
    "bon": 1
@@ -178,14 +178,14 @@
     ],
     [
      "À dire, dans six mois, ce qui a changé et pourquoi",
-     "Oui : à toi et à tes collègues. « Corrige les dates » vaut mieux que « modif »."
+     "Oui : à soi-même et aux collègues. « Corrige les dates » vaut mieux que « modif »."
     ]
    ],
    "bon": 2
   }
  ],
  "completer": {
-  "consigne": "Mets analyse.py dans la zone d'attente, puis enregistre-le avec le message « Ajoute l'analyse ».",
+  "consigne": "Mettre analyse.py dans la zone d'attente, puis l'enregistrer avec le message « Ajoute l'analyse ».",
   "code": "git ___ analyse.py\ngit ___ -m \"Ajoute l'analyse\"",
   "trous": [
    {
@@ -214,7 +214,7 @@
    }
   },
   {
-   "consigne": "Git abandonne le commit. Lis ce qui manque.",
+   "consigne": "Git abandonne le commit. Lire ce qui manque.",
    "code": "git add README.md\ngit commit",
    "exercice": {
     "git": true,
@@ -233,7 +233,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Enregistre README.md et analyse.py dans un seul commit, avec le message « Premier état du projet ».\nVérifie ensuite avec git status que tout est enregistré.",
+  "consigne": "Enregistrer README.md et analyse.py dans un seul commit, avec le message « Premier état du projet ».\nVérifier ensuite avec git status que tout est enregistré.",
   "indices": [
    "git add . ajoute tout ce qui a changé dans le dossier.",
    "Puis git commit -m \"…\", et git status."

@@ -10,7 +10,7 @@
   "code": "livraison = {\"ville\": \"Reims\", \"distance\": 150, \"retard\": 12}\nville = livraison[\"ville\"]\nlivraison[\"retard\"] = 30\nlivraison[\"livree\"] = True\nheures = livraison[\"retard\"] / 60\nprint(f\"{ville} : {heures} h de retard\")",
   "explications": {
     "1": {
-      "fr": "Crée une livraison avec trois informations.",
+      "fr": "Créer une livraison avec trois informations.",
       "morceaux": [
         [
           "{ }",
@@ -32,7 +32,7 @@
       "sans": "livraison n'existe pas, et la ligne 2 plante."
     },
     "2": {
-      "fr": "Retrouve la ville par son étiquette.",
+      "fr": "Retrouver la ville par son étiquette.",
       "morceaux": [
         [
           "livraison[\"ville\"]",
@@ -46,7 +46,7 @@
       "sans": "ville n'existe pas, et print plante."
     },
     "3": {
-      "fr": "Change le retard : 30 remplace 12.",
+      "fr": "Changer le retard : 30 remplace 12.",
       "morceaux": [
         [
           "livraison[\"retard\"] =",
@@ -56,7 +56,7 @@
       "sans": "le retard reste à 12, et heures vaut 0.2."
     },
     "4": {
-      "fr": "Ajoute une information.",
+      "fr": "Ajouter une information.",
       "morceaux": [
         [
           "\"livree\"",
@@ -84,14 +84,14 @@
       "sans": "heures n'existe pas, et print plante."
     },
     "6": {
-      "fr": "Affiche le résumé à l'écran.",
+      "fr": "Afficher le résumé à l'écran.",
       "morceaux": [
         [
           "f\"{ville}\"",
           "glisse la valeur des variables dans le texte"
         ]
       ],
-      "sans": "tout est prêt, mais tu ne vois rien."
+      "sans": "tout est prêt, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -102,7 +102,7 @@
       "choix": [
         [
           "\"retard\"",
-          "Non : ça, c'est la clé. Python te donne sa valeur."
+          "Non : ça, c'est la clé. Python donne sa valeur."
         ],
         [
           "5",
@@ -126,7 +126,7 @@
         ],
         [
           "Python ajoute la clé poids",
-          "Non : il l'ajoute seulement si tu écris livraison[\"poids\"] = quelque chose."
+          "Non : il l'ajoute seulement si on écrit livraison[\"poids\"] = quelque chose."
         ],
         [
           "Python plante",
@@ -198,14 +198,14 @@
           "\"reste\"",
           "'reste'"
         ],
-        "indice": "Troisième trou : quelle clé viens-tu d'ajouter ? Avec des guillemets."
+        "indice": "Troisième trou : quelle clé vient-on d'ajouter ? Avec des guillemets."
       }
     ],
     "bravo": "C'est juste : il reste 400 kg de place."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "livraison = {\"ville\": \"Reims\", \"retard\": 12}\nville = livraison[\"Ville\"]\nprint(ville)",
       "exercice": {
         "entrees": {
@@ -238,7 +238,7 @@
       }
     },
     {
-      "consigne": "On veut passer le retard à 20. Le code ne plante pas, mais le dictionnaire est faux. Trouve pourquoi.",
+      "consigne": "On veut passer le retard à 20. Le code ne plante pas, mais le dictionnaire est faux. Trouver pourquoi.",
       "code": "livraison = {\"ville\": \"Reims\", \"retard\": 12}\nlivraison[\"retards\"] = 20\nprint(livraison)",
       "exercice": {
         "entrees": {
@@ -278,7 +278,7 @@
               "retard": 12,
               "retards": 20
             },
-            "message": "livraison contient maintenant retard et retards. Compare le nom des deux clés, lettre par lettre."
+            "message": "livraison contient maintenant retard et retards. Comparer le nom des deux clés, lettre par lettre."
           }
         ],
         "bravo": "Réparé : avec un s en trop, Python créait une nouvelle clé au lieu de changer l'ancienne."
@@ -286,11 +286,11 @@
     }
   ],
   "ecrire": {
-    "consigne": "Crée le dictionnaire livraison avec trois clés : ville (Lyon), distance (240) et litres (60). Ajoute ensuite une clé consommation : les litres divisés par la distance, fois 100. Puis affiche la consommation.",
+    "consigne": "Créer le dictionnaire livraison avec trois clés : ville (Lyon), distance (240) et litres (60). Ajouter ensuite une clé consommation : les litres divisés par la distance, fois 100. Puis affiche la consommation.",
     "indices": [
       "Le dictionnaire s'écrit avec des accolades, et chaque clé est entre guillemets, suivie de deux-points.",
       "Pour lire une valeur : livraison[\"litres\"]",
-      "Pour ajouter une clé : livraison[\"consommation\"] = ton calcul"
+      "Pour ajouter une clé : livraison[\"consommation\"] = le calcul"
     ],
     "exercice": {
       "entrees": {
@@ -339,7 +339,7 @@
             "litres": 60,
             "consommation": 0.25
           },
-          "message": "0.25, c'est la consommation pour 1 km. Multiplie par 100."
+          "message": "0.25, c'est la consommation pour 1 km. Multiplier par 100."
         },
         {
           "nom": "livraison",
@@ -351,7 +351,7 @@
           "message": "Le dictionnaire de départ est bon. Il manque la clé consommation."
         }
       ],
-      "bravo": "C'est juste, et ton code marche aussi avec une autre livraison : je l'ai essayé."
+      "bravo": "C'est juste, et le code marche aussi avec une autre livraison : c'est vérifié."
     }
   }
 }

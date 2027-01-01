@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le jour d'un fichier",
-  "consigne": "Écris jour_du_fichier(nom), qui renvoie le jour écrit au début du nom : « 2026-12-02.csv » donne « 2026-12-02 ».",
+  "consigne": "Écrire jour_du_fichier(nom), qui renvoie le jour écrit au début du nom : « 2026-12-02.csv » donne « 2026-12-02 ».",
   "indice": "return nom[:10]",
   "code": "def jour_du_fichier(nom):\n    pass\n",
   "solution": "def jour_du_fichier(nom):\n    return nom[:10]\n",
@@ -29,7 +29,7 @@
  },
  {
   "titre": "Les fichiers du dossier",
-  "consigne": "Fais jours : la liste triée des jours des fichiers du dossier donnees/entrepot/jours.",
+  "consigne": "Faire jours : la liste triée des jours des fichiers du dossier donnees/entrepot/jours.",
   "indice": "[f[:10] for f in sorted(os.listdir(…))]",
   "code": "import os\n",
   "solution": "import os\n\njours = [f[:10] for f in sorted(os.listdir(\"donnees/entrepot/jours\"))]\n",
@@ -59,7 +59,7 @@
  },
  {
   "titre": "Le filigrane",
-  "consigne": "Écris dernier_jour(base), qui renvoie le plus grand jour de la table livraisons, ou \"\" si la table est vide. La table existe déjà.",
+  "consigne": "Écrire dernier_jour(base), qui renvoie le plus grand jour de la table livraisons, ou \"\" si la table est vide. La table existe déjà.",
   "indice": "base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"",
   "code": "import pandas as pd\nimport sqlite3\n\ndef dernier_jour(base):\n    pass\n",
   "solution": "import pandas as pd\nimport sqlite3\n\ndef dernier_jour(base):\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n",
@@ -91,7 +91,7 @@
  },
  {
   "titre": "Les jours à charger",
-  "consigne": "Écris a_charger(jours, dernier) : elle reçoit une liste de jours et le filigrane, et renvoie la liste des jours plus récents, triée.",
+  "consigne": "Écrire a_charger(jours, dernier) : elle reçoit une liste de jours et le filigrane, et renvoie la liste des jours plus récents, triée.",
   "indice": "return sorted(j for j in jours if j > dernier)",
   "code": "def a_charger(jours, dernier):\n    pass\n",
   "solution": "def a_charger(jours, dernier):\n    return sorted(j for j in jours if j > dernier)\n",
@@ -128,7 +128,7 @@
  },
  {
   "titre": "Rattraper une nuit manquée",
-  "consigne": "La table contient seulement le 2026-12-01. Lance la boucle de la leçon, puis nb_par_jour : un dictionnaire jour → nombre de lignes, lu dans la base.",
+  "consigne": "La table contient seulement le 2026-12-01. Lancer la boucle de la leçon, puis nb_par_jour : un dictionnaire jour → nombre de lignes, lu dans la base.",
   "indice": "Après la boucle : pd.read_sql(\"SELECT jour, COUNT(*) AS n FROM livraisons GROUP BY jour\", base).set_index(\"jour\")[\"n\"].to_dict()",
   "code": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n\nbase = sqlite3.connect(\":memory:\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\n",
   "solution": "import os\nimport pandas as pd\nimport sqlite3\n\ndef charger(df, base, jour):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    base.execute(\"DELETE FROM livraisons WHERE jour = ?\", (jour,))\n    df.to_sql(\"livraisons\", base, if_exists=\"append\", index=False)\n\ndef dernier_jour(base):\n    base.execute(\"CREATE TABLE IF NOT EXISTS livraisons (livraison TEXT, jour TEXT, client_id INTEGER, poids REAL, retard REAL)\")\n    return base.execute(\"SELECT MAX(jour) FROM livraisons\").fetchone()[0] or \"\"\n\nbase = sqlite3.connect(\":memory:\")\ncharger(pd.read_csv(\"donnees/entrepot/jours/2026-12-01.csv\"), base, \"2026-12-01\")\nfor fichier in sorted(os.listdir(\"donnees/entrepot/jours\")):\n    jour = fichier[:10]\n    if jour > dernier_jour(base):\n        charger(pd.read_csv(\"donnees/entrepot/jours/\" + fichier), base, jour)\nnb_par_jour = pd.read_sql(\"SELECT jour, COUNT(*) AS n FROM livraisons GROUP BY jour\", base).set_index(\"jour\")[\"n\"].to_dict()\n",
@@ -149,7 +149,7 @@
    "requis": [
     [
      "dernier_jour\\(",
-     "Compare chaque jour au filigrane, dernier_jour(base)."
+     "Comparer chaque jour au filigrane, dernier_jour(base)."
     ]
    ]
   },
@@ -158,7 +158,7 @@
  },
  {
   "titre": "Recharger les derniers jours",
-  "consigne": "Les fournisseurs corrigent parfois le fichier de la veille. Écris a_recharger(jours, dernier, marge) : elle renvoie, triés, les jours plus récents que le filigrane, et aussi les marge derniers jours déjà chargés (ceux qui sont inférieurs ou égaux au filigrane).",
+  "consigne": "Les fournisseurs corrigent parfois le fichier de la veille. Écrire a_recharger(jours, dernier, marge) : elle renvoie, triés, les jours plus récents que le filigrane, et aussi les marge derniers jours déjà chargés (ceux qui sont inférieurs ou égaux au filigrane).",
   "indice": "anciens = sorted(j for j in jours if j <= dernier)[-marge:] si marge > 0, sinon [] ; nouveaux = … ; return sorted(anciens + nouveaux)",
   "code": "def a_recharger(jours, dernier, marge):\n    pass\n",
   "solution": "def a_recharger(jours, dernier, marge):\n    anciens = sorted(j for j in jours if j <= dernier)\n    anciens = anciens[-marge:] if marge > 0 else []\n    nouveaux = [j for j in jours if j > dernier]\n    return sorted(anciens + nouveaux)\n",

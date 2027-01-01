@@ -39,7 +39,7 @@
    "sans": "un oubli du plafond passerait inaperçu."
   },
   "13": {
-   "fr": "Un trajet de 0 km : probabilité 0. Trois tests, trois réussites : regarde le tableau.",
+   "fr": "Un trajet de 0 km : probabilité 0. Trois tests, trois réussites : regarder le tableau.",
    "morceaux": [],
    "sans": "le cas 0 ne serait jamais vérifié."
   }
@@ -107,7 +107,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les tests.",
+  "consigne": "Compléter les tests.",
   "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\n___ test_trajet_court():\n    ___ proba_retard(100) == 0.5\n\n\ndef ___trajet_tres_long():\n    assert proba_retard(500) == 1\n\n\ndef test_trajet_nul():\n    assert proba_retard(0) ___ 0",
   "trous": [
    {
@@ -139,7 +139,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce test ne vérifie rien : il calcule mais n'affirme rien. Ajoute l'assert.",
+   "consigne": "Ce test ne vérifie rien : il calcule mais n'affirme rien. Ajouter l'assert.",
    "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_court():\n    proba_retard(100) == 0.5\n",
    "exercice": {
     "tests_py": true,
@@ -171,7 +171,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris deux tests pour proba_retard : test_200_km (200 km donne 1) et test_50_km (50 km donne 0.25).",
+  "consigne": "Écrire deux tests pour proba_retard : test_200_km (200 km donne 1) et test_50_km (50 km donne 0.25).",
   "code": "def proba_retard(distance):\n    return round(min(distance / 200, 1), 3)\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "def test_200_km():",
@@ -186,11 +186,11 @@
    "requis": [
     [
      "proba_retard\\(200\\)",
-     "Teste 200 km."
+     "Tester 200 km."
     ],
     [
      "proba_retard\\(50\\)",
-     "Teste 50 km."
+     "Tester 50 km."
     ]
    ]
   }

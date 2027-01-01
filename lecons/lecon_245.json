@@ -5,12 +5,12 @@
   "numero": 5,
   "type": "projet",
   "titre": "Mini-projet : segmenter des clients",
-  "intro": "Ton équipe veut savoir combien de types de clients elle a, et lequel dépense le plus.",
+  "intro": "L'équipe veut savoir combien de types de clients elle a, et lequel dépense le plus.",
   "deja": "K-means, K-medoids, DBSCAN et Affinity Propagation.",
   "nouveau": "Choisir le nombre de groupes avec des chiffres, puis décrire un groupe à quelqu'un.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/segments.csv, mets visites et montant dans X. Utilise K-means avec n_init=10 et random_state=0. Essaie 2, 3, 4, 5 puis 6 groupes, garde le meilleur nombre, puis décris le groupe qui dépense le plus.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/segments.csv, mettre visites et montant dans X. Utiliser K-means avec n_init=10 et random_state=0. Essayer 2, 3, 4, 5 puis 6 groupes, garde le meilleur nombre, puis décris le groupe qui dépense le plus.",
     "objectifs": [
       [
         "scores",
@@ -43,12 +43,12 @@
         "meilleur_montant",
         "taille"
       ],
-      "bravo": "Bravo, l'étape 4 est terminée : tu as trouvé des groupes sans aucune réponse connue, et tu sais décrire le plus intéressant.",
+      "bravo": "Bravo, l'étape 4 est terminée : on a trouvé des groupes sans aucune réponse connue, et on sait décrire le plus intéressant.",
       "aides": {
-        "scores": "Vérifie n_init=10, random_state=0 et l'ordre de 2 à 6.",
+        "scores": "Vérifier n_init=10, random_state=0 et l'ordre de 2 à 6.",
         "meilleur_k": "C'est le nombre de groupes, pas sa position dans la liste.",
-        "meilleur_montant": "Regroupe par le groupe trouvé avec le meilleur nombre, puis prends la plus grande moyenne.",
-        "taille": "Compte les clients du groupe qui a la plus grande moyenne."
+        "meilleur_montant": "Regrouper par le groupe trouvé avec le meilleur nombre, puis prendre la plus grande moyenne.",
+        "taille": "Compter les clients du groupe qui a la plus grande moyenne."
       },
       "affiche": [
         "meilleur_k",

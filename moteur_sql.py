@@ -172,7 +172,7 @@ def etapes(c, code):
         source = morceau(sel, "from_", "from")
         if source is None:
             cols, rows = question(c, pre + d(sel))
-            ajoute("SELECT", {"genre": "table", "cols": cols, "rows": [[case(v) for v in r] for r in rows], "n": len(rows)}, "Calcule sans lire de table.")
+            ajoute("SELECT", {"genre": "table", "cols": cols, "rows": [[case(v) for v in r] for r in rows], "n": len(rows)}, "Calculer sans lire de table.")
             continue
         joints = sel.args.get("joins") or []
 
@@ -197,14 +197,14 @@ def etapes(c, code):
             noms = colonnes(vus)
             cote = (jn.args.get("side") or "").upper()
             ajoute("JOIN", {"genre": "table", "cols": noms if len(noms) == len(cols) else cols, "rows": [[case(v) for v in r] for r in rows[:MONTRE]], "n": len(rows), "avant": avant},
-                   f"Ajoute {jn.this.name} à droite de chaque ligne" + (", quand la condition est vraie." if cote != "LEFT" else ", en gardant aussi les lignes sans correspondance."), k)
+                   f"Ajouter {jn.this.name} à droite de chaque ligne" + (", quand la condition est vraie." if cote != "LEFT" else ", en gardant aussi les lignes sans correspondance."), k)
             cols = noms if len(noms) == len(cols) else cols
         noms_source = cols
         ou = sel.args.get("where")
         if ou is not None:
             _, r2 = question(c, f"{pre}SELECT *, ({d(ou.this)}) {de}")
             ajoute("WHERE", {"genre": "filtre", "cols": noms_source, "rows": [[case(v) for v in r[:-1]] for r in r2[:MONTRE]],
-                             "reponse": [r[-1] for r in r2[:MONTRE]], "n": len(r2), "garde": sum(r[-1] is True for r in r2)}, "Pose la question à chaque ligne, et garde les True.")
+                             "reponse": [r[-1] for r in r2[:MONTRE]], "n": len(r2), "garde": sum(r[-1] is True for r in r2)}, "Poser la question à chaque ligne, et garder les True.")
             de += " " + d(ou)
         gr, hv = sel.args.get("group"), sel.args.get("having")
         agregats = []
@@ -235,16 +235,16 @@ def etapes(c, code):
                 return {"cle": " · ".join(case(v) for v in r[:q]) or "toutes les lignes", "n": r[q],
                         "calculs": [{"f": infos[k][0], "vals": [case(v) for v in (r[q + 2 + 2 * k] or [])][:14], "res": case(r[q + 1 + 2 * k])} for k in range(len(infos))]}
             ajoute("GROUP" if gr is not None else "SELECT", {"genre": "paquets", "cles": ", ".join(cles), "paquets": [paquet(r) for r in rg[:MONTRE]], "n": len(rg)},
-                   "Range les lignes en paquets, puis calcule un résultat par paquet." if cles else "Calcule un seul résultat, pour toutes les lignes ensemble.")
+                   "Ranger les lignes en paquets, puis calculer un résultat par paquet." if cles else "Calculer un seul résultat, pour toutes les lignes ensemble.")
             if hv is not None:
                 _, rh = question(c, f"{pre}SELECT {', '.join(champs + [f'({d(hv.this)})'])} {de}{regr}{ord_}")
                 ajoute("HAVING", {"genre": "paquets", "cles": ", ".join(cles), "paquets": [{**paquet(r), "garde": r[-1] is True} for r in rh[:MONTRE]], "n": len(rh)},
-                       "Pose la question à chaque paquet, et garde les True.")
+                       "Poser la question à chaque paquet, et garder les True.")
         nu = sel.copy()
         for x in ("order", "limit", "offset", "with_", "with"):
             nu.args.pop(x, None)
         cols, rows = question(c, pre + d(nu))
-        ajoute("SELECT", {"genre": "table", "cols": cols, "rows": [[case(v) for v in r] for r in rows[:MONTRE]], "n": len(rows), "final": True}, "Garde ou calcule les colonnes demandées.")
+        ajoute("SELECT", {"genre": "table", "cols": cols, "rows": [[case(v) for v in r] for r in rows[:MONTRE]], "n": len(rows), "final": True}, "Garder ou calculer les colonnes demandées.")
         # Les fenêtres : on range comme elles le demandent, et on retient ce que regarde chaque ligne
         rang_fenetre = -1
         for s in sel.expressions:
@@ -277,8 +277,8 @@ def etapes(c, code):
             noms = nc[p + o:]
             ajoute("SELECT", {"genre": "fenetre", "cols": noms, "rows": rows_, "vue": vue, "coupes": [sum(map(len, groupes[:k])) for k in range(len(groupes))],
                               "arg": next((k for k, x in enumerate(autres) if arg is not None and d(arg) == d(sqlglot.parse_one(x, read="duckdb").unalias())), None), "f": d(fen), "n": len(rf)},
-                   "Calcule pour chaque ligne, en regardant ses voisines.", over=rang_fenetre)
-        for x, t in (("order", "Range les lignes du résultat."), ("limit", "Coupe le résultat.")):
+                   "Calculer pour chaque ligne, en regardant ses voisines.", over=rang_fenetre)
+        for x, t in (("order", "Ranger les lignes du résultat."), ("limit", "Couper le résultat.")):
             y = sel.args.get(x)
             if y is None:
                 continue
@@ -305,29 +305,29 @@ def erreur_fr(e):
     m, t = str(e), type(e).__name__
     col = (re.findall(r'[Rr]eferenced column "([^"]+)"', m) or [""])[0]
     if "FROM clause is missing" in m:
-        fr = "Il manque FROM, ou il est mal écrit. Vérifie aussi la virgule : il n'en faut pas après la dernière colonne de SELECT."
+        fr = "Il manque FROM, ou il est mal écrit. Vérifier aussi la virgule : il n'en faut pas après la dernière colonne de SELECT."
     elif col:
         c = re.findall(r"Candidate bindings: (.+)", m)
-        fr = f"La colonne « {col} » n'existe pas ici." + (f" Tu voulais peut-être : {c[0].strip()}." if c else "") + " Pour écrire un texte, utilise des apostrophes : 'Reims'."
+        fr = f"La colonne « {col} » n'existe pas ici." + (f" On voulait peut-être : {c[0].strip()}." if c else "") + " Pour écrire un texte, utilise des apostrophes : 'Reims'."
     elif "Referenced table" in m:
-        fr = "Ce nom de table n'est pas connu dans cette requête. Si tu as donné un alias à la table, comme livraisons AS l, il faut utiliser l partout."
+        fr = "Ce nom de table n'est pas connu dans cette requête. Si on a donné un alias à la table, comme livraisons AS l, il faut utiliser l partout."
     elif "Table with name" in m:
         fr = "Cette table n'existe pas. Les tables sont listées sous le titre de la leçon."
     elif "must appear in the GROUP BY" in m:
         fr = "Avec un calcul comme COUNT ou SUM, chaque autre colonne de SELECT doit être dans GROUP BY. Sinon, la base ne sait pas quelle valeur choisir dans le paquet."
     elif "WHERE clause cannot contain aggregates" in m:
-        fr = "WHERE passe avant le regroupement : il ne connaît pas encore COUNT ou SUM. Pour filtrer sur un calcul, utilise HAVING."
+        fr = "WHERE passe avant le regroupement : il ne connaît pas encore COUNT ou SUM. Pour filtrer sur un calcul, utiliser HAVING."
     elif "cannot contain window" in m:
-        fr = "WHERE passe avant les fenêtres. Mets la requête dans un WITH, puis filtre sur la nouvelle colonne dans la requête suivante."
+        fr = "WHERE passe avant les fenêtres. Mettre la requête dans un WITH, puis filtrer sur la nouvelle colonne dans la requête suivante."
     elif "Ambiguous reference" in m:
         fr = "Plusieurs tables ont une colonne de ce nom. Précise laquelle avec l'alias de la table, par exemple c.id."
     elif "Could not convert string" in m or t == "ConversionException":
-        fr = "Tu compares un nombre ou une date avec un texte qui n'y ressemble pas. Une date s'écrit '2026-12-01'."
+        fr = "On compare un nombre ou une date avec un texte qui n'y ressemble pas. Une date s'écrit '2026-12-01'."
     elif "does not exist" in m and "Function" in m:
-        fr = "Cette fonction n'existe pas. Vérifie son orthographe."
+        fr = "Cette fonction n'existe pas. Vérifier son orthographe."
     elif t == "ParserException" or "syntax error" in m:
         pres = (re.findall(r'at or near "([^"]+)"', m) or [""])[0]
-        fr = (f"La base ne comprend pas la requête près de « {pres} ». " if pres else "La base ne comprend pas la requête. ") + "Vérifie les virgules, les parenthèses et l'ordre : SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
+        fr = (f"La base ne comprend pas la requête près de « {pres} ». " if pres else "La base ne comprend pas la requête. ") + "Vérifier les virgules, les parenthèses et l'ordre : SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
     else:
         fr = "La base de données refuse cette requête."
     l = re.findall(r"LINE (\d+):", m)
@@ -339,7 +339,7 @@ def executer(code, c=None):
     c = c or base()
     code = code.strip().rstrip(";") if code.count(";") <= 1 else code
     if code.count(";"):
-        r["erreur"] = {"type": "Plusieurs requêtes", "ligne": None, "fr": "Écris une seule requête à la fois.", "msg": ""}
+        r["erreur"] = {"type": "Plusieurs requêtes", "ligne": None, "fr": "Écrire une seule requête à la fois.", "msg": ""}
         return r, None
     try:
         res = question(c, code)
@@ -380,7 +380,7 @@ def comparer(res, att, ordre):
     if a != b:
         manque, trop = [x for x in b if x not in a], [x for x in a if x not in b]
         if manque:
-            return f"Il manque la colonne {manque[0]}." + (f" Tu as une colonne {trop[0]} : donne-lui le bon nom avec AS." if trop else "")
+            return f"Il manque la colonne {manque[0]}." + (f" On a une colonne {trop[0]} : lui donner le bon nom avec AS." if trop else "")
         if trop:
             return f"La colonne {trop[0]} n'est pas demandée."
         return f"Les colonnes sont les bonnes, mais pas dans l'ordre demandé : {', '.join(b)}."
@@ -396,12 +396,12 @@ def comparer(res, att, ordre):
             if len(x) < len(y):
                 r2 = [l for l in y if l not in x]
                 plus = f" Par exemple, il manque : {texte(r2[0])}." if r2 else ""
-            return f"Ta requête renvoie {len(x)} ligne{'s' if len(x) > 1 else ''}, et on en attend {len(y)}.{plus}"
+            return f"La requête renvoie {len(x)} ligne{'s' if len(x) > 1 else ''}, et on en attend {len(y)}.{plus}"
         i = next(k for k in range(len(x)) if x[k] != y[k])
         j = next((k for k in range(len(b)) if [l[k] for l in x] != [l[k] for l in y]), 0)
-        return f"Le nombre de lignes est bon, mais pas toutes les valeurs. Regarde la colonne {b[j]} : tu as {case(x[i][j])} là où on attend {case(y[i][j])}."
+        return f"Le nombre de lignes est bon, mais pas toutes les valeurs. Regarder la colonne {b[j]} : on a {case(x[i][j])} là où on attend {case(y[i][j])}."
     if ordre and lignes_de(res, True) != lignes_de(att, True):
-        return "Les lignes sont les bonnes, mais pas dans l'ordre demandé. Relis la consigne : sur quoi faut-il ranger, et dans quel sens ?"
+        return "Les lignes sont les bonnes, mais pas dans l'ordre demandé. Relire la consigne : sur quoi faut-il ranger, et dans quel sens ?"
     return None
 
 
@@ -409,14 +409,14 @@ def corriger(code, ex):
     c = base()
     if not est_sql(code):
         r = {"steps": [], "lignes": {}, "erreur": None, "trop": False, "sortie": "", "sql": True}
-        r["verdict"] = {"ok": False, "t": "Ta requête doit commencer par SELECT, ou par WITH … AS ( … )."}
+        r["verdict"] = {"ok": False, "t": "La requête doit commencer par SELECT, ou par WITH … AS ( … )."}
         return r
     r, res = executer(code, c)
     def rep(ok, t):
         r["verdict"] = {"ok": ok, "t": t}
         return r
     if r["erreur"]:
-        return rep(False, "La base n'a pas pu répondre. Lis l'explication de l'erreur, corrige et relance.")
+        return rep(False, "La base n'a pas pu répondre. Lire l'explication de l'erreur, corrige et relancer.")
     att, ordre = question(c, ex["solution"]), ex.get("ordre", False)
     pb = comparer(res, att, ordre)
     if pb:
@@ -427,7 +427,7 @@ def corriger(code, ex):
     d = base("sql_b")
     try:
         if comparer(question(d, code.strip().rstrip(";")), question(d, ex["solution"]), ordre):
-            return rep(False, "C'est juste avec ces données, mais pas avec une autre base. Cherche une valeur écrite à la main, ou un cas oublié : une case vide, une égalité, un client sans livraison.")
+            return rep(False, "C'est juste avec ces données, mais pas avec une autre base. Chercher une valeur écrite à la main, ou un cas oublié : une case vide, une égalité, un client sans livraison.")
     except Exception:
-        return rep(False, "C'est juste avec ces données, mais ta requête plante sur une autre base.")
+        return rep(False, "C'est juste avec ces données, mais la requête plante sur une autre base.")
     return rep(True, ex["bravo"])

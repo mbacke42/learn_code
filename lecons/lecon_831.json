@@ -33,7 +33,7 @@
    "sans": "les fichiers ne seraient pas trouvés."
   },
   "2": {
-   "fr": "grep garde les 3 lignes de Marc, wc -l les compte. Regarde les deux étages dans le dessin.",
+   "fr": "grep garde les 3 lignes de Marc, wc -l les compte. Regarder les deux étages dans le dessin.",
    "morceaux": [
     [
      "|",
@@ -59,7 +59,7 @@
   "4": {
    "fr": "Les livraisons de Reims, puis seulement leur chauffeur.",
    "morceaux": [],
-   "sans": "tu verrais toutes les colonnes."
+   "sans": "on verrait toutes les colonnes."
   },
   "5": {
    "fr": "Sans l'en-tête, puis on compte les lignes d'Awa.",
@@ -135,7 +135,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les tuyaux.",
+  "consigne": "Compléter les tuyaux.",
   "code": "cd projet_livraisons/donnees\ngrep Marc livraisons.csv ___ ___ -l\ncut -d , -f 4 livraisons.csv | ___ -n 3\ngrep Reims export_tms.csv | cut -d , -f 5\ntail -n +2 livraisons.csv | grep ___ Awa",
   "trous": [
    {
@@ -198,7 +198,7 @@
    "requis": [
     [
      "\\|\\s*wc -l",
-     "Compte avec un tuyau vers wc -l."
+     "Compter avec un tuyau vers wc -l."
     ]
    ]
   }

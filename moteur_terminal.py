@@ -125,8 +125,8 @@ class Bac:
             if arg.startswith(MAISON):
                 reste = arg[len(MAISON) + 1:]
         elif arg.startswith("/"):
-            raise Refus(f"{arg} est en dehors de ton dossier personnel ({MAISON}) : l'appli n'y a pas accès. "
-                        "Ici, tous tes fichiers sont sous ~.", f"{arg}: Permission denied")
+            raise Refus(f"{arg} est en dehors du dossier personnel ({MAISON}) : l'appli n'y a pas accès. "
+                        "Ici, tous les fichiers sont sous ~.", f"{arg}: Permission denied")
         else:
             base, reste = [x for x in self.cwd.split("/") if x], arg
         parts = list(base)
@@ -135,7 +135,7 @@ class Bac:
                 continue
             if x == "..":
                 if not parts:
-                    raise Refus("Tu es déjà dans ton dossier personnel : l'appli ne te laisse pas remonter plus haut.", "Permission denied")
+                    raise Refus("On est déjà dans le dossier personnel : l'appli ne laisse pas remonter plus haut.", "Permission denied")
                 parts.pop()
             else:
                 parts.append(x)
@@ -151,7 +151,7 @@ class Bac:
         if os.path.isdir(p):
             raise Refus(f"{nom} est un dossier, pas un fichier.", f"{cmd}: {nom}: Is a directory")
         if not os.path.isfile(p):
-            raise Refus(f"Il n'y a pas de fichier « {nom} » ici ({self.court(self.cwd)}). Vérifie son nom avec ls.", f"{cmd}: {nom}: No such file or directory")
+            raise Refus(f"Il n'y a pas de fichier « {nom} » ici ({self.court(self.cwd)}). Vérifier son nom avec ls.", f"{cmd}: {nom}: No such file or directory")
         with open(p, "rb") as f:
             return f.read().decode("utf-8", "replace").replace("\r\n", "\n")
 
@@ -567,7 +567,7 @@ def cmd_mkdir(b, a, entree):
         if os.path.exists(p) and not o.get("p"):
             raise Refus(f"« {x} » existe déjà.", f"mkdir: cannot create directory '{x}': File exists")
         if not os.path.isdir(os.path.dirname(p)) and not o.get("p"):
-            raise Refus(f"Le dossier parent de {x} n'existe pas : crée-le d'abord, ou utilise mkdir -p, qui crée tout le chemin.",
+            raise Refus(f"Le dossier parent de {x} n'existe pas : le créer d'abord, ou utilise mkdir -p, qui crée tout le chemin.",
                         f"mkdir: cannot create directory '{x}': No such file or directory")
         os.makedirs(p, exist_ok=True)
     return ""
@@ -601,7 +601,7 @@ def cmd_cp_mv(b, a, entree, deplacer):
             raise Refus(f"Il n'y a pas de fichier « {s} » ici ({b.court(b.cwd)}).", f"{cmd}: cannot stat '{s}': No such file or directory")
         cible = os.path.join(pd, os.path.basename(ps)) if os.path.isdir(pd) else pd
         if not os.path.isdir(os.path.dirname(cible)):
-            raise Refus(f"Le dossier de destination n'existe pas : crée-le d'abord avec mkdir.", f"{cmd}: cannot create regular file '{dest}': No such file or directory")
+            raise Refus(f"Le dossier de destination n'existe pas : le créer d'abord avec mkdir.", f"{cmd}: cannot create regular file '{dest}': No such file or directory")
         if os.path.isdir(ps):
             if not deplacer and not (o.get("r") or o.get("R")):
                 raise Refus(f"{s} est un dossier : pour le copier avec tout ce qu'il contient, il faut cp -r.", f"cp: -r not specified; omitting directory '{s}'")
@@ -627,7 +627,7 @@ def cmd_rm(b, a, entree):
         rel = b.chemin(x)
         p = b.abs(rel)
         if not rel:
-            raise Refus("Tu essaies d'effacer tout ton dossier personnel : l'appli refuse.", "rm: refusing to remove '~'")
+            raise Refus("On essaie d'effacer tout le dossier personnel : l'appli refuse.", "rm: refusing to remove '~'")
         if os.path.isdir(p):
             if not (o.get("r") or o.get("R")):
                 raise Refus(f"{x} est un dossier : rm -r l'efface avec tout ce qu'il contient (attention, sans corbeille).", f"rm: cannot remove '{x}': Is a directory")
@@ -720,7 +720,7 @@ def cmd_python(b, a, entree):
     if a[0] in ("--version", "-V"):
         return "Python 3.12.0\n"
     if a[0] == "-c":
-        raise Refus("python3 -c n'est pas permis ici : écris ton code dans un fichier, puis python3 fichier.py.", "refusé")
+        raise Refus("python3 -c n'est pas permis ici : écrire le code dans un fichier, puis python3 fichier.py.", "refusé")
     rel = b.chemin(a[0])
     if not os.path.isfile(b.abs(rel)):
         raise Refus(f"Il n'y a pas de fichier « {a[0]} » ici ({b.court(b.cwd)}).", f"python3: can't open file '{a[0]}': [Errno 2] No such file or directory")
@@ -755,8 +755,8 @@ def une_commande(b, mots, entree, args):
         if not os.path.isfile(b.abs(rel)):
             raise Refus(f"Il n'y a pas de fichier « {p} » ici ({b.court(b.cwd)}).", f"bash: {p}: No such file or directory")
         if rel not in b.executables:
-            raise Refus(f"{p} n'a pas le droit d'être lancé comme un programme. Donne-le-lui une fois avec chmod +x {p[2:] if p.startswith('./') else p}, "
-                        f"ou lance-le avec bash {p[2:] if p.startswith('./') else p}.", f"bash: {p}: Permission denied", 126)
+            raise Refus(f"{p} n'a pas le droit d'être lancé comme un programme. Le donner-lui une fois avec chmod +x {p[2:] if p.startswith('./') else p}, "
+                        f"ou le lancer avec bash {p[2:] if p.startswith('./') else p}.", f"bash: {p}: Permission denied", 126)
         return lancer_script(b, rel, a, p)
     if p == "false":
         raise Refus("false échoue toujours : c'est fait exprès.", "", 1)
@@ -764,7 +764,7 @@ def une_commande(b, mots, entree, args):
     if not f:
         import difflib
         proche = difflib.get_close_matches(p, COMMANDES, n=1, cutoff=0.6)
-        raise Refus(f"« {p} » n'est pas une commande connue." + (f" Tu voulais peut-être {proche[0]} ?" if proche else
+        raise Refus(f"« {p} » n'est pas une commande connue." + (f" On voulait peut-être {proche[0]} ?" if proche else
                     " Les commandes de ce terminal : " + ", ".join(sorted(EXEC)) + "."), f"bash: {p}: command not found", 127)
     return f(b, a, entree)
 
@@ -775,7 +775,7 @@ def ecrire_redir(b, nom, texte, ajout):
     if os.path.isdir(p):
         raise Refus(f"{nom} est un dossier : on ne peut pas y écrire comme dans un fichier.", f"bash: {nom}: Is a directory")
     if not os.path.isdir(os.path.dirname(p)):
-        raise Refus(f"Le dossier de {nom} n'existe pas : crée-le d'abord avec mkdir.", f"bash: {nom}: No such file or directory")
+        raise Refus(f"Le dossier de {nom} n'existe pas : le créer d'abord avec mkdir.", f"bash: {nom}: No such file or directory")
     with open(p, "a" if ajout else "w", encoding="utf-8", newline="\n") as f:
         f.write(texte)
 
@@ -847,7 +847,7 @@ def jouer_ligne(b, texte, args, capture=False, heredoc=None):
         return []
     for m in mots:
         if m in ("||", "&", ";;") or m.startswith("&") and m != "&&":
-            raise Refus(f"« {m} » n'est pas permis dans ce terminal : utilise ; ou &&, ou passe à la ligne.", "refusé")
+            raise Refus(f"« {m} » n'est pas permis dans ce terminal : utiliser ; ou &&, ou passer à la ligne.", "refusé")
     groupes, cour, lien = [], [], None
     for m in mots:
         if m in (";", "&&"):
@@ -884,10 +884,10 @@ def jouer_ligne(b, texte, args, capture=False, heredoc=None):
             joues.append(g)
             continue
         if re.match(r"^[A-Za-z_]\w*=", g[0]):
-            raise Refus("Pas d'espace autour du = : écris NOM=valeur, tout collé. Pour une valeur avec des espaces, mets des guillemets.",
+            raise Refus("Pas d'espace autour du = : écrire NOM=valeur, tout collé. Pour une valeur avec des espaces, mettre des guillemets.",
                         f"bash: {g[1]}: command not found", 127)
         if len(g) > 1 and g[1] == "=" or (len(g) > 1 and g[1].startswith("=")):
-            raise Refus("Pas d'espace autour du = : écris NOM=valeur, tout collé.", f"bash: {g[0]}: command not found", 127)
+            raise Refus("Pas d'espace autour du = : écrire NOM=valeur, tout collé.", f"bash: {g[0]}: command not found", 127)
         try:
             code, nets = jouer_tuyau(b, g, args, texte, capture)
         except Refus as e:
@@ -928,7 +928,7 @@ def expliquer(cmds, b, av, ap):
         return (f"La sortie part dans le fichier {r['fichier']} au lieu de l'écran" + (" (ajoutée à la fin)." if r["mode"] == ">>" else " (qui est remplacé).")), \
             morceaux + [[r["mode"], "ajoute à la fin du fichier" if r["mode"] == ">>" else "écrit dans le fichier, en remplaçant son contenu"]]
     if p == "cd":
-        return f"Tu es maintenant dans {b.court(ap['cwd'])}.", morceaux
+        return f"On est maintenant dans {b.court(ap['cwd'])}.", morceaux
     if re.match(r"^[A-Za-z_]\w*=", p) or p == "export":
         return "La variable est rangée en mémoire : $NOM la remplace par sa valeur.", [["NOM=valeur", "range une valeur, sans espace autour du ="], ["$NOM", "la valeur de la variable"]]
     if neufs:
@@ -940,7 +940,7 @@ def expliquer(cmds, b, av, ap):
     return DEF.get(p, "La commande a tourné.").capitalize() + ".", morceaux
 
 
-DEF = {"pwd": "affiche le dossier où tu es", "cd": "change de dossier", "ls": "liste ce qu'il y a dans un dossier", "tree": "dessine l'arbre des dossiers",
+DEF = {"pwd": "affiche le dossier où on est", "cd": "change de dossier", "ls": "liste ce qu'il y a dans un dossier", "tree": "dessine l'arbre des dossiers",
        "mkdir": "crée un dossier", "touch": "crée un fichier vide", "cp": "copie", "mv": "déplace ou renomme", "rm": "efface (sans corbeille)",
        "rmdir": "efface un dossier vide", "cat": "affiche un fichier", "head": "les premières lignes", "tail": "les dernières lignes",
        "wc": "compte les lignes, les mots et les caractères", "grep": "garde les lignes qui contiennent un mot", "sort": "range les lignes",
@@ -1027,7 +1027,7 @@ def comparer(m, s, ex):
         manque = sorted(s["exec"] - m["exec"])
         return f"{manque[0]} n'a pas le droit d'être lancé : il manque chmod +x." if manque else "Un fichier a reçu un droit qui n'était pas demandé."
     if "cwd" in v and m["cwd"] != s["cwd"]:
-        return f"À la fin, on attend que tu sois dans ~/{s['cwd']}" if s["cwd"] else "À la fin, on attend que tu sois dans ton dossier personnel (~)."
+        return f"À la fin, on attend qu'on soit dans ~/{s['cwd']}" if s["cwd"] else "À la fin, on attend qu'on soit dans le dossier personnel (~)."
     if "sortie" in v and m["sortie"] != s["sortie"]:
         lm, ls = m["sortie"].splitlines(), s["sortie"].splitlines()
         if not lm:
@@ -1036,8 +1036,8 @@ def comparer(m, s, ex):
             return "Ici, rien ne devrait s'afficher."
         for i, (x, y) in enumerate(zip(lm, ls)):
             if x != y:
-                return f"Ce qui s'affiche n'est pas le résultat attendu : à la ligne {i + 1}, tu affiches « {x[:70]} »."
-        return (f"Ton résultat a {len(lm)} ligne{'s' if len(lm) > 1 else ''}, on en attend {len(ls)}.")
+                return f"Ce qui s'affiche n'est pas le résultat attendu : à la ligne {i + 1}, on affiche « {x[:70]} »."
+        return (f"Le résultat a {len(lm)} ligne{'s' if len(lm) > 1 else ''}, on en attend {len(ls)}.")
     return None
 
 
@@ -1048,11 +1048,11 @@ def corriger(code, ex, config=None):
         r["verdict"] = {"ok": ok, "t": t}
         return r
     if not commandes(code):
-        return rep({"steps": [], "lignes": {}, "erreur": None, "trop": False, "sortie": "", "terminal": True}, False, "Écris les commandes, une par ligne.")
+        return rep({"steps": [], "lignes": {}, "erreur": None, "trop": False, "sortie": "", "terminal": True}, False, "Écrire les commandes, une par ligne.")
     r, b = executer(code, config, garder=True)
     try:
         if r["erreur"]:
-            return rep(r, False, "Une commande a été refusée. Lis l'explication de l'erreur, corrige et relance.")
+            return rep(r, False, "Une commande a été refusée. Lire l'explication de l'erreur, corrige et relancer.")
         for motif, t in ex.get("requis", []):
             if not re.search(motif, code, re.M):
                 return rep(r, False, t)

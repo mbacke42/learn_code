@@ -4,13 +4,13 @@
   "etape": 8,
   "numero": 3,
   "titre": "Et si j'écrivais du SQL ?",
-  "intro": "SQL est le langage des bases de données, et on te le demandera dans presque tous les métiers de la data. Spark le comprend aussi : la même question peut s'écrire des deux façons, et il en fait le même genre de plan.",
+  "intro": "SQL est le langage des bases de données, et on le demandera dans presque tous les métiers de la data. Spark le comprend aussi : la même question peut s'écrire des deux façons, et il en fait le même genre de plan.",
   "deja": "Filtrer, regrouper et ranger avec des méthodes Spark, et les requêtes SQL de l'étape « SQL ».",
   "nouveau": "Donner un nom de table à un DataFrame, et l'interroger en SQL.",
   "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\npar_ville = spark.sql(\"\"\"\n    SELECT ville, AVG(retard) AS moyenne\n    FROM colis\n    WHERE poids > 10\n    GROUP BY ville\n    ORDER BY moyenne DESC\n\"\"\")\npar_ville.show()",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark.",
+      "fr": "Charger l'outil qui démarre Spark.",
       "morceaux": [
         [
           "SparkSession",
@@ -20,11 +20,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -34,7 +34,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -52,7 +52,7 @@
       "sans": "colis n'existe pas, et la ligne suivante plante."
     },
     "5": {
-      "fr": "Donne un nom de table à colis, pour SQL.",
+      "fr": "Donner un nom de table à colis, pour SQL.",
       "morceaux": [
         [
           "TempView",
@@ -66,7 +66,7 @@
       "sans": "SQL ne connaît pas la table colis, et la ligne suivante plante."
     },
     "6": {
-      "fr": "Pose une question en SQL.",
+      "fr": "Poser une question en SQL.",
       "morceaux": [
         [
           "\"\"\" … \"\"\"",
@@ -92,14 +92,14 @@
       "sans": "les lignes de SQL n'ont plus de début, et Python refuse le code."
     },
     "13": {
-      "fr": "Lance le calcul et affiche le résultat.",
+      "fr": "Lancer le calcul et afficher le résultat.",
       "morceaux": [
         [
           "show()",
           "comme d'habitude : spark.sql ne calcule rien, il note un plan"
         ]
       ],
-      "sans": "rien n'est calculé, et tu ne vois rien."
+      "sans": "rien n'est calculé, et on ne voit rien."
     }
   },
   "deviner": [
@@ -146,7 +146,7 @@
     {
       "avant": "La même question, écrite en SQL ou avec groupBy.",
       "ligne": "Laquelle est la plus rapide ?",
-      "question": "Que réponds-tu ?",
+      "question": "Que répond-on ?",
       "choix": [
         [
           "SQL",
@@ -158,7 +158,7 @@
         ],
         [
           "En général, c'est pareil",
-          "Oui : Spark les traduit dans le même genre de plan. Choisis la plus lisible pour ton équipe."
+          "Oui : Spark les traduit dans le même genre de plan. Choisir la plus lisible pour l'équipe."
         ]
       ],
       "bon": 2
@@ -178,7 +178,7 @@
         ],
         [
           "Spark prend le premier",
-          "Non : il préfère te demander de préciser."
+          "Non : il préfère demander de préciser."
         ]
       ],
       "bon": 1
@@ -219,7 +219,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante : Spark ne trouve pas la table. Lis l'explication.",
+      "consigne": "Ce code plante : Spark ne trouve pas la table. Lire l'explication.",
       "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\ncolis.createOrReplaceTempView(\"colis\")\nlourds = spark.sql(\"\"\"\n    SELECT colis, poids\n    FROM livraisons\n    WHERE poids > 50\n\"\"\")\nlourds.show()",
       "exercice": {
         "entrees": {},
@@ -334,11 +334,11 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark, lis donnees/colis dans colis, et donne-lui un nom de table. En SQL, fabrique gros : pour chaque ville, la somme des poids dans une colonne total, en gardant seulement les villes dont le total dépasse 50. Affiche gros avec show.",
+    "consigne": "Démarrer Spark, lire donnees/colis dans colis, et lui donner un nom de table. En SQL, fabriquer gros : pour chaque ville, la somme des poids dans une colonne total, en gardant seulement les villes dont le total dépasse 50. Afficher gros avec show.",
     "indices": [
       "colis.createOrReplaceTempView(\"colis\"), puis gros = spark.sql(\"\"\" … \"\"\")",
       "SELECT ville, SUM(poids) AS total FROM colis GROUP BY ville",
-      "Pour filtrer les groupes, ajoute à la fin : HAVING SUM(poids) > 50"
+      "Pour filtrer les groupes, ajouter à la fin : HAVING SUM(poids) > 50"
     ],
     "exercice": {
       "entrees": {},
@@ -384,7 +384,7 @@
         "total"
       ],
       "erreurs": [],
-      "bravo": "C'est juste : tu sais poser la même question de deux façons.",
+      "bravo": "C'est juste : on sait poser la même question de deux façons.",
       "fichiers": [
         "donnees/colis"
       ]

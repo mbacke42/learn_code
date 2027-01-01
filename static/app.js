@@ -15,7 +15,7 @@ async function api(chemin, corps) {
   try {
     r = await fetch("/api/" + chemin, corps ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) } : {});
   } catch (e) {
-    $("panne").textContent = "L'application est arrêtée. Relance-la (« bash lancer.sh » sur Mac et Linux, « lancer.bat » sous Windows), puis réessaie.";
+    $("panne").textContent = "L'application est arrêtée. La relancer (« bash lancer.sh » sur Mac et Linux, « lancer.bat » sous Windows), puis réessayer.";
     $("panne").hidden = false;
     throw e;
   }
@@ -164,7 +164,7 @@ function htmlPile(s, p) {
     const appel = i > 0 ? `<div class="pl-fleche">↓ appelle <code>${esc(f.fn)}(${f.args.map((a) => esc(a)).join(", ")})</code>${s.entree && interne ? " : les arguments arrivent dans sa boîte" : ""}</div>` : "";
     const retour = interne && s.retour != null ? `<div class="pl-retour">↩ <b>return</b> : la fonction renvoie <code>${esc(s.retour)}</code> à la ligne qui l'a appelée</div>` : "";
     return `${appel}<div class="pl-boite ${i ? "fonc" : ""} ${interne ? "active" : ""}">
-      <div class="pl-tete">${i ? `Fonction <code>${esc(f.fn)}</code> · sa propre boîte` : "Ton programme"}</div><div class="pl-vars">${chips}</div>${retour}</div>`;
+      <div class="pl-tete">${i ? `Fonction <code>${esc(f.fn)}</code> · sa propre boîte` : "Le programme"}</div><div class="pl-vars">${chips}</div>${retour}</div>`;
   }).join("");
   let fantome = "";
   if (prev.length > pile.length && prev.length > 1) {
@@ -190,7 +190,7 @@ function peindreScene(stageEl, trace, s, p, D, lignes, filmRef, memEl) {
     + (D && D.descente ? '<div class="logique descente"></div>' : "")
     + (D && D.reseau ? '<div class="reseau"></div>' : "")
     + (s.scene != null ? '<div class="scene"></div>' : "")
-    + (s.image != null ? `<img class="graphe" alt="Ton graphique à cette étape" src="data:image/png;base64,${trace.images[s.image]}">` : "")
+    + (s.image != null ? `<img class="graphe" alt="Le graphique à cette étape" src="data:image/png;base64,${trace.images[s.image]}">` : "")
     + (s.tamis ? `<div class="scene">${htmlTamis(s.tamis)}</div>` : "")
     + (aDessin ? "" : (s.calc ? `<div class="calc">${esc(s.calc)}</div>` : "") + vars);
   if (memEl) memEl.innerHTML = aDessin ? vars : "";
@@ -906,7 +906,7 @@ function construireProgression(r, S, lignes, boucle, neur, suivre) {
   }
   if (r.terminal && S.length > 1) {                  /* Terminal : les fichiers du dossier personnel après chaque commande */
     const n = S.map((s) => (s.tamis && s.tamis.elems ? s.tamis.elems.filter((e) => e.type === "f").length : 0));
-    return { mode: "etapes", titre: "Fichiers dans ton dossier après chaque commande", aide: "clique une barre", barres: n, labels: S.map((s) => s.partie || `L${s.l}`), k: S.map((_, k) => k),
+    return { mode: "etapes", titre: "Fichiers dans le dossier après chaque commande", aide: "clique une barre", barres: n, labels: S.map((s) => s.partie || `L${s.l}`), k: S.map((_, k) => k),
              pied: (i) => `ligne ${S[i].l}, ${S[i].partie || "commande"} : ${n[i]} fichier${n[i] > 1 ? "s" : ""}` };
   }
   if (r.git && S.length > 1) {                       /* Git : les commits du dépôt après chaque commande */
@@ -1191,7 +1191,7 @@ function editeurCockpit(el, cfg) {
           <div class="gutter" aria-hidden="true"></div>
           <div class="code-overlay">
             <pre class="code-mirror" aria-hidden="true"></pre>
-            <textarea id="${cfg.id}" class="code-textarea" spellcheck="false" autocapitalize="off" aria-label="Ton code"></textarea>
+            <textarea id="${cfg.id}" class="code-textarea" spellcheck="false" autocapitalize="off" aria-label="Le code"></textarea>
           </div>
         </div>
         <div class="transport">
@@ -1229,7 +1229,7 @@ function editeurCockpit(el, cfg) {
           <div class="stage-droite"><div class="legende soft"></div><button type="button" class="btn-soft btn-xs bento-btn" hidden aria-expanded="false"></button></div>
         </div>
         <div class="stage-slot stack" style="gap:10px">
-          <div class="stage-empty"><span class="empty-ico">▶</span><div><b>Prêt à visualiser</b><p class="soft petit">Le dessin de ton code s'affichera ici, en face de lui, sans scroller.</p></div></div>
+          <div class="stage-empty"><span class="empty-ico">▶</span><div><b>Prêt à visualiser</b><p class="soft petit">Le dessin du code s'affichera ici, en face de lui, sans scroller.</p></div></div>
         </div>
       </div>
       <div class="poignee h" data-cle="bento" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Hauteur de la courbe et de la mémoire" title="Glisser pour redimensionner · double-clic : taille d'origine"></div>
@@ -1353,10 +1353,10 @@ function editeurCockpit(el, cfg) {
   };
   const executer = async (o = {}) => {
     const code = ta.value.replace(/\s+$/, "");
-    if (!code) { m.className = "msg verdict-box non"; m.textContent = "Écris d'abord ton code."; return; }
+    if (!code) { m.className = "msg verdict-box non"; m.textContent = "Écrire d'abord le code."; return; }
     const moi = ++jeton;
     q(".count").textContent = "…";
-    if (!lastTrace) stageEl.innerHTML = `<div class="stage-empty"><span class="empty-ico" aria-hidden="true">⏳</span><div><b>Python exécute ton code…</b><p class="soft petit">${/pyspark/.test(code) ? (sparkPret ? "Spark est déjà démarré : quelques secondes." : "La première fois, Spark démarre un programme Java : compte 10 à 20 secondes. Ensuite, c'est plus rapide.") : /keras/.test(code) ? (kerasPret ? "Le réseau s'entraîne : quelques secondes." : "La première fois, Keras se charge : compte 10 à 20 secondes. Ensuite, c'est plus rapide.") : /sklearn|xgboost|shap|umap/.test(code) ? "Les modèles s'entraînent : quelques secondes." : "Un instant."}</p></div></div>`;
+    if (!lastTrace) stageEl.innerHTML = `<div class="stage-empty"><span class="empty-ico" aria-hidden="true">⏳</span><div><b>Python exécute le code…</b><p class="soft petit">${/pyspark/.test(code) ? (sparkPret ? "Spark est déjà démarré : quelques secondes." : "La première fois, Spark démarre un programme Java : compte 10 à 20 secondes. Ensuite, c'est plus rapide.") : /keras/.test(code) ? (kerasPret ? "Le réseau s'entraîne : quelques secondes." : "La première fois, Keras se charge : compte 10 à 20 secondes. Ensuite, c'est plus rapide.") : /sklearn|xgboost|shap|umap/.test(code) ? "Les modèles s'entraînent : quelques secondes." : "Un instant."}</p></div></div>`;
     const r = await cfg.run(code);
     if (/pyspark/.test(code) && !r.erreur) sparkPret = true;
     if (/keras/.test(code) && !r.erreur) kerasPret = true;
@@ -1411,7 +1411,7 @@ function editeurCockpit(el, cfg) {
       kCourant = null;
       transportActif(false);
       redessinerEditeur(0, 0, err ? err.ligne : 0);
-      stageEl.innerHTML = `<div class="stage-empty"><span class="empty-ico">!</span><div><b>Aucune étape à afficher</b><p class="soft petit">${err ? "Corrige la ligne surlignée en rouge dans ton code." : "Vérifie ton code."}</p></div></div>`;
+      stageEl.innerHTML = `<div class="stage-empty"><span class="empty-ico">!</span><div><b>Aucune étape à afficher</b><p class="soft petit">${err ? "Corriger la ligne surlignée en rouge dans le code." : "Vérifier le code."}</p></div></div>`;
       ecrireSortie(outEl, r.sortie ? r.sortie.replace(/\n$/, "") : "—");
       expEl.innerHTML = '<span class="soft petit">Rien à expliquer pour l\'instant.</span>';
       return;
@@ -1492,7 +1492,7 @@ function editeurCockpit(el, cfg) {
     [errEl, m].forEach((x) => {
       if (x.hidden || !x.textContent.trim() || x.classList.contains("perime")) return;
       x.classList.add("perime");
-      x.insertAdjacentHTML("afterbegin", `<span class="perime-note">Ce message vient de l'exécution précédente. Clique sur « ${esc(nom)} » pour relancer ton code.</span>`);
+      x.insertAdjacentHTML("afterbegin", `<span class="perime-note">Ce message vient de l'exécution précédente. Cliquer sur « ${esc(nom)} » pour relancer le code.</span>`);
     });
   };
   ta.addEventListener("input", () => {
@@ -1711,12 +1711,12 @@ function svgApi(t, opts = {}) {
   const toiY = Math.min(140, (56 + bas) / 2 + 10);
   geo.toi = [82, toiY - 10]; geo.H = H; geo.bulle = Math.max(bas, 56 + t.modeles.length * 96) + 20;
   const fond = `<rect x="${X0}" y="14" width="${W - X0 - 6}" height="${Math.max(bas, 56 + t.modeles.length * 96) + 6}" rx="16" class="dks-cadre"/>
-    ${tx(X0 + 20, 38, `TON API · ${t.nom}`, "soft petit b")}${tx(W - 20, 38, "chaque adresse est un guichet", "soft petit", ' text-anchor="end"')}`;
+    ${tx(X0 + 20, 38, `L'API · ${t.nom}`, "soft petit b")}${tx(W - 20, 38, "chaque adresse est un guichet", "soft petit", ' text-anchor="end"')}`;
   const toi = `<circle cx="52" cy="${toiY - 34}" r="15" class="dks-trait"/><path d="M27 ${toiY + 16} Q52 ${toiY - 14} 77 ${toiY + 16}" class="dks-trait"/>
     ${tx(52, toiY + 38, "Toi", "b", ' text-anchor="middle"')}${tx(52, toiY + 54, "navigateur, curl", "soft petit", ' text-anchor="middle"')}`;
   const enc = ec ? (() => { const yb = Math.max(bas, 56 + t.modeles.length * 96) + 20, v = t.en_cours.vars.map(([k, x]) => `${k} = ${x}`).join(" · ");
     return `<rect x="6" y="${yb}" width="${W - 12}" height="30" rx="8" class="api-bulle"/>` + tx(14, yb + 20, coupe(`dans ${t.en_cours.fonction}() : ${v || "aucune variable"}`, 86), "mono petit b"); })() : "";
-  return `<svg class="dks api" viewBox="0 0 ${W} ${H}" data-geo="${esc(JSON.stringify(geo))}" role="img" aria-label="Ton API : ses guichets, ses fonctions et la dernière question posée">${fond}${toi}${corps}${enc}<g class="dks-anim"></g></svg>`;
+  return `<svg class="dks api" viewBox="0 0 ${W} ${H}" data-geo="${esc(JSON.stringify(geo))}" role="img" aria-label="L'API : ses guichets, ses fonctions et la dernière question posée">${fond}${toi}${corps}${enc}<g class="dks-anim"></g></svg>`;
 }
 function htmlApi(t) {
   const q = t.requetes || [];
@@ -1747,7 +1747,7 @@ function animerApi(racine, t, filmRef) {
       const [xx, yy] = etape === "fonction" ? [400, r.y - 10] : aller[aller.length - 1];
       nv("path", { d: `M${xx - 10} ${yy - 4} l20 20 M${xx + 10} ${yy - 4} l-20 20`, class: "dks-croix" });
     }
-    const raison = q.statut === 404 && !r ? "aucun guichet à cette adresse" : q.statut === 422 ? "le guichet refuse les paramètres" : q.statut >= 500 ? "ta fonction a planté" : "";
+    const raison = q.statut === 404 && !r ? "aucun guichet à cette adresse" : q.statut === 422 ? "le guichet refuse les paramètres" : q.statut >= 500 ? "la fonction a planté" : "";
     nv("rect", { x: 6, y: yb + 38, width: 628, height: 30, rx: 8, class: ok ? "dks-recu dks-apparait" : "dks-refus dks-apparait" });
     const ligne = `② réponse ${q.statut}${raison ? " : " + raison : ""} · ${q.contenu}`;
     ecrit(14, yb + 58, ligne.length > 84 ? ligne.slice(0, 83) + "…" : ligne, ok ? "mono petit okt b" : "mono petit hot b");
@@ -1860,16 +1860,16 @@ function svgDocker(t, opts = {}) {
   geo.H = H;
   const fond = `<rect x="${MUR}" y="12" width="${W - MUR - 8}" height="${H - 24}" rx="16" class="dks-cadre"/>
     <rect x="${MUR - 5}" y="12" width="10" height="${H - 24}" rx="4" class="dks-mur"/>
-    ${tx(MUR + 22, 34, "TON ORDINATEUR", "soft petit b")}${tx(W - 22, 34, seul ? (opts.but ? "docker run en fera un conteneur" : "aucun conteneur pour l'instant") : "le mur : rien n'entre sans une porte", "soft petit", ' text-anchor="end"')}`;
+    ${tx(MUR + 22, 34, "L'ORDINATEUR", "soft petit b")}${tx(W - 22, 34, seul ? (opts.but ? "docker run en fera un conteneur" : "aucun conteneur pour l'instant") : "le mur : rien n'entre sans une porte", "soft petit", ' text-anchor="end"')}`;
   const toi = `<circle cx="52" cy="${toiY - 34}" r="15" class="dks-trait"/><path d="M27 ${toiY + 16} Q52 ${toiY - 14} 77 ${toiY + 16}" class="dks-trait"/>
     ${tx(52, toiY + 38, "Toi", "b", ' text-anchor="middle"')}${tx(52, toiY + 54, "navigateur, curl", "soft petit", ' text-anchor="middle"')}`;
   let extra = "";
   if (opts.but && opts.curl && geo.portes[opts.curl.port]) {     /* le schéma du but : l'aller et le retour, figés */
     const d = geo.portes[opts.curl.port], [x0, y0] = geo.toi;
     extra = `<polyline points="${x0},${y0} ${MUR - 34},${d.y - 9} ${CX - 28},${d.y - 9}" class="dks-aller"/><polyline points="${CX - 28},${d.y + 9} ${MUR - 34},${d.y + 9} ${x0},${y0 + 10}" class="dks-retour"/>`
-      + tx(8, toiY + 78, "① ta demande part", "hot petit b") + tx(8, toiY + 93, `vers la porte ${opts.curl.port}`, "hot petit") + tx(8, toiY + 112, "② la réponse revient", "okt petit b");
+      + tx(8, toiY + 78, "① la demande part", "hot petit b") + tx(8, toiY + 93, `vers la porte ${opts.curl.port}`, "hot petit") + tx(8, toiY + 112, "② la réponse revient", "okt petit b");
   }
-  return { geo, svg: `<svg class="dks" data-geo="${esc(JSON.stringify(geo))}" viewBox="${seul ? `${MUR - 8} 0 ${W - MUR + 8}` : `0 0 ${W}`} ${H}" role="img" aria-label="${esc(opts.label || "Ton ordinateur : les portes du mur, les conteneurs, les images et les volumes")}">${fond}${fonds}${seul ? "" : toi}${corps}${portes}${bloc}${extra}<g class="dks-anim"></g></svg>` };
+  return { geo, svg: `<svg class="dks" data-geo="${esc(JSON.stringify(geo))}" viewBox="${seul ? `${MUR - 8} 0 ${W - MUR + 8}` : `0 0 ${W}`} ${H}" role="img" aria-label="${esc(opts.label || "L'ordinateur : les portes du mur, les conteneurs, les images et les volumes")}">${fond}${fonds}${seul ? "" : toi}${corps}${portes}${bloc}${extra}<g class="dks-anim"></g></svg>` };
 }
 
 /* curl : la demande part de toi, passe par la porte du mur, arrive au port du conteneur, et revient (ou s'écrase) */
@@ -1932,7 +1932,7 @@ function htmlDocker(t) {
         ${c.paquets && c.paquets.length && !c.cache ? `<span class="dk-paq">${c.paquets.map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ol>
       ${B.fs && B.fs.length ? `<p class="dk-fs"><span class="soft">Dans l'image :</span> ${B.fs.map((f) => `<code>${esc(f)}</code>`).join(" ")}${B.cmd ? ` <span class="soft">· au démarrage :</span> <code>${esc(B.cmd)}</code>` : ""}</p>` : ""}
     </div>` : "";
-  const dossier = t.dossier ? `<div class="dk-dossier"><span class="soft petit">Ton dossier :</span>${t.dossier.map((f) => `<span class="dk-fic ${f.neuf ? "neuf" : ""}">${esc(f.nom)}${f.taille ? ` <small>${esc(f.taille)}</small>` : ""}</span>`).join("")}</div>` : "";
+  const dossier = t.dossier ? `<div class="dk-dossier"><span class="soft petit">Le dossier :</span>${t.dossier.map((f) => `<span class="dk-fic ${f.neuf ? "neuf" : ""}">${esc(f.nom)}${f.taille ? ` <small>${esc(f.taille)}</small>` : ""}</span>`).join("")}</div>` : "";
   return `<div class="dk">${build}${dossier}
     <div class="dk-dessin">${svgDocker(t, { liste: t.liste }).svg}</div>
     ${curl ? `<p class="dk-curl ${curl.ok ? "ok" : "ko"}">${curl.ok ? "✓" : "✗"} curl ${esc(curl.url)} : ${curl.statut ? `statut ${curl.statut} de l'API « ${esc(curl.vers)} »` : curl.ok ? `réponse du conteneur « ${esc(curl.vers)} »` : curl.vers ? `le port mène à « ${esc(curl.vers)} », mais pas de réponse` : "personne ne répond"}</p>` : ""}
@@ -1941,7 +1941,7 @@ function htmlDocker(t) {
 
 /* Git : les trois zones (ton dossier → zone d'attente → dépôt), le graphe des commits, et le faux GitHub */
 const ETATS_GIT = { non_suivi: ["non suivi", "Git le voit, mais ne le garde pas encore"], modifie: ["modifié", "changé depuis le dernier commit"], propre: ["enregistré", "identique au dernier commit"],
-  supprime: ["supprimé", "effacé de ton dossier"], ignore: ["ignoré", "dans .gitignore : Git ne le regarde pas"], conflit: ["en conflit", "à régler à la main"], hors: ["", ""] };
+  supprime: ["supprimé", "effacé du dossier"], ignore: ["ignoré", "dans .gitignore : Git ne le regarde pas"], conflit: ["en conflit", "à régler à la main"], hors: ["", ""] };
 function grapheGit(cs, tete, detache, opts = {}) {
   if (!cs.length) return '<p class="soft petit">Aucun commit pour l\'instant : la première photo viendra avec git commit.</p>';
   const H = 26, W = 18, voies = Math.max(...cs.map((c) => c.voie || 0)) + 1, N = cs.length, x0 = 12;
@@ -1973,21 +1973,21 @@ function htmlGit(t) {
   const neufsPhoto = new Set(t.photo_neufs || []);
   const fic = (d) => `<span class="gt-fic ${d.etat} ${d.neuf ? "neuf" : ""}" title="${esc((ETATS_GIT[d.etat] || ["", ""])[1])}">${esc(d.nom)}${d.etat !== "propre" && d.etat !== "hors" ? ` <small>${esc((ETATS_GIT[d.etat] || [d.etat])[0])}</small>` : ""}</span>`;
   if (!t.depot) {
-    return `<div class="gt" role="img" aria-label="Ton dossier, pas encore un dépôt Git"><div class="gt-cadre">
+    return `<div class="gt" role="img" aria-label="Le dossier, pas encore un dépôt Git"><div class="gt-cadre">
       <div class="gt-entete"><b>${esc(t.cwd)}</b><span class="soft petit">pas encore un dépôt Git : git init le transforme</span></div>
-      <div class="gt-zone seul"><div class="gt-sous">Ton dossier</div><div class="gt-fics">${t.dossier.map(fic).join("") || '<span class="soft petit">vide</span>'}</div></div>
+      <div class="gt-zone seul"><div class="gt-sous">Le dossier</div><div class="gt-fics">${t.dossier.map(fic).join("") || '<span class="soft petit">vide</span>'}</div></div>
     </div>${htmlGithub(t)}</div>`;
   }
   const nb = t.commits.length;
   const bandeau = t.conflits.length ? `<p class="gt-alerte">Fusion en cours : conflit dans ${t.conflits.map(esc).join(", ")}. Garde la bonne version dans le fichier, enlève les marques &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt;, puis git add et git commit.</p>`
-    : t.fusion ? '<p class="gt-alerte">Fusion en cours : termine-la avec git commit.</p>' : "";
+    : t.fusion ? '<p class="gt-alerte">Fusion en cours : la terminer avec git commit.</p>' : "";
   const suivi = t.tete && t.suivis && t.suivis[t.tete] ? ` · reliée à ${esc(t.suivis[t.tete])}` : "";
   return `<div class="gt" role="img" aria-label="Les trois zones de Git et le graphe des commits">
     <div class="gt-cadre">
       <div class="gt-entete"><b>Dépôt ${esc(t.depot)}</b><span class="soft petit">${t.detache ? `HEAD détachée sur ${esc(t.tete_h)}` : `branche ${esc(t.tete || "main")}${suivi}`} · ${nb} commit${nb > 1 ? "s" : ""}</span></div>
       ${bandeau}
       <div class="gt-zones">
-        <div class="gt-zone"><div class="gt-sous">Ton dossier <span class="soft">ce que tu modifies</span></div>
+        <div class="gt-zone"><div class="gt-sous">Le dossier <span class="soft">ce qu'on modifie</span></div>
           <div class="gt-fics">${t.dossier.map(fic).join("") || '<span class="soft petit">vide</span>'}</div></div>
         <div class="gt-fleche" aria-hidden="true"><span>git add</span>→</div>
         <div class="gt-zone attente"><div class="gt-sous">Zone d'attente <span class="soft">le prochain commit</span></div>
@@ -2012,20 +2012,20 @@ function htmlTerminal(t, o = {}) {
   const tous = [...t.elems, ...effaces].sort((a, b) => { const x = a.chemin.split("/"), y = b.chemin.split("/"); for (let i = 0; i < Math.min(x.length, y.length); i++) if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1; return x.length - y.length; });
   const visible = (e) => petit || ancetres(e.chemin).every((a) => ouverts.has(a));
   const dedans = (c) => t.elems.filter((x) => x.chemin.startsWith(c + "/")).length;
-  const lignes = [`<div class="tm-l tm-racine ${cwd === "" ? "ici" : ""}"><span class="tm-ic">${icone("home", "", 15)}</span><b>~</b><span class="soft petit">${MAISON_T}</span>${cwd === "" && !o.but ? '<span class="tm-ici">tu es ici</span>' : ""}</div>`];
+  const lignes = [`<div class="tm-l tm-racine ${cwd === "" ? "ici" : ""}"><span class="tm-ic">${icone("home", "", 15)}</span><b>~</b><span class="soft petit">${MAISON_T}</span>${cwd === "" && !o.but ? '<span class="tm-ici">position actuelle</span>' : ""}</div>`];
   tous.filter(visible).forEach((e) => {
     const prof = e.chemin.split("/").length, nom = e.chemin.split("/").pop();
     if (e.type === "x") { lignes.push(`<div class="tm-l efface" style="--p:${prof}"><span class="tm-ic">${icone("file-text", "", 15)}</span><span class="tm-nom">${esc(nom)}</span><span class="tm-b eff">parti</span></div>`); return; }
     const ici = e.type === "d" && e.chemin === cwd, ferme = e.type === "d" && !petit && !ouverts.has(e.chemin) && dedans(e.chemin);
     const etat = e.neuf ? '<span class="tm-b neuf">nouveau</span>' : e.modifie ? '<span class="tm-b modif">modifié</span>' : "";
     const info = e.type === "f" ? `<span class="soft petit">${e.lignes} ligne${e.lignes > 1 ? "s" : ""}${e.exec ? " · exécutable" : ""}</span>` : ferme ? `<span class="soft petit">${dedans(e.chemin)} élément${dedans(e.chemin) > 1 ? "s" : ""}</span>` : "";
-    lignes.push(`<div class="tm-l ${e.type === "d" ? "dossier" : "fichier"} ${ici ? "ici" : ""} ${ouverts.has(e.chemin) ? "chemin" : ""} ${e.neuf || e.modifie ? "flash" : ""}" style="--p:${prof}" title="${esc(e.type === "f" ? (e.apercu || "(vide)") : "dossier ~/" + e.chemin)}"><span class="tm-ic">${icone(e.type === "d" ? "folder" : e.exec ? "terminal" : "file-text", "", 15)}</span><span class="tm-nom">${esc(nom)}${e.type === "d" ? "/" : ""}</span>${info}${etat}${ici && !o.but ? '<span class="tm-ici">tu es ici</span>' : ""}</div>`);
+    lignes.push(`<div class="tm-l ${e.type === "d" ? "dossier" : "fichier"} ${ici ? "ici" : ""} ${ouverts.has(e.chemin) ? "chemin" : ""} ${e.neuf || e.modifie ? "flash" : ""}" style="--p:${prof}" title="${esc(e.type === "f" ? (e.apercu || "(vide)") : "dossier ~/" + e.chemin)}"><span class="tm-ic">${icone(e.type === "d" ? "folder" : e.exec ? "terminal" : "file-text", "", 15)}</span><span class="tm-nom">${esc(nom)}${e.type === "d" ? "/" : ""}</span>${info}${etat}${ici && !o.but ? '<span class="tm-ici">position actuelle</span>' : ""}</div>`);
   });
   const tuyau = (t.tuyau || []).length ? `<div class="tm-tuyau" aria-label="Le tuyau de la dernière commande">${t.tuyau.map((x, i) => `${i ? '<span class="tm-pipe" aria-hidden="true">|</span>' : ""}<div class="tm-et"><code>${esc(x.cmd)}</code><b>${x.lignes} ligne${x.lignes > 1 ? "s" : ""}</b>${x.apercu ? `<pre>${esc(x.apercu)}</pre>` : ""}</div>`).join("")}</div>` : "";
   const redir = t.redir ? `<p class="tm-redir">${esc(t.redir.mode)} ${esc(t.redir.fichier)} : ${t.redir.lignes} ligne${t.redir.lignes > 1 ? "s" : ""} ${t.redir.mode === ">>" ? "ajoutée" + (t.redir.lignes > 1 ? "s" : "") + " à la fin du fichier" : "écrite" + (t.redir.lignes > 1 ? "s" : "") + " dans le fichier (l'ancien contenu est remplacé)"}, rien à l'écran.</p>` : "";
   const vars = Object.keys(t.vars || {}).length && !o.but ? `<div class="tm-vars">${Object.entries(t.vars).map(([k, v]) => `<span><b>$${esc(k)}</b> = ${esc(v)}</span>`).join("")}</div>` : "";
-  return `<div class="tm" role="img" aria-label="Ton dossier personnel et ce que fait la commande">
-    <div class="tm-cadre"><div class="tm-entete"><b>${o.but ? "Ton dossier à la fin" : "Ton dossier personnel"}</b><span class="soft petit">${o.but ? "" : `pwd : ${esc(t.cwd_affiche || MAISON_T)}`}</span></div>
+  return `<div class="tm" role="img" aria-label="Le dossier personnel et ce que fait la commande">
+    <div class="tm-cadre"><div class="tm-entete"><b>${o.but ? "Le dossier à la fin" : "Le dossier personnel"}</b><span class="soft petit">${o.but ? "" : `pwd : ${esc(t.cwd_affiche || MAISON_T)}`}</span></div>
       <div class="tm-arbre">${lignes.join("")}</div>${vars}</div></div>`.replace('<div class="tm-cadre">', `${tuyau}${redir}<div class="tm-cadre">`);
 }
 const MAISON_T = "/home/eleve";
@@ -2399,7 +2399,7 @@ async function etapeComprendre() {
   editeurCockpit($("comprendre"), {
     id: "comprendre-code", lang: L.langage, code: L.code, codeOrigine: L.code, fichier: L.langage === "sql" ? "exemple.sql" : L.langage === "docker" ? fichierDocker(L, L.code) : L.langage === "git" || L.langage === "terminal" ? "commandes.sh" : L.langage === "pytest" ? "test_livraisons.py" : "exemple.py",
     but: L.but,
-    objectif: L.objectif || (L.langage === "pytest" ? "Modifie la fonction ou ses tests : le tableau des tests et la sortie de pytest suivent en direct." : L.langage === "terminal" ? "Modifie les commandes : l'arbre de ton dossier, le tuyau et la sortie suivent en direct." : L.langage === "git" ? "Modifie les commandes : les trois zones, le graphe des commits et la sortie suivent en direct." : L.langage === "docker" ? "Modifie les commandes : le dessin de la machine et la sortie suivent en direct." : "Modifie le code ou les curseurs : le dessin et la mémoire suivent en direct."),
+    objectif: L.objectif || (L.langage === "pytest" ? "Modifier la fonction ou ses tests : le tableau des tests et la sortie de pytest suivent en direct." : L.langage === "terminal" ? "Modifier les commandes : l'arbre du dossier, le tuyau et la sortie suivent en direct." : L.langage === "git" ? "Modifier les commandes : les trois zones, le graphe des commits et la sortie suivent en direct." : L.langage === "docker" ? "Modifier les commandes : le dessin de la machine et la sortie suivent en direct." : "Modifier le code ou les curseurs : le dessin et la mémoire suivent en direct."),
     direct: true, curseurs: L.curseurs || [], curseursAuto: !(L.curseurs && L.curseurs.length), notes: L.notes_curseur, dessin: d, explications: L.explications, plante: L.plante,
     attente: L.attente || "Python exécute le code…", btnLabel: "Exécuter", autorun: true,
     run: (code) => api("executer", { code, lecon: L.id }),
@@ -2436,7 +2436,7 @@ function etapeCompleter() {
   const c = L.completer, el = $("completer"); let i = 0;
   const largeur = (j) => Math.max(6, ...((c.trous[j] || {}).ok || [""]).map((o) => o.length)) + 3;
   el.innerHTML = `<div class="completer-grid"><div class="card stack"><h2>Remplis les trous</h2><p class="soft">${esc(c.consigne)}</p><div class="code-static">${c.code.split("\n").map((l) => `<div>${esc(l).replace(/___/g, () => { i++; return `<input class="blank" id="trou${i}" aria-label="Trou ${i}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${largeur(i - 1)}ch">`; })}</div>`).join("")}</div><div class="row"><button class="btn-pri">Vérifier mes réponses</button></div><p class="msg verdict-box" role="status"></p><div class="row apres"></div></div>`
-    + `<div class="poignee v" data-cle="completer" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur du code et du résultat" title="Glisser pour redimensionner · double-clic : taille d'origine"></div><div class="card stack resultat" hidden><div class="duo-head"><b>Résultat de ton code</b><span class="soft res-info"></span></div><div class="card console-strip"><span class="label">Sortie écran</span><pre class="out-slot">—</pre></div><div class="stage-slot stack res-dessin"></div></div></div>`;
+    + `<div class="poignee v" data-cle="completer" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur du code et du résultat" title="Glisser pour redimensionner · double-clic : taille d'origine"></div><div class="card stack resultat" hidden><div class="duo-head"><b>Résultat du code</b><span class="soft res-info"></span></div><div class="card console-strip"><span class="label">Sortie écran</span><pre class="out-slot">—</pre></div><div class="stage-slot stack res-dessin"></div></div></div>`;
   const champs = [...el.querySelectorAll(".blank")], b = el.querySelector(".btn-pri");
   brancherPoignees(el);
   champs.forEach((x) => x.addEventListener("keydown", (e) => { if (e.key === "Enter") b.click(); }));
@@ -2453,7 +2453,7 @@ function etapeCompleter() {
     const r = await api("executer", { code, lecon: L.id });
     if (r.erreur) {
       m.className = "msg verdict-box non";
-      m.textContent = `Tes réponses sont les bonnes, mais ${r.sql ? "la base refuse la requête" : r.docker ? "Docker refuse une commande" : r.git ? "une commande est refusée" : "Python s'arrête"}${r.erreur.ligne ? " ligne " + r.erreur.ligne : ""} : ${r.erreur.fr}`;
+      m.textContent = `Les réponses sont les bonnes, mais ${r.sql ? "la base refuse la requête" : r.docker ? "Docker refuse une commande" : r.git ? "une commande est refusée" : "Python s'arrête"}${r.erreur.ligne ? " ligne " + r.erreur.ligne : ""} : ${r.erreur.fr}`;
       return;
     }
     montrerResultat(el, r, code);
@@ -2483,7 +2483,7 @@ function montrerResultat(el, r, code) {
 function etapeReparer() {
   const el = $("reparer"); let n = 0;
   const montrer = () => editeurCockpit(el, {
-    id: "reparer" + n, lang: L.langage, fichier: L.langage === "docker" ? fichierDocker(L, L.reparer[n].code, L.reparer[n].exercice) : L.langage === "git" || L.langage === "terminal" ? "commandes.sh" : undefined, titre: `Répare ce code (${n + 1} sur ${L.reparer.length})`,
+    id: "reparer" + n, lang: L.langage, fichier: L.langage === "docker" ? fichierDocker(L, L.reparer[n].code, L.reparer[n].exercice) : L.langage === "git" || L.langage === "terminal" ? "commandes.sh" : undefined, titre: `Réparer ce code (${n + 1} sur ${L.reparer.length})`,
     consigne: L.reparer[n].consigne, code: L.reparer[n].code, cle: `ap-${L.id}-reparer-${n}`, btnLabel: "Vérifier", debut: "fin",
     run: (code) => api("corriger", { code, lecon: L.id, partie: "reparer", numero: n }),
     ok: async (a) => {
@@ -2498,7 +2498,7 @@ function etapeEcrire() {
   const x = L.ecrire;
   setTimeout(() => { const b = $("ecrire").querySelector(".but-card"); if (b && L.but) schemaProjet($("ecrire"), L.but); }, 0);
   editeurCockpit($("ecrire"), {
-    id: "ecrirecode", lang: L.langage, fichier: L.langage === "docker" ? fichierDocker(L, "", L.ecrire.exercice) : L.langage === "git" || L.langage === "terminal" ? "commandes.sh" : undefined, titre: x.titre || (aRevoir ? "Révision : réécris-le de mémoire" : "À toi, depuis une page vide"),
+    id: "ecrirecode", lang: L.langage, fichier: L.langage === "docker" ? fichierDocker(L, "", L.ecrire.exercice) : L.langage === "git" || L.langage === "terminal" ? "commandes.sh" : undefined, titre: x.titre || (aRevoir ? "Révision : le réécrire de mémoire" : "En autonomie, depuis une page vide"),
     consigne: x.consigne, indices: x.indices, code: x.code, objectifs: x.objectifs, cle: `ap-${L.id}-ecrire`, vide: aRevoir, btnLabel: "Vérifier", debut: "fin",
     dessin: x.suivre ? { suivre: x.suivre } : undefined,
     but: L.type === "projet" && L.but && !L.but.etapes.some((e) => e.exo != null) ? L.but : undefined,
@@ -2630,14 +2630,14 @@ async function ouvrirLecon() {
   $("btn-prev-lecon").onclick = () => prevL && lancerLecon(prevL);
   $("btn-next-lecon").onclick = () => nextL && lancerLecon(nextL);
 
-  $("reperes").innerHTML = `<div class="repere-box"><b>En bref</b><span class="soft">${esc(L.intro)}</span></div><div class="repere-box"><b>Tu sais déjà</b><span class="soft">${esc(L.deja)}</span></div><div class="repere-box"><b>Tu vas apprendre</b><span class="soft">${esc(L.nouveau)}</span></div>`;
+  $("reperes").innerHTML = `<div class="repere-box"><b>En bref</b><span class="soft">${esc(L.intro)}</span></div><div class="repere-box"><b>Prérequis</b><span class="soft">${esc(L.deja)}</span></div><div class="repere-box"><b>Au programme</b><span class="soft">${esc(L.nouveau)}</span></div>`;
   $("reperes").hidden = true;
   $("btn-reperes").setAttribute("aria-expanded", "false");
   $("btn-tables").textContent = L.docker && L.docker.fichiers ? "Fichiers du projet ▾" : "Tables ▾";
   $("btn-tables").title = L.docker && L.docker.fichiers ? "Afficher les fichiers du projet" : "Afficher les tables SQL";
   if (L.docker && L.docker.fichiers) {
     $("btn-tables").hidden = false;
-    $("tables-panel").innerHTML = `<p class="soft petit">Le dossier du projet, sur ton ordinateur : c'est lui que docker build envoie à Docker.</p><div class="dk-projet">${Object.entries(L.docker.fichiers).map(([n, f]) => `<div class="dk-pfic"><b>${esc(n)}</b>${f.genere ? '<p class="soft petit">fichier binaire : le modèle entraîné, enregistré avec joblib</p>' : `<pre class="code-static">${f.texte.split("\n").map((l) => (n === "Dockerfile" || n.endsWith(".py") ? colorerLigne(l, n === "Dockerfile" ? "docker" : false) : esc(l))).join("\n")}</pre>`}</div>`).join("")}</div>`;
+    $("tables-panel").innerHTML = `<p class="soft petit">Le dossier du projet, sur l'ordinateur : c'est lui que docker build envoie à Docker.</p><div class="dk-projet">${Object.entries(L.docker.fichiers).map(([n, f]) => `<div class="dk-pfic"><b>${esc(n)}</b>${f.genere ? '<p class="soft petit">fichier binaire : le modèle entraîné, enregistré avec joblib</p>' : `<pre class="code-static">${f.texte.split("\n").map((l) => (n === "Dockerfile" || n.endsWith(".py") ? colorerLigne(l, n === "Dockerfile" ? "docker" : false) : esc(l))).join("\n")}</pre>`}</div>`).join("")}</div>`;
     $("tables-panel").hidden = true;
   } else if (L.tables) {
     $("btn-tables").hidden = false;
@@ -2686,17 +2686,17 @@ const MOD_INFO = {
   "Fondements Python pour la data": ["file-code", "var(--g0)", "Les bases du langage, puis pandas pour lire, nettoyer et résumer un tableau de livraisons."],
   "Machine learning": ["chart-scatter", "var(--g1)", "Prédire, classer, expliquer un modèle : on part des données de livraison, et chaque ligne de code montre ce qu'elle change."],
   "Réseaux de neurones": ["network", "var(--g3)", "Un neurone calculé à la main, puis des couches, l'entraînement, et Keras pour aller plus vite."],
-  "Outils": ["wrench", "var(--g1)", "Git, Docker et FastAPI : les outils de tous les métiers de la data. Git peut se faire dès le début ; Docker et l'API servent ton modèle de machine learning."],
+  "Outils": ["wrench", "var(--g1)", "Git, Docker et FastAPI : les outils de tous les métiers de la data. Git peut se faire dès le début ; Docker et l'API servent le modèle de machine learning."],
   "Ingénierie de données": ["database", "var(--g2)", "SQL, modéliser un entrepôt, contrôler la qualité, choisir un format, écrire et orchestrer un pipeline ETL, puis PySpark pour les gros volumes."],
   "Ingénierie d'IA": ["brain", "var(--g3)", "Tokens, attention, prompts, RAG, agents, évaluation et production : construire des assistants avec un LLM, et prouver qu'ils marchent."],
 };
 /* Les outils du module « Outils » : chacun a sa page, et se débloque indépendamment des autres */
 const GROUPE_INFO = {
-  "Terminal": ["terminal", "Piloter ton ordinateur au clavier : se déplacer dans les dossiers, ranger ses fichiers, fouiller un CSV en une ligne, écrire de petits scripts. La base de Git, de Docker et des serveurs."],
-  "Git": ["git-branch", "Enregistrer les versions de ton projet, revenir en arrière, essayer une idée dans une branche, travailler à plusieurs avec GitHub."],
-  "Docker": ["box", "Emballer ton programme et tout ce dont il a besoin, pour qu'il tourne pareil sur n'importe quel ordinateur ou serveur."],
-  "pytest": ["check-circle", "Écrire des tests qui vérifient ton code à chaque changement : ceux que GitHub Actions lancera tout seul après chaque push."],
-  "FastAPI": ["api", "Écrire une API qui reçoit des questions et renvoie des réponses : la façon de servir ton modèle aux autres programmes."],
+  "Terminal": ["terminal", "Piloter l'ordinateur au clavier : se déplacer dans les dossiers, ranger ses fichiers, fouiller un CSV en une ligne, écrire de petits scripts. La base de Git, de Docker et des serveurs."],
+  "Git": ["git-branch", "Enregistrer les versions du projet, revenir en arrière, essayer une idée dans une branche, travailler à plusieurs avec GitHub."],
+  "Docker": ["box", "Emballer le programme et tout ce dont il a besoin, pour qu'il tourne pareil sur n'importe quel ordinateur ou serveur."],
+  "pytest": ["check-circle", "Écrire des tests qui vérifient le code à chaque changement : ceux que GitHub Actions lancera tout seul après chaque push."],
+  "FastAPI": ["api", "Écrire une API qui reçoit des questions et renvoie des réponses : la façon de servir le modèle aux autres programmes."],
 };
 /* Dans la page d'un outil, « Docker : écrire un Dockerfile » devient « Écrire un Dockerfile » */
 const sansOutil = (titre, g) => { if (!g || !titre) return titre; const r = titre.replace(new RegExp(`^${g}\\s*:\\s*`), ""); return r.charAt(0).toUpperCase() + r.slice(1); };
@@ -2754,7 +2754,7 @@ function renderParcoursListe(p) {
     : `<div class="crumb">Parcours <span>/</span> ${filtreGroupe ? `${esc(filtreModule)} <span>/</span> ${esc(filtreGroupe)}` : `Module ${iM + 1} sur ${mods.length}`}</div><h1${filtreGroupe ? ' class="h1-outil"' : ""}>${filtreGroupe ? icone(icG, cM, 34) : ""}${esc(filtreGroupe || filtreModule)}</h1>
        ${lead ? `<p class="lead">${esc(lead)}</p>` : ""}
        <p class="meta">${lsM.length} leçons · ${etsM.filter(Boolean).length} étape${etsM.filter(Boolean).length > 1 ? "s" : ""} · ${filtreGroupe ? "se fait indépendamment des autres outils" : lsM[0] && lsM[0].conseil ? "conseillé après " + esc(lsM[0].conseil) : "point de départ idéal"}</p>
-       ${rep ? `<div class="reprendre"><div><div class="k ${rep.a_revoir ? "warn" : ""}">${rep.a_revoir ? "À revoir aujourd'hui" : rep.etapes.length ? "En cours" : "Ta prochaine leçon"}</div><div class="reprendre-t">${tit(rep.titre)}</div><div class="soft petit">${esc(rep.sujet)}${rep.etape ? ` · étape ${rep.etape_groupe || rep.etape}` : ""}</div></div><button type="button" class="go" data-l="${rep.id}">${rep.a_revoir ? "Réviser maintenant" : rep.etapes.length ? "Continuer" : "Commencer"}</button></div>` : ""}`;
+       ${rep ? `<div class="reprendre"><div><div class="k ${rep.a_revoir ? "warn" : ""}">${rep.a_revoir ? "À revoir aujourd'hui" : rep.etapes.length ? "En cours" : "Prochaine leçon"}</div><div class="reprendre-t">${tit(rep.titre)}</div><div class="soft petit">${esc(rep.sujet)}${rep.etape ? ` · étape ${rep.etape_groupe || rep.etape}` : ""}</div></div><button type="button" class="go" data-l="${rep.id}">${rep.a_revoir ? "Réviser maintenant" : rep.etapes.length ? "Continuer" : "Commencer"}</button></div>` : ""}`;
 
   const filtrer = (l) => {
     if (!q && l.module !== filtreModule) return false;
@@ -2821,7 +2821,7 @@ const SNIPS = {
 };
 const libreEditor = editeurCockpit($("libre-mount"), {
   id: "libre", code: SNIPS.for, cle: "ap-libre", btnLabel: "Exécuter", debut: "fin", direct: true, curseursAuto: true,
-  objectif: "Écris ou colle ton code : chaque ligne est tracée, expliquée et dessinée.",
+  objectif: "Écrire ou coller le code : chaque ligne est tracée, expliquée et dessinée.",
   run: (code) => api("executer", { code }),
 });
 $("libre-clear").onclick = () => { libreEditor.ta.value = ""; libreEditor.ta.dispatchEvent(new Event("input")); libreEditor.ta.focus(); };
@@ -2852,6 +2852,11 @@ async function chargerLexique() {
   document.querySelectorAll(LEX_ZONES).forEach(marquerLexique);
   lexObs.observe(document.body, { childList: true, subtree: true, characterData: true });
   if (location.hash === "#lexique") rendreLexique();
+  if (parcoursCache && parcoursCache.length && typeof preparerIndex === "function") {
+    preparerIndex(parcoursCache);
+    const n = document.querySelector("#acc-chiffres b:nth-of-type(1)");
+    if ($("acc-chiffres").innerHTML) $("acc-chiffres").innerHTML = $("acc-chiffres").innerHTML.replace(/<b>—<\/b>/, `<b>${LEX.length}</b>`);
+  }
 }
 
 /* une notion marquée « seulement » (par exemple Docker) n'est soulignée que dans les leçons de ce langage :
@@ -3013,7 +3018,7 @@ function rendreLexique() {
     .sort((a, b) => a.terme.localeCompare(b.terme, "fr"));
   $("lex-compte").textContent = `${liste.length} notion${liste.length > 1 ? "s" : ""}`;
   $("lex-liste").innerHTML = liste.length ? liste.map((f) => `<button type="button" class="lex-carte" data-voir="${esc(f.id)}"><span class="badge">${esc(f.theme)}</span><b>${esc(f.terme)}</b><span class="soft">${esc(f.definition)}</span></button>`).join("")
-    : `<p class="soft">Aucune notion ne correspond. Essaie un autre mot.</p>`;
+    : `<p class="soft">Aucune notion ne correspond. Essayer un autre mot.</p>`;
   $("lex-liste").querySelectorAll("[data-voir]").forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.voir); });
 }
 $("lex-recherche").addEventListener("input", rendreLexique);
@@ -3021,12 +3026,111 @@ addEventListener("hashchange", () => { cacherBulle(); cacherPuce(); fermerFiche(
 addEventListener("scroll", () => { cacherBulle(); cacherPuce(); }, true);
 chargerLexique();
 
+
+/* ---------- Accueil : présentation, recherche (⌘K) et reprise ---------- */
+const sansAccents = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let accIndex = [], accSel = -1, accRes = [];
+async function ouvrirAccueil() {
+  const p = await api("parcours");
+  parcoursCache = p;
+  majBadgeRevoir(p);
+  const mods = [...new Set(p.map((l) => l.module))];
+  $("acc-nav").innerHTML = mods.map((m, i) => {
+    const ls = p.filter((l) => l.module === m), f = ls.filter((l) => l.faite).length, [ic, c] = infoModule(m, i);
+    return `<button type="button" class="docs-mod" data-m="${esc(m)}">${icone(ic, c)}<span class="nm">${esc(m)}</span><span class="n">${f}/${ls.length}</span></button>`;
+  }).join("");
+  $("acc-nav").querySelectorAll("[data-m]").forEach((b) => { b.onclick = () => { filtreModule = b.dataset.m; filtreGroupe = null; filtreStatut = "all"; $("recherche").value = ""; aller("parcours"); }; });
+  const faits = p.filter((l) => l.faite).length, rev = p.filter((l) => l.a_revoir).length, exo = p.reduce((a, l) => a + (l.exercices_faits || 0), 0);
+  $("acc-stats").innerHTML = `<span>${faits} leçon${faits > 1 ? "s" : ""} sur ${p.length} maîtrisée${faits > 1 ? "s" : ""}</span>${rev ? `<span class="warn">${rev} à revoir aujourd'hui</span>` : "<span>Rien à revoir aujourd'hui</span>"}<span>${exo} exercice${exo > 1 ? "s" : ""} réussi${exo > 1 ? "s" : ""}</span>`;
+  $("acc-chiffres").innerHTML = `<span><b>${p.length}</b> leçons</span><span><b>${LEX.length || "—"}</b> notions au lexique</span><span><b>${mods.length}</b> modules</span><span>Mac, Windows, Linux</span>`;
+  /* reprendre : d'abord les révisions, puis la dernière leçon ouverte, puis la suite */
+  const rep = p.find((l) => l.a_revoir) || p.find((l) => l.id === derniereLecon && !l.faite && l.statut === "ouverte") || aFaire(p) || p.find((l) => l.statut === "ouverte" && !l.faite);
+  const suite = p.find((l) => l.a_son_tour && l !== rep && !l.a_revoir);
+  const ou = (l) => [l.module, l.groupe, sansOutil(l.etape_titre, l.groupe)].filter(Boolean).join(" · ");
+  $("acc-reprendre").innerHTML = rep ? `<div class="reprendre acc-rep"><div><div class="k ${rep.a_revoir ? "warn" : ""}">${rep.a_revoir ? `Reprendre · ${rev} leçon${rev > 1 ? "s" : ""} à réviser aujourd'hui` : rep.etapes.length ? "Reprendre · en cours" : "Prochaine leçon"}</div><div class="reprendre-t">${tit(rep.titre)}</div><div class="soft petit">${esc(ou(rep))}</div></div>
+      <div class="acc-rep-actions">${suite ? `<button type="button" class="lien" data-l="${suite.id}">Continuer : ${esc(suite.groupe || suite.module)}</button>` : ""}<button type="button" class="go" data-l="${rep.id}">${rep.a_revoir ? "Réviser maintenant" : rep.etapes.length ? "Continuer" : "Commencer"}</button></div></div>` : "";
+  $("acc-reprendre").querySelectorAll("[data-l]").forEach((b) => { b.onclick = () => { const l = p.find((x) => x.id === +b.dataset.l); if (l) lancerLecon(l); }; });
+  await preparerIndex(p);
+}
+async function preparerIndex(p) {
+  if (typeof COURS !== "undefined" && !COURS) { try { COURS = await (await fetch("/static/contenus/cours.json")).json(); } catch (e) { /* sans cours */ } }
+  if (typeof AIDE !== "undefined" && !AIDE) { try { AIDE = await (await fetch("/static/contenus/aide.json")).json(); } catch (e) { /* sans aide-mémoire */ } }
+  accIndex = [];
+  p.forEach((l) => accIndex.push({ type: "Leçons", titre: l.titre, ou: [l.module, l.groupe, sansOutil(l.etape_titre, l.groupe)].filter(Boolean).join(" · ") + (l.statut === "verrouillee" || l.statut === "avenir" ? " · verrouillée" : ""),
+    mots: [l.titre, l.sujet, l.etape_titre, l.groupe].join(" "), ouvrir: () => {
+      if (l.statut === "verrouillee" || l.statut === "avenir") { filtreModule = l.module; filtreGroupe = l.groupe || null; filtreStatut = "all"; $("recherche").value = ""; aller("parcours"); } else lancerLecon(l);
+    } }));
+  (LEX || []).forEach((f) => accIndex.push({ type: "Lexique", titre: f.terme, ou: f.definition, mots: [f.terme, ...(f.variantes || []), ...(f.code || [])].join(" "), ouvrir: () => ouvrirFiche(f.id) }));
+  if (typeof COURS !== "undefined" && COURS) COURS.forEach((c) => accIndex.push({ type: "Cours", titre: c.titre, ou: c.groupe + (c.lead ? " · " + c.lead : ""), mots: [c.titre, c.groupe, c.lead].join(" "),
+    ouvrir: () => { chapitreIci = c.id; memoire.ecrire("ap-cours", c.id); aller("cours"); } }));
+  if (typeof AIDE !== "undefined" && AIDE) AIDE.forEach((f) => accIndex.push({ type: "Aide-mémoire", titre: f.titre, ou: f.groupe || "", mots: [f.titre, f.groupe, JSON.stringify(f.sections || f.blocs || "").slice(0, 4000)].join(" "),
+    ouvrir: () => { ficheIci = f.id; memoire.ecrire("ap-aide", f.id); aller("aide"); } }));
+  accIndex.forEach((x) => { x.t = sansAccents(x.titre); x.m = sansAccents(x.mots); });
+}
+function chercherAccueil() {
+  const brut = $("acc-q").value, q = sansAccents(brut).trim(), boite = $("acc-res");
+  if (!q) { boite.hidden = true; $("acc-q").setAttribute("aria-expanded", "false"); accRes = []; return; }
+  const mots = q.split(/\s+/);
+  const score = (x) => {
+    if (!mots.every((w) => x.t.includes(w) || x.m.includes(w))) return 0;
+    return (x.t === q ? 100 : 0) + (x.t.startsWith(q) ? 40 : 0) + (x.t.includes(q) ? 25 : 0) + mots.filter((w) => x.t.includes(w)).length * 5 + 1;
+  };
+  const ordre = ["Leçons", "Lexique", "Cours", "Aide-mémoire"];
+  accRes = [];
+  ordre.forEach((t) => {
+    accIndex.filter((x) => x.type === t).map((x) => [score(x), x]).filter(([s]) => s).sort((a, b) => b[0] - a[0]).slice(0, t === "Leçons" ? 5 : 3).forEach(([, x]) => accRes.push(x));
+  });
+  accSel = accRes.length ? 0 : -1;
+  rendreResultats(brut);
+}
+function rendreResultats(brut) {
+  const boite = $("acc-res");
+  if (!accRes.length) { boite.innerHTML = `<p class="acc-vide">Aucun résultat pour « ${esc(brut.trim())} ».</p>`; boite.hidden = false; $("acc-q").setAttribute("aria-expanded", "true"); return; }
+  let h = "", t0 = "";
+  accRes.forEach((x, i) => {
+    if (x.type !== t0) { h += `<div class="acc-groupe" role="presentation">${esc(x.type)}</div>`; t0 = x.type; }
+    h += `<button type="button" role="option" id="acc-r${i}" class="acc-item" data-i="${i}" aria-selected="${i === accSel}"><span class="acc-it">${esc(x.titre)}</span><span class="acc-ou">${esc(x.ou.length > 110 ? x.ou.slice(0, 108) + "…" : x.ou)}</span>${i === accSel ? '<span class="acc-entree" aria-hidden="true">Entrée ↵</span>' : ""}</button>`;
+  });
+  h += `<div class="acc-aide" aria-hidden="true"><span>↑ ↓ pour choisir</span><span>↵ pour ouvrir</span><span>Échap pour fermer</span></div>`;
+  boite.innerHTML = h; boite.hidden = false;
+  $("acc-q").setAttribute("aria-expanded", "true");
+  if (accSel >= 0) $("acc-q").setAttribute("aria-activedescendant", "acc-r" + accSel); else $("acc-q").removeAttribute("aria-activedescendant");
+  boite.querySelectorAll(".acc-item").forEach((b) => {
+    b.onmousedown = (e) => e.preventDefault();
+    b.onclick = () => ouvrirResultat(+b.dataset.i);
+  });
+}
+function ouvrirResultat(i) {
+  const x = accRes[i];
+  if (!x) return;
+  $("acc-res").hidden = true; $("acc-q").setAttribute("aria-expanded", "false");
+  x.ouvrir();
+}
+$("acc-q").addEventListener("input", chercherAccueil);
+$("acc-q").addEventListener("focus", () => { if ($("acc-q").value.trim()) chercherAccueil(); });
+$("acc-q").addEventListener("blur", () => setTimeout(() => { $("acc-res").hidden = true; $("acc-q").setAttribute("aria-expanded", "false"); }, 120));
+$("acc-q").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (!accRes.length) return;
+    e.preventDefault();
+    accSel = (accSel + (e.key === "ArrowDown" ? 1 : -1) + accRes.length) % accRes.length;
+    rendreResultats($("acc-q").value);
+    const el = $("acc-r" + accSel); if (el) el.scrollIntoView({ block: "nearest" });
+  } else if (e.key === "Enter") { e.preventDefault(); if (accSel >= 0) ouvrirResultat(accSel); }
+  else if (e.key === "Escape") { $("acc-q").value = ""; $("acc-res").hidden = true; $("acc-q").setAttribute("aria-expanded", "false"); }
+});
+if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $("acc-kbd").textContent = "Ctrl K";
+async function focusRecherche() {
+  if (location.hash !== "#accueil") { location.hash = "accueil"; await new Promise((r) => setTimeout(r, 60)); }
+  $("acc-q").focus(); $("acc-q").select();
+}
+
 /* ---------- Navigation & événements globaux ---------- */
-const VUES = ["parcours", "cours", "simulateurs", "aide", "lecon", "moncode", "lexique"];
+const VUES = ["accueil", "parcours", "cours", "simulateurs", "aide", "lecon", "moncode", "lexique"];
 function aller(v) { if (location.hash === "#" + v) montrerVue(); else location.hash = v; }
 async function montrerVue() {
   if (actifLecteur) actifLecteur.stop();
-  const h = location.hash.slice(1), v = VUES.includes(h) ? h : "parcours";
+  const h = location.hash.slice(1), v = VUES.includes(h) ? h : "accueil";
   VUES.forEach((x) => { $("v-" + x).hidden = x !== v; });
   document.querySelectorAll("#nav button[data-v], #btn-lexique").forEach((b) => (b.dataset.v === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")));
   rendreOnglets();
@@ -3035,7 +3139,7 @@ async function montrerVue() {
   if (v === "cours" && window.ouvrirCours) ouvrirCours();
   if (v === "simulateurs" && window.ouvrirSimulateurs) ouvrirSimulateurs();
   if (v === "aide" && window.ouvrirAide) ouvrirAide();
-  try { if (v === "parcours") await ouvrirParcours(); if (v === "lecon" && !L) await ouvrirLecon(); } catch (e) { if (e.message !== "api" && !(e instanceof TypeError)) throw e; }
+  try { if (v === "accueil") await ouvrirAccueil(); if (v === "parcours") await ouvrirParcours(); if (v === "lecon" && !L) await ouvrirLecon(); } catch (e) { if (e.message !== "api" && !(e instanceof TypeError)) throw e; }
 }
 document.querySelectorAll("#nav button[data-v], #btn-lexique").forEach((b) => { b.onclick = () => aller(b.dataset.v); });
 $("crumb-back").onclick = () => aller("parcours");
@@ -3047,6 +3151,7 @@ $("btn-shortcuts").onclick = () => { $("modal-shortcuts").hidden = false; };
 $("close-shortcuts").onclick = () => { $("modal-shortcuts").hidden = true; };
 $("modal-shortcuts").onclick = (e) => { if (e.target === $("modal-shortcuts")) $("modal-shortcuts").hidden = true; };
 addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) { e.preventDefault(); focusRecherche(); return; }
   if (e.key === "Escape") { $("modal-shortcuts").hidden = true; $("reperes").hidden = true; $("tables-panel").hidden = true; return; }
   if (["TEXTAREA", "INPUT"].includes(e.target.tagName)) return;
   if (e.key === "?") $("modal-shortcuts").hidden = false;

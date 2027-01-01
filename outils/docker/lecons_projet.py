@@ -1,4 +1,4 @@
-"""Docker, étape 5 : le projet « Mettre ton modèle de retard en Docker » (leçon 441),
+"""Docker, étape 5 : le projet « Mettre le modèle de retard en Docker » (leçon 441),
 et le même projet en vrais fichiers dans projets/retards-api/.
 Pour régénérer et vérifier : python3 outils/docker/lecons_projet.py"""
 import json
@@ -10,7 +10,7 @@ sys.path.insert(0, str(ICI))
 import moteur
 
 ETAPE, TITRE = 5, "Docker : mettre un modèle en service"
-BUT = "Tu sauras transformer un modèle entraîné en une API que n'importe qui peut lancer avec deux commandes."
+BUT = "Objectif : transformer un modèle entraîné en une API que n'importe qui peut lancer avec deux commandes."
 
 ENTRAINER = '''import joblib
 import pandas as pd
@@ -61,55 +61,55 @@ F_AVEC_DF = {**FICHIERS, "Dockerfile": {"texte": DOCKERFILE}}
 F_PANNE = {**F_AVEC_DF, "requirements.txt": {"texte": REQ_SANS}}
 
 L = [{"id": 441, "module": "Ingénierie de données", "etape": ETAPE, "numero": 1, "type": "projet", "langage": "docker", "attente": "Docker répond…",
-      "titre": "Projet : mettre ton modèle de retard en Docker",
-      "intro": "Le dépôt veut une petite application qui donne, pour une livraison, la probabilité qu'elle soit en retard. Tu vas faire tout le chemin d'un modèle mis en service : l'entraîner et l'enregistrer, l'emballer dans une API FastAPI, écrire son Dockerfile, le lancer, le tester, puis réparer la version d'un collègue. Les missions Python tournent pour de vrai ; la dernière réponse de ton API vient vraiment de ton modèle. Pour le refaire avec le vrai Docker, le dossier projets/retards-api de l'appli contient les mêmes fichiers et les commandes.",
+      "titre": "Projet : mettre le modèle de retard en Docker",
+      "intro": "Le dépôt veut une petite application qui donne, pour une livraison, la probabilité qu'elle soit en retard. On va faire tout le chemin d'un modèle mis en service : l'entraîner et l'enregistrer, l'emballer dans une API FastAPI, écrire son Dockerfile, le lancer, le tester, puis réparer la version d'un collègue. Les missions Python tournent pour de vrai ; la dernière réponse de l'API vient vraiment du modèle. Pour le refaire avec le vrai Docker, le dossier projets/retards-api de l'appli contient les mêmes fichiers et les commandes.",
       "deja": "La régression logistique (Machine learning, étape 1), et les étapes Docker 2 à 4.",
       "nouveau": "Enregistrer un modèle avec joblib, écrire une API avec FastAPI, et la mettre dans une image Docker que n'importe qui peut lancer.",
       "docker": {"fichiers": F_SANS_DF},
-      "ecrire": {"consigne": "Fais les cinq missions dans l'ordre.", "indices": [], "exercice": ex("docker ps", "Bravo.")}}]
+      "ecrire": {"consigne": "Faire les cinq missions dans l'ordre.", "indices": [], "exercice": ex("docker ps", "Bravo.")}}]
 
 M1 = {"titre": "Entraîner et enregistrer le modèle", "langage": "python", "fichier": "entrainer.py",
-      "consigne": "Dans entrainer.py : lis donnees/retards.csv avec pandas.\nX contient les colonnes distance et trafic, y la colonne retard (1 = en retard).\nEntraîne une LogisticRegression sur toutes les lignes : c'est le modèle qu'on met en service, il apprend sur tout l'historique.\nEnregistre-le avec joblib.dump(modele, \"modele.joblib\").",
+      "consigne": "Dans entrainer.py : lire donnees/retards.csv avec pandas.\nX contient les colonnes distance et trafic, y la colonne retard (1 = en retard).\nEntraîner une LogisticRegression sur toutes les lignes : c'est le modèle qu'on met en service, il apprend sur tout l'historique.\nL'enregistrer avec joblib.dump(modele, \"modele.joblib\").",
       "indice": "import joblib, puis à la fin : joblib.dump(modele, \"modele.joblib\").",
       "code": "import joblib\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\n\n# 1. lis les données\n\n# 2. X et y\n\n# 3. entraîne le modèle\n\n# 4. enregistre-le dans modele.joblib\n",
       "solution": ENTRAINER,
       "pourquoi": "joblib.dump écrit tout le modèle appris (ses coefficients) dans un fichier. L'API le relira au démarrage avec joblib.load, sans réentraîner. On entraîne sur toutes les lignes : l'évaluation sur un jeu de test se fait avant, pour choisir le modèle.",
-      "exercice": {"projet": "entrainer", "bravo": "Mission 1 réussie : modele.joblib contient ton modèle entraîné."}}
+      "exercice": {"projet": "entrainer", "bravo": "Mission 1 réussie : modele.joblib contient le modèle entraîné."}}
 M2 = {"titre": "Écrire l'API", "langage": "python", "fichier": "api.py",
-      "consigne": "Dans api.py : crée l'application avec app = FastAPI(), et charge le modèle une fois, au démarrage : modele = joblib.load(\"modele.joblib\").\nÉcris une adresse GET /prevoir qui reçoit distance et trafic (deux nombres), et renvoie un dictionnaire avec distance, trafic et proba_retard : la probabilité de retard arrondie à 3 décimales.\nLe modèle attend un DataFrame avec les colonnes distance et trafic.",
+      "consigne": "Dans api.py : créer l'application avec app = FastAPI(), et charger le modèle une fois, au démarrage : modele = joblib.load(\"modele.joblib\").\nÉcrire une adresse GET /prevoir qui reçoit distance et trafic (deux nombres), et renvoie un dictionnaire avec distance, trafic et proba_retard : la probabilité de retard arrondie à 3 décimales.\nLe modèle attend un DataFrame avec les colonnes distance et trafic.",
       "indice": "@app.get(\"/prevoir\") au-dessus de def prevoir(distance: float, trafic: float): ; la probabilité de retard est modele.predict_proba(x)[0, 1].",
       "code": "import joblib\nimport pandas as pd\nfrom fastapi import FastAPI\n\napp = FastAPI()\n# charge le modèle\n\n\n# l'adresse /prevoir\n",
       "solution": API,
       "pourquoi": "FastAPI transforme la fonction en adresse web : les paramètres de la fonction deviennent ?distance=…&trafic=…, et le dictionnaire renvoyé devient du JSON. Le modèle est chargé une seule fois, pas à chaque demande : c'est beaucoup plus rapide.",
-      "exercice": {"projet": "api", "solution": API, "bravo": "Mission 2 réussie : ton API répond, avec la vraie probabilité calculée par ton modèle."}}
+      "exercice": {"projet": "api", "solution": API, "bravo": "Mission 2 réussie : l'API répond, avec la vraie probabilité calculée par le modèle."}}
 M3 = {"titre": "Écrire le Dockerfile", "langage": "docker", "fichier": "Dockerfile",
-      "consigne": "Écris le Dockerfile de l'API, dans le dossier du projet (bouton « Fichiers du projet ») :\npython:3.12-slim, dossier /app ;\ncopie requirements.txt et installe-le avec pip, sans cache ;\ncopie ensuite seulement modele.joblib et api.py ;\nindique avec EXPOSE que l'API écoute sur le port 8000 ;\nau démarrage : uvicorn api:app --host 0.0.0.0 --port 8000.\nL'appli construit l'image (retards-api), lance un conteneur avec -p 8000:8000 et appelle ton API.",
+      "consigne": "Écrire le Dockerfile de l'API, dans le dossier du projet (bouton « Fichiers du projet ») :\npython:3.12-slim, dossier /app ;\ncopie requirements.txt et l'installer avec pip, sans cache ;\ncopie ensuite seulement modele.joblib et api.py ;\nindique avec EXPOSE que l'API écoute sur le port 8000 ;\nau démarrage : uvicorn api:app --host 0.0.0.0 --port 8000.\nL'appli construit l'image (retards-api), lance un conteneur avec -p 8000:8000 et appelle l'API.",
       "indice": 'CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"] ; sans --host 0.0.0.0, l\'API n\'écoute que dans le conteneur.',
       "code": "FROM python:3.12-slim\n",
       "solution": DOCKERFILE,
-      "pourquoi": "Les bibliothèques d'abord, le code ensuite : quand tu changes api.py ou que tu réentraînes le modèle, pip vient du cache et la construction prend une seconde. --host 0.0.0.0 fait écouter l'API sur toutes les adresses du conteneur, donc aussi sur celle que Docker relie à ton ordinateur.",
-      "exercice": ex(DOCKERFILE, "Mission 3 réussie : ton API tourne dans un conteneur et répond depuis ton ordinateur.", mode="dockerfile", fichiers=F_SANS_DF, tag="retards-api",
+      "pourquoi": "Les bibliothèques d'abord, le code ensuite : quand on change api.py ou qu'on réentraîne le modèle, pip vient du cache et la construction prend une seconde. --host 0.0.0.0 fait écouter l'API sur toutes les adresses du conteneur, donc aussi sur celle que Docker relie à l'ordinateur.",
+      "exercice": ex(DOCKERFILE, "Mission 3 réussie : l'API tourne dans un conteneur et répond depuis l'ordinateur.", mode="dockerfile", fichiers=F_SANS_DF, tag="retards-api",
                      lancer=LANCER + ["docker logs api"], api=True, cmd=False, ordre_cache=r"COPY (api|modele|\.)",
-                     requis=[[r"0\.0\.0\.0", "Ajoute --host 0.0.0.0 à la commande uvicorn : sans lui, l'API n'écoute que dans le conteneur et ton ordinateur ne peut pas la joindre."]])}
+                     requis=[[r"0\.0\.0\.0", "Ajouter --host 0.0.0.0 à la commande uvicorn : sans lui, l'API n'écoute que dans le conteneur et l'ordinateur ne peut pas la joindre."]])}
 M4 = {"titre": "Construire, lancer, tester", "langage": "docker", "fichier": "commandes.sh",
-      "consigne": "Le Dockerfile est maintenant dans le dossier du projet. Tape les commandes :\nconstruis l'image retards-api ;\nlance-la en arrière-plan sous le nom api, avec le port 8000 de ton ordinateur relié au port 8000 du conteneur ;\nappelle l'API pour une livraison de 120 km avec un trafic de 80 : " + CURL,
+      "consigne": "Le Dockerfile est maintenant dans le dossier du projet. Taper les commandes :\nconstruis l'image retards-api ;\nla lancer en arrière-plan sous le nom api, avec le port 8000 de l'ordinateur relié au port 8000 du conteneur ;\nappelle l'API pour une livraison de 120 km avec un trafic de 80 : " + CURL,
       "indice": "docker build -t retards-api . puis docker run -d --name api -p 8000:8000 retards-api", "code": None,
       "solution": "docker build -t retards-api .\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL,
-      "pourquoi": "Ces trois commandes suffisent à n'importe qui pour utiliser ton modèle : pas besoin d'installer Python, pandas ou scikit-learn, ni de connaître ton code.",
-      "exercice": ex("docker build -t retards-api .\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL, "Mission 4 réussie : ton modèle répond, servi par Docker.",
+      "pourquoi": "Ces trois commandes suffisent à n'importe qui pour utiliser le modèle : pas besoin d'installer Python, pandas ou scikit-learn, ni de connaître le code.",
+      "exercice": ex("docker build -t retards-api .\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL, "Mission 4 réussie : le modèle répond, servi par Docker.",
                      fichiers=F_AVEC_DF, api=True, curl=True)}
 M5 = {"titre": "Réparer la version d'un collègue", "langage": "docker", "fichier": "commandes.sh",
-      "consigne": "Un collègue a refait requirements.txt : l'image se construit, mais l'API ne répond pas.\n1) Lis les messages du conteneur pour comprendre.\n2) Corrige requirements.txt avec une ligne de plus : echo \"…\" >> requirements.txt\n3) Reconstruis l'image, supprime l'ancien conteneur, relance-le et teste.",
+      "consigne": "Un collègue a refait requirements.txt : l'image se construit, mais l'API ne répond pas.\n1) Lis les messages du conteneur pour comprendre.\n2) Corrige requirements.txt avec une ligne de plus : echo \"…\" >> requirements.txt\n3) Reconstruis l'image, supprime l'ancien conteneur, le relancer et teste.",
       "indice": "docker logs api montre ModuleNotFoundError: No module named 'sklearn' : il manque scikit-learn==1.6.0 dans requirements.txt.",
       "code": "docker build -t retards-api .\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL + "\n",
       "solution": "docker build -t retards-api .\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL + "\ndocker logs api\necho \"scikit-learn==1.6.0\" >> requirements.txt\ndocker build -t retards-api .\ndocker rm -f api\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL,
       "pourquoi": "Le modèle a été enregistré avec scikit-learn : pour le relire, joblib a besoin de scikit-learn, même si api.py ne l'importe jamais. Et docker logs est toujours le premier réflexe quand un conteneur s'arrête.",
       "exercice": ex("docker build -t retards-api .\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL + "\ndocker logs api\necho \"scikit-learn==1.6.0\" >> requirements.txt\ndocker build -t retards-api .\ndocker rm -f api\ndocker run -d --name api -p 8000:8000 retards-api\n" + CURL,
-                     "Projet terminé : tu as entraîné, emballé, lancé et réparé un modèle en service.", fichiers=F_PANNE, api=True, curl=True,
-                     requis=[[r"docker logs api", "Commence par lire les messages du conteneur : docker logs api."], [r"scikit-learn", "Ajoute scikit-learn à requirements.txt, avec sa version : echo \"scikit-learn==1.6.0\" >> requirements.txt"]])}
+                     "Projet terminé : on a entraîné, emballé, lancé et réparé un modèle en service.", fichiers=F_PANNE, api=True, curl=True,
+                     requis=[[r"docker logs api", "Commencer par lire les messages du conteneur : docker logs api."], [r"scikit-learn", "Ajouter scikit-learn à requirements.txt, avec sa version : echo \"scikit-learn==1.6.0\" >> requirements.txt"]])}
 EXOS = {441: [M1, M2, M3, M4, M5]}
 
-PARCOURS = [{"id": 441, "titre": "Projet : mettre ton modèle de retard en Docker", "sujet": "Projet"}]
+PARCOURS = [{"id": 441, "titre": "Projet : mettre le modèle de retard en Docker", "sujet": "Projet"}]
 
 LISEZMOI = f"""# retards-api : un modèle de retard, servi par Docker
 

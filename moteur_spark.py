@@ -298,35 +298,35 @@ def erreur(e):
     """L'explication en français des erreurs propres à Spark, ou rien."""
     m, t = str(e), type(e).__name__
     if "JAVA_GATEWAY_EXITED" in m or "Java gateway process exited" in m:
-        return "Spark n'a pas pu démarrer Java. Arrête l'application, relance-la (lancer.sh ou lancer.bat), et si ça continue, copie ce message à Claude."
+        return "Spark n'a pas pu démarrer Java. Arrêter l'application, la relancer (lancer.sh ou lancer.bat), et si ça continue, copie ce message à Claude."
     if "winutils" in m or "HADOOP_HOME" in m or ("NativeIO$Windows" in m):
-        return "Sous Windows, Spark a besoin d'un petit outil en plus (winutils) pour écrire des fichiers. Le plus simple : lance l'application avec Docker (voir le LISEZMOI), où tout est prêt. Lire et calculer marche sans."
+        return "Sous Windows, Spark a besoin d'un petit outil en plus (winutils) pour écrire des fichiers. Le plus simple : lancer l'application avec Docker (voir le LISEZMOI), où tout est prêt. Lire et calculer marche sans."
     if "UNRESOLVED_COLUMN" in m:
         return "Cette colonne n'existe pas. Le message propose les noms les plus proches. Spark vérifie les noms tout de suite, même s'il n'a encore rien calculé."
     if "ORDER_SPEC" in m or "requires window to be ordered" in m:
-        return "Cette fonction classe les lignes, donc sa fenêtre doit dire dans quel ordre : ajoute .orderBy(…) à la fenêtre."
+        return "Cette fonction classe les lignes, donc sa fenêtre doit dire dans quel ordre : ajouter .orderBy(…) à la fenêtre."
     if "WINDOW_FUNCTION_WITHOUT_OVER" in m or "requires an OVER clause" in m:
-        return "Cette fonction a besoin d'une fenêtre : ajoute .over(fenetre) juste après elle."
+        return "Cette fonction a besoin d'une fenêtre : ajouter .over(fenetre) juste après elle."
     if "USING_COLUMN" in m:
         return "Cette colonne n'existe pas dans les deux tableaux. La clé d'une jointure doit porter le même nom des deux côtés."
     if "TABLE_OR_VIEW_NOT_FOUND" in m:
-        return "Cette table n'existe pas pour SQL. Vérifie le nom donné à createOrReplaceTempView : c'est lui qu'il faut écrire après FROM."
+        return "Cette table n'existe pas pour SQL. Vérifier le nom donné à createOrReplaceTempView : c'est lui qu'il faut écrire après FROM."
     if "MISSING_AGGREGATION" in m or "MISSING_GROUP_BY" in m:
         return "Avec GROUP BY, chaque colonne de SELECT doit être soit la colonne du groupe, soit un calcul comme AVG ou SUM."
     if "PARSE_SYNTAX_ERROR" in m:
-        return "Spark n'arrive pas à lire ton SQL. Vérifie les virgules et l'ordre : SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY."
+        return "Spark n'arrive pas à lire le SQL. Vérifier les virgules et l'ordre : SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY."
     if "'GroupedData'" in m:
         return "groupBy ne donne pas encore un tableau : il faut dire quoi calculer pour chaque groupe, avec .agg(…)."
     if "PATH_NOT_FOUND" in m:
-        return "Ce fichier ou ce dossier n'existe pas. Vérifie son nom."
+        return "Ce fichier ou ce dossier n'existe pas. Vérifier son nom."
     if "CANNOT_CONVERT_COLUMN_INTO_BOOL" in m or "Cannot convert column into bool" in m:
-        return "« and », « or » et « if » ne marchent pas sur une colonne Spark. Écris & ou |, avec des parenthèses autour de chaque condition, ou F.when pour choisir une valeur."
+        return "« and », « or » et « if » ne marchent pas sur une colonne Spark. Écrire & ou |, avec des parenthèses autour de chaque condition, ou F.when pour choisir une valeur."
     if "DataFrame" in m and "item assignment" in m:
-        return "Un DataFrame Spark ne se modifie jamais. Pour ajouter ou changer une colonne, utilise withColumn, et range le résultat."
+        return "Un DataFrame Spark ne se modifie jamais. Pour ajouter ou changer une colonne, utiliser withColumn, et range le résultat."
     if "NOT_COLUMN" in m:
-        return "Spark attend une colonne ici, et tu lui donnes une simple valeur. Entoure-la : F.lit(valeur)."
+        return "Spark attend une colonne ici, et on lui donne une simple valeur. Entoure-la : F.lit(valeur)."
     if "has no len()" in m:
-        return "Un DataFrame Spark n'a pas de longueur toute prête : elle est répartie entre les partitions. Demande à Spark de compter, avec une méthode du tableau."
+        return "Un DataFrame Spark n'a pas de longueur toute prête : elle est répartie entre les partitions. Demander à Spark de compter, avec une méthode du tableau."
     if t == "AttributeError" and "DataFrame" in m:
         return "Cette action n'existe pas pour un DataFrame Spark. C'est peut-être un mot de Pandas : en Spark, il a souvent un autre nom."
     return None

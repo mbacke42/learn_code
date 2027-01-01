@@ -1,8 +1,8 @@
 [
  {
   "titre": "Cassé ou camion ?",
-  "consigne": "Calcule sim_abime, la similarité cosinus entre « cassé » et « abîmé », et sim_camion, celle entre « cassé » et « camion ». Affiche-les.",
-  "indice": "Recopie la fonction cosinus, puis appelle-la deux fois.",
+  "consigne": "Calculer sim_abime, la similarité cosinus entre « cassé » et « abîmé », et sim_camion, celle entre « cassé » et « camion ». Les afficher.",
+  "indice": "Recopier la fonction cosinus, puis l'appeler deux fois.",
   "code": null,
   "solution": "import ia\nimport numpy as np\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\nsim_abime = cosinus(ia.vecteur(\"cassé\"), ia.vecteur(\"abîmé\"))\nsim_camion = cosinus(ia.vecteur(\"cassé\"), ia.vecteur(\"camion\"))\nprint(sim_abime, sim_camion)",
   "pourquoi": "Deux mots d'un même domaine ont un cosinus proche de 1, deux mots sans rapport un cosinus proche de 0.",
@@ -14,8 +14,8 @@
     "sim_camion"
    ],
    "aides": {
-    "sim_abime": "Compare les vecteurs de « cassé » et « abîmé ».",
-    "sim_camion": "Compare les vecteurs de « cassé » et « camion »."
+    "sim_abime": "Comparer les vecteurs de « cassé » et « abîmé ».",
+    "sim_camion": "Comparer les vecteurs de « cassé » et « camion »."
    },
    "bravo": "C'est juste.",
    "contient": [],
@@ -26,7 +26,7 @@
  },
  {
   "titre": "La dimension la plus forte",
-  "consigne": "Pour mot = \"surgelé\", trouve le nom de la dimension où son vecteur a la plus grande valeur. Range-le dans dimension et affiche-le.",
+  "consigne": "Pour mot = \"surgelé\", trouver le nom de la dimension où son vecteur a la plus grande valeur. Le ranger dans dimension et l'afficher.",
   "indice": "v.argmax() donne la position de la plus grande valeur ; ia.DIMENSIONS[position] donne son nom.",
   "code": "import ia\nmot = \"surgelé\"\n",
   "solution": "import ia\nmot = \"surgelé\"\nv = ia.vecteur(mot)\ndimension = ia.DIMENSIONS[v.argmax()]\nprint(dimension)",
@@ -59,7 +59,7 @@
  },
  {
   "titre": "La longueur à la main",
-  "consigne": "Calcule norme, la longueur du vecteur de « camion », sans np.linalg.norm : la racine carrée de la somme des carrés de ses 8 nombres. Affiche-la.",
+  "consigne": "Calculer norme, la longueur du vecteur de « camion », sans np.linalg.norm : la racine carrée de la somme des carrés de ses 8 nombres. L'afficher.",
   "indice": "v ** 2 met chaque case au carré ; .sum() additionne ; np.sqrt prend la racine.",
   "code": null,
   "solution": "import ia\nimport numpy as np\nv = ia.vecteur(\"camion\")\nnorme = np.sqrt((v ** 2).sum())\nprint(norme)",
@@ -78,7 +78,7 @@
    "interdits": [
     [
      "linalg",
-     "Calcule la longueur sans np.linalg.norm : racine de la somme des carrés."
+     "Calculer la longueur sans np.linalg.norm : racine de la somme des carrés."
     ]
    ]
   },
@@ -87,8 +87,8 @@
  },
  {
   "titre": "La direction, pas la longueur",
-  "consigne": "Calcule double = 2 * colis (le vecteur de « colis », deux fois plus long). Range dans cos_double la similarité cosinus entre colis et double, et dans dist_double la distance entre eux (np.linalg.norm(colis - double)). Affiche les deux.",
-  "indice": "Recopie cosinus. La distance est la longueur de la différence.",
+  "consigne": "Calculer double = 2 * colis (le vecteur de « colis », deux fois plus long). Ranger dans cos_double la similarité cosinus entre colis et double, et dans dist_double la distance entre eux (np.linalg.norm(colis - double)). Afficher les deux.",
+  "indice": "Recopier cosinus. La distance est la longueur de la différence.",
   "code": null,
   "solution": "import ia\nimport numpy as np\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\ncolis = ia.vecteur(\"colis\")\ndouble = 2 * colis\ncos_double = cosinus(colis, double)\ndist_double = np.linalg.norm(colis - double)\nprint(cos_double, dist_double)",
   "pourquoi": "Le cosinus vaut 1 : même direction, donc même sens. La distance, elle, n'est pas nulle. C'est pour ça qu'on préfère le cosinus pour comparer des textes de longueurs différentes.",
@@ -112,8 +112,8 @@
  },
  {
   "titre": "Les k plus proches voisins",
-  "consigne": "Écris voisins(mot, k) qui renvoie la liste des k mots connus les plus proches de mot, du plus proche au plus lointain, sans compter mot lui-même.",
-  "indice": "Enlève mot de ia.mots_connus(), trie les autres par cosinus décroissant, garde les k premiers.",
+  "consigne": "Écrire voisins(mot, k) qui renvoie la liste des k mots connus les plus proches de mot, du plus proche au plus lointain, sans compter mot lui-même.",
+  "indice": "Enlever mot de ia.mots_connus(), trie les autres par cosinus décroissant, garde les k premiers.",
   "code": null,
   "solution": "import ia\nimport numpy as np\ndef cosinus(u, v):\n    return u @ v / (np.linalg.norm(u) * np.linalg.norm(v))\ndef voisins(mot, k):\n    v = ia.vecteur(mot)\n    autres = [m for m in ia.mots_connus() if m != mot]\n    return sorted(autres, key=lambda m: cosinus(v, ia.vecteur(m)), reverse=True)[:k]\nprint(voisins(\"camion\", 3))",
   "pourquoi": "C'est la recherche des k plus proches voisins : la même idée que le k-NN du module Machine learning, avec le cosinus comme mesure.",
@@ -153,7 +153,7 @@
  },
  {
   "titre": "Toutes les paires d'un coup",
-  "consigne": "Sans boucle sur les paires : empile les vecteurs des 26 mots connus dans une matrice M (une ligne par mot), divise chaque ligne par sa longueur, et calcule S = N @ N.T, la matrice de toutes les similarités. Mets la diagonale à −1 (un mot avec lui-même), trouve la paire de mots différents la plus proche, et range-la, triée par ordre alphabétique, dans paire. Affiche-la.",
+  "consigne": "Sans boucle sur les paires : empiler les vecteurs des 26 mots connus dans une matrice M (une ligne par mot), divise chaque ligne par sa longueur, et calculer S = N @ N.T, la matrice de toutes les similarités. Mettre la diagonale à −1 (un mot avec lui-même), trouve la paire de mots différents la plus proche, et la ranger, triée par ordre alphabétique, dans paire. L'afficher.",
   "indice": "np.linalg.norm(M, axis=1, keepdims=True) donne la longueur de chaque ligne ; np.fill_diagonal(S, -1) ; np.unravel_index(S.argmax(), S.shape) donne la ligne et la colonne du maximum.",
   "code": null,
   "solution": "import ia\nimport numpy as np\nnoms = ia.mots_connus()\nM = np.array([ia.vecteur(m) for m in noms])\nN = M / np.linalg.norm(M, axis=1, keepdims=True)\nS = N @ N.T\nnp.fill_diagonal(S, -1)\ni, j = np.unravel_index(S.argmax(), S.shape)\npaire = sorted([noms[i], noms[j]])\nprint(paire, S[i, j])",
@@ -173,7 +173,7 @@
    "requis": [
     [
      "@|\\.dot\\(|matmul",
-     "Calcule toutes les similarités d'un coup, avec N @ N.T."
+     "Calculer toutes les similarités d'un coup, avec N @ N.T."
     ]
    ]
   },

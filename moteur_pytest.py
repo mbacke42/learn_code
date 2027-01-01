@@ -149,7 +149,7 @@ def executer(code, config=None, leger=False):
     defs, err = trouver_tests(code)
     if err is not None:
         r["erreur"] = {"type": "SyntaxError", "ligne": err.lineno, "fr": f"Python ne comprend pas la ligne {err.lineno} : {err.msg}. "
-                       "Regarde les parenthèses, les deux-points et l'indentation.", "msg": err.msg}
+                       "Regarder les parenthèses, les deux-points et l'indentation.", "msg": err.msg}
         return r
     if not defs:
         r["erreur"] = {"type": "Tests", "ligne": 1, "fr": "pytest n'a trouvé aucun test : une fonction de test doit commencer par test_ (par exemple def test_retard():).",
@@ -207,7 +207,7 @@ def corriger(code, ex, config=None):
         return r
     r = executer(code, config)
     if r["erreur"]:
-        return rep(r, False, "Le fichier ne tourne pas : corrige l'erreur d'abord.")
+        return rep(r, False, "Le fichier ne tourne pas : corriger l'erreur d'abord.")
     for motif, t in ex.get("requis", []):
         if not re.search(motif, code, re.M):
             return rep(r, False, t)
@@ -218,7 +218,7 @@ def corriger(code, ex, config=None):
     n_tests = len(tests)
     mini = ex.get("min_tests", 1)
     if n_tests < mini:
-        return rep(r, False, f"Il faut au moins {mini} cas testés : tu en as {n_tests}.")
+        return rep(r, False, f"Il faut au moins {mini} cas testés : on en a {n_tests}.")
     rates = [t for t in tests if not t["ok"]]
     if rates and not ex.get("echecs_attendus"):
         t = rates[0]
@@ -226,7 +226,7 @@ def corriger(code, ex, config=None):
     if ex.get("echecs_attendus") is not None:
         noms = sorted({t["fonction"] for t in rates})
         if noms != sorted(ex["echecs_attendus"]):
-            return rep(r, False, f"On attend que seuls ces tests échouent : {', '.join(ex['echecs_attendus'])}. Chez toi : {', '.join(noms) or 'aucun'}.")
+            return rep(r, False, f"On attend que seuls ces tests échouent : {', '.join(ex['echecs_attendus'])}. Ici : {', '.join(noms) or 'aucun'}.")
     if ex.get("caches") or ex.get("mutants"):
         fichiers = {}
         if ex.get("caches"):
@@ -235,7 +235,7 @@ def corriger(code, ex, config=None):
         for i, m in enumerate(ex.get("mutants", [])):
             mc = remplacer_fonction(code, nom, m["code"])
             if mc is None:
-                return rep(r, False, f"Garde la fonction {nom} dans ton fichier : tes tests doivent la tester.")
+                return rep(r, False, f"Garder la fonction {nom} dans le fichier : les tests doivent la tester.")
             fichiers[f"test_mutant_{i}.py"] = mc
         rap, sortie = lancer(fichiers)
         if rap is None:
@@ -246,14 +246,14 @@ def corriger(code, ex, config=None):
         for c in rap["collecte"]:
             par_fichier.setdefault(c["id"].split("::")[0], []).append(False)
         if ex.get("caches") and not all(par_fichier.get("test_cache.py", [False])):
-            return rep(r, False, ex.get("aide_caches", "Ta fonction passe tes tests, mais pas tous les miens : relis la consigne, un cas n'est pas traité."))
+            return rep(r, False, ex.get("aide_caches", "La fonction passe les tests, mais pas tous les miens : relire la consigne, un cas n'est pas traité."))
         etat = []
         for i, m in enumerate(ex.get("mutants", [])):
             res = par_fichier.get(f"test_mutant_{i}.py", [])
             etat.append({"nom": m["nom"], "attrape": bool(res) and not all(res)})
         manques = [m for m in etat if not m["attrape"]]
         if manques:
-            return rep(r, False, f"Tes tests passent sur la bonne fonction, mais ils laissent passer {len(manques)} version{'s' if len(manques) > 1 else ''} cassée{'s' if len(manques) > 1 else ''} : "
+            return rep(r, False, f"Les tests passent sur la bonne fonction, mais ils laissent passer {len(manques)} version{'s' if len(manques) > 1 else ''} cassée{'s' if len(manques) > 1 else ''} : "
                        + " ; ".join(m["nom"] for m in manques) + ". Ajoute un test qui la ferait échouer.", mutants=etat)
         return rep(r, True, ex["bravo"], mutants=etat)
     return rep(r, True, ex["bravo"])

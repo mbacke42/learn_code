@@ -41,7 +41,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -51,7 +51,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -61,7 +61,7 @@
       "sans": "pd n'existe pas."
     },
     "3": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -71,7 +71,7 @@
       "sans": "le découpage plante."
     },
     "4": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -141,7 +141,7 @@
       "sans": "données brutes."
     },
     "12": {
-      "fr": "Transforme le test.",
+      "fr": "Transformer le test.",
       "morceaux": [
         [
           "transform",
@@ -161,7 +161,7 @@
       "sans": "pertes n'existe pas."
     },
     "14": {
-      "fr": "Essaie quatre activations.",
+      "fr": "Essayer quatre activations.",
       "morceaux": [
         [
           "activation",
@@ -231,7 +231,7 @@
       "sans": "pas de réponse."
     },
     "21": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "binary_crossentropy",
@@ -241,7 +241,7 @@
       "sans": "fit refuse."
     },
     "22": {
-      "fr": "Entraîne 20 epochs.",
+      "fr": "Entraîner 20 epochs.",
       "morceaux": [
         [
           "epochs=20",
@@ -265,7 +265,7 @@
       "sans": "perte n'existe pas."
     },
     "24": {
-      "fr": "Range la perte de cette activation.",
+      "fr": "Ranger la perte de cette activation.",
       "morceaux": [
         [
           "pertes[activation]",
@@ -275,7 +275,7 @@
       "sans": "le résultat est perdu."
     },
     "25": {
-      "fr": "Affiche les quatre pertes.",
+      "fr": "Afficher les quatre pertes.",
       "morceaux": [
         [
           "0.55",
@@ -286,7 +286,7 @@
           "environ, pour relu"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -372,7 +372,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la comparaison des activations.",
+    "consigne": "Compléter la comparaison des activations.",
     "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=___))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.___[\"loss\"][-1]\n    pertes[___] = perte\nprint(pertes)",
     "trous": [
       {
@@ -398,7 +398,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais le dernier réseau ne sort plus une probabilité. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais le dernier réseau ne sort plus une probabilité. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=activation))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=activation))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\n    pertes[activation] = perte\nprint(pertes)",
       "exercice": {
         "entrees": {},
@@ -447,7 +447,7 @@
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais à la fin il ne reste qu'une activation dans pertes. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais à la fin il ne reste qu'une activation dans pertes. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\npertes = {}\nfor activation in [\"sigmoid\", \"tanh\", \"relu\", \"leaky_relu\"]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=activation))\n    model.add(keras.layers.Dense(8, activation=activation))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\")\n    historique = model.fit(X_train, y_train, epochs=20, batch_size=32)\n    perte = historique.history[\"loss\"][-1]\npertes[activation] = perte\nprint(pertes)",
       "exercice": {
         "entrees": {},
@@ -497,7 +497,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Sur le diabète normalisé (StandardScaler appris sur X_train), après keras.utils.set_random_seed(1) et le même découpage, construis un réseau avec deux couches cachées tanh : Dense(16, activation=\"tanh\") puis Dense(8, activation=\"tanh\"), et une sortie Dense(1, activation=\"sigmoid\"). binary_crossentropy, adam, accuracy, 30 epochs par paquets de 32. Range la précision sur le test dans precision et affiche-la.",
+    "consigne": "Sur le diabète normalisé (StandardScaler appris sur X_train), après keras.utils.set_random_seed(1) et le même découpage, construire un réseau avec deux couches cachées tanh : Dense(16, activation=\"tanh\") puis Dense(8, activation=\"tanh\"), et une sortie Dense(1, activation=\"sigmoid\"). binary_crossentropy, adam, accuracy, 30 epochs par paquets de 32. Ranger la précision sur le test dans precision et l'afficher.",
     "indices": [
       "Le même début que la leçon.",
       "Les couches cachées : activation=\"tanh\".",
@@ -547,11 +547,11 @@
         ],
         [
           "\\.fit\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ],
         [
           "fit_transform\\(\\s*X\\s*\\)",
-          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
         ]
       ],
       "bravo": "C'est juste : environ 76 % sur le test. tanh, centrée sur 0, apprend plus vite que la sigmoïde."

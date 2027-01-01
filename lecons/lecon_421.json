@@ -25,7 +25,7 @@
    "docker run --rm retards"
   ]
  },
- "intro": "Jusqu'ici, tu lançais des images toutes faites. Pour ton propre programme, tu écris un Dockerfile : la recette de l'image, une instruction par ligne. Ici, l'appli construit l'image pour toi (docker build -t retards .), puis lance un conteneur (docker run --rm retards). Le bouton « Fichiers du projet » montre le dossier.",
+ "intro": "Jusqu'ici, on lançait des images toutes faites. Pour son propre programme, on écrit un Dockerfile : la recette de l'image, une instruction par ligne. Ici, l'appli construit l'image (docker build -t retards .), puis lance un conteneur (docker run --rm retards). Le bouton « Fichiers du projet » montre le dossier.",
  "deja": "Image, conteneur, docker run, --rm et la commande après l'image (étape « Docker : image et conteneur »).",
  "nouveau": "Écrire un Dockerfile : partir d'une image avec FROM, choisir un dossier avec WORKDIR, copier son code avec COPY, et dire quoi lancer avec CMD.",
  "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY retards.py .\nCMD [\"python\", \"retards.py\"]",
@@ -55,18 +55,18 @@
    "sans": "les fichiers atterrissent à la racine /, au milieu du système."
   },
   "3": {
-   "fr": "Copie retards.py, depuis le dossier du projet, dans /app.",
+   "fr": "Copier retards.py, depuis le dossier du projet, dans /app.",
    "morceaux": [
     [
      "COPY",
-     "de ton ordinateur vers l'image"
+     "de l'ordinateur vers l'image"
     ],
     [
      ".",
      "ici : le dossier de travail, /app"
     ]
    ],
-   "sans": "l'image ne contient pas ton programme : python ne le trouve pas."
+   "sans": "l'image ne contient pas le programme : python ne le trouve pas."
   },
   "4": {
    "fr": "La commande lancée au démarrage de chaque conteneur. Elle ne s'exécute pas pendant la construction.",
@@ -127,7 +127,7 @@
   {
    "avant": "L'image est construite. Puis tu modifies retards.py sur ton ordinateur.",
    "ligne": "docker run --rm retards",
-   "question": "Le conteneur voit-il ta modification ?",
+   "question": "Le conteneur voit-il la modification ?",
    "choix": [
     [
      "Oui, tout de suite",
@@ -166,7 +166,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le Dockerfile qui lance retards.py.",
+  "consigne": "Compléter le Dockerfile qui lance retards.py.",
   "code": "___ python:3.12-slim\n___ /app\nCOPY retards.py ___\nCMD [\"python\", \"retards.py\"]",
   "trous": [
    {
@@ -196,7 +196,7 @@
  },
  "reparer": [
   {
-   "consigne": "La construction échoue. Lis l'erreur : regarde le nom du fichier dans le dossier du projet.",
+   "consigne": "La construction échoue. Lire l'erreur : regarder le nom du fichier dans le dossier du projet.",
    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY retard.py .\nCMD [\"python\", \"retards.py\"]",
    "exercice": {
     "docker": true,
@@ -227,7 +227,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Le dossier contient aussi moyenne.py, qui calcule une durée moyenne.\nÉcris le Dockerfile d'une image qui le lance : Python 3.12 slim, dossier de travail /app, on copie seulement moyenne.py.",
+  "consigne": "Le dossier contient aussi moyenne.py, qui calcule une durée moyenne.\nÉcrire le Dockerfile d'une image qui le lance : Python 3.12 slim, dossier de travail /app, on copie seulement moyenne.py.",
   "indices": [
    "FROM python:3.12-slim",
    "WORKDIR /app puis COPY moyenne.py .",
@@ -236,7 +236,7 @@
   "exercice": {
    "docker": true,
    "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY moyenne.py .\nCMD [\"python\", \"moyenne.py\"]",
-   "bravo": "C'est juste : ta première image, faite maison.",
+   "bravo": "C'est juste : la première image, faite maison.",
    "tag": "moyenne",
    "lancer": [
     "docker run --rm moyenne"

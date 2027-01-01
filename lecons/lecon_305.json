@@ -7,10 +7,10 @@
   "titre": "Mini-projet : nettoyer un dossier avec Spark",
   "intro": "Trois jours d'exports, dans un seul dossier : des lignes répétées, parfois d'un fichier à l'autre, des virgules dans les nombres et des cases vides. C'est le travail quotidien d'un data engineer.",
   "deja": "Lire, filtrer, ranger et créer des colonnes avec Spark.",
-  "nouveau": "Enchaîner un nettoyage complet, et dire combien de lignes tu as perdues.",
+  "nouveau": "Enchaîner un nettoyage complet, et dire combien de lignes on a perdues.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Nettoie le dossier donnees/brut dans cet ordre. 1 : enlève les lignes répétées à l'identique. 2 : transforme poids en nombres. 3 : enlève les lignes où il reste un trou. 4 : ajoute une colonne niveau, « grave » au-dessus de 15 minutes de retard, sinon « ok ». Deux mots nouveaux, presque comme en Pandas : dropDuplicates() et dropna(). Ton programme doit marcher aussi avec un autre dossier.",
+    "titre": "À faire",
+    "consigne": "Nettoyer le dossier donnees/brut dans cet ordre. 1 : enlever les lignes répétées à l'identique. 2 : transformer poids en nombres. 3 : enlever les lignes où il reste un trou. 4 : ajouter une colonne niveau, « grave » au-dessus de 15 minutes de retard, sinon « ok ». Deux mots nouveaux, presque comme en Pandas : dropDuplicates() et dropna(). Le programme doit marcher aussi avec un autre dossier.",
     "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nbrut = spark.read.csv(\"donnees/brut\", header=True, inferSchema=True)\nbrut.show()\n",
     "objectifs": [
       [
@@ -168,7 +168,7 @@
         "pire"
       ],
       "erreurs": [],
-      "bravo": "Bravo, l'étape « PySpark : les bases » est terminée. Ton nettoyage marche aussi sur un autre dossier : je l'ai essayé.",
+      "bravo": "Bravo, l'étape « PySpark : les bases » est terminée. Le nettoyage marche aussi sur un autre dossier : c'est vérifié.",
       "fichiers": [
         "donnees/brut"
       ]

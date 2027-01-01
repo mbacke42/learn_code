@@ -22,7 +22,7 @@
       "sans": "la base ne sait pas où chercher."
     },
     "3": {
-      "fr": "Garde les livraisons de novembre.",
+      "fr": "Garder les livraisons de novembre.",
       "morceaux": [
         [
           "WHERE",
@@ -54,7 +54,7 @@
       "sans": "la base refuse : elle ne sait pas quel client_id afficher à côté d'un compte total."
     },
     "5": {
-      "fr": "Garde les paquets d'au moins deux livraisons.",
+      "fr": "Garder les paquets d'au moins deux livraisons.",
       "morceaux": [
         [
           "HAVING",
@@ -68,7 +68,7 @@
       "sans": "les clients d'une seule livraison restent dans le classement."
     },
     "1": {
-      "fr": "Affiche une ligne par paquet.",
+      "fr": "Afficher une ligne par paquet.",
       "morceaux": [
         [
           "client_id",
@@ -82,7 +82,7 @@
       "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
     },
     "6": {
-      "fr": "Range du retard moyen le plus élevé au plus bas.",
+      "fr": "Ranger du retard moyen le plus élevé au plus bas.",
       "morceaux": [
         [
           "retard_moyen",
@@ -140,11 +140,11 @@
       "choix": [
         [
           "On obtient le premier jour",
-          "Non : la base ne choisit pas à ta place."
+          "Non : la base ne choisit pas à la place."
         ],
         [
           "Erreur : jour n'est pas dans GROUP BY",
-          "Oui : un client a plusieurs jours. Écris MIN(jour), MAX(jour), ou ajoute jour à GROUP BY."
+          "Oui : un client a plusieurs jours. Écrire MIN(jour), MAX(jour), ou ajouter jour à GROUP BY."
         ],
         [
           "On obtient tous les jours",
@@ -227,7 +227,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Prépare le bilan des clients réguliers.\nPour chaque client, affiche client_id, nombre (ses livraisons), ca (le total des prix) et retard_max.\nCompte seulement les livraisons de plus de 20 km.\nGarde les clients qui ont au moins deux livraisons de ce type.\nRange du plus gros chiffre d'affaires au plus petit, puis par client_id.",
+    "consigne": "Préparer le bilan des clients réguliers.\nPour chaque client, afficher client_id, nombre (ses livraisons), ca (le total des prix) et retard_max.\nCompter seulement les livraisons de plus de 20 km.\nGarder les clients qui ont au moins deux livraisons de ce type.\nRanger du plus gros chiffre d'affaires au plus petit, puis par client_id.",
     "indices": [
       "Le filtre sur les kilomètres porte sur les lignes : WHERE. Celui sur le nombre de livraisons porte sur les paquets : HAVING.",
       "COUNT(*), SUM(prix) et MAX(retard), chacun avec AS.",

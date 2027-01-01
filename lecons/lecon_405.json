@@ -22,7 +22,7 @@
       "sans": "la base ne sait pas où chercher."
     },
     "6": {
-      "fr": "Garde deux chauffeurs.",
+      "fr": "Garder deux chauffeurs.",
       "morceaux": [
         [
           "IN (1, 4)",
@@ -33,10 +33,10 @@
           "WHERE passe avant les fenêtres : elles ne voient que ces lignes"
         ]
       ],
-      "sans": "tu obtiens tous les chauffeurs."
+      "sans": "on obtient tous les chauffeurs."
     },
     "1": {
-      "fr": "Calcule toutes les colonnes. Il y a toujours neuf lignes.",
+      "fr": "Calculer toutes les colonnes. Il y a toujours neuf lignes.",
       "morceaux": [
         [
           "à comparer",
@@ -46,7 +46,7 @@
       "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
     },
     "f1": {
-      "fr": "Donne un rang à chaque livraison, chauffeur par chauffeur.",
+      "fr": "Donner un rang à chaque livraison, chauffeur par chauffeur.",
       "morceaux": [
         [
           "ROW_NUMBER()",
@@ -68,7 +68,7 @@
       "sans": "la colonne rang disparaît, le reste marche."
     },
     "f2": {
-      "fr": "Additionne les prix, du premier jour jusqu'à cette ligne.",
+      "fr": "Additionner les prix, du premier jour jusqu'à cette ligne.",
       "morceaux": [
         [
           "SUM(prix) OVER",
@@ -86,7 +86,7 @@
       "sans": "la colonne cumul disparaît, le reste marche."
     },
     "f3": {
-      "fr": "Va chercher le prix de la livraison précédente.",
+      "fr": "Aller chercher le prix de la livraison précédente.",
       "morceaux": [
         [
           "LAG(prix)",
@@ -100,7 +100,7 @@
       "sans": "la colonne avant disparaît, le reste marche."
     },
     "7": {
-      "fr": "Range le résultat final.",
+      "fr": "Ranger le résultat final.",
       "morceaux": [
         [
           "attention",
@@ -162,7 +162,7 @@
         ],
         [
           "WHERE passe avant les fenêtres",
-          "Oui : le rang n'existe pas encore. Calcule-le dans un WITH, puis filtre dans la requête suivante."
+          "Oui : le rang n'existe pas encore. Le calculer dans un WITH, puis filtrer dans la requête suivante."
         ],
         [
           "Il faut GROUP BY",
@@ -251,7 +251,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Suis l'évolution des prix de chaque client.\nPour chaque livraison, affiche client_id, id, prix, avant (le prix de la livraison précédente du même client) et evolution, la différence entre les deux.\nLa livraison précédente se trouve en rangeant par jour, puis par id.\nRange le résultat par client_id, puis par id.",
+    "consigne": "Suivre l'évolution des prix de chaque client.\nPour chaque livraison, afficher client_id, id, prix, avant (le prix de la livraison précédente du même client) et evolution, la différence entre les deux.\nLa livraison précédente se trouve en rangeant par jour, puis par id.\nRanger le résultat par client_id, puis par id.",
     "indices": [
       "LAG(prix) OVER (PARTITION BY client_id ORDER BY jour, id) AS avant",
       "evolution : prix moins la même expression LAG.",

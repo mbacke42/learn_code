@@ -69,7 +69,7 @@
    "morceaux": [
     [
      "except ia.ErreurService:",
-     "les autres erreurs (un bug de ton code) ne sont pas réessayées"
+     "les autres erreurs (un bug du code) ne sont pas réessayées"
     ]
    ],
    "sans": "une panne arrêterait le programme."
@@ -87,7 +87,7 @@
   "11": {
    "fr": "Les attentes de chaque question.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas les comparer."
+   "sans": "on ne pourrait pas les comparer."
   },
   "12": {
    "fr": "5 questions…",
@@ -107,7 +107,7 @@
   "15": {
    "fr": "La plupart réussissent du premier coup, certaines après une ou deux pannes : l'utilisateur ne voit jamais l'erreur, seulement un peu d'attente.",
    "morceaux": [],
-   "sans": "tu ne vois pas les essais."
+   "sans": "on ne voit pas les essais."
   }
  },
  "deviner": [
@@ -138,7 +138,7 @@
    "choix": [
     [
      "Oui, 4 fois",
-     "Non : une faute dans ton code donnera la même erreur à chaque essai."
+     "Non : une faute dans le code donnera la même erreur à chaque essai."
     ],
     [
      "Non : on ne réessaie que les pannes du service ; une faute de code doit planter, pour qu'on la voie",
@@ -173,7 +173,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : l'erreur à attraper, puis le doublement de l'attente.",
+  "consigne": "Remplir ce qui manque : l'erreur à attraper, puis le doublement de l'attente.",
   "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.___:\n            attente += pause * ___ ** essai\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nattentes = []\nfor i in range(5):\n    texte, essais, attente = demander(\"Résume en une phrase : le camion est parti à 6 h. Il est arrivé à 9 h.\")\n    attentes.append(attente)\n    print(\"question\", i + 1, \":\", essais, \"essai(s),\", attente, \"s d'attente\")",
   "trous": [
    {
@@ -193,7 +193,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code plante dès la première panne. Regarde l'appel au modèle.",
+   "consigne": "Ce code plante dès la première panne. Regarder l'appel au modèle.",
    "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        return llm.repondre(prompt).texte, essai + 1, attente\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nattentes = []\nfor i in range(5):\n    texte, essais, attente = demander(\"Résume en une phrase : le camion est parti à 6 h. Il est arrivé à 9 h.\")\n    attentes.append(attente)\n    print(\"question\", i + 1, \":\", essais, \"essai(s),\", attente, \"s d'attente\")",
    "exercice": {
     "entrees": {},
@@ -214,7 +214,7 @@
    }
   },
   {
-   "consigne": "Ce code ne plante pas, mais l'attente ne grandit pas : 1 s à chaque fois. Regarde la ligne 9.",
+   "consigne": "Ce code ne plante pas, mais l'attente ne grandit pas : 1 s à chaque fois. Regarder la ligne 9.",
    "code": "import ia\nllm = ia.LLM(pannes=0.4, graine=3)\ndef demander(prompt, essais_max=4, pause=1.0):\n    attente = 0.0\n    for essai in range(essais_max):\n        try:\n            return llm.repondre(prompt).texte, essai + 1, attente\n        except ia.ErreurService:\n            attente += pause\n    return \"Service indisponible, réessaie plus tard.\", essais_max, attente\nattentes = []\nfor i in range(5):\n    texte, essais, attente = demander(\"Résume en une phrase : le camion est parti à 6 h. Il est arrivé à 9 h.\")\n    attentes.append(attente)\n    print(\"question\", i + 1, \":\", essais, \"essai(s),\", attente, \"s d'attente\")",
    "exercice": {
     "entrees": {},
@@ -236,7 +236,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "On plafonne l'attente, pour ne jamais faire patienter une minute entière. Écris delais(essais_max, pause=1.0, plafond=10.0) qui renvoie la liste des attentes avant chaque essai : pause × 2 à la puissance du numéro de l'essai (0, 1, 2…), sans jamais dépasser plafond.",
+  "consigne": "On plafonne l'attente, pour ne jamais faire patienter une minute entière. Écrire delais(essais_max, pause=1.0, plafond=10.0) qui renvoie la liste des attentes avant chaque essai : pause × 2 à la puissance du numéro de l'essai (0, 1, 2…), sans jamais dépasser plafond.",
   "indices": [
    "[… for i in range(essais_max)]",
    "min(pause * 2 ** i, plafond)"

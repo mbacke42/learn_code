@@ -1,7 +1,7 @@
 [
  {
   "titre": "Une copie de sécurité",
-  "consigne": "Copie projet_livraisons/donnees/livraisons.csv en livraisons_sauvegarde.csv, dans le même dossier.",
+  "consigne": "Copier projet_livraisons/donnees/livraisons.csv en livraisons_sauvegarde.csv, dans le même dossier.",
   "indice": "cp ancien nouveau",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncp livraisons.csv livraisons_sauvegarde.csv",
@@ -19,7 +19,7 @@
  },
  {
   "titre": "Renommer",
-  "consigne": "Renomme Telechargements/photo_camion.jpg en camion_reims.jpg.",
+  "consigne": "Renommer Telechargements/photo_camion.jpg en camion_reims.jpg.",
   "indice": "mv ancien nouveau, dans le même dossier.",
   "code": null,
   "solution": "mv Telechargements/photo_camion.jpg Telechargements/camion_reims.jpg",
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Déplacer vers un dossier",
-  "consigne": "Crée ~/projet_livraisons/compta et déplaces-y la facture.",
+  "consigne": "Créer ~/projet_livraisons/compta et déplaces-y la facture.",
   "indice": "mkdir, puis mv vers le dossier.",
   "code": null,
   "solution": "mkdir projet_livraisons/compta\nmv Telechargements/facture_decembre.pdf projet_livraisons/compta",
@@ -55,7 +55,7 @@
  },
  {
   "titre": "Copier un dossier entier",
-  "consigne": "Fais une copie de tout le dossier projet_livraisons/donnees, appelée projet_livraisons/donnees_copie.",
+  "consigne": "Faire une copie de tout le dossier projet_livraisons/donnees, appelée projet_livraisons/donnees_copie.",
   "indice": "cp -r copie un dossier avec tout son contenu.",
   "code": null,
   "solution": "cp -r projet_livraisons/donnees projet_livraisons/donnees_copie",
@@ -73,7 +73,7 @@
  },
  {
   "titre": "Plusieurs fichiers d'un coup",
-  "consigne": "Crée ~/archives, puis déplaces-y les deux exports de Telechargements avec une seule commande mv.",
+  "consigne": "Créer ~/archives, puis déplaces-y les deux exports de Telechargements avec une seule commande mv.",
   "indice": "mv fichier1 fichier2 dossier",
   "code": null,
   "solution": "mkdir archives\nmv Telechargements/export_mardi.csv Telechargements/export_mercredi.csv archives",
@@ -97,7 +97,7 @@
  },
  {
   "titre": "Le grand rangement",
-  "consigne": "Range Telechargements : crée les dossiers ~/Images et ~/Documents ; déplace la photo dans Images et la facture dans Documents ; copie notes.txt dans Documents en la renommant a_faire.txt.",
+  "consigne": "Ranger Telechargements : créer les dossiers ~/Images et ~/Documents ; déplacer la photo dans Images et la facture dans Documents ; copier notes.txt dans Documents en la renommant a_faire.txt.",
   "indice": "cp source destination/nouveau_nom copie et renomme en même temps.",
   "code": null,
   "solution": "mkdir Images Documents\nmv Telechargements/photo_camion.jpg Images\nmv Telechargements/facture_decembre.pdf Documents\ncp Telechargements/notes.txt Documents/a_faire.txt",

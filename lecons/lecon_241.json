@@ -4,7 +4,7 @@
   "etape": 4,
   "numero": 1,
   "titre": "Comment former des groupes de clients ?",
-  "intro": "Cette fois, personne ne te donne la bonne réponse. K-means cherche des groupes tout seul.",
+  "intro": "Cette fois, personne ne donne la bonne réponse. K-means cherche des groupes tout seul.",
   "deja": "Entraîner un modèle à partir de réponses connues (y).",
   "nouveau": "Travailler sans y : former des groupes autour de centres, et juger s'ils sont bien séparés.",
   "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, init=\"random\", n_init=1, random_state=4)\nmodel.fit(X)\ndf[\"groupe\"] = model.labels_\nscore = silhouette_score(X, model.labels_)\nprint(score)",
@@ -30,7 +30,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -40,7 +40,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge K-means.",
+      "fr": "Charger K-means.",
       "morceaux": [
         [
           "sklearn.cluster",
@@ -50,7 +50,7 @@
       "sans": "Python ne connaît pas KMeans."
     },
     "3": {
-      "fr": "Charge une note pour les groupes.",
+      "fr": "Charger une note pour les groupes.",
       "morceaux": [
         [
           "silhouette_score",
@@ -84,11 +84,11 @@
       "sans": "X n'existe pas, et fit plante."
     },
     "7": {
-      "fr": "Demande 3 groupes, avec un départ au hasard.",
+      "fr": "Demander 3 groupes, avec un départ au hasard.",
       "morceaux": [
         [
           "n_clusters=3",
-          "c'est toi qui choisis le nombre de groupes"
+          "c'est l'utilisateur qui choisis le nombre de groupes"
         ],
         [
           "init=\"random\"",
@@ -102,7 +102,7 @@
       "sans": "model n'existe pas, et fit plante."
     },
     "8": {
-      "fr": "Répète deux gestes jusqu'à ce que plus rien ne bouge.",
+      "fr": "Répéter deux gestes jusqu'à ce que plus rien ne bouge.",
       "morceaux": [
         [
           "geste 1",
@@ -120,7 +120,7 @@
       "sans": "le modèle reste vide, et la ligne suivante plante."
     },
     "9": {
-      "fr": "Ajoute le numéro du groupe à chaque client.",
+      "fr": "Ajouter le numéro du groupe à chaque client.",
       "morceaux": [
         [
           "labels_",
@@ -144,14 +144,14 @@
       "sans": "score n'existe pas, et print plante."
     },
     "11": {
-      "fr": "Affiche la note à l'écran.",
+      "fr": "Afficher la note à l'écran.",
       "morceaux": [
         [
           "print( )",
           "montre le résultat"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -210,7 +210,7 @@
         ],
         [
           "Python plante",
-          "Non, et c'est le danger : rien ne te prévient."
+          "Non, et c'est le danger : rien ne prévient."
         ]
       ],
       "bon": 1
@@ -237,7 +237,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète K-means, avec 4 groupes.",
+    "consigne": "Compléter K-means, avec 4 groupes.",
     "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"commandes\", \"panier\"]]\nmodel = KMeans(___=4, n_init=10, random_state=0)\nmodel.fit(___)\nscore = silhouette_score(X, model.___)\nprint(score)",
     "trous": [
       {
@@ -263,7 +263,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\ndf = pd.read_csv(\"donnees/clients.csv\")\nX = df[[\"client\", \"commandes\", \"panier\"]]\nmodel = KMeans(n_clusters=3, n_init=10, random_state=0)\nmodel.fit(X)\nscore = silhouette_score(X, model.labels_)\nprint(score)",
       "exercice": {
         "groupes": true,
@@ -273,7 +273,7 @@
         ],
         "bravo": "Réparé : K-means calcule des distances, donc il lui faut seulement des nombres.",
         "aides": {
-          "score": "Vérifie n_clusters, n_init=10 et random_state=0."
+          "score": "Vérifier n_clusters, n_init=10 et random_state=0."
         }
       }
     },
@@ -288,13 +288,13 @@
         ],
         "bravo": "Réparé : avec 10 départs, un mauvais tirage ne décide plus du résultat.",
         "aides": {
-          "score": "Vérifie n_clusters, n_init=10 et random_state=0."
+          "score": "Vérifier n_clusters, n_init=10 et random_state=0."
         }
       }
     }
   ],
   "ecrire": {
-    "consigne": "Le fichier donnees/segments.csv décrit d'autres clients. Mets visites et montant dans X, puis forme 4 groupes avec K-means, n_init=10 et random_state=0. Range la note de séparation dans score, puis affiche-la.",
+    "consigne": "Le fichier donnees/segments.csv décrit d'autres clients. Mettre visites et montant dans X, puis forme 4 groupes avec K-means, n_init=10 et random_state=0. Ranger la note de séparation dans score, puis l'afficher.",
     "indices": [
       "Deux imports de scikit-learn : KMeans et silhouette_score.",
       "KMeans(n_clusters=4, n_init=10, random_state=0)",
@@ -308,7 +308,7 @@
       ],
       "bravo": "C'est juste : avec plus de 0.7, ces quatre groupes sont bien séparés.",
       "aides": {
-        "score": "Vérifie n_clusters, n_init=10 et random_state=0."
+        "score": "Vérifier n_clusters, n_init=10 et random_state=0."
       }
     }
   }

@@ -35,13 +35,13 @@
       ],
       [
         100,
-        "Beaucoup d'epochs : regarde val_loss sur la courbe. Si elle remonte pendant que loss baisse, le réseau apprend par cœur (étape 4)."
+        "Beaucoup d'epochs : regarder val_loss sur la courbe. Si elle remonte pendant que loss baisse, le réseau apprend par cœur (étape 4)."
       ]
     ]
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -51,7 +51,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -61,7 +61,7 @@
       "sans": "np n'existe pas."
     },
     "3": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -71,7 +71,7 @@
       "sans": "pd n'existe pas."
     },
     "4": {
-      "fr": "Importe le découpage en plis.",
+      "fr": "Importer le découpage en plis.",
       "morceaux": [
         [
           "KFold",
@@ -81,7 +81,7 @@
       "sans": "pas de validation croisée."
     },
     "5": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -175,7 +175,7 @@
       "sans": "données brutes."
     },
     "15": {
-      "fr": "Transforme le test du pli.",
+      "fr": "Transformer le test du pli.",
       "morceaux": [
         [
           "transform",
@@ -225,7 +225,7 @@
       "sans": "pas de réponse."
     },
     "20": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "binary_crossentropy",
@@ -235,7 +235,7 @@
       "sans": "fit refuse."
     },
     "21": {
-      "fr": "Entraîne sur ce pli, en surveillant val_loss.",
+      "fr": "Entraîner sur ce pli, en surveillant val_loss.",
       "morceaux": [
         [
           "validation_split=0.2",
@@ -259,7 +259,7 @@
       "sans": "pas de score."
     },
     "23": {
-      "fr": "Range le score du pli.",
+      "fr": "Ranger le score du pli.",
       "morceaux": [
         [
           "append",
@@ -279,14 +279,14 @@
       "sans": "moyenne n'existe pas."
     },
     "25": {
-      "fr": "Affiche les scores, la moyenne et l'écart-type.",
+      "fr": "Afficher les scores, la moyenne et l'écart-type.",
       "morceaux": [
         [
           "np.std",
           "si l'écart-type est grand, le score dépend beaucoup du découpage"
         ]
       ],
-      "sans": "tu ne vois pas le résultat."
+      "sans": "on ne voit pas le résultat."
     }
   },
   "deviner": [
@@ -372,7 +372,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la validation croisée.",
+    "consigne": "Compléter la validation croisée.",
     "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import KFold\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nscores = []\nfor train, test in KFold(n_splits=___, shuffle=True, random_state=1).split(X):\n    keras.utils.set_random_seed(1)\n    scaler = StandardScaler()\n    X_train = scaler.fit_transform(X[train])\n    X_test = scaler.___(X[test])\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    historique = model.fit(X_train, y[train], epochs=30, batch_size=32, validation_split=0.2)\n    perte, precision = model.evaluate(X_test, y[test])\n    scores.append(precision)\nmoyenne = np.___(scores)\nprint(scores, moyenne, np.std(scores))",
     "trous": [
       {
@@ -398,7 +398,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais sa normalisation triche. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais sa normalisation triche. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import KFold\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX = StandardScaler().fit_transform(X)\nscores = []\nfor train, test in KFold(n_splits=3, shuffle=True, random_state=1).split(X):\n    keras.utils.set_random_seed(1)\n    X_train = X[train]\n    X_test = X[test]\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8,)))\n    model.add(keras.layers.Dense(12, activation=\"relu\"))\n    model.add(keras.layers.Dense(1, activation=\"sigmoid\"))\n    model.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    historique = model.fit(X_train, y[train], epochs=30, batch_size=32, validation_split=0.2)\n    perte, precision = model.evaluate(X_test, y[test])\n    scores.append(precision)\nmoyenne = np.mean(scores)\nprint(scores, moyenne, np.std(scores))",
       "exercice": {
         "entrees": {},
@@ -439,22 +439,22 @@
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "fit_transform\\(\\s*X\\s*\\)",
-            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
           ],
           [
             "(?m)^model\\s*=\\s*keras\\.Sequential",
-            "Le réseau est créé une seule fois, avant la boucle : il continue d'apprendre d'un pli à l'autre et a déjà vu les données de test des plis suivants. Crée-le dans la boucle, pour repartir de zéro à chaque pli."
+            "Le réseau est créé une seule fois, avant la boucle : il continue d'apprendre d'un pli à l'autre et a déjà vu les données de test des plis suivants. Le créer dans la boucle, pour repartir de zéro à chaque pli."
           ]
         ],
         "bravo": "Réparé : chaque pli apprend sa normalisation sur son entraînement, sans jamais voir son test."
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais ses scores sont trop beaux. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais ses scores sont trop beaux. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.model_selection import KFold\nfrom sklearn.preprocessing import StandardScaler\n\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nscores = []\nkeras.utils.set_random_seed(1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nfor train, test in KFold(n_splits=3, shuffle=True, random_state=1).split(X):\n    scaler = StandardScaler()\n    X_train = scaler.fit_transform(X[train])\n    X_test = scaler.transform(X[test])\n    historique = model.fit(X_train, y[train], epochs=30, batch_size=32, validation_split=0.2)\n    perte, precision = model.evaluate(X_test, y[test])\n    scores.append(precision)\nmoyenne = np.mean(scores)\nprint(scores, moyenne, np.std(scores))",
       "exercice": {
         "entrees": {},
@@ -495,15 +495,15 @@
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "fit_transform\\(\\s*X\\s*\\)",
-            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
           ],
           [
             "(?m)^model\\s*=\\s*keras\\.Sequential",
-            "Le réseau est créé une seule fois, avant la boucle : il continue d'apprendre d'un pli à l'autre et a déjà vu les données de test des plis suivants. Crée-le dans la boucle, pour repartir de zéro à chaque pli."
+            "Le réseau est créé une seule fois, avant la boucle : il continue d'apprendre d'un pli à l'autre et a déjà vu les données de test des plis suivants. Le créer dans la boucle, pour repartir de zéro à chaque pli."
           ]
         ],
         "bravo": "Réparé : chaque pli entraîne un réseau neuf, qui n'a jamais vu son test."
@@ -511,7 +511,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Valide le réseau du sonar (leçon 512) avec 4 plis : KFold(n_splits=4, shuffle=True, random_state=1). Dans chaque pli, après keras.utils.set_random_seed(1), un réseau neuf Dense(30, relu) puis Dense(1, sigmoid), binary_crossentropy, adam, accuracy, 50 epochs par paquets de 16. Range les 4 précisions dans scores, leur moyenne dans moyenne, et affiche moyenne. Les mesures du sonar sont déjà entre 0 et 1 : pas besoin de normaliser.",
+    "consigne": "Valide le réseau du sonar (leçon 512) avec 4 plis : KFold(n_splits=4, shuffle=True, random_state=1). Dans chaque pli, après keras.utils.set_random_seed(1), un réseau neuf Dense(30, relu) puis Dense(1, sigmoid), binary_crossentropy, adam, accuracy, 50 epochs par paquets de 16. Ranger les 4 précisions dans scores, leur moyenne dans moyenne, et afficher moyenne. Les mesures du sonar sont déjà entre 0 et 1 : pas besoin de normaliser.",
     "indices": [
       "y = (df[\"objet\"] == \"M\").astype(int).values",
       "Le réseau se crée dans la boucle.",
@@ -552,7 +552,7 @@
       "interdits": [
         [
           "(?m)^model\\s*=\\s*keras\\.Sequential",
-          "Le réseau est créé une seule fois, avant la boucle. Crée-le dans la boucle, pour repartir de zéro à chaque pli."
+          "Le réseau est créé une seule fois, avant la boucle. Le créer dans la boucle, pour repartir de zéro à chaque pli."
         ]
       ],
       "bravo": "C'est juste : environ 77 % en moyenne sur 4 plis, avec des plis entre 75 % et 81 %."

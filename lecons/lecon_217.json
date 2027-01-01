@@ -4,10 +4,10 @@
   "etape": 1,
   "numero": 9,
   "titre": "Un seul découpage suffit-il ?",
-  "intro": "Ton score de test dépend des lignes tirées au hasard pour le test. La validation croisée refait le test plusieurs fois, sur des parts différentes, et donne une note plus sûre.",
+  "intro": "Le score de test dépend des lignes tirées au hasard pour le test. La validation croisée refait le test plusieurs fois, sur des parts différentes, et donne une note plus sûre.",
   "deja": "Séparer en entraînement et test, entraîner un modèle de classement et lire son score.",
   "nouveau": "La validation croisée : cv, la moyenne des scores et leur écart.",
-  "objectif": "Bouge random_state : le score de test change, la moyenne de la validation croisée non. Puis change cv.",
+  "objectif": "Bouger random_state : le score de test change, la moyenne de la validation croisée non. Puis change cv.",
   "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nscores = cross_val_score(model, X, y, cv=5)\nmoyenne = scores.mean()\necart = scores.std()\nprint(score_test, moyenne, ecart)",
   "curseurs": [
     {
@@ -55,7 +55,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -65,7 +65,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge la séparation et la validation croisée.",
+      "fr": "Charger la séparation et la validation croisée.",
       "morceaux": [
         [
           "cross_val_score",
@@ -75,7 +75,7 @@
       "sans": "Python ne connaît pas ces outils."
     },
     "3": {
-      "fr": "Charge la régression logistique.",
+      "fr": "Charger la régression logistique.",
       "morceaux": [
         [
           "LogisticRegression",
@@ -95,7 +95,7 @@
       "sans": "il n'y a aucune donnée, et la ligne suivante plante."
     },
     "6": {
-      "fr": "Garde les deux colonnes qui servent à deviner.",
+      "fr": "Garder les deux colonnes qui servent à deviner.",
       "morceaux": [
         [
           "X",
@@ -105,7 +105,7 @@
       "sans": "X n'existe pas, et la séparation plante."
     },
     "7": {
-      "fr": "Garde la réponse à deviner.",
+      "fr": "Garder la réponse à deviner.",
       "morceaux": [
         [
           "y",
@@ -115,17 +115,17 @@
       "sans": "y n'existe pas, et la séparation plante."
     },
     "8": {
-      "fr": "Tire au hasard 30 % des lignes pour le test.",
+      "fr": "Tirer au hasard 30 % des lignes pour le test.",
       "morceaux": [
         [
           "random_state=0",
-          "un tirage précis ; bouge le curseur pour en voir d'autres"
+          "un tirage précis ; bouger le curseur pour en voir d'autres"
         ]
       ],
       "sans": "il n'y a pas de données de test, et la suite plante."
     },
     "9": {
-      "fr": "Crée un modèle vide.",
+      "fr": "Créer un modèle vide.",
       "morceaux": [
         [
           "model",
@@ -187,7 +187,7 @@
       "sans": "moyenne n'existe pas, et print plante."
     },
     "14": {
-      "fr": "Mesure à quel point les 5 notes s'éloignent de la moyenne.",
+      "fr": "Mesurer à quel point les 5 notes s'éloignent de la moyenne.",
       "morceaux": [
         [
           "scores.std()",
@@ -197,14 +197,14 @@
       "sans": "ecart n'existe pas, et print plante."
     },
     "15": {
-      "fr": "Affiche le score d'un tirage, la moyenne et l'écart.",
+      "fr": "Afficher le score d'un tirage, la moyenne et l'écart.",
       "morceaux": [
         [
           "à comparer",
           "le score d'un seul tirage peut tomber loin de la moyenne"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -251,11 +251,11 @@
     {
       "avant": "Deux modèles ont la même moyenne, 0.86. Écarts : 0.01 pour le premier, 0.09 pour le second.",
       "ligne": "scores.std()",
-      "question": "Lequel choisis-tu ?",
+      "question": "Lequel choisit-on ?",
       "choix": [
         [
           "Le premier",
-          "Oui : ses notes changent peu d'une part à l'autre. Tu peux annoncer 0.86 avec plus de confiance."
+          "Oui : ses notes changent peu d'une part à l'autre. On peut annoncer 0.86 avec plus de confiance."
         ],
         [
           "Le second",
@@ -270,7 +270,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la validation croisée.",
+    "consigne": "Compléter la validation croisée.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nscores = ___(model, X, y, cv=___)\nmoyenne = scores.___()\nprint(score_test, moyenne)",
     "trous": [
       {
@@ -296,7 +296,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante au moment de la validation croisée. Répare-le.",
+      "consigne": "Ce code plante au moment de la validation croisée. Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nscores = cross_val_score(model, X, y, cv=1)\nmoyenne = scores.mean()\nprint(score_test, moyenne)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nscores = cross_val_score(model, X, y, cv=5)\nmoyenne = scores.mean()\nprint(score_test, moyenne)",
@@ -307,7 +307,7 @@
         "split": "test_size=0.3 et random_state=0",
         "bravo": "Réparé : avec une seule part, rien ne reste pour le test. Il en faut au moins 2 ; 5 est le choix courant.",
         "aides": {
-          "moyenne": "Utilise cv=5 : au moins deux parts, sinon aucune ne peut servir de test."
+          "moyenne": "Utiliser cv=5 : au moins deux parts, sinon aucune ne peut servir de test."
         },
         "affiche": [
           "score_test",
@@ -316,7 +316,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais la note annoncée est trop belle. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais la note annoncée est trop belle. Trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nscores = cross_val_score(model, X, y, cv=5)\nmoyenne = scores.max()\nprint(score_test, moyenne)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nmodel = LogisticRegression()\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nscores = cross_val_score(model, X, y, cv=5)\nmoyenne = scores.mean()\nprint(score_test, moyenne)",
@@ -325,7 +325,7 @@
           "moyenne"
         ],
         "split": "test_size=0.3 et random_state=0",
-        "bravo": "Réparé : garder la meilleure part, c'est choisir le tirage qui t'arrange. On annonce la moyenne.",
+        "bravo": "Réparé : garder la meilleure part, c'est choisir le tirage qui arrange. On annonce la moyenne.",
         "aides": {
           "moyenne": "On annonce la moyenne des 5 notes, pas la meilleure."
         },
@@ -337,7 +337,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration, avec une régression logistique. Sépare avec test_size=0.3 et random_state=0, entraîne, et range le score de test dans score_test. Puis fais une validation croisée en 5 parts sur toutes les lignes, range la moyenne dans moyenne, et affiche les deux.",
+    "consigne": "Avec donnees/pannes.csv, prédire panne à partir de temperature et vibration, avec une régression logistique. Séparer avec test_size=0.3 et random_state=0, entraîne, et ranger le score de test dans score_test. Puis faire une validation croisée en 5 parts sur toutes les lignes, ranger la moyenne dans moyenne, et affiche les deux.",
     "indices": [
       "cross_val_score vient de sklearn.model_selection, comme train_test_split.",
       "scores = cross_val_score(model, X, y, cv=5) : toutes les lignes, pas seulement l'entraînement.",

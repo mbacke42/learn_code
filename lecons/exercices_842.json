@@ -1,7 +1,7 @@
 [
  {
   "titre": "Un script d'une ligne",
-  "consigne": "Dans ~, écris le script bonjour.sh qui affiche « Bonjour ! », puis lance-le avec bash.",
+  "consigne": "Dans ~, écrire le script bonjour.sh qui affiche « Bonjour ! », puis le lancer avec bash.",
   "indice": "cat > bonjour.sh <<'EOF' … EOF, puis bash bonjour.sh",
   "code": null,
   "solution": "cat > bonjour.sh <<'EOF'\necho \"Bonjour !\"\nEOF\nbash bonjour.sh",
@@ -16,7 +16,7 @@
    "requis": [
     [
      "bash bonjour\\.sh",
-     "Lance le script avec bash bonjour.sh."
+     "Lancer le script avec bash bonjour.sh."
     ]
    ]
   },
@@ -25,7 +25,7 @@
  },
  {
   "titre": "Une valeur au lancement",
-  "consigne": "Écris salut.sh qui affiche « Salut » suivi de la valeur reçue, puis lance-le avec bash et la valeur Awa.",
+  "consigne": "Écrire salut.sh qui affiche « Salut » suivi de la valeur reçue, puis le lancer avec bash et la valeur Awa.",
   "indice": "echo \"Salut $1\" dans le script.",
   "code": null,
   "solution": "cat > salut.sh <<'EOF'\necho \"Salut $1\"\nEOF\nbash salut.sh Awa",
@@ -49,7 +49,7 @@
  },
  {
   "titre": "Exécutable",
-  "consigne": "Écris date.sh qui affiche « Rapport du 31 décembre », rends-le exécutable, puis lance-le avec ./.",
+  "consigne": "Écrire date.sh qui affiche « Rapport du 31 décembre », le rendre exécutable, puis le lancer avec ./.",
   "indice": "chmod +x date.sh, puis ./date.sh",
   "code": null,
   "solution": "cat > date.sh <<'EOF'\n#!/bin/bash\necho \"Rapport du 31 décembre\"\nEOF\nchmod +x date.sh\n./date.sh",
@@ -68,7 +68,7 @@
  },
  {
   "titre": "Deux valeurs",
-  "consigne": "Écris cherche.sh qui reçoit un mot ($1) et un fichier ($2), et affiche les lignes du fichier qui contiennent le mot. Lance-le pour Lina dans projet_livraisons/donnees/livraisons.csv.",
+  "consigne": "Écrire cherche.sh qui reçoit un mot ($1) et un fichier ($2), et affiche les lignes du fichier qui contiennent le mot. Le lancer pour Lina dans projet_livraisons/donnees/livraisons.csv.",
   "indice": "grep \"$1\" \"$2\" dans le script.",
   "code": null,
   "solution": "cat > cherche.sh <<'EOF'\ngrep \"$1\" \"$2\"\nEOF\nbash cherche.sh Lina projet_livraisons/donnees/livraisons.csv",
@@ -92,7 +92,7 @@
  },
  {
   "titre": "Combien de valeurs ?",
-  "consigne": "Écris compte_args.sh qui affiche « Reçu : » suivi du nombre de valeurs reçues ($#), puis lance-le avec trois valeurs : a b c.",
+  "consigne": "Écrire compte_args.sh qui affiche « Reçu : » suivi du nombre de valeurs reçues ($#), puis le lancer avec trois valeurs : a b c.",
   "indice": "echo \"Reçu : $#\"",
   "code": null,
   "solution": "cat > compte_args.sh <<'EOF'\necho \"Reçu : $#\"\nEOF\nbash compte_args.sh a b c",
@@ -116,7 +116,7 @@
  },
  {
   "titre": "Le rapport du matin",
-  "consigne": "Dans projet_livraisons, écris matin.sh : il crée le dossier resultats (mkdir -p), y enregistre le nombre de livraisons par chauffeur (le tuyau de l'étape précédente) dans par_chauffeur.txt, puis affiche ce fichier. Rends-le exécutable et lance-le deux fois de suite avec ./ (mkdir -p évite l'erreur la deuxième fois).",
+  "consigne": "Dans projet_livraisons, écrire matin.sh : il crée le dossier resultats (mkdir -p), y enregistre le nombre de livraisons par chauffeur (le tuyau de l'étape précédente) dans par_chauffeur.txt, puis affiche ce fichier. Le rendre exécutable et le lancer deux fois de suite avec ./ (mkdir -p évite l'erreur la deuxième fois).",
   "indice": "Dans le script : mkdir -p resultats ; cut … | tail -n +2 | sort | uniq -c > resultats/par_chauffeur.txt ; cat resultats/par_chauffeur.txt",
   "code": null,
   "solution": "cd projet_livraisons\ncat > matin.sh <<'EOF'\n#!/bin/bash\nmkdir -p resultats\ncut -d , -f 4 donnees/livraisons.csv | tail -n +2 | sort | uniq -c > resultats/par_chauffeur.txt\ncat resultats/par_chauffeur.txt\nEOF\nchmod +x matin.sh\n./matin.sh\n./matin.sh",
@@ -124,7 +124,7 @@
   "exercice": {
    "terminal": true,
    "solution": "cd projet_livraisons\ncat > matin.sh <<'EOF'\n#!/bin/bash\nmkdir -p resultats\ncut -d , -f 4 donnees/livraisons.csv | tail -n +2 | sort | uniq -c > resultats/par_chauffeur.txt\ncat resultats/par_chauffeur.txt\nEOF\nchmod +x matin.sh\n./matin.sh\n./matin.sh",
-   "bravo": "Bravo : ton premier script de production.",
+   "bravo": "Bravo : le premier script de production.",
    "verifier": [
     "sortie",
     "exec"

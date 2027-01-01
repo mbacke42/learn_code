@@ -17,7 +17,7 @@
   "12": {
    "fr": "Un poids normal passe et revient tel quel.",
    "morceaux": [],
-   "sans": "tu ne saurais pas si la fonction laisse passer les bons poids."
+   "sans": "on ne saurait pas si la fonction laisse passer les bons poids."
   },
   "16": {
    "fr": "Un poids négatif doit lever une ValueError : c'est le cas, le test réussit.",
@@ -103,7 +103,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les tests d'erreurs.",
+  "consigne": "Compléter les tests d'erreurs.",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_normal():\n    assert verifier_poids(___) == 120\n\n\ndef test_poids_negatif():\n    with pytest.___(___):\n        verifier_poids(-5)\n\n\ndef test_trop_lourd():\n    with pytest.raises(ValueError, ___=\"trop lourd\"):\n        verifier_poids(5000)",
   "trous": [
    {
@@ -151,7 +151,7 @@
    }
   },
   {
-   "consigne": "La fonction accepte les poids négatifs : répare-la (le test est juste).",
+   "consigne": "La fonction accepte les poids négatifs : la réparer (le test est juste).",
    "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_poids_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n",
    "exercice": {
     "tests_py": true,
@@ -162,7 +162,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris les tests de verifier_poids qui attrapent ses cinq versions cassées : elle accepte les poids négatifs, ou les colis trop lourds, ou donne le mauvais message, ou refuse 0 kg, ou refuse 2000 kg tout pile (les deux sont autorisés).",
+  "consigne": "Écrire les tests de verifier_poids qui attrapent ses cinq versions cassées : elle accepte les poids négatifs, ou les colis trop lourds, ou donne le mauvais message, ou refuse 0 kg, ou refuse 2000 kg tout pile (les deux sont autorisés).",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "Un test avec pytest.raises pour -5.",

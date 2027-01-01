@@ -1,7 +1,7 @@
 [
   {
     "titre": "Lire une information",
-    "consigne": "Range la charge du camion dans charge, puis affiche-la.",
+    "consigne": "Ranger la charge du camion dans charge, puis l'afficher.",
     "indice": "Le nom du dictionnaire, puis la clé entre crochets et guillemets.",
     "code": "camion = {\"plaque\": \"AB-123\", \"charge\": 800}\n",
     "solution": "camion = {\"plaque\": \"AB-123\", \"charge\": 800}\ncharge = camion[\"charge\"]\nprint(charge)",
@@ -40,7 +40,7 @@
   },
   {
     "titre": "Ajouter une information",
-    "consigne": "Ajoute au dictionnaire chauffeur une clé ville qui vaut Reims. Affiche ensuite cette ville, en la lisant dans le dictionnaire.",
+    "consigne": "Ajouter au dictionnaire chauffeur une clé ville qui vaut Reims. Afficher ensuite cette ville, en la lisant dans le dictionnaire.",
     "indice": "chauffeur[\"ville\"] à gauche du signe =",
     "code": "chauffeur = {\"nom\": \"Awa\", \"age\": 34}\n",
     "solution": "chauffeur = {\"nom\": \"Awa\", \"age\": 34}\nchauffeur[\"ville\"] = \"Reims\"\nprint(chauffeur[\"ville\"])",
@@ -85,7 +85,7 @@
   },
   {
     "titre": "Mettre à jour un stock",
-    "consigne": "15 palettes partent. Mets à jour la clé palettes du stock, en calculant à partir de sa valeur actuelle. Affiche le nombre de palettes restantes.",
+    "consigne": "15 palettes partent. Mettre à jour la clé palettes du stock, en calculant à partir de sa valeur actuelle. Afficher le nombre de palettes restantes.",
     "indice": "La même clé apparaît des deux côtés du signe = : l'ancienne valeur à droite, la nouvelle à gauche.",
     "code": "stock = {\"palettes\": 40, \"cartons\": 120}\n",
     "solution": "stock = {\"palettes\": 40, \"cartons\": 120}\nstock[\"palettes\"] = stock[\"palettes\"] - 15\nprint(stock[\"palettes\"])",
@@ -130,8 +130,8 @@
   },
   {
     "titre": "Le total d'une commande",
-    "consigne": "Ajoute à commande une clé total : le prix multiplié par la quantité. Affiche ce total.",
-    "indice": "Lis deux clés à droite, écris la troisième à gauche.",
+    "consigne": "Ajouter à commande une clé total : le prix multiplié par la quantité. Afficher ce total.",
+    "indice": "Lire deux clés à droite, écrire la troisième à gauche.",
     "code": "commande = {\"prix\": 12, \"quantite\": 8}\n",
     "solution": "commande = {\"prix\": 12, \"quantite\": 8}\ncommande[\"total\"] = commande[\"prix\"] * commande[\"quantite\"]\nprint(commande[\"total\"])",
     "pourquoi": "C'est exactement ce que fait Pandas quand on crée une colonne à partir de deux autres.",
@@ -177,8 +177,8 @@
   },
   {
     "titre": "Comparer deux agences",
-    "consigne": "Calcule dans ecart de combien le retard de Lille dépasse celui de Reims. Fabrique message, qui vaut exactement : Lille a 13 min de plus que Reims. Utilise les clés pour les noms et les nombres. Affiche message.",
-    "indice": "Range d'abord les villes dans des variables : le f-texte sera plus simple à écrire.",
+    "consigne": "Calculer dans ecart de combien le retard de Lille dépasse celui de Reims. Fabriquer message, qui vaut exactement : Lille a 13 min de plus que Reims. Utiliser les clés pour les noms et les nombres. Afficher message.",
+    "indice": "Ranger d'abord les villes dans des variables : le f-texte sera plus simple à écrire.",
     "code": "a = {\"ville\": \"Reims\", \"retard\": 12}\nb = {\"ville\": \"Lille\", \"retard\": 25}\n",
     "solution": "a = {\"ville\": \"Reims\", \"retard\": 12}\nb = {\"ville\": \"Lille\", \"retard\": 25}\necart = b[\"retard\"] - a[\"retard\"]\nville_a = a[\"ville\"]\nville_b = b[\"ville\"]\nmessage = f\"{ville_b} a {ecart} min de plus que {ville_a}\"\nprint(message)",
     "pourquoi": "Mettre les valeurs dans des variables avant le f-texte évite de mélanger les guillemets.",
@@ -226,7 +226,7 @@
   },
   {
     "titre": "Une liste dans un dictionnaire",
-    "consigne": "La clé retards contient une liste. Calcule le retard moyen et range-le dans une nouvelle clé moyenne. Affiche cette moyenne.",
+    "consigne": "La clé retards contient une liste. Calculer le retard moyen et le ranger dans une nouvelle clé moyenne. Afficher cette moyenne.",
     "indice": "livraison[\"retards\"] est une liste comme les autres : sum et len marchent dessus.",
     "code": "livraison = {\"ville\": \"Lyon\", \"retards\": [12, 0, 30]}\n",
     "solution": "livraison = {\"ville\": \"Lyon\", \"retards\": [12, 0, 30]}\nretards = livraison[\"retards\"]\nlivraison[\"moyenne\"] = sum(retards) / len(retards)\nprint(livraison[\"moyenne\"])",
@@ -285,11 +285,11 @@
   },
   {
     "titre": "Une clé qui manque parfois",
-    "consigne": "Certains colis ont des frais, d'autres non. Calcule total : deux euros par kilo, plus les frais s'il y en a. Ton code ne doit pas planter quand la clé frais n'existe pas. Affiche total. Un outil en plus : colis.get(\"frais\", 0) donne 0 si la clé manque.",
-    "indice": "La valeur après la virgule, dans get, est celle que tu obtiens si la clé n'existe pas.",
+    "consigne": "Certains colis ont des frais, d'autres non. Calculer total : deux euros par kilo, plus les frais s'il y en a. Le code ne doit pas planter quand la clé frais n'existe pas. Afficher total. Un outil en plus : colis.get(\"frais\", 0) donne 0 si la clé manque.",
+    "indice": "La valeur après la virgule, dans get, est celle qu'on obtient si la clé n'existe pas.",
     "code": "colis = {\"poids\": 12}\n",
     "solution": "colis = {\"poids\": 12}\nfrais = colis.get(\"frais\", 0)\ntotal = colis[\"poids\"] * 2 + frais\nprint(total)",
-    "pourquoi": "Dans de vraies données, une information manque souvent. get évite le plantage, mais demande-toi toujours si 0 est la bonne valeur par défaut.",
+    "pourquoi": "Dans de vraies données, une information manque souvent. get évite le plantage, mais se demander toujours si 0 est la bonne valeur par défaut.",
     "exercice": {
       "entrees": {
         "colis": {
@@ -333,7 +333,7 @@
   },
   {
     "titre": "Un dictionnaire dans un dictionnaire",
-    "consigne": "Une agence a des camions et des chauffeurs. L'agence reçoit un camion de plus : mets à jour le nombre de camions. Range ensuite dans libres le nombre de chauffeurs qui n'ont pas de camion. Affiche libres.",
+    "consigne": "Une agence a des camions et des chauffeurs. L'agence reçoit un camion de plus : mettre à jour le nombre de camions. Ranger ensuite dans libres le nombre de chauffeurs qui n'ont pas de camion. Afficher libres.",
     "indice": "Deux paires de crochets, l'une après l'autre : entreprise[\"agence\"][\"camions\"]",
     "code": "entreprise = {\"agence\": {\"ville\": \"Reims\", \"camions\": 3}, \"chauffeurs\": 6}\n",
     "solution": "entreprise = {\"agence\": {\"ville\": \"Reims\", \"camions\": 3}, \"chauffeurs\": 6}\nentreprise[\"agence\"][\"camions\"] = entreprise[\"agence\"][\"camions\"] + 1\nlibres = entreprise[\"chauffeurs\"] - entreprise[\"agence\"][\"camions\"]\nprint(libres)",
@@ -388,7 +388,7 @@
         {
           "nom": "libres",
           "valeur": 3,
-          "message": "3 : tu as calculé avant d'ajouter le camion, ou sans le mettre à jour."
+          "message": "3 : on a calculé avant d'ajouter le camion, ou sans le mettre à jour."
         }
       ],
       "bravo": "Juste : il faut lire le nombre de camions après la mise à jour."
@@ -398,7 +398,7 @@
   },
   {
     "titre": "Le premier et le dernier",
-    "consigne": "livraisons est une liste de dictionnaires. Range dans trajet le texte « Reims -> Lyon » : la ville de la première livraison, une flèche, puis celle de la dernière. Range dans total la somme de leurs deux retards. Affiche trajet. Ton code doit marcher quelle que soit la longueur de la liste.",
+    "consigne": "livraisons est une liste de dictionnaires. Ranger dans trajet le texte « Reims -> Lyon » : la ville de la première livraison, une flèche, puis celle de la dernière. Ranger dans total la somme de leurs deux retards. Afficher trajet. Le code doit marcher quelle que soit la longueur de la liste.",
     "indice": null,
     "code": "livraisons = [{\"ville\": \"Reims\", \"retard\": 5}, {\"ville\": \"Lille\", \"retard\": 0}, {\"ville\": \"Lyon\", \"retard\": 20}]\n",
     "solution": "livraisons = [{\"ville\": \"Reims\", \"retard\": 5}, {\"ville\": \"Lille\", \"retard\": 0}, {\"ville\": \"Lyon\", \"retard\": 20}]\npremiere = livraisons[0]\nderniere = livraisons[-1]\ndepart = premiere[\"ville\"]\narrivee = derniere[\"ville\"]\ntrajet = f\"{depart} -> {arrivee}\"\ntotal = premiere[\"retard\"] + derniere[\"retard\"]\nprint(trajet)",
@@ -481,7 +481,7 @@
   },
   {
     "titre": "La facture",
-    "consigne": "Chaque article du panier a deux nombres : la quantité, puis le prix. Fabrique facture, un dictionnaire avec trois clés : total (la somme pour les deux articles), tva (20 % du total) et a_payer (le total plus la TVA). Affiche le montant à payer.",
+    "consigne": "Chaque article du panier a deux nombres : la quantité, puis le prix. Fabriquer facture, un dictionnaire avec trois clés : total (la somme pour les deux articles), tva (20 % du total) et a_payer (le total plus la TVA). Afficher le montant à payer.",
     "indice": null,
     "code": "panier = {\"palette\": [3, 10], \"carton\": [2, 25]}\n",
     "solution": "panier = {\"palette\": [3, 10], \"carton\": [2, 25]}\npalette = panier[\"palette\"]\ncarton = panier[\"carton\"]\ntotal = palette[0] * palette[1] + carton[0] * carton[1]\ntva = total * 20 / 100\nfacture = {\"total\": total, \"tva\": tva, \"a_payer\": total + tva}\nprint(facture[\"a_payer\"])",

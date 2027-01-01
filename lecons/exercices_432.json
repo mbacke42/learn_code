@@ -1,7 +1,7 @@
 [
  {
   "titre": "Trois seuils",
-  "consigne": "Construis alertes, puis lance-la trois fois, avec les seuils 0, 10 et 30, dans des conteneurs qui disparaissent.",
+  "consigne": "Construire alertes, puis la lancer trois fois, avec les seuils 0, 10 et 30, dans des conteneurs qui disparaissent.",
   "indice": "Trois docker run --rm -e SEUIL=… alertes",
   "code": null,
   "solution": "docker build -t alertes .\ndocker run --rm -e SEUIL=0 alertes\ndocker run --rm -e SEUIL=10 alertes\ndocker run --rm -e SEUIL=30 alertes",
@@ -22,7 +22,7 @@
  },
  {
   "titre": "Voir les variables d'un conteneur",
-  "consigne": "Lance en arrière-plan une base PostgreSQL 16 appelée base, avec le mot de passe secret.\nAffiche ensuite ses variables d'environnement avec docker exec base env.",
+  "consigne": "Lancer en arrière-plan une base PostgreSQL 16 appelée base, avec le mot de passe secret.\nAfficher ensuite ses variables d'environnement avec docker exec base env.",
   "indice": "docker exec base env",
   "code": null,
   "solution": "docker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base env",

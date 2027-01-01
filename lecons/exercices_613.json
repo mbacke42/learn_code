@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le taux d'invention",
-  "consigne": "Reprends la leçon, et range dans taux_invention la part des réponses du modèle seul qui sont des inventions. Affiche-le.",
+  "consigne": "Reprendre la leçon, et ranger dans taux_invention la part des réponses du modèle seul qui sont des inventions. L'afficher.",
   "indice": "resultats[resultats[\"version\"] == \"sans RAG\"], puis (… == \"invention\").mean()",
   "code": null,
   "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nsans = resultats[resultats[\"version\"] == \"sans RAG\"]\ntaux_invention = (sans[\"verdict\"] == \"invention\").mean()\nprint(taux_invention)",
@@ -24,7 +24,7 @@
  },
  {
   "titre": "Plusieurs bonnes réponses",
-  "consigne": "Une même réponse peut s'écrire de plusieurs façons. Écris noter_plusieurs(reponse, attendus) : « juste » si l'un des textes de la liste attendus est dans la réponse (sans tenir compte des majuscules), sinon « abstention » ou « invention », comme noter.",
+  "consigne": "Une même réponse peut s'écrire de plusieurs façons. Écrire noter_plusieurs(reponse, attendus) : « juste » si l'un des textes de la liste attendus est dans la réponse (sans tenir compte des majuscules), sinon « abstention » ou « invention », comme noter.",
   "indice": "any(a.lower() in reponse.lower() for a in attendus)",
   "code": null,
   "solution": "def noter_plusieurs(reponse, attendus):\n    if any(a.lower() in reponse.lower() for a in attendus):\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\nprint(noter_plusieurs(\"Il faut un certificat ADR.\", [\"ADR\", \"certificat de formation ADR\"]))",
@@ -56,8 +56,8 @@
  },
  {
   "titre": "Ce que coûte une évaluation",
-  "consigne": "Range dans cout le coût total des 16 appels de l'évaluation (8 sans RAG, 8 avec). Affiche-le.",
-  "indice": "Additionne .cout au lieu de .texte.",
+  "consigne": "Ranger dans cout le coût total des 16 appels de l'évaluation (8 sans RAG, 8 avec). L'afficher.",
+  "indice": "Additionner .cout au lieu de .texte.",
   "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\n",
   "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\ncout = 0.0\nfor cas in jeu:\n    cout += llm.repondre(cas[\"question\"]).cout\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(cas[\"question\"], k=3)))\n    cout += llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {cas['question']}\").cout\nprint(cout)",
   "pourquoi": "On lance l'évaluation à chaque changement : son coût compte aussi. Avec 500 questions et un gros modèle, il devient un vrai poste de dépense.",
@@ -68,7 +68,7 @@
     "cout"
    ],
    "aides": {
-    "cout": "Additionne le .cout des 16 réponses."
+    "cout": "Additionner le .cout des 16 réponses."
    },
    "bravo": "C'est juste.",
    "contient": [],
@@ -79,11 +79,11 @@
  },
  {
   "titre": "Des questions pièges",
-  "consigne": "Un jeu de test doit contenir des questions sans réponse. Pose à l'assistant RAG les 3 questions de la liste pieges, note chaque réponse avec l'attendu « Je ne sais pas », et range les 3 verdicts dans verdicts.",
+  "consigne": "Un jeu de test doit contenir des questions sans réponse. Poser à l'assistant RAG les 3 questions de la liste pieges, note chaque réponse avec l'attendu « Je ne sais pas », et ranger les 3 verdicts dans verdicts.",
   "indice": "[noter(assistant(q), \"Je ne sais pas\") for q in pieges]",
   "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\npieges = [\"Quel est le salaire d'un chauffeur ?\", \"Qui est le directeur de l'entreprise ?\", \"Quel est le numéro de téléphone du dépôt de Reims ?\"]\n",
   "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\npieges = [\"Quel est le salaire d'un chauffeur ?\", \"Qui est le directeur de l'entreprise ?\", \"Quel est le numéro de téléphone du dépôt de Reims ?\"]\nverdicts = [noter(assistant(q), \"Je ne sais pas\") for q in pieges]\nprint(verdicts)",
-  "pourquoi": "Regarde la question du téléphone : l'assistant répond avec un passage sur le dépôt de Reims qui ne contient aucun numéro. Une question piège bien choisie révèle un défaut que les questions ordinaires cachent.",
+  "pourquoi": "Regarder la question du téléphone : l'assistant répond avec un passage sur le dépôt de Reims qui ne contient aucun numéro. Une question piège bien choisie révèle un défaut que les questions ordinaires cachent.",
   "exercice": {
    "entrees": {},
    "attendus": {
@@ -103,7 +103,7 @@
  },
  {
   "titre": "Les mêmes questions, autrement dit",
-  "consigne": "Les utilisateurs ne posent jamais la question comme dans le jeu de test. Pose à l'assistant les 6 reformulations de la liste (question, attendu), et range dans exactitude_reformulee la part de réponses justes.",
+  "consigne": "Les utilisateurs ne posent jamais la question comme dans le jeu de test. Poser à l'assistant les 6 reformulations de la liste (question, attendu), et ranger dans exactitude_reformulee la part de réponses justes.",
   "indice": "sum(noter(assistant(q), a) == \"juste\" for q, a in reformulations) / len(reformulations)",
   "code": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\nreformulations = [(\"Au bout de combien de minutes parle-t-on de retard ?\", \"15 minutes\"), (\"Le client a combien de jours pour ses réserves ?\", \"3 jours\"),\n                  (\"Quelle température pour les surgelés ?\", \"−18 °C\"), (\"Pour les produits dangereux, quel certificat ?\", \"ADR\"),\n                  (\"Tagnon ouvre à quelle heure ?\", \"5 h\"), (\"Délai de réponse à une réclamation ?\", \"48 heures\")]\n",
   "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\nreformulations = [(\"Au bout de combien de minutes parle-t-on de retard ?\", \"15 minutes\"), (\"Le client a combien de jours pour ses réserves ?\", \"3 jours\"),\n                  (\"Quelle température pour les surgelés ?\", \"−18 °C\"), (\"Pour les produits dangereux, quel certificat ?\", \"ADR\"),\n                  (\"Tagnon ouvre à quelle heure ?\", \"5 h\"), (\"Délai de réponse à une réclamation ?\", \"48 heures\")]\njustes = sum(noter(assistant(q), a) == \"juste\" for q, a in reformulations)\nexactitude_reformulee = justes / len(reformulations)\nprint(exactitude_reformulee)",
@@ -126,7 +126,7 @@
  },
  {
   "titre": "Le bilan en pourcentages",
-  "consigne": "Reprends la leçon, puis range dans bilan le tableau pd.crosstab(resultats[\"version\"], resultats[\"verdict\"], normalize=\"index\") : la part de chaque verdict pour chaque version. Range dans juste_rag la part de « juste » de la version RAG.",
+  "consigne": "Reprendre la leçon, puis ranger dans bilan le tableau pd.crosstab(resultats[\"version\"], resultats[\"verdict\"], normalize=\"index\") : la part de chaque verdict pour chaque version. Ranger dans juste_rag la part de « juste » de la version RAG.",
   "indice": "bilan.loc[\"RAG\", \"juste\"]",
   "code": null,
   "solution": "import ia\nimport json\nimport pandas as pd\nllm = ia.LLM()\nbase = ia.BaseVectorielle()\nfor nom, texte in ia.lire_procedures().items():\n    base.ajouter(ia.decouper(texte), nom)\ndef assistant(question):\n    contexte = \"\\n\".join(f\"[{i + 1}] {p['texte']}\" for i, p in enumerate(base.chercher(question, k=3)))\n    return llm.repondre(f\"Réponds seulement avec le contexte. Si la réponse n'y est pas, réponds « Je ne sais pas ». Cite ta source.\\nContexte :\\n{contexte}\\nQuestion : {question}\").texte\ndef noter(reponse, attendu):\n    if attendu in reponse:\n        return \"juste\"\n    if \"je ne sais pas\" in reponse.lower():\n        return \"abstention\"\n    return \"invention\"\njeu = json.load(open(\"donnees/ia/jeu_test.json\", encoding=\"utf-8\"))\nlignes = []\nfor cas in jeu:\n    lignes.append({\"version\": \"sans RAG\", \"question\": cas[\"question\"], \"verdict\": noter(llm.repondre(cas[\"question\"]).texte, cas[\"attendu\"])})\n    lignes.append({\"version\": \"RAG\", \"question\": cas[\"question\"], \"verdict\": noter(assistant(cas[\"question\"]), cas[\"attendu\"])})\nresultats = pd.DataFrame(lignes)\nbilan = pd.crosstab(resultats[\"version\"], resultats[\"verdict\"], normalize=\"index\")\njuste_rag = bilan.loc[\"RAG\", \"juste\"]\nprint(bilan)\nprint(juste_rag)",

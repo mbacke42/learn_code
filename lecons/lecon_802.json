@@ -22,9 +22,9 @@
  "numero": 2,
  "titre": "Comment désigner un fichier depuis n'importe où ?",
  "sujet": "Chemins absolus et relatifs, .., ~",
- "intro": "Un chemin dit où trouver un fichier. Un chemin relatif part de là où tu es : donnees/clients.csv. Un chemin absolu part de la racine, il marche de partout : /home/eleve/projet_livraisons/donnees/clients.csv. Deux raccourcis : .. veut dire « le dossier au-dessus », et ~ veut dire « mon dossier personnel ». C'est exactement ce qu'on écrit dans pd.read_csv(\"donnees/livraisons.csv\").",
+ "intro": "Un chemin dit où trouver un fichier. Un chemin relatif part de là où on est : donnees/clients.csv. Un chemin absolu part de la racine, il marche de partout : /home/eleve/projet_livraisons/donnees/clients.csv. Deux raccourcis : .. veut dire « le dossier au-dessus », et ~ veut dire « mon dossier personnel ». C'est exactement ce qu'on écrit dans pd.read_csv(\"donnees/livraisons.csv\").",
  "deja": "pwd, ls et cd (leçon précédente).",
- "nouveau": "Les chemins relatifs et absolus, .. pour remonter, ~ pour ton dossier personnel.",
+ "nouveau": "Les chemins relatifs et absolus, .. pour remonter, ~ pour le dossier personnel.",
  "code": "cd projet_livraisons/donnees\npwd\ncd ..\npwd\ncd ../Telechargements\nls\ncd ~/projet_livraisons\nls /home/eleve/Telechargements",
  "explications": {
   "1": {
@@ -35,14 +35,14 @@
   "2": {
    "fr": "Où on est : tout en bas.",
    "morceaux": [],
-   "sans": "tu ne sais pas où tu es."
+   "sans": "on ne sait pas où on est."
   },
   "3": {
    "fr": "On remonte d'un cran.",
    "morceaux": [
     [
      "..",
-     "le dossier parent, celui qui contient celui où tu es"
+     "le dossier parent, celui qui contient celui où on est"
     ]
    ],
    "sans": "on resterait dans donnees."
@@ -50,7 +50,7 @@
   "4": {
    "fr": "On est revenu dans projet_livraisons.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas la remontée."
+   "sans": "on ne vérifie pas la remontée."
   },
   "5": {
    "fr": "On remonte puis on redescend ailleurs, en une seule commande.",
@@ -65,34 +65,34 @@
   "6": {
    "fr": "On est bien dans Telechargements.",
    "morceaux": [],
-   "sans": "tu ne vois pas où tu as atterri."
+   "sans": "on ne voit pas où on a atterri."
   },
   "7": {
-   "fr": "Un chemin qui part de ton dossier personnel : il marche d'où que tu sois.",
+   "fr": "Un chemin qui part du dossier personnel : il marche d'où qu'on soit.",
    "morceaux": [
     [
      "~",
-     "ton dossier personnel, /home/eleve"
+     "le dossier personnel, /home/eleve"
     ]
    ],
-   "sans": "il faudrait savoir où tu es pour écrire le chemin."
+   "sans": "il faudrait savoir où on est pour écrire le chemin."
   },
   "8": {
    "fr": "Un chemin absolu : il commence par /, il décrit tout le trajet depuis la racine.",
    "morceaux": [
     [
      "/home/eleve/…",
-     "le même chemin d'où que tu le tapes"
+     "le même chemin d'où qu'on le tape"
     ]
    ],
-   "sans": "tu ne verrais pas Telechargements depuis le projet."
+   "sans": "on ne verrait pas Telechargements depuis le projet."
   }
  },
  "deviner": [
   {
    "avant": "Tu es dans ~/projet_livraisons/donnees.",
    "ligne": "cd ..",
-   "question": "Où arrives-tu ?",
+   "question": "Où arrive-t-on ?",
    "choix": [
     [
      "~",
@@ -116,7 +116,7 @@
    "choix": [
     [
      "On voit les CSV",
-     "Non : un chemin relatif part de là où tu es."
+     "Non : un chemin relatif part de là où on est."
     ],
     [
      "Une erreur",
@@ -136,7 +136,7 @@
    "choix": [
     [
      "Ça marche",
-     "Non : le chemin est relatif au dossier où tu lances le script."
+     "Non : le chemin est relatif au dossier où on lance le script."
     ],
     [
      "FileNotFoundError",
@@ -151,7 +151,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les chemins.",
+  "consigne": "Compléter les chemins.",
   "code": "cd projet_livraisons/donnees\npwd\ncd ___\npwd\ncd ___/Telechargements\nls\ncd ___/projet_livraisons\nls ___/Telechargements",
   "trous": [
    {
@@ -170,16 +170,16 @@
     "ok": [
      "~"
     ],
-    "indice": "Le raccourci pour ton dossier personnel."
+    "indice": "Le raccourci pour le dossier personnel."
    },
    {
     "ok": [
      "/home/eleve"
     ],
-    "indice": "Un chemin absolu commence par la racine et ton dossier personnel."
+    "indice": "Un chemin absolu commence par la racine et le dossier personnel."
    }
   ],
-  "bravo": "C'est juste : relatif, absolu, .., ~ : tu sais désigner n'importe quel fichier."
+  "bravo": "C'est juste : relatif, absolu, .., ~ : on sait désigner n'importe quel fichier."
  },
  "reparer": [
   {
@@ -207,14 +207,14 @@
     "pieges": [
      [
       "cd Telechargements\nls ../projet_livraisons/donnees",
-      "Juste aussi, mais essaie avec ~ au début : ce chemin-là marche d'où que tu sois."
+      "Juste aussi, mais essaie avec ~ au début : ce chemin-là marche d'où qu'on soit."
      ]
     ]
    }
   }
  ],
  "ecrire": {
-  "consigne": "Va dans ~/Telechargements. Puis, sans en bouger, liste le dossier donnees du projet avec un chemin relatif (qui commence par ..), puis avec un chemin absolu (qui commence par /).",
+  "consigne": "Aller dans ~/Telechargements. Puis, sans en bouger, liste le dossier donnees du projet avec un chemin relatif (qui commence par ..), puis avec un chemin absolu (qui commence par /).",
   "indices": [
    "Relatif : ../projet_livraisons/donnees",
    "Absolu : /home/eleve/projet_livraisons/donnees"

@@ -30,7 +30,7 @@
    "sans": "key=retard plante."
   },
   "4": {
-   "fr": "Renvoie le retard d'une livraison.",
+   "fr": "Renvoyer le retard d'une livraison.",
    "morceaux": [
     [
      "l[1]",
@@ -40,7 +40,7 @@
    "sans": "la fonction renvoie None et le tri plante."
   },
   "6": {
-   "fr": "Trie selon ce que renvoie retard pour chaque livraison.",
+   "fr": "Trier selon ce que renvoie retard pour chaque livraison.",
    "morceaux": [
     [
      "key=retard",
@@ -68,7 +68,7 @@
    "sans": "pires n'existe pas."
   },
   "8": {
-   "fr": "Garde les livraisons dont la règle répond vrai.",
+   "fr": "Garder les livraisons dont la règle répond vrai.",
    "morceaux": [
     [
      "filter(règle, liste)",
@@ -148,7 +148,7 @@
     ],
     [
      "Il donne la fonction à app.get, qui l'enregistre comme guichet",
-     "Oui : c'est comme écrire prevoir = app.get(\"/prevoir\")(prevoir). Un décorateur reçoit ta fonction et la renvoie, enregistrée ou emballée."
+     "Oui : c'est comme écrire prevoir = app.get(\"/prevoir\")(prevoir). Un décorateur reçoit la fonction et la renvoie, enregistrée ou emballée."
     ],
     [
      "Il l'exécute tout de suite",
@@ -159,7 +159,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les deux tris.",
+  "consigne": "Compléter les deux tris.",
   "code": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\n\ndef retard(l):\n    return l[1]\n\ntriees = sorted(livraisons, key=___)\npires = sorted(livraisons, key=___ l: l[1], reverse=___)\nen_retard = list(filter(lambda l: l[1] > 10, livraisons))\nprint(triees[0], pires[0], len(en_retard))",
   "trous": [
    {
@@ -185,7 +185,7 @@
  },
  "reparer": [
   {
-   "consigne": "Le tri plante. Lis l'erreur : que reçoit vraiment sorted ?",
+   "consigne": "Le tri plante. Lire l'erreur : que reçoit vraiment sorted ?",
    "code": "livraisons = [(\"Reims\", 12), (\"Lyon\", 45), (\"Lille\", 0)]\n\ndef retard(l):\n    return l[1]\n\ntriees = sorted(livraisons, key=retard())\nprint(triees)",
    "exercice": {
     "entrees": {},
@@ -231,7 +231,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "colis est une liste de dictionnaires. Range dans ordre les colis du plus lourd au plus léger (sorted avec une lambda), et dans lourds la liste des id des colis de plus de 2 kg, dans l'ordre de départ. Affiche l'id du plus lourd et lourds.",
+  "consigne": "colis est une liste de dictionnaires. Ranger dans ordre les colis du plus lourd au plus léger (sorted avec une lambda), et dans lourds la liste des id des colis de plus de 2 kg, dans l'ordre de départ. Afficher l'id du plus lourd et lourds.",
   "code": "colis = [{\"id\": \"P1\", \"poids\": 3.5}, {\"id\": \"P2\", \"poids\": 0.8}, {\"id\": \"P3\", \"poids\": 12.0}, {\"id\": \"P4\", \"poids\": 2.4}]\n",
   "indices": [
    "ordre = sorted(colis, key=lambda c: c[\"poids\"], reverse=True)",
@@ -273,7 +273,7 @@
    "requis": [
     [
      "key\\s*=\\s*lambda",
-     "Trie avec sorted(colis, key=lambda c: …)."
+     "Trier avec sorted(colis, key=lambda c: …)."
     ]
    ],
    "solution": "colis = [{\"id\": \"P1\", \"poids\": 3.5}, {\"id\": \"P2\", \"poids\": 0.8}, {\"id\": \"P3\", \"poids\": 12.0}, {\"id\": \"P4\", \"poids\": 2.4}]\nordre = sorted(colis, key=lambda c: c[\"poids\"], reverse=True)\nlourds = [c[\"id\"] for c in colis if c[\"poids\"] > 2]\nprint(ordre[0][\"id\"], lourds)"

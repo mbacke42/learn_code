@@ -1,7 +1,7 @@
 [
  {
   "titre": "Garder la trace de la fusion",
-  "consigne": "Rapatrie la branche rapport dans main en forçant un commit de fusion, même si une avance rapide serait possible. Garde le message proposé.",
+  "consigne": "Rapatrier la branche rapport dans main en forçant un commit de fusion, même si une avance rapide serait possible. Garder le message proposé.",
   "indice": "git merge --no-ff --no-edit rapport",
   "solution": "git merge --no-ff --no-edit rapport",
   "pourquoi": "--no-ff garde dans l'historique la trace qu'il y a eu une branche : certaines équipes l'imposent.",
@@ -17,10 +17,10 @@
  },
  {
   "titre": "Fusionner, puis voir le dessin",
-  "consigne": "Rapatrie essai-mediane dans main (tu es sur main), puis affiche l'historique dessiné des 3 derniers commits.",
+  "consigne": "Rapatrier essai-mediane dans main (on est sur main), puis affiche l'historique dessiné des 3 derniers commits.",
   "indice": "git merge essai-mediane, puis git log --oneline --graph -n 3",
   "solution": "git merge essai-mediane\ngit log --oneline --graph -n 3",
-  "pourquoi": "Ici, main n'avait pas bougé : avance rapide, et le dessin reste une ligne droite.",
+  "pourquoi": "Ici, main n'avait pas bougé : avancer rapide, et le dessin reste une ligne droite.",
   "exercice": {
    "git": true,
    "solution": "git merge essai-mediane\ngit log --oneline --graph -n 3",

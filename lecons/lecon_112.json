@@ -10,7 +10,7 @@
  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nprint(commandes.head(3))\ntaille = commandes.shape\ncolonnes = list(commandes.columns)\nprint(taille, colonnes)",
  "explications": {
   "1": {
-   "fr": "Charge Pandas, la bibliothèque des tableaux de données.",
+   "fr": "Charger Pandas, la bibliothèque des tableaux de données.",
    "morceaux": [
     [
      "as pd",
@@ -38,7 +38,7 @@
    "sans": "commandes n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Affiche les trois premières lignes.",
+   "fr": "Afficher les trois premières lignes.",
    "morceaux": [
     [
      "head",
@@ -53,10 +53,10 @@
      "le numéro des lignes, appelé index"
     ]
    ],
-   "sans": "tu travailles sans avoir regardé tes données : c'est comme ça qu'on rate un problème."
+   "sans": "on travaille sans avoir regardé les données : c'est comme ça qu'on rate un problème."
   },
   "5": {
-   "fr": "Demande la taille du tableau.",
+   "fr": "Demander la taille du tableau.",
    "morceaux": [
     [
      "shape",
@@ -70,7 +70,7 @@
    "sans": "taille n'existe pas, et le dernier print plante."
   },
   "6": {
-   "fr": "Récupère le nom des colonnes.",
+   "fr": "Récupérer le nom des colonnes.",
    "morceaux": [
     [
      "commandes.columns",
@@ -84,21 +84,21 @@
    "sans": "colonnes n'existe pas, et le dernier print plante."
   },
   "7": {
-   "fr": "Affiche la taille et les colonnes.",
+   "fr": "Afficher la taille et les colonnes.",
    "morceaux": [
     [
      "(8, 4)",
      "8 lignes et 4 colonnes"
     ]
    ],
-   "sans": "tout est calculé, mais tu ne vois rien."
+   "sans": "tout est calculé, mais on ne voit rien."
   }
  },
  "deviner": [
   {
    "avant": "Un tableau affiche shape = (200, 6).",
    "ligne": "(200, 6)",
-   "question": "Que sais-tu ?",
+   "question": "Que sait-on ?",
    "choix": [
     [
      "200 lignes et 6 colonnes",
@@ -118,7 +118,7 @@
   {
    "avant": "Le fichier contient 8 lignes de données.",
    "ligne": "commandes.head()",
-   "question": "Combien de lignes vois-tu ?",
+   "question": "Combien de lignes voit-on ?",
    "choix": [
     [
      "1",
@@ -210,7 +210,7 @@
  },
  "reparer": [
   {
-   "consigne": "Python ne trouve pas le fichier. Lis le message et corrige.",
+   "consigne": "Python ne trouve pas le fichier. Lire le message et corriger.",
    "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commande.csv\")\nnombre = len(commandes)\nprint(nombre)",
    "exercice": {
     "entrees": {},
@@ -275,7 +275,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis le fichier donnees/commandes.csv dans un tableau appelé commandes. Range son nombre de lignes dans nombre et la liste de ses colonnes dans colonnes. Affiche nombre.",
+  "consigne": "Lire le fichier donnees/commandes.csv dans un tableau appelé commandes. Ranger son nombre de lignes dans nombre et la liste de ses colonnes dans colonnes. Afficher nombre.",
   "indices": [
    "Les deux premières lignes : import pandas as pd, puis commandes = pd.read_csv(\"donnees/commandes.csv\")",
    "nombre = commandes.shape[0], ou len(commandes)",
@@ -319,7 +319,7 @@
      "message": "4, c'est le nombre de colonnes. Les lignes sont à la position 0 de shape."
     }
    ],
-   "bravo": "C'est juste : tu sais ouvrir un fichier de données.",
+   "bravo": "C'est juste : on sait ouvrir un fichier de données.",
    "fichiers": [
     "donnees/commandes.csv"
    ]

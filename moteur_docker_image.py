@@ -165,7 +165,7 @@ def installer(demandes, deja):
             raise Echec("Le paquet pip ne s'appelle pas sklearn mais scikit-learn : on écrit import sklearn dans le code, mais pip install scikit-learn.",
                         "error: subprocess-exited-with-error\n  The 'sklearn' PyPI package is deprecated, use 'scikit-learn'\n  rather than 'sklearn' for pip commands.")
         if n not in PAQUETS:
-            raise Echec(f"pip ne trouve aucun paquet « {nom} ». Vérifie son nom exact sur pypi.org.",
+            raise Echec(f"pip ne trouve aucun paquet « {nom} ». Vérifier son nom exact sur pypi.org.",
                         f"ERROR: Could not find a version that satisfies the requirement {nom} (from versions: none)\nERROR: No matching distribution found for {nom}")
         v0, taille, deps, s = PAQUETS[n]
         v = version or v0

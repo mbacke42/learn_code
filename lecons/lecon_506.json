@@ -7,7 +7,7 @@
   "intro": "Pour apprendre, un réseau doit savoir à quel point il se trompe. Ce nombre s'appelle la perte (ou le coût). En régression, on prend souvent l'erreur quadratique (MSE). En classification, la log loss punit très fort une réponse fausse donnée avec assurance.",
   "deja": "Le perceptron, qui compte seulement ses fautes.",
   "nouveau": "La MSE, la log loss (entropie croisée binaire), et l'entropie croisée à plusieurs classes avec softmax.",
-  "objectif": "Compare les deux courbes : quand le neurone répond 0,01 alors que la bonne réponse est 1, la MSE reste sous 1, mais la log loss monte à 4,6.",
+  "objectif": "Comparer les deux courbes : quand le neurone répond 0,01 alors que la bonne réponse est 1, la MSE reste sous 1, mais la log loss monte à 4,6.",
   "code": "from math import log\n\nvrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** 2\n    erreur_log = -(vrai * log(p) + (1 - vrai) * log(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.append(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
   "dessin": {
     "suivre": [
@@ -41,7 +41,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe le logarithme.",
+      "fr": "Importer le logarithme.",
       "morceaux": [
         [
           "log",
@@ -133,7 +133,7 @@
       "sans": "pas de log loss."
     },
     "10": {
-      "fr": "Range l'erreur quadratique.",
+      "fr": "Ranger l'erreur quadratique.",
       "morceaux": [
         [
           "append",
@@ -143,7 +143,7 @@
       "sans": "elle est perdue."
     },
     "11": {
-      "fr": "Range la log loss.",
+      "fr": "Ranger la log loss.",
       "morceaux": [
         [
           "append",
@@ -153,24 +153,24 @@
       "sans": "elle est perdue."
     },
     "12": {
-      "fr": "Affiche les MSE.",
+      "fr": "Afficher les MSE.",
       "morceaux": [
         [
           "0.98",
           "le pire cas, p = 0,01 : moins de 1"
         ]
       ],
-      "sans": "tu ne les vois pas."
+      "sans": "on ne les voit pas."
     },
     "13": {
-      "fr": "Affiche les log loss.",
+      "fr": "Afficher les log loss.",
       "morceaux": [
         [
           "4.6",
           "le pire cas : presque 5 fois plus que la MSE"
         ]
       ],
-      "sans": "tu ne les vois pas."
+      "sans": "on ne les voit pas."
     }
   },
   "deviner": [
@@ -256,7 +256,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le calcul des deux pertes.",
+    "consigne": "Compléter le calcul des deux pertes.",
     "code": "from math import log\n\nvrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** ___\n    erreur_log = -(vrai * log(p) + (1 - vrai) * ___(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.___(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
     "trous": [
       {
@@ -282,7 +282,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante dès le premier tour. Répare-le.",
+      "consigne": "Ce code plante dès le premier tour. Le réparer.",
       "code": "vrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** 2\n    erreur_log = -(vrai * log(p) + (1 - vrai) * log(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.append(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
       "exercice": {
         "entrees": {
@@ -361,7 +361,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais ses pertes sont négatives. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais ses pertes sont négatives. Trouver pourquoi.",
       "code": "from math import log\n\nvrai = 1\nprobas = [0.99, 0.9, 0.7, 0.5, 0.3, 0.1, 0.01]\nliste_mse = []\nliste_log = []\nfor p in probas:\n    erreur_mse = (vrai - p) ** 2\n    erreur_log = (vrai * log(p) + (1 - vrai) * log(1 - p))\n    liste_mse.append(erreur_mse)\n    liste_log.append(erreur_log)\nprint(liste_mse)\nprint(liste_log)",
       "exercice": {
         "entrees": {
@@ -455,7 +455,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Trois classes. Le réseau donne les scores = [2.0, 1.0, 0.1], et la bonne classe est classe = 0. Transforme les scores en probabilités avec softmax : chaque exp(score) divisé par la somme des exp(score). Range-les dans la liste probas. Puis calcule l'entropie croisée : perte = -log(probas[classe]).",
+    "consigne": "Trois classes. Le réseau donne les scores = [2.0, 1.0, 0.1], et la bonne classe est classe = 0. Transformer les scores en probabilités avec softmax : chaque exp(score) divisé par la somme des exp(score). Les ranger dans la liste probas. Puis calcule l'entropie croisée : perte = -log(probas[classe]).",
     "indices": [
       "from math import exp, log",
       "Une boucle pour la somme des exp(s), puis une autre pour remplir probas.",

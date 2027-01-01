@@ -5,12 +5,12 @@
  "numero": 5,
  "type": "projet",
  "titre": "Mini-projet : interroger un fichier",
- "intro": "On te donne un fichier que tu n'as jamais vu. À toi de l'ouvrir, de le regarder, puis de répondre à quatre questions.",
+ "intro": "On donne un fichier qu'on n'a jamais vu. Il reste à l'ouvrir, de le regarder, puis de répondre à quatre questions.",
  "deja": "Ouvrir un fichier, choisir des colonnes, filtrer des lignes.",
  "nouveau": "Enchaîner ces gestes pour répondre à une vraie question.",
  "ecrire": {
-  "titre": "À toi de jouer",
-  "consigne": "Le fichier donnees/tournees.csv contient les tournées de trois chauffeurs. Commence par regarder ses premières lignes avec head. Ton programme doit marcher aussi avec un autre fichier du même genre.",
+  "titre": "À faire",
+  "consigne": "Le fichier donnees/tournees.csv contient les tournées de trois chauffeurs. Commencer par regarder ses premières lignes avec head. Le programme doit marcher aussi avec un autre fichier du même genre.",
   "code": "import pandas as pd\n\ntournees = pd.read_csv(\"donnees/tournees.csv\")\nprint(tournees.head())\n",
   "objectifs": [
    [
@@ -97,10 +97,10 @@
     {
      "nom": "part_graves",
      "valeur": 0.25,
-     "message": "0.25, c'est une part sur 1. Multiplie par 100 pour avoir un pourcentage."
+     "message": "0.25, c'est une part sur 1. Multiplier par 100 pour avoir un pourcentage."
     }
    ],
-   "bravo": "Bravo, l'étape « Les tableaux » est terminée. Ton programme répond aussi juste avec un autre fichier : je l'ai essayé.",
+   "bravo": "Bravo, l'étape « Les tableaux » est terminée. Le programme répond aussi juste avec un autre fichier : c'est vérifié.",
    "fichiers": [
     "donnees/tournees.csv"
    ]

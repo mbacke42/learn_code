@@ -40,7 +40,7 @@
      "le dictionnaire des variables, côté Python"
     ]
    ],
-   "sans": "tu ne vois pas la valeur par défaut."
+   "sans": "on ne voit pas la valeur par défaut."
   },
   "3": {
    "fr": "Même image, autre réglage : -e SEUIL=5 remplace la valeur par défaut, pour ce conteneur seulement.",
@@ -82,7 +82,7 @@
      "la requête à exécuter"
     ]
    ],
-   "sans": "tu ne vérifies pas que la base répond."
+   "sans": "on ne vérifie pas que la base répond."
   }
  },
  "deviner": [
@@ -148,7 +148,7 @@
   }
  ],
  "completer": {
-  "consigne": "Lance alertes avec un seuil de 20.",
+  "consigne": "Lancer alertes avec un seuil de 20.",
   "code": "docker build -t alertes .\ndocker run --rm ___ ___=20 alertes",
   "trous": [
    {
@@ -169,7 +169,7 @@
  },
  "reparer": [
   {
-   "consigne": "La base s'arrête juste après son lancement. Lis ses messages, puis corrige le lancement.",
+   "consigne": "La base s'arrête juste après son lancement. Lire ses messages, puis corriger le lancement.",
    "code": "docker run -d --name base postgres:16\ndocker logs base",
    "exercice": {
     "docker": true,
@@ -205,7 +205,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Construis l'image alertes et lance-la avec un seuil de 10, dans un conteneur qui disparaît.\nLance ensuite une base PostgreSQL 16 en arrière-plan, appelée stock, avec le mot de passe motdepasse et une base nommée livraisons.",
+  "consigne": "Construire l'image alertes et la lancer avec un seuil de 10, dans un conteneur qui disparaît.\nLancer ensuite une base PostgreSQL 16 en arrière-plan, appelée stock, avec le mot de passe motdepasse et une base nommée livraisons.",
   "indices": [
    "docker run --rm -e SEUIL=10 alertes",
    "docker run -d --name stock -e POSTGRES_PASSWORD=motdepasse -e POSTGRES_DB=livraisons postgres:16"

@@ -4,13 +4,13 @@
   "etape": 1,
   "numero": 4,
   "titre": "Comment décider s'il y a un retard ?",
-  "intro": "Avec if, ton code choisit quoi faire selon la situation.",
+  "intro": "Avec if, le code choisit quoi faire selon la situation.",
   "deja": "Les variables, les listes et les dictionnaires.",
   "nouveau": "Poser une question à Python, et exécuter certaines lignes seulement si c'est vrai.",
   "code": "retard = 25\nif retard > 30:\n    statut = \"gros retard\"\nelif retard > 0:\n    statut = \"petit retard\"\nelse:\n    statut = \"à l'heure\"\nprint(statut)",
   "explications": {
     "1": {
-      "fr": "Range le retard, en minutes.",
+      "fr": "Ranger le retard, en minutes.",
       "morceaux": [
         [
           "retard",
@@ -86,14 +86,14 @@
       "sans": "le else est vide, et Python refuse le code."
     },
     "8": {
-      "fr": "Affiche le statut à l'écran.",
+      "fr": "Afficher le statut à l'écran.",
       "morceaux": [
         [
           "pas de décalage",
           "cette ligne s'exécute dans tous les cas"
         ]
       ],
-      "sans": "le choix est fait, mais tu ne vois rien."
+      "sans": "le choix est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -124,7 +124,7 @@
       "choix": [
         [
           "Vraie",
-          "Non : « > » veut dire strictement plus grand. Pour inclure 30, écris >= 30."
+          "Non : « > » veut dire strictement plus grand. Pour inclure 30, écrire >= 30."
         ],
         [
           "Fausse",
@@ -191,7 +191,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "retard = 0\nif retard = 0:\n    statut = \"à l'heure\"\nelse:\n    statut = \"en retard\"\nprint(statut)",
       "exercice": {
         "entrees": {
@@ -252,7 +252,7 @@
           {
             "nom": "statut",
             "valeur": "petit retard",
-            "message": "45 > 0 est vrai, donc Python s'arrête là et ne pose jamais la deuxième question. Regarde l'ordre."
+            "message": "45 > 0 est vrai, donc Python s'arrête là et ne pose jamais la deuxième question. Regarder l'ordre."
           }
         ],
         "bravo": "Réparé : Python s'arrête à la première question vraie, donc la plus exigeante passe en premier."
@@ -260,10 +260,10 @@
     }
   ],
   "ecrire": {
-    "consigne": "Crée charge avec la valeur 950. Range dans statut : « trop lourd » si la charge dépasse 1000, « presque plein » si elle dépasse 800, et « ok » sinon. Puis affiche statut.",
+    "consigne": "Créer charge avec la valeur 950. Ranger dans statut : « trop lourd » si la charge dépasse 1000, « presque plein » si elle dépasse 800, et « ok » sinon. Puis affiche statut.",
     "indices": [
-      "Il te faut trois branches : if, elif, else. Chacune finit par deux-points.",
-      "Commence par la question la plus exigeante : charge > 1000",
+      "Il faut trois branches : if, elif, else. Chacune finit par deux-points.",
+      "Commencer par la question la plus exigeante : charger > 1000",
       "Dans chaque branche, une ligne décalée de 4 espaces : statut = \"...\""
     ],
     "exercice": {
@@ -311,7 +311,7 @@
         "statut"
       ],
       "erreurs": [],
-      "bravo": "C'est juste : j'ai essayé ton code avec quatre autres charges, y compris les valeurs limites."
+      "bravo": "C'est juste : j'ai essayé le code avec quatre autres charges, y compris les valeurs limites."
     }
   }
 }

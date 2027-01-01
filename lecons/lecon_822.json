@@ -47,7 +47,7 @@
    "morceaux": [
     [
      "-c",
-     "count : compte les lignes trouvées"
+     "count : compter les lignes trouvées"
     ]
    ],
    "sans": "il faudrait compter à la main."
@@ -70,7 +70,7 @@
      "garde les lignes qui ne contiennent pas le mot ; ici, l'en-tête aussi"
     ]
    ],
-   "sans": "tu ne verrais que Reims."
+   "sans": "on ne verrait que Reims."
   },
   "6": {
    "fr": "Avec le numéro de chaque ligne dans le fichier.",
@@ -80,7 +80,7 @@
      "le numéro de ligne, avant les deux-points"
     ]
    ],
-   "sans": "tu ne saurais pas où sont ces lignes."
+   "sans": "on ne saurait pas où sont ces lignes."
   }
  },
  "deviner": [
@@ -146,7 +146,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la fouille du fichier.",
+  "consigne": "Compléter la fouille du fichier.",
   "code": "cd projet_livraisons/donnees\n___ Marc livraisons.csv\ngrep ___ Marc livraisons.csv\ngrep ___ reims export_tms.csv\ngrep ___ Reims export_tms.csv\ngrep -n Tagnon export_tms.csv",
   "trous": [
    {
@@ -196,14 +196,14 @@
     "requis": [
      [
       "grep -i",
-      "Ajoute l'option -i, pour ne plus avoir à deviner les majuscules."
+      "Ajouter l'option -i, pour ne plus avoir à deviner les majuscules."
      ]
     ]
    }
   }
  ],
  "ecrire": {
-  "consigne": "Dans export_tms.csv : affiche les livraisons de Tagnon, puis le nombre de livraisons d'Awa, puis les lignes qui ne contiennent pas Champagne, avec leur numéro de ligne.",
+  "consigne": "Dans export_tms.csv : afficher les livraisons de Tagnon, puis le nombre de livraisons d'Awa, puis les lignes qui ne contiennent pas Champagne, avec leur numéro de ligne.",
   "indices": [
    "grep Tagnon export_tms.csv",
    "grep -c Awa export_tms.csv",

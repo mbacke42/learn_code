@@ -1,7 +1,7 @@
 [
  {
   "titre": "Une nouvelle liste",
-  "consigne": "Écris doubler(valeurs), qui renvoie une nouvelle liste avec chaque valeur multipliée par 2. La liste reçue ne doit pas changer.",
+  "consigne": "Écrire doubler(valeurs), qui renvoie une nouvelle liste avec chaque valeur multipliée par 2. La liste reçue ne doit pas changer.",
   "indice": "resultat = [], une boucle, resultat.append(v * 2), return resultat.",
   "code": "def doubler(valeurs):\n    pass\n",
   "solution": "def doubler(valeurs):\n    resultat = []\n    for v in valeurs:\n        resultat.append(v * 2)\n    return resultat\n",
@@ -39,7 +39,7 @@
  },
  {
   "titre": "Ne plus dépendre de dehors",
-  "consigne": "convertir utilise taux, une variable de dehors. Change-la pour qu'elle reçoive le taux : convertir(montant, taux).",
+  "consigne": "convertir utilise taux, une variable de dehors. La changer pour qu'elle reçoive le taux : convertir(montant, taux).",
   "indice": "def convertir(montant, taux): return montant * taux. La variable taux de dehors ne sert plus.",
   "code": "taux = 1.1\n\ndef convertir(montant):\n    return montant * taux\n",
   "solution": "def convertir(montant, taux):\n    return montant * taux\n",
@@ -67,7 +67,7 @@
  },
  {
   "titre": "Modifier exprès",
-  "consigne": "Parfois on veut modifier la liste reçue, comme le fait list.append. Écris enregistrer(retards, r), qui ajoute r à la liste reçue et ne renvoie rien.",
+  "consigne": "Parfois on veut modifier la liste reçue, comme le fait list.append. Écrire enregistrer(retards, r), qui ajoute r à la liste reçue et ne renvoie rien.",
   "indice": "Une seule ligne : retards.append(r). Pas de return : la fonction renvoie None, et c'est voulu.",
   "code": "def enregistrer(retards, r):\n    pass\n",
   "solution": "def enregistrer(retards, r):\n    retards.append(r)\n",
@@ -99,7 +99,7 @@
  },
  {
   "titre": "Compter les villes",
-  "consigne": "Écris compter_villes(villes), qui renvoie un nouveau dictionnaire : chaque ville, puis son nombre de livraisons.",
+  "consigne": "Écrire compter_villes(villes), qui renvoie un nouveau dictionnaire : chaque ville, puis son nombre de livraisons.",
   "indice": "comptes = {}. Pour chaque ville : comptes[v] = comptes.get(v, 0) + 1. Puis return comptes.",
   "code": "def compter_villes(villes):\n    pass\n",
   "solution": "def compter_villes(villes):\n    comptes = {}\n    for v in villes:\n        comptes[v] = comptes.get(v, 0) + 1\n    return comptes\n",
@@ -139,7 +139,7 @@
  },
  {
   "titre": "Trier sans abîmer",
-  "consigne": "Écris trier_copie(retards), qui renvoie les retards du plus petit au plus grand, sans changer l'ordre de la liste reçue.",
+  "consigne": "Écrire trier_copie(retards), qui renvoie les retards du plus petit au plus grand, sans changer l'ordre de la liste reçue.",
   "indice": "sorted(retards) fabrique une nouvelle liste triée. retards.sort() trierait la liste reçue elle-même.",
   "code": "def trier_copie(retards):\n    pass\n",
   "solution": "def trier_copie(retards):\n    return sorted(retards)\n",
@@ -176,7 +176,7 @@
  },
  {
   "titre": "Normaliser une tournée",
-  "consigne": "Écris normaliser(distances), qui renvoie une nouvelle liste : chaque distance divisée par la plus grande, arrondie à 2 décimales. Liste vide : renvoie []. La liste reçue ne doit pas changer.",
+  "consigne": "Écrire normaliser(distances), qui renvoie une nouvelle liste : chaque distance divisée par la plus grande, arrondie à 2 décimales. Liste vide : renvoyer []. La liste reçue ne doit pas changer.",
   "indice": "Cas vide d'abord. Puis plus_grande = max(distances), et une nouvelle liste avec round(d / plus_grande, 2).",
   "code": "def normaliser(distances):\n    pass\n",
   "solution": "def normaliser(distances):\n    if not distances:\n        return []\n    plus_grande = max(distances)\n    return [round(d / plus_grande, 2) for d in distances]\n",

@@ -30,7 +30,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -40,7 +40,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge LOF.",
+      "fr": "Charger LOF.",
       "morceaux": [
         [
           "LocalOutlierFactor",
@@ -74,7 +74,7 @@
       "sans": "X n'existe pas, et fit plante."
     },
     "6": {
-      "fr": "Fixe les deux règles.",
+      "fr": "Fixer les deux règles.",
       "morceaux": [
         [
           "n_neighbors=15",
@@ -88,7 +88,7 @@
       "sans": "model n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Compare chaque trajet à ses voisins, puis répond.",
+      "fr": "Comparer chaque trajet à ses voisins, puis répond.",
       "morceaux": [
         [
           "la question",
@@ -106,7 +106,7 @@
       "sans": "reponses n'existe pas, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Range les scores dans le tableau.",
+      "fr": "Ranger les scores dans le tableau.",
       "morceaux": [
         [
           "le signe moins",
@@ -120,7 +120,7 @@
       "sans": "la colonne score n'existe pas, et la recherche du pire plante."
     },
     "9": {
-      "fr": "Compte les trajets signalés.",
+      "fr": "Compter les trajets signalés.",
       "morceaux": [
         [
           "reponses == -1",
@@ -134,7 +134,7 @@
       "sans": "nb_bizarres n'existe pas, et print plante."
     },
     "10": {
-      "fr": "Trouve le trajet le plus bizarre.",
+      "fr": "Trouver le trajet le plus bizarre.",
       "morceaux": [
         [
           "idxmax()",
@@ -148,14 +148,14 @@
       "sans": "pire n'existe pas, et print plante."
     },
     "11": {
-      "fr": "Affiche le nombre et le pire trajet.",
+      "fr": "Afficher le nombre et le pire trajet.",
       "morceaux": [
         [
           "à savoir",
           "bizarre ne veut pas dire faux : il faut aller vérifier"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -210,7 +210,7 @@
         ],
         [
           "Environ 40",
-          "Oui : contamination est ta décision, pas une découverte. Regarde aussi les scores."
+          "Oui : contamination est la décision, pas une découverte. Regarder aussi les scores."
         ],
         [
           "1 000",
@@ -222,7 +222,7 @@
     {
       "avant": "Le trajet le plus bizarre est 22 km en 60 minutes.",
       "ligne": "pire",
-      "question": "Que fais-tu ?",
+      "question": "Que fait-on ?",
       "choix": [
         [
           "Je le supprime tout de suite",
@@ -241,7 +241,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète LOF, avec 20 voisins.",
+    "consigne": "Compléter LOF, avec 20 voisins.",
     "code": "import pandas as pd\nfrom sklearn.neighbors import LocalOutlierFactor\n\ndf = pd.read_csv(\"donnees/trajets.csv\")\nX = df[[\"distance\", \"duree\"]]\nmodel = LocalOutlierFactor(___=20, contamination=0.04)\nreponses = model.___(X)\ndf[\"score\"] = -model.negative_outlier_factor_\nnb_bizarres = (reponses == ___).sum()\npire = df.loc[df[\"score\"].idxmax(), \"trajet\"]\nprint(nb_bizarres, pire)",
     "trous": [
       {
@@ -267,7 +267,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.neighbors import LocalOutlierFactor\n\ndf = pd.read_csv(\"donnees/trajets.csv\")\nX = df[[\"distance\", \"duree\"]]\nmodel = LocalOutlierFactor(n_neighbors=15, contamination=0.04)\nmodel.fit(X)\nreponses = model.predict(X)\ndf[\"score\"] = -model.negative_outlier_factor_\nnb_bizarres = (reponses == -1).sum()\npire = df.loc[df[\"score\"].idxmax(), \"trajet\"]\nprint(nb_bizarres, pire)",
       "exercice": {
         "groupes": true,
@@ -278,7 +278,7 @@
         ],
         "bravo": "Réparé : LOF note les trajets entre eux, donc il fait tout en une seule fois.",
         "aides": {
-          "nb_bizarres": "Les points bizarres portent la réponse -1. Vérifie aussi n_neighbors et contamination.",
+          "nb_bizarres": "Les points bizarres portent la réponse -1. Vérifier aussi n_neighbors et contamination.",
           "pire": "C'est l'identifiant de la ligne qui a le plus grand score, sans oublier le signe moins."
         },
         "affiche": [
@@ -288,7 +288,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais il annonce 184 trajets bizarres sur 192. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais il annonce 184 trajets bizarres sur 192. Trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.neighbors import LocalOutlierFactor\n\ndf = pd.read_csv(\"donnees/trajets.csv\")\nX = df[[\"distance\", \"duree\"]]\nmodel = LocalOutlierFactor(n_neighbors=15, contamination=0.04)\nreponses = model.fit_predict(X)\ndf[\"score\"] = -model.negative_outlier_factor_\nnb_bizarres = (reponses == 1).sum()\npire = df.loc[df[\"score\"].idxmax(), \"trajet\"]\nprint(nb_bizarres, pire)",
       "exercice": {
         "groupes": true,
@@ -299,7 +299,7 @@
         ],
         "bravo": "Réparé : 1 veut dire normal, et -1 bizarre.",
         "aides": {
-          "nb_bizarres": "Les points bizarres portent la réponse -1. Vérifie aussi n_neighbors et contamination.",
+          "nb_bizarres": "Les points bizarres portent la réponse -1. Vérifier aussi n_neighbors et contamination.",
           "pire": "C'est l'identifiant de la ligne qui a le plus grand score, sans oublier le signe moins."
         },
         "affiche": [
@@ -310,10 +310,10 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/clients.csv, mets commandes et panier dans X. Utilise LOF avec n_neighbors=20 et contamination=0.03. Range le nombre de clients signalés dans nb_bizarres et l'identifiant (colonne client) du plus bizarre dans pire, puis affiche les deux.",
+    "consigne": "Avec donnees/clients.csv, mettre commandes et panier dans X. Utiliser LOF avec n_neighbors=20 et contamination=0.03. Ranger le nombre de clients signalés dans nb_bizarres et l'identifiant (colonne client) du plus bizarre dans pire, puis afficher les deux.",
     "indices": [
       "reponses = model.fit_predict(X)",
-      "Ajoute une colonne score : -model.negative_outlier_factor_",
+      "Ajouter une colonne score : -model.negative_outlier_factor_",
       "df.loc[df[\"score\"].idxmax(), \"client\"] donne l'identifiant."
     ],
     "exercice": {
@@ -325,7 +325,7 @@
       ],
       "bravo": "Bravo, l'étape 5 est terminée. LOF retrouve les clients exceptionnels qui gênaient K-means, et d'autres plus discrets.",
       "aides": {
-        "nb_bizarres": "Les points bizarres portent la réponse -1. Vérifie aussi n_neighbors et contamination.",
+        "nb_bizarres": "Les points bizarres portent la réponse -1. Vérifier aussi n_neighbors et contamination.",
         "pire": "C'est l'identifiant de la ligne qui a le plus grand score, sans oublier le signe moins."
       },
       "affiche": [

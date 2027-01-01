@@ -1,7 +1,7 @@
 [
  {
   "titre": "Un dossier",
-  "consigne": "Crée le dossier figures dans projet_livraisons.",
+  "consigne": "Créer le dossier figures dans projet_livraisons.",
   "indice": "mkdir projet_livraisons/figures",
   "code": null,
   "solution": "mkdir projet_livraisons/figures",
@@ -19,7 +19,7 @@
  },
  {
   "titre": "Trois fichiers vides",
-  "consigne": "Dans Telechargements, crée trois fichiers vides a.txt, b.txt et c.txt avec une seule commande touch.",
+  "consigne": "Dans Telechargements, créer trois fichiers vides a.txt, b.txt et c.txt avec une seule commande touch.",
   "indice": "touch accepte plusieurs noms.",
   "code": null,
   "solution": "cd Telechargements\ntouch a.txt b.txt c.txt",
@@ -43,7 +43,7 @@
  },
  {
   "titre": "Tout un chemin",
-  "consigne": "Crée en une seule commande le chemin projet_livraisons/sorties/2026/12.",
+  "consigne": "Créer en une seule commande le chemin projet_livraisons/sorties/2026/12.",
   "indice": "mkdir -p",
   "code": null,
   "solution": "mkdir -p projet_livraisons/sorties/2026/12",
@@ -61,7 +61,7 @@
  },
  {
   "titre": "Plusieurs dossiers d'un coup",
-  "consigne": "Dans projet_livraisons, crée les dossiers bruts, propres et resultats avec une seule commande.",
+  "consigne": "Dans projet_livraisons, créer les dossiers bruts, propres et resultats avec une seule commande.",
   "indice": "mkdir accepte plusieurs noms.",
   "code": null,
   "solution": "cd projet_livraisons\nmkdir bruts propres resultats",
@@ -85,7 +85,7 @@
  },
  {
   "titre": "Un fichier dans un dossier neuf",
-  "consigne": "Crée projet_livraisons/tests/test_retard.py (le dossier tests n'existe pas encore).",
+  "consigne": "Créer projet_livraisons/tests/test_retard.py (le dossier tests n'existe pas encore).",
   "indice": "D'abord le dossier, puis le fichier.",
   "code": null,
   "solution": "mkdir projet_livraisons/tests\ntouch projet_livraisons/tests/test_retard.py",
@@ -103,11 +103,11 @@
  },
  {
   "titre": "La structure d'un projet",
-  "consigne": "Crée dans ~ un nouveau projet api_retard avec : le dossier app contenant main.py, le dossier tests contenant test_main.py, et un fichier README.md à la racine du projet.",
+  "consigne": "Créer dans ~ un nouveau projet api_retard avec : le dossier app contenant main.py, le dossier tests contenant test_main.py, et un fichier README.md à la racine du projet.",
   "indice": "mkdir -p api_retard/app api_retard/tests, puis touch des trois fichiers.",
   "code": null,
   "solution": "mkdir -p api_retard/app api_retard/tests\ntouch api_retard/app/main.py api_retard/tests/test_main.py api_retard/README.md",
-  "pourquoi": "C'est la forme de l'API FastAPI du projet Docker : tu sais maintenant la créer en deux lignes.",
+  "pourquoi": "C'est la forme de l'API FastAPI du projet Docker : on sait maintenant la créer en deux lignes.",
   "exercice": {
    "terminal": true,
    "solution": "mkdir -p api_retard/app api_retard/tests\ntouch api_retard/app/main.py api_retard/tests/test_main.py api_retard/README.md",

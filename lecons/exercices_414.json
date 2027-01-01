@@ -1,7 +1,7 @@
 [
  {
   "titre": "Trouver le coupable",
-  "consigne": "Lance deux conteneurs avec python:3.12-slim : ok, qui affiche 10 / 4, et ko, qui affiche int(\"douze\").\nAffiche tous les conteneurs, puis les messages de celui qui a échoué.",
+  "consigne": "Lancer deux conteneurs avec python:3.12-slim : ok, qui affiche 10 / 4, et ko, qui affiche int(\"douze\").\nAfficher tous les conteneurs, puis les messages de celui qui a échoué.",
   "indice": "ko s'arrête avec Exited (1) : docker logs ko.",
   "solution": "docker run --name ok python:3.12-slim python -c \"print(10 / 4)\"\ndocker run --name ko python:3.12-slim python -c \"print(int('douze'))\"\ndocker ps -a\ndocker logs ko",
   "pourquoi": "Le code de sortie dit qui a échoué ; les messages disent pourquoi : ValueError, le texte n'est pas un nombre.",
@@ -13,7 +13,7 @@
    "requis": [
     [
      "docker logs ko",
-     "Termine par les messages du conteneur qui a échoué."
+     "Terminer par les messages du conteneur qui a échoué."
     ]
    ],
    "sortie": [
@@ -28,7 +28,7 @@
  },
  {
   "titre": "Un calcul en arrière-plan",
-  "consigne": "Lance en arrière-plan un conteneur somme qui affiche la somme des nombres de 1 à 100 avec python:3.12-slim.\nRécupère ensuite le résultat.",
+  "consigne": "Lancer en arrière-plan un conteneur somme qui affiche la somme des nombres de 1 à 100 avec python:3.12-slim.\nRécupérer ensuite le résultat.",
   "indice": "sum(range(1, 101)) ; avec -d, le résultat se lit dans docker logs somme.",
   "solution": "docker run -d --name somme python:3.12-slim python -c \"print(sum(range(1, 101)))\"\ndocker logs somme",
   "pourquoi": "Avec -d, Docker n'affiche que l'identifiant : le résultat est dans les messages du conteneur.",
@@ -51,7 +51,7 @@
   "consigne": "Avec python:3.12-slim, lance un conteneur systeme qui affiche le contenu du fichier /etc/os-release, grâce à la commande cat.",
   "indice": "La commande après l'image : cat /etc/os-release",
   "solution": "docker run --name systeme python:3.12-slim cat /etc/os-release",
-  "pourquoi": "L'image python:3.12-slim est construite sur Debian : un conteneur a son propre système, différent de celui de ton ordinateur.",
+  "pourquoi": "L'image python:3.12-slim est construite sur Debian : un conteneur a son propre système, différent de celui de l'ordinateur.",
   "exercice": {
    "docker": true,
    "solution": "docker run --name systeme python:3.12-slim cat /etc/os-release",

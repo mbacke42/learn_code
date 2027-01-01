@@ -11,7 +11,7 @@
   "code": "import keras\nimport numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\ndef decaler(images, dl, dc):\n    return np.roll(np.roll(images, dl, axis=1), dc, axis=2)\n\nchiffres = load_digits()\nX_train, X_test, y_train, y_test = train_test_split(chiffres.images / 16, chiffres.target, test_size=0.25, stratify=chiffres.target, random_state=1)\nX_train, y_train = X_train[:100], y_train[:100]\ndecalages = [(1, 0), (-1, 0), (0, 1), (0, -1)]\nrng = np.random.default_rng(0)\ndirections = rng.integers(len(decalages), size=len(X_test))\nX_test_decale = X_test.copy()\nfor d, (dl, dc) in enumerate(decalages):\n    X_test_decale[directions == d] = decaler(X_test[directions == d], dl, dc)\ncopies = [X_train] + [decaler(X_train, dl, dc) for dl, dc in decalages]\nX_aug = np.concatenate(copies)\ny_aug = np.tile(y_train, 5)\nscores = {}\nfor nom, Xa, ya, epochs in [(\"sans augmentation\", X_train, y_train, 200), (\"avec augmentation\", X_aug, y_aug, 40)]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8, 8, 1)))\n    model.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\n    model.add(keras.layers.MaxPooling2D(2))\n    model.add(keras.layers.Flatten())\n    model.add(keras.layers.Dense(10, activation=\"softmax\"))\n    model.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    model.fit(Xa[..., None], ya, epochs=epochs, batch_size=16)\n    perte, normal = model.evaluate(X_test[..., None], y_test)\n    perte, decale = model.evaluate(X_test_decale[..., None], y_test)\n    scores[nom] = (normal, decale)\nprint(scores)",
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -21,7 +21,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -31,7 +31,7 @@
       "sans": "np n'existe pas."
     },
     "3": {
-      "fr": "Importe les chiffres.",
+      "fr": "Importer les chiffres.",
       "morceaux": [
         [
           "load_digits",
@@ -41,7 +41,7 @@
       "sans": "pas d'images."
     },
     "4": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -83,7 +83,7 @@
       "sans": "la fonction ne renvoie rien."
     },
     "9": {
-      "fr": "Charge les chiffres.",
+      "fr": "Charger les chiffres.",
       "morceaux": [
         [
           "chiffres",
@@ -93,7 +93,7 @@
       "sans": "pas de données."
     },
     "10": {
-      "fr": "Découpe entraînement et test.",
+      "fr": "Découper entraînement et test.",
       "morceaux": [
         [
           "/ 16",
@@ -137,7 +137,7 @@
       "sans": "pas de hasard."
     },
     "14": {
-      "fr": "Tire une direction au hasard pour chaque chiffre du test.",
+      "fr": "Tirer une direction au hasard pour chaque chiffre du test.",
       "morceaux": [
         [
           "rng.integers(4, size=...)",
@@ -301,7 +301,7 @@
       "sans": "pas de réponse."
     },
     "30": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "adam",
@@ -311,7 +311,7 @@
       "sans": "fit refuse."
     },
     "31": {
-      "fr": "Entraîne sur les images de cet essai.",
+      "fr": "Entraîner sur les images de cet essai.",
       "morceaux": [
         [
           "Xa[..., None]",
@@ -341,7 +341,7 @@
       "sans": "on ne voit pas l'effet de l'augmentation."
     },
     "34": {
-      "fr": "Range les deux scores.",
+      "fr": "Ranger les deux scores.",
       "morceaux": [
         [
           "(normal, decale)",
@@ -351,7 +351,7 @@
       "sans": "le résultat est perdu."
     },
     "35": {
-      "fr": "Affiche les scores des deux réseaux.",
+      "fr": "Afficher les scores des deux réseaux.",
       "morceaux": [
         [
           "0.48",
@@ -362,7 +362,7 @@
           "environ : avec augmentation"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     }
   },
   "deviner": [
@@ -417,7 +417,7 @@
         ],
         [
           "Rien",
-          "Non : regarde le score sur les chiffres décalés."
+          "Non : regarder le score sur les chiffres décalés."
         ],
         [
           "Un meilleur score dans tous les cas",
@@ -448,7 +448,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'augmentation.",
+    "consigne": "Compléter l'augmentation.",
     "code": "import keras\nimport numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\ndef decaler(images, dl, dc):\n    return np.___(np.roll(images, dl, axis=1), dc, axis=2)\n\nchiffres = load_digits()\nX_train, X_test, y_train, y_test = train_test_split(chiffres.images / 16, chiffres.target, test_size=0.25, stratify=chiffres.target, random_state=1)\nX_train, y_train = X_train[:100], y_train[:100]\ndecalages = [(1, 0), (-1, 0), (0, 1), (0, -1)]\nrng = np.random.default_rng(0)\ndirections = rng.integers(len(decalages), size=len(X_test))\nX_test_decale = X_test.copy()\nfor d, (dl, dc) in enumerate(decalages):\n    X_test_decale[directions == d] = decaler(X_test[directions == d], dl, dc)\ncopies = [X_train] + [decaler(X_train, dl, dc) for dl, dc in decalages]\nX_aug = np.___(copies)\ny_aug = np.tile(y_train, ___)\nscores = {}\nfor nom, Xa, ya, epochs in [(\"sans augmentation\", X_train, y_train, 200), (\"avec augmentation\", X_aug, y_aug, 40)]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8, 8, 1)))\n    model.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\n    model.add(keras.layers.MaxPooling2D(2))\n    model.add(keras.layers.Flatten())\n    model.add(keras.layers.Dense(10, activation=\"softmax\"))\n    model.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    model.fit(Xa[..., None], ya, epochs=epochs, batch_size=16)\n    perte, normal = model.evaluate(X_test[..., None], y_test)\n    perte, decale = model.evaluate(X_test_decale[..., None], y_test)\n    scores[nom] = (normal, decale)\nprint(scores)",
     "trous": [
       {
@@ -474,7 +474,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante au moment d'entraîner le réseau augmenté. Répare-le.",
+      "consigne": "Ce code plante au moment d'entraîner le réseau augmenté. Le réparer.",
       "code": "import keras\nimport numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\ndef decaler(images, dl, dc):\n    return np.roll(np.roll(images, dl, axis=1), dc, axis=2)\n\nchiffres = load_digits()\nX_train, X_test, y_train, y_test = train_test_split(chiffres.images / 16, chiffres.target, test_size=0.25, stratify=chiffres.target, random_state=1)\nX_train, y_train = X_train[:100], y_train[:100]\ndecalages = [(1, 0), (-1, 0), (0, 1), (0, -1)]\nrng = np.random.default_rng(0)\ndirections = rng.integers(len(decalages), size=len(X_test))\nX_test_decale = X_test.copy()\nfor d, (dl, dc) in enumerate(decalages):\n    X_test_decale[directions == d] = decaler(X_test[directions == d], dl, dc)\ncopies = [X_train] + [decaler(X_train, dl, dc) for dl, dc in decalages]\nX_aug = np.concatenate(copies)\ny_aug = y_train\nscores = {}\nfor nom, Xa, ya, epochs in [(\"sans augmentation\", X_train, y_train, 200), (\"avec augmentation\", X_aug, y_aug, 40)]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8, 8, 1)))\n    model.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\n    model.add(keras.layers.MaxPooling2D(2))\n    model.add(keras.layers.Flatten())\n    model.add(keras.layers.Dense(10, activation=\"softmax\"))\n    model.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    model.fit(Xa[..., None], ya, epochs=epochs, batch_size=16)\n    perte, normal = model.evaluate(X_test[..., None], y_test)\n    perte, decale = model.evaluate(X_test_decale[..., None], y_test)\n    scores[nom] = (normal, decale)\nprint(scores)",
       "exercice": {
         "entrees": {},
@@ -526,7 +526,7 @@
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais le réseau augmenté reste perdu sur les chiffres décalés. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais le réseau augmenté reste perdu sur les chiffres décalés. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nfrom sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\ndef decaler(images, dl, dc):\n    return np.roll(np.roll(images, dl, axis=1), dc, axis=2)\n\nchiffres = load_digits()\nX_train, X_test, y_train, y_test = train_test_split(chiffres.images / 16, chiffres.target, test_size=0.25, stratify=chiffres.target, random_state=1)\nX_train, y_train = X_train[:100], y_train[:100]\ndecalages = [(1, 0), (-1, 0), (0, 1), (0, -1)]\nrng = np.random.default_rng(0)\ndirections = rng.integers(len(decalages), size=len(X_test))\nX_test_decale = X_test.copy()\nfor d, (dl, dc) in enumerate(decalages):\n    X_test_decale[directions == d] = decaler(X_test[directions == d], dl, dc)\ncopies = [X_train] * 5\nX_aug = np.concatenate(copies)\ny_aug = np.tile(y_train, 5)\nscores = {}\nfor nom, Xa, ya, epochs in [(\"sans augmentation\", X_train, y_train, 200), (\"avec augmentation\", X_aug, y_aug, 40)]:\n    keras.utils.set_random_seed(1)\n    model = keras.Sequential()\n    model.add(keras.Input(shape=(8, 8, 1)))\n    model.add(keras.layers.Conv2D(8, 3, activation=\"relu\", padding=\"same\"))\n    model.add(keras.layers.MaxPooling2D(2))\n    model.add(keras.layers.Flatten())\n    model.add(keras.layers.Dense(10, activation=\"softmax\"))\n    model.compile(loss=\"sparse_categorical_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\n    model.fit(Xa[..., None], ya, epochs=epochs, batch_size=16)\n    perte, normal = model.evaluate(X_test[..., None], y_test)\n    perte, decale = model.evaluate(X_test_decale[..., None], y_test)\n    scores[nom] = (normal, decale)\nprint(scores)",
       "exercice": {
         "entrees": {},
@@ -579,7 +579,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Ajoute les 4 décalages en diagonale : decalages = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]. Le test décalé tire alors parmi les 8, puisque rng.integers utilise len(decalages). Les réponses sont répétées 9 fois, et le réseau augmenté s'entraîne 25 epochs au lieu de 40, pour garder à peu près le même nombre de corrections. Garde le reste du code.",
+    "consigne": "Ajouter les 4 décalages en diagonale : decalages = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)]. Le test décalé tire alors parmi les 8, puisque rng.integers utilise len(decalages). Les réponses sont répétées 9 fois, et le réseau augmenté s'entraîne 25 epochs au lieu de 40, pour garder à peu près le même nombre de corrections. Garder le reste du code.",
     "indices": [
       "La liste decalages a maintenant 8 couples.",
       "y_aug = np.tile(y_train, 9)",
@@ -631,7 +631,7 @@
       "requis": [
         [
           "np\\.tile\\(\\s*y_train\\s*,\\s*9\\s*\\)",
-          "Avec 8 décalages, il y a 9 paquets d'images : répète les réponses 9 fois."
+          "Avec 8 décalages, il y a 9 paquets d'images : répéter les réponses 9 fois."
         ]
       ],
       "bravo": "C'est juste : sur des chiffres décalés dans 8 directions, environ 33 % sans augmentation et 64 % avec."

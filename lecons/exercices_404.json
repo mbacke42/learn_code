@@ -1,7 +1,7 @@
 [
   {
     "titre": "Au-dessus de la moyenne",
-    "consigne": "Calcule le chiffre d'affaires de chaque client livré, puis garde ceux qui dépassent la moyenne de ces chiffres.\nAffiche nom, secteur, ca et ratio : combien de fois la moyenne, arrondi à deux décimales.\nRange du plus gros ca au plus petit, puis par nom.",
+    "consigne": "Calculer le chiffre d'affaires de chaque client livré, puis garder ceux qui dépassent la moyenne de ces chiffres.\nAfficher nom, secteur, ca et ratio : combien de fois la moyenne, arrondi à deux décimales.\nRanger du plus gros ca au plus petit, puis par nom.",
     "indice": "La moyenne se calcule sur par_client, pas sur livraisons.",
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY client_id\n)\nSELECT c.nom, c.secteur, p.ca, ROUND(p.ca / (SELECT AVG(ca) FROM par_client), 2) AS ratio\nFROM par_client AS p\nJOIN clients AS c ON c.id = p.client_id\nWHERE p.ca > (SELECT AVG(ca) FROM par_client)\nORDER BY p.ca DESC, c.nom",
@@ -18,11 +18,11 @@
   },
   {
     "titre": "L'écart au meilleur mois",
-    "consigne": "Pour chaque mois (2026-11), affiche mois, ca, manque : ce qui manque pour atteindre le meilleur mois, et part, le pourcentage du ca du meilleur mois, arrondi à une décimale.\nRange par mois.",
+    "consigne": "Pour chaque mois (2026-11), afficher mois, ca, manque : ce qui manque pour atteindre le meilleur mois, et part, le pourcentage du ca du meilleur mois, arrondi à une décimale.\nRanger par mois.",
     "indice": "(SELECT MAX(ca) FROM par_mois) est un nombre comme un autre.",
     "code": null,
     "solution": "WITH par_mois AS (\n    SELECT strftime(jour, '%Y-%m') AS mois, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY mois\n)\nSELECT mois, ca, (SELECT MAX(ca) FROM par_mois) - ca AS manque, ROUND(100.0 * ca / (SELECT MAX(ca) FROM par_mois), 1) AS part\nFROM par_mois\nORDER BY mois",
-    "pourquoi": "Vérifie toujours un cas que tu connais : ici, le meilleur mois doit avoir manque = 0 et part = 100.",
+    "pourquoi": "Vérifier toujours un cas qu'on connaît : ici, le meilleur mois doit avoir manque = 0 et part = 100.",
     "exercice": {
       "sql": true,
       "solution": "WITH par_mois AS (\n    SELECT strftime(jour, '%Y-%m') AS mois, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY mois\n)\nSELECT mois, ca, (SELECT MAX(ca) FROM par_mois) - ca AS manque, ROUND(100.0 * ca / (SELECT MAX(ca) FROM par_mois), 1) AS part\nFROM par_mois\nORDER BY mois",
@@ -35,11 +35,11 @@
   },
   {
     "titre": "Le poids dans son secteur",
-    "consigne": "Pour chaque client livré, affiche nom, secteur, ca et part_secteur : son pourcentage du chiffre d'affaires de son secteur, arrondi à une décimale.\nRange par secteur, puis du plus gros ca au plus petit, puis par nom.\nConstruis deux étages : un total par client, puis un total par secteur.",
+    "consigne": "Pour chaque client livré, afficher nom, secteur, ca et part_secteur : son pourcentage du chiffre d'affaires de son secteur, arrondi à une décimale.\nRanger par secteur, puis du plus gros ca au plus petit, puis par nom.\nConstruire deux étages : un total par client, puis un total par secteur.",
     "indice": "Deux blocs séparés par une virgule : WITH par_client AS ( … ), par_secteur AS ( … )",
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT c.nom, c.secteur, SUM(l.prix) AS ca\n    FROM livraisons AS l\n    JOIN clients AS c ON c.id = l.client_id\n    GROUP BY c.nom, c.secteur\n), par_secteur AS (\n    SELECT secteur, SUM(ca) AS total\n    FROM par_client\n    GROUP BY secteur\n)\nSELECT p.nom, p.secteur, p.ca, ROUND(100.0 * p.ca / s.total, 1) AS part_secteur\nFROM par_client AS p\nJOIN par_secteur AS s ON s.secteur = p.secteur\nORDER BY p.secteur, p.ca DESC, p.nom",
-    "pourquoi": "La leçon suivante te montrera une autre façon de faire, avec une fenêtre, sans deuxième étage ni jointure.",
+    "pourquoi": "La leçon suivante montrera une autre façon de faire, avec une fenêtre, sans deuxième étage ni jointure.",
     "exercice": {
       "sql": true,
       "solution": "WITH par_client AS (\n    SELECT c.nom, c.secteur, SUM(l.prix) AS ca\n    FROM livraisons AS l\n    JOIN clients AS c ON c.id = l.client_id\n    GROUP BY c.nom, c.secteur\n), par_secteur AS (\n    SELECT secteur, SUM(ca) AS total\n    FROM par_client\n    GROUP BY secteur\n)\nSELECT p.nom, p.secteur, p.ca, ROUND(100.0 * p.ca / s.total, 1) AS part_secteur\nFROM par_client AS p\nJOIN par_secteur AS s ON s.secteur = p.secteur\nORDER BY p.secteur, p.ca DESC, p.nom",
@@ -52,8 +52,8 @@
   },
   {
     "titre": "Plus cher que d'habitude",
-    "consigne": "Trouve les livraisons qui ont coûté plus cher que la moyenne de leur propre client.\nAffiche id, client (son nom), prix, habitude (la moyenne de ce client, arrondie à deux décimales) et surplus, la différence arrondie à deux décimales.\nRange du plus gros surplus au plus petit, puis par id.",
-    "indice": "Calcule la moyenne par client dans WITH, puis recolle-la sur livraisons avec un JOIN.",
+    "consigne": "Trouver les livraisons qui ont coûté plus cher que la moyenne de leur propre client.\nAfficher id, client (son nom), prix, habitude (la moyenne de ce client, arrondie à deux décimales) et surplus, la différence arrondie à deux décimales.\nRanger du plus gros surplus au plus petit, puis par id.",
+    "indice": "Calculer la moyenne par client dans WITH, puis recolle-la sur livraisons avec un JOIN.",
     "code": null,
     "solution": "WITH habitudes AS (\n    SELECT client_id, AVG(prix) AS moyenne\n    FROM livraisons\n    GROUP BY client_id\n)\nSELECT l.id, c.nom AS client, l.prix, ROUND(h.moyenne, 2) AS habitude, ROUND(l.prix - h.moyenne, 2) AS surplus\nFROM livraisons AS l\nJOIN habitudes AS h ON h.client_id = l.client_id\nJOIN clients AS c ON c.id = l.client_id\nWHERE l.prix > h.moyenne\nORDER BY surplus DESC, l.id",
     "pourquoi": "On recolle un résumé sur le détail. C'est l'une des formes de requête les plus utiles, par exemple pour repérer une facture anormale.",
@@ -69,7 +69,7 @@
   },
   {
     "titre": "Le piège de la multiplication",
-    "consigne": "Pour chaque client livré, affiche nom, ca (le total de ses livraisons) et locaux : le nombre de chauffeurs dont l'agence est dans sa ville, 0 compris.\nRange par nom.\nAttention : si tu joins tout d'un coup, chaque livraison est répétée pour chaque chauffeur local, et le ca est faux.",
+    "consigne": "Pour chaque client livré, afficher nom, ca (le total de ses livraisons) et locaux : le nombre de chauffeurs dont l'agence est dans sa ville, 0 compris.\nRanger par nom.\nAttention : si on joint tout d'un coup, chaque livraison est répétée pour chaque chauffeur local, et le ca est faux.",
     "indice": "Deux résumés séparés : le ca par client, et le nombre de chauffeurs par agence. Ensuite, on les joint.",
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY client_id\n), par_agence AS (\n    SELECT agence, COUNT(*) AS nombre\n    FROM chauffeurs\n    GROUP BY agence\n)\nSELECT c.nom, p.ca, COALESCE(a.nombre, 0) AS locaux\nFROM par_client AS p\nJOIN clients AS c ON c.id = p.client_id\nLEFT JOIN par_agence AS a ON a.agence = c.ville\nORDER BY c.nom",
@@ -81,17 +81,17 @@
       "pieges": [
         [
           "SELECT c.nom, SUM(l.prix) AS ca, COUNT(DISTINCT ch.id) AS locaux FROM livraisons AS l JOIN clients AS c ON c.id = l.client_id LEFT JOIN chauffeurs AS ch ON ch.agence = c.ville GROUP BY c.nom",
-          "Regarde le ca des villes qui ont deux chauffeurs : il est doublé. La jointure a répété chaque livraison."
+          "Regarder le ca des villes qui ont deux chauffeurs : il est doublé. La jointure a répété chaque livraison."
         ]
       ],
-      "bravo": "Juste : tu as résumé chaque table avant de les réunir."
+      "bravo": "Juste : on a résumé chaque table avant de les réunir."
     },
     "n": 5,
     "niveau": "Moyen"
   },
   {
     "titre": "Trois familles de clients",
-    "consigne": "Classe chaque client livré : « gros » à partir de 500 euros de chiffre d'affaires, « moyen » à partir de 200, « petit » sinon.\nPuis, pour chaque famille, affiche segment, clients (leur nombre), ca (le total) et moyenne, le ca moyen par client arrondi à deux décimales.\nRange du plus gros ca au plus petit.",
+    "consigne": "Classe chaque client livré : « gros » à partir de 500 euros de chiffre d'affaires, « moyen » à partir de 200, « petit » sinon.\nPuis, pour chaque famille, affiche segment, clients (leur nombre), ca (le total) et moyenne, le ca moyen par client arrondi à deux décimales.\nRanger du plus gros ca au plus petit.",
     "indice": null,
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS total,\n        CASE WHEN SUM(prix) >= 500 THEN 'gros' WHEN SUM(prix) >= 200 THEN 'moyen' ELSE 'petit' END AS segment\n    FROM livraisons\n    GROUP BY client_id\n)\nSELECT segment, COUNT(*) AS clients, SUM(total) AS ca, ROUND(AVG(total), 2) AS moyenne\nFROM par_client\nGROUP BY segment\nORDER BY ca DESC",
@@ -108,7 +108,7 @@
   },
   {
     "titre": "Recruté mais jamais parti",
-    "consigne": "Trouve les chauffeurs qui n'ont fait aucune livraison, en te méfiant des cases vides.\nAffiche nom, agence, embauche et collegues : le nombre d'autres chauffeurs de la même agence, 0 compris.\nRange par nom.",
+    "consigne": "Trouver les chauffeurs qui n'ont fait aucune livraison, en méfiant des cases vides.\nAfficher nom, agence, embauche et collegues : le nombre d'autres chauffeurs de la même agence, 0 compris.\nRanger par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH actifs AS (\n    SELECT DISTINCT chauffeur_id\n    FROM livraisons\n    WHERE chauffeur_id IS NOT NULL\n)\nSELECT ch.nom, ch.agence, ch.embauche,\n    (SELECT COUNT(*) FROM chauffeurs AS x WHERE x.agence = ch.agence AND x.id <> ch.id) AS collegues\nFROM chauffeurs AS ch\nLEFT JOIN actifs AS a ON a.chauffeur_id = ch.id\nWHERE a.chauffeur_id IS NULL\nORDER BY ch.nom",
@@ -118,14 +118,14 @@
       "solution": "WITH actifs AS (\n    SELECT DISTINCT chauffeur_id\n    FROM livraisons\n    WHERE chauffeur_id IS NOT NULL\n)\nSELECT ch.nom, ch.agence, ch.embauche,\n    (SELECT COUNT(*) FROM chauffeurs AS x WHERE x.agence = ch.agence AND x.id <> ch.id) AS collegues\nFROM chauffeurs AS ch\nLEFT JOIN actifs AS a ON a.chauffeur_id = ch.id\nWHERE a.chauffeur_id IS NULL\nORDER BY ch.nom",
       "ordre": true,
       "pieges": [],
-      "bravo": "Juste. Tu as utilisé deux idées difficiles dans la même requête."
+      "bravo": "Juste. On a utilisé deux idées difficiles dans la même requête."
     },
     "n": 7,
     "niveau": "Difficile"
   },
   {
     "titre": "Le contrôle des coûts",
-    "consigne": "Un trajet coûte 0.9 euro par kilomètre, plus 15 euros fixes. Calcule la marge de chaque livraison, puis résume par client.\nAffiche nom, ca, cout (arrondi à une décimale), marge (arrondie à une décimale) et taux : la marge en pourcentage du ca, arrondie à une décimale.\nGarde les clients dont le taux est inférieur à la marge globale de l'entreprise : toute la marge, divisée par tout le ca.\nRange du taux le plus bas au plus élevé, puis par nom.",
+    "consigne": "Un trajet coûte 0.9 euro par kilomètre, plus 15 euros fixes. Calculer la marge de chaque livraison, puis résumer par client.\nAfficher nom, ca, cout (arrondi à une décimale), marge (arrondie à une décimale) et taux : la marge en pourcentage du ca, arrondie à une décimale.\nGarder les clients dont le taux est inférieur à la marge globale de l'entreprise : toute la marge, divisée par tout le ca.\nRanger du taux le plus bas au plus élevé, puis par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS ca, SUM(0.9 * distance + 15) AS cout\n    FROM livraisons\n    GROUP BY client_id\n), global AS (\n    SELECT 100.0 * (SUM(ca) - SUM(cout)) / SUM(ca) AS taux\n    FROM par_client\n)\nSELECT c.nom, p.ca, ROUND(p.cout, 1) AS cout, ROUND(p.ca - p.cout, 1) AS marge, ROUND(100.0 * (p.ca - p.cout) / p.ca, 1) AS taux\nFROM par_client AS p\nJOIN clients AS c ON c.id = p.client_id\nWHERE 100.0 * (p.ca - p.cout) / p.ca < (SELECT taux FROM global)\nORDER BY taux, c.nom",
@@ -142,7 +142,7 @@
   },
   {
     "titre": "Le deuxième meilleur client",
-    "consigne": "Question d'entretien : trouve le ou les clients qui ont le deuxième plus gros chiffre d'affaires, sans utiliser LIMIT. S'il y a une égalité, il faut tous les afficher.\nAffiche nom, ville et ca. Range par nom.",
+    "consigne": "Question d'entretien : trouver le ou les clients qui ont le deuxième plus gros chiffre d'affaires, sans utiliser LIMIT. S'il y a une égalité, il faut tous les afficher.\nAfficher nom, ville et ca. Ranger par nom.",
     "indice": null,
     "code": null,
     "solution": "WITH par_client AS (\n    SELECT client_id, SUM(prix) AS ca\n    FROM livraisons\n    GROUP BY client_id\n)\nSELECT c.nom, c.ville, p.ca\nFROM par_client AS p\nJOIN clients AS c ON c.id = p.client_id\nWHERE p.ca = (\n    SELECT MAX(ca)\n    FROM par_client\n    WHERE ca < (SELECT MAX(ca) FROM par_client)\n)\nORDER BY c.nom",
@@ -159,7 +159,7 @@
   },
   {
     "titre": "Qui est revenu ?",
-    "consigne": "Mesure la fidélité. Parmi les clients livrés entre le 1er et le 14 novembre 2026 compris, combien sont revenus entre le 15 et le 30 novembre compris ?\nAffiche une seule ligne, avec depart (le nombre de clients de la première période), revenus (ceux qui sont dans les deux) et taux, en pourcentage arrondi à une décimale.",
+    "consigne": "Mesurer la fidélité. Parmi les clients livrés entre le 1er et le 14 novembre 2026 compris, combien sont revenus entre le 15 et le 30 novembre compris ?\nAfficher une seule ligne, avec depart (le nombre de clients de la première période), revenus (ceux qui sont dans les deux) et taux, en pourcentage arrondi à une décimale.",
     "indice": null,
     "code": null,
     "solution": "WITH debut AS (\n    SELECT DISTINCT client_id\n    FROM livraisons\n    WHERE jour BETWEEN '2026-11-01' AND '2026-11-14'\n), suite AS (\n    SELECT DISTINCT client_id\n    FROM livraisons\n    WHERE jour BETWEEN '2026-11-15' AND '2026-11-30'\n)\nSELECT COUNT(*) AS depart, COUNT(s.client_id) AS revenus, ROUND(100.0 * COUNT(s.client_id) / COUNT(*), 1) AS taux\nFROM debut AS d\nLEFT JOIN suite AS s ON s.client_id = d.client_id",

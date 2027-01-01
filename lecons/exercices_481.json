@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le résumé des changements",
-  "consigne": "Ajoute deux lignes à analyse.py : df = df.dropna() puis print(len(df)). Affiche ensuite seulement le résumé des changements (combien de fichiers et de lignes), sans le détail.",
+  "consigne": "Ajouter deux lignes à analyse.py : df = df.dropna() puis print(len(df)). Afficher ensuite seulement le résumé des changements (combien de fichiers et de lignes), sans le détail.",
   "indice": "git diff --stat",
   "solution": "echo \"df = df.dropna()\" >> analyse.py\necho \"print(len(df))\" >> analyse.py\ngit diff --stat",
   "pourquoi": "--stat donne un résumé : pratique pour voir l'ampleur d'un changement avant de le relire en détail.",
@@ -20,7 +20,7 @@
  },
  {
   "titre": "Entre deux commits",
-  "consigne": "Affiche ce qui a changé entre l'avant-dernier commit et le dernier.",
+  "consigne": "Afficher ce qui a changé entre l'avant-dernier commit et le dernier.",
   "indice": "git diff HEAD~1 HEAD",
   "solution": "git diff HEAD~1 HEAD",
   "pourquoi": "git diff accepte deux commits : il montre ce qui a changé de l'un à l'autre.",

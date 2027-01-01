@@ -30,11 +30,11 @@
    "docker compose exec db psql -U postgres -d livraisons -c \"SELECT * FROM retards_par_ville ORDER BY ville\""
   ]
  },
- "intro": "Le dépôt de Reims veut chaque matin, dans sa base, le retard moyen par ville. Le traitement etl.py, son Dockerfile et les données sont prêts (bouton « Fichiers du projet ») : il te reste à écrire le compose.yaml qui fait tourner le tout, et à vérifier le résultat dans la base.",
+ "intro": "Le dépôt de Reims veut chaque matin, dans sa base, le retard moyen par ville. Le traitement etl.py, son Dockerfile et les données sont prêts (bouton « Fichiers du projet ») : il reste à écrire le compose.yaml qui fait tourner le tout, et à vérifier le résultat dans la base.",
  "deja": "Toutes les étapes Docker, surtout Compose.",
  "nouveau": "Assembler un pipeline complet, de mémoire.",
  "ecrire": {
-  "consigne": "Écris le compose.yaml du pipeline. L'appli lancera docker compose up -d --build, affichera les messages de etl, puis la table retards_par_ville.\nService db : postgres:16 ; mot de passe secret ; base livraisons ; données dans un volume pg.\nService etl : construit depuis le dossier ; DB_HOST et DB_PASSWORD ; ton dossier ./donnees monté sur /app/donnees ; démarre après db.\nEt le volume, déclaré.",
+  "consigne": "Écrire le compose.yaml du pipeline. L'appli lancera docker compose up -d --build, affichera les messages de etl, puis la table retards_par_ville.\nService db : postgres:16 ; mot de passe secret ; base livraisons ; données dans un volume pg.\nService etl : construit depuis le dossier ; DB_HOST et DB_PASSWORD ; le dossier ./donnees monté sur /app/donnees ; démarrer après db.\nEt le volume, déclaré.",
   "indices": [
    "Deux blocs sous services:, décalés de deux espaces : db: et etl:",
    "etl : build: . ; environment: DB_HOST: db ; volumes: - ./donnees:/app/donnees ; depends_on: - db",

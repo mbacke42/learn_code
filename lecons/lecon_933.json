@@ -102,7 +102,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les tests du pipeline.",
+  "consigne": "Compléter les tests du pipeline.",
   "code": "import pandas as pd\nimport pytest\n\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\n\ndef transformer(df):\n    df = df.dropna(subset=[\"retard\"])\n    df = df[df[\"retard\"] >= 0]\n    return df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\n\n\ndef charger(df, chemin):\n    df.to_csv(chemin, index=False)\n\n\ndef pipeline(entree, sortie):\n    charger(transformer(extraire(entree)), sortie)\n\n\n@pytest.fixture\ndef fichier_brut(___):\n    chemin = tmp_path / \"brut.csv\"\n    chemin.write_text(\"ville,retard\\nReims,10\\nTagnon,\\nReims,20\\nTagnon,-5\\nTagnon,30\\n\")\n    return chemin\n\n\ndef test_transformer(fichier_brut):\n    resultat = transformer(extraire(fichier_brut))\n    assert resultat.to_dict(\"___\") == [\n        {\"ville\": \"Reims\", \"retard\": ___},\n        {\"ville\": \"Tagnon\", \"retard\": 30.0},\n    ]\n\n\ndef test_pipeline_complet(fichier_brut, tmp_path):\n    sortie = tmp_path / \"rapport.csv\"\n    pipeline(fichier_brut, sortie)\n    assert pd.___(sortie)[\"retard\"].tolist() == [15.0, 30.0]",
   "trous": [
    {
@@ -134,7 +134,7 @@
  },
  "reparer": [
   {
-   "consigne": "La fixture n'a aucun piège : le test ne voit pas le bug des retards négatifs. Ajoute la ligne Tagnon,-5 au fichier.",
+   "consigne": "La fixture n'a aucun piège : le test ne voit pas le bug des retards négatifs. Ajouter la ligne Tagnon,-5 au fichier.",
    "code": "import pandas as pd\nimport pytest\n\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\n\ndef transformer(df):\n    df = df.dropna(subset=[\"retard\"])\n    df = df[df[\"retard\"] >= 0]\n    return df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\n\n\ndef charger(df, chemin):\n    df.to_csv(chemin, index=False)\n\n\ndef pipeline(entree, sortie):\n    charger(transformer(extraire(entree)), sortie)\n\n\n@pytest.fixture\ndef fichier_brut(tmp_path):\n    chemin = tmp_path / \"brut.csv\"\n    chemin.write_text(\"ville,retard\\nReims,10\\nReims,20\\nTagnon,30\\n\")\n    return chemin\n\n\ndef test_transformer(fichier_brut):\n    assert transformer(extraire(fichier_brut))[\"retard\"].tolist() == [15.0, 30.0]\n",
    "exercice": {
     "tests_py": true,
@@ -150,7 +150,7 @@
    }
   },
   {
-   "consigne": "transformer remplace les retards manquants par 0 au lieu de les enlever. Répare-la (le test est juste).",
+   "consigne": "transformer remplace les retards manquants par 0 au lieu de les enlever. La réparer (le test est juste).",
    "code": "import pandas as pd\nimport pytest\n\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\n\ndef transformer(df):\n    df = df.fillna({\"retard\": 0})\n    df = df[df[\"retard\"] >= 0]\n    return df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\n\n\ndef charger(df, chemin):\n    df.to_csv(chemin, index=False)\n\n\ndef pipeline(entree, sortie):\n    charger(transformer(extraire(entree)), sortie)\n\n\n@pytest.fixture\ndef fichier_brut(tmp_path):\n    chemin = tmp_path / \"brut.csv\"\n    chemin.write_text(\"ville,retard\\nReims,10\\nTagnon,\\nReims,20\\nTagnon,-5\\nTagnon,30\\n\")\n    return chemin\n\n\ndef test_transformer(fichier_brut):\n    assert transformer(extraire(fichier_brut))[\"retard\"].tolist() == [15.0, 30.0]\n",
    "exercice": {
     "tests_py": true,
@@ -161,17 +161,17 @@
   }
  ],
  "ecrire": {
-  "consigne": "Teste le pipeline toi-même : avec la fixture fichier_brut, écris trois tests : un pour extraire (5 lignes lues), un pour transformer, et un de bout en bout pour pipeline. Ensemble, ils doivent attraper les trois versions cassées de transformer (négatifs gardés, somme au lieu de moyenne, manquants remplacés par 0).",
+  "consigne": "Tester le pipeline soi-même : avec la fixture fichier_brut, écrire trois tests : un pour extraire (5 lignes lues), un pour transformer, et un de bout en bout pour pipeline. Ensemble, ils doivent attraper les trois versions cassées de transformer (négatifs gardés, somme au lieu de moyenne, manquants remplacés par 0).",
   "code": "import pandas as pd\nimport pytest\n\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\n\ndef transformer(df):\n    df = df.dropna(subset=[\"retard\"])\n    df = df[df[\"retard\"] >= 0]\n    return df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\n\n\ndef charger(df, chemin):\n    df.to_csv(chemin, index=False)\n\n\ndef pipeline(entree, sortie):\n    charger(transformer(extraire(entree)), sortie)\n\n\n@pytest.fixture\ndef fichier_brut(tmp_path):\n    chemin = tmp_path / \"brut.csv\"\n    chemin.write_text(\"ville,retard\\nReims,10\\nTagnon,\\nReims,20\\nTagnon,-5\\nTagnon,30\\n\")\n    return chemin\n\n\ndef test_a_ecrire():\n    pass\n",
   "indices": [
    "assert len(extraire(fichier_brut)) == 5",
    "transformer(extraire(fichier_brut))[\"retard\"].tolist() == [15.0, 30.0]",
-   "Pour le bout en bout : sortie = tmp_path / \"rapport.csv\", pipeline(fichier_brut, sortie), puis relis."
+   "Pour le bout en bout : sortie = tmp_path / \"rapport.csv\", pipeline(fichier_brut, sortie), puis relire."
   ],
   "exercice": {
    "tests_py": true,
    "solution": "import pandas as pd\nimport pytest\n\n\ndef extraire(chemin):\n    return pd.read_csv(chemin)\n\n\ndef transformer(df):\n    df = df.dropna(subset=[\"retard\"])\n    df = df[df[\"retard\"] >= 0]\n    return df.groupby(\"ville\", as_index=False)[\"retard\"].mean()\n\n\ndef charger(df, chemin):\n    df.to_csv(chemin, index=False)\n\n\ndef pipeline(entree, sortie):\n    charger(transformer(extraire(entree)), sortie)\n\n\n@pytest.fixture\ndef fichier_brut(tmp_path):\n    chemin = tmp_path / \"brut.csv\"\n    chemin.write_text(\"ville,retard\\nReims,10\\nTagnon,\\nReims,20\\nTagnon,-5\\nTagnon,30\\n\")\n    return chemin\n\n\ndef test_extraire(fichier_brut):\n    assert len(extraire(fichier_brut)) == 5\n\n\ndef test_transformer(fichier_brut):\n    assert transformer(extraire(fichier_brut))[\"retard\"].tolist() == [15.0, 30.0]\n\n\ndef test_pipeline(fichier_brut, tmp_path):\n    sortie = tmp_path / \"rapport.csv\"\n    pipeline(fichier_brut, sortie)\n    assert pd.read_csv(sortie)[\"ville\"].tolist() == [\"Reims\", \"Tagnon\"]\n",
-   "bravo": "Bravo : ton pipeline est testé par étape et de bout en bout.",
+   "bravo": "Bravo : le pipeline est testé par étape et de bout en bout.",
    "fonction": "transformer",
    "mutants": [
     {
@@ -191,11 +191,11 @@
    "requis": [
     [
      "^\\s+pipeline\\(",
-     "Écris aussi un test de bout en bout qui lance pipeline."
+     "Écrire aussi un test de bout en bout qui lance pipeline."
     ],
     [
      "len\\(extraire\\(",
-     "Écris aussi un test pour extraire : il lit 5 lignes."
+     "Écrire aussi un test pour extraire : il lit 5 lignes."
     ]
    ]
   }

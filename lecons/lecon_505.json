@@ -5,12 +5,12 @@
   "numero": 5,
   "type": "projet",
   "titre": "Mini-projet : un perceptron sur Sonar",
-  "intro": "Ton TP1, sur de vraies données : 208 échos de sonar, 60 mesures chacun. Est-ce une mine (M) ou un rocher (R) ? Tu évalues un perceptron avec une validation croisée écrite à la main, et tu le compares à un modèle naïf.",
+  "intro": "Le TP1, sur de vraies données : 208 échos de sonar, 60 mesures chacun. Est-ce une mine (M) ou un rocher (R) ? On évalue un perceptron avec une validation croisée écrite à la main, et on le compare à un modèle naïf.",
   "deja": "Le perceptron, et la validation croisée.",
   "nouveau": "Évaluer un perceptron sur un vrai jeu de données, pli par pli.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/sonar.csv, prédis objet (1 pour M, 0 pour R) à partir des 60 autres colonnes. Fais la validation croisée à la main : KFold(n_splits=3, shuffle=True, random_state=1), et dans chaque pli un nouveau Perceptron(eta0=0.01, max_iter=500, random_state=1), entraîné sur le pli d'entraînement et noté sur le pli de test. Range les 3 notes dans scores, leur moyenne dans moyenne, et dans naif la part de la classe la plus fréquente.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/sonar.csv, prédire objet (1 pour M, 0 pour R) à partir des 60 autres colonnes. Faire la validation croisée à la main : KFold(n_splits=3, shuffle=True, random_state=1), et dans chaque pli un nouveau Perceptron(eta0=0.01, max_iter=500, random_state=1), entraîné sur le pli d'entraînement et noté sur le pli de test. Ranger les 3 notes dans scores, leur moyenne dans moyenne, et dans naif la part de la classe la plus fréquente.",
     "objectifs": [
       [
         "scores",
@@ -27,7 +27,7 @@
     ],
     "indices": [
       "X = df.drop(columns=\"objet\") et y = (df[\"objet\"] == \"M\").astype(int)",
-      "for train, test in plis.split(X): donne les numéros de lignes de chaque pli ; X.iloc[train] les sélectionne.",
+      "for train, test in plis.split(X): donner les numéros de lignes de chaque pli ; X.iloc[train] les sélectionne.",
       "naif = y.value_counts(normalize=True).max()"
     ],
     "exercice": {

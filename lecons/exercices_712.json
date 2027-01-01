@@ -1,7 +1,7 @@
 [
  {
   "titre": "Une règle pour les poids vides",
-  "consigne": "Écris la règle non_vide(df, colonne), qui renvoie les lignes où la colonne est vide.",
+  "consigne": "Écrire la règle non_vide(df, colonne), qui renvoie les lignes où la colonne est vide.",
   "indice": "return df[df[colonne].isna()]",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    pass\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    return df[df[colonne].isna()]\n",
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Une règle de valeur minimale",
-  "consigne": "Écris la règle au_moins(df, colonne, mini), qui renvoie les lignes où la colonne est plus petite que mini.",
+  "consigne": "Écrire la règle au_moins(df, colonne, mini), qui renvoie les lignes où la colonne est plus petite que mini.",
   "indice": "return df[df[colonne] < mini]",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef au_moins(df, colonne, mini):\n    pass\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef au_moins(df, colonne, mini):\n    return df[df[colonne] < mini]\n",
@@ -75,7 +75,7 @@
  },
  {
   "titre": "Une règle de liste",
-  "consigne": "Écris la règle dans_liste(df, colonne, permises), qui renvoie les lignes dont la valeur n'est pas dans la liste permises.",
+  "consigne": "Écrire la règle dans_liste(df, colonne, permises), qui renvoie les lignes dont la valeur n'est pas dans la liste permises.",
   "indice": "isin teste l'appartenance ; ~ inverse les True et False : df[~df[colonne].isin(permises)]",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef dans_liste(df, colonne, permises):\n    pass\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef dans_liste(df, colonne, permises):\n    return df[~df[colonne].isin(permises)]\n",
@@ -109,7 +109,7 @@
  },
  {
   "titre": "Compter chaque règle",
-  "consigne": "Les règles non_vide et entre sont écrites. Fais le dictionnaire compte : le nom de chaque règle → le nombre de lignes fautives, pour « poids vide », « poids impossible » (0 à 2000) et « retard impossible » (0 à 240).",
+  "consigne": "Les règles non_vide et entre sont écrites. Faire le dictionnaire compte : le nom de chaque règle → le nombre de lignes fautives, pour « poids vide », « poids impossible » (0 à 2000) et « retard impossible » (0 à 240).",
   "indice": "compte = {\"poids vide\": len(non_vide(arrivages, \"poids\")), …}",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    return df[df[colonne].isna()]\n\ndef entre(df, colonne, mini, maxi):\n    return df[(df[colonne] < mini) | (df[colonne] > maxi)]\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    return df[df[colonne].isna()]\n\ndef entre(df, colonne, mini, maxi):\n    return df[(df[colonne] < mini) | (df[colonne] > maxi)]\n\ncompte = {\"poids vide\": len(non_vide(arrivages, \"poids\")), \"poids impossible\": len(entre(arrivages, \"poids\", 0, 2000)), \"retard impossible\": len(entre(arrivages, \"retard\", 0, 240))}\n",
@@ -147,8 +147,8 @@
  },
  {
   "titre": "Le fichier est-il bon ?",
-  "consigne": "Écris fichier_ok(df), qui renvoie True seulement si aucun poids n'est vide, et si tous les poids sont entre 0 et 2000, et tous les retards entre 0 et 240. Utilise les règles déjà écrites.",
-  "indice": "Chaque règle renvoie un tableau ; il doit être vide : len(…) == 0. Relie les trois avec and.",
+  "consigne": "Écrire fichier_ok(df), qui renvoie True seulement si aucun poids n'est vide, et si tous les poids sont entre 0 et 2000, et tous les retards entre 0 et 240. Utiliser les règles déjà écrites.",
+  "indice": "Chaque règle renvoie un tableau ; il doit être vide : len(…) == 0. Relier les trois avec and.",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    return df[df[colonne].isna()]\n\ndef entre(df, colonne, mini, maxi):\n    return df[(df[colonne] < mini) | (df[colonne] > maxi)]\n\ndef fichier_ok(df):\n    pass\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef non_vide(df, colonne):\n    return df[df[colonne].isna()]\n\ndef entre(df, colonne, mini, maxi):\n    return df[(df[colonne] < mini) | (df[colonne] > maxi)]\n\ndef fichier_ok(df):\n    return len(non_vide(df, \"poids\")) == 0 and len(entre(df, \"poids\", 0, 2000)) == 0 and len(entre(df, \"retard\", 0, 240)) == 0\n",
   "pourquoi": "C'est le feu vert du chargement : si fichier_ok répond False, le pipeline s'arrête.",
@@ -183,7 +183,7 @@
  },
  {
   "titre": "Les règles en liste",
-  "consigne": "Écris controler(df, regles), où regles est une liste de couples (nom, fonction). Chaque fonction reçoit seulement df. Elle renvoie un dictionnaire nom → liste des livraisons fautives, sans les règles qui ne trouvent rien.",
+  "consigne": "Écrire controler(df, regles), où regles est une liste de couples (nom, fonction). Chaque fonction reçoit seulement df. Elle renvoie un dictionnaire nom → liste des livraisons fautives, sans les règles qui ne trouvent rien.",
   "indice": "Une boucle for nom, regle in regles: fautives = regle(df)[\"livraison\"].tolist(), puis on garde seulement si la liste n'est pas vide.",
   "code": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef controler(df, regles):\n    pass\n",
   "solution": "import pandas as pd\n\narrivages = pd.read_csv(\"donnees/entrepot/arrivages.csv\")\n\ndef controler(df, regles):\n    resultat = {}\n    for nom, regle in regles:\n        fautives = regle(df)[\"livraison\"].tolist()\n        if fautives:\n            resultat[nom] = fautives\n    return resultat\n",
@@ -194,7 +194,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "Bravo : un petit outil de qualité, à toi.",
+   "bravo": "Bravo : un petit outil de qualité, réutilisable.",
    "appels": [
     {
      "appel": "controler(arrivages, [('poids vide', lambda d: d[d['poids'].isna()]), ('client inconnu', lambda d: d[d['client_id'] > 3])])",

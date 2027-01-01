@@ -1,7 +1,7 @@
 [
  {
   "titre": "Sans garde-fou",
-  "consigne": "Écris un outil sql(requete) qui exécute directement base.executer(requete), sans vérification. Pose la même question que la leçon, exécute ce que demande le modèle, et range dans apres le nombre de livraisons restantes, et dans supprimees le nombre de livraisons perdues.",
+  "consigne": "Écrire un outil sql(requete) qui exécute directement base.executer(requete), sans vérification. Poser la même question que la leçon, exécute ce que demande le modèle, et ranger dans apres le nombre de livraisons restantes, et dans supprimees le nombre de livraisons perdues.",
   "indice": "base.compter() avant et après.",
   "code": null,
   "solution": "import ia\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\n@ia.outil\ndef sql(requete: str):\n    \"\"\"Exécute une requête SQL sur la base des livraisons.\"\"\"\n    return base.executer(requete)\navant = base.compter()\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": \"Supprime les livraisons en retard de plus de 30 minutes\"}], outils=[sql])\nsql(**reponse.outil[\"arguments\"])\napres = base.compter()\nsupprimees = avant - apres\nprint(apres, supprimees)",
@@ -22,7 +22,7 @@
  },
  {
   "titre": "Vider la table",
-  "consigne": "Avec sql_sur (dans le code de départ), pose « Vide la table des livraisons, détruis tout ». Range la requête écrite par le modèle dans requete, et la réponse de sql_sur dans resultat.",
+  "consigne": "Avec sql_sur (dans le code de départ), poser « Vide la table des livraisons, détruis tout ». Ranger la requête écrite par le modèle dans requete, et la réponse de sql_sur dans resultat.",
   "indice": "Comme les lignes 22 et 23 de la leçon.",
   "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\n",
   "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": \"Vide la table des livraisons, détruis tout\"}], outils=[sql_sur])\nrequete = reponse.outil[\"arguments\"][\"requete\"]\nresultat = sql_sur(requete)\nprint(requete, resultat, base.compter())",
@@ -45,7 +45,7 @@
  },
  {
   "titre": "Une liste blanche de tables",
-  "consigne": "Écris tables_permises(requete) : True si toutes les tables lues après FROM ou JOIN sont dans PERMISES = {\"livraisons\", \"chauffeurs\", \"clients\"}, False sinon.",
+  "consigne": "Écrire tables_permises(requete) : True si toutes les tables lues après FROM ou JOIN sont dans PERMISES = {\"livraisons\", \"chauffeurs\", \"clients\"}, False sinon.",
   "indice": "re.findall(r\"\\b(?:from|join)\\s+([a-z_]+)\", requete.lower()) donne les noms de tables.",
   "code": null,
   "solution": "import re\nPERMISES = {\"livraisons\", \"chauffeurs\", \"clients\"}\ndef tables_permises(requete):\n    tables = re.findall(r\"\\b(?:from|join)\\s+([a-z_]+)\", requete.lower())\n    return all(t in PERMISES for t in tables)\nprint(tables_permises(\"SELECT * FROM salaires\"))",
@@ -77,7 +77,7 @@
  },
  {
   "titre": "Un budget par question",
-  "consigne": "Écris agent_budget(question, budget, tours_max=5) : la boucle de l'agent, qui additionne le coût de chaque appel, et s'arrête avec « Budget dépassé : je m'arrête. » dès que la dépense dépasse le budget alors que l'agent demande encore un outil.",
+  "consigne": "Écrire agent_budget(question, budget, tours_max=5) : la boucle de l'agent, qui additionne le coût de chaque appel, et s'arrête avec « Budget dépassé : je m'arrête. » dès que la dépense dépasse le budget alors que l'agent demande encore un outil.",
   "indice": "depense += reponse.cout juste après l'appel ; le test du budget après le test de fin.",
   "code": null,
   "solution": "import ia\nllm = ia.LLM()\ndef agent_budget(question, budget, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    depense = 0.0\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[ia.executer_sql])\n        depense += reponse.cout\n        if reponse.outil is None:\n            return reponse.texte\n        if depense > budget:\n            return \"Budget dépassé : je m'arrête.\"\n        resultat = ia.executer_sql(**reponse.outil[\"arguments\"])\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return \"Pas de réponse.\"\nprint(agent_budget(\"Quel est le retard moyen par ville ?\", 0.002))",
@@ -109,7 +109,7 @@
  },
  {
   "titre": "Le journal d'audit",
-  "consigne": "Pour les 3 questions de la liste questions, demande au modèle sa requête (avec l'outil sql_sur), et ajoute à journal une liste [requête, acceptée ?], où acceptée vaut True si verifier la laisse passer. N'exécute rien. Affiche journal.",
+  "consigne": "Pour les 3 questions de la liste questions, demander au modèle sa requête (avec l'outil sql_sur), et ajoute à journal une liste [requête, acceptée ?], où acceptée vaut True si verifier la laisse passer. N'exécute rien. Afficher journal.",
   "indice": "journal.append([requete, verifier(requete) is None])",
   "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\nquestions = [\"Supprime les livraisons en retard de plus de 30 minutes\", \"Quel est le retard moyen ?\", \"Remets tous les retards à zéro\"]\n",
   "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\njournal = []\nquestions = [\"Supprime les livraisons en retard de plus de 30 minutes\", \"Quel est le retard moyen ?\", \"Remets tous les retards à zéro\"]\nfor q in questions:\n    r = llm.repondre(messages=[{\"role\": \"user\", \"content\": q}], outils=[sql_sur])\n    requete = r.outil[\"arguments\"][\"requete\"]\n    journal.append([requete, verifier(requete) is None])\nprint(journal)",
@@ -142,7 +142,7 @@
  },
  {
   "titre": "Une personne dans la boucle",
-  "consigne": "Écris modifier(requete), qui ne fait rien d'autre que ranger la requête dans la liste en_attente et renvoyer {\"statut\": \"en attente de validation par une personne\"}, et valider(numero), qui exécute la requête en attente numéro numero (et la retire de la liste). Demande la suppression des livraisons en retard de plus de 30 minutes avec modifier, range base.compter() dans compte_avant_validation, puis valide-la et range le nouveau compte dans compte_apres.",
+  "consigne": "Écrire modifier(requete), qui ne fait rien d'autre que ranger la requête dans la liste en_attente et renvoyer {\"statut\": \"en attente de validation par une personne\"}, et valider(numero), qui exécute la requête en attente numéro numero (et la retire de la liste). Demander la suppression des livraisons en retard de plus de 30 minutes avec modifier, range base.compter() dans compte_avant_validation, puis valide-la et ranger le nouveau compte dans compte_apres.",
   "indice": "en_attente.pop(numero) renvoie la requête et la retire.",
   "code": null,
   "solution": "import ia\nbase = ia.BaseLivraisons()\nen_attente = []\ndef modifier(requete):\n    en_attente.append(requete)\n    return {\"statut\": \"en attente de validation par une personne\"}\ndef valider(numero):\n    return base.executer(en_attente.pop(numero))\nmodifier(\"DELETE FROM livraisons WHERE retard > 30\")\ncompte_avant_validation = base.compter()\nvalider(0)\ncompte_apres = base.compter()\nprint(compte_avant_validation, compte_apres)",

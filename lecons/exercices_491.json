@@ -1,14 +1,14 @@
 [
  {
   "titre": "Une branche sans y aller",
-  "consigne": "Crée la branche graphique, sans quitter main, puis affiche la liste des branches.",
+  "consigne": "Créer la branche graphique, sans quitter main, puis afficher la liste des branches.",
   "indice": "git branch graphique, puis git branch",
   "solution": "git branch graphique\ngit branch",
   "pourquoi": "git branch nom crée la branche sans y aller ; git switch -c crée et y va.",
   "exercice": {
    "git": true,
    "solution": "git branch graphique\ngit branch",
-   "bravo": "Juste : deux branches, et tu es toujours sur main.",
+   "bravo": "Juste : deux branches, et on est toujours sur main.",
    "sortie": [
     "^\\* main"
    ],
@@ -20,7 +20,7 @@
  },
  {
   "titre": "Une idée abandonnée",
-  "consigne": "La branche vieille-idee ne sert plus. Supprime-la, puis affiche la liste des branches.",
+  "consigne": "La branche vieille-idee ne sert plus. La supprimer, puis afficher la liste des branches.",
   "indice": "git branch -d vieille-idee",
   "solution": "git branch -d vieille-idee\ngit branch",
   "pourquoi": "-d supprime une branche déjà fusionnée (ou vide) : Git protège les commits qui seraient perdus.",

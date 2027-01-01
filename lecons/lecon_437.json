@@ -74,7 +74,7 @@
    "sans": "total n'existe pas."
   },
   "10": {
-   "fr": "Renvoie le prix, majoré de 50 % en express.",
+   "fr": "Renvoyer le prix, majoré de 50 % en express.",
    "morceaux": [
     [
      "x if condition else y",
@@ -142,14 +142,14 @@
    "sans": "rien ne s'affiche."
   },
   "20": {
-   "fr": "« abc » n'est pas un nombre : le guichet refuse, ta fonction n'est même pas appelée.",
+   "fr": "« abc » n'est pas un nombre : le guichet refuse, la fonction n'est même pas appelée.",
    "morceaux": [
     [
      "422",
      "la question est mal formée"
     ]
    ],
-   "sans": "tu ne vois pas le refus."
+   "sans": "on ne voit pas le refus."
   },
   "21": {
    "fr": "Un colis inconnu : la fonction répond 404 avec son message.",
@@ -159,7 +159,7 @@
      "« colis inconnu »"
     ]
    ],
-   "sans": "tu ne vois pas le message."
+   "sans": "on ne voit pas le message."
   }
  },
  "deviner": [
@@ -225,7 +225,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète les types, le chemin et l'erreur.",
+  "consigne": "Compléter les types, le chemin et l'erreur.",
   "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/prix\")\ndef prix(km: ___, express: bool = False):\n    total = 5 + 0.8 * km\n    return {\"prix\": round(total * 1.5 if express else total, 2)}\n\n@app.get(\"/colis/___\")\ndef colis(numero: str):\n    if numero not in COLIS:\n        raise HTTPException(status_code=___, detail=\"colis inconnu\")\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nprint(demander(app, \"/prix?km=100\").contenu)\nprint(demander(app, \"/prix?km=100&express=true\").contenu)\nprint(demander(app, \"/prix?km=abc\").statut)\nprint(demander(app, \"/colis/P99\").contenu)",
   "trous": [
    {
@@ -247,11 +247,11 @@
     "indice": "Troisième trou : le code de « pas trouvé »."
    }
   ],
-  "bravo": "C'est juste : FastAPI contrôle tout ce qui entre, et tu réponds clairement quand ça manque."
+  "bravo": "C'est juste : FastAPI contrôle tout ce qui entre, et on répond clairement quand ça manque."
  },
  "reparer": [
   {
-   "consigne": "/prix?km=100 plante (erreur 500) : la fonction reçoit km comme du texte. Corrige son type.",
+   "consigne": "/prix?km=100 plante (erreur 500) : la fonction reçoit km comme du texte. Corriger son type.",
    "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/prix\")\ndef prix(km: str, express: bool = False):\n    total = 5 + 0.8 * km\n    return {\"prix\": round(total * 1.5 if express else total, 2)}\n\nprint(demander(app, \"/prix?km=100\").contenu)",
    "exercice": {
     "entrees": {},
@@ -277,7 +277,7 @@
    }
   },
   {
-   "consigne": "/colis/P99 répond 500 : la fonction plante sur un colis inconnu. Fais-la répondre 404 avec le message « colis inconnu ».",
+   "consigne": "/colis/P99 répond 500 : la fonction plante sur un colis inconnu. La faire répondre 404 avec le message « colis inconnu ».",
    "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nCOLIS = {\"P12\": \"en route\", \"P7\": \"livré\"}\n\n@app.get(\"/colis/{numero}\")\ndef colis(numero: str):\n    return {\"numero\": numero, \"statut\": COLIS[numero]}\n\nprint(demander(app, \"/colis/P99\").statut)",
    "exercice": {
     "entrees": {},
@@ -311,7 +311,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "RETARDS est déjà écrit. Ajoute un guichet /retard_moyen/{ville} qui renvoie {\"ville\": …, \"moyenne\": …}, ou une erreur 404 « ville inconnue » si la ville n'est pas dans RETARDS. Affiche la réponse pour Reims.",
+  "consigne": "RETARDS est déjà écrit. Ajouter un guichet /retard_moyen/{ville} qui renvoie {\"ville\": …, \"moyenne\": …}, ou une erreur 404 « ville inconnue » si la ville n'est pas dans RETARDS. Afficher la réponse pour Reims.",
   "code": "from fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nRETARDS = {\"Reims\": [12, 30, 3], \"Lille\": [0, 8]}\n",
   "indices": [
    "Le décorateur : @app.get(\"/retard_moyen/{ville}\"), et la fonction def retard_moyen(ville: str):",

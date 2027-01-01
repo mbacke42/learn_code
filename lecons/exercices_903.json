@@ -1,7 +1,7 @@
 [
  {
   "titre": "Pile sur la limite",
-  "consigne": "Écris test_pile_au_seuil : 10 minutes, ce n'est pas un retard.",
+  "consigne": "Écrire test_pile_au_seuil : 10 minutes, ce n'est pas un retard.",
   "indice": "assert en_retard(10) is False",
   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n",
@@ -23,7 +23,7 @@
  },
  {
   "titre": "Un nom qui se lit",
-  "consigne": "Renomme ces tests pour que leur nom dise ce qu'ils vérifient : test_1 devient test_a_l_heure, test_2 devient test_en_retard.",
+  "consigne": "Renommer ces tests pour que leur nom dise ce qu'ils vérifient : test_1 devient test_a_l_heure, test_2 devient test_en_retard.",
   "indice": "def test_a_l_heure(): …",
   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_1():\n    assert en_retard(0) is False\n\n\ndef test_2():\n    assert en_retard(30) is True\n",
   "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_en_retard():\n    assert en_retard(30) is True\n",
@@ -54,11 +54,11 @@
  },
  {
   "titre": "Toujours False ?",
-  "consigne": "Une version cassée répond toujours False. Écris un test qui l'attrape.",
+  "consigne": "Une version cassée répond toujours False. Écrire un test qui l'attrape.",
   "indice": "Il faut un cas où la bonne réponse est True.",
   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_en_retard():\n    assert en_retard(30) is True\n",
-  "pourquoi": "Si tous tes tests attendent False, une fonction vide les passerait tous.",
+  "pourquoi": "Si tous les tests attendent False, une fonction vide les passerait tous.",
   "exercice": {
    "tests_py": true,
    "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_en_retard():\n    assert en_retard(30) is True\n",
@@ -76,7 +76,7 @@
  },
  {
   "titre": "Tous les bugs de en_retard",
-  "consigne": "Écris les tests (au moins 3) qui attrapent les trois versions cassées : >= au lieu de >, seuil ignoré, toujours False.",
+  "consigne": "Écrire les tests (au moins 3) qui attrapent les trois versions cassées : >= au lieu de >, seuil ignoré, toujours False.",
   "indice": "Pile au seuil ; un cas en retard ; un cas avec un autre seuil.",
   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_en_retard():\n    assert en_retard(11) is True\n\n\ndef test_seuil_30():\n    assert en_retard(20, seuil=30) is False\n",
@@ -107,7 +107,7 @@
  },
  {
   "titre": "Un test, une idée",
-  "consigne": "Ce test vérifie trois idées à la fois. Découpe-le en trois tests, un par assert, avec des noms clairs.",
+  "consigne": "Ce test vérifie trois idées à la fois. Le découper en trois tests, un par assert, avec des noms clairs.",
   "indice": "Trois fonctions test_…, chacune avec un seul assert.",
   "code": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_tout():\n    assert en_retard(0) is False\n    assert en_retard(10) is False\n    assert en_retard(11) is True\n",
   "solution": "def en_retard(minutes, seuil=10):\n    return minutes > seuil\n\n\ndef test_a_l_heure():\n    assert en_retard(0) is False\n\n\ndef test_pile_au_seuil():\n    assert en_retard(10) is False\n\n\ndef test_juste_apres():\n    assert en_retard(11) is True\n",
@@ -120,7 +120,7 @@
    "interdits": [
     [
      "def test_tout",
-     "Il reste test_tout : découpe-le."
+     "Il reste test_tout : le découper."
     ]
    ]
   },
@@ -129,7 +129,7 @@
  },
  {
   "titre": "Les tranches de retard",
-  "consigne": "gravite(minutes) renvoie « ok » jusqu'à 10 compris, « gênant » jusqu'à 60 compris, sinon « grave ». Écris assez de tests (au moins 4) pour attraper les trois versions cassées.",
+  "consigne": "gravite(minutes) renvoie « ok » jusqu'à 10 compris, « gênant » jusqu'à 60 compris, sinon « grave ». Écrire assez de tests (au moins 4) pour attraper les trois versions cassées.",
   "indice": "Autour de 10 et autour de 60 : pile dessus et juste après.",
   "code": "def gravite(minutes):\n    if minutes <= 10:\n        return \"ok\"\n    if minutes <= 60:\n        return \"gênant\"\n    return \"grave\"\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "def gravite(minutes):\n    if minutes <= 10:\n        return \"ok\"\n    if minutes <= 60:\n        return \"gênant\"\n    return \"grave\"\n\n\ndef test_10():\n    assert gravite(10) == \"ok\"\n\n\ndef test_11():\n    assert gravite(11) == \"gênant\"\n\n\ndef test_60():\n    assert gravite(60) == \"gênant\"\n\n\ndef test_61():\n    assert gravite(61) == \"grave\"\n",

@@ -1,7 +1,7 @@
 [
  {
   "titre": "Lister et nettoyer",
-  "consigne": "Crée deux volumes, essai1 et essai2, affiche la liste des volumes, puis supprime essai1.",
+  "consigne": "Créer deux volumes, essai1 et essai2, affiche la liste des volumes, puis supprimer essai1.",
   "indice": "docker volume create, docker volume ls, docker volume rm.",
   "code": null,
   "solution": "docker volume create essai1\ndocker volume create essai2\ndocker volume ls\ndocker volume rm essai1",

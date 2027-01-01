@@ -75,15 +75,15 @@
    "morceaux": [
     [
      "./",
-     "« le fichier d'ici » : le terminal ne cherche pas les programmes dans le dossier où tu es, sauf si on le dit"
+     "« le fichier d'ici » : le terminal ne cherche pas les programmes dans le dossier où on est, sauf si on le dit"
     ]
    ],
-   "sans": "tu ne verrais pas la deuxième façon de lancer un script."
+   "sans": "on ne verrait pas la deuxième façon de lancer un script."
   },
   "10": {
    "fr": "Le x dans -rwxr-xr-x : le droit d'exécution.",
    "morceaux": [],
-   "sans": "tu ne vois pas le changement de droits."
+   "sans": "on ne voit pas le changement de droits."
   }
  },
  "deviner": [
@@ -130,15 +130,15 @@
   {
    "avant": "Le script fait cd donnees.",
    "ligne": "Après bash script.sh, tu tapes pwd.",
-   "question": "Où es-tu ?",
+   "question": "Où est-on ?",
    "choix": [
     [
      "Dans donnees",
      "Non : le script tourne à part."
     ],
     [
-     "Là où tu étais avant",
-     "Oui : le cd du script ne change pas ton terminal."
+     "Là où on était avant",
+     "Oui : le cd du script ne change pas le terminal."
     ],
     [
      "Dans ~",
@@ -149,7 +149,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la création et le lancement du script.",
+  "consigne": "Compléter la création et le lancement du script.",
   "code": "cd projet_livraisons\ncat > rapport.sh <<'EOF'\n#!/bin/bash\necho \"Livraisons de $1 :\"\ngrep -c \"$1\" donnees/livraisons.csv\nEOF\n___ rapport.sh Marc\n___ ___ rapport.sh\n___rapport.sh Lina\nls -l rapport.sh",
   "trous": [
    {
@@ -177,7 +177,7 @@
     "indice": "Le préfixe pour lancer un fichier d'ici."
    }
   ],
-  "bravo": "C'est juste : tes commandes sont rangées, et le script accepte une valeur."
+  "bravo": "C'est juste : les commandes sont rangées, et le script accepte une valeur."
  },
  "reparer": [
   {
@@ -194,7 +194,7 @@
    }
   },
   {
-   "consigne": "Le script compte toujours Marc, quelle que soit la valeur donnée. Utilise $1 dans le script.",
+   "consigne": "Le script compte toujours Marc, quelle que soit la valeur donnée. Utiliser $1 dans le script.",
    "code": "cd projet_livraisons\ncat > compte.sh <<'EOF'\ngrep -c Marc donnees/livraisons.csv\nEOF\nbash compte.sh Lina",
    "exercice": {
     "terminal": true,
@@ -207,7 +207,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Dans projet_livraisons, écris le script ville.sh : il reçoit une ville ($1), affiche « Ville : » suivi de la ville, puis le nombre de livraisons de cette ville dans donnees/export_tms.csv (grep -c). Rends-le exécutable, puis lance-le pour Reims et pour Tagnon avec ./.",
+  "consigne": "Dans projet_livraisons, écrire le script ville.sh : il reçoit une ville ($1), affiche « Ville : » suivi de la ville, puis le nombre de livraisons de cette ville dans donnees/export_tms.csv (grep -c). Le rendre exécutable, puis le lancer pour Reims et pour Tagnon avec ./.",
   "indices": [
    "cat > ville.sh <<'EOF' … EOF, avec echo \"Ville : $1\" et grep -c \"$1\" donnees/export_tms.csv",
    "chmod +x ville.sh",

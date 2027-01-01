@@ -24,13 +24,13 @@ LECONS = lecons_a.LECONS + lecons_b.LECONS + lecons_c.LECONS
 EXOS = {**lecons_a.EXOS, **lecons_b.EXOS, **lecons_c.EXOS}
 
 # L'ordre des étapes des Fondements, par titre : la nouvelle étape se place après « Automatiser ».
-ETAPES = [("Le langage", "Tu sauras décrire une livraison en Python."),
-          ("Automatiser", "Tu sauras écrire une fonction qui calcule un retard moyen."),
-          ("Écrire ses fonctions", "Tu sauras écrire, régler, documenter et tester tes propres fonctions, depuis une page vide."),
-          ("Les tableaux", "Tu sauras répondre à une question simple sur un fichier."),
-          ("Nettoyer", "Tu sauras rendre un fichier sale utilisable."),
-          ("Analyser", "Tu sauras comparer des groupes et montrer le résultat."),
-          ("Projet final", "Tu sauras mener une analyse complète, sans aide.")]
+ETAPES = [("Le langage", "Objectif : décrire une livraison en Python."),
+          ("Automatiser", "Objectif : écrire une fonction qui calcule un retard moyen."),
+          ("Écrire ses fonctions", "Objectif : écrire, régler, documenter et tester ses propres fonctions, depuis une page vide."),
+          ("Les tableaux", "Objectif : répondre à une question simple sur un fichier."),
+          ("Nettoyer", "Objectif : rendre un fichier sale utilisable."),
+          ("Analyser", "Objectif : comparer des groupes et montrer le résultat."),
+          ("Projet final", "Objectif : mener une analyse complète, sans aide.")]
 NUM = {t: i + 1 for i, (t, _) in enumerate(ETAPES)}
 BUT = dict(ETAPES)
 

@@ -22,7 +22,7 @@ def ajouter(chapitre):
                          "L'ajustement aux instructions : on l'entraîne sur des paires « demande → bonne réponse ». Il apprend à suivre des consignes.",
                          "L'alignement par les préférences humaines (RLHF ou méthodes proches) : on lui apprend à préférer les réponses utiles, honnêtes et sans danger."]],
             ["p", "La perte du pré-entraînement est l'entropie croisée sur le token suivant : $L = -\\log p(\\text{token réel})$, en moyenne sur tout le texte. C'est la même que pour une classification, avec une classe par token du vocabulaire."],
-            ["attention", "Un LLM produit le texte le plus plausible, pas le plus vrai. Sur un sujet qu'il ne connaît pas (tes procédures internes, l'actualité récente), il invente une réponse qui en a l'air : c'est une hallucination."],
+            ["attention", "Un LLM produit le texte le plus plausible, pas le plus vrai. Sur un sujet qu'il ne connaît pas (les procédures internes, l'actualité récente), il invente une réponse qui en a l'air : c'est une hallucination."],
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
@@ -66,18 +66,18 @@ def ajouter(chapitre):
         ["Comment on les obtient", [
             ["p", "Les modèles d'embeddings sont entraînés par apprentissage contrastif : on leur montre des paires de textes qui vont ensemble (une question et sa réponse, deux phrases qui se paraphrasent) et des paires qui ne vont pas ensemble. Ils apprennent à rapprocher les premières et à éloigner les secondes."],
             ["p", "Pour chercher vite parmi des millions de vecteurs, les bases vectorielles (pgvector, FAISS, Chroma, Qdrant…) utilisent des index approximatifs comme HNSW : ils trouvent presque toujours les plus proches voisins, beaucoup plus vite qu'une comparaison avec chaque vecteur."],
-            ["attention", "Les vecteurs de deux modèles d'embeddings différents ne se comparent pas. Si tu changes de modèle, il faut recalculer les vecteurs de tous les documents."],
+            ["attention", "Les vecteurs de deux modèles d'embeddings différents ne se comparent pas. Si on change de modèle, il faut recalculer les vecteurs de tous les documents."],
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
-                ["Le modèle d'embeddings", "multilingue ou non, petit ou grand", "pour du français, un modèle multilingue ; compare-en deux sur ton propre jeu de questions"],
+                ["Le modèle d'embeddings", "multilingue ou non, petit ou grand", "pour du français, un modèle multilingue ; en comparer deux sur son propre jeu de questions"],
                 ["La dimension", "la taille des vecteurs", "plus grand = souvent un peu meilleur, mais plus de mémoire et de calcul"],
                 ["La normalisation", "met chaque vecteur à longueur 1", "permet d'utiliser le produit scalaire comme similarité"],
                 ["La recherche hybride", "combine mots-clés (BM25) et embeddings", "rattrape les noms propres et les codes que les embeddings ratent"],
             ]],
         ]],
         ["Forces et faiblesses", [
-            ["choisir", ["Retrouve des textes écrits avec d'autres mots.", "Marche dans plusieurs langues.", "Rapide une fois les vecteurs calculés."],
+            ["choisir", ["Retrouver des textes écrits avec d'autres mots.", "Marche dans plusieurs langues.", "Rapide une fois les vecteurs calculés."],
                         ["Rate parfois les noms propres, les numéros, les codes.", "Une similarité élevée ne garantit pas que le passage répond à la question.", "Il faut tout recalculer si on change de modèle."],
                         "Pour la recherche de documents, le RAG, le regroupement de textes, la détection de doublons, la recommandation."],
         ]],
@@ -96,9 +96,9 @@ def ajouter(chapitre):
     ], lecons=[602, 607], voir=["transformers", "rag", "vecteurs", "acp"])
 
     chapitre("rag", IA, "Le RAG (génération augmentée par recherche)", 12,
-             "Le RAG fait répondre un modèle à partir de tes propres documents : on cherche les passages utiles, on les met dans le prompt, et on demande une réponse appuyée sur eux, avec ses sources.", [
+             "Le RAG fait répondre un modèle à partir des propres documents : on cherche les passages utiles, on les met dans le prompt, et on demande une réponse appuyée sur eux, avec ses sources.", [
         ["L'idée", [
-            ["p", "Un LLM ne connaît ni tes procédures, ni tes contrats, ni les nouvelles de ce matin. Plutôt que de le réentraîner, on lui donne les bons passages au moment de la question. Il y a deux temps : l'indexation (une fois) et la réponse (à chaque question)."],
+            ["p", "Un LLM ne connaît ni les procédures, ni les contrats, ni les nouvelles de ce matin. Plutôt que de le réentraîner, on lui donne les bons passages au moment de la question. Il y a deux temps : l'indexation (une fois) et la réponse (à chaque question)."],
             ["fig", "rag-schema", "En haut, l'indexation : découper, calculer les vecteurs, ranger. En bas, la réponse : chercher les k passages, construire le prompt, générer une réponse citée."],
         ]],
         ["La formule : le prompt", [
@@ -111,7 +111,7 @@ def ajouter(chapitre):
                          "À chaque question : calculer son embedding, retrouver les k morceaux les plus proches (souvent 3 à 8).",
                          "Optionnel : les reclasser avec un modèle plus précis (re-ranking), ou combiner avec une recherche par mots-clés.",
                          "Construire le prompt et générer la réponse, avec les citations."]],
-            ["attention", "Si la recherche rate le bon passage, le meilleur modèle du monde ne pourra pas répondre. La plupart des échecs d'un RAG viennent de la recherche, pas de la génération : évalue-les séparément."],
+            ["attention", "Si la recherche rate le bon passage, le meilleur modèle du monde ne pourra pas répondre. La plupart des échecs d'un RAG viennent de la recherche, pas de la génération : les évaluer séparément."],
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
@@ -124,7 +124,7 @@ def ajouter(chapitre):
         ]],
         ["Forces et faiblesses", [
             ["choisir", ["Répond avec des informations à jour et internes, sans réentraîner.", "Réponses vérifiables grâce aux sources.", "On met à jour la base, pas le modèle."],
-                        ["Dépend entièrement de la qualité de la recherche.", "Ajoute des tokens, donc du coût, à chaque question.", "Les documents mal écrits ou contradictoires donnent de mauvaises réponses."],
+                        ["Dépend entièrement de la qualité de la recherche.", "Ajouter des tokens, donc du coût, à chaque question.", "Les documents mal écrits ou contradictoires donnent de mauvaises réponses."],
                         "Pour un assistant sur une base documentaire (procédures, support client, juridique, documentation technique). C'est le projet d'IA le plus demandé en entreprise."],
         ]],
         ["Comment l'évaluer", [
@@ -146,13 +146,13 @@ def ajouter(chapitre):
     ], simulateur="recherche", lecons=[607, 608, 609], voir=["embeddings", "evaluation-llm", "agents"])
 
     chapitre("agents", IA, "Les agents et les outils", 11,
-             "Un agent est un modèle qu'on laisse agir en boucle : il choisit un outil, ton programme l'exécute, le modèle lit le résultat et décide de la suite, jusqu'à pouvoir répondre.", [
+             "Un agent est un modèle qu'on laisse agir en boucle : il choisit un outil, le programme l'exécute, le modèle lit le résultat et décide de la suite, jusqu'à pouvoir répondre.", [
         ["L'idée", [
-            ["p", "Un modèle seul ne peut ni consulter ta base de données, ni envoyer un mail, ni lancer un calcul. On lui décrit des outils : des fonctions avec un nom, une description et des paramètres. Quand il en a besoin, il demande à en appeler un, avec des arguments. Il ne l'exécute jamais lui-même : c'est ton code qui décide et qui exécute."],
+            ["p", "Un modèle seul ne peut ni consulter la base de données, ni envoyer un mail, ni lancer un calcul. On lui décrit des outils : des fonctions avec un nom, une description et des paramètres. Quand il en a besoin, il demande à en appeler un, avec des arguments. Il ne l'exécute jamais lui-même : c'est le code qui décide et qui exécute."],
             ["fig", "agent-boucle", "La boucle d'un agent : le modèle demande un outil, le programme l'exécute et renvoie le résultat, jusqu'à la réponse finale. Le garde-fou limite le nombre de tours."],
         ]],
         ["La boucle", [
-            ["code", "messages = [{\"role\": \"user\", \"content\": question}]\nfor tour in range(5):                               # garde-fou : 5 tours au plus\n    reponse = llm.repondre(messages=messages, outils=outils)\n    if reponse.outil is None:                       # plus d'outil demandé : c'est la réponse finale\n        break\n    resultat = executer(reponse.outil)              # TON code exécute, après vérification\n    messages += [{\"role\": \"assistant\", \"outil\": reponse.outil}, {\"role\": \"outil\", \"content\": str(resultat)}]"],
+            ["code", "messages = [{\"role\": \"user\", \"content\": question}]\nfor tour in range(5):                               # garde-fou : 5 tours au plus\n    reponse = llm.repondre(messages=messages, outils=outils)\n    if reponse.outil is None:                       # plus d'outil demandé : c'est la réponse finale\n        break\n    resultat = executer(reponse.outil)              # le code de l'appli exécute, vérifié\n    messages += [{\"role\": \"assistant\", \"outil\": reponse.outil}, {\"role\": \"outil\", \"content\": str(resultat)}]"],
             ["p", "Le résultat de chaque outil, même une erreur, retourne dans l'historique : c'est en lisant l'erreur que l'agent corrige sa requête. Ce schéma « réfléchir, agir, observer » s'appelle souvent ReAct."],
         ]],
         ["Comment bien le construire", [
@@ -200,14 +200,14 @@ def ajouter(chapitre):
         ]],
         ["La formule : l'exactitude et son incertitude", [
             ["f", r"\hat{p} = \frac{\text{bonnes réponses}}{n} \qquad \hat{p} \pm 1{,}96\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}", "l'intervalle de confiance à 95 % d'une proportion"],
-            ["p", "Avec 8 questions et 7 bonnes réponses, $\\hat p = 0{,}875$, mais l'intervalle va d'environ 0,65 à 1 : on ne peut pas distinguer sérieusement deux versions. Avec 200 questions, l'intervalle se resserre à ± 5 points. Ton bagage de statisticien est un vrai atout ici."],
+            ["p", "Avec 8 questions et 7 bonnes réponses, $\\hat p = 0{,}875$, mais l'intervalle va d'environ 0,65 à 1 : on ne peut pas distinguer sérieusement deux versions. Avec 200 questions, l'intervalle se resserre à ± 5 points. Le bagage de statisticien est un vrai atout ici."],
         ]],
         ["Comment noter les réponses", [
             ["retenir", ["Vérification exacte quand c'est possible : un chiffre, un champ JSON, une classe, un « je ne sais pas » attendu.",
                          "Contient l'information : la réponse contient-elle « 15 minutes » ? Simple et robuste.",
                          "Un modèle juge : un second LLM note la réponse selon une grille précise. Pratique pour des réponses libres, mais lui aussi doit être vérifié sur un échantillon noté à la main.",
                          "La fidélité : chaque affirmation est-elle appuyée par le contexte donné ? C'est la mesure anti-hallucination d'un RAG."]],
-            ["attention", "Ne règle pas ton prompt en regardant le jeu de test lui-même, question par question : tu finirais par l'apprendre par cœur, comme un modèle qui sur-apprend. Garde une partie des questions de côté pour la vérification finale."],
+            ["attention", "Ne règle pas le prompt en regardant le jeu de test lui-même, question par question : on finirait par l'apprendre par cœur, comme un modèle qui sur-apprend. Garder une partie des questions de côté pour la vérification finale."],
         ]],
         ["Ce qu'on mesure aussi", [
             ["reglages", [
@@ -238,7 +238,7 @@ def ajouter(chapitre):
     ], lecons=[613, 614, 609], voir=["ic", "tests", "rag", "surapprentissage"])
 
     chapitre("fine-tuning", IA, "Le fine-tuning et LoRA", 10,
-             "Réentraîner un modèle existant sur ses propres exemples, pour lui apprendre un format, un ton ou une tâche précise. LoRA le fait en n'entraînant qu'une toute petite partie des poids.", [
+             "Réentraîner un modèle existant sur ses propres exemples, pour lui apprendre un format, un l'ou une tâche précise. LoRA le fait en n'entraînant qu'une toute petite partie des poids.", [
         ["L'idée", [
             ["p", "Le modèle a déjà tout appris de la langue. Le fine-tuning continue son entraînement sur quelques centaines ou milliers d'exemples « entrée → sortie voulue ». Plutôt que de modifier ses milliards de poids, LoRA gèle le modèle et ajoute à certaines couches deux petites matrices, les seules à être entraînées."],
             ["fig", "lora", "LoRA : la matrice de poids W reste gelée ; on apprend seulement B et A, deux matrices fines dont le produit corrige W."],
@@ -252,7 +252,7 @@ def ajouter(chapitre):
                          "Pour apporter des connaissances (documents, faits qui changent) : le RAG, pas le fine-tuning.",
                          "Le fine-tuning sert à changer un comportement : un format de sortie strict, un style, une classification très spécifique, ou rendre un petit modèle aussi bon qu'un grand sur une seule tâche (moins cher et plus rapide).",
                          "Il faut des exemples de qualité : quelques centaines de bons exemples valent mieux que des milliers de médiocres."]],
-            ["attention", "Un modèle ajusté peut perdre une partie de ses capacités générales (l'oubli catastrophique) et apprendre par cœur ses exemples. Évalue-le sur un jeu de test séparé, et compare-le toujours au modèle de base avec un bon prompt."],
+            ["attention", "Un modèle ajusté peut perdre une partie de ses capacités générales (l'oubli catastrophique) et apprendre par cœur ses exemples. L'évaluer sur un jeu de test séparé, et le comparer toujours au modèle de base avec un bon prompt."],
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
@@ -284,7 +284,7 @@ def ajouter(chapitre):
     ], voir=["transformers", "reseau", "surapprentissage", "regularisation"])
 
     chapitre("production-llm", IA, "Mettre un assistant LLM en production", 10,
-             "Passer d'un prototype qui marche sur ton ordinateur à un service fiable : maîtriser le coût et le temps de réponse, surveiller, et protéger l'assistant et ses utilisateurs.", [
+             "Passer d'un prototype qui marche sur l'ordinateur à un service fiable : maîtriser le coût et le temps de réponse, surveiller, et protéger l'assistant et ses utilisateurs.", [
         ["L'idée", [
             ["p", "En production, un assistant reçoit des milliers de questions, parfois malveillantes, et chaque appel coûte. Il faut une API stable, un suivi de chaque appel, des protections, et un jeu de test rejoué à chaque nouvelle version."],
             ["fig", "cout-cache", "Coût mensuel d'un assistant selon la part de questions répétées servies par le cache (500 questions par jour, prix fictifs)."],
@@ -307,7 +307,7 @@ def ajouter(chapitre):
         ]],
         ["Les réglages qui comptent", [
             ["reglages", [
-                ["Choix du modèle", "grand et cher, ou petit et rapide", "le plus petit modèle qui passe ton jeu de test"],
+                ["Choix du modèle", "grand et cher, ou petit et rapide", "le plus petit modèle qui passe le jeu de test"],
                 ["max_tokens", "la longueur maximale des réponses", "le plus petit qui convient : coût et temps baissent"],
                 ["Cache", "les réponses déjà données", "avec une durée de vie, vidé quand les documents changent"],
                 ["Délai et nouvelles tentatives", "timeout et retries", "quelques secondes, avec un nombre de tentatives limité"],
@@ -316,8 +316,8 @@ def ajouter(chapitre):
         ]],
         ["Forces et faiblesses", [
             ["choisir", ["Un service fiable, mesuré et maîtrisé.", "Des coûts prévisibles.", "Des incidents détectés vite."],
-                        ["Demande de l'outillage (API, conteneur, suivi).", "Dépendance à un fournisseur et à ses prix.", "La sécurité n'est jamais acquise : il faut la retester."],
-                        "Dès qu'un assistant sort de ton ordinateur et touche de vrais utilisateurs."],
+                        ["Demander de l'outillage (API, conteneur, suivi).", "Dépendance à un fournisseur et à ses prix.", "La sécurité n'est jamais acquise : il faut la retester."],
+                        "Dès qu'un assistant sort de l'ordinateur et touche de vrais utilisateurs."],
         ]],
         ["Le code", [
             ["code", "from fastapi import FastAPI                 # lancé dans Docker, comme le projet retards-api\nimport ia\napp, llm, cache = FastAPI(), ia.LLM(), {}\n@app.get(\"/demander\")\ndef demander(question: str):\n    if question not in cache:\n        r = llm.repondre(question)\n        cache[question] = {\"texte\": r.texte, \"cout\": r.cout}\n    return cache[question]"],

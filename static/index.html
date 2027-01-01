@@ -8,11 +8,12 @@
 </head><body>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#parcours" aria-label="Apprendre Python, accueil">
+    <a class="brand" href="#accueil" aria-label="Apprendre Python, accueil">
       <span class="brand-mark" aria-hidden="true">Py</span>
       <span class="brand-text">Apprendre Python</span>
     </a>
     <nav class="onglets" id="nav" aria-label="Onglets">
+      <button data-v="accueil" class="onglet">Accueil</button>
       <button data-v="parcours" class="onglet">Parcours <span id="nav-revoir" class="nav-badge" hidden></span></button>
       <button data-v="cours" class="onglet">Cours</button>
       <button data-v="simulateurs" class="onglet">Simulateurs</button>
@@ -31,6 +32,38 @@
 
 <main id="app-main">
   <p id="panne" class="card err" role="alert" hidden></p>
+
+  <!-- ======================= ACCUEIL ======================= -->
+  <section id="v-accueil" class="docs accueil" hidden>
+    <aside class="docs-side" aria-label="Navigation">
+      <button type="button" class="docs-mod acc-ici" aria-current="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="nm">Accueil</span></button>
+      <div class="docs-label">Modules</div>
+      <nav id="acc-nav" class="docs-modules" aria-label="Modules"></nav>
+      <div id="acc-stats" class="docs-stats"></div>
+    </aside>
+    <div class="docs-centre acc-centre">
+      <h1 class="acc-titre">Apprendre la data en observant le code s'exécuter</h1>
+      <p class="lead acc-lead">Une plateforme d'apprentissage interactive pour la data et l'IA : Python, pandas, machine learning, réseaux de neurones, SQL, ingénierie de données, Docker, Git, pytest et ingénierie d'IA. Le code s'exécute réellement sur la machine, et une visualisation montre, instruction par instruction, l'évolution des données, du modèle ou de l'environnement.</p>
+      <div class="acc-recherche" role="search">
+        <label for="acc-q" class="sr-only">Rechercher une leçon, une notion ou une commande</label>
+        <div class="acc-champ">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="acc-q" type="search" autocomplete="off" spellcheck="false" placeholder="Rechercher une leçon, une notion, une commande…" role="combobox" aria-autocomplete="list" aria-controls="acc-res" aria-expanded="false">
+          <kbd id="acc-kbd">⌘ K</kbd>
+        </div>
+        <div id="acc-res" class="acc-res" role="listbox" aria-label="Résultats" hidden></div>
+      </div>
+      <p id="acc-chiffres" class="acc-chiffres"></p>
+      <div id="acc-reprendre"></div>
+      <h2 class="acc-h2">Déroulé d'une leçon</h2>
+      <div class="acc-etapes">
+        <div class="acc-etape"><div class="acc-k">1 · Comprendre</div><p>Exécution pas à pas, avec une visualisation de chaque étape.</p></div>
+        <div class="acc-etape"><div class="acc-k">2 · Deviner</div><p>Anticiper le résultat avant de l'observer.</p></div>
+        <div class="acc-etape"><div class="acc-k">3 · Compléter, réparer</div><p>Compléter un code à trous, puis corriger une erreur.</p></div>
+        <div class="acc-etape"><div class="acc-k">4 · Écrire</div><p>Écrire la solution, puis consolider avec 6 exercices et des révisions espacées.</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ======================= PARCOURS ======================= -->
   <section id="v-parcours" class="docs" hidden>

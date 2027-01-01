@@ -51,7 +51,7 @@
    "morceaux": [
     [
      "-f",
-     "force : arrête d'abord le conteneur"
+     "force : arrêter d'abord le conteneur"
     ]
    ],
    "sans": "web continue de tourner."
@@ -74,7 +74,7 @@
      "tous, même arrêtés"
     ]
    ],
-   "sans": "tu ne vérifies pas que le ménage est fait."
+   "sans": "on ne vérifie pas que le ménage est fait."
   },
   "7": {
    "fr": "L'image hello-world est supprimée du disque. C'est possible parce qu'aucun conteneur n'en est fait.",
@@ -94,7 +94,7 @@
      "les images restantes"
     ]
    ],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   }
  },
  "deviner": [
@@ -160,7 +160,7 @@
   }
  ],
  "completer": {
-  "consigne": "Supprime le serveur web qui tourne en une seule commande, supprime l'image nginx, puis lance hello-world sans laisser de conteneur derrière.",
+  "consigne": "Supprimer le serveur web qui tourne en une seule commande, supprime l'image nginx, puis lance hello-world sans laisser de conteneur derrière.",
   "code": "docker run -d --name web nginx\ndocker ___ ___ web\ndocker ___ nginx\ndocker run ___ hello-world",
   "trous": [
    {
@@ -228,7 +228,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé web.\nSupprime-le en une seule commande, sans l'arrêter avant.\nSupprime ensuite l'image nginx, et affiche les images pour vérifier.",
+  "consigne": "Lancer nginx en arrière-plan dans un conteneur appelé web.\nLe supprimer en une seule commande, sans l'arrêter avant.\nSupprimer ensuite l'image nginx, et afficher les images pour vérifier.",
   "indices": [
    "docker run -d --name web nginx",
    "docker rm -f web",
@@ -242,7 +242,7 @@
    "interdits": [
     [
      "docker stop",
-     "Supprime-le en une seule commande, sans docker stop : une option de docker rm le permet."
+     "Le supprimer en une seule commande, sans docker stop : une option de docker rm le permet."
     ]
    ],
    "sortie": [

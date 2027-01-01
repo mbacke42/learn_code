@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le secret au lancement",
-  "consigne": "L'image propre est construite. Lance-la dans un conteneur qui disparaît, avec la variable DB_PASSWORD=secret passée au lancement, et tes dossiers donnees et sorties montés.",
+  "consigne": "L'image propre est construite. La lancer dans un conteneur qui disparaît, avec la variable DB_PASSWORD=secret passée au lancement, et les dossiers donnees et sorties montés.",
   "indice": "docker run --rm -e DB_PASSWORD=secret -v ./donnees:/app/donnees -v ./sorties:/app/sorties propre",
   "code": null,
   "solution": "docker build -t propre .\ndocker run --rm -e DB_PASSWORD=secret -v ./donnees:/app/donnees -v ./sorties:/app/sorties propre",
@@ -28,7 +28,7 @@
    "requis": [
     [
      "-e DB_PASSWORD=",
-     "Passe le mot de passe au lancement : -e DB_PASSWORD=secret."
+     "Passer le mot de passe au lancement : -e DB_PASSWORD=secret."
     ]
    ],
    "sortie": [

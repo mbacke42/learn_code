@@ -5,13 +5,13 @@
   "numero": 4,
   "plante": true,
   "titre": "Que me dit cette erreur ?",
-  "intro": "Une erreur n'est pas une punition : Python t'indique où il s'est arrêté et pourquoi. Encore faut-il savoir la lire.",
+  "intro": "Une erreur n'est pas une punition : Python indique où il s'est arrêté et pourquoi. Encore faut-il savoir la lire.",
   "deja": "Les types, les boucles et les fonctions.",
   "nouveau": "Lire un message d'erreur de bas en haut, trouver la vraie cause, et convertir un texte en nombre.",
   "code": "retards = [12, \"25\", 7]\ntotal = 0\nfor retard in retards:\n    total = total + retard\nprint(total)",
   "explications": {
     "1": {
-      "fr": "Crée une liste… avec un intrus.",
+      "fr": "Créer une liste… avec un intrus.",
       "morceaux": [
         [
           "\"25\"",
@@ -25,7 +25,7 @@
       "sans": "retards n'existe pas, et la boucle plante."
     },
     "2": {
-      "fr": "Prépare un total à zéro.",
+      "fr": "Préparer un total à zéro.",
       "morceaux": [
         [
           "0",
@@ -49,7 +49,7 @@
       "sans": "la ligne décalée n'a plus de boucle, et Python refuse le code."
     },
     "4": {
-      "fr": "Additionne, jusqu'à tomber sur le texte.",
+      "fr": "Additionner, jusqu'à tomber sur le texte.",
       "morceaux": [
         [
           "1. la dernière ligne du message",
@@ -139,14 +139,14 @@
       "choix": [
         [
           "nombre entier et texte",
-          "Oui : int pour « integer », str pour « string ». Tu verras aussi float, list et dict."
+          "Oui : int pour « integer », str pour « string ». On verra aussi float, list et dict."
         ],
         [
           "interne et structure",
           "Non : ce sont des types de valeurs."
         ],
         [
-          "deux variables de ton code",
+          "deux variables du code",
           "Non : ce sont les types des deux valeurs, pas leurs noms."
         ]
       ],
@@ -162,7 +162,7 @@
           "int",
           "float"
         ],
-        "indice": "Premier trou : le mot qui transforme en nombre entier, en trois lettres. Tu l'as vu dans les messages d'erreur."
+        "indice": "Premier trou : le mot qui transforme en nombre entier, en trois lettres. On l'a vu dans les messages d'erreur."
       },
       {
         "ok": [
@@ -174,14 +174,14 @@
         "ok": [
           "total"
         ],
-        "indice": "Troisième trou : que veux-tu voir à l'écran ?"
+        "indice": "Troisième trou : que veut-on voir à l'écran ?"
       }
     ],
     "bravo": "C'est juste : 12 + 25 + 7 font 44."
   },
   "reparer": [
     {
-      "consigne": "Lis le message, trouve la cause, répare. Il n'y a qu'un mot à changer.",
+      "consigne": "Lire le message, trouve la cause, répare. Il n'y a qu'un mot à changer.",
       "code": "retards = [12, 0, 25, 7]\ntotal = sum(retards)\nmoyenne = totale / len(retards)\nprint(moyenne)",
       "exercice": {
         "entrees": {
@@ -270,9 +270,9 @@
     }
   ],
   "ecrire": {
-    "consigne": "Un fichier a mal été exporté : tous les poids sont des textes. Crée la liste textes avec \"40\", \"100\" et \"70\" (avec les guillemets). Fabrique la liste poids, qui contient les mêmes valeurs en nombres, puis range leur moyenne dans moyenne et affiche-la.",
+    "consigne": "Un fichier a mal été exporté : tous les poids sont des textes. Créer la liste textes avec \"40\", \"100\" et \"70\" (avec les guillemets). Fabriquer la liste poids, qui contient les mêmes valeurs en nombres, puis range leur moyenne dans moyenne et l'afficher.",
     "indices": [
-      "Prépare poids = [] avant la boucle.",
+      "Préparer poids = [] avant la boucle.",
       "Dans la boucle : poids.append(int(t))",
       "La moyenne, après la boucle : sum(poids) / len(poids)"
     ],
@@ -320,10 +320,10 @@
             "100",
             "70"
           ],
-          "message": "poids contient encore des textes. Convertis chaque valeur avec int."
+          "message": "poids contient encore des textes. Convertir chaque valeur avec int."
         }
       ],
-      "bravo": "C'est juste. Ce problème arrive tout le temps avec de vrais fichiers : tu sais maintenant le reconnaître et le corriger."
+      "bravo": "C'est juste. Ce problème arrive tout le temps avec de vrais fichiers : on sait maintenant le reconnaître et le corriger."
     }
   }
 }

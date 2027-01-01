@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le prix d'une livraison",
-  "consigne": "Une livraison coûte 5 € de prise en charge, plus 0,8 € par km. Les étapes 1, 2 et 4 sont écrites. Ajoute un deuxième exemple à l'étape 3, puis écris le corps de prix_livraison(km).",
+  "consigne": "Une livraison coûte 5 € de prise en charge, plus 0,8 € par km. Les étapes 1, 2 et 4 sont écrites. Ajouter un deuxième exemple à l'étape 3, puis écrire le corps de prix_livraison(km).",
   "indice": "Le calcul est dans l'étape 4. Pour l'exemple : prix_livraison(100) == 85.0.",
   "code": "# 1. Elle reçoit : une distance en km\n# 2. Elle renvoie : le prix en euros\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    prix_livraison(10) == 13.0\n#\n# 4. Les étapes en français : 5 € fixes, plus 0.8 fois les km\ndef prix_livraison(km):\n    pass\n",
   "solution": "# 1. Elle reçoit : une distance en km\n# 2. Elle renvoie : le prix en euros\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    prix_livraison(10) == 13.0\n#    prix_livraison(100) == 85.0\n# 4. Les étapes en français : 5 € fixes, plus 0.8 fois les km\ndef prix_livraison(km):\n    return 5 + 0.8 * km\n",
@@ -37,7 +37,7 @@
  },
  {
   "titre": "Des minutes en heures",
-  "consigne": "Écris en_heures(minutes), qui renvoie la durée en heures. Écris d'abord deux exemples à l'étape 3, dont un avec 90 minutes.",
+  "consigne": "Écrire en_heures(minutes), qui renvoie la durée en heures. Écrire d'abord deux exemples à l'étape 3, dont un avec 90 minutes.",
   "indice": "90 minutes font 1.5 heure. Le calcul : minutes / 60.",
   "code": "# 1. Elle reçoit : une durée en minutes\n# 2. Elle renvoie : la même durée en heures\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#\n#\n# 4. Les étapes en français : diviser par 60\ndef en_heures(minutes):\n    pass\n",
   "solution": "# 1. Elle reçoit : une durée en minutes\n# 2. Elle renvoie : la même durée en heures\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    en_heures(90) == 1.5\n#    en_heures(30) == 0.5\n# 4. Les étapes en français : diviser par 60\ndef en_heures(minutes):\n    return minutes / 60\n",
@@ -73,11 +73,11 @@
  },
  {
   "titre": "Une moyenne qui ne plante pas",
-  "consigne": "Écris moyenne(retards) : la moyenne des retards, ou 0 si la liste est vide. Remplis les 4 étapes avant d'écrire le code.",
+  "consigne": "Écrire moyenne(retards) : la moyenne des retards, ou 0 si la liste est vide. Remplir les 4 étapes avant d'écrire le code.",
   "indice": "Le cas limite, c'est la liste vide : sans if, len vaut 0 et Python divise par zéro.",
   "code": "# 1. Elle reçoit :\n# 2. Elle renvoie :\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    \n# 4. Les étapes en français :\ndef moyenne(retards):\n    pass\n",
   "solution": "# 1. Elle reçoit : une liste de retards\n# 2. Elle renvoie : leur moyenne, ou 0 si la liste est vide\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    moyenne([10, 20]) == 15.0\n#    moyenne([]) == 0\n# 4. Les étapes en français : si la liste est vide, renvoyer 0 ; sinon la somme divisée par le nombre\ndef moyenne(retards):\n    if len(retards) == 0:\n        return 0\n    return sum(retards) / len(retards)\n",
-  "pourquoi": "Un cas limite écrit dans tes exemples, c'est un bug évité avant même de lancer le code.",
+  "pourquoi": "Un cas limite écrit dans les exemples, c'est un bug évité avant même de lancer le code.",
   "exercice": {
    "entrees": {},
    "attendus": {},
@@ -109,7 +109,7 @@
  },
  {
   "titre": "Combien de livraisons pour une ville",
-  "consigne": "Écris compter_ville(villes, ville) : combien de fois la ville apparaît dans la liste villes. Suis les 4 étapes.",
+  "consigne": "Écrire compter_ville(villes, ville) : combien de fois la ville apparaît dans la liste villes. Suivre les 4 étapes.",
   "indice": "Exemple : compter_ville([\"Reims\", \"Lille\", \"Reims\"], \"Reims\") == 2. Une boucle, un if, un compteur.",
   "code": "# 1. Elle reçoit :\n# 2. Elle renvoie :\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    \n# 4. Les étapes en français :\ndef compter_ville(villes, ville):\n    pass\n",
   "solution": "# 1. Elle reçoit : une liste de villes et une ville\n# 2. Elle renvoie : le nombre de fois où cette ville apparaît\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    compter_ville([\"Reims\", \"Lille\", \"Reims\"], \"Reims\") == 2\n#    compter_ville([], \"Reims\") == 0\n# 4. Les étapes en français : partir de 0, regarder chaque ville, ajouter 1 si c'est la bonne\ndef compter_ville(villes, ville):\n    n = 0\n    for v in villes:\n        if v == ville:\n            n = n + 1\n    return n\n",
@@ -145,8 +145,8 @@
  },
  {
   "titre": "La part de livraisons à l'heure",
-  "consigne": "Le service client veut la part des livraisons à l'heure (retard égal à 0), entre 0 et 1. Appelle ta fonction part_a_l_heure. Elle renvoie 0 pour une liste vide. Page vide : à toi de remplir les 4 étapes et d'écrire toute la fonction.",
-  "indice": "Exemple : part_a_l_heure([0, 12, 0, 5]) == 0.5. Compte les zéros, puis divise par le nombre de livraisons.",
+  "consigne": "Le service client veut la part des livraisons à l'heure (retard égal à 0), entre 0 et 1. Appeler la fonction part_a_l_heure. Elle renvoie 0 pour une liste vide. Page vide : il reste à remplir les 4 étapes et d'écrire toute la fonction.",
+  "indice": "Exemple : part_a_l_heure([0, 12, 0, 5]) == 0.5. Compter les zéros, puis diviser par le nombre de livraisons.",
   "code": "# 1. Elle reçoit :\n# 2. Elle renvoie :\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    \n# 4. Les étapes en français :\n",
   "solution": "# 1. Elle reçoit : une liste de retards\n# 2. Elle renvoie : la part de retards égaux à 0, entre 0 et 1\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    part_a_l_heure([0, 12, 0, 5]) == 0.5\n#    part_a_l_heure([]) == 0\n# 4. Les étapes en français : compter les 0, diviser par le nombre de retards, sauf si la liste est vide\ndef part_a_l_heure(retards):\n    if not retards:\n        return 0\n    a_l_heure = 0\n    for r in retards:\n        if r == 0:\n            a_l_heure = a_l_heure + 1\n    return a_l_heure / len(retards)\n",
   "pourquoi": "Une part, c'est un compte divisé par un total. Le total peut être 0 : c'est le cas limite à prévoir.",
@@ -185,8 +185,8 @@
  },
  {
   "titre": "Le coût du carburant",
-  "consigne": "Écris cout_carburant(km, conso_100, prix_litre) : le prix du carburant d'un trajet, arrondi à 2 décimales. conso_100 est la consommation en litres pour 100 km. Page vide : 4 étapes, puis la fonction.",
-  "indice": "Exemple : 200 km à 30 L/100 km et 1,80 €/L : 200 × 30 / 100 = 60 litres, soit 108.0 €. Arrondis avec round(x, 2).",
+  "consigne": "Écrire cout_carburant(km, conso_100, prix_litre) : le prix du carburant d'un trajet, arrondi à 2 décimales. conso_100 est la consommation en litres pour 100 km. Page vide : 4 étapes, puis la fonction.",
+  "indice": "Exemple : 200 km à 30 L/100 km et 1,80 €/L : 200 × 30 / 100 = 60 litres, soit 108.0 €. Arrondir avec round(x, 2).",
   "code": "# 1. Elle reçoit :\n# 2. Elle renvoie :\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    \n# 4. Les étapes en français :\n",
   "solution": "# 1. Elle reçoit : une distance, une consommation aux 100 km et un prix au litre\n# 2. Elle renvoie : le coût en euros, arrondi à 2 décimales\n# 3. Mes exemples (un par ligne, ils serviront de tests) :\n#    cout_carburant(200, 30, 1.8) == 108.0\n#    cout_carburant(0, 30, 1.8) == 0\n# 4. Les étapes en français : calculer les litres (km × conso / 100), multiplier par le prix, arrondir\ndef cout_carburant(km, conso_100, prix_litre):\n    litres = km * conso_100 / 100\n    return round(litres * prix_litre, 2)\n",
   "pourquoi": "Découper le calcul en deux lignes (les litres, puis le prix) le rend lisible et facile à vérifier à la main.",

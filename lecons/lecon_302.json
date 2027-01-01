@@ -4,13 +4,13 @@
   "etape": 7,
   "numero": 2,
   "titre": "Pourquoi rien ne se passe ?",
-  "intro": "Tu écris un filtre, et Spark répond immédiatement, même sur des milliards de lignes. C'est normal : il n'a rien calculé. Il note ce que tu demandes, et attend que tu veuilles vraiment un résultat.",
+  "intro": "On écrit un filtre, et Spark répond immédiatement, même sur des milliards de lignes. C'est normal : il n'a rien calculé. Il note ce qu'on demande, et attend qu'on veuille vraiment un résultat.",
   "deja": "Démarrer Spark et lire un dossier.",
   "nouveau": "Faire la différence entre une transformation, qui est notée, et une action, qui lance le calcul.",
   "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nretards = colis.filter(colis[\"retard\"] > 10)\nfiche = retards.select(\"colis\", \"ville\")\nnombre = fiche.count()\nfiche.show()\nprint(nombre)",
   "explications": {
     "1": {
-      "fr": "Charge l'outil qui démarre Spark.",
+      "fr": "Charger l'outil qui démarre Spark.",
       "morceaux": [
         [
           "SparkSession",
@@ -20,11 +20,11 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "spark",
-          "le nom habituel de ta session"
+          "le nom habituel de la session"
         ],
         [
           "getOrCreate()",
@@ -34,7 +34,7 @@
       "sans": "spark n'existe pas, et la ligne suivante plante."
     },
     "4": {
-      "fr": "Indique les données à lire : tout un dossier.",
+      "fr": "Indiquer les données à lire : tout un dossier.",
       "morceaux": [
         [
           "\"donnees/colis\"",
@@ -84,7 +84,7 @@
       "sans": "fiche n'existe pas, et la ligne suivante plante."
     },
     "7": {
-      "fr": "Demande un nombre : Spark exécute tout le plan.",
+      "fr": "Demander un nombre : Spark exécute tout le plan.",
       "morceaux": [
         [
           "count()",
@@ -98,7 +98,7 @@
       "sans": "nombre n'existe pas, et print plante."
     },
     "8": {
-      "fr": "Affiche les lignes : Spark refait tout le plan.",
+      "fr": "Afficher les lignes : Spark refait tout le plan.",
       "morceaux": [
         [
           "show()",
@@ -109,17 +109,17 @@
           "Spark n'a rien gardé de la première fois : il relit et refiltre"
         ]
       ],
-      "sans": "tu ne vois pas les lignes."
+      "sans": "on ne voit pas les lignes."
     },
     "9": {
-      "fr": "Affiche le nombre.",
+      "fr": "Afficher le nombre.",
       "morceaux": [
         [
           "nombre",
           "un nombre Python ordinaire, déjà calculé"
         ]
       ],
-      "sans": "le nombre est calculé, mais tu ne le vois pas."
+      "sans": "le nombre est calculé, mais on ne le voit pas."
     }
   },
   "deviner": [
@@ -170,11 +170,11 @@
       "choix": [
         [
           "Aucun, Spark est fait pour ça",
-          "Non : collect ramène toutes les lignes dans ton seul programme Python."
+          "Non : collect ramène toutes les lignes dans le seul programme Python."
         ],
         [
-          "La mémoire de ton ordinateur est pleine",
-          "Oui : utilise show(20) ou limit, et garde collect pour les petits résultats."
+          "La mémoire de l'ordinateur est pleine",
+          "Oui : utiliser show(20) ou limit, et garder collect pour les petits résultats."
         ],
         [
           "Les lignes sont effacées",
@@ -194,7 +194,7 @@
         ],
         [
           "Il recommence le plan depuis la lecture",
-          "Oui : pour éviter ça, on peut garder le tableau en mémoire avec cache(). Tu le verras à l'étape « PySpark : regrouper et aller vite »."
+          "Oui : pour éviter ça, on peut garder le tableau en mémoire avec cache(). On le verra à l'étape « PySpark : regrouper et aller vite »."
         ],
         [
           "Il refuse",
@@ -232,7 +232,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante dès le filtre, alors que Spark ne calcule encore rien. Lis le message : que vérifie-t-il quand même ?",
+      "consigne": "Ce code plante dès le filtre, alors que Spark ne calcule encore rien. Lire le message : que vérifie-t-il quand même ?",
       "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ncolis = spark.read.csv(\"donnees/colis\", header=True, inferSchema=True)\nretards = colis.filter(colis[\"retart\"] > 10)\nretards.show()",
       "exercice": {
         "entrees": {},
@@ -344,7 +344,7 @@
           {
             "nom": "nombre",
             "valeur": 10,
-            "message": "Tu comptes tous les colis. Où est passé le résultat du filtre ?"
+            "message": "On compte tous les colis. Où est passé le résultat du filtre ?"
           }
         ],
         "bravo": "Réparé : un DataFrame Spark ne change jamais. Le filtre en décrit un nouveau, à ranger sous un nom.",
@@ -442,7 +442,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Démarre Spark et lis donnees/colis dans colis. Garde dans lourds les colis de plus de 50 kg. Garde dans fiche seulement les colonnes colis et poids. Range leur nombre dans nombre. Affiche les lignes de fiche avec show, puis nombre.",
+    "consigne": "Démarrer Spark et lire donnees/colis dans colis. Garder dans lourds les colis de plus de 50 kg. Garder dans fiche seulement les colonnes colis et poids. Ranger leur nombre dans nombre. Afficher les lignes de fiche avec show, puis nombre.",
     "indices": [
       "lourds = colis.filter(colis[\"poids\"] > 50)",
       "fiche = lourds.select(\"colis\", \"poids\")",
@@ -545,7 +545,7 @@
         "nombre"
       ],
       "erreurs": [],
-      "bravo": "C'est juste : deux transformations, deux actions. Tu sais maintenant à quel moment Spark travaille.",
+      "bravo": "C'est juste : deux transformations, deux actions. On sait maintenant à quel moment Spark travaille.",
       "fichiers": [
         "donnees/colis"
       ]

@@ -1,7 +1,7 @@
 [
  {
   "titre": "Charger le modèle au démarrage",
-  "consigne": "Charge le modèle dans la variable modele, une seule fois, juste sous app = FastAPI(). Le guichet est déjà écrit.",
+  "consigne": "Charger le modèle dans la variable modele, une seule fois, juste sous app = FastAPI(). Le guichet est déjà écrit.",
   "indice": "modele = joblib.load(\"modele.joblib\")",
   "code": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
   "solution": "import joblib\nfrom fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
@@ -27,7 +27,7 @@
  },
  {
   "titre": "Le guichet de prévision",
-  "consigne": "Le modèle est chargé. Écris le guichet /prevoir qui reçoit distance et trafic (des nombres) et renvoie {\"proba_retard\": …} arrondi à 3 décimales.",
+  "consigne": "Le modèle est chargé. Écrire le guichet /prevoir qui reçoit distance et trafic (des nombres) et renvoie {\"proba_retard\": …} arrondi à 3 décimales.",
   "indice": "modele.predict_proba([[distance, trafic]])[0, 1]",
   "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n",
   "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
@@ -63,7 +63,7 @@
  },
  {
   "titre": "Une décision pour l'équipe",
-  "consigne": "Ajoute à la réponse une clé decision : « retard probable » si la probabilité dépasse le seuil, « a l'heure » sinon. Le seuil est un paramètre facultatif, 0.5 par défaut.",
+  "consigne": "Ajouter à la réponse une clé decision : « retard probable » si la probabilité dépasse le seuil, « a l'heure » sinon. Le seuil est un paramètre facultatif, 0.5 par défaut.",
   "indice": "def prevoir(distance: float, trafic: float, seuil: float = 0.5):",
   "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n",
   "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float, seuil: float = 0.5):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    decision = \"retard probable\" if proba > seuil else \"a l'heure\"\n    return {\"proba_retard\": round(proba, 3), \"decision\": decision}\n",
@@ -129,11 +129,11 @@
  },
  {
   "titre": "Refuser une distance négative",
-  "consigne": "Une distance négative n'a pas de sens : fais répondre l'API 400 avec le message « distance négative ».",
+  "consigne": "Une distance négative n'a pas de sens : faire répondre l'API 400 avec le message « distance négative ».",
   "indice": "if distance < 0: raise HTTPException(status_code=400, detail=\"distance négative\")",
   "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
   "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\n\n@app.get(\"/prevoir\")\ndef prevoir(distance: float, trafic: float):\n    if distance < 0:\n        raise HTTPException(status_code=400, detail=\"distance négative\")\n    proba = modele.predict_proba([[distance, trafic]])[0, 1]\n    return {\"proba_retard\": round(proba, 3)}\n",
-  "pourquoi": "422 : FastAPI refuse ce qui n'est pas un nombre. 400 : toi, tu refuses un nombre qui n'a pas de sens. Le modèle n'est jamais interrogé avec n'importe quoi.",
+  "pourquoi": "422 : FastAPI refuse ce qui n'est pas un nombre. 400 : l'API refuse un nombre qui n'a pas de sens. Le modèle n'est jamais interrogé avec n'importe quoi.",
   "exercice": {
    "entrees": {},
    "attendus": {},
@@ -165,7 +165,7 @@
  },
  {
   "titre": "Toute la tournée en une question",
-  "consigne": "Le dépôt veut prévoir toute la tournée du matin d'un coup. Ajoute un guichet POST /prevoir_tournee qui reçoit une liste de livraisons (distance, trafic) et renvoie la liste des probabilités.",
+  "consigne": "Le dépôt veut prévoir toute la tournée du matin d'un coup. Ajouter un guichet POST /prevoir_tournee qui reçoit une liste de livraisons (distance, trafic) et renvoie la liste des probabilités.",
   "indice": "class Livraison(BaseModel): distance: float ; trafic: float. Puis def tournee(livraisons: list[Livraison]): et une probabilité par livraison.",
   "code": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\nfrom pydantic import BaseModel\n",
   "solution": "import joblib\nfrom fastapi import FastAPI, HTTPException\nfrom web import demander\n\napp = FastAPI()\nmodele = joblib.load(\"modele.joblib\")\nfrom pydantic import BaseModel\n\nclass Livraison(BaseModel):\n    distance: float\n    trafic: float\n\n@app.post(\"/prevoir_tournee\")\ndef tournee(livraisons: list[Livraison]):\n    X = [[l.distance, l.trafic] for l in livraisons]\n    return [round(p, 3) for p in modele.predict_proba(X)[:, 1]]\n",

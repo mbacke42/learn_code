@@ -1,7 +1,7 @@
 [
  {
   "titre": "Deux conteneurs, une image",
-  "consigne": "Lance deux conteneurs à partir de hello-world, appelés un et deux.\nAffiche ensuite les images, puis tous les conteneurs.",
+  "consigne": "Lancer deux conteneurs à partir de hello-world, appelés un et deux.\nAfficher ensuite les images, puis tous les conteneurs.",
   "indice": "Deux docker run avec --name, puis docker images et docker ps -a.",
   "solution": "docker run --name un hello-world\ndocker run --name deux hello-world\ndocker images\ndocker ps -a",
   "pourquoi": "Une seule image dans docker images, mais deux conteneurs dans docker ps -a : un modèle, deux copies.",
@@ -48,7 +48,7 @@
   "exercice": {
    "docker": true,
    "solution": "docker run --name version python:3.12-slim python --version",
-   "bravo": "Juste : Python 3.12, sans rien installer sur ton ordinateur."
+   "bravo": "Juste : Python 3.12, sans rien installer sur l'ordinateur."
   },
   "code": null,
   "n": 3,

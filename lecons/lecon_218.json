@@ -7,12 +7,12 @@
   "intro": "Un modèle ne calcule qu'avec des nombres. Avant de lui donner une ville, il faut la transformer, et ranger les nombres à la même échelle. Le Pipeline fait tout ça dans le bon ordre, sans tricher avec les lignes de test.",
   "deja": "Séparer en entraînement et test, et entraîner une régression logistique.",
   "nouveau": "OneHotEncoder, StandardScaler, ColumnTransformer, Pipeline, et la fuite de données.",
-  "objectif": "Avance jusqu'à apercu : la colonne ville devient quatre colonnes de 0 et de 1, et les nombres sont recentrés autour de 0.",
+  "objectif": "Avancer jusqu'à apercu : la colonne ville devient quatre colonnes de 0 et de 1, et les nombres sont recentrés autour de 0.",
   "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\", \"ville\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprep = ColumnTransformer([(\"nombres\", StandardScaler(), [\"distance\", \"trafic\"]), (\"villes\", OneHotEncoder(handle_unknown=\"ignore\"), [\"ville\"])])\napercu = pd.DataFrame(prep.fit_transform(X_train), columns=prep.get_feature_names_out())\nmodel = Pipeline([(\"prep\", prep), (\"modele\", LogisticRegression())])\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_test)",
   "curseurs": [],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -22,7 +22,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -32,7 +32,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge l'outil qui prépare chaque colonne à sa façon.",
+      "fr": "Charger l'outil qui prépare chaque colonne à sa façon.",
       "morceaux": [
         [
           "ColumnTransformer",
@@ -42,7 +42,7 @@
       "sans": "Python ne connaît pas ColumnTransformer."
     },
     "4": {
-      "fr": "Charge les deux préparations.",
+      "fr": "Charger les deux préparations.",
       "morceaux": [
         [
           "OneHotEncoder",
@@ -56,7 +56,7 @@
       "sans": "Python ne connaît pas ces préparations."
     },
     "5": {
-      "fr": "Charge le Pipeline.",
+      "fr": "Charger le Pipeline.",
       "morceaux": [
         [
           "Pipeline",
@@ -66,7 +66,7 @@
       "sans": "Python ne connaît pas Pipeline."
     },
     "6": {
-      "fr": "Charge la régression logistique.",
+      "fr": "Charger la régression logistique.",
       "morceaux": [
         [
           "LogisticRegression",
@@ -86,7 +86,7 @@
       "sans": "il n'y a aucune donnée, et la ligne suivante plante."
     },
     "9": {
-      "fr": "Garde deux nombres et une colonne de texte.",
+      "fr": "Garder deux nombres et une colonne de texte.",
       "morceaux": [
         [
           "\"ville\"",
@@ -96,7 +96,7 @@
       "sans": "X n'existe pas, et la séparation plante."
     },
     "10": {
-      "fr": "Garde la réponse à deviner.",
+      "fr": "Garder la réponse à deviner.",
       "morceaux": [
         [
           "y",
@@ -106,7 +106,7 @@
       "sans": "y n'existe pas, et la séparation plante."
     },
     "11": {
-      "fr": "Sépare d'abord, avant toute préparation.",
+      "fr": "Séparer d'abord, avant toute préparation.",
       "morceaux": [
         [
           "d'abord",
@@ -134,7 +134,7 @@
       "sans": "prep n'existe pas, et la ligne suivante plante."
     },
     "13": {
-      "fr": "Montre ce que voit le modèle, sur l'entraînement seulement.",
+      "fr": "Montrer ce que voit le modèle, sur l'entraînement seulement.",
       "morceaux": [
         [
           "fit_transform(X_train)",
@@ -158,7 +158,7 @@
       "sans": "model n'existe pas, et fit plante."
     },
     "15": {
-      "fr": "Prépare et apprend, sur l'entraînement seulement.",
+      "fr": "Préparer et apprend, sur l'entraînement seulement.",
       "morceaux": [
         [
           "fit",
@@ -168,7 +168,7 @@
       "sans": "le modèle reste vide, et score plante."
     },
     "16": {
-      "fr": "Prépare le test avec ce qui a été appris, puis note.",
+      "fr": "Préparer le test avec ce qui a été appris, puis note.",
       "morceaux": [
         [
           "X_test",
@@ -182,14 +182,14 @@
       "sans": "score_test n'existe pas, et print plante."
     },
     "17": {
-      "fr": "Affiche la note.",
+      "fr": "Afficher la note.",
       "morceaux": [
         [
           "print",
           "montre la valeur à l'écran"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -275,7 +275,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la préparation et le Pipeline.",
+    "consigne": "Compléter la préparation et le Pipeline.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\", \"ville\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprep = ColumnTransformer([(\"nombres\", ___(), [\"distance\", \"trafic\"]), (\"villes\", ___(handle_unknown=\"ignore\"), [\"ville\"])])\nmodel = ___([(\"prep\", prep), (\"modele\", LogisticRegression())])\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_test)",
     "trous": [
       {
@@ -301,7 +301,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante quand une livraison part pour Nantes. Répare-le.",
+      "consigne": "Ce code plante quand une livraison part pour Nantes. Le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\", \"ville\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprep = ColumnTransformer([(\"nombres\", StandardScaler(), [\"distance\", \"trafic\"]), (\"villes\", OneHotEncoder(), [\"ville\"])])\nmodel = Pipeline([(\"prep\", prep), (\"modele\", LogisticRegression())])\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nnouvelle = pd.DataFrame({\"distance\": [120], \"trafic\": [60], \"ville\": [\"Nantes\"]})\nprevision = model.predict(nouvelle)[0]\nprint(score_test, prevision)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\", \"ville\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprep = ColumnTransformer([(\"nombres\", StandardScaler(), [\"distance\", \"trafic\"]), (\"villes\", OneHotEncoder(handle_unknown=\"ignore\"), [\"ville\"])])\nmodel = Pipeline([(\"prep\", prep), (\"modele\", LogisticRegression())])\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nnouvelle = pd.DataFrame({\"distance\": [120], \"trafic\": [60], \"ville\": [\"Nantes\"]})\nprevision = model.predict(nouvelle)[0]\nprint(score_test, prevision)",
@@ -312,7 +312,7 @@
         "split": "test_size=0.3 et random_state=0",
         "bravo": "Réparé : en production, de nouvelles catégories arrivent toujours. handle_unknown=\"ignore\" évite la panne.",
         "aides": {
-          "score_test": "As-tu mis la colonne ville dans la préparation ? Un ColumnTransformer laisse tomber les colonnes qu'on ne lui donne pas.",
+          "score_test": "A-t-on mis la colonne ville dans la préparation ? Un ColumnTransformer laisse tomber les colonnes qu'on ne lui donne pas.",
           "prevision": "La prévision pour Nantes doit venir du même modèle, avec handle_unknown=\"ignore\"."
         },
         "affiche": [
@@ -322,7 +322,7 @@
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais le score baisse : la ville ne sert à rien. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais le score baisse : la ville ne sert à rien. Trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\", \"ville\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprep = ColumnTransformer([(\"nombres\", StandardScaler(), [\"distance\", \"trafic\"])])\nmodel = Pipeline([(\"prep\", prep), (\"modele\", LogisticRegression())])\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nnouvelle = pd.DataFrame({\"distance\": [120], \"trafic\": [60], \"ville\": [\"Nantes\"]})\nprevision = model.predict(nouvelle)[0]\nprint(score_test, prevision)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\n\ndf = pd.read_csv(\"donnees/retards.csv\")\nX = df[[\"distance\", \"trafic\", \"ville\"]]\ny = df[\"retard\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nprep = ColumnTransformer([(\"nombres\", StandardScaler(), [\"distance\", \"trafic\"]), (\"villes\", OneHotEncoder(handle_unknown=\"ignore\"), [\"ville\"])])\nmodel = Pipeline([(\"prep\", prep), (\"modele\", LogisticRegression())])\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nnouvelle = pd.DataFrame({\"distance\": [120], \"trafic\": [60], \"ville\": [\"Nantes\"]})\nprevision = model.predict(nouvelle)[0]\nprint(score_test, prevision)",
@@ -333,7 +333,7 @@
         "split": "test_size=0.3 et random_state=0",
         "bravo": "Réparé : un ColumnTransformer garde seulement les colonnes qu'on lui nomme. Les autres disparaissent sans prévenir.",
         "aides": {
-          "score_test": "As-tu mis la colonne ville dans la préparation ? Un ColumnTransformer laisse tomber les colonnes qu'on ne lui donne pas.",
+          "score_test": "A-t-on mis la colonne ville dans la préparation ? Un ColumnTransformer laisse tomber les colonnes qu'on ne lui donne pas.",
           "prevision": "La prévision pour Nantes doit venir du même modèle, avec handle_unknown=\"ignore\"."
         },
         "affiche": [
@@ -344,9 +344,9 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/retards.csv, prédis retard à partir de trafic et ville seulement. Sépare avec test_size=0.3 et random_state=0. Prépare trafic avec StandardScaler et ville avec OneHotEncoder(handle_unknown=\"ignore\"), mets la préparation et une régression logistique dans un Pipeline, entraîne, range le score de test dans score_test et affiche-le.",
+    "consigne": "Avec donnees/retards.csv, prédire retard à partir de trafic et ville seulement. Séparer avec test_size=0.3 et random_state=0. Préparer trafic avec StandardScaler et ville avec OneHotEncoder(handle_unknown=\"ignore\"), mettre la préparation et une régression logistique dans un Pipeline, entraîne, range le score de test dans score_test et l'afficher.",
     "indices": [
-      "Garde X = df[[\"trafic\", \"ville\"]] tel quel : c'est le Pipeline qui transforme.",
+      "Garder X = df[[\"trafic\", \"ville\"]] tel quel : c'est le Pipeline qui transforme.",
       "prep = ColumnTransformer([(\"nombres\", StandardScaler(), [\"trafic\"]), (\"villes\", OneHotEncoder(handle_unknown=\"ignore\"), [\"ville\"])])",
       "model = Pipeline([(\"prep\", prep), (\"modele\", LogisticRegression())])"
     ],
@@ -358,7 +358,7 @@
       "split": "test_size=0.3 et random_state=0",
       "bravo": "C'est juste. Sans la distance, le score baisse : la ville seule ne dit pas tout.",
       "aides": {
-        "score_test": "Vérifie que trafic et ville sont tous les deux dans la préparation, et que fit reçoit X_train et y_train."
+        "score_test": "Vérifier que trafic et ville sont tous les deux dans la préparation, et que fit reçoit X_train et y_train."
       },
       "affiche": [
         "score_test"

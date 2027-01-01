@@ -5,12 +5,12 @@
   "numero": 5,
   "type": "projet",
   "titre": "Mini-projet : les retards par ville",
-  "intro": "Cinq livraisons, deux villes, et une question : où y a-t-il le plus de retard ? C'est exactement ce que Pandas fera pour toi en une ligne, un peu plus loin dans le parcours.",
+  "intro": "Cinq livraisons, deux villes, et une question : où y a-t-il le plus de retard ? C'est exactement ce que Pandas fera en une ligne, un peu plus loin dans le parcours.",
   "deja": "Les boucles, les conditions, les fonctions et les dictionnaires.",
   "nouveau": "Découper un problème en petites fonctions, puis les assembler.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "La liste livraisons est déjà écrite. Écris deux fonctions, puis utilise-les pour comparer les villes. Ton programme doit marcher aussi avec d'autres villes.",
+    "titre": "À faire",
+    "consigne": "La liste livraisons est déjà écrite. Écrire deux fonctions, puis les utiliser pour comparer les villes. Le programme doit marcher aussi avec d'autres villes.",
     "code": "livraisons = [\n    {\"ville\": \"Reims\", \"retard\": 12},\n    {\"ville\": \"Lille\", \"retard\": 0},\n    {\"ville\": \"Reims\", \"retard\": 30},\n    {\"ville\": \"Lille\", \"retard\": 8},\n    {\"ville\": \"Reims\", \"retard\": 3},\n]\n",
     "objectifs": [
       [
@@ -32,7 +32,7 @@
     ],
     "indices": [
       "retards_de : une liste vide, une boucle sur les livraisons, un if sur livraison[\"ville\"], puis return.",
-      "par_ville : pars de {}, et pour chaque livraison, écris par_ville[ville] = moyenne(retards_de(livraisons, ville)).",
+      "par_ville : partir de {}, et pour chaque livraison, écrire par_ville[ville] = moyenne(retards_de(livraisons, ville)).",
       "pire : une boucle sur les villes de par_ville, en gardant la plus grande moyenne. Ou directement : max(par_ville, key=par_ville.get)"
     ],
     "exercice": {
@@ -114,7 +114,7 @@
         "pire"
       ],
       "erreurs": [],
-      "bravo": "Bravo, l'étape « Automatiser » est terminée. Ton programme marche aussi avec d'autres villes : je l'ai essayé.",
+      "bravo": "Bravo, l'étape « Automatiser » est terminée. Le programme marche aussi avec d'autres villes : c'est vérifié.",
       "appels": [
         {
           "appel": "retards_de([{'ville': 'A', 'retard': 4}, {'ville': 'B', 'retard': 9}, {'ville': 'A', 'retard': 6}], 'A')",

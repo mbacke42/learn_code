@@ -7,7 +7,7 @@
   "intro": "Dans le diabète, le glucose vaut environ 120 alors que l'hérédité vaut moins de 1. Sans normalisation, les grosses colonnes écrasent les petites, et la descente de gradient avance de travers. StandardScaler ramène chaque colonne à une moyenne de 0 et un écart-type de 1. Il apprend ces deux nombres sur l'entraînement seulement.",
   "deja": "Le réseau Keras de la leçon précédente.",
   "nouveau": "StandardScaler, fit sur l'entraînement et transform sur le test, et la fuite de données.",
-  "objectif": "Passe normaliser de 1 à 0 : avec la même architecture, la précision tombe d'environ 72 % à environ 63 %.",
+  "objectif": "Passer normaliser de 1 à 0 : avec la même architecture, la précision tombe d'environ 72 % à environ 63 %.",
   "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nnormaliser = 1\nif normaliser:\n    scaler = StandardScaler()\n    X_train = scaler.fit_transform(X_train)\n    X_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)",
   "curseurs": [
     {
@@ -35,7 +35,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -45,7 +45,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -55,7 +55,7 @@
       "sans": "pd n'existe pas."
     },
     "3": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -65,7 +65,7 @@
       "sans": "le découpage plante."
     },
     "4": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -75,7 +75,7 @@
       "sans": "la normalisation plante."
     },
     "6": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -119,7 +119,7 @@
       "sans": "y n'existe pas."
     },
     "10": {
-      "fr": "Découpe d'abord.",
+      "fr": "Découper d'abord.",
       "morceaux": [
         [
           "avant de normaliser",
@@ -143,7 +143,7 @@
       "sans": "normaliser n'existe pas."
     },
     "12": {
-      "fr": "Normalise seulement si normaliser vaut 1.",
+      "fr": "Normaliser seulement si normaliser vaut 1.",
       "morceaux": [
         [
           "if normaliser",
@@ -153,7 +153,7 @@
       "sans": "on normaliserait toujours."
     },
     "13": {
-      "fr": "Crée le normaliseur.",
+      "fr": "Créer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler()",
@@ -177,7 +177,7 @@
       "sans": "X_train reste brut."
     },
     "15": {
-      "fr": "Transforme le test avec les mêmes nombres.",
+      "fr": "Transformer le test avec les mêmes nombres.",
       "morceaux": [
         [
           "transform",
@@ -237,7 +237,7 @@
       "sans": "pas de réponse."
     },
     "21": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "binary_crossentropy",
@@ -257,7 +257,7 @@
       "sans": "le réseau ne sait rien."
     },
     "23": {
-      "fr": "Mesure sur le test.",
+      "fr": "Mesurer sur le test.",
       "morceaux": [
         [
           "evaluate",
@@ -267,14 +267,14 @@
       "sans": "pas de score."
     },
     "24": {
-      "fr": "Affiche la précision.",
+      "fr": "Afficher la précision.",
       "morceaux": [
         [
           "0.72",
           "environ, contre 0.63 sans normaliser"
         ]
       ],
-      "sans": "tu ne vois pas le score."
+      "sans": "on ne voit pas le score."
     }
   },
   "deviner": [
@@ -360,7 +360,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la normalisation.",
+    "consigne": "Compléter la normalisation.",
     "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nnormaliser = 1\nif normaliser:\n    scaler = ___()\n    X_train = scaler.___(X_train)\n    X_test = scaler.___(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)",
     "trous": [
       {
@@ -386,7 +386,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code ne plante pas, et son score est bon. Pourtant, il triche. Trouve pourquoi.",
+      "consigne": "Ce code ne plante pas, et son score est bon. Pourtant, il triche. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nnormaliser = 1\nif normaliser:\n    scaler = StandardScaler()\n    X_train = scaler.fit_transform(X_train)\n    X_test = scaler.fit_transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)",
       "exercice": {
         "entrees": {},
@@ -432,21 +432,21 @@
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "fit_transform\\(\\s*X\\s*\\)",
-            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
           ]
         ],
         "hors_bornes": {
-          "precision": "La précision est trop basse pour un réseau normalisé. Vérifie que X_train et X_test passent tous les deux par le même scaler."
+          "precision": "La précision est trop basse pour un réseau normalisé. Vérifier que X_train et X_test passent tous les deux par le même scaler."
         },
         "bravo": "Réparé : le test ne sert jamais à régler quoi que ce soit, même la normalisation."
       }
     },
     {
-      "consigne": "Celui-ci ne plante pas, mais sa précision tombe vers 35 %. Trouve pourquoi.",
+      "consigne": "Celui-ci ne plante pas, mais sa précision tombe vers 35 %. Trouver pourquoi.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nnormaliser = 1\nif normaliser:\n    scaler = StandardScaler()\n    X_train = scaler.fit_transform(X_train)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)",
       "exercice": {
         "entrees": {},
@@ -492,11 +492,11 @@
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "fit_transform\\(\\s*X\\s*\\)",
-            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+            "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
           ]
         ],
         "hors_bornes": {
@@ -507,7 +507,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Même réseau sur le diabète, mais avec MinMaxScaler, qui ramène chaque colonne entre 0 et 1. Après keras.utils.set_random_seed(1) et le même découpage, apprends le scaler sur X_train seulement et transforme X_test. Puis le réseau Dense(12, relu), Dense(8, relu), Dense(1, sigmoid), binary_crossentropy, adam, 50 epochs par paquets de 32 avec validation_split=0.2. Range la précision sur le test dans precision et affiche-la.",
+    "consigne": "Même réseau sur le diabète, mais avec MinMaxScaler, qui ramène chaque colonne entre 0 et 1. Après keras.utils.set_random_seed(1) et le même découpage, apprends le scaler sur X_train seulement et transforme X_test. Puis le réseau Dense(12, relu), Dense(8, relu), Dense(1, sigmoid), binary_crossentropy, adam, 50 epochs par paquets de 32 avec validation_split=0.2. Ranger la précision sur le test dans precision et l'afficher.",
     "indices": [
       "from sklearn.preprocessing import MinMaxScaler",
       "X_train = scaler.fit_transform(X_train), puis X_test = scaler.transform(X_test)",
@@ -557,11 +557,11 @@
         ],
         [
           "\\.fit\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ],
         [
           "fit_transform\\(\\s*X\\s*\\)",
-          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découpe d'abord, puis apprends sur X_train seulement."
+          "Le scaler apprend sur toutes les données, test compris, avant le découpage : c'est une fuite. Découper d'abord, puis apprends sur X_train seulement."
         ]
       ],
       "bravo": "C'est juste : environ 70 % sur le test. StandardScaler et MinMaxScaler donnent des résultats proches ; l'essentiel est d'apprendre sur l'entraînement seulement."

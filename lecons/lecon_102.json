@@ -10,7 +10,7 @@
   "code": "retards = [12, 0, 25, 7]\npremier = retards[0]\ndernier = retards[-1]\nretards.append(18)\nnombre = len(retards)\nmoyenne = sum(retards) / nombre\nprint(moyenne)",
   "explications": {
     "1": {
-      "fr": "Crée une liste de quatre retards.",
+      "fr": "Créer une liste de quatre retards.",
       "morceaux": [
         [
           "[ ]",
@@ -52,7 +52,7 @@
       "sans": "dernier n'existe pas, mais le reste du code marche : rien d'autre ne l'utilise."
     },
     "4": {
-      "fr": "Ajoute 18 à la fin de la liste.",
+      "fr": "Ajouter 18 à la fin de la liste.",
       "morceaux": [
         [
           ".append( )",
@@ -66,7 +66,7 @@
       "sans": "la liste garde quatre éléments, et la moyenne vaut 11.0."
     },
     "5": {
-      "fr": "Compte les éléments.",
+      "fr": "Compter les éléments.",
       "morceaux": [
         [
           "len( )",
@@ -76,7 +76,7 @@
       "sans": "nombre n'existe pas, et la moyenne plante."
     },
     "6": {
-      "fr": "Additionne tout, puis divise par le nombre.",
+      "fr": "Additionner tout, puis diviser par le nombre.",
       "morceaux": [
         [
           "sum(retards)",
@@ -90,14 +90,14 @@
       "sans": "moyenne n'existe pas, et print plante."
     },
     "7": {
-      "fr": "Affiche la moyenne à l'écran.",
+      "fr": "Afficher la moyenne à l'écran.",
       "morceaux": [
         [
           "print( )",
           "montre ce qu'on met entre les parenthèses"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -203,14 +203,14 @@
         "ok": [
           "poids"
         ],
-        "indice": "Troisième trou : quelle liste veux-tu additionner ?"
+        "indice": "Troisième trou : quelle liste veut-on additionner ?"
       }
     ],
     "bravo": "C'est juste : le dernier colis pèse 90 kg et la moyenne est 75.0."
   },
   "reparer": [
     {
-      "consigne": "Ce code veut le dernier retard, mais il plante. Répare-le.",
+      "consigne": "Ce code veut le dernier retard, mais il plante. Le réparer.",
       "code": "retards = [12, 0, 25, 7]\ndernier = retards[4]\nprint(dernier)",
       "exercice": {
         "entrees": {
@@ -283,7 +283,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Crée la liste distances avec 150, 45 et 230. Ajoute 95 à la fin. Range la plus grande distance dans plus_longue et la distance moyenne dans moyenne. Puis affiche moyenne.",
+    "consigne": "Créer la liste distances avec 150, 45 et 230. Ajouter 95 à la fin. Ranger la plus grande distance dans plus_longue et la distance moyenne dans moyenne. Puis affiche moyenne.",
     "indices": [
       "La liste s'écrit avec des crochets, et 95 s'ajoute avec append sur la ligne suivante.",
       "max donne la plus grande valeur d'une liste.",
@@ -335,12 +335,12 @@
         {
           "nom": "moyenne",
           "valeur": 141.66666666666666,
-          "message": "Ta moyenne ne compte pas 95. Ajoute-le avant de calculer."
+          "message": "La moyenne ne compte pas 95. L'ajouter avant de calculer."
         },
         {
           "nom": "moyenne",
           "valeur": 173.33333333333334,
-          "message": "Le total est bon, mais il y a maintenant quatre distances. Divise par len(distances)."
+          "message": "Le total est bon, mais il y a maintenant quatre distances. Diviser par len(distances)."
         },
         {
           "nom": "moyenne",
@@ -348,7 +348,7 @@
           "message": "520, c'est le total. Il reste à le diviser par le nombre de distances."
         }
       ],
-      "bravo": "C'est juste, et ton code marche aussi avec une autre liste : je l'ai essayé."
+      "bravo": "C'est juste, et le code marche aussi avec une autre liste : c'est vérifié."
     }
   }
 }

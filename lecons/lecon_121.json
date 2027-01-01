@@ -4,13 +4,13 @@
  "etape": 6,
  "numero": 1,
  "titre": "Quelle ville a le plus de retard ?",
- "intro": "Dans ton mini-projet de l'étape 2, il t'a fallu deux fonctions et une boucle pour répondre. Avec Pandas, une ligne suffit.",
+ "intro": "Dans le mini-projet de l'étape 2, il a fallu deux fonctions et une boucle pour répondre. Avec Pandas, une ligne suffit.",
  "deja": "Choisir une colonne, filtrer, et calculer une moyenne.",
  "nouveau": "Ranger les lignes par groupe, puis calculer un résultat pour chaque groupe.",
  "code": "import pandas as pd\n\ncommandes = pd.read_csv(\"donnees/commandes.csv\")\nmoyennes = commandes.groupby(\"ville\")[\"retard\"].mean()\nnombres = commandes.groupby(\"ville\")[\"retard\"].count()\npire = moyennes.idxmax()\nprint(pire, moyennes[pire], nombres[pire])",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -30,7 +30,7 @@
    "sans": "commandes n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Calcule le retard moyen de chaque ville.",
+   "fr": "Calculer le retard moyen de chaque ville.",
    "morceaux": [
     [
      "groupby(\"ville\")",
@@ -48,7 +48,7 @@
    "sans": "moyennes n'existe pas, et la ligne 6 plante."
   },
   "5": {
-   "fr": "Compte les livraisons de chaque ville.",
+   "fr": "Compter les livraisons de chaque ville.",
    "morceaux": [
     [
      ".count()",
@@ -56,13 +56,13 @@
     ],
     [
      "pourquoi",
-     "une moyenne sur une seule livraison ne prouve rien : regarde Paris"
+     "une moyenne sur une seule livraison ne prouve rien : regarder Paris"
     ]
    ],
    "sans": "nombres n'existe pas, et print plante."
   },
   "6": {
-   "fr": "Trouve le nom de la ville qui a la plus grande moyenne.",
+   "fr": "Trouver le nom de la ville qui a la plus grande moyenne.",
    "morceaux": [
     [
      "idxmax()",
@@ -72,21 +72,21 @@
    "sans": "pire n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Affiche la ville, sa moyenne et son nombre de livraisons.",
+   "fr": "Afficher la ville, sa moyenne et son nombre de livraisons.",
    "morceaux": [
     [
      "moyennes[pire]",
      "la moyenne rangée sous ce nom"
     ]
    ],
-   "sans": "la réponse est trouvée, mais tu ne la vois pas."
+   "sans": "la réponse est trouvée, mais on ne la voit pas."
   }
  },
  "deviner": [
   {
    "avant": "Le tableau a 8 lignes et 4 villes différentes.",
    "ligne": "commandes.groupby(\"ville\")[\"retard\"].mean()",
-   "question": "Combien de valeurs obtiens-tu ?",
+   "question": "Combien de valeurs obtient-on ?",
    "choix": [
     [
      "8",
@@ -114,7 +114,7 @@
     ],
     [
      "Non, il y a trop peu de livraisons à Paris",
-     "Oui : regarde toujours count à côté de mean."
+     "Oui : regarder toujours count à côté de mean."
     ],
     [
      "On ne peut pas comparer des villes",
@@ -271,7 +271,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/commandes.csv dans commandes. Calcule le nombre total de kilomètres parcourus pour chaque ville, dans totaux. Range le nom de la ville qui a le plus grand total dans plus_loin, puis affiche-le.",
+  "consigne": "Lire donnees/commandes.csv dans commandes. Calculer le nombre total de kilomètres parcourus pour chaque ville, dans totaux. Ranger le nom de la ville qui a le plus grand total dans plus_loin, puis l'afficher.",
   "indices": [
    "Total, donc sum et non mean.",
    "totaux = commandes.groupby(\"ville\")[\"distance\"].sum()",
@@ -315,7 +315,7 @@
      "message": "925, c'est le total. On veut le nom de la ville : idxmax au lieu de max."
     }
    ],
-   "bravo": "C'est juste : une seule ligne remplace ta boucle et tes deux fonctions.",
+   "bravo": "C'est juste : une seule ligne remplace la boucle et les deux fonctions.",
    "fichiers": [
     "donnees/commandes.csv"
    ]

@@ -5,7 +5,7 @@
  "numero": 1,
  "titre": "Pourquoi un prompt précis donne-t-il une meilleure réponse ?",
  "etapes_max": 6000,
- "intro": "Un LLM fait ce qu'on lui demande, pas ce qu'on veut dire. À la question « quelle est la catégorie ? », il invente ses propres catégories et fait des phrases ; ton code ne peut rien en faire. Un bon prompt dit le rôle, la liste exacte des réponses permises et le format. Tu vas écrire des gabarits de prompt sous forme de fonctions, les comparer sur des réclamations, puis corriger les erreurs avec des exemples.",
+ "intro": "Un LLM fait ce qu'on lui demande, pas ce qu'on veut dire. À la question « quelle est la catégorie ? », il invente ses propres catégories et fait des phrases ; le code ne peut rien en faire. Un bon prompt dit le rôle, la liste exacte des réponses permises et le format. On va écrire des gabarits de prompt sous forme de fonctions, les comparer sur des réclamations, puis corriger les erreurs avec des exemples.",
  "deja": "Les fonctions, les f-strings et pandas.",
  "nouveau": "Le gabarit de prompt, la liste fermée de réponses, la consigne de format, et les exemples dans le prompt (few-shot).",
  "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\nvague = llm.repondre(prompt_vague(df[\"texte\"][0])).texte\nprecis = llm.repondre(prompt_precis(df[\"texte\"][0])).texte\njustes = sum(llm.repondre(prompt_precis(t)).texte == c for t, c in zip(df[\"texte\"], df[\"categorie\"]))\nprint(\"vague :\", vague)\nprint(\"précis :\", precis)\nprint(justes, \"bonnes réponses sur\", len(df))",
@@ -56,7 +56,7 @@
    "sans": "il faudrait réécrire le prompt à la main pour chaque message."
   },
   "7": {
-   "fr": "Pose seulement la question. Le modèle ne connaît ni les catégories ni le format attendu.",
+   "fr": "Poser seulement la question. Le modèle ne connaît ni les catégories ni le format attendu.",
    "morceaux": [
     [
      "f\"… {texte}\"",
@@ -68,7 +68,7 @@
   "8": {
    "fr": "Un gabarit précis.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas comparer."
+   "sans": "on ne pourrait pas comparer."
   },
   "9": {
    "fr": "Trois informations : le rôle (« tu tries les réclamations d'un transporteur »), la liste exacte des catégories, et le format (« uniquement la catégorie, en un seul mot »).",
@@ -92,15 +92,15 @@
      "le texte de la réponse du modèle"
     ]
    ],
-   "sans": "tu ne vois pas l'effet d'un prompt vague."
+   "sans": "on ne voit pas l'effet d'un prompt vague."
   },
   "11": {
    "fr": "Réponse au prompt précis, pour la même réclamation.",
    "morceaux": [],
-   "sans": "tu ne vois pas l'effet d'un prompt précis."
+   "sans": "on ne voit pas l'effet d'un prompt précis."
   },
   "12": {
-   "fr": "Compte les bonnes réponses du prompt précis sur les 20 réclamations : une réponse est juste si elle est exactement la vraie catégorie.",
+   "fr": "Compter les bonnes réponses du prompt précis sur les 20 réclamations : une réponse est juste si elle est exactement la vraie catégorie.",
    "morceaux": [
     [
      "sum(… == …)",
@@ -111,22 +111,22 @@
      "avance dans les deux colonnes ensemble"
     ]
    ],
-   "sans": "tu ne mesures rien."
+   "sans": "on ne mesure rien."
   },
   "13": {
    "fr": "Une phrase, avec une catégorie inventée : impossible à ranger dans un tableau.",
    "morceaux": [],
-   "sans": "tu ne vois pas la réponse vague."
+   "sans": "on ne voit pas la réponse vague."
   },
   "14": {
-   "fr": "Un seul mot, de la liste : ton code peut s'en servir.",
+   "fr": "Un seul mot, de la liste : le code peut s'en servir.",
    "morceaux": [],
-   "sans": "tu ne vois pas la réponse précise."
+   "sans": "on ne voit pas la réponse précise."
   },
   "15": {
    "fr": "Pas 20 sur 20 : certaines réclamations piègent le modèle. Les exercices montrent lesquelles, et comment les corriger.",
    "morceaux": [],
-   "sans": "tu ne vois pas le score."
+   "sans": "on ne voit pas le score."
   }
  },
  "deviner": [
@@ -157,7 +157,7 @@
    "choix": [
     [
      "Parce que sans elle, le modèle ajoute des phrases autour de la catégorie",
-     "Oui : « La catégorie est : retard. Le client semble… » n'est pas égal à « retard ». Ton test == échouerait."
+     "Oui : « La catégorie est : retard. Le client semble… » n'est pas égal à « retard ». Le test == échouerait."
     ],
     [
      "Parce qu'elle rend le modèle plus intelligent",
@@ -165,7 +165,7 @@
     ],
     [
      "Elle ne compte pas",
-     "Non : l'exercice 2 te montre ce qui se passe sans elle."
+     "Non : l'exercice 2 montre ce qui se passe sans elle."
     ]
    ],
    "bon": 0
@@ -192,7 +192,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : la liste des catégories dans le prompt, puis la comparaison avec la vraie catégorie.",
+  "consigne": "Remplir ce qui manque : la liste des catégories dans le prompt, puis la comparaison avec la vraie catégorie.",
   "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(___)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\nvague = llm.repondre(prompt_vague(df[\"texte\"][0])).texte\nprecis = llm.repondre(prompt_precis(df[\"texte\"][0])).texte\njustes = sum(llm.repondre(prompt_precis(t)).texte ___ c for t, c in zip(df[\"texte\"], df[\"categorie\"]))\nprint(\"vague :\", vague)\nprint(\"précis :\", precis)\nprint(justes, \"bonnes réponses sur\", len(df))",
   "trous": [
    {
@@ -212,7 +212,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code ne plante pas, mais il ne trouve aucune bonne réponse : 0 sur 20. Lis ce que répond le modèle, puis regarde le gabarit précis.",
+   "consigne": "Ce code ne plante pas, mais il ne trouve aucune bonne réponse : 0 sur 20. Lire ce que répond le modèle, puis regarder le gabarit précis.",
    "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéclamation : {texte}\"\nvague = llm.repondre(prompt_vague(df[\"texte\"][0])).texte\nprecis = llm.repondre(prompt_precis(df[\"texte\"][0])).texte\njustes = sum(llm.repondre(prompt_precis(t)).texte == c for t, c in zip(df[\"texte\"], df[\"categorie\"]))\nprint(\"vague :\", vague)\nprint(\"précis :\", precis)\nprint(justes, \"bonnes réponses sur\", len(df))",
    "exercice": {
     "entrees": {},
@@ -229,7 +229,7 @@
    }
   },
   {
-   "consigne": "Ce code ne plante pas, mais il ne trouve aucune bonne réponse. Regarde ce que compare la ligne 12.",
+   "consigne": "Ce code ne plante pas, mais il ne trouve aucune bonne réponse. Regarder ce que compare la ligne 12.",
    "code": "import ia\nimport pandas as pd\nllm = ia.LLM()\ndf = pd.read_csv(\"donnees/ia/reclamations.csv\").head(20)\nCATEGORIES = [\"retard\", \"colis_abime\", \"froid\", \"facture\", \"dangereux\"]\ndef prompt_vague(texte):\n    return f\"Quelle est la catégorie de cette réclamation ? Réclamation : {texte}\"\ndef prompt_precis(texte):\n    return f\"Tu tries les réclamations d'un transporteur. Catégories : {', '.join(CATEGORIES)}.\\nRéponds uniquement par la catégorie, en un seul mot.\\nRéclamation : {texte}\"\nvague = llm.repondre(prompt_vague(df[\"texte\"][0])).texte\nprecis = llm.repondre(prompt_precis(df[\"texte\"][0])).texte\njustes = sum(llm.repondre(prompt_precis(t)) == c for t, c in zip(df[\"texte\"], df[\"categorie\"]))\nprint(\"vague :\", vague)\nprint(\"précis :\", precis)\nprint(justes, \"bonnes réponses sur\", len(df))",
    "exercice": {
     "entrees": {},
@@ -245,9 +245,9 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris une fonction fabriquer_prompt(texte, categories) qui renvoie un prompt précis pour classer texte parmi la liste categories : le modèle doit répondre par un seul mot de la liste. Puis écris classer(texte, categories), qui renvoie le texte de la réponse du modèle (llm = ia.LLM(), créé en dehors des fonctions) à ce prompt.",
+  "consigne": "Écrire une fonction fabriquer_prompt(texte, categories) qui renvoie un prompt précis pour classer texte parmi la liste categories : le modèle doit répondre par un seul mot de la liste. Puis écrire classer(texte, categories), qui renvoie le texte de la réponse du modèle (llm = ia.LLM(), créé en dehors des fonctions) à ce prompt.",
   "indices": [
-   "Reprends prompt_precis, mais utilise le paramètre categories au lieu de CATEGORIES.",
+   "Reprendre prompt_precis, mais utilise le paramètre categories au lieu de CATEGORIES.",
    "', '.join(categories) écrit la liste dans le texte.",
    "N'oublie pas « Réclamation : » devant le texte, et la consigne de format.",
    "classer : return llm.repondre(fabriquer_prompt(texte, categories)).texte"
@@ -258,7 +258,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ton prompt marche avec n'importe quelle liste de catégories.",
+   "bravo": "C'est juste : le prompt marche avec n'importe quelle liste de catégories.",
    "appels": [
     {
      "appel": "classer(\"Le frigo est en panne\", [\"froid\", \"retard\"])",

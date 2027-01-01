@@ -1,7 +1,7 @@
 [
  {
   "titre": "Les tâches de départ",
-  "consigne": "Écris depart(taches), qui renvoie la liste des tâches sans aucune dépendance.",
+  "consigne": "Écrire depart(taches), qui renvoie la liste des tâches sans aucune dépendance.",
   "indice": "[nom for nom, avant in taches.items() if not avant]",
   "code": "def depart(taches):\n    pass\n",
   "solution": "def depart(taches):\n    return [nom for nom, avant in taches.items() if not avant]\n",
@@ -38,7 +38,7 @@
  },
  {
   "titre": "Une tâche est-elle prête ?",
-  "consigne": "Écris prete(avant, fait) : elle reçoit la liste des dépendances d'une tâche et la liste des tâches faites, et renvoie True si toutes les dépendances sont faites.",
+  "consigne": "Écrire prete(avant, fait) : elle reçoit la liste des dépendances d'une tâche et la liste des tâches faites, et renvoie True si toutes les dépendances sont faites.",
   "indice": "return all(a in fait for a in avant)",
   "code": "def prete(avant, fait):\n    pass\n",
   "solution": "def prete(avant, fait):\n    return all(a in fait for a in avant)\n",
@@ -70,7 +70,7 @@
  },
  {
   "titre": "Qui dépend de moi ?",
-  "consigne": "Écris suivantes(taches, nom), qui renvoie la liste des tâches qui dépendent directement de nom.",
+  "consigne": "Écrire suivantes(taches, nom), qui renvoie la liste des tâches qui dépendent directement de nom.",
   "indice": "[t for t, avant in taches.items() if nom in avant]",
   "code": "def suivantes(taches, nom):\n    pass\n",
   "solution": "def suivantes(taches, nom):\n    return [t for t, avant in taches.items() if nom in avant]\n",
@@ -106,7 +106,7 @@
  },
  {
   "titre": "Lancer dans l'ordre",
-  "consigne": "ordre et TACHES sont écrits. Chaque tâche est une fonction qui ajoute son nom au journal (déjà écrites, dans FONCTIONS). Lance-les dans l'ordre calculé, puis journal contient les noms dans l'ordre où elles ont tourné.",
+  "consigne": "ordre et TACHES sont écrits. Chaque tâche est une fonction qui ajoute son nom au journal (déjà écrites, dans FONCTIONS). Les lancer dans l'ordre calculé, puis journal contient les noms dans l'ordre où elles ont tourné.",
   "indice": "for nom in ordre(TACHES): FONCTIONS[nom]()",
   "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\njournal = []\nFONCTIONS = {nom: (lambda n=nom: journal.append(n)) for nom in TACHES}\n",
   "solution": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\njournal = []\nFONCTIONS = {nom: (lambda n=nom: journal.append(n)) for nom in TACHES}\nfor nom in ordre(TACHES):\n    FONCTIONS[nom]()\n",
@@ -129,7 +129,7 @@
    "requis": [
     [
      "ordre\\(TACHES\\)",
-     "Lance les tâches dans l'ordre renvoyé par ordre(TACHES)."
+     "Lancer les tâches dans l'ordre renvoyé par ordre(TACHES)."
     ]
    ]
   },
@@ -138,7 +138,7 @@
  },
  {
   "titre": "Ajouter une tâche",
-  "consigne": "Le directeur veut un courriel après le rapport. Ajoute la tâche envoyer_mail, qui dépend de rapport, au dictionnaire TACHES, puis plan = ordre(TACHES).",
+  "consigne": "Le directeur veut un courriel après le rapport. Ajouter la tâche envoyer_mail, qui dépend de rapport, au dictionnaire TACHES, puis plan = ordre(TACHES).",
   "indice": "TACHES[\"envoyer_mail\"] = [\"rapport\"]",
   "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n",
   "solution": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    while len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        if not prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait + prets\n    return fait\n\nTACHES[\"envoyer_mail\"] = [\"rapport\"]\nplan = ordre(TACHES)\n",
@@ -165,8 +165,8 @@
  },
  {
   "titre": "Tout ce qui dépend d'une tâche",
-  "consigne": "Écris en_aval(taches, nom) : la liste triée de toutes les tâches qui dépendent de nom, directement ou par l'intermédiaire d'autres. C'est la liste des tâches à ne pas lancer si nom échoue.",
-  "indice": "Une liste a_voir = [nom], et un ensemble trouve. Tant qu'il reste à voir : prends une tâche, ajoute ses suivantes directes qui ne sont pas déjà trouvées.",
+  "consigne": "Écrire en_aval(taches, nom) : la liste triée de toutes les tâches qui dépendent de nom, directement ou par l'intermédiaire d'autres. C'est la liste des tâches à ne pas lancer si nom échoue.",
+  "indice": "Une liste a_voir = [nom], et un ensemble trouve. Tant qu'il reste à voir : prendre une tâche, ajoute ses suivantes directes qui ne sont pas déjà trouvées.",
   "code": "def en_aval(taches, nom):\n    pass\n",
   "solution": "def en_aval(taches, nom):\n    trouve = set()\n    a_voir = [nom]\n    while a_voir:\n        t = a_voir.pop()\n        for suivante, avant in taches.items():\n            if t in avant and suivante not in trouve:\n                trouve.add(suivante)\n                a_voir.append(suivante)\n    return sorted(trouve)\n",
   "pourquoi": "Quand extraire_livraisons échoue, Airflow marque toutes ces tâches « upstream_failed » : elles ne tournent pas.",

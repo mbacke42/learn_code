@@ -43,7 +43,7 @@ chapitre("moyenne-variance", S, "Moyenne, médiane, variance", 7,
         ["p", "La moyenne additionne tout et divise par le nombre de valeurs. La médiane est la valeur du milieu, une fois les valeurs rangées : la moitié est en dessous, la moitié au-dessus."],
         ["f", r"\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i", "x̄ la moyenne · n le nombre de valeurs · xᵢ chaque valeur"],
         ["p", "Sur les retards 2, 3, 3, 4 et 48 minutes, la moyenne vaut 12 minutes, alors que la médiane vaut 3. Un seul gros retard tire la moyenne vers le haut ; la médiane, elle, ne bouge presque pas."],
-        ["attention", "Avec des valeurs extrêmes (un camion bloqué toute une journée), la moyenne ment sur le cas « typique ». Donne la médiane, ou les deux."],
+        ["attention", "Avec des valeurs extrêmes (un camion bloqué toute une journée), la moyenne ment sur le cas « typique ». Donner la médiane, ou les deux."],
     ]],
     ["L'étalement : variance et écart-type", [
         ["p", "La variance est la moyenne des carrés des écarts à la moyenne. L'écart-type est sa racine carrée : il s'exprime dans la même unité que les données (des minutes), ce qui le rend lisible."],
@@ -132,11 +132,11 @@ chapitre("tests", S, "Les tests et la p-value", 10,
     ]],
     ["Les deux erreurs", [
         ["p", "Erreur de type I : conclure à un effet qui n'existe pas (on la fixe à 5 % avec le seuil 0,05). Erreur de type II : passer à côté d'un effet réel, souvent parce que l'échantillon est trop petit. La puissance d'un test est la probabilité de détecter un effet qui existe."],
-        ["attention", "Faire 20 tests au seuil de 5 % donne en moyenne un « effet » par pur hasard. Avec beaucoup de tests, corrige le seuil (Bonferroni : 0,05 divisé par le nombre de tests)."],
+        ["attention", "Faire 20 tests au seuil de 5 % donne en moyenne un « effet » par pur hasard. Avec beaucoup de tests, corriger le seuil (Bonferroni : 0,05 divisé par le nombre de tests)."],
     ]],
     ["Ce qu'il faut retenir", [
         ["retenir", ["La p-value est la probabilité d'un résultat au moins aussi extrême si H₀ est vraie, pas la probabilité que H₀ soit vraie.",
-                     "Significatif ne veut pas dire important : regarde aussi la taille de l'effet, en minutes.",
+                     "Significatif ne veut pas dire important : regarder aussi la taille de l'effet, en minutes.",
                      "Un test non significatif ne prouve pas l'absence d'effet."]],
     ]],
 ], simulateur="pvalue", voir=["ic"])
@@ -154,7 +154,7 @@ chapitre("vecteurs", M, "Vecteurs et matrices", 8,
         ["p", "La matrice X empile les n livraisons, une par ligne, et les p variables, une par colonne. Multiplier X par le vecteur des poids w donne d'un coup les n prédictions : c'est pour cela que numpy et les GPU vont si vite."],
         ["f", r"\hat{\mathbf{y}} = X\mathbf{w}, \qquad X\in\mathbb{R}^{n\times p},\ \mathbf{w}\in\mathbb{R}^{p}", "n lignes, p colonnes : les tailles doivent s'accorder"],
         ["code", "import numpy as np\nX = np.array([[120, 80], [40, 20], [200, 95]])   # 3 livraisons, 2 variables\nw = np.array([0.05, 0.1])\nprint(X @ w)          # les 3 prédictions d'un coup\nprint(X.T.shape)      # la transposée : (2, 3)"],
-        ["attention", "L'erreur la plus fréquente : des tailles qui ne s'accordent pas (« shapes not aligned »). Vérifie .shape avant de multiplier."],
+        ["attention", "L'erreur la plus fréquente : des tailles qui ne s'accordent pas (« shapes not aligned »). Vérifier .shape avant de multiplier."],
     ]],
     ["Ce qu'il faut retenir", [
         ["retenir", ["Une ligne de données est un vecteur ; le tableau, une matrice.",
@@ -197,7 +197,7 @@ chapitre("descente", M, "La descente de gradient", 8,
     ]],
     ["Les variantes", [
         ["p", "Le gradient sur toutes les données à chaque pas est coûteux. La descente stochastique (SGD) utilise un petit paquet d'exemples (un mini-batch) : plus bruitée, mais bien plus rapide. Momentum et Adam lissent et adaptent les pas : Adam est le choix par défaut des réseaux de neurones."],
-        ["attention", "Normalise les variables avant : si l'une va de 0 à 1 et l'autre de 0 à 10 000, la descente zigzague et avance très lentement."],
+        ["attention", "Normaliser les variables avant : si l'une va de 0 à 1 et l'autre de 0 à 10 000, la descente zigzague et avancer très lentement."],
     ]],
     ["Ce qu'il faut retenir", [
         ["retenir", ["On avance à l'opposé du gradient, d'un pas η.",
@@ -233,7 +233,7 @@ chapitre("surapprentissage", T, "Le sur-apprentissage et la validation", 9,
         ["code", "from sklearn.model_selection import cross_val_score\nscores = cross_val_score(modele, X, y, cv=5, scoring=\"neg_root_mean_squared_error\")\nprint(-scores.mean(), scores.std())"],
     ]],
     ["La fuite de données", [
-        ["attention", "Si une information du test se glisse dans l'entraînement, le score devient trop beau pour être vrai. Exemples : normaliser avant de découper, garder une colonne calculée après coup (« retard constaté »), mélanger des données dans le temps. Mets les traitements dans un Pipeline, et découpe dans le temps pour les séries."],
+        ["attention", "Si une information du test se glisse dans l'entraînement, le score devient trop beau pour être vrai. Exemples : normaliser avant de découper, garder une colonne calculée après coup (« retard constaté »), mélanger des données dans le temps. Mettre les traitements dans un Pipeline, et découper dans le temps pour les séries."],
         ["retenir", ["Ne regarde le test qu'une fois, à la fin.",
                      "La validation croisée donne un score plus fiable et son incertitude.",
                      "Un score parfait est d'abord un signe de fuite."]],
@@ -252,7 +252,7 @@ chapitre("regularisation", T, "La régularisation", 7,
         ["p", "Même idée : la pénalité L2 sur les poids (weight decay), le Dropout qui éteint des neurones au hasard pendant l'entraînement, et l'arrêt précoce qui stoppe quand l'erreur de validation remonte."],
         ["retenir", ["La régularisation échange un peu de biais contre beaucoup moins de variance.",
                      "Lasso met des coefficients à zéro ; Ridge les rétrécit tous.",
-                     "Normalise les variables avant de régulariser, sinon la pénalité est injuste."]],
+                     "Normaliser les variables avant de régulariser, sinon la pénalité est injuste."]],
     ]],
 ], lecons=[521, 522], voir=["biais-variance", "surapprentissage"])
 
@@ -271,7 +271,7 @@ chapitre("metriques", T, "Choisir sa métrique", 9,
     ["Ce qu'il faut retenir", [
         ["retenir", ["L'exactitude trompe dès que les classes sont déséquilibrées.",
                      "Précision : quand je dis « avarie », ai-je raison ? Rappel : combien d'avaries ai-je trouvées ?",
-                     "Choisis la métrique avant d'entraîner, d'après le coût des erreurs."]],
+                     "Choisir la métrique avant d'entraîner, d'après le coût des erreurs."]],
     ]],
 ], simulateur="seuil", lecons=[219, 215, 220, 524], voir=["surapprentissage"])
 

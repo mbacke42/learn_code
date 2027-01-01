@@ -7,7 +7,7 @@
   "intro": "Une image est un tableau de nombres : ici 8 × 8 pixels, de 0 (noir) à 1 (blanc). Une convolution fait glisser un petit filtre de 3 × 3 sur l'image. À chaque position, elle multiplie le morceau d'image par le filtre, case par case, et fait la somme. Ce filtre-ci répond fort là où l'image passe du sombre au clair, de gauche à droite : il trouve les bords verticaux.",
   "deja": "Les tableaux NumPy, et les boucles imbriquées.",
   "nouveau": "Le filtre de convolution, calculé à la main ; ce qu'est une carte de caractéristiques.",
-  "objectif": "Avance pas à pas : la sortie se remplit case par case. À la fin, l'image de droite montre en rouge les bords où le blanc commence, en bleu ceux où il finit. Change de chiffre avec le curseur.",
+  "objectif": "Avancer pas à pas : la sortie se remplit case par case. À la fin, l'image de droite montre en rouge les bords où le blanc commence, en bleu ceux où il finit. Changer de chiffre avec le curseur.",
   "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + 3, j:j + 3]\n        sortie[i, j] = (morceau * filtre).sum()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.imshow(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
   "curseurs": [
     {
@@ -31,7 +31,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -41,7 +41,7 @@
       "sans": "np n'existe pas."
     },
     "2": {
-      "fr": "Importe matplotlib, pour dessiner.",
+      "fr": "Importer matplotlib, pour dessiner.",
       "morceaux": [
         [
           "plt",
@@ -51,7 +51,7 @@
       "sans": "pas de dessin."
     },
     "3": {
-      "fr": "Importe les chiffres manuscrits de scikit-learn.",
+      "fr": "Importer les chiffres manuscrits de scikit-learn.",
       "morceaux": [
         [
           "load_digits",
@@ -135,7 +135,7 @@
       "sans": "morceau n'existe pas."
     },
     "12": {
-      "fr": "Multiplie case par case, puis additionne.",
+      "fr": "Multiplier case par case, puis additionner.",
       "morceaux": [
         [
           "morceau * filtre",
@@ -159,27 +159,27 @@
       "sans": "pas de place pour dessiner."
     },
     "14": {
-      "fr": "Dessine l'image en gris.",
+      "fr": "Dessiner l'image en gris.",
       "morceaux": [
         [
           "imshow",
           "un pixel par case"
         ]
       ],
-      "sans": "tu ne vois pas l'image."
+      "sans": "on ne voit pas l'image."
     },
     "15": {
-      "fr": "Dessine la sortie.",
+      "fr": "Dessiner la sortie.",
       "morceaux": [
         [
           "coolwarm",
           "rouge : positif, bleu : négatif"
         ]
       ],
-      "sans": "tu ne vois pas les bords."
+      "sans": "on ne voit pas les bords."
     },
     "16": {
-      "fr": "Affiche les dessins.",
+      "fr": "Afficher les dessins.",
       "morceaux": [
         [
           "show",
@@ -272,7 +272,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la convolution.",
+    "consigne": "Compléter la convolution.",
     "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + ___, j:j + 3]\n        sortie[i, j] = (morceau * ___).sum()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.___(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
     "trous": [
       {
@@ -298,7 +298,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante dès la première case. Répare-le.",
+      "consigne": "Ce code plante dès la première case. Le réparer.",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + 2, j:j + 3]\n        sortie[i, j] = (morceau * filtre).sum()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.imshow(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
       "exercice": {
         "entrees": {
@@ -421,7 +421,7 @@
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais ses bords sont 9 fois trop faibles. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais ses bords sont 9 fois trop faibles. Trouver pourquoi.",
       "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import load_digits\n\nchiffre = 0\nimage = load_digits().images[chiffre] / 16\nfiltre = np.array([[-1, 0, 1], [-1, 0, 1], [-1, 0, 1]])\nsortie = np.zeros((6, 6))\nfor i in range(6):\n    for j in range(6):\n        morceau = image[i:i + 3, j:j + 3]\n        sortie[i, j] = (morceau * filtre).mean()\nfig, (gauche, droite) = plt.subplots(1, 2)\ngauche.imshow(image, cmap=\"gray\")\ndroite.imshow(sortie, cmap=\"coolwarm\")\nplt.show()",
       "exercice": {
         "entrees": {
@@ -600,7 +600,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Trouve les bords horizontaux. Avec la même image (chiffre = 0), utilise filtre_h = np.array([[-1, -1, -1], [0, 0, 0], [1, 1, 1]]) : il compare le bas au haut. Range la convolution dans sortie_h, un tableau 6 × 6, et affiche-la arrondie avec sortie_h.round(1).",
+    "consigne": "Trouver les bords horizontaux. Avec la même image (chiffre = 0), utiliser filtre_h = np.array([[-1, -1, -1], [0, 0, 0], [1, 1, 1]]) : il compare le bas au haut. Ranger la convolution dans sortie_h, un tableau 6 × 6, et l'afficher arrondie avec sortie_h.round(1).",
     "indices": [
       "sortie_h = np.zeros((6, 6))",
       "Les deux mêmes boucles.",

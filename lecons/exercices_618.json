@@ -1,7 +1,7 @@
 [
  {
   "titre": "La probabilité d'une phrase",
-  "consigne": "Calcule proba, la probabilité que le modèle écrive « le camion arrive en retard » à température 1 : le produit des probabilités de chaque mot sachant le précédent. Affiche-la.",
+  "consigne": "Calculer proba, la probabilité que le modèle écrive « le camion arrive en retard » à température 1 : le produit des probabilités de chaque mot sachant le précédent. L'afficher.",
   "indice": "for avant, apres in zip(phrase, phrase[1:]) ; la probabilité de apres est p[list(scores).index(apres)].",
   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\n",
   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nphrase = [\"le\", \"camion\", \"arrive\", \"en\", \"retard\"]\nproba = 1.0\nfor avant, apres in zip(phrase, phrase[1:]):\n    scores = mm.scores(avant)\n    p = probabilites(np.array(list(scores.values())), 1.0)\n    proba = proba * p[list(scores).index(apres)]\nprint(proba)",
@@ -13,7 +13,7 @@
     "proba"
    ],
    "aides": {
-    "proba": "Multiplie les 4 probabilités, en commençant à 1."
+    "proba": "Multiplier les 4 probabilités, en commençant à 1."
    },
    "bravo": "C'est juste.",
    "contient": [],
@@ -24,8 +24,8 @@
  },
  {
   "titre": "La log-probabilité",
-  "consigne": "Même phrase, mais additionne les logarithmes des probabilités au lieu de les multiplier. Range le total dans log_proba et affiche-le avec np.exp(log_proba).",
-  "indice": "log_proba commence à 0 ; ajoute np.log(…) à chaque mot.",
+  "consigne": "Même phrase, mais additionne les logarithmes des probabilités au lieu de les multiplier. Ranger le total dans log_proba et l'afficher avec np.exp(log_proba).",
+  "indice": "log_proba commence à 0 ; ajouter np.log(…) à chaque mot.",
   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\n",
   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nphrase = [\"le\", \"camion\", \"arrive\", \"en\", \"retard\"]\nlog_proba = 0.0\nfor avant, apres in zip(phrase, phrase[1:]):\n    scores = mm.scores(avant)\n    p = probabilites(np.array(list(scores.values())), 1.0)\n    log_proba = log_proba + np.log(p[list(scores).index(apres)])\nprint(log_proba, np.exp(log_proba))",
   "pourquoi": "np.exp(log_proba) redonne la probabilité de l'exercice précédent. La perte d'entraînement d'un LLM est exactement cette log-probabilité, avec un signe moins.",
@@ -36,7 +36,7 @@
     "log_proba"
    ],
    "aides": {
-    "log_proba": "Additionne les np.log des 4 probabilités."
+    "log_proba": "Additionner les np.log des 4 probabilités."
    },
    "bravo": "C'est juste.",
    "contient": [],
@@ -47,11 +47,11 @@
  },
  {
   "titre": "S'arrêter à temps",
-  "consigne": "Un modèle s'arrête quand il écrit un token de fin, ou quand il atteint une longueur maximale. Avec rng = np.random.default_rng(1) et phrase = [\"le\", \"chauffeur\"], ajoute des mots (température 0,7) tant que le dernier mot n'est pas dans fin = {\"client\", \"colis\", \"heures\"} et que la phrase a moins de 15 mots. Range la phrase, en texte, dans texte.",
+  "consigne": "Un modèle s'arrête quand il écrit un token de fin, ou quand il atteint une longueur maximale. Avec rng = np.random.default_rng(1) et phrase = [\"le\", \"chauffeur\"], ajoute des mots (température 0,7) tant que le dernier mot n'est pas dans fin = {\"client\", \"colis\", \"heures\"} et que la phrase a moins de 15 mots. Ranger la phrase, en texte, dans texte.",
   "indice": "while phrase[-1] not in fin and len(phrase) < 15:",
   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\n",
   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\nrng = np.random.default_rng(1)\nphrase = [\"le\", \"chauffeur\"]\nfin = {\"client\", \"colis\", \"heures\"}\nwhile phrase[-1] not in fin and len(phrase) < 15:\n    phrase.append(mot_suivant(phrase[-1], 0.7, rng))\ntexte = \" \".join(phrase)\nprint(texte)",
-  "pourquoi": "Les API ont les deux : un token de fin choisi par le modèle, et max_tokens fixé par toi. Sans la limite, une boucle peut ne jamais s'arrêter, et coûter cher.",
+  "pourquoi": "Les API ont les deux : un token de fin choisi par le modèle, et max_tokens fixé par l'appelant. Sans la limite, une boucle peut ne jamais s'arrêter, et coûter cher.",
   "exercice": {
    "entrees": {},
    "attendus": {
@@ -69,7 +69,7 @@
  },
  {
   "titre": "Un mot sans suite",
-  "consigne": "Certains mots n'ont jamais été vus suivis d'un autre : mm.scores lève alors une KeyError. Écris generer_prudent(debut, n, rng) qui ajoute au plus n mots et s'arrête proprement à la première KeyError. Avec debut = \"trafic\", n = 10 et np.random.default_rng(0), range la liste obtenue dans phrase et sa longueur dans longueur.",
+  "consigne": "Certains mots n'ont jamais été vus suivis d'un autre : mm.scores lève alors une KeyError. Écrire generer_prudent(debut, n, rng) qui ajoute au plus n mots et s'arrête proprement à la première KeyError. Avec debut = \"trafic\", n = 10 et np.random.default_rng(0), range la liste obtenue dans phrase et sa longueur dans longueur.",
   "indice": "try: … except KeyError: break, autour de l'ajout d'un mot.",
   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\n",
   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\ndef generer_prudent(debut, n, rng):\n    phrase = [debut]\n    for _ in range(n):\n        try:\n            phrase.append(mot_suivant(phrase[-1], 0.7, rng))\n        except KeyError:\n            break\n    return phrase\nphrase = generer_prudent(\"trafic\", 10, np.random.default_rng(0))\nlongueur = len(phrase)\nprint(phrase, longueur)",
@@ -96,7 +96,7 @@
  },
  {
   "titre": "Comparer les températures",
-  "consigne": "Écris generer(temperature) qui part de [\"le\"], crée rng = np.random.default_rng(0) au début de la fonction, et ajoute 10 mots. Range dans nb_bas le nombre de mots différents de la phrase à température 0,2, et dans nb_haut à température 3. Affiche les deux.",
+  "consigne": "Écrire generer(temperature) qui part de [\"le\"], crée rng = np.random.default_rng(0) au début de la fonction, et ajoute 10 mots. Ranger dans nb_bas le nombre de mots différents de la phrase à température 0,2, et dans nb_haut à température 3. Afficher les deux.",
   "indice": "len(set(phrase)) compte les mots différents.",
   "code": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\n",
   "solution": "import ia\nimport numpy as np\nmm = ia.ModeleMots()\ndef probabilites(logits, temperature):\n    z = logits / temperature\n    e = np.exp(z - z.max())\n    return e / e.sum()\ndef mot_suivant(mot, temperature, rng):\n    scores = mm.scores(mot)\n    p = probabilites(np.array(list(scores.values())), temperature)\n    return str(rng.choice(list(scores), p=p))\ndef generer(temperature):\n    rng = np.random.default_rng(0)\n    phrase = [\"le\"]\n    for _ in range(10):\n        phrase.append(mot_suivant(phrase[-1], temperature, rng))\n    return phrase\nnb_bas = len(set(generer(0.2)))\nnb_haut = len(set(generer(3.0)))\nprint(nb_bas, nb_haut)",
@@ -121,7 +121,7 @@
  },
  {
   "titre": "Empêcher les répétitions",
-  "consigne": "Écris generer_sans_repetition(debut, n), comme le glouton de l'exercice « Écrire », mais qui ne reprend jamais un mot déjà dans la phrase : il prend le meilleur des mots nouveaux, et s'arrête s'il n'y en a plus.",
+  "consigne": "Écrire generer_sans_repetition(debut, n), comme le glouton de l'exercice « Écrire », mais qui ne reprend jamais un mot déjà dans la phrase : il prend le meilleur des mots nouveaux, et s'arrête s'il n'y en a plus.",
   "indice": "neufs = [m for m in scores if m not in phrase] ; if not neufs: break",
   "code": null,
   "solution": "import ia\nmm = ia.ModeleMots()\ndef generer_sans_repetition(debut, n):\n    phrase = [debut]\n    for _ in range(n):\n        scores = mm.scores(phrase[-1])\n        neufs = [m for m in scores if m not in phrase]\n        if not neufs:\n            break\n        phrase.append(max(neufs, key=scores.get))\n    return \" \".join(phrase)\nprint(generer_sans_repetition(\"le\", 8))",

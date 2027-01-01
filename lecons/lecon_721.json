@@ -37,7 +37,7 @@
      "un simple texte, pas une date"
     ]
    ],
-   "sans": "tu ne vois pas le problème."
+   "sans": "on ne voit pas le problème."
   },
   "5": {
    "fr": "8300 au lieu de 08300 : le zéro de tête a disparu.",
@@ -137,7 +137,7 @@
   {
    "avant": "Un numéro de téléphone a 10 chiffres et commence par 0.",
    "ligne": "Faut-il le lire comme un nombre ?",
-   "question": "Qu'en penses-tu ?",
+   "question": "Qu'en pense-t-on ?",
    "choix": [
     [
      "Oui, ce sont des chiffres",
@@ -156,7 +156,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète la lecture qui garde les bons types.",
+  "consigne": "Compléter la lecture qui garde les bons types.",
   "code": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\nprint(codes.dtypes)\nprint(codes[\"code_postal\"].tolist())\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": ___, \"telephone\": str}, ___=[\"premiere_commande\"])\nanciennete = (pd.___(\"2026-12-31\") - bons[\"premiere_commande\"]).dt.___\nprint(bons[\"code_postal\"].tolist())\nprint(anciennete.tolist())",
   "trous": [
    {
@@ -188,7 +188,7 @@
  },
  "reparer": [
   {
-   "consigne": "Les téléphones ont perdu leur 0 de tête. Relis-les en texte.",
+   "consigne": "Les téléphones ont perdu leur 0 de tête. Les relire en texte.",
    "code": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str}, parse_dates=[\"premiere_commande\"])\ntelephones = bons[\"telephone\"].tolist()\nprint(telephones)",
    "exercice": {
     "entrees": {},
@@ -207,7 +207,7 @@
    }
   },
   {
-   "consigne": "Le calcul du mois plante : la date est restée un texte. Répare la lecture.",
+   "consigne": "Le calcul du mois plante : la date est restée un texte. Réparer la lecture.",
    "code": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str})\nmois = bons[\"premiere_commande\"].dt.month.tolist()\nprint(mois)",
    "exercice": {
     "entrees": {},

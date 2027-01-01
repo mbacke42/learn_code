@@ -84,7 +84,7 @@
      "toutes les lignes"
     ]
    ],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   }
  },
  "deviner": [
@@ -150,7 +150,7 @@
   }
  ],
  "completer": {
-  "consigne": "Lance une base qui garde ses données dans le volume donnees_pg.",
+  "consigne": "Lancer une base qui garde ses données dans le volume donnees_pg.",
   "code": "docker run -d --name base -e POSTGRES_PASSWORD=secret ___ donnees_pg:___ postgres:16",
   "trous": [
    {
@@ -171,7 +171,7 @@
  },
  "reparer": [
   {
-   "consigne": "Après la suppression du conteneur, la table a disparu. Ajoute un volume aux deux lancements.",
+   "consigne": "Après la suppression du conteneur, la table a disparu. Ajouter un volume aux deux lancements.",
    "code": "docker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base psql -U postgres -c \"CREATE TABLE t (x INT)\"\ndocker rm -f base\ndocker run -d --name base -e POSTGRES_PASSWORD=secret postgres:16\ndocker exec base psql -U postgres -c \"SELECT * FROM t\"",
    "exercice": {
     "docker": true,
@@ -201,7 +201,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lance une base PostgreSQL 16 appelée entrepot (mot de passe secret), avec ses données dans un volume nommé entrepot_pg.\nCrée une table stock (produit TEXT, quantite INT) et ajoute la ligne ('palettes', 40).\nSupprime le conteneur, relance-le avec le même volume sous le nom entrepot2, et affiche le contenu de stock.",
+  "consigne": "Lancer une base PostgreSQL 16 appelée entrepot (mot de passe secret), avec ses données dans un volume nommé entrepot_pg.\nCréer une table stock (produit TEXT, quantite INT) et ajouter la ligne ('palettes', 40).\nSupprimer le conteneur, le relancer avec le même volume sous le nom entrepot2, et afficher le contenu de stock.",
   "indices": [
    "-v entrepot_pg:/var/lib/postgresql/data",
    "docker exec entrepot psql -U postgres -c \"…\"",

@@ -1,7 +1,7 @@
 [
  {
   "titre": "Combien pour Awa ?",
-  "consigne": "Compte les livraisons d'Awa dans livraisons.csv avec un tuyau vers wc -l.",
+  "consigne": "Compter les livraisons d'Awa dans livraisons.csv avec un tuyau vers wc -l.",
   "indice": "grep Awa livraisons.csv | wc -l",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv | wc -l",
@@ -13,7 +13,7 @@
    "requis": [
     [
      "\\|",
-     "Utilise un tuyau."
+     "Utiliser un tuyau."
     ]
    ]
   },
@@ -22,7 +22,7 @@
  },
  {
   "titre": "Les 2 premiers jours",
-  "consigne": "Affiche la colonne jour de livraisons.csv, mais seulement ses 2 premières lignes.",
+  "consigne": "Afficher la colonne jour de livraisons.csv, mais seulement ses 2 premières lignes.",
   "indice": "cut … | head -n 2",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | head -n 2",
@@ -34,7 +34,7 @@
    "requis": [
     [
      "\\|",
-     "Utilise un tuyau."
+     "Utiliser un tuyau."
     ]
    ]
   },
@@ -43,7 +43,7 @@
  },
  {
   "titre": "Les clients de Reims",
-  "consigne": "Affiche les noms des clients (colonne 3) des livraisons de Reims dans export_tms.csv.",
+  "consigne": "Afficher les noms des clients (colonne 3) des livraisons de Reims dans export_tms.csv.",
   "indice": "grep Reims … | cut -d , -f 3",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep Reims export_tms.csv | cut -d , -f 3",
@@ -58,7 +58,7 @@
  },
  {
   "titre": "Combien de livraisons, sans l'en-tête ?",
-  "consigne": "Compte les lignes de données de livraisons.csv, sans l'en-tête.",
+  "consigne": "Compter les lignes de données de livraisons.csv, sans l'en-tête.",
   "indice": "tail -n +2 … | wc -l",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ntail -n +2 livraisons.csv | wc -l",
@@ -73,7 +73,7 @@
  },
  {
   "titre": "Trois étages",
-  "consigne": "Affiche les retards (colonne 7) des livraisons de Marc dans export_tms.csv, mais seulement le premier.",
+  "consigne": "Afficher les retards (colonne 7) des livraisons de Marc dans export_tms.csv, mais seulement le premier.",
   "indice": "grep | cut | head",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep Marc export_tms.csv | cut -d , -f 7 | head -n 1",

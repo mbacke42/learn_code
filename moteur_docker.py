@@ -115,7 +115,7 @@ class Docker:
             if meme:
                 raise Refus(f"« {nom} » est le nom de l'image. Le conteneur, lui, s'appelle « {meme[-1]['nom']} » : c'est ce nom qu'attendent stop, start, rm, logs et exec.",
                             f"Error response from daemon: No such container: {nom}")
-            raise Refus(f"Il n'y a aucun conteneur qui s'appelle « {nom} ». Regarde les noms avec docker ps -a.",
+            raise Refus(f"Il n'y a aucun conteneur qui s'appelle « {nom} ». Regarder les noms avec docker ps -a.",
                         f"Error response from daemon: No such container: {nom}")
         return None
 
@@ -127,9 +127,9 @@ class Docker:
         if rep not in HUB:
             if "Dockerfile" in self.contexte or any(i.get("construite") for i in self.images.values()):
                 faites = [i["nom"] for i in self.images.values() if i.get("construite")]
-                raise Refus(f"L'image « {cle} » n'existe pas sur ton ordinateur" + (f" (tu as construit : {', '.join(faites)})" if faites else "") + f". Construis-la d'abord avec docker build -t {rep} . — ou vérifie son nom.",
+                raise Refus(f"L'image « {cle} » n'existe pas sur l'ordinateur" + (f" (on a construit : {', '.join(faites)})" if faites else "") + f". La construire d'abord avec docker build -t {rep} . — ou vérifie son nom.",
                             f"Unable to find image '{cle}' locally\ndocker: Error response from daemon: pull access denied for {rep}, repository does not exist or may require 'docker login'.")
-            raise Refus(f"L'image « {rep} » n'existe pas sur Docker Hub (ou elle est privée). Vérifie l'orthographe : python, postgres, nginx…",
+            raise Refus(f"L'image « {rep} » n'existe pas sur Docker Hub (ou elle est privée). Vérifier l'orthographe : python, postgres, nginx…",
                         f"Unable to find image '{cle}' locally\ndocker: Error response from daemon: pull access denied for {rep}, repository does not exist or may require 'docker login'.")
         if tag not in HUB[rep]["tags"]:
             connus = ", ".join(HUB[rep]["tags"])
@@ -268,7 +268,7 @@ class Docker:
             return 2, ["psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory"], []
         sql = args[args.index("-c") + 1] if "-c" in args and args.index("-c") + 1 < len(args) else None
         if sql is None:
-            return 0, ["(psql demande un terminal : ajoute -c \"une requête\" pour l'essayer ici)"], []
+            return 0, ["(psql demande un terminal : ajouter -c \"une requête\" pour l'essayer ici)"], []
         b = self.bases[self.cle_base(c)]
         try:
             r = b.execute(sql)
@@ -370,15 +370,15 @@ class Docker:
                             f'docker: Error response from daemon: Invalid container name ({nom}), only [a-zA-Z0-9][a-zA-Z0-9_.-] are allowed.')
             if self.trouver(nom, False) and self.trouver(nom, False)["nom"] == nom:
                 autre = self.trouver(nom, False)
-                raise Refus(f"Un conteneur s'appelle déjà « {nom} » ({'en marche' if autre['etat'] == 'running' else 'arrêté, mais toujours là'}). Deux conteneurs ne peuvent pas avoir le même nom : supprime l'ancien avec docker rm (-f s'il tourne), ou choisis un autre nom.",
+                raise Refus(f"Un conteneur s'appelle déjà « {nom} » ({'en marche' if autre['etat'] == 'running' else 'arrêté, mais toujours là'}). Deux conteneurs ne peuvent pas avoir le même nom : supprimer l'ancien avec docker rm (-f s'il tourne), ou choisir un autre nom.",
                             f'docker: Error response from daemon: Conflict. The container name "/{nom}" is already in use by container "{autre["id"]}". You have to remove (or rename) that container to be able to reuse that name.')
         ports = []
         for p in o["ports"]:
             m = re.fullmatch(r"(?:(?:\d{1,3}\.){3}\d{1,3}:)?(\d+):(\d+)(?:/tcp)?", p)
             if not m:
                 if re.fullmatch(r"\d+", p):
-                    raise Refus(f"Avec -p {p}, Docker choisit lui-même un port au hasard sur ton ordinateur. Écris les deux ports : -p {p}:{p} (ton ordinateur : conteneur).",
-                                "Utilise la forme -p port_de_ton_ordinateur:port_du_conteneur.")
+                    raise Refus(f"Avec -p {p}, Docker choisit lui-même un port au hasard sur l'ordinateur. Écrire les deux ports : -p {p}:{p} (l'ordinateur : conteneur).",
+                                "Utiliser la forme -p port_de_ton_ordinateur:port_du_conteneur.")
                 raise Refus(f"« -p {p} » n'est pas compris. La forme est -p port_de_ton_ordinateur:port_du_conteneur, par exemple -p 8080:80.", f'docker: invalid publish opts format (should be name=value but got \'{p}\').')
             h, cp = int(m.group(1)), int(m.group(2))
             if not (0 < h < 65536 and 0 < cp < 65536):
@@ -387,7 +387,7 @@ class Docker:
         for h, _ in ports:
             pris = next((c for c in self.conteneurs if c["etat"] == "running" and any(x[0] == h for x in c["ports"])), None)
             if pris:
-                raise Refus(f"Le port {h} de ton ordinateur est déjà pris par le conteneur « {pris['nom']} ». Un port ne peut mener qu'à un seul conteneur : arrête l'autre, ou choisis un autre port (par exemple {h + 1}:…).",
+                raise Refus(f"Le port {h} de l'ordinateur est déjà pris par le conteneur « {pris['nom']} ». Un port ne peut mener qu'à un seul conteneur : arrêter l'autre, ou choisir un autre port (par exemple {h + 1}:…).",
                             f"docker: Error response from daemon: driver failed programming external connectivity on endpoint: Bind for 0.0.0.0:{h} failed: port is already allocated.")
         env = []
         for e in o["env"]:
@@ -397,7 +397,7 @@ class Docker:
         for v in o["volumes"]:
             morceaux = v.split(":")
             if len(morceaux) < 2 or not morceaux[1].startswith("/"):
-                raise Refus("Un volume s'écrit -v nom_du_volume:/chemin/dans/le/conteneur, ou -v ./dossier:/chemin pour un dossier de ton ordinateur. Le chemin dans le conteneur commence par /.",
+                raise Refus("Un volume s'écrit -v nom_du_volume:/chemin/dans/le/conteneur, ou -v ./dossier:/chemin pour un dossier de l'ordinateur. Le chemin dans le conteneur commence par /.",
                             f"docker: Error response from daemon: invalid volume specification: '{v}'.")
             src, dst = morceaux[0], morceaux[1]
             genre = "dossier" if src.startswith((".", "/", "~", "$")) else "volume"
@@ -420,7 +420,7 @@ class Docker:
              "workdir": o["workdir"], "detache": o["d"], "it": o["it"], "rm": o["rm"], "logs": [], "etat": "created", "code": None,
              "cree": self.temps, "ligne": l, "reseau": o["reseau"], "alias": None}
         if o["reseau"] and o["reseau"] not in self.reseaux and o["reseau"] not in ("bridge", "host", "none"):
-            raise Refus(f"Le réseau « {o['reseau']} » n'existe pas : crée-le avec docker network create {o['reseau']}.", f"docker: Error response from daemon: network {o['reseau']} not found.")
+            raise Refus(f"Le réseau « {o['reseau']} » n'existe pas : le créer avec docker network create {o['reseau']}.", f"docker: Error response from daemon: network {o['reseau']} not found.")
         self.conteneurs.append(c)
         try:
             lignes = self.demarrer(c)
@@ -480,7 +480,7 @@ class Docker:
         if not m:
             r = {"port": None, "ok": False, "url": url}
             self.ecrire(f"curl: (6) Could not resolve host: {url.split('/')[2] if '//' in url else url}")
-            self.ecrire("(ici, on ne joint que les conteneurs de ton ordinateur : localhost)")
+            self.ecrire("(ici, on ne joint que les conteneurs de l'ordinateur : localhost)")
             self.curls.append(r)
             return r
         port = int(m.group(2) or 80)
@@ -541,24 +541,24 @@ class Docker:
         if mots[0] == "curl":
             r = self.curl(mots[1:])
             if r.get("statut") and r["ok"]:
-                fr = f"Ton ordinateur appelle son port {r['port']} : Docker fait suivre vers le port {r['cport']} du conteneur « {r['vers']} ». L'API y exécute ton code et répond (statut 200)."
+                fr = f"L'ordinateur appelle son port {r['port']} : Docker fait suivre vers le port {r['cport']} du conteneur « {r['vers']} ». L'API y exécute le code et répond (statut 200)."
             elif r.get("statut"):
-                fr = {404: f"L'API répond, mais elle ne connaît pas cette adresse (404) : vérifie le chemin après le port.",
+                fr = {404: f"L'API répond, mais elle ne connaît pas cette adresse (404) : vérifier le chemin après le port.",
                       422: "L'API répond, mais les paramètres ne vont pas (422) : il en manque un, ou il n'a pas le bon type. Le détail est dans la réponse.",
                       500: "L'API a planté en traitant la demande (500). Le message d'erreur est dans docker logs."}.get(r["statut"], f"L'API répond avec le statut {r['statut']}.")
             elif r["ok"]:
-                fr = f"Ton ordinateur appelle son port {r['port']} : Docker fait suivre vers le port {r['cport']} du conteneur « {r['vers']} », qui répond."
+                fr = f"L'ordinateur appelle son port {r['port']} : Docker fait suivre vers le port {r['cport']} du conteneur « {r['vers']} », qui répond."
             elif r.get("local"):
                 fr = f"Le port {r['port']} mène bien au conteneur « {r['vers']} », mais l'API n'écoute que sur 127.0.0.1, c'est-à-dire à l'intérieur du conteneur. Il faut --host 0.0.0.0 pour accepter les appels venus de l'extérieur."
             elif r.get("vers") and r.get("vide"):
-                fr = f"Le port {r['port']} mène bien au conteneur « {r['vers']} », mais rien n'écoute sur son port {r['cport']} à l'intérieur : vérifie le deuxième nombre de -p."
+                fr = f"Le port {r['port']} mène bien au conteneur « {r['vers']} », mais rien n'écoute sur son port {r['cport']} à l'intérieur : vérifier le deuxième nombre de -p."
             elif r.get("vers"):
                 fr = f"Le port {r['port']} mène au conteneur « {r['vers']} », mais ce programme ne répond pas comme un site web."
             elif r["port"]:
-                fr = f"Personne ne répond sur le port {r['port']} de ton ordinateur : aucun conteneur en marche n'est relié à ce port avec -p."
+                fr = f"Personne ne répond sur le port {r['port']} de l'ordinateur : aucun conteneur en marche n'est relié à ce port avec -p."
             else:
                 fr = "curl ne trouve pas cette adresse."
-            return {"focus": r.get("vers"), "curl": r}, fr, [["curl", "appelle une adresse web depuis le terminal, comme un navigateur sans fenêtre"], ["localhost", "ton propre ordinateur"]]
+            return {"focus": r.get("vers"), "curl": r}, fr, [["curl", "appelle une adresse web depuis le terminal, comme un navigateur sans fenêtre"], ["localhost", "son propre ordinateur"]]
         if mots[0] != "docker":
             raise Refus(f"« {mots[0]} » n'est pas une commande de ce terminal. Ici, chaque ligne commence par docker (ou curl pour tester un port).",
                         f"bash: {mots[0]}: command not found")
@@ -602,7 +602,7 @@ class Docker:
                 raise Refus("Il manque le dossier à envoyer à Docker, à la fin : le point « . » veut dire « le dossier où je suis ». Par exemple : docker build -t calcul .",
                             'ERROR: "docker buildx build" requires exactly 1 argument.')
             if tag is None:
-                raise Refus("Donne un nom à l'image avec -t, sinon elle n'aura qu'un identifiant : docker build -t calcul .", "(l'image serait créée sans nom : <none>)")
+                raise Refus("Donner un nom à l'image avec -t, sinon elle n'aura qu'un identifiant : docker build -t calcul .", "(l'image serait créée sans nom : <none>)")
             if fichier not in self.contexte:
                 raise Refus(f"Il n'y a pas de fichier {fichier} dans le dossier du projet : docker build ne sait pas quoi construire.",
                             f"ERROR: failed to solve: failed to read dockerfile: open {fichier}: no such file or directory")
@@ -626,7 +626,7 @@ class Docker:
             rep, tg = ref_image(noms[0])
             im = self.images.get(f"{rep}:{tg}")
             if im is None:
-                raise Refus(f"L'image {rep}:{tg} n'existe pas sur ton ordinateur.", f"Error response from daemon: No such image: {rep}:{tg}")
+                raise Refus(f"L'image {rep}:{tg} n'existe pas sur l'ordinateur.", f"Error response from daemon: No such image: {rep}:{tg}")
             self.ecrire("IMAGE          CREATED BY                                      SIZE")
             for c_ in reversed(im.get("couches", [])):
                 self.ecrire(f"{'<missing>':<14} {c_['texte'][:46]:<47} {taille_docker(c_['mo']) if c_['mo'] else '0B'}")
@@ -640,55 +640,55 @@ class Docker:
             if o["nom"]:
                 morceaux.append([f"--name {o['nom']}", "le nom qui servira dans les autres commandes"])
             for h, p in c["ports"]:
-                morceaux.append([f"-p {h}:{p}", f"le port {h} de ton ordinateur mène au port {p} du conteneur"])
+                morceaux.append([f"-p {h}:{p}", f"le port {h} de l'ordinateur mène au port {p} du conteneur"])
             for k, v in c["env"]:
                 morceaux.append([f"-e {k}", f"une variable d'environnement, lue par le programme au démarrage"])
             for s_, d_, g in c["volumes"]:
-                morceaux.append([f"-v {s_}:{d_}", ("un volume : ce qui est écrit dans " + d_ + " survit au conteneur") if g == "volume" else ("le dossier " + s_ + " de ton ordinateur apparaît dans " + d_)])
+                morceaux.append([f"-v {s_}:{d_}", ("un volume : ce qui est écrit dans " + d_ + " survit au conteneur") if g == "volume" else ("le dossier " + s_ + " de l'ordinateur apparaît dans " + d_)])
             if o["rm"]:
                 morceaux.append(["--rm", "le conteneur est supprimé dès qu'il s'arrête"])
             morceaux.append([c["image"].replace(":latest", ""), "l'image : un modèle figé, qui ne change jamais"])
             if c["cmd"]:
                 morceaux.append([" ".join(c["cmd"]), "écrit après l'image : la commande lancée dans le conteneur, à la place de celle par défaut"])
-            debut = ("Docker ne trouve pas l'image sur ton ordinateur : il la télécharge d'abord. " if info["neuve"] else "")
+            debut = ("Docker ne trouve pas l'image sur l'ordinateur : il la télécharge d'abord. " if info["neuve"] else "")
             if c["etat"] == "running":
                 fr = debut + f"Le conteneur « {c['nom']} » tourne" + (f" ; il écoute sur le port {', '.join(map(str, c['ecoute']))}." if c["ecoute"] else ".")
                 if any("Skipping initialization" in x for x in info["lignes"]):
                     fr += " Son volume contenait déjà une base : il la reprend telle quelle, avec ses données."
                 if not o["d"]:
-                    fr += " Sans -d, ton terminal reste accroché à lui : dans un vrai terminal, tu ne pourrais plus rien taper (Ctrl+C l'arrêterait). Ajoute -d."
+                    fr += " Sans -d, le terminal reste accroché à lui : dans un vrai terminal, on ne pourrait plus rien taper (Ctrl+C l'arrêterait). Ajouter -d."
                 if c["ecoute"] and not c["ports"]:
-                    fr += " Aucun -p : il n'est joignable que depuis Docker, pas depuis ton ordinateur."
+                    fr += " Aucun -p : il n'est joignable que depuis Docker, pas depuis l'ordinateur."
             else:
                 fr = debut + f"Le conteneur « {c['nom']} » a lancé son programme, qui s'est terminé (code {c['code']}). Un conteneur vit tant que son programme tourne."
                 if c["code"]:
-                    fr += " Le code n'est pas 0 : le programme a échoué. Lis ses messages avec docker logs."
+                    fr += " Le code n'est pas 0 : le programme a échoué. Lire ses messages avec docker logs."
                 if c.get("supprime"):
                     fr += " Avec --rm, il a ensuite été supprimé."
             if c["auto"]:
-                fr += f" Tu ne lui as pas donné de nom : Docker en a inventé un, « {c['nom']} »."
+                fr += f" On ne lui a pas donné de nom : Docker en a inventé un, « {c['nom']} »."
             return {"focus": c["nom"], "neuf": c["nom"], "image_neuve": c["image"] if info["neuve"] else None}, fr, morceaux
         if sous in ("ps", "ls"):
             liste = self.ps(args)
             tous = any("a" in a for a in args if a.startswith("-"))
             n = len(liste)
             fr = (f"La liste de {'tous les conteneurs, même arrêtés' if tous else 'tous les conteneurs en marche'} : {n} conteneur{'s' if n > 1 else ''}."
-                  + ("" if tous else " Ceux qui sont arrêtés n'apparaissent pas : ajoute -a pour les voir."))
+                  + ("" if tous else " Ceux qui sont arrêtés n'apparaissent pas : ajouter -a pour les voir."))
             return {"liste": True}, fr, [["docker ps", "les conteneurs en marche"], ["-a", "tous, même arrêtés"], ["STATUS", "Up = en marche ; Exited (0) = arrêté normalement"]]
         if sous == "images":
             self.images_ls()
-            return {"liste_images": True}, f"Les images rangées sur ton ordinateur : {len(self.images)}. Une image ne tourne pas : c'est le modèle dont on fait des conteneurs.", [["docker images", "les images téléchargées ou construites"], ["SIZE", "la place prise sur le disque"]]
+            return {"liste_images": True}, f"Les images rangées sur l'ordinateur : {len(self.images)}. Une image ne tourne pas : c'est le modèle dont on fait des conteneurs.", [["docker images", "les images téléchargées ou construites"], ["SIZE", "la place prise sur le disque"]]
         if sous == "pull":
             if not args:
                 raise Refus("Il manque le nom de l'image : docker pull nginx.", '"docker pull" requires exactly 1 argument.')
             cle, neuve = self.telecharger(args[0])
             if not neuve:
                 self.ecrire(f"Status: Image is up to date for {cle}")
-            return {"image_neuve": cle if neuve else None}, (f"Docker télécharge l'image {cle} ({taille_txt(self.images[cle]['mo'])}) depuis Docker Hub et la range sur ton ordinateur. Aucun conteneur n'est créé." if neuve
+            return {"image_neuve": cle if neuve else None}, (f"Docker télécharge l'image {cle} ({taille_txt(self.images[cle]['mo'])}) depuis Docker Hub et la range sur l'ordinateur. Aucun conteneur n'est créé." if neuve
                                                             else f"L'image {cle} est déjà là : rien à télécharger."), [["docker pull", "télécharge une image sans rien lancer"], [":tag", "la version ; sans tag, c'est latest"]]
         if sous in ("stop", "kill"):
             if not args:
-                raise Refus("Dis quel conteneur arrêter : docker stop nom.", f'"docker {sous}" requires at least 1 argument.')
+                raise Refus("Dire quel conteneur arrêter : docker stop nom.", f'"docker {sous}" requires at least 1 argument.')
             noms = []
             for a in args:
                 if a.startswith("-"):
@@ -704,7 +704,7 @@ class Docker:
             return {"focus": noms[-1], "change": noms}, fr, [["docker stop", "arrête proprement (le programme a 10 secondes pour finir)"], ["arrêté ≠ supprimé", "ses fichiers et ses messages sont toujours là"]]
         if sous in ("start", "restart"):
             if not args:
-                raise Refus("Dis quel conteneur démarrer : docker start nom.", f'"docker {sous}" requires at least 1 argument.')
+                raise Refus("Dire quel conteneur démarrer : docker start nom.", f'"docker {sous}" requires at least 1 argument.')
             noms = []
             for a in args:
                 if a.startswith("-"):
@@ -725,11 +725,11 @@ class Docker:
             force = any(a in ("-f", "--force") for a in args)
             noms = [a for a in args if not a.startswith("-")]
             if not noms:
-                raise Refus("Dis quel conteneur supprimer : docker rm nom.", '"docker rm" requires at least 1 argument.')
+                raise Refus("Dire quel conteneur supprimer : docker rm nom.", '"docker rm" requires at least 1 argument.')
             for a in noms:
                 c = self.trouver(a)
                 if c["etat"] == "running" and not force:
-                    raise Refus(f"« {c['nom']} » tourne encore : Docker refuse de supprimer un conteneur en marche. Arrête-le d'abord avec docker stop {c['nom']}, ou force avec docker rm -f.",
+                    raise Refus(f"« {c['nom']} » tourne encore : Docker refuse de supprimer un conteneur en marche. L'arrêter d'abord avec docker stop {c['nom']}, ou force avec docker rm -f.",
                                 f"Error response from daemon: cannot remove container \"/{c['nom']}\": container is running: stop the container before removing or force remove")
                 self.conteneurs.remove(c)
                 self.dernier_supprime[a] = c
@@ -743,10 +743,10 @@ class Docker:
                 rep, tag = ref_image(a)
                 cle = f"{rep}:{tag}"
                 if cle not in self.images:
-                    raise Refus(f"L'image {cle} n'est pas sur ton ordinateur. Regarde la liste avec docker images.", f"Error response from daemon: No such image: {cle}")
+                    raise Refus(f"L'image {cle} n'est pas sur l'ordinateur. Regarder la liste avec docker images.", f"Error response from daemon: No such image: {cle}")
                 utilise = [c for c in self.conteneurs if c["image"] == cle]
                 if utilise and not force:
-                    raise Refus(f"Le conteneur « {utilise[0]['nom']} » est fait à partir de cette image ({'en marche' if utilise[0]['etat'] == 'running' else 'même arrêté'}) : Docker refuse de la supprimer. Supprime d'abord le conteneur avec docker rm.",
+                    raise Refus(f"Le conteneur « {utilise[0]['nom']} » est fait à partir de cette image ({'en marche' if utilise[0]['etat'] == 'running' else 'même arrêté'}) : Docker refuse de la supprimer. Supprimer d'abord le conteneur avec docker rm.",
                                 f"Error response from daemon: conflict: unable to remove repository reference \"{a}\" (must force) - container {utilise[0]['id'][:12]} is using its referenced image {self.images[cle]['id']}")
                 del self.images[cle]
                 self.ecrire(f"Untagged: {cle}")
@@ -754,7 +754,7 @@ class Docker:
         if sous == "logs":
             noms = [a for a in args if not a.startswith("-")]
             if not noms:
-                raise Refus("Dis de quel conteneur tu veux les messages : docker logs nom.", '"docker logs" requires exactly 1 argument.')
+                raise Refus("Dire de quel conteneur on veut les messages : docker logs nom.", '"docker logs" requires exactly 1 argument.')
             c = self.trouver(noms[0])
             for x in c["logs"]:
                 self.ecrire(x)
@@ -771,14 +771,14 @@ class Docker:
                 it = it or "i" in args[i] or "t" in args[i]
                 i += 1
             if i >= len(args) - 1:
-                raise Refus("Écris le conteneur puis la commande : docker exec nom commande.", '"docker exec" requires at least 2 arguments.')
+                raise Refus("Écrire le conteneur puis la commande : docker exec nom commande.", '"docker exec" requires at least 2 arguments.')
             c = self.trouver(args[i])
             if c["etat"] != "running":
-                raise Refus(f"« {c['nom']} » est arrêté : on ne peut entrer que dans un conteneur en marche. Relance-le avec docker start {c['nom']}.",
+                raise Refus(f"« {c['nom']} » est arrêté : on ne peut entrer que dans un conteneur en marche. Le relancer avec docker start {c['nom']}.",
                             f"Error response from daemon: container {c['id']} is not running")
             cmd = args[i + 1:]
             if cmd[0] in ("bash", "sh") and len(cmd) == 1:
-                fr = f"Tu ouvres un terminal à l'intérieur de « {c['nom']} » : dans un vrai terminal, tes commandes s'exécuteraient dedans, jusqu'à exit."
+                fr = f"On ouvre un terminal à l'intérieur de « {c['nom']} » : dans un vrai terminal, les commandes s'exécuteraient dedans, jusqu'à exit."
                 return {"focus": c["nom"]}, fr, [["docker exec -it", "lance une commande dans un conteneur qui tourne déjà"], ["bash", "un terminal ; exit pour en sortir"]]
             code, lignes, _ = self.lancer_programme(c, cmd)
             for x in lignes:
@@ -791,7 +791,7 @@ class Docker:
             act, reste = args[0], args[1:]
             if act == "create":
                 if not reste:
-                    raise Refus("Donne un nom au volume : docker volume create donnees.", '"docker volume create" requires 1 argument.')
+                    raise Refus("Donner un nom au volume : docker volume create donnees.", '"docker volume create" requires 1 argument.')
                 self.volumes.setdefault(reste[0], {"nom": reste[0], "cree": l})
                 self.ecrire(reste[0])
                 return {"volume_neuf": reste[0]}, f"Le volume « {reste[0]} » est créé : un espace de stockage géré par Docker, qui ne disparaît pas avec les conteneurs.", [["docker volume create", "crée un volume vide"]]
@@ -806,7 +806,7 @@ class Docker:
                         raise Refus(f"Il n'y a pas de volume « {v} ».", f"Error response from daemon: get {v}: no such volume")
                     qui = next((c for c in self.conteneurs if any(x[0] == v for x in c["volumes"])), None)
                     if qui:
-                        raise Refus(f"Le conteneur « {qui['nom']} » utilise encore ce volume : supprime d'abord le conteneur.", f"Error response from daemon: remove {v}: volume is in use - [{qui['id']}]")
+                        raise Refus(f"Le conteneur « {qui['nom']} » utilise encore ce volume : supprimer d'abord le conteneur.", f"Error response from daemon: remove {v}: volume is in use - [{qui['id']}]")
                     del self.volumes[v]
                     self.bases.pop("volume:" + v, None)
                     self.ecrire(v)
@@ -911,8 +911,8 @@ class Docker:
                         trouves = {kk: vv for kk, vv in ctx.items() if kk.startswith(s0 + "/")}
                     if not trouves:
                         exclu = s0 in self.contexte or any(kk.startswith(s0 + "/") for kk in self.contexte)
-                        raise Refus((f"« {s0} » est bien dans ton dossier, mais .dockerignore l'exclut : il n'est pas envoyé à Docker." if exclu
-                                     else f"Docker ne trouve pas « {s0} » dans le dossier du projet (le contexte de build). Vérifie le nom, et que le fichier est bien dans ce dossier."),
+                        raise Refus((f"« {s0} » est bien dans le dossier, mais .dockerignore l'exclut : il n'est pas envoyé à Docker." if exclu
+                                     else f"Docker ne trouve pas « {s0} » dans le dossier du projet (le contexte de build). Vérifier le nom, et que le fichier est bien dans ce dossier."),
                                     f'ERROR: failed to solve: failed to compute cache key: failed to calculate checksum of ref: "/{s0}": not found', ligne=l)
                     dossier = dst.endswith("/") or dst in (".", "./") or len(srcs) > 1 or s0 in (".", "") or s0 not in ctx
                     for kk, vv in trouves.items():
@@ -992,7 +992,7 @@ class Docker:
                     if x.startswith("-") and x.split("=")[0] not in OPTIONS_PIP | OPTIONS_PIP_VALEUR:
                         proche = difflib.get_close_matches(x, sorted(OPTIONS_PIP | OPTIONS_PIP_VALEUR), n=1, cutoff=0.6)
                         nom = x if x.startswith("--") else x[:2]          # pip lit « -no… » comme l'option courte -n
-                        raise Refus(f"pip ne connaît pas l'option {x}." + (f" Tu voulais sans doute écrire {proche[0]} : deux tirets au début, un seul entre les mots." if proche else " Vérifie son orthographe avec pip install --help."),
+                        raise Refus(f"pip ne connaît pas l'option {x}." + (f" On voulait sans doute écrire {proche[0]} : deux tirets au début, un seul entre les mots." if proche else " Vérifier son orthographe avec pip install --help."),
                                     f"\nUsage:   \n  pip install [options] <requirement specifier> [package-index-options] ...\n\nno such option: {nom}\nERROR: failed to solve: process \"/bin/sh -c {reste}\" did not complete successfully: exit code: 2", ligne=info["ligne"])
                     if x.split("=")[0] in OPTIONS_PIP_VALEUR and "=" not in x:
                         i += 2
@@ -1025,7 +1025,7 @@ class Docker:
                 info["lignes"] += sortie
                 info["secondes"] += 2
                 if rc:
-                    raise Refus("Le script lancé par RUN a échoué pendant la construction : l'image n'est pas créée. Lis son message d'erreur.",
+                    raise Refus("Le script lancé par RUN a échoué pendant la construction : l'image n'est pas créée. Lire son message d'erreur.",
                                 "\n".join(sortie[-6:]) + f"\nERROR: failed to solve: process \"/bin/sh -c {reste}\" did not complete successfully: exit code: {rc}", ligne=info["ligne"])
                 for kk, vv in neufs.items():
                     im["fs"][kk] = vv
@@ -1196,11 +1196,11 @@ class Docker:
             nom = a[0]
             self.contexte[nom] = {"texte": heredoc}
             self.touches = {nom}
-            return {"dossier": True}, f"Écrit le fichier {nom} dans ton dossier : {heredoc.count(chr(10))} ligne{'s' if heredoc.count(chr(10)) > 1 else ''}.", [["cat > fichier <<'EOF'", "écrit les lignes qui suivent dans le fichier, jusqu'à EOF"]]
+            return {"dossier": True}, f"Écrit le fichier {nom} dans le dossier : {heredoc.count(chr(10))} ligne{'s' if heredoc.count(chr(10)) > 1 else ''}.", [["cat > fichier <<'EOF'", "écrit les lignes qui suivent dans le fichier, jusqu'à EOF"]]
         if p == "ls":
             noms = sorted({k.split("/")[0] + ("/" if "/" in k else "") for k in self.contexte if not k.startswith(".") or "-a" in a})
             self.ecrire("  ".join(noms))
-            return {"dossier": True}, "Les fichiers du dossier du projet, sur ton ordinateur. C'est ce dossier que docker build envoie à Docker.", [["ls", "liste les fichiers du dossier"]]
+            return {"dossier": True}, "Les fichiers du dossier du projet, sur l'ordinateur. C'est ce dossier que docker build envoie à Docker.", [["ls", "liste les fichiers du dossier"]]
         if p == "cat":
             if not a:
                 raise Refus("cat attend un nom de fichier.", "cat: missing operand")
@@ -1221,14 +1221,14 @@ class Docker:
                     if ancien and not ancien.endswith("\n"):
                         ancien += "\n"
                     self.contexte[nom] = {"texte": ancien + texte}
-                    fr = f"Ajoute une ligne à la fin de {nom}."
+                    fr = f"Ajouter une ligne à la fin de {nom}."
                 else:
                     self.contexte[nom] = {"texte": texte}
-                    fr = f"Remplace tout le contenu de {nom} par cette ligne."
+                    fr = f"Remplacer tout le contenu de {nom} par cette ligne."
                 self.touches = {nom}
                 return {"dossier": True}, fr, [[">", "remplace le contenu du fichier"], [">>", "ajoute à la fin du fichier"]]
             self.ecrire(" ".join(a))
-            return {}, "Affiche le texte.", [["echo", "affiche un texte"]]
+            return {}, "Afficher le texte.", [["echo", "affiche un texte"]]
         raise Refus(f"« {p} » n'est pas une commande de ce terminal.", f"bash: {p}: command not found")
 
 
@@ -1259,7 +1259,7 @@ class Docker:
             for v in cfg.get("volumes") or []:
                 src = str(v).split(":")[0]
                 if ":" in str(v) and not src.startswith((".", "/", "~", "$")) and src not in declares:
-                    raise Refus(f"Le service {s} utilise le volume « {src} », mais il n'est pas déclaré : ajoute tout en bas un bloc volumes: avec {src}: dedans.",
+                    raise Refus(f"Le service {s} utilise le volume « {src} », mais il n'est pas déclaré : ajouter tout en bas un bloc volumes: avec {src}: dedans.",
                                 f'service "{s}" refers to undefined volume {src}: invalid compose project', ligne=pos.get(s, [None])[0])
         return doc, pos, blocs
 
@@ -1305,7 +1305,7 @@ class Docker:
             while j < len(reste) and reste[j].startswith("-"):
                 j += 2 if reste[j] in ("-u", "--user", "-w", "--workdir", "-e") else 1
             if j >= len(reste) - 1:
-                raise Refus("Écris le service puis la commande : docker compose exec base psql …", '"docker compose exec" requires at least 2 arguments.')
+                raise Refus("Écrire le service puis la commande : docker compose exec base psql …", '"docker compose exec" requires at least 2 arguments.')
             s, cmd = reste[j], reste[j + 1:]
             if s not in services:
                 raise Refus(f"Il n'y a pas de service « {s} » dans compose.yaml. Les services : {', '.join(services)}." + (" Avec Compose, on donne le nom du service, pas celui du conteneur." if any(self.nom_c(x, services[x]) == s for x in services) else ""), f"service \"{s}\" is not running")
@@ -1459,7 +1459,7 @@ class Docker:
               + ("" if detache else " Sans -d, le terminal reste accroché aux messages des services (Ctrl+C les arrête)."))
         arretes = [c["service"] for c in lances if c["etat"] != "running"]
         if arretes:
-            fr += f" Attention : {', '.join(arretes)} s'est arrêté aussitôt" + (" (c'est normal pour un traitement qui fait son travail puis s'arrête)." if all(c["code"] == 0 for c in lances if c["etat"] != "running") else " avec une erreur : lis docker compose logs.")
+            fr += f" Attention : {', '.join(arretes)} s'est arrêté aussitôt" + (" (c'est normal pour un traitement qui fait son travail puis s'arrête)." if all(c["code"] == 0 for c in lances if c["etat"] != "running") else " avec une erreur : lire docker compose logs.")
         return {"focus": None}, fr, [["docker compose up", "crée le réseau, les volumes et un conteneur par service"], ["-d", "en arrière-plan"], ["--build", "reconstruit les images des services qui ont un build:"]]
 
     # ---------- l'état de la machine, pour le dessin ----------
@@ -1571,11 +1571,11 @@ def pas(debut, fin, d, chg, fr, morceaux, partie, avant, **plus):
 EXPLIQUE_DF = {
     "FROM": ("L'image de départ : tout ce qu'elle contient (le système, Python…) devient la première couche.", [["FROM", "l'image de départ, téléchargée si besoin"], ["-slim", "une version légère, sans les outils inutiles"]]),
     "WORKDIR": ("Le dossier de travail dans l'image : les commandes suivantes s'y placent, et il est créé s'il n'existe pas.", [["WORKDIR", "comme un cd, pour la suite du Dockerfile et pour le conteneur"]]),
-    "COPY": ("Copie des fichiers de ton dossier dans l'image.", [["COPY source destination", "de ton ordinateur vers l'image"], [".", "le dossier de travail (WORKDIR)"]]),
+    "COPY": ("Copier des fichiers du dossier dans l'image.", [["COPY source destination", "de l'ordinateur vers l'image"], [".", "le dossier de travail (WORKDIR)"]]),
     "ADD": ("Comme COPY (COPY est à préférer pour de simples fichiers).", [["ADD", "COPY, avec en plus les archives et les adresses web"]]),
-    "RUN": ("Lance une commande pendant la construction ; ce qu'elle installe ou crée est gardé dans l'image.", [["RUN", "exécuté une fois, au build, pas à chaque lancement"]]),
+    "RUN": ("Lancer une commande pendant la construction ; ce qu'elle installe ou crée est gardé dans l'image.", [["RUN", "exécuté une fois, au build, pas à chaque lancement"]]),
     "ENV": ("Une variable d'environnement, présente dans chaque conteneur créé à partir de l'image.", [["ENV", "une valeur par défaut, que docker run -e peut remplacer"]]),
-    "EXPOSE": ("Indique le port sur lequel le programme écoute. C'est une documentation : seul -p au lancement relie vraiment le port.", [["EXPOSE", "« ce programme écoute ici »"]]),
+    "EXPOSE": ("Indiquer le port sur lequel le programme écoute. C'est une documentation : seul -p au lancement relie vraiment le port.", [["EXPOSE", "« ce programme écoute ici »"]]),
     "CMD": ("La commande lancée au démarrage de chaque conteneur. Rien ne s'exécute au build.", [["CMD [\"…\"]", "la forme conseillée : chaque mot entre guillemets"], ["docker run image commande", "remplace CMD"]]),
     "ENTRYPOINT": ("Le programme toujours lancé ; CMD lui donne ses arguments par défaut.", [["ENTRYPOINT", "fixe le programme"]]),
     "USER": ("Les commandes suivantes, et le conteneur, tournent sous cet utilisateur plutôt que root.", [["USER", "moins de droits : plus sûr"]]),
@@ -1617,7 +1617,7 @@ def jouer(d, r, debut, fin, texte, heredoc=None, ligne_pas=None):
         chg, fr, morceaux = d.commande(mots, debut, heredoc)
     except Exception as e:
         if not isinstance(e, Refus):      # un cas que la simulation ne sait pas jouer : on le dit, sans planter
-            e = Refus("Cette commande est juste peut-être, mais le Docker de l'appli ne sait pas encore la jouer. Essaie-la dans un vrai terminal.", f"(simulation) {type(e).__name__}: {e}")
+            e = Refus("Cette commande est juste peut-être, mais le Docker de l'appli ne sait pas encore la jouer. L'essayer dans un vrai terminal.", f"(simulation) {type(e).__name__}: {e}")
         r["erreur"] = {"type": "Docker", "ligne": lp[0], "fr": e.fr, "msg": e.brut.split("\n")[-1][:200], "brut": e.brut}
         for x in e.brut.split("\n"):
             d.ecrire(x)
@@ -1705,9 +1705,9 @@ def executer_compose(code, config, r, d):
             fr = f"Le service {nom} : un conteneur {c['nom'] if c else ''}, " + (f"à partir de l'image {img}." if img else "à partir de l'image construite avec le Dockerfile du dossier (build).")
             if c is not None:
                 if c["ports"]:
-                    fr += " Joignable depuis ton ordinateur sur le port " + ", ".join(str(h) for h, _ in c["ports"]) + "."
+                    fr += " Joignable depuis l'ordinateur sur le port " + ", ".join(str(h) for h, _ in c["ports"]) + "."
                 if c["etat"] != "running":
-                    fr += f" Il s'est arrêté (code {c['code']})" + (" : son travail est fini." if c["code"] == 0 else " : lis ses messages avec docker compose logs " + nom + ".")
+                    fr += f" Il s'est arrêté (code {c['code']})" + (" : son travail est fini." if c["code"] == 0 else " : lire ses messages avec docker compose logs " + nom + ".")
                 dep = (doc["services"][nom] or {}).get("depends_on")
                 if dep:
                     fr += f" Il démarre après {', '.join(dep if isinstance(dep, list) else list(dep))} (depends_on)."
@@ -1758,30 +1758,30 @@ def comparer(e, b, ex):
         if n not in ce:
             sans_nom = [x for x, y in ce.items() if y["auto"] and y["image"] == s["image"]]
             if sans_nom:
-                return f"Ton conteneur s'appelle « {sans_nom[0]} », un nom inventé par Docker. Donne-lui le nom demandé avec --name {n}."
+                return f"Le conteneur s'appelle « {sans_nom[0]} », un nom inventé par Docker. Lui donner le nom demandé avec --name {n}."
             return f"Il manque un conteneur appelé « {n} »."
         m = ce[n]
         if nom_image(m["image"]) != nom_image(s["image"]):
             return f"« {n} » est fait à partir de l'image {nom_image(m['image'])}, mais on attend {nom_image(s['image'])}."
         if s["detache"] and not m["detache"] and s["etat"] == "running":
-            return f"« {n} » est lancé sans -d : ton terminal resterait bloqué dessus. Ajoute -d pour le lancer en arrière-plan."
+            return f"« {n} » est lancé sans -d : le terminal resterait bloqué dessus. Ajouter -d pour le lancer en arrière-plan."
         if m["ports"] != s["ports"]:
             if not m["ports"]:
-                return f"« {n} » n'a aucun -p : il tourne, mais ton ordinateur ne peut pas le joindre. Ajoute -p {s['ports'][0][0]}:{s['ports'][0][1]}."
+                return f"« {n} » n'a aucun -p : il tourne, mais l'ordinateur ne peut pas le joindre. Ajouter -p {s['ports'][0][0]}:{s['ports'][0][1]}."
             mh, sh = m["ports"][0], s["ports"][0] if s["ports"] else None
             if sh and mh == (sh[1], sh[0]):
                 return f"Les deux ports de « {n} » sont inversés. L'ordre est -p port_de_ton_ordinateur:port_du_conteneur, donc -p {sh[0]}:{sh[1]}."
             return f"Les ports de « {n} » ne sont pas ceux demandés : on attend " + ", ".join(f"-p {h}:{p}" for h, p in s["ports"]) + "."
         for k, v in s["env"].items():
             if k not in m["env"]:
-                return f"Il manque la variable {k} à « {n} » : ajoute -e {k}=…"
+                return f"Il manque la variable {k} à « {n} » : ajouter -e {k}=…"
             if ex.get("valeurs", True) and m["env"][k] != v:
                 return f"La variable {k} de « {n} » vaut « {m['env'][k]} », on attend « {v} »."
         if m["volumes"] != s["volumes"]:
             if not m["volumes"]:
-                return f"« {n} » n'a pas de volume : ses données disparaîtront avec lui. Ajoute -v " + ", ".join(f"{a}:{b_}" for a, b_ in s["volumes"]) + "."
+                return f"« {n} » n'a pas de volume : ses données disparaîtront avec lui. Ajouter -v " + ", ".join(f"{a}:{b_}" for a, b_ in s["volumes"]) + "."
             if not s["volumes"]:
-                return f"« {n} » n'a pas besoin de volume ici : enlève -v."
+                return f"« {n} » n'a pas besoin de volume ici : enlever -v."
             return f"Le volume de « {n} » n'est pas celui demandé : on attend -v " + ", ".join(f"{a}:{b_}" for a, b_ in s["volumes"]) + "."
         if (s["cmd"] or None) != (m["cmd"] or None) and ex.get("cmd", True):
             return f"La commande lancée dans « {n} » n'est pas la bonne : on attend « {shlex.join(s['cmd']) if s['cmd'] else 'celle de l’image (rien après le nom de l’image)'} »."
@@ -1793,7 +1793,7 @@ def comparer(e, b, ex):
         if trop:
             t = trop[0]
             if any(not y["auto"] for y in cb.values()) or not ce[t]["auto"]:
-                return f"Il reste un conteneur « {t} » qui n'est pas demandé" + (" : c'est sans doute un essai précédent, supprime-le avec docker rm -f." if ex.get("menage") else ".")
+                return f"Il reste un conteneur « {t} » qui n'est pas demandé" + (" : c'est sans doute un essai précédent, le supprimer avec docker rm -f." if ex.get("menage") else ".")
         if len(ce) != len(cb):
             return f"À la fin, il y a {len(ce)} conteneur{'s' if len(ce) > 1 else ''}, on en attend {len(cb)}."
     if ex.get("images") and set(map(nom_image, e["images"])) != set(map(nom_image, b["images"])):
@@ -1805,9 +1805,9 @@ def comparer(e, b, ex):
     if ex.get("curl"):
         ok_e, ok_b = [x["ok"] for x in e["curls"]], [x["ok"] for x in b["curls"]]
         if len(ok_e) < len(ok_b):
-            return "Teste ton conteneur avec curl http://localhost:… à la fin, comme demandé."
+            return "Tester le conteneur avec curl http://localhost:… à la fin, comme demandé."
         if ok_b and ok_b[-1] and not ok_e[-1]:
-            return "Le dernier curl ne reçoit pas de réponse : vérifie que le conteneur tourne et que ses ports sont les bons."
+            return "Le dernier curl ne reçoit pas de réponse : vérifier que le conteneur tourne et que ses ports sont les bons."
     return None
 
 
@@ -1817,12 +1817,12 @@ def comparer_images(e, b, ex):
         m = e["construites"].get(nom)
         if m is None:
             autres = list(e["construites"])
-            return f"Il manque l'image {nom_image(nom)}." + (f" Tu as construit {nom_image(autres[0])} : vérifie le nom donné avec -t." if autres else " Construis-la avec docker build -t " + nom_image(nom).split(":")[0] + " .")
+            return f"Il manque l'image {nom_image(nom)}." + (f" On a construit {nom_image(autres[0])} : vérifier le nom donné avec -t." if autres else " La construire avec docker build -t " + nom_image(nom).split(":")[0] + " .")
         if ref_image(m["base"])[0] != ref_image(s["base"])[0]:
             return f"L'image part de {nom_image(m['base'])}, mais on attend {nom_image(s['base'])} (ligne FROM)."
         if ex.get("base_exacte", True) and m["base"] != s["base"]:
             gros = "-slim" in s["base"] and "-slim" not in m["base"]
-            return f"L'image part de {m['base']}, on attend {nom_image(s['base'])}." + (" La version slim pèse environ 125 Mo au lieu d'1 Go." if gros else "") + (" latest change de version sans prévenir : fixe une étiquette." if m["base"].endswith(":latest") else "")
+            return f"L'image part de {m['base']}, on attend {nom_image(s['base'])}." + (" La version slim pèse environ 125 Mo au lieu d'1 Go." if gros else "") + (" latest change de version sans prévenir : fixer une étiquette." if m["base"].endswith(":latest") else "")
         if m["workdir"] != s["workdir"]:
             return f"Le dossier de travail de l'image est {m['workdir']}, on attend {s['workdir']} (ligne WORKDIR)."
         pm = set(s["demandes"]) - set(m["demandes"])
@@ -1833,7 +1833,7 @@ def comparer_images(e, b, ex):
             return f"Il manque {manque[0]} dans l'image : il faut le copier avec COPY."
         trop = [f for f in m["fs"] if f not in s["fs"]]
         if trop and ex.get("fichiers_stricts", True):
-            return f"L'image contient {trop[0]}, qui n'y a pas sa place : copie seulement ce dont le programme a besoin" + (" (ou exclus-le avec .dockerignore)." if ex.get("dockerignore") else ".")
+            return f"L'image contient {trop[0]}, qui n'y a pas sa place : copier seulement ce dont le programme a besoin" + (" (ou exclus-le avec .dockerignore)." if ex.get("dockerignore") else ".")
         if ex.get("cmd", True) and m["cmd"] != s["cmd"]:
             jolie = lambda c: shlex.join(c[2:]) if c[:2] == ["/bin/sh", "-c"] else shlex.join(c)
             return f"La commande de démarrage (CMD) est « {jolie(m['cmd']) if m['cmd'] else 'absente'} », on attend « {jolie(s['cmd'])} »." + (" Préfère la forme entre crochets : CMD [\"…\", \"…\"]." if m["cmd"][:2] == ["/bin/sh", "-c"] and s["cmd"][:2] != ["/bin/sh", "-c"] else "")
@@ -1841,15 +1841,15 @@ def comparer_images(e, b, ex):
             if m["env"].get(k) != v and ex.get("env", True):
                 return f"Il manque la variable {k}={v} dans l'image (ligne ENV)." if k not in m["env"] else f"La variable {k} vaut {m['env'][k]}, on attend {v}."
         if ex.get("expose", True) and sorted(m["expose"]) != sorted(s["expose"]):
-            return f"Ajoute EXPOSE {', '.join(map(str, s['expose']))} : il documente le port sur lequel le programme écoute." if s["expose"] else f"EXPOSE n'est pas demandé ici."
+            return f"Ajouter EXPOSE {', '.join(map(str, s['expose']))} : il documente le port sur lequel le programme écoute." if s["expose"] else f"EXPOSE n'est pas demandé ici."
         if ex.get("user") and m["user"] != s["user"]:
-            return f"Le conteneur tourne sous l'utilisateur {m['user']} : ajoute USER {s['user']} pour qu'il ne tourne pas en root."
+            return f"Le conteneur tourne sous l'utilisateur {m['user']} : ajouter USER {s['user']} pour qu'il ne tourne pas en root."
         if ex.get("ordre_cache"):
             def pos(o, motif):
                 return next((i for i, x in enumerate(o) if re.search(motif, x)), None)
             pip, code_ = pos(m["ordre"], r"RUN .*pip install"), pos(m["ordre"], ex["ordre_cache"])
             if pip is not None and code_ is not None and code_ < pip:
-                return "Le code est copié avant l'installation des bibliothèques : à chaque modification du code, le cache casse et pip réinstalle tout. Copie d'abord requirements.txt, lance pip, et copie le code ensuite."
+                return "Le code est copié avant l'installation des bibliothèques : à chaque modification du code, le cache casse et pip réinstalle tout. Copier d'abord requirements.txt, lance pip, et copier le code ensuite."
     return None
 
 
@@ -1865,8 +1865,8 @@ def corriger(code, ex, config=None):
         r["verdict"] = {"ok": ok, "t": t}
         return r
     if r["erreur"]:
-        return rep(False, ("La construction de l'image a échoué. Lis l'explication de l'erreur, corrige et relance." if any(s.get("partie") == "build" for s in r["steps"][-1:]) or est_dockerfile(code)
-                           else "Docker a refusé une commande. Lis l'explication de l'erreur, corrige et relance."))
+        return rep(False, ("La construction de l'image a échoué. Lire l'explication de l'erreur, corrige et relancer." if any(s.get("partie") == "build" for s in r["steps"][-1:]) or est_dockerfile(code)
+                           else "Docker a refusé une commande. Lire l'explication de l'erreur, corrige et relancer."))
     r0, d0 = executer(ex["solution"], config)
     assert not r0["erreur"], r0["erreur"]
     for motif, t in ex.get("requis", []):
@@ -1880,14 +1880,14 @@ def corriger(code, ex, config=None):
     if not pb and ex.get("dossier"):
         for f in ex["dossier"]:
             if (e["dossier"].get(f) or "").strip() != (b["dossier"].get(f) or "").strip():
-                pb = f"Le fichier {f} de ton dossier n'a pas le contenu attendu." if f in e["dossier"] else f"Il manque le fichier {f} dans ton dossier."
+                pb = f"Le fichier {f} du dossier n'a pas le contenu attendu." if f in e["dossier"] else f"Il manque le fichier {f} dans le dossier."
                 break
     if not pb and ex.get("donnees_volumes") and e["volumes_donnees"] != b["volumes_donnees"]:
         pb = "Les fichiers écrits dans le volume ne sont pas ceux attendus : le programme doit écrire dans le dossier relié au volume."
     if not pb and ex.get("api"):
         ce, cb = [x for x in e["curls"] if x.get("statut")], [x for x in b["curls"] if x.get("statut")]
         if not ce:
-            pb = "Teste ton API avec curl, comme demandé."
+            pb = "Tester l'API avec curl, comme demandé."
         elif cb and cb[-1].get("json") is not None and ce[-1].get("json") != cb[-1].get("json"):
             pb = f"L'API répond {ce[-1]['corps'][:120]}, mais on attend {cb[-1]['corps'][:120]}."
     if pb:

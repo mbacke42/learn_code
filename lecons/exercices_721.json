@@ -1,7 +1,7 @@
 [
  {
   "titre": "Garder les codes postaux",
-  "consigne": "Lis le fichier en gardant code_postal en texte, puis cp = la liste des codes postaux.",
+  "consigne": "Lire le fichier en gardant code_postal en texte, puis cp = la liste des codes postaux.",
   "indice": "pd.read_csv(…, dtype={\"code_postal\": str})",
   "code": "import pandas as pd\n",
   "solution": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str})\ncp = codes[\"code_postal\"].tolist()\n",
@@ -25,7 +25,7 @@
  },
  {
   "titre": "Voir le zéro perdu",
-  "consigne": "codes a été lu sans préciser les types. Calcule longueurs : le nombre de caractères de chaque code postal, une fois remis en texte.",
+  "consigne": "codes a été lu sans préciser les types. Calculer longueurs : le nombre de caractères de chaque code postal, une fois remis en texte.",
   "indice": "codes[\"code_postal\"].astype(str).str.len().tolist()",
   "code": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\n",
   "solution": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\nlongueurs = codes[\"code_postal\"].astype(str).str.len().tolist()\n",
@@ -49,7 +49,7 @@
  },
  {
   "titre": "Des dates, pas du texte",
-  "consigne": "Lis le fichier avec premiere_commande en vraies dates, puis mois = le numéro du mois de chaque première commande.",
+  "consigne": "Lire le fichier avec premiere_commande en vraies dates, puis mois = le numéro du mois de chaque première commande.",
   "indice": "parse_dates=[\"premiere_commande\"], puis .dt.month",
   "code": "import pandas as pd\n",
   "solution": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", parse_dates=[\"premiere_commande\"])\nmois = codes[\"premiere_commande\"].dt.month.tolist()\n",
@@ -73,7 +73,7 @@
  },
  {
   "titre": "Le client le plus ancien",
-  "consigne": "Avec bons, trouve le nom du client dont la première commande est la plus ancienne : plus_ancien.",
+  "consigne": "Avec bons, trouver le nom du client dont la première commande est la plus ancienne : plus_ancien.",
   "indice": "bons.loc[bons[\"premiere_commande\"].idxmin(), \"client\"]",
   "code": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\n",
   "solution": "import pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nplus_ancien = bons.loc[bons[\"premiere_commande\"].idxmin(), \"client\"]\n",
@@ -93,7 +93,7 @@
  },
  {
   "titre": "Réparer après coup",
-  "consigne": "Le fichier a déjà été lu sans préciser les types. Remets les codes postaux sur 5 caractères, avec des zéros devant : cp.",
+  "consigne": "Le fichier a déjà été lu sans préciser les types. Remettre les codes postaux sur 5 caractères, avec des zéros devant : cp.",
   "indice": "astype(str).str.zfill(5)",
   "code": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\n",
   "solution": "import pandas as pd\n\ncodes = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\")\ncp = codes[\"code_postal\"].astype(str).str.zfill(5).tolist()\n",
@@ -114,7 +114,7 @@
    "requis": [
     [
      "zfill|rjust",
-     "Ajoute les zéros avec zfill."
+     "Ajouter les zéros avec zfill."
     ]
    ]
   },
@@ -123,11 +123,11 @@
  },
  {
   "titre": "L'aller-retour par un CSV",
-  "consigne": "Écris bons dans resultats/clients.csv (sans l'index), relis-le sans rien préciser, puis calcule est_date (la colonne premiere_commande relue est-elle une date ?) et cp (les codes postaux relus).",
+  "consigne": "Écrire bons dans resultats/clients.csv (sans l'index), le relire sans rien préciser, puis calculer est_date (la colonne premiere_commande relue est-elle une date ?) et cp (les codes postaux relus).",
   "indice": "bons.to_csv(\"resultats/clients.csv\", index=False), puis relu = pd.read_csv(…). Pour la date : pd.api.types.is_datetime64_any_dtype(relu[\"premiere_commande\"])",
   "code": "import os\nimport pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nos.makedirs(\"resultats\", exist_ok=True)\n",
   "solution": "import os\nimport pandas as pd\n\nbons = pd.read_csv(\"donnees/entrepot/codes_postaux.csv\", dtype={\"code_postal\": str, \"telephone\": str}, parse_dates=[\"premiere_commande\"])\nos.makedirs(\"resultats\", exist_ok=True)\nbons.to_csv(\"resultats/clients.csv\", index=False)\nrelu = pd.read_csv(\"resultats/clients.csv\")\nest_date = pd.api.types.is_datetime64_any_dtype(relu[\"premiere_commande\"])\ncp = relu[\"code_postal\"].tolist()\n",
-  "pourquoi": "Même un fichier que tu as écrit toi-même perd ses types : le CSV ne les enregistre pas. C'est ce que règle Parquet, à la leçon suivante.",
+  "pourquoi": "Même un fichier qu'on a écrit soi-même perd ses types : le CSV ne les enregistre pas. C'est ce que règle Parquet, à la leçon suivante.",
   "exercice": {
    "entrees": {},
    "attendus": {
@@ -141,7 +141,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "Bravo : tu as vu de tes yeux ce que perd un CSV."
+   "bravo": "Bravo : on a vu des yeux ce que perd un CSV."
   },
   "n": 6,
   "niveau": "Défi"

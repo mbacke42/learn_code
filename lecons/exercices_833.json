@@ -1,7 +1,7 @@
 [
  {
   "titre": "Garder un résultat",
-  "consigne": "Enregistre les livraisons d'Awa de livraisons.csv dans ~/awa.csv.",
+  "consigne": "Enregistrer les livraisons d'Awa de livraisons.csv dans ~/awa.csv.",
   "indice": "grep Awa … > ~/awa.csv",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ngrep Awa livraisons.csv > ~/awa.csv",
@@ -16,7 +16,7 @@
  },
  {
   "titre": "Un fichier d'une ligne",
-  "consigne": "Crée ~/version.txt qui contient la ligne « v1.0 », avec echo.",
+  "consigne": "Créer ~/version.txt qui contient la ligne « v1.0 », avec echo.",
   "indice": "echo \"v1.0\" > ~/version.txt",
   "code": null,
   "solution": "echo \"v1.0\" > ~/version.txt",
@@ -31,7 +31,7 @@
  },
  {
   "titre": "Ajouter au journal",
-  "consigne": "Écris dans ~/journal.txt trois lignes : « extraire », « nettoyer », « charger », avec trois echo.",
+  "consigne": "Écrire dans ~/journal.txt trois lignes : « extraire », « nettoyer », « charger », avec trois echo.",
   "indice": "La première avec >, les suivantes avec >>.",
   "code": null,
   "solution": "echo \"extraire\" > ~/journal.txt\necho \"nettoyer\" >> ~/journal.txt\necho \"charger\" >> ~/journal.txt",
@@ -46,7 +46,7 @@
  },
  {
   "titre": "Enregistrer un comptage",
-  "consigne": "Enregistre le nombre de livraisons par jour (colonne 2 de livraisons.csv) dans ~/par_jour.txt.",
+  "consigne": "Enregistrer le nombre de livraisons par jour (colonne 2 de livraisons.csv) dans ~/par_jour.txt.",
   "indice": "Le tuyau de la leçon précédente, puis > ~/par_jour.txt",
   "code": null,
   "solution": "cd projet_livraisons/donnees\ncut -d , -f 2 livraisons.csv | tail -n +2 | sort | uniq -c > ~/par_jour.txt",
@@ -61,7 +61,7 @@
  },
  {
   "titre": "Réunir deux fichiers",
-  "consigne": "Réunis les deux exports de Telechargements dans un seul fichier ~/semaine.csv : d'abord tout celui du mardi, puis celui du mercredi sans son en-tête.",
+  "consigne": "Réunir les deux exports de Telechargements dans un seul fichier ~/semaine.csv : d'abord tout celui du mardi, puis celui du mercredi sans son en-tête.",
   "indice": "cat export_mardi.csv > ~/semaine.csv, puis tail -n +2 export_mercredi.csv >> ~/semaine.csv",
   "code": null,
   "solution": "cd ~/Telechargements\ncat export_mardi.csv > ~/semaine.csv\ntail -n +2 export_mercredi.csv >> ~/semaine.csv",
@@ -76,7 +76,7 @@
  },
  {
   "titre": "Le rapport du chauffeur",
-  "consigne": "Fabrique ~/rapport_marc.txt : une première ligne « Livraisons de Marc », puis ses livraisons de livraisons.csv, puis une dernière ligne avec leur nombre (grep -c).",
+  "consigne": "Fabriquer ~/rapport_marc.txt : une première ligne « Livraisons de Marc », puis ses livraisons de livraisons.csv, puis une dernière ligne avec leur nombre (grep -c).",
   "indice": "echo … > rapport ; grep Marc … >> rapport ; grep -c Marc … >> rapport",
   "code": null,
   "solution": "cd projet_livraisons/donnees\necho \"Livraisons de Marc\" > ~/rapport_marc.txt\ngrep Marc livraisons.csv >> ~/rapport_marc.txt\ngrep -c Marc livraisons.csv >> ~/rapport_marc.txt",

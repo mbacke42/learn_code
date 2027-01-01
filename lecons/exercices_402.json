@@ -1,7 +1,7 @@
 [
   {
     "titre": "Le bilan des chauffeurs",
-    "consigne": "Pour chaque chauffeur connu, affiche chauffeur_id, nombre (ses livraisons), km (le total des distances), ca (le total des prix) et prix_moyen, arrondi à deux décimales.\nRange du plus gros ca au plus petit, puis par chauffeur_id.",
+    "consigne": "Pour chaque chauffeur connu, afficher chauffeur_id, nombre (ses livraisons), km (le total des distances), ca (le total des prix) et prix_moyen, arrondi à deux décimales.\nRanger du plus gros ca au plus petit, puis par chauffeur_id.",
     "indice": "« Connu » veut dire que chauffeur_id n'est pas vide.",
     "code": null,
     "solution": "SELECT chauffeur_id, COUNT(*) AS nombre, SUM(distance) AS km, SUM(prix) AS ca, ROUND(AVG(prix), 2) AS prix_moyen\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL\nGROUP BY chauffeur_id\nORDER BY ca DESC, chauffeur_id",
@@ -18,8 +18,8 @@
   },
   {
     "titre": "Le bilan mensuel",
-    "consigne": "Affiche, pour chaque mois : mois (au format 2026-11), nombre, ca, clients (le nombre de clients différents) et panier, le prix moyen arrondi à deux décimales.\nRange par mois.\nDeux outils en plus : strftime(jour, '%Y-%m') donne le mois ; COUNT(DISTINCT colonne) compte les valeurs différentes.",
-    "indice": "GROUP BY accepte le nom mois que tu donnes dans SELECT, avec DuckDB.",
+    "consigne": "Afficher, pour chaque mois : mois (au format 2026-11), nombre, ca, clients (le nombre de clients différents) et panier, le prix moyen arrondi à deux décimales.\nRanger par mois.\nDeux outils en plus : strftime(jour, '%Y-%m') donne le mois ; COUNT(DISTINCT colonne) compte les valeurs différentes.",
+    "indice": "GROUP BY accepte le nom mois qu'on donne dans SELECT, avec DuckDB.",
     "code": null,
     "solution": "SELECT strftime(jour, '%Y-%m') AS mois, COUNT(*) AS nombre, SUM(prix) AS ca, COUNT(DISTINCT client_id) AS clients, ROUND(AVG(prix), 2) AS panier\nFROM livraisons\nGROUP BY mois\nORDER BY mois",
     "pourquoi": "strftime vient de DuckDB et SQLite. PostgreSQL écrit to_char, SQL Server écrit FORMAT : les dates sont ce qui change le plus d'une base à l'autre.",
@@ -35,7 +35,7 @@
   },
   {
     "titre": "Les clients mal servis",
-    "consigne": "Trouve les clients à rappeler : au moins deux livraisons au retard connu, et au moins un retard de plus de 15 minutes.\nAffiche client_id, connues (le nombre de retards connus), retard_moyen arrondi à une décimale, et retard_max.\nRange du retard_moyen le plus élevé au plus bas, puis par client_id.",
+    "consigne": "Trouver les clients à rappeler : au moins deux livraisons au retard connu, et au moins un retard de plus de 15 minutes.\nAfficher client_id, connues (le nombre de retards connus), retard_moyen arrondi à une décimale, et retard_max.\nRanger du retard_moyen le plus élevé au plus bas, puis par client_id.",
     "indice": "« Au moins un retard de plus de 15 » revient à dire que le plus grand dépasse 15.",
     "code": null,
     "solution": "SELECT client_id, COUNT(retard) AS connues, ROUND(AVG(retard), 1) AS retard_moyen, MAX(retard) AS retard_max\nFROM livraisons\nGROUP BY client_id\nHAVING COUNT(retard) >= 2 AND MAX(retard) > 15\nORDER BY retard_moyen DESC, client_id",
@@ -57,7 +57,7 @@
   },
   {
     "titre": "Le vrai prix au kilo",
-    "consigne": "Range les livraisons en trois tranches : « leger » jusqu'à 20 kg compris, « moyen » jusqu'à 100 kg compris, « lourd » au-delà.\nPour chaque tranche, affiche tranche, nombre, kilos (le total) et prix_kg : le prix moyen au kilo de toute la tranche, arrondi à deux décimales.\nRange du prix_kg le plus élevé au plus bas.",
+    "consigne": "Ranger les livraisons en trois tranches : « leger » jusqu'à 20 kg compris, « moyen » jusqu'à 100 kg compris, « lourd » au-delà.\nPour chaque tranche, afficher tranche, nombre, kilos (le total) et prix_kg : le prix moyen au kilo de toute la tranche, arrondi à deux décimales.\nRanger du prix_kg le plus élevé au plus bas.",
     "indice": "Le prix moyen d'une tranche : tout l'argent, divisé par tous les kilos.",
     "code": null,
     "solution": "SELECT CASE WHEN poids <= 20 THEN 'leger' WHEN poids <= 100 THEN 'moyen' ELSE 'lourd' END AS tranche,\n    COUNT(*) AS nombre, SUM(poids) AS kilos, ROUND(SUM(prix) / SUM(poids), 2) AS prix_kg\nFROM livraisons\nGROUP BY tranche\nORDER BY prix_kg DESC",
@@ -69,7 +69,7 @@
       "pieges": [
         [
           "SELECT CASE WHEN poids <= 20 THEN 'leger' WHEN poids <= 100 THEN 'moyen' ELSE 'lourd' END AS tranche, COUNT(*) AS nombre, SUM(poids) AS kilos, ROUND(AVG(prix / poids), 2) AS prix_kg FROM livraisons GROUP BY tranche",
-          "Tu fais la moyenne des ratios : un envoi de 5 kg compte autant qu'un envoi de 200 kg. Additionne d'abord, divise ensuite."
+          "On fait la moyenne des ratios : un envoi de 5 kg compte autant qu'un envoi de 200 kg. Additionner d'abord, divise ensuite."
         ]
       ],
       "bravo": "Juste : le total des prix, divisé par le total des kilos."
@@ -79,8 +79,8 @@
   },
   {
     "titre": "Le taux de retard",
-    "consigne": "Pour chaque chauffeur connu, affiche chauffeur_id, connues (les livraisons au retard connu), en_retard (celles de plus de 10 minutes) et taux, le pourcentage de en_retard parmi les connues, arrondi à une décimale.\nRange du taux le plus élevé au plus bas, puis par chauffeur_id.\nUn outil en plus : COUNT(*) FILTER (WHERE condition) compte seulement certaines lignes du paquet.",
-    "indice": "Divise par COUNT(retard), pas par COUNT(*).",
+    "consigne": "Pour chaque chauffeur connu, afficher chauffeur_id, connues (les livraisons au retard connu), en_retard (celles de plus de 10 minutes) et taux, le pourcentage de en_retard parmi les connues, arrondi à une décimale.\nRanger du taux le plus élevé au plus bas, puis par chauffeur_id.\nUn outil en plus : COUNT(*) FILTER (WHERE condition) compte seulement certaines lignes du paquet.",
+    "indice": "Diviser par COUNT(retard), pas par COUNT(*).",
     "code": null,
     "solution": "SELECT chauffeur_id, COUNT(retard) AS connues,\n    COUNT(*) FILTER (WHERE retard > 10) AS en_retard,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE retard > 10) / COUNT(retard), 1) AS taux\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL\nGROUP BY chauffeur_id\nORDER BY taux DESC, chauffeur_id",
     "pourquoi": "Une base sans FILTER utilise SUM(CASE WHEN retard > 10 THEN 1 ELSE 0 END) : c'est la forme à connaître pour SQL Server ou MySQL.",
@@ -91,17 +91,17 @@
       "pieges": [
         [
           "SELECT chauffeur_id, COUNT(retard) AS connues, COUNT(*) FILTER (WHERE retard > 10) AS en_retard, ROUND(100.0 * COUNT(*) FILTER (WHERE retard > 10) / COUNT(*), 1) AS taux FROM livraisons WHERE chauffeur_id IS NOT NULL GROUP BY chauffeur_id",
-          "Tu divises par toutes les livraisons, même celles dont on ne connaît pas le retard. Le taux est trop bas."
+          "On divise par toutes les livraisons, même celles dont on ne connaît pas le retard. Le taux est trop bas."
         ]
       ],
-      "bravo": "Juste. Tu as divisé par le bon nombre : les livraisons connues, pas toutes."
+      "bravo": "Juste. On a divisé par le bon nombre : les livraisons connues, pas toutes."
     },
     "n": 5,
     "niveau": "Moyen"
   },
   {
     "titre": "La charge par jour travaillé",
-    "consigne": "Un chauffeur peut faire plusieurs livraisons le même jour. Pour chaque chauffeur connu qui a travaillé au moins deux jours différents, affiche chauffeur_id, jours (le nombre de jours différents), livraisons et km_par_jour : ses kilomètres par jour travaillé, arrondis à une décimale.\nRange du km_par_jour le plus élevé au plus bas, puis par chauffeur_id.",
+    "consigne": "Un chauffeur peut faire plusieurs livraisons le même jour. Pour chaque chauffeur connu qui a travaillé au moins deux jours différents, afficher chauffeur_id, jours (le nombre de jours différents), livraisons et km_par_jour : ses kilomètres par jour travaillé, arrondir à une décimale.\nRanger du km_par_jour le plus élevé au plus bas, puis par chauffeur_id.",
     "indice": null,
     "code": null,
     "solution": "SELECT chauffeur_id, COUNT(DISTINCT jour) AS jours, COUNT(*) AS livraisons, ROUND(SUM(distance) / COUNT(DISTINCT jour), 1) AS km_par_jour\nFROM livraisons\nWHERE chauffeur_id IS NOT NULL\nGROUP BY chauffeur_id\nHAVING COUNT(DISTINCT jour) >= 2\nORDER BY km_par_jour DESC, chauffeur_id",
@@ -116,14 +116,14 @@
           "AVG donne les kilomètres par livraison. On veut les kilomètres par jour travaillé."
         ]
       ],
-      "bravo": "Juste : tu as distingué les jours et les livraisons."
+      "bravo": "Juste : on a distingué les jours et les livraisons."
     },
     "n": 6,
     "niveau": "Difficile"
   },
   {
     "titre": "Longs et courts trajets côte à côte",
-    "consigne": "Pour chaque mois, affiche mois (2026-11), ca_longs (les trajets de plus de 100 km), ca_courts (les autres) et part_longs, le pourcentage du chiffre d'affaires du mois fait par les longs, arrondi à une décimale.\nUne seule ligne par mois. Range par mois.",
+    "consigne": "Pour chaque mois, afficher mois (2026-11), ca_longs (les trajets de plus de 100 km), ca_courts (les autres) et part_longs, le pourcentage du chiffre d'affaires du mois fait par les longs, arrondi à une décimale.\nUne seule ligne par mois. Ranger par mois.",
     "indice": null,
     "code": null,
     "solution": "SELECT strftime(jour, '%Y-%m') AS mois,\n    SUM(CASE WHEN distance > 100 THEN prix ELSE 0 END) AS ca_longs,\n    SUM(CASE WHEN distance > 100 THEN 0 ELSE prix END) AS ca_courts,\n    ROUND(100.0 * SUM(CASE WHEN distance > 100 THEN prix ELSE 0 END) / SUM(prix), 1) AS part_longs\nFROM livraisons\nGROUP BY mois\nORDER BY mois",
@@ -133,14 +133,14 @@
       "solution": "SELECT strftime(jour, '%Y-%m') AS mois,\n    SUM(CASE WHEN distance > 100 THEN prix ELSE 0 END) AS ca_longs,\n    SUM(CASE WHEN distance > 100 THEN 0 ELSE prix END) AS ca_courts,\n    ROUND(100.0 * SUM(CASE WHEN distance > 100 THEN prix ELSE 0 END) / SUM(prix), 1) AS part_longs\nFROM livraisons\nGROUP BY mois\nORDER BY mois",
       "ordre": true,
       "pieges": [],
-      "bravo": "Juste : tu as transformé des lignes en colonnes."
+      "bravo": "Juste : on a transformé des lignes en colonnes."
     },
     "n": 7,
     "niveau": "Difficile"
   },
   {
     "titre": "Les clients qui pèsent lourd",
-    "consigne": "On veut savoir de quels clients dépend l'entreprise.\nPour chaque client, affiche client_id, ca et part : son pourcentage du chiffre d'affaires total, arrondi à une décimale.\nGarde les clients qui pèsent au moins 15 %.\nRange du plus gros au plus petit.\nUn outil en plus : (SELECT SUM(prix) FROM livraisons), entre parenthèses, donne le total et s'utilise comme un nombre.",
+    "consigne": "On veut savoir de quels clients dépend l'entreprise.\nPour chaque client, afficher client_id, ca et part : son pourcentage du chiffre d'affaires total, arrondi à une décimale.\nGarder les clients qui pèsent au moins 15 %.\nRanger du plus gros au plus petit.\nUn outil en plus : (SELECT SUM(prix) FROM livraisons), entre parenthèses, donne le total et s'utilise comme un nombre.",
     "indice": null,
     "code": null,
     "solution": "SELECT client_id, SUM(prix) AS ca, ROUND(100.0 * SUM(prix) / (SELECT SUM(prix) FROM livraisons), 1) AS part\nFROM livraisons\nGROUP BY client_id\nHAVING 100.0 * SUM(prix) / (SELECT SUM(prix) FROM livraisons) >= 15\nORDER BY ca DESC, client_id",
@@ -157,7 +157,7 @@
   },
   {
     "titre": "Les clients qui dorment",
-    "consigne": "Question d'entretien : trouve les clients qui ont commandé avant le 10 novembre 2026, mais plus rien depuis le 3 décembre 2026 compris.\nAffiche client_id, premiere et derniere, les dates de leur première et de leur dernière livraison.\nRange par client_id. Fais-le en une seule requête, sans sous-requête.",
+    "consigne": "Question d'entretien : trouver les clients qui ont commandé avant le 10 novembre 2026, mais plus rien depuis le 3 décembre 2026 compris.\nAfficher client_id, premiere et derniere, les dates de leur première et de leur dernière livraison.\nRanger par client_id. Le faire en une seule requête, sans sous-requête.",
     "indice": null,
     "code": null,
     "solution": "SELECT client_id, MIN(jour) AS premiere, MAX(jour) AS derniere\nFROM livraisons\nGROUP BY client_id\nHAVING MIN(jour) < '2026-11-10' AND MAX(jour) < '2026-12-03'\nORDER BY client_id",
@@ -179,7 +179,7 @@
   },
   {
     "titre": "La note de qualité",
-    "consigne": "Donne une note à chaque client servi au moins deux fois avec un retard connu.\nLa note part de 100. On enlève le retard moyen, puis 10 points par retard de plus de 30 minutes. Elle ne descend jamais sous 0.\nAffiche client_id, connues, graves (les retards de plus de 30) et note, arrondie à une décimale.\nRange de la pire note à la meilleure, puis par client_id.\nUn outil en plus : GREATEST(a, b) donne le plus grand des deux nombres.",
+    "consigne": "Donner une note à chaque client servi au moins deux fois avec un retard connu.\nLa note part de 100. On enlève le retard moyen, puis 10 points par retard de plus de 30 minutes. Elle ne descend jamais sous 0.\nAfficher client_id, connues, graves (les retards de plus de 30) et note, arrondie à une décimale.\nRanger de la pire note à la meilleure, puis par client_id.\nUn outil en plus : GREATEST(a, b) donne le plus grand des deux nombres.",
     "indice": null,
     "code": null,
     "solution": "SELECT client_id, COUNT(retard) AS connues,\n    COUNT(*) FILTER (WHERE retard > 30) AS graves,\n    ROUND(GREATEST(100 - AVG(retard) - 10 * COUNT(*) FILTER (WHERE retard > 30), 0), 1) AS note\nFROM livraisons\nGROUP BY client_id\nHAVING COUNT(retard) >= 2\nORDER BY note, client_id",

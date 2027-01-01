@@ -10,7 +10,7 @@
  "numero": 2,
  "titre": "Comment annuler une modification ?",
  "sujet": "git restore, git restore --staged",
- "intro": "Tu as cassé un fichier, ou mis dans la zone d'attente quelque chose que tu ne voulais pas enregistrer. git restore remet un fichier comme il était au dernier commit. git restore --staged le retire de la zone d'attente, sans toucher à ton travail.",
+ "intro": "On a cassé un fichier, ou mis dans la zone d'attente quelque chose qu'on ne voulait pas enregistrer. git restore remet un fichier comme il était au dernier commit. git restore --staged le retire de la zone d'attente, sans toucher au travail.",
  "deja": "git diff, git add et git status.",
  "nouveau": "git restore pour annuler une modification, git restore --staged pour vider la zone d'attente.",
  "code": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit restore analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --staged brouillon.txt\ngit status",
@@ -28,7 +28,7 @@
      "modifié depuis le dernier commit"
     ]
    ],
-   "sans": "tu ne vois pas ce qui a changé."
+   "sans": "on ne voit pas ce qui a changé."
   },
   "3": {
    "fr": "Remet analyse.py exactement comme dans le dernier commit. La ligne fautive disparaît.",
@@ -48,7 +48,7 @@
      "affiche le contenu du fichier"
     ]
    ],
-   "sans": "tu ne vérifies pas le résultat."
+   "sans": "on ne vérifie pas le résultat."
   },
   "5": {
    "fr": "Un fichier de notes personnelles, qu'on ne veut pas dans le projet.",
@@ -63,10 +63,10 @@
      "ajoute tout le dossier"
     ]
    ],
-   "sans": "tu ne verrais pas le piège de git add ."
+   "sans": "on ne verrait pas le piège de git add ."
   },
   "7": {
-   "fr": "Retire brouillon.txt de la zone d'attente. Le fichier reste dans ton dossier, intact.",
+   "fr": "Retirer brouillon.txt de la zone d'attente. Le fichier reste dans le dossier, intact.",
    "morceaux": [
     [
      "git restore --staged",
@@ -78,7 +78,7 @@
   "8": {
    "fr": "brouillon.txt est de nouveau non suivi, et la zone d'attente est vide.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas que la zone d'attente est propre."
+   "sans": "on ne vérifie pas que la zone d'attente est propre."
   }
  },
  "deviner": [
@@ -89,7 +89,7 @@
    "choix": [
     [
      "Elle est perdue pour de bon",
-     "Oui : elle n'était dans aucun commit, Git ne peut pas la retrouver. git restore est une des rares commandes qui effacent ton travail."
+     "Oui : elle n'était dans aucun commit, Git ne peut pas la retrouver. git restore est une des rares commandes qui effacent le travail."
     ],
     [
      "Elle part dans un commit",
@@ -112,8 +112,8 @@
      "Non : --staged ne touche qu'à la zone d'attente."
     ],
     [
-     "Il reste dans ton dossier, mais ne partira pas dans le commit",
-     "Oui : ton travail est intact, seule la préparation du commit change."
+     "Il reste dans le dossier, mais ne partira pas dans le commit",
+     "Oui : le travail est intact, seule la préparation du commit change."
     ],
     [
      "Il est enregistré",
@@ -125,11 +125,11 @@
   {
    "avant": "Tu as écrasé README.md avec echo \"oups\" > README.md.",
    "ligne": "git restore README.md",
-   "question": "Peux-tu le récupérer ?",
+   "question": "Peut-on le récupérer ?",
    "choix": [
     [
      "Oui, comme il était au dernier commit",
-     "Oui : la version enregistrée est dans le dépôt. Ce que tu n'avais pas enregistré, en revanche, est perdu."
+     "Oui : la version enregistrée est dans le dépôt. Ce qu'on n'avait pas enregistré, en revanche, est perdu."
     ],
     [
      "Non, jamais",
@@ -144,7 +144,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque pour annuler la modification, puis vider la zone d'attente.",
+  "consigne": "Remplir ce qui manque pour annuler la modification, puis vider la zone d'attente.",
   "code": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit ___ analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --___ brouillon.txt\ngit status",
   "trous": [
    {
@@ -160,11 +160,11 @@
     "indice": "Deuxième trou : l'option qui agit seulement sur la zone d'attente."
    }
   ],
-  "bravo": "C'est juste : tu sais revenir en arrière avant d'enregistrer."
+  "bravo": "C'est juste : on sait revenir en arrière avant d'enregistrer."
  },
  "reparer": [
   {
-   "consigne": "Ce code ne plante pas, mais la ligne fautive est toujours dans analyse.py à la fin. Regarde la ligne 3.",
+   "consigne": "Ce code ne plante pas, mais la ligne fautive est toujours dans analyse.py à la fin. Regarder la ligne 3.",
    "code": "echo \"df = df.drop(columns='retard')\" >> analyse.py\ngit status\ngit restore --staged analyse.py\ncat analyse.py\necho \"mes notes\" > brouillon.txt\ngit add .\ngit restore --staged brouillon.txt\ngit status",
    "exercice": {
     "git": true,
@@ -174,16 +174,16 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écrase README.md par erreur avec echo \"oups\" > README.md, affiche-le avec cat, puis récupère la dernière version enregistrée et affiche-la de nouveau.",
+  "consigne": "Écraser README.md par erreur avec echo \"oups\" > README.md, l'afficher avec cat, puis récupérer la dernière version enregistrée et l'afficher de nouveau.",
   "indices": [
    "echo \"oups\" > README.md, puis cat README.md",
    "git restore README.md",
-   "Termine par cat README.md."
+   "Terminer par cat README.md."
   ],
   "exercice": {
    "git": true,
    "solution": "echo \"oups\" > README.md\ncat README.md\ngit restore README.md\ncat README.md",
-   "bravo": "C'est juste : la version enregistrée t'a sauvé.",
+   "bravo": "C'est juste : la version enregistrée a sauvé.",
    "sortie": [
     "^# Retards de livraison"
    ],
@@ -191,7 +191,7 @@
    "requis": [
     [
      "git restore README\\.md",
-     "Récupère le fichier avec git restore README.md."
+     "Récupérer le fichier avec git restore README.md."
     ]
    ]
   }

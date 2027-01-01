@@ -118,7 +118,7 @@ FICHES = [
      "exemple": "ville;retard\nReims;12,5\nTagnon;4\n→ pd.read_csv(\"f.csv\", sep=\";\", decimal=\",\")",
      "confondre": [["parquet", "Parquet garde les types des colonnes et se lit beaucoup plus vite ; un CSV n'est que du texte."]],
      "voir": [112]},
-    {"id": "filtre", "terme": "Filtre (masque booléen)", "theme": "pandas",
+    {"id": "filtre", "terme": "Filtrer (masque booléen)", "theme": "pandas",
      "variantes": ["filtrer", "filtre", "masque"], "code": ["query", "isin", "between"],
      "definition": "Garder seulement les lignes qui répondent oui à une question. df[df[\"retard\"] > 10] garde les lignes où le retard dépasse 10.",
      "utilite": "Répondre à une question précise : les livraisons en retard à Reims, les camions de plus de 10 ans. On combine deux conditions avec & (et) ou | (ou), chacune entre parenthèses.",

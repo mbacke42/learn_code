@@ -1,7 +1,7 @@
 [
  {
   "titre": "Attraper une panne",
-  "consigne": "Écris essai_unique(tache) : elle appelle tache() et renvoie son résultat ; si une ConnectionError arrive, elle renvoie \"raté\".",
+  "consigne": "Écrire essai_unique(tache) : elle appelle tache() et renvoie son résultat ; si une ConnectionError arrive, elle renvoie \"raté\".",
   "indice": "try: return tache()  puis  except ConnectionError: return \"raté\"",
   "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef essai_unique(tache):\n    pass\n",
   "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef essai_unique(tache):\n    try:\n        return tache()\n    except ConnectionError:\n        return \"raté\"\n",
@@ -33,7 +33,7 @@
  },
  {
   "titre": "Compter les essais",
-  "consigne": "Avec avec_relances (déjà écrite), lance extraire_api avec 5 essais, puis nb_rates = le nombre de lignes du journal, et appels = essais[\"n\"].",
+  "consigne": "Avec avec_relances (déjà écrite), lancer extraire_api avec 5 essais, puis nb_rates = le nombre de lignes du journal, et appels = essais[\"n\"].",
   "indice": "resultat = avec_relances(extraire_api, 5), puis len(journal)",
   "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\n",
   "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives):\n    for i in range(1, tentatives + 1):\n        try:\n            return tache()\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n\njournal = []\nresultat = avec_relances(extraire_api, 5)\nnb_rates = len(journal)\nappels = essais[\"n\"]\n",
@@ -51,7 +51,7 @@
    "requis": [
     [
      "avec_relances\\(",
-     "Lance avec avec_relances."
+     "Lancer avec avec_relances."
     ]
    ]
   },
@@ -60,7 +60,7 @@
  },
  {
   "titre": "Un journal avec l'heure",
-  "consigne": "Écris noter(journal, tache, message) : elle ajoute au journal un dictionnaire {\"tache\": …, \"message\": …}, et renvoie le nombre de lignes du journal.",
+  "consigne": "Écrire noter(journal, tache, message) : elle ajoute au journal un dictionnaire {\"tache\": …, \"message\": …}, et renvoie le nombre de lignes du journal.",
   "indice": "journal.append({\"tache\": tache, \"message\": message}), puis return len(journal)",
   "code": "def noter(journal, tache, message):\n    pass\n",
   "solution": "def noter(journal, tache, message):\n    journal.append({\"tache\": tache, \"message\": message})\n    return len(journal)\n",
@@ -101,7 +101,7 @@
  },
  {
   "titre": "Attendre entre deux essais",
-  "consigne": "Écris attentes(tentatives, base) : la liste des secondes d'attente avant chaque nouvel essai, qui doublent à chaque fois : base, base × 2, base × 4… Il y a une attente de moins que de tentatives.",
+  "consigne": "Écrire attentes(tentatives, base) : la liste des secondes d'attente avant chaque nouvel essai, qui doublent à chaque fois : base, base × 2, base × 4… Il y a une attente de moins que de tentatives.",
   "indice": "[base * 2 ** i for i in range(tentatives - 1)]",
   "code": "def attentes(tentatives, base):\n    pass\n",
   "solution": "def attentes(tentatives, base):\n    return [base * 2 ** i for i in range(tentatives - 1)]\n",
@@ -140,7 +140,7 @@
  },
  {
   "titre": "Ne pas lancer la suite",
-  "consigne": "Écris lancer_pipeline(etapes) : etapes est une liste de couples (nom, fonction). Elle lance chaque fonction dans l'ordre ; si une fonction lève une erreur (n'importe laquelle), elle s'arrête et renvoie {\"ok\": [les noms réussis], \"echec\": le nom de celle qui a échoué}. Si tout marche, \"echec\" vaut None.",
+  "consigne": "Écrire lancer_pipeline(etapes) : etapes est une liste de couples (nom, fonction). Elle lance chaque fonction dans l'ordre ; si une fonction lève une erreur (n'importe laquelle), elle s'arrête et renvoie {\"ok\": [les noms réussis], \"echec\": le nom de celle qui a échoué}. Si tout marche, \"echec\" vaut None.",
   "indice": "Une boucle for nom, f in etapes: try: f() ; ok.append(nom)  except Exception: return {…}",
   "code": "def lancer_pipeline(etapes):\n    pass\n",
   "solution": "def lancer_pipeline(etapes):\n    ok = []\n    for nom, f in etapes:\n        try:\n            f()\n        except Exception:\n            return {\"ok\": ok, \"echec\": nom}\n        ok.append(nom)\n    return {\"ok\": ok, \"echec\": None}\n",
@@ -186,7 +186,7 @@
  },
  {
   "titre": "Relances et journal, ensemble",
-  "consigne": "Écris avec_relances(tache, tentatives, journal) : comme dans la leçon, mais le journal est un paramètre, et on y note aussi la réussite : \"essai i réussi\". En cas d'échec final, RuntimeError.",
+  "consigne": "Écrire avec_relances(tache, tentatives, journal) : comme dans la leçon, mais le journal est un paramètre, et on y note aussi la réussite : \"essai i réussi\". En cas d'échec final, RuntimeError.",
   "indice": "Dans try : r = tache(), journal.append(f\"essai {i} réussi\"), return r.",
   "code": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives, journal):\n    pass\n",
   "solution": "essais = {\"n\": 0}\n\ndef extraire_api():\n    essais[\"n\"] = essais[\"n\"] + 1\n    if essais[\"n\"] < 3:\n        raise ConnectionError(\"le serveur du fournisseur ne répond pas\")\n    return \"fichier reçu\"\n\ndef avec_relances(tache, tentatives, journal):\n    for i in range(1, tentatives + 1):\n        try:\n            r = tache()\n            journal.append(f\"essai {i} réussi\")\n            return r\n        except ConnectionError as e:\n            journal.append(f\"essai {i} raté : {e}\")\n    raise RuntimeError(f\"{tache.__name__} a échoué {tentatives} fois\")\n",

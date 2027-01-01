@@ -23,13 +23,13 @@
    }
   }
  },
- "intro": "Un programme de data lit des fichiers et en écrit. Plutôt que de copier les données dans l'image, on monte un dossier de ton ordinateur dans le conteneur, avec -v ./dossier:/chemin : le conteneur lit tes données, et ce qu'il écrit apparaît chez toi. docker exec permet ensuite d'aller voir à l'intérieur.",
+ "intro": "Un programme de data lit des fichiers et en écrit. Plutôt que de copier les données dans l'image, on monte un dossier de l'ordinateur dans le conteneur, avec -v ./dossier:/chemin : le conteneur lit les données, et ce qu'il écrit apparaît en local. docker exec permet ensuite d'aller voir à l'intérieur.",
  "deja": "docker build (étape « Docker : écrire un Dockerfile ») et les volumes (leçon 433).",
- "nouveau": "Monter un dossier de ton ordinateur, récupérer un résultat écrit par le conteneur, et inspecter un conteneur qui tourne avec docker exec.",
+ "nouveau": "Monter un dossier de l'ordinateur, récupérer un résultat écrit par le conteneur, et inspecter un conteneur qui tourne avec docker exec.",
  "code": "docker build -t export .\ndocker run --rm -v ./donnees:/app/donnees -v ./sorties:/app/sorties export\ncat sorties/resume.csv\ndocker run -d --name atelier -v ./donnees:/app/donnees export sleep infinity\ndocker exec atelier ls donnees\ndocker exec atelier pip list",
  "explications": {
   "1": {
-   "fr": "L'image export contient pandas et export.py, mais pas les données : elles restent sur ton ordinateur.",
+   "fr": "L'image export contient pandas et export.py, mais pas les données : elles restent sur l'ordinateur.",
    "morceaux": [
     [
      "sans COPY donnees/",
@@ -39,28 +39,28 @@
    "sans": "il n'y a pas d'image export."
   },
   "2": {
-   "fr": "Deux dossiers de ton ordinateur apparaissent dans le conteneur : donnees, à lire, et sorties, où le programme écrit son résumé.",
+   "fr": "Deux dossiers de l'ordinateur apparaissent dans le conteneur : donnees, à lire, et sorties, où le programme écrit son résumé.",
    "morceaux": [
     [
      "-v ./donnees:/app/donnees",
-     "ton dossier : son chemin dans le conteneur"
+     "le dossier : son chemin dans le conteneur"
     ],
     [
      "./",
-     "le dossier où tu es ; le chemin doit commencer par ./ ou /"
+     "le dossier où on est ; le chemin doit commencer par ./ ou /"
     ]
    ],
    "sans": "pandas ne trouve pas donnees/livraisons.csv."
   },
   "3": {
-   "fr": "Le fichier écrit par le conteneur est sur ton ordinateur : le conteneur a disparu (--rm), le résultat est resté.",
+   "fr": "Le fichier écrit par le conteneur est sur l'ordinateur : le conteneur a disparu (--rm), le résultat est resté.",
    "morceaux": [
     [
      "cat",
      "affiche le fichier"
     ]
    ],
-   "sans": "tu ne vérifies pas le résultat."
+   "sans": "on ne vérifie pas le résultat."
   },
   "4": {
    "fr": "Un conteneur qui reste allumé, sans rien faire : sleep infinity remplace la commande de l'image.",
@@ -80,17 +80,17 @@
      "ls, exécuté dans le conteneur"
     ]
    ],
-   "sans": "tu ne vois pas ce que voit le conteneur."
+   "sans": "on ne voit pas ce que voit le conteneur."
   },
   "6": {
    "fr": "Les bibliothèques installées dans l'image, avec leurs versions exactes.",
    "morceaux": [
     [
      "pip list",
-     "très utile quand un programme marche chez toi et pas dans le conteneur"
+     "très utile quand un programme marche en local et pas dans le conteneur"
     ]
    ],
-   "sans": "tu ne vérifies pas les versions."
+   "sans": "on ne vérifie pas les versions."
   }
  },
  "deviner": [
@@ -101,10 +101,10 @@
    "choix": [
     [
      "Perdu avec le conteneur",
-     "Non : il a été écrit dans ton dossier."
+     "Non : il a été écrit dans le dossier."
     ],
     [
-     "Dans ton dossier sorties",
+     "Dans le dossier sorties",
      "Oui : un dossier monté est partagé dans les deux sens."
     ],
     [
@@ -121,11 +121,11 @@
    "choix": [
     [
      "Un volume nommé",
-     "Non : un chemin qui commence par ./ est un dossier de ton ordinateur."
+     "Non : un chemin qui commence par ./ est un dossier de l'ordinateur."
     ],
     [
-     "Un dossier de ton ordinateur",
-     "Oui : tu vois et modifies les fichiers directement. Le premier est un volume géré par Docker."
+     "Un dossier de l'ordinateur",
+     "Oui : on voit et modifies les fichiers directement. Le premier est un volume géré par Docker."
     ],
     [
      "Une erreur",
@@ -140,12 +140,12 @@
    "question": "Où s'exécute ls ?",
    "choix": [
     [
-     "Sur ton ordinateur",
+     "Sur l'ordinateur",
      "Non : docker exec envoie la commande dans le conteneur."
     ],
     [
      "Dans le conteneur atelier",
-     "Oui : tu vois ses fichiers à lui."
+     "Oui : on voit ses fichiers à lui."
     ],
     [
      "Dans l'image",
@@ -156,7 +156,7 @@
   }
  ],
  "completer": {
-  "consigne": "Lance l'export avec les deux dossiers montés.",
+  "consigne": "Lancer l'export avec les deux dossiers montés.",
   "code": "docker build -t export .\ndocker run --rm ___ ./donnees:/app/donnees -v ./sorties:___ export",
   "trous": [
    {
@@ -177,7 +177,7 @@
  },
  "reparer": [
   {
-   "consigne": "Le programme ne trouve pas ses données. Monte le dossier donnees de ton ordinateur.",
+   "consigne": "Le programme ne trouve pas ses données. Monter le dossier donnees de l'ordinateur.",
    "code": "docker build -t export .\ndocker run --rm -v ./sorties:/app/sorties export",
    "exercice": {
     "docker": true,
@@ -204,7 +204,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Construis l'image export.\nLance-la dans un conteneur qui disparaît, avec ton dossier donnees monté sur /app/donnees et ton dossier sorties sur /app/sorties.\nAffiche ensuite le fichier sorties/resume.csv.",
+  "consigne": "Construire l'image export.\nLa lancer dans un conteneur qui disparaît, avec le dossier donnees monté sur /app/donnees et le dossier sorties sur /app/sorties.\nAfficher ensuite le fichier sorties/resume.csv.",
   "indices": [
    "-v ./donnees:/app/donnees -v ./sorties:/app/sorties",
    "cat sorties/resume.csv"

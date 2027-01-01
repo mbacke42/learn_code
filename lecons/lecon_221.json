@@ -21,7 +21,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -31,7 +31,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -41,7 +41,7 @@
       "sans": "Python ne connaît pas train_test_split."
     },
     "3": {
-      "fr": "Charge l'arbre de décision.",
+      "fr": "Charger l'arbre de décision.",
       "morceaux": [
         [
           "DecisionTreeClassifier",
@@ -99,11 +99,11 @@
       "sans": "il n'y a pas de données de test, et la suite plante."
     },
     "9": {
-      "fr": "Crée un arbre vide, limité à 3 questions à la suite.",
+      "fr": "Créer un arbre vide, limité à 3 questions à la suite.",
       "morceaux": [
         [
           "max_depth=3",
-          "la profondeur : c'est un hyperparamètre, tu le choisis"
+          "la profondeur : c'est un hyperparamètre, on le choisit"
         ],
         [
           "random_state=0",
@@ -113,7 +113,7 @@
       "sans": "model n'existe pas, et fit plante."
     },
     "10": {
-      "fr": "Cherche les meilleures questions, une par une.",
+      "fr": "Chercher les meilleures questions, une par une.",
       "morceaux": [
         [
           "première question",
@@ -155,14 +155,14 @@
       "sans": "score_test n'existe pas, et print plante."
     },
     "13": {
-      "fr": "Affiche les deux notes côte à côte.",
+      "fr": "Afficher les deux notes côte à côte.",
       "morceaux": [
         [
           "print(a, b)",
           "affiche plusieurs valeurs"
         ]
       ],
-      "sans": "les calculs sont faits, mais tu ne vois rien."
+      "sans": "les calculs sont faits, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -248,7 +248,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'arbre, avec une profondeur de 4.",
+    "consigne": "Compléter l'arbre, avec une profondeur de 4.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.___ import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = DecisionTreeClassifier(___=4, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, ___)\nprint(score_train, score_test)",
     "trous": [
       {
@@ -270,11 +270,11 @@
         "indice": "Troisième trou : les vraies réponses qui vont avec X_test."
       }
     ],
-    "bravo": "C'est juste. Regarde les questions de l'arbre en dessous."
+    "bravo": "C'est juste. Regarder les questions de l'arbre en dessous."
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = DecisionTreeClassifier(max_depth=0, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = DecisionTreeClassifier(max_depth=3, random_state=0)\nmodel.fit(X_train, y_train)\nscore_train = model.score(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_train, score_test)",
@@ -291,7 +291,7 @@
       }
     },
     {
-      "consigne": "Celui-ci annonce un score de test de 1.0. C'est trop beau : trouve pourquoi.",
+      "consigne": "Celui-ci annonce un score de test de 1.0. C'est trop beau : trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = DecisionTreeClassifier(random_state=0)\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_train, y_train)\nprint(score_test)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\ndf = pd.read_csv(\"donnees/pannes.csv\")\nX = df[[\"temperature\", \"vibration\"]]\ny = df[\"panne\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)\nmodel = DecisionTreeClassifier(random_state=0)\nmodel.fit(X_train, y_train)\nscore_test = model.score(X_test, y_test)\nprint(score_test)",
@@ -305,7 +305,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/pannes.csv, prédis panne à partir de temperature et vibration, avec un arbre de profondeur 4 et random_state=0. Sépare avec test_size=0.3 et random_state=3. Range le score d'entraînement dans score_train et celui de test dans score_test, puis affiche les deux.",
+    "consigne": "Avec donnees/pannes.csv, prédire panne à partir de temperature et vibration, avec un arbre de profondeur 4 et random_state=0. Séparer avec test_size=0.3 et random_state=3. Ranger le score d'entraînement dans score_train et celui de test dans score_test, puis afficher les deux.",
     "indices": [
       "L'import : from sklearn.tree import DecisionTreeClassifier",
       "Les réglages vont entre les parenthèses : DecisionTreeClassifier(max_depth=4, random_state=0)",
@@ -320,8 +320,8 @@
       "split": "test_size=0.3 et random_state=3",
       "bravo": "C'est juste. Les deux scores sont proches : à cette profondeur, l'arbre n'apprend pas encore par cœur.",
       "aides": {
-        "score_train": "Vérifie max_depth=4 et random_state=0 dans le modèle.",
-        "score_test": "Vérifie max_depth=4 et random_state=0 dans le modèle."
+        "score_train": "Vérifier max_depth=4 et random_state=0 dans le modèle.",
+        "score_test": "Vérifier max_depth=4 et random_state=0 dans le modèle."
       },
       "affiche": [
         "score_train",

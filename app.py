@@ -174,31 +174,31 @@ def lancer(demande):
         except subprocess.TimeoutExpired:
             return souci(f"Les commandes tournaient encore après {temps} secondes, je les ai arrêtées.")
         except ValueError:
-            return souci("Le programme s'est arrêté brutalement. Relis tes commandes et relance.")
+            return souci("Le programme s'est arrêté brutalement. Relire les commandes et relancer.")
     temps = SECONDES_ML if any(m in demande["code"] for m in ("sklearn", "pandas", "numpy", "xgboost", "shap", "kmedoids", "umap", "matplotlib")) else SECONDES
     if "keras" in demande["code"] and "pyspark" not in demande["code"]:
         try:
             return OUVRIER_KERAS.executer(demande, SECONDES_KERAS)
         except subprocess.TimeoutExpired:
-            return souci(f"Ton code tournait encore après {SECONDES_KERAS} secondes, je l'ai arrêté. Réduis le nombre d'epochs.")
+            return souci(f"Le code tournait encore après {SECONDES_KERAS} secondes, je l'ai arrêté. Réduire le nombre d'epochs.")
         except ValueError:
-            return souci("Keras s'est arrêté brutalement. Relance ton code : il redémarre.")
+            return souci("Keras s'est arrêté brutalement. Relancer le code : il redémarre.")
     if "pyspark" in demande["code"]:
         try:
             return OUVRIER_SPARK.executer(demande, SECONDES_SPARK)
         except subprocess.TimeoutExpired:
-            return souci(f"Ton code tournait encore après {SECONDES_SPARK} secondes, je l'ai arrêté. Vérifie tes boucles.")
+            return souci(f"Le code tournait encore après {SECONDES_SPARK} secondes, je l'ai arrêté. Vérifier les boucles.")
         except ValueError:
-            return souci("Spark s'est arrêté brutalement. Relance ton code : il redémarre.")
+            return souci("Spark s'est arrêté brutalement. Relancer le code : il redémarre.")
     try:
         p = subprocess.run([sys.executable, "-I", str(ICI / "moteur.py")], input=json.dumps(demande),
                            capture_output=True, text=True, encoding="utf-8",
                            timeout=temps, cwd=ICI)
         return json.loads(p.stdout.strip().split("\n")[-1])      # la réponse est toujours la dernière ligne
     except subprocess.TimeoutExpired:
-        return souci(f"Ton code tournait encore après {temps} secondes, je l'ai arrêté. Vérifie tes boucles.")
+        return souci(f"Le code tournait encore après {temps} secondes, je l'ai arrêté. Vérifier les boucles.")
     except ValueError:
-        return souci("Le programme s'est arrêté brutalement. Relis ton code et relance.")
+        return souci("Le programme s'est arrêté brutalement. Relire le code et relancer.")
 
 
 @app.get("/api/parcours")

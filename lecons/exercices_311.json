@@ -1,7 +1,7 @@
 [
   {
     "titre": "Le classement de chaque chauffeur",
-    "consigne": "Pour chaque livraison qui a un chauffeur, calcule rang (son rang chez ce chauffeur, de la plus chère à la moins chère, puis par id) et meilleur : le prix le plus élevé de ce chauffeur.\nFabrique classement, avec exactement les colonnes id, chauffeur_id, prix, rang et meilleur. Affiche-le.",
+    "consigne": "Pour chaque livraison qui a un chauffeur, calculer rang (son rang chez ce chauffeur, de la plus chère à la moins chère, puis par id) et meilleur : le prix le plus élevé de ce chauffeur.\nFabriquer classement, avec exactement les colonnes id, chauffeur_id, prix, rang et meilleur. L'afficher.",
     "indice": "Deux fenêtres différentes : l'une rangée, l'autre non.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull()).select(\"id\", \"chauffeur_id\", \"prix\")\nclassement = connues.withColumn(\"rang\", F.row_number().over(Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"prix\").desc(), \"id\")))\nclassement = classement.withColumn(\"meilleur\", F.max(\"prix\").over(Window.partitionBy(\"chauffeur_id\")))\nclassement.show()",
@@ -212,7 +212,7 @@
   },
   {
     "titre": "La part de chaque livraison",
-    "consigne": "Fabrique parts, avec exactement id, client_id, prix et part : le pourcentage du total de son client, arrondi à une décimale. Affiche-le.\nUn outil en plus : F.round(colonne, 1) arrondit.",
+    "consigne": "Fabriquer parts, avec exactement id, client_id, prix et part : le pourcentage du total de son client, arrondi à une décimale. L'afficher.\nUn outil en plus : F.round(colonne, 1) arrondit.",
     "indice": "Le total du client : F.sum(\"prix\").over(Window.partitionBy(\"client_id\"))",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nparts = livraisons.select(\"id\", \"client_id\", \"prix\")\nparts = parts.withColumn(\"part\", F.round(100 * F.col(\"prix\") / F.sum(\"prix\").over(Window.partitionBy(\"client_id\")), 1))\nparts.show()",
@@ -397,8 +397,8 @@
   },
   {
     "titre": "Les deux pires retards de chacun",
-    "consigne": "Pour chaque client, garde ses deux plus grands retards connus. À égalité, le plus petit id passe en premier.\nFabrique top, avec exactement client_id, id, retard et rang. Affiche-le.",
-    "indice": "Enlève d'abord les retards inconnus.",
+    "consigne": "Pour chaque client, garder ses deux plus grands retards connus. À égalité, le plus petit id passe en premier.\nFabriquer top, avec exactement client_id, id, retard et rang. L'afficher.",
+    "indice": "Enlever d'abord les retards inconnus.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nw = Window.partitionBy(\"client_id\").orderBy(F.col(\"retard\").desc(), \"id\")\ntop = livraisons.filter(F.col(\"retard\").isNotNull()).withColumn(\"rang\", F.row_number().over(w))\ntop = top.filter(F.col(\"rang\") <= 2).select(\"client_id\", \"id\", \"retard\", \"rang\")\ntop.show()",
     "pourquoi": "Le filtre sur les cases vides doit passer avant le rang : en Spark, un null est rangé en dernier avec desc, mais en premier avec asc. Mieux vaut ne pas dépendre de ce détail.",
@@ -538,7 +538,7 @@
   },
   {
     "titre": "Les trois plus courtes distances",
-    "consigne": "Trouve toutes les livraisons dont la distance fait partie des trois plus petites distances différentes.\nFabrique courtes, avec exactement id, distance et rang : 1 pour la plus courte, les ex aequo ont le même rang, sans trou ensuite. Affiche-le.",
+    "consigne": "Trouver toutes les livraisons dont la distance fait partie des trois plus petites distances différentes.\nFabriquer courtes, avec exactement id, distance et rang : 1 pour la plus courte, les ex aequo ont le même rang, sans trou ensuite. L'afficher.",
     "indice": "Lequel des trois rangs ne laisse pas de trou après une égalité ?",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\ncourtes = livraisons.withColumn(\"rang\", F.dense_rank().over(Window.orderBy(\"distance\")))\ncourtes = courtes.filter(F.col(\"rang\") <= 3).select(\"id\", \"distance\", \"rang\")\ncourtes.show()",
@@ -621,7 +621,7 @@
   },
   {
     "titre": "La dernière livraison, avec le nom",
-    "consigne": "Pour chaque client livré, garde sa dernière livraison : le jour le plus récent, puis le plus grand id.\nFabrique dernieres, avec exactement nom (celui du client), id et prix. Affiche-le.\nUn outil en plus : clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\") renomme la colonne id, pour joindre sans confusion.",
+    "consigne": "Pour chaque client livré, garder sa dernière livraison : le jour le plus récent, puis le plus grand id.\nFabriquer dernieres, avec exactement nom (celui du client), id et prix. L'afficher.\nUn outil en plus : clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\") renomme la colonne id, pour joindre sans confusion.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\nw = Window.partitionBy(\"client_id\").orderBy(F.col(\"jour\").desc(), F.col(\"id\").desc())\ndernieres = livraisons.withColumn(\"rang\", F.row_number().over(w)).filter(F.col(\"rang\") == 1)\nnoms = clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\")\ndernieres = dernieres.join(noms, on=\"client_id\").select(\"nom\", \"id\", \"prix\")\ndernieres.show()",
@@ -709,11 +709,11 @@
   },
   {
     "titre": "Plus cher que d'habitude",
-    "consigne": "Trouve les livraisons qui ont coûté plus cher que la moyenne de leur propre client.\nFabrique au_dessus, avec exactement id, client_id, prix et moyenne, arrondie à deux décimales. Affiche-le.",
+    "consigne": "Trouver les livraisons qui ont coûté plus cher que la moyenne de leur propre client.\nFabriquer au_dessus, avec exactement id, client_id, prix et moyenne, arrondie à deux décimales. L'afficher.",
     "indice": "F.avg(\"prix\").over(…) sans orderBy.",
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\navec = livraisons.withColumn(\"moyenne\", F.avg(\"prix\").over(Window.partitionBy(\"client_id\")))\nau_dessus = avec.filter(F.col(\"prix\") > F.col(\"moyenne\"))\nau_dessus = au_dessus.select(\"id\", \"client_id\", \"prix\", F.round(\"moyenne\", 2).alias(\"moyenne\"))\nau_dessus.show()",
-    "pourquoi": "Compare avec la moyenne exacte, et arrondis seulement pour l'affichage : un arrondi trop tôt peut faire basculer une ligne juste à la limite.",
+    "pourquoi": "Comparer avec la moyenne exacte, et arrondir seulement pour l'affichage : un arrondi trop tôt peut faire basculer une ligne juste à la limite.",
     "exercice": {
       "entrees": {},
       "attendus": {
@@ -822,7 +822,7 @@
   },
   {
     "titre": "Le classement des clients",
-    "consigne": "Classe les clients par chiffre d'affaires. Les ex aequo ont le même rang, sans trou ensuite.\nFabrique classement, avec exactement nom, ca et rang. Affiche-le.",
+    "consigne": "Classe les clients par chiffre d'affaires. Les ex aequo ont le même rang, sans trou ensuite.\nFabriquer classement, avec exactement nom, ca et rang. L'afficher.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nclients = spark.read.csv(\"donnees/sql/clients.csv\", header=True, inferSchema=True)\nca = livraisons.groupBy(\"client_id\").agg(F.sum(\"prix\").alias(\"ca\"))\nnoms = clients.select(F.col(\"id\").alias(\"client_id\"), \"nom\")\nclassement = ca.join(noms, on=\"client_id\")\nclassement = classement.withColumn(\"rang\", F.dense_rank().over(Window.orderBy(F.col(\"ca\").desc()))).select(\"nom\", \"ca\", \"rang\")\nclassement.show()",
@@ -910,11 +910,11 @@
   },
   {
     "titre": "De qui dépend-on ?",
-    "consigne": "Calcule le chiffre d'affaires de chaque client, puis cumul : le pourcentage du total fait par ce client et tous ceux qui sont plus gros que lui, arrondi à une décimale. À ca égal, le plus petit client_id passe en premier.\nFabrique pareto, avec exactement client_id, ca et cumul. Affiche-le.\nUn outil en plus : Window.partitionBy() sans rien dedans regarde toutes les lignes.",
+    "consigne": "Calculer le chiffre d'affaires de chaque client, puis cumul : le pourcentage du total fait par ce client et tous ceux qui sont plus gros que lui, arrondi à une décimale. À ca égal, le plus petit client_id passe en premier.\nFabriquer pareto, avec exactement client_id, ca et cumul. L'afficher.\nUn outil en plus : Window.partitionBy() sans rien dedans regarde toutes les lignes.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nca = livraisons.groupBy(\"client_id\").agg(F.sum(\"prix\").alias(\"ca\"))\nw = Window.orderBy(F.col(\"ca\").desc(), \"client_id\").rowsBetween(Window.unboundedPreceding, Window.currentRow)\npareto = ca.withColumn(\"cumul\", F.round(100 * F.sum(\"ca\").over(w) / F.sum(\"ca\").over(Window.partitionBy()), 1))\npareto = pareto.select(\"client_id\", \"ca\", \"cumul\")\npareto.show()",
-    "pourquoi": "rowsBetween(unboundedPreceding, currentRow) veut dire : du premier jusqu'à moi. Vérifie toujours que la dernière ligne vaut 100.",
+    "pourquoi": "rowsBetween(unboundedPreceding, currentRow) veut dire : du premier jusqu'à moi. Vérifier toujours que la dernière ligne vaut 100.",
     "exercice": {
       "entrees": {},
       "attendus": {
@@ -996,7 +996,7 @@
   },
   {
     "titre": "Le deuxième meilleur client",
-    "consigne": "Question d'entretien : trouve le ou les clients qui ont le deuxième plus gros chiffre d'affaires. En cas d'égalité, il faut tous les garder.\nFabrique deuxieme, avec exactement client_id et ca. Affiche-le.",
+    "consigne": "Question d'entretien : trouver le ou les clients qui ont le deuxième plus gros chiffre d'affaires. En cas d'égalité, il faut tous les garder.\nFabriquer deuxieme, avec exactement client_id et ca. L'afficher.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nca = livraisons.groupBy(\"client_id\").agg(F.sum(\"prix\").alias(\"ca\"))\ndeuxieme = ca.withColumn(\"rang\", F.dense_rank().over(Window.orderBy(F.col(\"ca\").desc())))\ndeuxieme = deuxieme.filter(F.col(\"rang\") == 2).select(\"client_id\", \"ca\")\ndeuxieme.show()",
@@ -1049,7 +1049,7 @@
   },
   {
     "titre": "La vedette de chaque agence",
-    "consigne": "Pour chaque agence, trouve le chauffeur qui a le plus gros chiffre d'affaires. À égalité, le premier par ordre alphabétique.\nFabrique vedettes, avec exactement agence, nom (celui du chauffeur), ca et part : le pourcentage du ca de l'agence fait par la vedette, arrondi à une décimale. Affiche-le.",
+    "consigne": "Pour chaque agence, trouver le chauffeur qui a le plus gros chiffre d'affaires. À égalité, le premier par ordre alphabétique.\nFabriquer vedettes, avec exactement agence, nom (celui du chauffeur), ca et part : le pourcentage du ca de l'agence fait par la vedette, arrondi à une décimale. L'afficher.",
     "indice": null,
     "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\n",
     "solution": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nchauffeurs = spark.read.csv(\"donnees/sql/chauffeurs.csv\", header=True, inferSchema=True)\nequipe = chauffeurs.select(F.col(\"id\").alias(\"chauffeur_id\"), \"nom\", \"agence\")\npar_chauffeur = livraisons.join(equipe, on=\"chauffeur_id\").groupBy(\"agence\", \"nom\").agg(F.sum(\"prix\").alias(\"ca\"))\nw = Window.partitionBy(\"agence\")\nvedettes = par_chauffeur.withColumn(\"rang\", F.row_number().over(w.orderBy(F.col(\"ca\").desc(), \"nom\")))\nvedettes = vedettes.withColumn(\"part\", F.round(100 * F.col(\"ca\") / F.sum(\"ca\").over(w), 1))\nvedettes = vedettes.filter(F.col(\"rang\") == 1).select(\"agence\", \"nom\", \"ca\", \"part\")\nvedettes.show()",

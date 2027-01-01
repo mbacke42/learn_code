@@ -4,13 +4,13 @@
  "etape": 5,
  "numero": 1,
  "titre": "Pourquoi mes dates ne marchent pas ?",
- "intro": "Dans un fichier CSV, tout est du texte. Pandas reconnaît les nombres tout seul, mais pas tes dates : pour lui, « 02/12/2026 » est un mot comme un autre.",
+ "intro": "Dans un fichier CSV, tout est du texte. Pandas reconnaît les nombres tout seul, mais pas les dates : pour lui, « 02/12/2026 » est un mot comme un autre.",
  "deja": "Ouvrir un fichier, choisir une colonne et calculer dessus.",
  "nouveau": "Repérer le type d'une colonne, convertir du texte en dates, et calculer une durée.",
  "code": "import pandas as pd\n\ndeparts = pd.read_csv(\"donnees/departs.csv\")\ndeparts[\"depart\"] = pd.to_datetime(departs[\"depart\"], format=\"%d/%m/%Y\")\ndeparts[\"arrivee\"] = pd.to_datetime(departs[\"arrivee\"], format=\"%d/%m/%Y\")\njours = (departs[\"arrivee\"] - departs[\"depart\"]).dt.days\nprint(jours.mean())",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -34,7 +34,7 @@
    "sans": "departs n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Transforme les textes de la colonne depart en dates.",
+   "fr": "Transformer les textes de la colonne depart en dates.",
    "morceaux": [
     [
      "pd.to_datetime",
@@ -62,7 +62,7 @@
    "sans": "arrivee reste du texte, et la soustraction plante."
   },
   "6": {
-   "fr": "Calcule la durée de chaque trajet, en jours.",
+   "fr": "Calculer la durée de chaque trajet, en jours.",
    "morceaux": [
     [
      "arrivee - depart",
@@ -76,14 +76,14 @@
    "sans": "jours n'existe pas, et print plante."
   },
   "7": {
-   "fr": "Affiche la durée moyenne.",
+   "fr": "Afficher la durée moyenne.",
    "morceaux": [
     [
      "2.2",
      "un peu plus de deux jours par trajet"
     ]
    ],
-   "sans": "le calcul est fait, mais tu ne vois rien."
+   "sans": "le calcul est fait, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -118,7 +118,7 @@
     ],
     [
      "Le 12 février",
-     "Oui : mois d'abord. Il n'y a aucune erreur, et tout est faux. Donne toujours le format."
+     "Oui : mois d'abord. Il n'y a aucune erreur, et tout est faux. Donner toujours le format."
     ],
     [
      "Rien, il plante",
@@ -138,7 +138,7 @@
     ],
     [
      "\"9\"",
-     "Oui : un texte se compare lettre par lettre, et 9 vient après 1 et 2. Vérifie toujours le type avant de calculer."
+     "Oui : un texte se compare lettre par lettre, et 9 vient après 1 et 2. Vérifier toujours le type avant de calculer."
     ],
     [
      "\"2\"",
@@ -195,11 +195,11 @@
     "indice": "Troisième trou : le mot qui additionne tout."
    }
   ],
-  "bravo": "C'est juste : la colonne est passée de texte à nombre, et tu peux calculer."
+  "bravo": "C'est juste : la colonne est passée de texte à nombre, et on peut calculer."
  },
  "reparer": [
   {
-   "consigne": "Ce code plante au moment de calculer la durée. Lis l'erreur : que manque-t-il avant ?",
+   "consigne": "Ce code plante au moment de calculer la durée. Lire l'erreur : que manque-t-il avant ?",
    "code": "import pandas as pd\n\ndeparts = pd.read_csv(\"donnees/departs.csv\")\njours = (departs[\"arrivee\"] - departs[\"depart\"]).dt.days\nprint(jours)",
    "exercice": {
     "entrees": {},
@@ -263,7 +263,7 @@
      {
       "nom": "premier",
       "valeur": "date 2026-01-12",
-      "message": "12 janvier : le jour et le mois sont inversés. Ajoute format=\"%d/%m/%Y\"."
+      "message": "12 janvier : le jour et le mois sont inversés. Ajouter format=\"%d/%m/%Y\"."
      }
     ],
     "bravo": "Réparé : sans format, Pandas lit le mois en premier, sans prévenir.",
@@ -274,7 +274,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/departs.csv dans departs. Convertis les colonnes depart et arrivee en dates. Range la durée de chaque trajet dans jours et la plus longue dans plus_long, puis affiche plus_long.",
+  "consigne": "Lire donnees/departs.csv dans departs. Convertir les colonnes depart et arrivee en dates. Ranger la durée de chaque trajet dans jours et la plus longue dans plus_long, puis afficher plus_long.",
   "indices": [
    "Il faut une ligne de conversion par colonne, avec format=\"%d/%m/%Y\".",
    "jours = (departs[\"arrivee\"] - departs[\"depart\"]).dt.days",
@@ -312,7 +312,7 @@
     "plus_long"
    ],
    "erreurs": [],
-   "bravo": "C'est juste, même avec un trajet qui change de mois : je l'ai essayé.",
+   "bravo": "C'est juste, même avec un trajet qui change de mois : c'est vérifié.",
    "fichiers": [
     "donnees/departs.csv"
    ]

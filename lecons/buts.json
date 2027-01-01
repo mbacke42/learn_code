@@ -1,6 +1,6 @@
 {
  "411": {
-  "phrase": "Lancer un premier conteneur, puis voir ce qu'il laisse sur ta machine.",
+  "phrase": "Lancer un premier conteneur, puis voir ce qu'il laisse sur la machine.",
   "explication": "Une image est un modèle figé ; un conteneur est une copie lancée de ce modèle. hello-world écrit un message puis s'arrête.",
   "etapes": [
    {
@@ -29,7 +29,7 @@
  },
  "412": {
   "phrase": "Garder un serveur web allumé en arrière-plan, l'arrêter puis le relancer.",
-  "explication": "Avec `-d`, le conteneur tourne sans bloquer ton terminal. stop le met en pause, start le relance : rien n'est perdu.",
+  "explication": "Avec `-d`, le conteneur tourne sans bloquer le terminal. stop le met en pause, start le relance : rien n'est perdu.",
   "etapes": [
    {
     "ligne": 1,
@@ -110,7 +110,7 @@
  },
  "421": {
   "phrase": "Écrire la recette (le Dockerfile) d'une image qui lance retards.py.",
-  "explication": "Chaque ligne du Dockerfile ajoute quelque chose à l'image. À la fin, l'image contient Python et ton script, prête à être lancée.",
+  "explication": "Chaque ligne du Dockerfile ajoute quelque chose à l'image. À la fin, l'image contient Python et le script, prête à être lancée.",
   "etapes": [
    {
     "ligne": 1,
@@ -213,12 +213,12 @@
   ]
  },
  "431": {
-  "phrase": "Ouvrir dans ton navigateur deux programmes qui tournent dans des conteneurs.",
-  "explication": "Le conteneur est derrière le mur de ton ordinateur. `-p 8080:80` perce la porte 8080 dans le mur et la relie à la porte 80 du conteneur.",
+  "phrase": "Ouvrir dans le navigateur deux programmes qui tournent dans des conteneurs.",
+  "explication": "Le conteneur est derrière le mur de l'ordinateur. `-p 8080:80` perce la porte 8080 dans le mur et la relie à la porte 80 du conteneur.",
   "etapes": [
    {
     "ligne": 1,
-    "texte": "lancer `web` (nginx) et relier ta porte 8080 à sa porte 80",
+    "texte": "lancer `web` (nginx) et relier la porte 8080 à sa porte 80",
     "court": "web + porte 8080",
     "port": 8080
    },
@@ -230,7 +230,7 @@
    },
    {
     "ligne": 4,
-    "texte": "lancer `notebook` (Jupyter) et relier ta porte 8888 à la sienne",
+    "texte": "lancer `notebook` (Jupyter) et relier la porte 8888 à la sienne",
     "court": "notebook + porte 8888",
     "port": 8888
    },
@@ -303,17 +303,17 @@
   ]
  },
  "434": {
-  "phrase": "Faire entrer tes données dans un conteneur et récupérer ses résultats.",
-  "explication": "`-v ./donnees:/app/donnees` partage un dossier de ton ordinateur avec le conteneur : ce que l'un écrit, l'autre le voit.",
+  "phrase": "Faire entrer les données dans un conteneur et récupérer ses résultats.",
+  "explication": "`-v ./donnees:/app/donnees` partage un dossier de l'ordinateur avec le conteneur : ce que l'un écrit, l'autre le voit.",
   "etapes": [
    {
     "ligne": 2,
-    "texte": "lancer avec tes dossiers `donnees` et `sorties` branchés",
+    "texte": "lancer avec les dossiers `donnees` et `sorties` branchés",
     "court": "dossiers branchés"
    },
    {
     "ligne": 3,
-    "texte": "lire le résultat sur ton ordinateur",
+    "texte": "lire le résultat sur l'ordinateur",
     "court": "résultat lu"
    },
    {
@@ -370,7 +370,7 @@
    },
    {
     "ligne": 10,
-    "texte": "le service `etl`, construit depuis ton Dockerfile",
+    "texte": "le service `etl`, construit depuis le Dockerfile",
     "court": "etl construit",
     "conteneur": "etl"
    },
@@ -450,7 +450,7 @@
   ]
  },
  "471": {
-  "phrase": "Transformer ton dossier en dépôt Git et voir ce que Git remarque.",
+  "phrase": "Transformer le dossier en dépôt Git et voir ce que Git remarque.",
   "explication": "`git init` crée le dossier caché `.git` : c'est là que Git rangera toutes les versions.",
   "etapes": [
    {
@@ -476,7 +476,7 @@
   ]
  },
  "472": {
-  "phrase": "Enregistrer deux versions (deux commits) de ton projet.",
+  "phrase": "Enregistrer deux versions (deux commits) du projet.",
   "explication": "Un commit est une photo du projet. git add choisit ce qui part dans la photo, git commit la prend.",
   "etapes": [
    {
@@ -713,7 +713,7 @@
  },
  "493": {
   "phrase": "Régler un conflit de fusion à la main.",
-  "explication": "Quand deux branches changent la même ligne, Git ne choisit pas : il écrit les deux versions et te laisse trancher.",
+  "explication": "Quand deux branches changent la même ligne, Git ne choisit pas : il écrit les deux versions et laisse trancher.",
   "etapes": [
    {
     "ligne": 1,
@@ -739,7 +739,7 @@
  },
  "494": {
   "phrase": "Partager le dépôt sur GitHub et récupérer le travail d'une collègue.",
-  "explication": "GitHub garde une copie du dépôt. push envoie tes commits, clone fait une copie, pull récupère ceux des autres.",
+  "explication": "GitHub garde une copie du dépôt. push envoie les commits, clone fait une copie, pull récupère ceux des autres.",
   "etapes": [
    {
     "ligne": 2,
@@ -758,13 +758,13 @@
    },
    {
     "ligne": 10,
-    "texte": "tu le récupères (`pull`)",
+    "texte": "on le récupère (`pull`)",
     "court": "pull"
    }
   ]
  },
  "441": {
-  "phrase": "Mettre ton modèle en service : une API dans un conteneur, qui répond depuis ton ordinateur.",
+  "phrase": "Mettre le modèle en service : une API dans un conteneur, qui répond depuis l'ordinateur.",
   "explication": "Le modèle est entraîné une fois et enregistré. L'API le charge et répond. Docker emballe le tout, et la porte 8000 du mur mène à l'API.",
   "etapes": [
    {
@@ -800,7 +800,7 @@
  },
  "462": {
   "phrase": "Un pipeline qui remplit la base d'une seule commande : docker compose up.",
-  "explication": "Deux services sur le même réseau : la base `db`, et `etl` qui lit tes données et les charge dans la base en l'appelant par son nom.",
+  "explication": "Deux services sur le même réseau : la base `db`, et `etl` qui lit les données et les charge dans la base en l'appelant par son nom.",
   "etapes": [
    {
     "texte": "le service `db` (Postgres) qui tourne",
@@ -850,8 +850,8 @@
   ]
  },
  "802": {
-  "phrase": "Passer du dossier donnees à Telechargements, et viser des fichiers d'où que tu sois.",
-  "explication": ".. remonte d'un cran, ~ ramène chez toi, / commence un chemin absolu.",
+  "phrase": "Passer du dossier donnees à Telechargements, et viser des fichiers d'où qu'on soit.",
+  "explication": ".. remonte d'un cran, ~ ramène en local, / commence un chemin absolu.",
   "etapes": [
    {
     "ligne": 3,

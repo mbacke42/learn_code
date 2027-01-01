@@ -35,7 +35,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -45,7 +45,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -55,7 +55,7 @@
       "sans": "np n'existe pas."
     },
     "3": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -65,7 +65,7 @@
       "sans": "pd n'existe pas."
     },
     "4": {
-      "fr": "Importe matplotlib.",
+      "fr": "Importer matplotlib.",
       "morceaux": [
         [
           "plt",
@@ -75,7 +75,7 @@
       "sans": "pas de dessin."
     },
     "6": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -143,7 +143,7 @@
       "sans": "coupe n'existe pas."
     },
     "12": {
-      "fr": "Coupe dans le temps : le passé pour apprendre, la suite pour tester.",
+      "fr": "Couper dans le temps : le passé pour apprendre, la suite pour tester.",
       "morceaux": [
         [
           "X[:coupe]",
@@ -221,7 +221,7 @@
       "sans": "pas de prévision."
     },
     "19": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "mean_squared_error",
@@ -231,7 +231,7 @@
       "sans": "fit refuse."
     },
     "20": {
-      "fr": "Entraîne sur les fenêtres normalisées.",
+      "fr": "Entraîner sur les fenêtres normalisées.",
       "morceaux": [
         [
           "(X_train - moyenne) / ecart",
@@ -265,7 +265,7 @@
       "sans": "pas de comparaison."
     },
     "23": {
-      "fr": "Affiche la référence et le réseau.",
+      "fr": "Afficher la référence et le réseau.",
       "morceaux": [
         [
           "10.7",
@@ -276,10 +276,10 @@
           "environ, pour le réseau"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     },
     "24": {
-      "fr": "Dessine les 60 derniers jours réels.",
+      "fr": "Dessiner les 60 derniers jours réels.",
       "morceaux": [
         [
           "[-60:]",
@@ -289,7 +289,7 @@
       "sans": "pas de courbe réelle."
     },
     "25": {
-      "fr": "Dessine les prévisions des mêmes jours.",
+      "fr": "Dessiner les prévisions des mêmes jours.",
       "morceaux": [
         [
           "label",
@@ -299,7 +299,7 @@
       "sans": "pas de courbe prévue."
     },
     "26": {
-      "fr": "Ajoute la légende.",
+      "fr": "Ajouter la légende.",
       "morceaux": [
         [
           "legend",
@@ -309,7 +309,7 @@
       "sans": "on ne sait pas quelle courbe est laquelle."
     },
     "27": {
-      "fr": "Affiche le dessin.",
+      "fr": "Afficher le dessin.",
       "morceaux": [
         [
           "show",
@@ -402,7 +402,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la préparation de la série.",
+    "consigne": "Compléter la préparation de la série.",
     "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + ___] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:___], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, ___] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
     "trous": [
       {
@@ -428,7 +428,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, et son erreur est même très basse. Pourtant, il triche. Trouve pourquoi.",
+      "consigne": "Ce code tourne, et son erreur est même très basse. Pourtant, il triche. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=1)\nreference = np.mean(np.abs(X_test[:, -7] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
       "exercice": {
         "entrees": {
@@ -469,7 +469,7 @@
         "interdits": [
           [
             "train_test_split",
-            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
           ],
           [
             "(X_test|X|serie)\\.(mean|std)\\(\\)",
@@ -484,13 +484,13 @@
           }
         ],
         "hors_bornes": {
-          "erreur": "Le réseau ne fait pas mieux que la référence. Vérifie la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
+          "erreur": "Le réseau ne fait pas mieux que la référence. Vérifier la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
         },
         "bravo": "Réparé : une série se coupe dans le temps. Le test doit venir après l'entraînement."
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais sa référence est bien trop facile à battre. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais sa référence est bien trop facile à battre. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nkeras.utils.set_random_seed(1)\nserie = pd.read_csv(\"donnees/demande.csv\")[\"colis\"].values.astype(float)\nfenetre = 14\nX = np.array([serie[i:i + fenetre] for i in range(len(serie) - fenetre)])\ny = serie[fenetre:]\ncoupe = int(len(X) * 0.8)\nX_train, X_test, y_train, y_test = X[:coupe], X[coupe:], y[:coupe], y[coupe:]\nreference = np.mean(np.abs(X_test[:, -1] - y_test))\nmoyenne, ecart = X_train.mean(), X_train.std()\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(fenetre,)))\nmodel.add(keras.layers.Dense(32, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"mean_squared_error\", optimizer=\"adam\")\nmodel.fit((X_train - moyenne) / ecart, (y_train - moyenne) / ecart, epochs=40, batch_size=32, validation_split=0.2)\nprevus = model.predict((X_test - moyenne) / ecart).ravel() * ecart + moyenne\nerreur = np.mean(np.abs(prevus - y_test))\nprint(reference, erreur)\nplt.plot(y_test[-60:], label=\"réel\")\nplt.plot(prevus[-60:], label=\"prévu\")\nplt.legend()\nplt.show()",
       "exercice": {
         "entrees": {
@@ -531,7 +531,7 @@
         "interdits": [
           [
             "train_test_split",
-            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+            "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
           ],
           [
             "(X_test|X|serie)\\.(mean|std)\\(\\)",
@@ -546,14 +546,14 @@
           }
         ],
         "hors_bornes": {
-          "erreur": "Le réseau ne fait pas mieux que la référence. Vérifie la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
+          "erreur": "Le réseau ne fait pas mieux que la référence. Vérifier la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
         },
         "bravo": "Réparé : la référence doit être la meilleure règle simple, sinon le réseau a l'air meilleur qu'il n'est."
       }
     }
   ],
   "ecrire": {
-    "consigne": "Essaie une fenêtre de 28 jours. Reprends le code de la leçon avec fenetre = 28, sans le dessin. Range la référence dans reference et l'erreur du réseau dans erreur, puis affiche-les.",
+    "consigne": "Essayer une fenêtre de 28 jours. Reprendre le code de la leçon avec fenetre = 28, sans le dessin. Ranger la référence dans reference et l'erreur du réseau dans erreur, puis les afficher.",
     "indices": [
       "fenetre = 28",
       "La référence reste X_test[:, -7] : 7 jours avant la réponse.",
@@ -598,7 +598,7 @@
       "interdits": [
         [
           "train_test_split",
-          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
         ],
         [
           "(X_test|X|serie)\\.(mean|std)\\(\\)",
@@ -607,7 +607,7 @@
       ],
       "erreurs": [],
       "hors_bornes": {
-        "erreur": "Le réseau ne fait pas mieux que la référence. Vérifie la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
+        "erreur": "Le réseau ne fait pas mieux que la référence. Vérifier la normalisation (avec la moyenne et l'écart-type de l'entraînement) et la sortie sans activation."
       },
       "bravo": "C'est juste : avec 28 jours, environ 8.7 colis d'erreur, contre 10.8 pour la référence. (Avec 14 jours : 9.1.)"
     }

@@ -50,7 +50,7 @@
    "sans": "moyenne n'existe pas."
   },
   "5": {
-   "fr": "Renvoie les trois résultats d'un coup.",
+   "fr": "Renvoyer les trois résultats d'un coup.",
    "morceaux": [
     [
      "return a, b, c",
@@ -64,7 +64,7 @@
    "sans": "la fonction renvoie None : la ligne d'appel plante, car il n'y a rien à déballer."
   },
   "7": {
-   "fr": "Appelle la fonction et déballe les trois valeurs dans trois noms.",
+   "fr": "Appeler la fonction et déballe les trois valeurs dans trois noms.",
    "morceaux": [
     [
      "mini, maxi, moy =",
@@ -84,7 +84,7 @@
    "sans": "l'écart ne s'affiche pas."
   },
   "9": {
-   "fr": "Affiche la moyenne.",
+   "fr": "Afficher la moyenne.",
    "morceaux": [
     [
      "moy",
@@ -153,7 +153,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète : la fonction donne ses trois résultats, et le programme les récupère.",
+  "consigne": "Compléter : la fonction donne ses trois résultats, et le programme les récupère.",
   "code": "def resume(retards):\n    plus_petit = min(retards)\n    plus_grand = max(retards)\n    moyenne = sum(retards) / len(retards)\n    ___ plus_petit, plus_grand, moyenne\n\n___, maxi, moy = resume([12, 0, 25, 7])\nprint(\"Écart :\", ___ - mini)\nprint(\"Moyenne :\", moy)",
   "trous": [
    {
@@ -179,7 +179,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code plante au moment d'additionner les deux coûts. Lis l'erreur, puis répare la fonction.",
+   "consigne": "Ce code plante au moment d'additionner les deux coûts. Lire l'erreur, puis réparer la fonction.",
    "code": "def cout(km):\n    print(km * 0.8)\n\ntotal = cout(100) + cout(50)\nprint(total)",
    "exercice": {
     "entrees": {},
@@ -230,7 +230,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris stats_tournee(distances), qui renvoie trois valeurs : la distance totale, le nombre d'arrêts et la distance moyenne. Récupère-les dans total, n et moy pour la tournée [95, 220, 110], puis affiche total.",
+  "consigne": "Écrire stats_tournee(distances), qui renvoie trois valeurs : la distance totale, le nombre d'arrêts et la distance moyenne. Les récupérer dans total, n et moy pour la tournée [95, 220, 110], puis afficher total.",
   "indices": [
    "La fin de la fonction : return total, n, total / n",
    "L'appel : total, n, moy = stats_tournee([95, 220, 110])"
@@ -246,7 +246,7 @@
     "total"
    ],
    "erreurs": [],
-   "bravo": "C'est juste : tes trois valeurs sont sorties de la fonction.",
+   "bravo": "C'est juste : les trois valeurs sont sorties de la fonction.",
    "appels": [
     {
      "appel": "stats_tournee([95, 220, 110])",

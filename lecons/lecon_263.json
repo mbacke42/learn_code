@@ -4,14 +4,14 @@
   "etape": 6,
   "numero": 3,
   "type": "projet",
-  "attente": "UMAP se prépare : compte 10 à 20 secondes à chaque exécution…",
+  "attente": "UMAP se prépare : compter 10 à 20 secondes à chaque exécution…",
   "titre": "Mini-projet : la carte des véhicules",
   "intro": "Neuf capteurs, 300 trajets, et une question : combien de familles de véhicules se cachent dans ces chiffres ?",
   "deja": "L'ACP, UMAP et DBSCAN.",
   "nouveau": "Comparer deux cartes avec des chiffres, puis compter les familles.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/capteurs.csv, garde tout sauf gamme et mets à la même échelle. Fais une ACP avec 2 axes, puis une carte UMAP avec n_neighbors=15, min_dist=0.1 et random_state=0. UMAP demande 10 à 20 secondes à chaque exécution.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/capteurs.csv, garder tout sauf gamme et mettre à la même échelle. Faire une ACP avec 2 axes, puis une carte UMAP avec n_neighbors=15, min_dist=0.1 et random_state=0. UMAP demande 10 à 20 secondes à chaque exécution.",
     "objectifs": [
       [
         "part",
@@ -31,7 +31,7 @@
       ]
     ],
     "indices": [
-      "Utilise deux noms différents : carte_acp et carte_umap.",
+      "Utiliser deux noms différents : carte_acp et carte_umap.",
       "trustworthiness prend Z, puis la carte, puis n_neighbors=10.",
       "DBSCAN se lance en dernier, avec model.fit(carte_umap). Le plus grand numéro, plus 1, donne le nombre de groupes."
     ],
@@ -44,11 +44,11 @@
         "confiance_umap",
         "nb_groupes"
       ],
-      "bravo": "Bravo, l'étape 6 est terminée : sans connaître les gammes, tu as retrouvé le bon nombre de familles. Garde un réflexe : des groupes trouvés sur une carte UMAP se vérifient toujours sur les données d'origine.",
+      "bravo": "Bravo, l'étape 6 est terminée : sans connaître les gammes, on a retrouvé le bon nombre de familles. Garder un réflexe : des groupes trouvés sur une carte UMAP se vérifient toujours sur les données d'origine.",
       "aides": {
         "part": "L'ACP se fait sur Z, avec 2 axes.",
-        "confiance_acp": "Compare Z et la carte de l'ACP.",
-        "confiance_umap": "Vérifie les trois réglages d'UMAP.",
+        "confiance_acp": "Comparer Z et la carte de l'ACP.",
+        "confiance_umap": "Vérifier les trois réglages d'UMAP.",
         "nb_groupes": "DBSCAN doit recevoir la carte UMAP, avec eps=1 et min_samples=5."
       },
       "affiche": [

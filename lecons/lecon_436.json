@@ -4,7 +4,7 @@
  "etape": 15,
  "numero": 2,
  "titre": "Comment écrire sa première API ?",
- "intro": "Une API FastAPI, c'est une application (app = FastAPI()) et des fonctions Python ordinaires. Au-dessus de chaque fonction, @app.get(\"/adresse\") ouvre un guichet : quand une question arrive à cette adresse, FastAPI appelle la fonction, et ce qu'elle renvoie part en JSON. Tu sais déjà écrire les fonctions : il reste à les brancher.",
+ "intro": "Une API FastAPI, c'est une application (app = FastAPI()) et des fonctions Python ordinaires. Au-dessus de chaque fonction, @app.get(\"/adresse\") ouvre un guichet : quand une question arrive à cette adresse, FastAPI appelle la fonction, et ce qu'elle renvoie part en JSON. On sait déjà écrire les fonctions : il reste à les brancher.",
  "deja": "Interroger une API (leçon précédente), écrire des fonctions qui renvoient, et le @ des décorateurs (Fondements, étape « Écrire ses fonctions »).",
  "nouveau": "FastAPI(), @app.get, et ce que devient ce que renvoie la fonction.",
  "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n\n@app.get(\"/sante\")\ndef sante():\n    return {\"ok\": True}\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)",
@@ -24,7 +24,7 @@
    "morceaux": [
     [
      "demander",
-     "comme curl ou ton navigateur"
+     "comme curl ou le navigateur"
     ]
    ],
    "sans": "demander n'existe pas."
@@ -40,7 +40,7 @@
    "sans": "les @app.get plantent."
   },
   "6": {
-   "fr": "Ouvre le guichet /sante. Le @ donne la fonction juste en dessous à app.get, qui l'enregistre.",
+   "fr": "Ouvrir le guichet /sante. Le @ donne la fonction juste en dessous à app.get, qui l'enregistre.",
    "morceaux": [
     [
      "@app.get",
@@ -128,10 +128,10 @@
    "morceaux": [
     [
      "404",
-     "FastAPI répond tout seul, aucune de tes fonctions n'est appelée"
+     "FastAPI répond tout seul, aucune des fonctions n'est appelée"
     ]
    ],
-   "sans": "tu ne vois pas le 404."
+   "sans": "on ne voit pas le 404."
   }
  },
  "deviner": [
@@ -193,7 +193,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète l'application et son premier guichet.",
+  "consigne": "Compléter l'application et son premier guichet.",
   "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = ___()\n\n___(\"/sante\")\ndef sante():\n    ___ {\"ok\": True}\n\n@app.get(\"/depots\")\ndef depots():\n    return [\"Reims\", \"Tagnon\"]\n\nprint(demander(app, \"/sante\").contenu)\nprint(demander(app, \"/depots\").contenu)\nprint(demander(app, \"/inconnu\").statut)",
   "trous": [
    {
@@ -265,7 +265,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris une API avec deux guichets : /vehicules renvoie {\"camions\": 12, \"utilitaires\": 5}, et /bonjour renvoie le texte \"Bonjour\". Affiche le contenu de /vehicules.",
+  "consigne": "Écrire une API avec deux guichets : /vehicules renvoie {\"camions\": 12, \"utilitaires\": 5}, et /bonjour renvoie le texte \"Bonjour\". Afficher le contenu de /vehicules.",
   "code": "from fastapi import FastAPI\nfrom web import demander\n\napp = FastAPI()\n",
   "indices": [
    "Pour chaque guichet : @app.get(\"/adresse\"), puis une fonction qui renvoie la réponse.",
@@ -279,7 +279,7 @@
     "camions"
    ],
    "erreurs": [],
-   "bravo": "C'est juste : ton API a deux guichets.",
+   "bravo": "C'est juste : l'API a deux guichets.",
    "appels": [
     {
      "appel": "demander(app, '/vehicules').contenu",

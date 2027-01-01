@@ -4,13 +4,13 @@
  "etape": 5,
  "numero": 2,
  "titre": "Que faire des cases vides ?",
- "intro": "Un chauffeur a oublié de noter son retard. Dans le tableau, la case est vide : Pandas l'appelle NaN. Tu peux enlever la ligne ou remplir la case, et les deux ont un prix.",
+ "intro": "Un chauffeur a oublié de noter son retard. Dans le tableau, la case est vide : Pandas l'appelle NaN. On peut enlever la ligne ou remplir la case, et les deux ont un prix.",
  "deja": "Ouvrir un fichier, filtrer, et remplacer une colonne.",
  "nouveau": "Compter les cases vides, enlever des lignes, remplir des cases, et choisir entre les deux.",
  "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nvides = releves.isna().sum()\ncomplet = releves.dropna()\nreleves[\"retard\"] = releves[\"retard\"].fillna(releves[\"retard\"].mean())\nprint(vides[\"retard\"], len(complet))",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -34,7 +34,7 @@
    "sans": "releves n'existe pas, et la ligne suivante plante."
   },
   "4": {
-   "fr": "Compte les cases vides de chaque colonne.",
+   "fr": "Compter les cases vides de chaque colonne.",
    "morceaux": [
     [
      "isna()",
@@ -48,7 +48,7 @@
    "sans": "vides n'existe pas, et print plante."
   },
   "5": {
-   "fr": "Garde seulement les lignes sans aucun trou.",
+   "fr": "Garder seulement les lignes sans aucun trou.",
    "morceaux": [
     [
      "dropna()",
@@ -66,7 +66,7 @@
    "morceaux": [
     [
      "fillna( )",
-     "remplit les trous avec ce que tu donnes"
+     "remplit les trous avec ce qu'on donne"
     ],
     [
      "mean()",
@@ -74,20 +74,20 @@
     ],
     [
      "le prix",
-     "ces deux valeurs sont inventées : il faut le dire quand tu présentes tes résultats"
+     "ces deux valeurs sont inventées : il faut le dire quand on présente les résultats"
     ]
    ],
    "sans": "les retards vides restent vides, mais le code marche."
   },
   "7": {
-   "fr": "Affiche le nombre de trous et le nombre de lignes complètes.",
+   "fr": "Afficher le nombre de trous et le nombre de lignes complètes.",
    "morceaux": [
     [
      "2 et 3",
      "2 retards manquants, 3 lignes complètes"
     ]
    ],
-   "sans": "tout est calculé, mais tu ne vois rien."
+   "sans": "tout est calculé, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -122,7 +122,7 @@
     ],
     [
      "On déclare ces livraisons à l'heure",
-     "Oui : le retard moyen baisse, à tort. Mets 0 seulement si vide veut vraiment dire zéro."
+     "Oui : le retard moyen baisse, à tort. Mettre 0 seulement si vide veut vraiment dire zéro."
     ],
     [
      "La colonne devient du texte",
@@ -201,7 +201,7 @@
  },
  "reparer": [
   {
-   "consigne": "On veut les retards en nombres entiers. Ce code plante à cause des trous : enlève d'abord les lignes sans retard.",
+   "consigne": "On veut les retards en nombres entiers. Ce code plante à cause des trous : enlever d'abord les lignes sans retard.",
    "code": "import pandas as pd\n\nreleves = pd.read_csv(\"donnees/releves.csv\")\nentiers = releves[\"retard\"].astype(int)\nprint(entiers)",
    "exercice": {
     "entrees": {},
@@ -360,7 +360,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/releves.csv dans releves. Compte les retards vides dans vides. Remplis-les avec la médiane des retards. Enlève ensuite les lignes où il reste un trou, dans propre. Affiche vides.",
+  "consigne": "Lire donnees/releves.csv dans releves. Compter les retards vides dans vides. Les remplir avec la médiane des retards. Enlever ensuite les lignes où il reste un trou, dans propre. Afficher vides.",
   "indices": [
    "vides = releves[\"retard\"].isna().sum(), avant de remplir.",
    "releves[\"retard\"] = releves[\"retard\"].fillna(releves[\"retard\"].median())",
@@ -430,10 +430,10 @@
     {
      "nom": "vides",
      "valeur": 0,
-     "message": "Tu comptes après avoir rempli. Compte les trous d'abord."
+     "message": "On compte après avoir rempli. Compter les trous d'abord."
     }
    ],
-   "bravo": "C'est juste : tu as compté avant de corriger, et c'est le bon ordre.",
+   "bravo": "C'est juste : on a compté avant de corriger, et c'est le bon ordre.",
    "fichiers": [
     "donnees/releves.csv"
    ]

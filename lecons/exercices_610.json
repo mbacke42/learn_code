@@ -1,7 +1,7 @@
 [
  {
   "titre": "La livraison 107",
-  "consigne": "Pose « Où en est la livraison 107 ? », exécute l'outil demandé, et range son résultat dans resultat. Affiche-le.",
+  "consigne": "Poser « Où en est la livraison 107 ? », exécute l'outil demandé, et ranger son résultat dans resultat. L'afficher.",
   "indice": "Comme les lignes 9 à 11 de la leçon.",
   "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\n",
   "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": \"Où en est la livraison 107 ?\"}], outils=[schema])\nresultat = OUTILS[reponse.outil[\"nom\"]](**reponse.outil[\"arguments\"])\nprint(resultat)",
@@ -24,11 +24,11 @@
  },
  {
   "titre": "Une question sans rapport",
-  "consigne": "Pose « Quelle heure est-il ? » avec le même outil. Range reponse.outil dans appel et reponse.texte dans texte. Affiche les deux.",
+  "consigne": "Poser « Quelle heure est-il ? » avec le même outil. Ranger reponse.outil dans appel et reponse.texte dans texte. Afficher les deux.",
   "indice": "Le modèle n'est pas obligé d'utiliser un outil.",
   "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\n",
   "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": \"Quelle heure est-il ?\"}], outils=[schema])\nappel = reponse.outil\ntexte = reponse.texte\nprint(appel, texte)",
-  "pourquoi": "Aucun outil ne convient : le modèle ne demande rien et le dit. Ton code doit toujours tester si reponse.outil vaut None avant de l'utiliser.",
+  "pourquoi": "Aucun outil ne convient : le modèle ne demande rien et le dit. Le code doit toujours tester si reponse.outil vaut None avant de l'utiliser.",
   "exercice": {
    "entrees": {},
    "attendus": {
@@ -45,7 +45,7 @@
  },
  {
   "titre": "Deux outils",
-  "consigne": "Ajoute un outil meteo(ville), qui renvoie {\"ville\": ville, \"temps\": \"pluie\"}, et son schéma (description : « Donne le temps qu'il fait dans une ville. », un paramètre ville de type texte). Pose « Quel temps fait-il à Reims ? » avec les deux outils, et range le nom de l'outil choisi dans choisi et ses arguments dans arguments.",
+  "consigne": "Ajouter un outil meteo(ville), qui renvoie {\"ville\": ville, \"temps\": \"pluie\"}, et son schéma (description : « Donne le temps qu'il fait dans une ville. », un paramètre ville de type texte). Poser « Quel temps fait-il à Reims ? » avec les deux outils, et ranger le nom de l'outil choisi dans choisi et ses arguments dans arguments.",
   "indice": "outils=[schema, schema_meteo]",
   "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\n",
   "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\ndef meteo(ville):\n    return {\"ville\": ville, \"temps\": \"pluie\"}\nschema_meteo = {\"nom\": \"meteo\", \"description\": \"Donne le temps qu'il fait dans une ville.\", \"parametres\": {\"ville\": \"texte\"}}\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": \"Quel temps fait-il à Reims ?\"}], outils=[schema, schema_meteo])\nchoisi = reponse.outil[\"nom\"]\narguments = reponse.outil[\"arguments\"]\nprint(choisi, arguments)",
@@ -68,7 +68,7 @@
  },
  {
   "titre": "Écrire la description automatiquement",
-  "consigne": "Recopier les paramètres à la main est source d'erreurs. Écris schema_de(fonction, description) qui construit le schéma à partir de la fonction : son nom (fonction.__name__), la description, et ses paramètres, avec le type lu dans les annotations grâce au dictionnaire TYPES (\"texte\" s'il n'y en a pas).",
+  "consigne": "Recopier les paramètres à la main est source d'erreurs. Écrire schema_de(fonction, description) qui construit le schéma à partir de la fonction : son nom (fonction.__name__), la description, et ses paramètres, avec le type lu dans les annotations grâce au dictionnaire TYPES (\"texte\" s'il n'y en a pas).",
   "indice": "inspect.signature(fonction).parameters.items() donne (nom, paramètre) ; p.annotation est le type écrit après les deux-points.",
   "code": "import inspect\nTYPES = {int: \"entier\", float: \"nombre\", str: \"texte\", bool: \"oui/non\"}\ndef statut_livraison(numero: int):\n    return numero\ndef meteo(ville: str, jours: int):\n    return ville\ndef prix(distance: float, express: bool):\n    return distance\n",
   "solution": "import inspect\nTYPES = {int: \"entier\", float: \"nombre\", str: \"texte\", bool: \"oui/non\"}\ndef statut_livraison(numero: int):\n    return numero\ndef meteo(ville: str, jours: int):\n    return ville\ndef prix(distance: float, express: bool):\n    return distance\ndef schema_de(fonction, description):\n    parametres = {}\n    for nom, p in inspect.signature(fonction).parameters.items():\n        parametres[nom] = TYPES.get(p.annotation, \"texte\")\n    return {\"nom\": fonction.__name__, \"description\": description, \"parametres\": parametres}\nprint(schema_de(meteo, \"Donne la météo.\"))",
@@ -120,7 +120,7 @@
  },
  {
   "titre": "Ce que coûtent les outils",
-  "consigne": "Décris au modèle deux outils de plus, inutiles pour la question (autres, dans le code de départ). Range dans ecart la différence de tokens d'entrée entre la même question posée avec les trois outils et avec le seul outil utile. Affiche-la.",
+  "consigne": "Décris au modèle deux outils de plus, inutiles pour la question (autres, dans le code de départ). Ranger dans ecart la différence de tokens d'entrée entre la même question posée avec les trois outils et avec le seul outil utile. L'afficher.",
   "indice": "trois.jetons_entree - un.jetons_entree",
   "code": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nautres = [{\"nom\": f\"outil_{i}\", \"description\": \"Un outil dont le modèle n'a pas besoin pour cette question, mais qu'on lui décrit quand même.\", \"parametres\": {\"x\": \"texte\"}} for i in range(2)]\nquestion = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\n",
   "solution": "import ia\ndef statut_livraison(numero):\n    statuts = {101: \"livrée\", 104: \"en route\", 107: \"en retard\"}\n    return {\"numero\": numero, \"statut\": statuts.get(numero, \"inconnue\")}\nschema = {\"nom\": \"statut_livraison\", \"description\": \"Donne le statut d'une livraison à partir de son numéro.\", \"parametres\": {\"numero\": \"entier\"}}\nOUTILS = {\"statut_livraison\": statut_livraison}\nllm = ia.LLM()\nautres = [{\"nom\": f\"outil_{i}\", \"description\": \"Un outil dont le modèle n'a pas besoin pour cette question, mais qu'on lui décrit quand même.\", \"parametres\": {\"x\": \"texte\"}} for i in range(2)]\nquestion = [{\"role\": \"user\", \"content\": \"Où en est la livraison 104 ?\"}]\nun = llm.repondre(messages=question, outils=[schema])\ntrois = llm.repondre(messages=question, outils=[schema] + autres)\necart = trois.jetons_entree - un.jetons_entree\nprint(un.jetons_entree, trois.jetons_entree, ecart)",
@@ -143,11 +143,11 @@
  },
  {
   "titre": "Vérifier les arguments",
-  "consigne": "Avant d'exécuter, on vérifie. Écris arguments_valides(appel, schema) : True si l'appel donne exactement les paramètres du schéma (ni plus, ni moins), avec le bon type (entier : un int qui n'est pas un booléen ; nombre : un int ou un float ; texte : un str), False sinon.",
+  "consigne": "Avant d'exécuter, on vérifie. Écrire arguments_valides(appel, schema) : True si l'appel donne exactement les paramètres du schéma (ni plus, ni moins), avec le bon type (entier : un int qui n'est pas un booléen ; nombre : un int ou un float ; texte : un str), False sinon.",
   "indice": "set(donnes) != set(attendus) repère un paramètre en trop ou en moins. Attention : True est aussi un int en Python.",
   "code": null,
   "solution": "def arguments_valides(appel, schema):\n    attendus = schema[\"parametres\"]\n    donnes = appel[\"arguments\"]\n    if set(donnes) != set(attendus):\n        return False\n    for nom, type_ in attendus.items():\n        v = donnes[nom]\n        if type_ == \"entier\" and not (isinstance(v, int) and not isinstance(v, bool)):\n            return False\n        if type_ == \"nombre\" and not (isinstance(v, (int, float)) and not isinstance(v, bool)):\n            return False\n        if type_ == \"texte\" and not isinstance(v, str):\n            return False\n    return True\nschema = {\"nom\": \"statut_livraison\", \"description\": \"…\", \"parametres\": {\"numero\": \"entier\"}}\nprint(arguments_valides({\"nom\": \"statut_livraison\", \"arguments\": {\"numero\": 104}}, schema))",
-  "pourquoi": "Un modèle peut envoyer \"104\" en texte, ou inventer un paramètre. Vérifier les arguments, c'est la première barrière avant ta base de données.",
+  "pourquoi": "Un modèle peut envoyer \"104\" en texte, ou inventer un paramètre. Vérifier les arguments, c'est la première barrière avant la base de données.",
   "exercice": {
    "entrees": {},
    "attendus": {},

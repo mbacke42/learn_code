@@ -1,7 +1,7 @@
 [
  {
   "titre": "Supprimer plusieurs conteneurs",
-  "consigne": "Lance trois conteneurs hello-world appelés a, b et c, puis supprime-les en une seule commande.",
+  "consigne": "Lancer trois conteneurs hello-world appelés a, b et c, puis les supprimer en une seule commande.",
   "indice": "docker rm accepte plusieurs noms à la suite.",
   "solution": "docker run --name a hello-world\ndocker run --name b hello-world\ndocker run --name c hello-world\ndocker rm a b c",
   "pourquoi": "docker rm a b c supprime les trois. Dans un vrai terminal, docker container prune supprime tous les conteneurs arrêtés d'un coup.",
@@ -12,7 +12,7 @@
    "requis": [
     [
      "docker rm (\\S+ ){2}\\S+",
-     "Supprime-les en une seule commande : docker rm suivi des trois noms."
+     "Les supprimer en une seule commande : docker rm suivi des trois noms."
     ]
    ]
   },
@@ -22,7 +22,7 @@
  },
  {
   "titre": "Arrêter puis supprimer",
-  "consigne": "Lance nginx en arrière-plan dans un conteneur appelé web.\nArrête-le, puis supprime-le, en deux commandes (sans -f).",
+  "consigne": "Lancer nginx en arrière-plan dans un conteneur appelé web.\nL'arrêter, puis le supprimer, en deux commandes (sans -f).",
   "indice": "docker stop web, puis docker rm web.",
   "solution": "docker run -d --name web nginx\ndocker stop web\ndocker rm web",
   "pourquoi": "stop laisse au programme le temps de finir proprement (10 secondes). rm -f coupe plus brutalement.",
@@ -33,21 +33,21 @@
    "interdits": [
     [
      "rm -f|rm --force",
-     "Sans -f : arrête-le d'abord avec docker stop."
+     "Sans -f : l'arrêter d'abord avec docker stop."
     ]
    ],
    "requis": [
     [
      "docker run -d --name web nginx",
-     "Commence par lancer web : docker run -d --name web nginx."
+     "Commencer par lancer web : docker run -d --name web nginx."
     ],
     [
      "docker stop web",
-     "Arrête web avec docker stop."
+     "Arrêter web avec docker stop."
     ],
     [
      "docker rm web",
-     "Puis supprime-le avec docker rm."
+     "Puis le supprimer avec docker rm."
     ]
    ]
   },
@@ -57,7 +57,7 @@
  },
  {
   "titre": "Un calcul qui ne laisse rien",
-  "consigne": "Avec python:3.12-slim, calcule 120 / 8 dans un conteneur qui disparaît tout seul.\nAffiche ensuite tous les conteneurs : la liste doit être vide.",
+  "consigne": "Avec python:3.12-slim, calcule 120 / 8 dans un conteneur qui disparaît tout seul.\nAfficher ensuite tous les conteneurs : la liste doit être vide.",
   "indice": "docker run --rm python:3.12-slim python -c \"print(120 / 8)\"",
   "solution": "docker run --rm python:3.12-slim python -c \"print(120 / 8)\"\ndocker ps -a",
   "pourquoi": "Pour un calcul qu'on lance une fois, --rm évite d'accumuler des conteneurs arrêtés.",

@@ -21,7 +21,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -31,7 +31,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge la mise à l'échelle.",
+      "fr": "Charger la mise à l'échelle.",
       "morceaux": [
         [
           "StandardScaler",
@@ -41,7 +41,7 @@
       "sans": "Python ne connaît pas StandardScaler."
     },
     "3": {
-      "fr": "Charge l'ACP.",
+      "fr": "Charger l'ACP.",
       "morceaux": [
         [
           "PCA",
@@ -61,7 +61,7 @@
       "sans": "il n'y a aucune donnée, et la ligne suivante plante."
     },
     "6": {
-      "fr": "Garde les neuf mesures, sans la gamme.",
+      "fr": "Garder les neuf mesures, sans la gamme.",
       "morceaux": [
         [
           "drop(columns=\"gamme\")",
@@ -89,7 +89,7 @@
       "sans": "Z n'existe pas, et la suite plante."
     },
     "8": {
-      "fr": "Demande deux axes.",
+      "fr": "Demander deux axes.",
       "morceaux": [
         [
           "n_components=2",
@@ -99,7 +99,7 @@
       "sans": "acp n'existe pas, et la ligne suivante plante."
     },
     "9": {
-      "fr": "Cherche l'angle qui étale le plus les points.",
+      "fr": "Chercher l'angle qui étale le plus les points.",
       "morceaux": [
         [
           "le curseur",
@@ -117,7 +117,7 @@
       "sans": "l'ACP reste vide, et la ligne suivante plante."
     },
     "10": {
-      "fr": "Calcule la part d'information gardée.",
+      "fr": "Calculer la part d'information gardée.",
       "morceaux": [
         [
           "explained_variance_ratio_",
@@ -131,21 +131,21 @@
       "sans": "part n'existe pas, et print plante."
     },
     "11": {
-      "fr": "Affiche cette part, entre 0 et 1.",
+      "fr": "Afficher cette part, entre 0 et 1.",
       "morceaux": [
         [
           "0.6",
           "on garde 60 % : utile, mais il manque des choses"
         ]
       ],
-      "sans": "le calcul est fait, mais tu ne vois rien."
+      "sans": "le calcul est fait, mais on ne voit rien."
     }
   },
   "deviner": [
     {
       "avant": "Tu photographies une girafe pour que ton ami la reconnaisse.",
       "ligne": "PCA(n_components=2)",
-      "question": "Quel angle choisis-tu ?",
+      "question": "Quel angle choisit-on ?",
       "choix": [
         [
           "De face",
@@ -193,7 +193,7 @@
         ],
         [
           "Non, pas beaucoup",
-          "Oui : sans lien entre les colonnes, il n'y a rien à résumer. Tu le verras dans l'exercice « Écrire »."
+          "Oui : sans lien entre les colonnes, il n'y a rien à résumer. On le verra dans l'exercice « Écrire »."
         ],
         [
           "Elle plantera",
@@ -205,7 +205,7 @@
     {
       "avant": "Que représente le premier axe de l'ACP ?",
       "ligne": "acp.components_[0]",
-      "question": "Choisis la bonne réponse.",
+      "question": "Choisir la bonne réponse.",
       "choix": [
         [
           "La première colonne de X",
@@ -224,7 +224,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'ACP, avec 3 axes.",
+    "consigne": "Compléter l'ACP, avec 3 axes.",
     "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\ndf = pd.read_csv(\"donnees/capteurs.csv\")\nX = df.drop(columns=\"gamme\")\nZ = ___().fit_transform(X)\nacp = PCA(___=3)\ncarte = acp.fit_transform(___)\npart = acp.explained_variance_ratio_.sum()\nprint(part)",
     "trous": [
       {
@@ -250,7 +250,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\ndf = pd.read_csv(\"donnees/capteurs.csv\")\nX = df\nZ = StandardScaler().fit_transform(X)\nacp = PCA(n_components=2)\ncarte = acp.fit_transform(Z)\npart = acp.explained_variance_ratio_.sum()\nprint(part)",
       "exercice": {
         "groupes": true,
@@ -260,12 +260,12 @@
         ],
         "bravo": "Réparé : la gamme est du texte, l'ACP ne calcule qu'avec des nombres.",
         "aides": {
-          "part": "Vérifie la mise à l'échelle, puis n_components."
+          "part": "Vérifier la mise à l'échelle, puis n_components."
         }
       }
     },
     {
-      "consigne": "Celui-ci annonce 99 % d'information gardée. C'est trop beau : trouve pourquoi.",
+      "consigne": "Celui-ci annonce 99 % d'information gardée. C'est trop beau : trouver pourquoi.",
       "code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\ndf = pd.read_csv(\"donnees/capteurs.csv\")\nX = df.drop(columns=\"gamme\")\nZ = X.values\nacp = PCA(n_components=2)\ncarte = acp.fit_transform(Z)\npart = acp.explained_variance_ratio_.sum()\nprint(part)",
       "exercice": {
         "groupes": true,
@@ -281,7 +281,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Avec donnees/risques.csv, garde toutes les colonnes sauf retard, mets-les à la même échelle, puis fais une ACP avec 3 axes. Range la part d'information gardée dans part, puis affiche-la.",
+    "consigne": "Avec donnees/risques.csv, garder toutes les colonnes sauf retard, les mettre à la même échelle, puis faire une ACP avec 3 axes. Ranger la part d'information gardée dans part, puis l'afficher.",
     "indices": [
       "X = df.drop(columns=\"retard\")",
       "Z = StandardScaler().fit_transform(X)",
@@ -295,7 +295,7 @@
       ],
       "bravo": "C'est juste : trois axes sur cinq gardent environ 63 %, à peine plus que 3 divisé par 5. Ces colonnes n'ont presque aucun lien entre elles, donc l'ACP ne peut pas les résumer.",
       "aides": {
-        "part": "Vérifie la mise à l'échelle, puis n_components."
+        "part": "Vérifier la mise à l'échelle, puis n_components."
       }
     }
   }

@@ -23,10 +23,10 @@
      "un commit par ligne"
     ]
    ],
-   "sans": "tu ne sais pas quel commit annuler."
+   "sans": "on ne sait pas quel commit annuler."
   },
   "2": {
-   "fr": "Crée un nouveau commit, « Revert … », qui retire la ligne ajoutée par le dernier commit. Rien n'est effacé de l'historique.",
+   "fr": "Créer un nouveau commit, « Revert … », qui retire la ligne ajoutée par le dernier commit. Rien n'est effacé de l'historique.",
    "morceaux": [
     [
      "git revert HEAD",
@@ -42,7 +42,7 @@
   "3": {
    "fr": "La ligne print(...mean()) a disparu du script.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas l'effet du revert."
+   "sans": "on ne vérifie pas l'effet du revert."
   },
   "4": {
    "fr": "On ajoute un nouveau calcul.",
@@ -60,7 +60,7 @@
    "sans": "il n'y aurait pas de faute à corriger."
   },
   "6": {
-   "fr": "Corrige le message du dernier commit. Git remplace ce commit par un nouveau, avec un nouvel identifiant.",
+   "fr": "Corriger le message du dernier commit. Git remplace ce commit par un nouveau, avec un nouvel identifiant.",
    "morceaux": [
     [
      "--amend",
@@ -81,7 +81,7 @@
      "seulement les 3 derniers"
     ]
    ],
-   "sans": "tu ne vérifies pas le résultat."
+   "sans": "on ne vérifie pas le résultat."
   }
  },
  "deviner": [
@@ -132,7 +132,7 @@
    "choix": [
     [
      "Oui : le commit n'est pas encore partagé, le corriger ne gêne personne",
-     "Oui : --amend remplace le dernier commit. Tant qu'il est seulement chez toi, c'est parfait."
+     "Oui : --amend remplace le dernier commit. Tant qu'il est seulement en local, c'est parfait."
     ],
     [
      "Non, jamais",
@@ -147,7 +147,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : annuler le dernier commit, puis corriger un message.",
+  "consigne": "Remplir ce qui manque : annuler le dernier commit, puis corriger un message.",
   "code": "git log --oneline\ngit ___ --no-edit HEAD\ncat analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraison\"\ngit commit --___ -m \"Compte les livraisons\"\ngit log --oneline -n 3",
   "trous": [
    {
@@ -163,11 +163,11 @@
     "indice": "Deuxième trou : l'option qui refait le dernier commit."
    }
   ],
-  "bravo": "C'est juste : annuler sans danger, et corriger tant que c'est encore chez toi."
+  "bravo": "C'est juste : annuler sans danger, et corriger tant que c'est encore en local."
  },
  "reparer": [
   {
-   "consigne": "Ce code refuse de corriger le message. Lis l'erreur.",
+   "consigne": "Ce code refuse de corriger le message. Lire l'erreur.",
    "code": "git log --oneline\ngit revert --no-edit HEAD\ncat analyse.py\necho \"print(len(df))\" >> analyse.py\ngit commit -am \"Compte les livraison\"\ngit commit --ammend -m \"Compte les livraisons\"\ngit log --oneline -n 3",
    "exercice": {
     "git": true,
@@ -181,7 +181,7 @@
   "indices": [
    "Un nouveau commit qui fait l'inverse : git revert.",
    "git revert --no-edit HEAD",
-   "Termine par cat analyse.py."
+   "Terminer par cat analyse.py."
   ],
   "exercice": {
    "git": true,

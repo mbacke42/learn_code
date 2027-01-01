@@ -87,7 +87,7 @@
      "la table existe, vide"
     ]
    ],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   },
   "8": {
    "fr": "Cette fois, les volumes sont supprimés aussi : les données sont perdues pour de bon.",
@@ -107,7 +107,7 @@
      "pour vérifier"
     ]
    ],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   }
  },
  "deviner": [
@@ -122,7 +122,7 @@
     ],
     [
      "down -v",
-     "Non : tu perdrais les données."
+     "Non : on perdrait les données."
     ],
     [
      "rm -f",
@@ -173,7 +173,7 @@
   }
  ],
  "completer": {
-  "consigne": "Lance le projet, puis supprime tout, volumes compris.",
+  "consigne": "Lancer le projet, puis supprimer tout, volumes compris.",
   "code": "docker compose ___ -d\ndocker compose ___ -v",
   "trous": [
    {
@@ -222,7 +222,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lance le projet en arrière-plan, affiche les messages du service base, puis supprime conteneurs et réseau en gardant les données. Vérifie avec la liste des volumes.",
+  "consigne": "Lancer le projet en arrière-plan, affiche les messages du service base, puis supprimer conteneurs et réseau en gardant les données. Vérifier avec la liste des volumes.",
   "indices": [
    "docker compose logs base",
    "docker compose down, sans -v",

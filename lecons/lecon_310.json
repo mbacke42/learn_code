@@ -9,8 +9,8 @@
   "deja": "Nettoyer, joindre, regrouper, et choisir ses partitions.",
   "nouveau": "Enregistrer un résultat au format Parquet, et le relire pour le vérifier.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "1 : nettoie brut, comme à l'étape « PySpark : les bases » (lignes répétées, poids en nombres, puis lignes avec un trou). 2 : ajoute l'agence de chaque ville, sans perdre de colis et sans shuffle. 3 : calcule le retard moyen et le nombre de colis de chaque agence. 4 : enregistre ce résultat dans resultats/par_agence, au format Parquet, qui garde les types et se lit vite. 5 : relis-le pour vérifier. L'écriture est nouvelle : par_agence.write.mode(\"overwrite\").parquet(\"resultats/par_agence\"). Le mot overwrite remplace l'ancien résultat.",
+    "titre": "À faire",
+    "consigne": "1 : nettoyer brut, comme à l'étape « PySpark : les bases » (lignes répétées, poids en nombres, puis lignes avec un trou). 2 : ajouter l'agence de chaque ville, sans perdre de colis et sans shuffle. 3 : calculer le retard moyen et le nombre de colis de chaque agence. 4 : enregistrer ce résultat dans resultats/par_agence, au format Parquet, qui garde les types et se lit vite. 5 : le relire pour vérifier. L'écriture est nouvelle : par_agence.write.mode(\"overwrite\").parquet(\"resultats/par_agence\"). Le mot overwrite remplace l'ancien résultat.",
     "code": "from pyspark.sql import SparkSession, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nbrut = spark.read.csv(\"donnees/brut\", header=True, inferSchema=True)\nvilles = spark.read.csv(\"donnees/villes.csv\", header=True, inferSchema=True)\nbrut.show()\n",
     "objectifs": [
       [
@@ -253,7 +253,7 @@
         "lignes"
       ],
       "erreurs": [],
-      "bravo": "Bravo, tu as terminé le module PySpark. Ta chaîne marche aussi avec d'autres fichiers : je l'ai essayée.",
+      "bravo": "Bravo, on a terminé le module PySpark. La chaîne marche aussi avec d'autres fichiers : c'est vérifiée.",
       "fichiers": [
         "donnees/brut",
         "donnees/villes.csv",

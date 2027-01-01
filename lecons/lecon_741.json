@@ -134,7 +134,7 @@
   {
    "avant": "La tâche rapport échoue.",
    "ligne": "Faut-il relancer tout le pipeline ?",
-   "question": "Qu'en penses-tu ?",
+   "question": "Qu'en pense-t-on ?",
    "choix": [
     [
      "Oui, toujours tout",
@@ -153,7 +153,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le calcul de l'ordre.",
+  "consigne": "Compléter le calcul de l'ordre.",
   "code": "TACHES = {\"extraire_clients\": [], \"extraire_livraisons\": [], \"controler\": [\"extraire_livraisons\"], \"charger\": [\"extraire_clients\", \"controler\"], \"rapport\": [\"charger\"]}\n\ndef ordre(taches):\n    fait = []\n    ___ len(fait) < len(taches):\n        prets = [nom for nom, avant in taches.items() if nom not in fait and ___(a in fait for a in avant)]\n        if ___ prets:\n            raise ValueError(\"dépendances en boucle\")\n        fait = fait ___ prets\n    return fait\n\nplan = ordre(TACHES)\nprint(plan)",
   "trous": [
    {
@@ -181,11 +181,11 @@
     "indice": "On ajoute la vague à la suite de fait : quel signe ?"
    }
   ],
-  "bravo": "C'est juste : tu as écrit le cœur d'un orchestrateur."
+  "bravo": "C'est juste : on a écrit le cœur d'un orchestrateur."
  },
  "reparer": [
   {
-   "consigne": "pretes(taches, fait) renvoie aussi des tâches dont une dépendance n'a pas tourné. Répare la condition : il faut toutes les dépendances, pas une seule.",
+   "consigne": "pretes(taches, fait) renvoie aussi des tâches dont une dépendance n'a pas tourné. Réparer la condition : il faut toutes les dépendances, pas une seule.",
    "code": "\ndef pretes(taches, fait):\n    return [nom for nom, avant in taches.items() if nom not in fait and any(a in fait for a in avant)]\n",
    "exercice": {
     "entrees": {},
@@ -219,7 +219,7 @@
    }
   },
   {
-   "consigne": "Avec des dépendances en boucle, ordre tourne 100 fois pour rien et renvoie une liste incomplète, sans prévenir. Ajoute la vérification qui lève une ValueError quand aucune tâche n'est prête.",
+   "consigne": "Avec des dépendances en boucle, ordre tourne 100 fois pour rien et renvoie une liste incomplète, sans prévenir. Ajouter la vérification qui lève une ValueError quand aucune tâche n'est prête.",
    "code": "\ndef ordre(taches):\n    fait = []\n    tours = 0\n    while len(fait) < len(taches) and tours < 100:\n        tours = tours + 1\n        prets = [nom for nom, avant in taches.items() if nom not in fait and all(a in fait for a in avant)]\n        fait = fait + prets\n    return fait\n",
    "exercice": {
     "entrees": {},
@@ -255,10 +255,10 @@
   }
  ],
  "ecrire": {
-  "consigne": "Écris vagues(taches) : comme ordre, mais elle renvoie la liste des vagues (chaque vague est la liste des tâches prêtes ensemble), et lève une ValueError en cas de boucle.",
+  "consigne": "Écrire vagues(taches) : comme ordre, mais elle renvoie la liste des vagues (chaque vague est la liste des tâches prêtes ensemble), et lève une ValueError en cas de boucle.",
   "code": "\ndef vagues(taches):\n    pass\n",
   "indices": [
-   "Reprends ordre, avec une liste groupes en plus.",
+   "Reprendre ordre, avec une liste groupes en plus.",
    "À chaque tour : groupes.append(prets), puis fait = fait + prets.",
    "return groupes"
   ],

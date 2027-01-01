@@ -1,7 +1,7 @@
 [
  {
   "titre": "Le poids négatif",
-  "consigne": "Écris test_negatif : verifier_poids(-1) doit lever une ValueError.",
+  "consigne": "Écrire test_negatif : verifier_poids(-1) doit lever une ValueError.",
   "indice": "with pytest.raises(ValueError):",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-1)\n",
@@ -23,7 +23,7 @@
  },
  {
   "titre": "Le bon message",
-  "consigne": "Écris test_trop_lourd : verifier_poids(3000) lève une ValueError dont le message contient « trop lourd ».",
+  "consigne": "Écrire test_trop_lourd : verifier_poids(3000) lève une ValueError dont le message contient « trop lourd ».",
   "indice": "pytest.raises(ValueError, match=\"trop lourd\")",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_trop_lourd():\n    with pytest.raises(ValueError, match=\"trop lourd\"):\n        verifier_poids(3000)\n",
@@ -49,7 +49,7 @@
  },
  {
   "titre": "La limite autorisée",
-  "consigne": "2000 kg tout pile est autorisé. Écris test_pile_2000 : verifier_poids(2000) renvoie 2000, sans erreur.",
+  "consigne": "2000 kg tout pile est autorisé. Écrire test_pile_2000 : verifier_poids(2000) renvoie 2000, sans erreur.",
   "indice": "assert verifier_poids(2000) == 2000",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_pile_2000():\n    assert verifier_poids(2000) == 2000\n",
@@ -70,8 +70,8 @@
   "niveau": "Entraînement"
  },
  {
-  "titre": "Ajoute l'erreur",
-  "consigne": "lire_minutes(texte) transforme « 15 » en 15. Elle doit lever une ValueError quand le texte est vide. Le test est écrit : complète la fonction.",
+  "titre": "Ajouter l'erreur",
+  "consigne": "lire_minutes(texte) transforme « 15 » en 15. Elle doit lever une ValueError quand le texte est vide. Le test est écrit : compléter la fonction.",
   "indice": "if texte == \"\": raise ValueError(\"texte vide\")",
   "code": "import pytest\n\n\ndef lire_minutes(texte):\n    return int(texte)\n\n\ndef test_vide():\n    with pytest.raises(ValueError, match=\"vide\"):\n        lire_minutes(\"\")\n",
   "solution": "import pytest\n\n\ndef lire_minutes(texte):\n    if texte == \"\":\n        raise ValueError(\"texte vide\")\n    return int(texte)\n\n\ndef test_vide():\n    with pytest.raises(ValueError, match=\"vide\"):\n        lire_minutes(\"\")\n",
@@ -87,7 +87,7 @@
  },
  {
   "titre": "Le bon type d'erreur",
-  "consigne": "diviser_tournee(colis, camions) doit lever une ValueError quand il n'y a aucun camion (au lieu de la ZeroDivisionError de Python). Écris la fonction et son test.",
+  "consigne": "diviser_tournee(colis, camions) doit lever une ValueError quand il n'y a aucun camion (au lieu de la ZeroDivisionError de Python). Écrire la fonction et son test.",
   "indice": "if camions == 0: raise ValueError(\"aucun camion\") ; return colis / camions",
   "code": "import pytest\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef diviser_tournee(colis, camions):\n    if camions == 0:\n        raise ValueError(\"aucun camion\")\n    return colis / camions\n\n\ndef test_aucun_camion():\n    with pytest.raises(ValueError):\n        diviser_tournee(10, 0)\n",
@@ -103,7 +103,7 @@
  },
  {
   "titre": "Tous les bugs de verifier_poids",
-  "consigne": "Attrape les trois versions cassées de verifier_poids avec au moins 2 tests.",
+  "consigne": "Attraper les trois versions cassées de verifier_poids avec au moins 2 tests.",
   "indice": "Un test pour -5, un test avec match pour 5000.",
   "code": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef verifier_poids(poids):\n    if poids < 0:\n        raise ValueError(\"un poids ne peut pas être négatif\")\n    if poids > 2000:\n        raise ValueError(\"trop lourd pour un camion\")\n    return poids\n\n\ndef test_negatif():\n    with pytest.raises(ValueError):\n        verifier_poids(-5)\n\n\ndef test_trop_lourd():\n    with pytest.raises(ValueError, match=\"trop lourd\"):\n        verifier_poids(5000)\n",

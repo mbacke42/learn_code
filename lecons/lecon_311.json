@@ -10,7 +10,7 @@
   "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nfenetre = Window.partitionBy(\"chauffeur_id\").orderBy(F.col(\"prix\").desc())\nclassees = connues.withColumn(\"rang\", F.row_number().over(fenetre))\nmeilleures = classees.filter(F.col(\"rang\") == 1)\nmeilleures.select(\"chauffeur_id\", \"id\", \"prix\").show()",
   "explications": {
     "1": {
-      "fr": "Charge Spark, l'outil des fenêtres et les fonctions sur les colonnes.",
+      "fr": "Charger Spark, l'outil des fenêtres et les fonctions sur les colonnes.",
       "morceaux": [
         [
           "Window",
@@ -24,7 +24,7 @@
       "sans": "SparkSession n'existe pas, et la ligne 3 plante."
     },
     "3": {
-      "fr": "Démarre Spark, ou reprend celui qui tourne déjà.",
+      "fr": "Démarrer Spark, ou reprend celui qui tourne déjà.",
       "morceaux": [
         [
           "getOrCreate()",
@@ -44,7 +44,7 @@
       "sans": "livraisons n'existe pas, et la ligne suivante plante."
     },
     "5": {
-      "fr": "Garde les livraisons qui ont un chauffeur.",
+      "fr": "Garder les livraisons qui ont un chauffeur.",
       "morceaux": [
         [
           "isNotNull()",
@@ -98,7 +98,7 @@
       "sans": "classees n'existe pas, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Garde la première de chaque groupe.",
+      "fr": "Garder la première de chaque groupe.",
       "morceaux": [
         [
           "en Spark",
@@ -108,14 +108,14 @@
       "sans": "meilleures n'existe pas, et la dernière ligne plante."
     },
     "9": {
-      "fr": "Lance le calcul et affiche le résultat.",
+      "fr": "Lancer le calcul et afficher le résultat.",
       "morceaux": [
         [
           "show()",
           "l'action : tout le plan s'exécute ici"
         ]
       ],
-      "sans": "rien n'est calculé, et tu ne vois rien."
+      "sans": "rien n'est calculé, et on ne voit rien."
     }
   },
   "deviner": [
@@ -233,7 +233,7 @@
   },
   "reparer": [
     {
-      "consigne": "On veut le rang de chaque livraison chez son chauffeur, de la plus chère à la moins chère, puis par id. Spark refuse : lis l'explication.",
+      "consigne": "On veut le rang de chaque livraison chez son chauffeur, de la plus chère à la moins chère, puis par id. Spark refuse : lire l'explication.",
       "code": "from pyspark.sql import SparkSession, Window, functions as F\n\nspark = SparkSession.builder.getOrCreate()\nlivraisons = spark.read.csv(\"donnees/sql/livraisons.csv\", header=True, inferSchema=True)\nconnues = livraisons.filter(F.col(\"chauffeur_id\").isNotNull())\nclassees = connues.withColumn(\"rang\", F.row_number().over(Window.partitionBy(\"chauffeur_id\")))\nclassees.show()",
       "exercice": {
         "entrees": {},
@@ -934,11 +934,11 @@
     }
   ],
   "ecrire": {
-    "consigne": "Pour chaque client, trouve sa livraison la plus longue. À distance égale, le plus petit id passe en premier.\nFabrique longues, avec exactement les colonnes client_id, id, distance et nombre : le nombre total de livraisons de ce client.\nAffiche longues avec show.",
+    "consigne": "Pour chaque client, trouver sa livraison la plus longue. À distance égale, le plus petit id passe en premier.\nFabriquer longues, avec exactement les colonnes client_id, id, distance et nombre : le nombre total de livraisons de ce client.\nAfficher longues avec show.",
     "indices": [
       "Deux fenêtres : une avec orderBy pour le rang, une sans pour compter tout le groupe.",
       "F.count(\"*\").over(Window.partitionBy(\"client_id\"))",
-      "Calcule nombre avant de filtrer sur le rang : après le filtre, il ne reste qu'une ligne par client."
+      "Calculer nombre avant de filtrer sur le rang : après le filtre, il ne reste qu'une ligne par client."
     ],
     "exercice": {
       "entrees": {},
@@ -1026,7 +1026,7 @@
         "nombre"
       ],
       "erreurs": [],
-      "bravo": "C'est juste : tu as compté avant de filtrer, et c'est tout le piège.",
+      "bravo": "C'est juste : on a compté avant de filtrer, et c'est tout le piège.",
       "fichiers": [
         "donnees/sql/livraisons.csv"
       ]

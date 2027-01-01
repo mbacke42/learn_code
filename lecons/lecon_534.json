@@ -9,8 +9,8 @@
   "deja": "Toute l'étape 7, et l'arrêt anticipé (522).",
   "nouveau": "Mener une prévision de série de bout en bout, sans regarder l'avenir.",
   "ecrire": {
-    "titre": "À toi de jouer",
-    "consigne": "Avec donnees/demande.csv et keras.utils.set_random_seed(1) : 1) des fenêtres de 28 jours ; la réponse est le jour suivant. 2) Coupe dans le temps : les premiers 70 % des fenêtres pour l'entraînement, les 15 % suivants pour la validation, les 15 % derniers pour le test. 3) La référence sur le test : le même jour de la semaine passée (X_test[:, -7]). 4) Normalise avec la moyenne et l'écart-type de X_train, et donne aux fenêtres la forme (fenêtres, 28, 1). 5) Le réseau : GRU(16), puis Dense(1), mean_squared_error, adam. Entraîne jusqu'à 300 epochs par paquets de 32, avec la validation et EarlyStopping(monitor=\"val_loss\", patience=20, restore_best_weights=True). 6) Range l'erreur moyenne du réseau sur le test, en colis, dans erreur, et gain = 1 - erreur / reference.",
+    "titre": "À faire",
+    "consigne": "Avec donnees/demande.csv et keras.utils.set_random_seed(1) : 1) des fenêtres de 28 jours ; la réponse est le jour suivant. 2) Coupe dans le temps : les premiers 70 % des fenêtres pour l'entraînement, les 15 % suivants pour la validation, les 15 % derniers pour le test. 3) La référence sur le test : le même jour de la semaine passée (X_test[:, -7]). 4) Normalise avec la moyenne et l'écart-type de X_train, et donne aux fenêtres la forme (fenêtres, 28, 1). 5) Le réseau : GRU(16), puis Dense(1), mean_squared_error, adam. Entraîner jusqu'à 300 epochs par paquets de 32, avec la validation et EarlyStopping(monitor=\"val_loss\", patience=20, restore_best_weights=True). 6) Range l'erreur moyenne du réseau sur le test, en colis, dans erreur, et gain = 1 - erreur / reference.",
     "objectifs": [
       [
         "reference",
@@ -73,7 +73,7 @@
       "interdits": [
         [
           "train_test_split",
-          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Coupe avec X[:coupe] et X[coupe:]."
+          "Pour une série dans le temps, on ne mélange pas : on apprend sur le passé et on teste sur la suite. Couper avec X[:coupe] et X[coupe:]."
         ],
         [
           "(X_test|X|serie)\\.(mean|std)\\(\\)",
@@ -81,18 +81,18 @@
         ],
         [
           "validation_data\\s*=\\s*\\(\\s*\\w*\\(?\\s*X_test",
-          "La validation sert à arrêter l'entraînement : elle doit venir avant le test. Utilise X_val."
+          "La validation sert à arrêter l'entraînement : elle doit venir avant le test. Utiliser X_val."
         ]
       ],
       "requis": [
         [
           "restore_best_weights\\s*=\\s*True",
-          "Garde les poids de la meilleure epoch : restore_best_weights=True."
+          "Garder les poids de la meilleure epoch : restore_best_weights=True."
         ]
       ],
       "hors_bornes": {
-        "erreur": "Le réseau ne bat pas assez la référence. Vérifie le découpage dans le temps, la normalisation et l'arrêt anticipé.",
-        "gain": "Le gain sur la référence est trop faible : vérifie la préparation et l'arrêt anticipé."
+        "erreur": "Le réseau ne bat pas assez la référence. Vérifier le découpage dans le temps, la normalisation et l'arrêt anticipé.",
+        "gain": "Le gain sur la référence est trop faible : vérifier la préparation et l'arrêt anticipé."
       },
       "bravo": "C'est juste : la règle simple se trompe de 11.7 colis par jour, le GRU de 8.4, soit environ 29 % d'erreur en moins."
     }

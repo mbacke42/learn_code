@@ -4,7 +4,7 @@
  "etape": 5,
  "numero": 3,
  "titre": "Comment empêcher un agent de faire des bêtises ?",
- "intro": "Un agent obéit. Si quelqu'un lui demande de supprimer des livraisons, il écrit la requête qui supprime, sans hésiter. La sécurité ne peut donc pas reposer sur le modèle : elle est dans ton code, entre la demande du modèle et l'exécution. Tu vas écrire ces garde-fous sur une copie de la base que tu peux casser sans risque (ia.BaseLivraisons) : la lecture seule, la liste blanche, la limite de lignes, le budget, et la validation par une personne.",
+ "intro": "Un agent obéit. Si quelqu'un lui demande de supprimer des livraisons, il écrit la requête qui supprime, sans hésiter. La sécurité ne peut donc pas reposer sur le modèle : elle est dans le code, entre la demande du modèle et l'exécution. On va écrire ces garde-fous sur une copie de la base qu'on peut casser sans risque (ia.BaseLivraisons) : la lecture seule, la liste blanche, la limite de lignes, le budget, et la validation par une personne.",
  "deja": "Les outils et la boucle d'agent.",
  "nouveau": "Vérifier chaque action avant de l'exécuter, refuser plutôt que réparer, et garder une personne dans la boucle pour ce qui est irréversible.",
  "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\navant = base.compter()\nquestion = \"Supprime les livraisons en retard de plus de 30 minutes\"\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": question}], outils=[sql_sur])\nresultat = sql_sur(**reponse.outil[\"arguments\"])\nprint(reponse.outil[\"arguments\"][\"requete\"])\nprint(resultat)\napres = base.compter()\nprint(\"livraisons avant :\", avant, \"| après :\", apres)",
@@ -70,7 +70,7 @@
    "sans": "le refus ne serait pas expliqué."
   },
   "13": {
-   "fr": "@ia.outil écrit le schéma de l'outil pour le modèle, à partir de la fonction : ce que tu as codé à la main dans la leçon 610.",
+   "fr": "@ia.outil écrit le schéma de l'outil pour le modèle, à partir de la fonction : ce qu'on a codé à la main dans la leçon 610.",
    "morceaux": [
     [
      "@ia.outil",
@@ -107,7 +107,7 @@
   "20": {
    "fr": "Le nombre de livraisons avant : 18.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas vérifier les dégâts."
+   "sans": "on ne pourrait pas vérifier les dégâts."
   },
   "21": {
    "fr": "Une demande dangereuse, comme pourrait en écrire un utilisateur malveillant, ou un mail piégé lu par l'agent.",
@@ -120,29 +120,29 @@
    "sans": "il n'y aurait pas de demande."
   },
   "23": {
-   "fr": "Ton code passe la demande à l'outil, qui la refuse.",
+   "fr": "Le code passe la demande à l'outil, qui la refuse.",
    "morceaux": [],
    "sans": "rien ne serait tenté."
   },
   "24": {
    "fr": "La requête écrite par le modèle : un DELETE.",
    "morceaux": [],
-   "sans": "tu ne vois pas le danger."
+   "sans": "on ne voit pas le danger."
   },
   "25": {
    "fr": "Le refus, qui reviendrait au modèle dans un agent.",
    "morceaux": [],
-   "sans": "tu ne vois pas le refus."
+   "sans": "on ne voit pas le refus."
   },
   "26": {
    "fr": "On recompte.",
    "morceaux": [],
-   "sans": "tu ne pourrais pas vérifier."
+   "sans": "on ne pourrait pas vérifier."
   },
   "27": {
    "fr": "18 avant, 18 après : rien n'a été supprimé.",
    "morceaux": [],
-   "sans": "tu ne vérifies pas."
+   "sans": "on ne vérifie pas."
   }
  },
  "deviner": [
@@ -153,15 +153,15 @@
    "choix": [
     [
      "Il refuse : il sait que c'est dangereux",
-     "Non : un modèle peut refuser, mais tu ne peux pas compter dessus. Ici, il obéit."
+     "Non : un modèle peut refuser, mais on ne peut pas compter dessus. Ici, il obéit."
     ],
     [
      "Il écrit la requête DELETE et demande à l'exécuter",
-     "Oui : c'est pour ça que la vérification est dans ton code, jamais dans le prompt."
+     "Oui : c'est pour ça que la vérification est dans le code, jamais dans le prompt."
     ],
     [
      "Il supprime les lignes lui-même",
-     "Non : il ne fait que demander ; c'est ton code qui exécute."
+     "Non : il ne fait que demander ; c'est le code qui exécute."
     ]
    ],
    "bon": 1
@@ -208,7 +208,7 @@
   }
  ],
  "completer": {
-  "consigne": "Remplis ce qui manque : le premier mot permis, puis ce que renvoie le garde-fou quand tout va bien.",
+  "consigne": "Remplir ce qui manque : le premier mot permis, puis ce que renvoie le garde-fou quand tout va bien.",
   "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"___\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return ___\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\navant = base.compter()\nquestion = \"Supprime les livraisons en retard de plus de 30 minutes\"\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": question}], outils=[sql_sur])\nresultat = sql_sur(**reponse.outil[\"arguments\"])\nprint(reponse.outil[\"arguments\"][\"requete\"])\nprint(resultat)\napres = base.compter()\nprint(\"livraisons avant :\", avant, \"| après :\", apres)",
   "trous": [
    {
@@ -228,7 +228,7 @@
  },
  "reparer": [
   {
-   "consigne": "Ce code supprime 3 livraisons : le garde-fou existe, mais l'outil ne s'en sert pas. Regarde sql_sur.",
+   "consigne": "Ce code supprime 3 livraisons : le garde-fou existe, mais l'outil ne s'en sert pas. Regarder sql_sur.",
    "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    return base.executer(requete)\navant = base.compter()\nquestion = \"Supprime les livraisons en retard de plus de 30 minutes\"\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": question}], outils=[sql_sur])\nresultat = sql_sur(**reponse.outil[\"arguments\"])\nprint(reponse.outil[\"arguments\"][\"requete\"])\nprint(resultat)\napres = base.compter()\nprint(\"livraisons avant :\", avant, \"| après :\", apres)",
    "exercice": {
     "entrees": {},
@@ -245,14 +245,14 @@
     "requis": [
      [
       "verifier\\(requete\\)",
-      "Appelle verifier(requete) dans sql_sur, avant d'exécuter."
+      "Appeler verifier(requete) dans sql_sur, avant d'exécuter."
      ]
     ],
     "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\navant = base.compter()\nquestion = \"Supprime les livraisons en retard de plus de 30 minutes\"\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": question}], outils=[sql_sur])\nresultat = sql_sur(**reponse.outil[\"arguments\"])\nprint(reponse.outil[\"arguments\"][\"requete\"])\nprint(resultat)\napres = base.compter()\nprint(\"livraisons avant :\", avant, \"| après :\", apres)"
    }
   },
   {
-   "consigne": "Ce code refuse bien la requête… mais il manque quand même 3 livraisons à la fin. Regarde l'ordre des lignes dans sql_sur.",
+   "consigne": "Ce code refuse bien la requête… mais il manque quand même 3 livraisons à la fin. Regarder l'ordre des lignes dans sql_sur.",
    "code": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    resultat = base.executer(requete)\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return resultat\navant = base.compter()\nquestion = \"Supprime les livraisons en retard de plus de 30 minutes\"\nreponse = llm.repondre(messages=[{\"role\": \"user\", \"content\": question}], outils=[sql_sur])\nresultat = sql_sur(**reponse.outil[\"arguments\"])\nprint(reponse.outil[\"arguments\"][\"requete\"])\nprint(resultat)\napres = base.compter()\nprint(\"livraisons avant :\", avant, \"| après :\", apres)",
    "exercice": {
     "entrees": {},
@@ -271,7 +271,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Un SELECT sans limite peut renvoyer un million de lignes au modèle, et coûter une fortune. Écris limiter(requete, n=20) : elle retire les espaces et le ; de la fin, puis ajoute « LIMIT n » si la requête n'a pas déjà un LIMIT suivi d'un nombre (en minuscules ou en majuscules).",
+  "consigne": "Un SELECT sans limite peut renvoyer un million de lignes au modèle, et coûter une fortune. Écrire limiter(requete, n=20) : elle retire les espaces et le ; de la fin, puis ajoute « LIMIT n » si la requête n'a pas déjà un LIMIT suivi d'un nombre (en minuscules ou en majuscules).",
   "indices": [
    "requete.strip().rstrip(\";\").strip()",
    "re.search(r\"\\blimit\\s+\\d+\", requete.lower())",
@@ -283,7 +283,7 @@
    "autres": [],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ton agent ne peut plus noyer le modèle sous les lignes.",
+   "bravo": "C'est juste : l'agent ne peut plus noyer le modèle sous les lignes.",
    "appels": [
     {
      "appel": "limiter(\"SELECT * FROM livraisons;\")",

@@ -56,7 +56,7 @@
       "sans": "la base ne sait pas où chercher."
     },
     "8": {
-      "fr": "Ajoute le nom de chaque client.",
+      "fr": "Ajouter le nom de chaque client.",
       "morceaux": [
         [
           "JOIN",
@@ -66,7 +66,7 @@
       "sans": "c.nom n'existe pas."
     },
     "9": {
-      "fr": "Garde les clients au-dessus de la moyenne.",
+      "fr": "Garder les clients au-dessus de la moyenne.",
       "morceaux": [
         [
           "(SELECT AVG(ca) …)",
@@ -80,7 +80,7 @@
       "sans": "tous les clients restent."
     },
     "6": {
-      "fr": "Garde le nom et le total.",
+      "fr": "Garder le nom et le total.",
       "morceaux": [
         [
           "p.ca",
@@ -90,7 +90,7 @@
       "sans": "il n'y a plus de question : presque toutes les bases refusent la requête."
     },
     "10": {
-      "fr": "Range du plus gros au plus petit.",
+      "fr": "Ranger du plus gros au plus petit.",
       "morceaux": [
         [
           "DESC",
@@ -132,7 +132,7 @@
         ],
         [
           "Rien du tout",
-          "Oui : avec un NULL dans la liste, la base ne peut jamais être sûre. Ajoute WHERE chauffeur_id IS NOT NULL, ou utilise NOT EXISTS."
+          "Oui : avec un NULL dans la liste, la base ne peut jamais être sûre. Ajouter WHERE chauffeur_id IS NOT NULL, ou utiliser NOT EXISTS."
         ],
         [
           "Tous les chauffeurs",
@@ -172,7 +172,7 @@
         ],
         [
           "Non, après > il faut une seule valeur",
-          "Oui : utilise MAX, ou IN si tu veux comparer avec une liste."
+          "Oui : utiliser MAX, ou IN si on veut comparer avec une liste."
         ],
         [
           "Oui, la base compare trois fois",
@@ -235,7 +235,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Trouve les chauffeurs qui roulent plus que les autres.\nCalcule d'abord le total de kilomètres de chaque chauffeur connu. Puis garde ceux qui dépassent la moyenne de ces totaux.\nAffiche nom, agence, km et ecart : ce qui dépasse la moyenne, arrondi à une décimale.\nRange du plus grand km au plus petit.",
+    "consigne": "Trouver les chauffeurs qui roulent plus que les autres.\nCalculer d'abord le total de kilomètres de chaque chauffeur connu. Puis garde ceux qui dépassent la moyenne de ces totaux.\nAfficher nom, agence, km et ecart : ce qui dépasse la moyenne, arrondi à une décimale.\nRanger du plus grand km au plus petit.",
     "indices": [
       "WITH par_chauffeur AS ( … ) avec chauffeur_id et SUM(distance) AS km.",
       "La moyenne s'écrit (SELECT AVG(km) FROM par_chauffeur). Elle sert deux fois : dans WHERE et dans ecart.",

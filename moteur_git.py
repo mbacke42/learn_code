@@ -49,8 +49,8 @@ class Refus(Exception):
 
 
 def git_absent():
-    return Refus("Git n'est pas installé sur cet ordinateur, ou le terminal ne le trouve pas. Installe-le, puis relance l'application : "
-                 "Mac : tape « git » dans le Terminal, le Mac propose de l'installer ; Windows : « Git for Windows » sur https://git-scm.com/downloads ; "
+    return Refus("Git n'est pas installé sur cet ordinateur, ou le terminal ne le trouve pas. L'installer, puis relancer l'application : "
+                 "Mac : taper « git » dans le Terminal, le Mac propose de l'installer ; Windows : « Git for Windows » sur https://git-scm.com/downloads ; "
                  "Linux : sudo apt install git. Avec Docker (docker compose up --build), Git est déjà là.",
                  "git: command not found")
 
@@ -197,7 +197,7 @@ class Bac:
     # ---------- les chemins : tout reste dans le bac à sable ----------
     def chemin(self, arg, ecriture=False):
         if os.path.isabs(arg) or arg.startswith(("~", "\\")) or re.match(r"^[A-Za-z]:", arg) or "\\" in arg:
-            raise Refus("Ici, les chemins restent dans le dossier de la leçon : écris un nom relatif (README.md, donnees/ventes.csv…).", f"refusé : {arg}")
+            raise Refus("Ici, les chemins restent dans le dossier de la leçon : écrire un nom relatif (README.md, donnees/ventes.csv…).", f"refusé : {arg}")
         parts = [p for p in self.cwd.split("/") if p]
         for p in arg.split("/"):
             if p in ("", "."):
@@ -403,17 +403,17 @@ class Bac:
 # ---------- jouer une commande ----------
 def verifier_git(b, a):
     if not a:
-        raise Refus("git tout seul affiche l'aide. Écris la commande voulue : git init, git status, git add…", "usage: git [--version] [--help] …")
+        raise Refus("git tout seul affiche l'aide. Écrire la commande voulue : git init, git status, git add…", "usage: git [--version] [--help] …")
     if a[0] in ("--version", "version"):
         return
     if a[0].startswith("-"):
         if a[0] in INTERDITES or a[0].split("=")[0] in INTERDITES:
             raise Refus(f"L'option {a[0]} n'est pas permise dans l'appli.", f"refusé : git {a[0]}")
-        raise Refus("Écris la commande juste après git : git status, git add…", f"refusé : git {a[0]}")
+        raise Refus("Écrire la commande juste après git : git status, git add…", f"refusé : git {a[0]}")
     if a[0] not in SOUS:
         import difflib
         proches = difflib.get_close_matches(a[0], sorted(SOUS), n=1, cutoff=0.6)
-        raise Refus(f"« git {a[0]} » n'existe pas." + (f" Tu voulais peut-être git {proches[0]} ?" if proches else ""),
+        raise Refus(f"« git {a[0]} » n'existe pas." + (f" On voulait peut-être git {proches[0]} ?" if proches else ""),
                     f"git: '{a[0]}' is not a git command. See 'git --help'.")
     for x in a[1:]:
         if x.startswith("--") and x.split("=")[0] in INTERDITES:      # -c et -C ne sont dangereux qu'avant la commande (git -c …)
@@ -454,10 +454,10 @@ def jouer_fichiers(b, mots, heredoc):
             neuf = not os.path.exists(b.abs(rel))
             b.ecrire_fichier(rel, " ".join(a[:i]) + "\n", ajout=a[i] == ">>")
             if a[i] == ">>":
-                return f"Ajoute une ligne à la fin de {nom}" + (" (le fichier n'existait pas : il est créé)." if neuf else "."), [[">>", "ajoute à la fin du fichier"]], {nom}
-            return (f"Crée le fichier {nom}, avec cette ligne." if neuf else f"Remplace tout le contenu de {nom} par cette ligne."), [[">", "écrit dans le fichier (et remplace ce qu'il y avait)"]], {nom}
+                return f"Ajouter une ligne à la fin de {nom}" + (" (le fichier n'existait pas : il est créé)." if neuf else "."), [[">>", "ajoute à la fin du fichier"]], {nom}
+            return (f"Créer le fichier {nom}, avec cette ligne." if neuf else f"Remplacer tout le contenu de {nom} par cette ligne."), [[">", "écrit dans le fichier (et remplace ce qu'il y avait)"]], {nom}
         b.ecrire(" ".join(a) + "\n")
-        return "Affiche le texte.", [["echo", "affiche un texte"]], set()
+        return "Afficher le texte.", [["echo", "affiche un texte"]], set()
     if p == "cat":
         if not a:
             raise Refus("cat attend un nom de fichier.", "cat: missing operand")
@@ -483,13 +483,13 @@ def jouer_fichiers(b, mots, heredoc):
             raise Refus("mkdir attend un nom de dossier.", "mkdir: missing operand")
         for x in noms:
             os.makedirs(b.abs(b.chemin(x, ecriture=True)), exist_ok=True)
-        return f"Crée le dossier {' '.join(noms)}. Git ne garde pas les dossiers vides : seulement les fichiers qu'ils contiennent.", [["mkdir", "crée un dossier"]], set()
+        return f"Créer le dossier {' '.join(noms)}. Git ne garde pas les dossiers vides : seulement les fichiers qu'ils contiennent.", [["mkdir", "crée un dossier"]], set()
     if p == "touch":
         for x in a:
             rel = b.chemin(x, ecriture=True)
             if not os.path.exists(b.abs(rel)):
                 b.ecrire_fichier(rel, "")
-        return f"Crée le fichier vide {' '.join(a)}.", [["touch", "crée un fichier vide"]], set(a)
+        return f"Créer le fichier vide {' '.join(a)}.", [["touch", "crée un fichier vide"]], set(a)
     if p == "rm":
         noms = [x for x in a if not x.startswith("-")]
         if not noms:
@@ -504,7 +504,7 @@ def jouer_fichiers(b, mots, heredoc):
                 os.remove(b.abs(rel))
             else:
                 raise Refus(f"Il n'y a pas de fichier « {x} » ici.", f"rm: cannot remove '{x}': No such file or directory")
-        return f"Supprime {' '.join(noms)} de ton dossier. Git, lui, garde les versions déjà enregistrées dans les commits.", [["rm", "supprime un fichier du dossier"]], set(noms)
+        return f"Supprimer {' '.join(noms)} du dossier. Git, lui, garde les versions déjà enregistrées dans les commits.", [["rm", "supprime un fichier du dossier"]], set(noms)
     if p == "mv":
         noms = [x for x in a if not x.startswith("-")]
         if len(noms) != 2:
@@ -515,7 +515,7 @@ def jouer_fichiers(b, mots, heredoc):
         dest = os.path.join(b.abs(d), os.path.basename(b.abs(s))) if os.path.isdir(b.abs(d)) else b.abs(d)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         shutil.move(b.abs(s), dest)
-        return f"Renomme {noms[0]} en {noms[1]}. Pour Git, c'est un fichier supprimé et un nouveau, jusqu'au prochain git add.", [["mv", "renomme ou déplace"]], set(noms)
+        return f"Renommer {noms[0]} en {noms[1]}. Pour Git, c'est un fichier supprimé et un nouveau, jusqu'au prochain git add.", [["mv", "renomme ou déplace"]], set(noms)
     if p == "cd":
         cible = b.chemin(a[0] if a else b.dossier)
         if not os.path.isdir(b.abs(cible)):
@@ -530,42 +530,42 @@ def jouer_fichiers(b, mots, heredoc):
 
 # ---------- les messages de Git, en français ----------
 ERREURS = [
-    (r"not a git repository", "Ce dossier n'est pas (encore) un dépôt Git. Commence par git init, ou va dans le dossier du dépôt avec cd."),
+    (r"not a git repository", "Ce dossier n'est pas (encore) un dépôt Git. Commencer par git init, ou aller dans le dossier du dépôt avec cd."),
     (r"nothing to commit, working tree clean", "Rien à enregistrer : aucun fichier n'a changé depuis le dernier commit."),
-    (r"nothing added to commit but untracked files present", "La zone d'attente est vide : git commit n'enregistre que ce qui y est. Ajoute d'abord les fichiers avec git add."),
-    (r"no changes added to commit", "La zone d'attente est vide : tes modifications ne sont pas encore ajoutées. Fais git add avant git commit (ou git commit -a pour les fichiers déjà suivis)."),
+    (r"nothing added to commit but untracked files present", "La zone d'attente est vide : git commit n'enregistre que ce qui y est. Ajouter d'abord les fichiers avec git add."),
+    (r"no changes added to commit", "La zone d'attente est vide : les modifications ne sont pas encore ajoutées. Faire git add avant git commit (ou git commit -a pour les fichiers déjà suivis)."),
     (r"nothing to commit", "Rien à enregistrer : la zone d'attente est vide."),
-    (r"Aborting commit due to empty commit message", "Il manque le message du commit : écris git commit -m \"ce que tu as fait\"."),
-    (r"pathspec '([^']+)' did not match any files", "Git ne trouve pas de fichier « {0} » : vérifie son nom (majuscules comprises) avec ls."),
-    (r"pathspec '([^']+)' did not match any file\(s\) known to git", "Git ne connaît ni branche ni fichier « {0} ». Vérifie le nom avec git branch."),
+    (r"Aborting commit due to empty commit message", "Il manque le message du commit : écrire git commit -m \"ce qui a été fait\"."),
+    (r"pathspec '([^']+)' did not match any files", "Git ne trouve pas de fichier « {0} » : vérifier son nom (majuscules comprises) avec ls."),
+    (r"pathspec '([^']+)' did not match any file\(s\) known to git", "Git ne connaît ni branche ni fichier « {0} ». Vérifier le nom avec git branch."),
     (r"invalid reference: (\S+)", "Il n'y a pas de branche « {0} ». git branch montre celles qui existent ; git switch -c {0} la crée."),
     (r"a branch named '([^']+)' already exists", "La branche « {0} » existe déjà : git switch {0} pour y aller."),
-    (r"Your local changes to the following files would be overwritten", "Tu as des modifications pas encore enregistrées que cette commande écraserait. Fais d'abord un commit (ou git stash pour les mettre de côté)."),
-    (r"untracked working tree files would be overwritten", "Des fichiers non suivis de ton dossier seraient écrasés. Ajoute-les dans un commit, ou renomme-les."),
+    (r"Your local changes to the following files would be overwritten", "On a des modifications pas encore enregistrées que cette commande écraserait. Faire d'abord un commit (ou git stash pour les mettre de côté)."),
+    (r"untracked working tree files would be overwritten", "Des fichiers non suivis du dossier seraient écrasés. Les ajouter dans un commit, ou les renommer."),
     (r"You have not concluded your merge", "Une fusion est en cours : règle les conflits, puis git add et git commit pour la terminer (ou git merge --abort pour l'annuler)."),
     (r"Exiting because of an unresolved conflict|you need to resolve your current index first|Committing is not possible because you have unmerged files",
-     "Il reste un conflit : ouvre le fichier, garde la bonne version, enlève les marques <<<<<<< ======= >>>>>>>, puis git add et git commit."),
-    (r"not something we can merge", "Il n'y a rien de ce nom à fusionner : vérifie le nom de la branche avec git branch."),
+     "Il reste un conflit : ouvrir le fichier, garde la bonne version, enlève les marques <<<<<<< ======= >>>>>>>, puis git add et git commit."),
+    (r"not something we can merge", "Il n'y a rien de ce nom à fusionner : vérifier le nom de la branche avec git branch."),
     (r"refusing to merge unrelated histories", "Ces deux histoires n'ont aucun commit en commun : Git refuse de les mélanger."),
-    (r"has no upstream branch", "Cette branche n'est pas encore reliée à GitHub. La première fois : git push -u origin main (avec le nom de ta branche)."),
+    (r"has no upstream branch", "Cette branche n'est pas encore reliée à GitHub. La première fois : git push -u origin main (avec le nom de la branche)."),
     (r"\[rejected\].*\(fetch first\)|\[rejected\].*\(non-fast-forward\)|Updates were rejected",
-     "GitHub refuse : il a des commits que tu n'as pas encore. Récupère-les d'abord avec git pull, puis renvoie avec git push."),
+     "GitHub refuse : il a des commits qu'on n'a pas encore. Les récupérer d'abord avec git pull, puis renvoyer avec git push."),
     (r"does not appear to be a git repository|repository '[^']*' not found|Could not read from remote repository",
      "Ce dépôt n'existe pas sur GitHub, ou origin n'est pas réglé. git remote -v montre l'adresse enregistrée."),
     (r"remote (\S+) already exists", "Un serveur appelé « {0} » est déjà enregistré : git remote -v pour voir son adresse."),
-    (r"No such remote '?([^'\s]+)'?", "Aucun serveur ne s'appelle « {0} » : ajoute-le avec git remote add {0} <adresse>."),
+    (r"No such remote '?([^'\s]+)'?", "Aucun serveur ne s'appelle « {0} » : l'ajouter avec git remote add {0} <adresse>."),
     (r"src refspec (\S+) does not match any", "Il n'y a rien à envoyer sous le nom « {0} » : soit la branche n'existe pas, soit elle n'a encore aucun commit."),
-    (r"destination path '([^']+)' already exists", "Un dossier « {0} » existe déjà ici : clone ailleurs, ou donne un autre nom."),
+    (r"destination path '([^']+)' already exists", "Un dossier « {0} » existe déjà ici : cloner ailleurs, ou donner un autre nom."),
     (r"tag '([^']+)' already exists", "L'étiquette « {0} » existe déjà."),
     (r"You are on a branch yet to be born|does not have any commits yet|ambiguous argument 'HEAD'[:\s]",
-     "Il n'y a encore aucun commit : cette commande a besoin d'au moins un commit. Fais git add puis git commit."),
-    (r"ambiguous argument '([^']+)': unknown revision", "Git ne trouve pas « {0} » : ni un commit, ni une branche, ni un fichier. Pour le commit d'avant, écris HEAD~1 ; deux avant : HEAD~2."),
-    (r"unrecognized argument: (\S+)|unknown option [`']?([^`'\s]+)", "Git ne connaît pas l'option « {0} » : vérifie son orthographe (par exemple --oneline, --staged)."),
-    (r"Not a valid object name (\S+)", "Git ne trouve pas « {0} » : vérifie le nom (git log --oneline montre les commits, git branch les branches)."),
-    (r"Cannot delete branch '([^']+)' checked out", "Tu ne peux pas supprimer la branche « {0} » : tu es dessus. Va d'abord sur une autre avec git switch."),
-    (r"branch '([^']+)' is not fully merged", "La branche « {0} » a des commits qui ne sont pas encore fusionnés : les supprimer les perdrait. Fusionne-la, ou force avec -D si tu en es sûr."),
+     "Il n'y a encore aucun commit : cette commande a besoin d'au moins un commit. Faire git add puis git commit."),
+    (r"ambiguous argument '([^']+)': unknown revision", "Git ne trouve pas « {0} » : ni un commit, ni une branche, ni un fichier. Pour le commit d'avant, écrire HEAD~1 ; deux avant : HEAD~2."),
+    (r"unrecognized argument: (\S+)|unknown option [`']?([^`'\s]+)", "Git ne connaît pas l'option « {0} » : vérifier son orthographe (par exemple --oneline, --staged)."),
+    (r"Not a valid object name (\S+)", "Git ne trouve pas « {0} » : vérifier le nom (git log --oneline montre les commits, git branch les branches)."),
+    (r"Cannot delete branch '([^']+)' checked out", "On ne peut pas supprimer la branche « {0} » : on est dessus. Aller d'abord sur une autre avec git switch."),
+    (r"branch '([^']+)' is not fully merged", "La branche « {0} » a des commits qui ne sont pas encore fusionnés : les supprimer les perdrait. La fusionner, ou force avec -D si on en est sûr."),
     (r"is outside repository", "Ce fichier est en dehors du dépôt : Git ne suit que les fichiers de son dossier."),
-    (r"is in the middle of|already in progress", "Une opération est déjà en cours (fusion, revert…) : termine-la ou annule-la avec --abort."),
+    (r"is in the middle of|already in progress", "Une opération est déjà en cours (fusion, revert…) : la terminer ou annule-la avec --abort."),
     (r"Not possible to fast-forward", "Les deux branches ont avancé chacune de leur côté : il faut une vraie fusion."),
 ]
 LECTURE = {"status", "log", "diff", "show", "ls-files", "--version", "version", "blame", "shortlog", "reflog", "describe", "rev-parse", "cat-file"}
@@ -623,7 +623,7 @@ def expliquer(a, sortie, av, ap):
         ns = [d["nom"] for d in ap["dossier"] if d["etat"] == "non_suivi"]
         md = [d["nom"] for d in ap["dossier"] if d["etat"] in ("modifie", "supprime")]
         att = [d["nom"] for d in ap["attente"]]
-        bouts = [f"Tu es sur la branche {ap['tete']}." if ap["tete"] else "Tu n'es sur aucune branche (HEAD détachée)."]
+        bouts = [f"On est sur la branche {ap['tete']}." if ap["tete"] else "On n'est sur aucune branche (HEAD détachée)."]
         if not ap["commits"]:
             bouts.append("Aucun commit pour l'instant.")
         if ap["conflits"]:
@@ -635,7 +635,7 @@ def expliquer(a, sortie, av, ap):
         if ns:
             bouts.append(f"Non suivi (Git le voit, mais ne le garde pas) : {liste(ns)}.")
         if not (att or md or ns or ap["conflits"]):
-            bouts.append("Tout est enregistré : ton dossier est identique au dernier commit.")
+            bouts.append("Tout est enregistré : le dossier est identique au dernier commit.")
         return " ".join(bouts), [["git status", "où en sont les fichiers : la commande à taper tout le temps"], ["Untracked", "non suivi : Git ne le garde pas encore"],
                                  ["Changes to be committed", "dans la zone d'attente"], ["Changes not staged", "modifié, pas encore ajouté"]]
     if s == "add":
@@ -663,18 +663,18 @@ def expliquer(a, sortie, av, ap):
                 + ("C'est le premier : la branche main naît avec lui. " if premier else f"Il change : {liste(changes, 3)}. " if changes else "")
                 + f"La branche {ap['tete'] or '(détachée)'} avance dessus, et la zone d'attente est vide de nouveau."
                 + (" Avec -a, Git a d'abord ajouté tout seul les fichiers déjà suivis." if any("a" in o and not o.startswith("--") for o in opts) else ""))
-        return fr, [["git commit", "enregistre une photo de la zone d'attente dans l'historique"], ["-m \"…\"", "le message : ce que tu as fait, en quelques mots"],
+        return fr, [["git commit", "enregistre une photo de la zone d'attente dans l'historique"], ["-m \"…\"", "le message : ce qu'on a fait, en quelques mots"],
                                     [c["h"], "l'identifiant du commit (son hash), unique"]]
     if s == "log":
         visibles = len([l for l in sortie.splitlines() if l.startswith("commit ")]) or len([l for l in sortie.splitlines() if l.strip()])
         court = "--oneline" in a
         fr = ((f"L'historique, du plus récent au plus ancien : {pl(visibles, 'commit')}. " if visibles else "L'historique. ")
                 + ("Une ligne par commit : son identifiant court, puis son message." if court else "Chaque commit a un identifiant (hash), un auteur, une date et un message.")
-                + (" HEAD -> main veut dire : tu es sur la branche main, et elle pointe sur ce commit." if "HEAD ->" in sortie else ""))
-        return fr, [["git log", "l'historique des commits"], ["--oneline", "une ligne par commit"], ["HEAD", "là où tu es"]]
+                + (" HEAD -> main veut dire : on est sur la branche main, et elle pointe sur ce commit." if "HEAD ->" in sortie else ""))
+        return fr, [["git log", "l'historique des commits"], ["--oneline", "une ligne par commit"], ["HEAD", "là où on est"]]
     if s == "diff":
         if not sortie.strip():
-            return ("Aucune différence : " + ("la zone d'attente est identique au dernier commit." if "--staged" in a or "--cached" in a else "ton dossier est identique à la zone d'attente (ou au dernier commit).")), [["git diff", "ce qui a changé, pas encore ajouté"], ["--staged", "ce qui est dans la zone d'attente"]]
+            return ("Aucune différence : " + ("la zone d'attente est identique au dernier commit." if "--staged" in a or "--cached" in a else "le dossier est identique à la zone d'attente (ou au dernier commit).")), [["git diff", "ce qui a changé, pas encore ajouté"], ["--staged", "ce qui est dans la zone d'attente"]]
         plus = len([l for l in sortie.splitlines() if l.startswith("+") and not l.startswith("+++")])
         moins = len([l for l in sortie.splitlines() if l.startswith("-") and not l.startswith("---")])
         fr = (f"Les changements ligne par ligne : {pl(plus, 'ligne')} en plus (+), {pl(moins, 'ligne')} en moins (−). "
@@ -683,51 +683,51 @@ def expliquer(a, sortie, av, ap):
     if s in ("switch", "checkout"):
         cree = any(o in ("-c", "-b", "-C") for o in a[1:])
         if ap["detache"]:
-            return f"Tu regardes le commit {ap.get('tete_h')} sans être sur une branche (HEAD détachée) : ton dossier redevient comme à ce moment-là.", [["HEAD détachée", "tu es sur un commit, pas sur une branche"], ["git switch main", "pour revenir"]]
+            return f"On regarde le commit {ap.get('tete_h')} sans être sur une branche (HEAD détachée) : le dossier redevient comme à ce moment-là.", [["HEAD détachée", "on est sur un commit, pas sur une branche"], ["git switch main", "pour revenir"]]
         if cree:
-            return (f"La branche {ap['tete']} est créée sur le commit où tu étais, et tu passes dessus. Les prochains commits iront sur elle, sans toucher à {av['tete'] or 'main'}.",
+            return (f"La branche {ap['tete']} est créée sur le commit où on était, et on passe dessus. Les prochains commits iront sur elle, sans toucher à {av['tete'] or 'main'}.",
                     [["git switch -c nom", "crée une branche et va dessus"], ["branche", "une étiquette qui avance avec chaque commit"]])
         if s == "checkout" and any(not x.startswith("-") for x in a[1:]) and ap["tete"] == av["tete"]:
             return "Les fichiers reviennent à leur version enregistrée.", [["git checkout -- fichier", "l'ancienne façon de défaire ; aujourd'hui : git restore"]]
-        return (f"Tu passes sur la branche {ap['tete']} : Git remet ton dossier comme au dernier commit de cette branche.",
-                [["git switch nom", "va sur une branche"], ["HEAD", "suit la branche où tu es"]])
+        return (f"On passe sur la branche {ap['tete']} : Git remet le dossier comme au dernier commit de cette branche.",
+                [["git switch nom", "va sur une branche"], ["HEAD", "suit la branche où on est"]])
     if s == "branch":
         noms = [x for x in a[1:] if not x.startswith("-")]
         if any(o in ("-d", "-D", "--delete") for o in opts):
             return f"La branche {liste(noms)} est supprimée. Ses commits restent dans l'historique s'ils ont été fusionnés.", [["git branch -d", "supprime une branche déjà fusionnée"], ["-D", "force, même si elle n'est pas fusionnée"]]
         if noms and set(ap["branches"]) - set(av["branches"]):
-            return f"La branche {noms[0]} est créée sur le commit où tu es. Tu restes sur {ap['tete']} : git switch {noms[0]} pour y aller.", [["git branch nom", "crée une branche, sans y aller"]]
-        return f"Les branches du dépôt ({len(ap['branches'])}). L'étoile marque celle où tu es : {ap['tete']}.", [["git branch", "la liste des branches"], ["*", "la branche où tu es"]]
+            return f"La branche {noms[0]} est créée sur le commit où on est. On reste sur {ap['tete']} : git switch {noms[0]} pour y aller.", [["git branch nom", "crée une branche, sans y aller"]]
+        return f"Les branches du dépôt ({len(ap['branches'])}). L'étoile marque celle où on est : {ap['tete']}.", [["git branch", "la liste des branches"], ["*", "la branche où on est"]]
     if s == "merge":
         if "--abort" in a:
             return "La fusion est annulée : tout revient comme avant git merge.", [["git merge --abort", "annule une fusion en cours"]]
         if "Already up to date" in sortie:
-            return "Rien à fusionner : cette branche n'a aucun commit que tu n'as pas déjà.", [["git merge", "réunit une autre branche dans la tienne"]]
+            return "Rien à fusionner : cette branche n'a aucun commit qu'on n'a pas déjà.", [["git merge", "réunit une autre branche dans la branche courante"]]
         if "Fast-forward" in sortie:
             return (f"Fusion en avance rapide : {ap['tete']} n'avait pas bougé, elle avance simplement jusqu'au dernier commit de l'autre branche. Aucun nouveau commit.",
-                    [["git merge", "réunit une autre branche dans la tienne"], ["Fast-forward", "avance rapide : pas besoin de commit de fusion"]])
+                    [["git merge", "réunit une autre branche dans la branche courante"], ["Fast-forward", "avance rapide : pas besoin de commit de fusion"]])
         return (f"Les deux branches avaient avancé chacune de leur côté : Git crée un commit de fusion, qui a deux parents, sur {ap['tete']}.",
-                [["git merge nom", "réunit la branche nom dans celle où tu es"], ["commit de fusion", "un commit à deux parents"]])
+                [["git merge nom", "réunit la branche nom dans celle où on est"], ["commit de fusion", "un commit à deux parents"]])
     if s == "restore":
         if "--staged" in a:
-            return "Le fichier sort de la zone d'attente. Tes modifications, elles, restent dans ton dossier.", [["git restore --staged", "enlève de la zone d'attente"]]
-        return "Le fichier revient à sa dernière version enregistrée : tes modifications sont effacées (sans retour possible).", [["git restore fichier", "annule les modifications pas encore ajoutées"]]
+            return "Le fichier sort de la zone d'attente. Les modifications, elles, restent dans le dossier.", [["git restore --staged", "enlève de la zone d'attente"]]
+        return "Le fichier revient à sa dernière version enregistrée : les modifications sont effacées (sans retour possible).", [["git restore fichier", "annule les modifications pas encore ajoutées"]]
     if s == "remote":
         if "add" in a:
             return "L'adresse du dépôt sur GitHub est enregistrée sous le nom origin. Rien n'est encore envoyé : c'est git push qui envoie.", [["git remote add origin adresse", "enregistre le serveur"], ["origin", "le nom habituel du serveur principal"]]
         return "Les serveurs enregistrés et leur adresse.", [["git remote -v", "la liste des serveurs"]]
     if s == "push":
         if "Everything up-to-date" in sortie:
-            return "GitHub a déjà tous tes commits : rien à envoyer.", [["git push", "envoie tes commits sur GitHub"]]
-        return ("Tes commits partent sur GitHub. " + ("Avec -u, ta branche est désormais reliée à celle de GitHub : la prochaine fois, git push suffit." if "-u" in a or "--set-upstream" in a else ""),
-                [["git push", "envoie tes commits sur GitHub"], ["origin", "le serveur"], ["-u", "relie la branche, une seule fois"]])
+            return "GitHub a déjà tous les commits : rien à envoyer.", [["git push", "envoie les commits sur GitHub"]]
+        return ("Les commits partent sur GitHub. " + ("Avec -u, la branche est désormais reliée à celle de GitHub : la prochaine fois, git push suffit." if "-u" in a or "--set-upstream" in a else ""),
+                [["git push", "envoie les commits sur GitHub"], ["origin", "le serveur"], ["-u", "relie la branche, une seule fois"]])
     if s in ("pull", "fetch"):
         if "Already up to date" in sortie:
-            return "Tu as déjà tout : GitHub n'a rien de nouveau.", [[f"git {s}", "récupère les commits de GitHub"]]
-        return (("Les commits de GitHub sont récupérés et réunis dans ta branche." if s == "pull" else "Les commits de GitHub sont récupérés (dans origin/…), sans toucher à ta branche : à toi de fusionner."),
+            return "On a déjà tout : GitHub n'a rien de nouveau.", [[f"git {s}", "récupère les commits de GitHub"]]
+        return (("Les commits de GitHub sont récupérés et réunir dans la branche." if s == "pull" else "Les commits de GitHub sont récupérés (dans origin/…), sans toucher à la branche : il reste à fusionner."),
                 [["git pull", "récupère et fusionne"], ["git fetch", "récupère seulement"]])
     if s == "clone":
-        return "Le dépôt de GitHub est copié sur ton ordinateur, avec tout son historique, dans un nouveau dossier. Il est déjà relié à GitHub (origin).", [["git clone adresse", "copie un dépôt existant"], ["origin", "réglé tout seul"]]
+        return "Le dépôt de GitHub est copié sur l'ordinateur, avec tout son historique, dans un nouveau dossier. Il est déjà relié à GitHub (origin).", [["git clone adresse", "copie un dépôt existant"], ["origin", "réglé tout seul"]]
     if s == "show":
         return "Le détail d'un commit : son message, puis ce qu'il a changé ligne par ligne.", [["git show", "le dernier commit (ou celui qu'on donne)"]]
     if s == "config":
@@ -807,7 +807,7 @@ def executer(code, config=None, garder=False, leger=False):
                 if not mots:
                     continue
                 if any(m in ("|", ";", "&&", "&", "||") for m in mots):
-                    raise Refus("Une seule commande par ligne, sans | ni ; ni && : passe à la ligne.", "refusé")
+                    raise Refus("Une seule commande par ligne, sans | ni ; ni && : passer à la ligne.", "refusé")
                 touches = set()
                 if mots[0] == "git":
                     verifier_git(b, mots[1:])
@@ -822,8 +822,8 @@ def executer(code, config=None, garder=False, leger=False):
                     fr, morceaux = expliquer(mots[1:], t, etat, nouvel)
                     if "CONFLICT" in t:
                         fr = (f"Conflit dans {liste(nouvel['conflits'])} : les deux branches ont changé les mêmes lignes, et Git ne sait pas laquelle garder. "
-                              "Ouvre le fichier : Git y a mis les deux versions entre <<<<<<< et >>>>>>>. Garde la bonne, enlève les marques, puis git add et git commit.")
-                        morceaux = [["CONFLICT", "Git a besoin de toi pour choisir"], ["<<<<<<< HEAD", "ta version (la branche où tu es)"], ["=======", "la séparation"], [">>>>>>>", "la version de l'autre branche"]]
+                              "Ouvrir le fichier : Git y a mis les deux versions entre <<<<<<< et >>>>>>>. Garder la bonne, enlève les marques, puis git add et git commit.")
+                        morceaux = [["CONFLICT", "Git a besoin d'une décision humaine pour choisir"], ["<<<<<<< HEAD", "la version (la branche où on est)"], ["=======", "la séparation"], [">>>>>>>", "la version de l'autre branche"]]
                     partie = mots[1] if len(mots) > 1 else "git"
                 else:
                     fr, morceaux, touches = jouer_fichiers(b, mots, heredoc)
@@ -869,28 +869,28 @@ def comparer(m, s, ex):
     """La première différence entre ton résultat (m) et celui de la solution (s), en français ; None si c'est pareil."""
     v = ex.get("verifier", VERIFS)
     if "depot" in v and bool(m["etat"]["depot"]) != bool(s["etat"]["depot"]):
-        return "Ton dossier n'est pas un dépôt Git : il manque git init." if s["etat"]["depot"] else "Ici, il ne fallait pas créer de dépôt."
+        return "Le dossier n'est pas un dépôt Git : il manque git init." if s["etat"]["depot"] else "Ici, il ne fallait pas créer de dépôt."
     if "depot" in v and m["etat"]["depot"] != s["etat"]["depot"]:
         return f"Le dépôt n'est pas au bon endroit : il est dans {m['etat']['depot']}, on l'attend dans {s['etat']['depot']}."
     if "fichiers" in v:
         for n in sorted(set(s["fichiers"]) | set(m["fichiers"])):
             if n not in m["fichiers"]:
-                return f"Il manque le fichier {n} dans ton dossier."
+                return f"Il manque le fichier {n} dans le dossier."
             if n not in s["fichiers"] and not ex.get("fichiers_libres"):
                 return f"Le fichier {n} n'était pas demandé."
             if n in s["fichiers"] and m["fichiers"][n].strip() != s["fichiers"][n].strip() and n not in ex.get("contenu_libre", []):
-                return f"Le fichier {n} n'a pas le contenu attendu. Relis la consigne (cat {n} montre ce qu'il contient)."
+                return f"Le fichier {n} n'a pas le contenu attendu. Relire la consigne (cat {n} montre ce qu'il contient)."
     if "conflits" in v and m["conflits"] != s["conflits"]:
-        return (f"Il reste un conflit dans {liste(m['conflits'])} : enlève les marques, puis git add et git commit." if m["conflits"] else "Le conflit attendu n'a pas eu lieu.")
+        return (f"Il reste un conflit dans {liste(m['conflits'])} : enlever les marques, puis git add et git commit." if m["conflits"] else "Le conflit attendu n'a pas eu lieu.")
     if "commits" in v:
         hm, hs = m["hist"], s["hist"]
         if len(hm) != len(hs):
-            return (f"Ton dépôt a {pl(len(hm), 'commit')}, on en attend {len(hs)}." if hm else f"Ton dépôt n'a encore aucun commit : on en attend {len(hs)}.")
+            return (f"Le dépôt a {pl(len(hm), 'commit')}, on en attend {len(hs)}." if hm else f"Le dépôt n'a encore aucun commit : on en attend {len(hs)}.")
         for i, (a, b) in enumerate(zip(hm, hs)):
             if a["arbre"] != b["arbre"] and not ex.get("photos_libres"):
-                return ("Ton premier commit" if i == 0 else f"Ton commit n°{i + 1}") + " ne contient pas les mêmes fichiers que prévu : vérifie ce que tu mets dans la zone d'attente (git status) avant chaque git commit."
+                return ("Le premier commit" if i == 0 else f"Le commit n°{i + 1}") + " ne contient pas les mêmes fichiers que prévu : vérifier ce qu'on met dans la zone d'attente (git status) avant chaque git commit."
             if len(a["parents"].split()) != len(b["parents"].split()):
-                return f"Ton commit n°{i + 1} " + ("devrait être une fusion (deux parents)." if len(b["parents"].split()) > 1 else "ne devrait pas être une fusion.")
+                return f"Le commit n°{i + 1} " + ("devrait être une fusion (deux parents)." if len(b["parents"].split()) > 1 else "ne devrait pas être une fusion.")
         for i, motif in enumerate(ex.get("messages", [])):
             if i < len(hm) and motif and not re.search(motif, hm[i]["msg"], re.I):
                 return f"Le message du commit n°{i + 1} (« {hm[i]['msg']} ») ne correspond pas à la consigne."
@@ -902,16 +902,16 @@ def comparer(m, s, ex):
             return f"Il manque {liste(manque)} dans la zone d'attente : git add."
         return f"Dans la zone d'attente, on attend seulement {liste(n for n, _ in s['attente'])}."
     if "attente" in v and m["index"].split() and s["index"].split() and sorted(m["index"].splitlines()) != sorted(s["index"].splitlines()) and not ex.get("photos_libres"):
-        return "La zone d'attente ne contient pas la bonne version des fichiers : refais git add après ta dernière modification."
+        return "La zone d'attente ne contient pas la bonne version des fichiers : refais git add après la dernière modification."
     if "branches" in v and m["branches"] != s["branches"]:
         manque = [x for x in s["branches"] if x not in m["branches"]]
-        return (f"Il manque la branche {liste(manque)}." if manque else f"Les branches attendues : {liste(s['branches'])} ; tu as aussi {liste(x for x in m['branches'] if x not in s['branches'])}.")
+        return (f"Il manque la branche {liste(manque)}." if manque else f"Les branches attendues : {liste(s['branches'])} ; on a aussi {liste(x for x in m['branches'] if x not in s['branches'])}.")
     if "tete" in v and m["tete"] != s["tete"]:
-        return f"À la fin, tu devrais être sur la branche {s['tete']}, tu es sur {m['tete'] or 'aucune branche'}." if s["tete"] else "À la fin, HEAD devrait être détachée."
+        return f"À la fin, on devrait être sur la branche {s['tete']}, on est sur {m['tete'] or 'aucune branche'}." if s["tete"] else "À la fin, HEAD devrait être détachée."
     if "github" in v and (m["github"] != s["github"] or [len(x) for x in m["github_msgs"].values()] != [len(x) for x in s["github_msgs"].values()]):
         if not m["github"] and s["github"]:
             return "Rien n'est arrivé sur GitHub : il manque git push."
-        return "Sur GitHub, on n'a pas les mêmes branches ou commits que prévu : vérifie ton git push."
+        return "Sur GitHub, on n'a pas les mêmes branches ou commits que prévu : vérifier le git push."
     if "tags" in v and m["tags"] != s["tags"]:
         return f"Les étiquettes attendues : {liste(s['tags']) or 'aucune'}."
     return None
@@ -924,11 +924,11 @@ def corriger(code, ex, config=None):
         r["verdict"] = {"ok": ok, "t": t}
         return r
     if not commandes(code):
-        return rep({"steps": [], "lignes": {}, "erreur": None, "trop": False, "sortie": "", "git": True}, False, "Écris les commandes, une par ligne.")
+        return rep({"steps": [], "lignes": {}, "erreur": None, "trop": False, "sortie": "", "git": True}, False, "Écrire les commandes, une par ligne.")
     r, b = executer(code, config, garder=True)
     try:
         if r["erreur"]:
-            return rep(r, False, "Une commande a été refusée. Lis l'explication de l'erreur, corrige et relance.")
+            return rep(r, False, "Une commande a été refusée. Lire l'explication de l'erreur, corrige et relancer.")
         for motif, t in ex.get("requis", []):
             if not re.search(motif, code, re.M):
                 return rep(r, False, t)

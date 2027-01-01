@@ -91,7 +91,7 @@
    "sans": "le nom du client resterait répété huit fois."
   },
   "8": {
-   "fr": "Affiche la dimension.",
+   "fr": "Afficher la dimension.",
    "morceaux": [
     [
      "3 lignes",
@@ -108,7 +108,7 @@
      "si Champagne Durand déménage, on change une seule case, dans clients"
     ]
    ],
-   "sans": "tu ne vois pas le gain."
+   "sans": "on ne voit pas le gain."
   }
  },
  "deviner": [
@@ -174,7 +174,7 @@
   }
  ],
  "completer": {
-  "consigne": "Complète le rangement de l'export en une dimension clients et une table de faits.",
+  "consigne": "Compléter le rangement de l'export en une dimension clients et une table de faits.",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].___().reset_index(drop=True)\nclients[\"client_id\"] = clients.___ + 1\nfaits = export.___(clients, on=[\"client\", \"ville_client\"])\nfaits = faits[[\"livraison\", \"jour\", \"___\", \"chauffeur\", \"poids\", \"retard\"]]\nprint(clients)\nprint(len(export), len(clients))",
   "trous": [
    {
@@ -206,7 +206,7 @@
  },
  "reparer": [
   {
-   "consigne": "La dimension a 8 lignes au lieu de 3 : le client est répété autant de fois qu'il a de livraisons. Répare-la.",
+   "consigne": "La dimension a 8 lignes au lieu de 3 : le client est répété autant de fois qu'il a de livraisons. La réparer.",
    "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nnb_clients = len(clients)\nprint(nb_clients)",
    "exercice": {
     "entrees": {},
@@ -230,7 +230,7 @@
     "requis": [
      [
       "drop_duplicates",
-      "Retire les lignes répétées avec drop_duplicates."
+      "Retirer les lignes répétées avec drop_duplicates."
      ]
     ],
     "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nclients = export[[\"client\", \"ville_client\"]].drop_duplicates().reset_index(drop=True)\nclients[\"client_id\"] = clients.index + 1\nnb_clients = len(clients)\nprint(nb_clients)"
@@ -260,12 +260,12 @@
   }
  ],
  "ecrire": {
-  "consigne": "Fais pareil pour les chauffeurs : une dimension chauffeurs (colonne chauffeur et une clé chauffeur_id qui commence à 1), puis une table faits avec livraison, jour, chauffeur_id, poids et retard. Termine par noms (la liste des chauffeurs) et ids (la liste des chauffeur_id des faits).",
+  "consigne": "Faire pareil pour les chauffeurs : une dimension chauffeurs (colonne chauffeur et une clé chauffeur_id qui commence à 1), puis une table faits avec livraison, jour, chauffeur_id, poids et retard. Terminer par noms (la liste des chauffeurs) et ids (la liste des chauffeur_id des faits).",
   "code": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\n",
   "indices": [
    "export[[\"chauffeur\"]].drop_duplicates().reset_index(drop=True)",
    "chauffeurs[\"chauffeur_id\"] = chauffeurs.index + 1",
-   "export.merge(chauffeurs, on=\"chauffeur\"), puis choisis les colonnes. noms = chauffeurs[\"chauffeur\"].tolist()"
+   "export.merge(chauffeurs, on=\"chauffeur\"), puis choisir les colonnes. noms = chauffeurs[\"chauffeur\"].tolist()"
   ],
   "exercice": {
    "entrees": {},
@@ -310,11 +310,11 @@
    ],
    "affiche": [],
    "erreurs": [],
-   "bravo": "C'est juste : ta dimension chauffeurs a une ligne par chauffeur, et les faits pointent vers elle.",
+   "bravo": "C'est juste : la dimension chauffeurs a une ligne par chauffeur, et les faits pointent vers elle.",
    "requis": [
     [
      "merge",
-     "Colle la clé sur les livraisons avec merge."
+     "Coller la clé sur les livraisons avec merge."
     ]
    ],
    "solution": "import pandas as pd\n\nexport = pd.read_csv(\"donnees/entrepot/export_tms.csv\")\nchauffeurs = export[[\"chauffeur\"]].drop_duplicates().reset_index(drop=True)\nchauffeurs[\"chauffeur_id\"] = chauffeurs.index + 1\nfaits = export.merge(chauffeurs, on=\"chauffeur\")\nfaits = faits[[\"livraison\", \"jour\", \"chauffeur_id\", \"poids\", \"retard\"]]\nnoms = chauffeurs[\"chauffeur\"].tolist()\nids = faits[\"chauffeur_id\"].tolist()"

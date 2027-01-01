@@ -1,7 +1,7 @@
 [
  {
   "titre": "Un prix avec approx",
-  "consigne": "Écris test_30_kg : prix_livraison(30) vaut 8, comparé avec pytest.approx.",
+  "consigne": "Écrire test_30_kg : prix_livraison(30) vaut 8, comparé avec pytest.approx.",
   "indice": "assert prix_livraison(30) == pytest.approx(8)",
   "code": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef prix_livraison(poids):\n    return 5 + 0.1 * poids\n\n\ndef test_30_kg():\n    assert prix_livraison(30) == pytest.approx(8)\n",
@@ -13,11 +13,11 @@
    "requis": [
     [
      "approx",
-     "Utilise approx."
+     "Utiliser approx."
     ],
     [
      "prix_livraison\\(30\\)",
-     "Teste 30 kg."
+     "Tester 30 kg."
     ]
    ]
   },
@@ -26,7 +26,7 @@
  },
  {
   "titre": "Un tiers",
-  "consigne": "Écris test_un_tiers : taux_retard(1, 3) vaut 0.33 à 0.01 près.",
+  "consigne": "Écrire test_un_tiers : taux_retard(1, 3) vaut 0.33 à 0.01 près.",
   "indice": "pytest.approx(0.33, abs=0.01)",
   "code": "import pytest\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_un_tiers():\n    assert taux_retard(1, 3) == pytest.approx(0.33, abs=0.01)\n",
@@ -38,7 +38,7 @@
    "requis": [
     [
      "abs\\s*=",
-     "Donne une tolérance avec abs=."
+     "Donner une tolérance avec abs=."
     ]
    ]
   },
@@ -47,7 +47,7 @@
  },
  {
   "titre": "Une liste à peu près",
-  "consigne": "approx marche aussi sur une liste. Écris test_taux_par_jour : taux_par_jour([1, 2], [3, 3]) vaut environ [0.333, 0.667], à 0.001 près.",
+  "consigne": "approx marche aussi sur une liste. Écrire test_taux_par_jour : taux_par_jour([1, 2], [3, 3]) vaut environ [0.333, 0.667], à 0.001 près.",
   "indice": "assert taux_par_jour(…) == pytest.approx([0.333, 0.667], abs=0.001)",
   "code": "import pytest\n\n\ndef taux_par_jour(retards, livraisons):\n    return [r / n for r, n in zip(retards, livraisons)]\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef taux_par_jour(retards, livraisons):\n    return [r / n for r, n in zip(retards, livraisons)]\n\n\ndef test_taux_par_jour():\n    assert taux_par_jour([1, 2], [3, 3]) == pytest.approx([0.333, 0.667], abs=0.001)\n",
@@ -59,7 +59,7 @@
    "requis": [
     [
      "approx\\(\\[",
-     "Compare toute la liste avec approx."
+     "Comparer toute la liste avec approx."
     ]
    ]
   },
@@ -68,7 +68,7 @@
  },
  {
   "titre": "Le bug caché par l'arrondi",
-  "consigne": "Une version cassée de taux_retard inverse la division (livraisons / retards). Écris un test avec approx qui l'attrape.",
+  "consigne": "Une version cassée de taux_retard inverse la division (livraisons / retards). Écrire un test avec approx qui l'attrape.",
   "indice": "taux_retard(1, 4) doit valoir 0.25 ; la version cassée donne 4.",
   "code": "import pytest\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef taux_retard(nb_retards, nb_livraisons):\n    return nb_retards / nb_livraisons\n\n\ndef test_un_quart():\n    assert taux_retard(1, 4) == pytest.approx(0.25)\n",
@@ -112,7 +112,7 @@
  },
  {
   "titre": "La moyenne des poids",
-  "consigne": "Écris poids_moyen(poids), qui renvoie la moyenne arrondie à 2 décimales, et deux tests avec approx : [1, 2, 2] donne 1.67 ; [0.1, 0.2] donne 0.15.",
+  "consigne": "Écrire poids_moyen(poids), qui renvoie la moyenne arrondie à 2 décimales, et deux tests avec approx : [1, 2, 2] donne 1.67 ; [0.1, 0.2] donne 0.15.",
   "indice": "return round(sum(poids) / len(poids), 2)",
   "code": "import pytest\n\n\ndef test_a_ecrire():\n    pass\n",
   "solution": "import pytest\n\n\ndef poids_moyen(poids):\n    return round(sum(poids) / len(poids), 2)\n\n\ndef test_trois():\n    assert poids_moyen([1, 2, 2]) == pytest.approx(1.67)\n\n\ndef test_petits():\n    assert poids_moyen([0.1, 0.2]) == pytest.approx(0.15)\n",

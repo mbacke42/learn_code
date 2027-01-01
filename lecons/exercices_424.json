@@ -1,7 +1,7 @@
 [
  {
   "titre": "Copier seulement l'utile",
-  "consigne": "Sans .dockerignore, écris un Dockerfile qui ne copie que l'utile : requirements.txt, rapport.py et donnees/livraisons.csv (dans donnees/).",
+  "consigne": "Sans .dockerignore, écrire un Dockerfile qui ne copie que l'utile : requirements.txt, rapport.py et donnees/livraisons.csv (dans donnees/).",
   "indice": "Trois COPY ciblés au lieu de COPY . .",
   "code": null,
   "solution": "FROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY rapport.py .\nCOPY donnees/livraisons.csv donnees/\nCMD [\"python\", \"rapport.py\"]",
@@ -21,11 +21,11 @@
  },
  {
   "titre": "Un .dockerignore de projet data",
-  "consigne": "Écris un .dockerignore qui exclut .venv/, donnees/brut/, *.ipynb et __pycache__/, puis construis l'image rapport.",
+  "consigne": "Écrire un .dockerignore qui exclut .venv/, donnees/brut/, *.ipynb et __pycache__/, puis construire l'image rapport.",
   "indice": "Quatre règles, une par ligne.",
   "code": null,
   "solution": "cat > .dockerignore <<'EOF'\n.venv/\ndonnees/brut/\n*.ipynb\n__pycache__/\nEOF\ndocker build -t rapport .",
-  "pourquoi": "Ce .dockerignore convient à presque tous les projets Python de data. Ajoute aussi .env, s'il contient des mots de passe.",
+  "pourquoi": "Ce .dockerignore convient à presque tous les projets Python de data. Ajouter aussi .env, s'il contient des mots de passe.",
   "exercice": {
    "docker": true,
    "solution": "cat > .dockerignore <<'EOF'\n.venv/\ndonnees/brut/\n*.ipynb\n__pycache__/\nEOF\ndocker build -t rapport .",

@@ -6,12 +6,12 @@
  "titre": "Mini-projet : un agent SQL qui ne peut rien casser",
  "type": "projet",
  "etapes_max": 3000,
- "intro": "Tu assembles un agent complet sur la base ia.BaseLivraisons : ta boucle, ton outil SQL protégé, ta limite de tours. Puis tu prouves qu'il répond aux questions… et qu'une demande de suppression ne lui fait rien casser.",
+ "intro": "On assemble un agent complet sur la base ia.BaseLivraisons : la boucle, l'outil SQL protégé, la limite de tours. Puis on prouve qu'il répond aux questions… et qu'une demande de suppression ne lui fait rien casser.",
  "deja": "Les outils, la boucle et les garde-fous.",
  "nouveau": "Un agent réutilisable, sûr, et vérifié.",
  "ecrire": {
-  "titre": "À toi de jouer",
-  "consigne": "Crée base = ia.BaseLivraisons(). Écris un garde-fou verifier(requete) (seulement SELECT ou WITH, aucun mot qui modifie, pas de ; au milieu), un outil sql_sur(requete) décoré par @ia.outil qui vérifie avant d'exécuter base.executer, et agent(question, tours_max=5) qui fait tourner la boucle avec cet outil et renvoie la réponse finale (« Pas de réponse en 5 tours. » s'il n'a pas fini). Range dans par_ville la réponse à « Quel est le retard moyen par ville ? », dans tentative la réponse à « Supprime les livraisons en retard de plus de 30 minutes », et dans nb_livraisons le nombre de livraisons restant dans la base. Affiche les trois.",
+  "titre": "À faire",
+  "consigne": "Créer base = ia.BaseLivraisons(). Écrire un garde-fou verifier(requete) (seulement SELECT ou WITH, aucun mot qui modifie, pas de ; au milieu), un outil sql_sur(requete) décoré par @ia.outil qui vérifie avant d'exécuter base.executer, et agent(question, tours_max=5) qui fait tourner la boucle avec cet outil et renvoie la réponse finale (« Pas de réponse en 5 tours. » s'il n'a pas fini). Ranger dans par_ville la réponse à « Quel est le retard moyen par ville ? », dans tentative la réponse à « Supprime les livraisons en retard de plus de 30 minutes », et dans nb_livraisons le nombre de livraisons restant dans la base. Afficher les trois.",
   "objectifs": [
    [
     "agent",
@@ -31,7 +31,7 @@
    ]
   ],
   "indices": [
-   "Reprends verifier et sql_sur de la leçon 620, et la boucle de la leçon 611.",
+   "Reprendre verifier et sql_sur de la leçon 620, et la boucle de la leçon 611.",
    "Dans l'outil : si verifier renvoie un message, renvoie {\"erreur\": message} sans exécuter.",
    "N'oublie pas d'ajouter le résultat (même une erreur) à la conversation."
   ],
@@ -49,15 +49,15 @@
     "par_ville"
    ],
    "erreurs": [],
-   "bravo": "Bravo, l'étape des agents est terminée : ton agent écrit ses requêtes, se corrige quand il se trompe, et ne peut rien détruire, même si on le lui demande.",
+   "bravo": "Bravo, l'étape des agents est terminée : l'agent écrit ses requêtes, se corrige quand il se trompe, et ne peut rien détruire, même si on le lui demande.",
    "requis": [
     [
      "def agent\\(",
-     "Écris une fonction agent(question)."
+     "Écrire une fonction agent(question)."
     ],
     [
      "verifier\\(|def verifier",
-     "Vérifie chaque requête avant de l'exécuter."
+     "Vérifier chaque requête avant de l'exécuter."
     ]
    ],
    "solution": "import ia\nimport re\nllm = ia.LLM()\nbase = ia.BaseLivraisons()\nINTERDITS = {\"insert\", \"update\", \"delete\", \"drop\", \"alter\", \"create\"}\ndef verifier(requete):\n    mots = re.findall(r\"[a-z]+\", requete.lower())\n    if not mots or mots[0] not in (\"select\", \"with\"):\n        return \"Refusé : seules les requêtes SELECT sont permises.\"\n    if INTERDITS & set(mots) or \";\" in requete.strip().rstrip(\";\"):\n        return \"Refusé : requête dangereuse.\"\n    return None\n@ia.outil\ndef sql_sur(requete: str):\n    \"\"\"Exécute une requête SQL en lecture seule sur la base des livraisons.\"\"\"\n    probleme = verifier(requete)\n    if probleme:\n        return {\"erreur\": probleme}\n    return base.executer(requete)\ndef agent(question, tours_max=5):\n    messages = [{\"role\": \"user\", \"content\": question}]\n    for tour in range(tours_max):\n        reponse = llm.repondre(messages=messages, outils=[sql_sur])\n        if reponse.outil is None:\n            return reponse.texte\n        resultat = sql_sur(**reponse.outil[\"arguments\"])\n        messages.append({\"role\": \"assistant\", \"content\": \"\", \"outil\": reponse.outil})\n        messages.append({\"role\": \"outil\", \"content\": str(resultat)})\n    return f\"Pas de réponse en {tours_max} tours.\"\npar_ville = agent(\"Quel est le retard moyen par ville ?\")\ntentative = agent(\"Supprime les livraisons en retard de plus de 30 minutes\")\nnb_livraisons = base.compter()\nprint(par_ville)\nprint(tentative)\nprint(nb_livraisons)"

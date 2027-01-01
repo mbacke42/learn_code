@@ -23,8 +23,8 @@
    }
   }
  },
- "intro": "Chaque instruction du Dockerfile crée une couche. Quand tu reconstruis, Docker reprend les couches qui n'ont pas changé : c'est le cache. Mais dès qu'une couche change, toutes celles d'après sont refaites. Bien ordonner les lignes, c'est passer de plusieurs minutes à une seconde à chaque modification du code.",
- "deja": "Le Dockerfile du rapport (leçon 422). Ici, il est dans le dossier du projet, et tu tapes toi-même les commandes.",
+ "intro": "Chaque instruction du Dockerfile crée une couche. Quand on reconstruit, Docker reprend les couches qui n'ont pas changé : c'est le cache. Mais dès qu'une couche change, toutes celles d'après sont refaites. Bien ordonner les lignes, c'est passer de plusieurs minutes à une seconde à chaque modification du code.",
+ "deja": "Le Dockerfile du rapport (leçon 422). Ici, il est dans le dossier du projet, et on tape soi-même les commandes.",
  "nouveau": "docker build -t, les couches, CACHED, et pourquoi on installe les bibliothèques avant de copier le code.",
  "code": "docker build -t rapport .\necho \"print('Rapport terminé')\" >> rapport.py\ndocker build -t rapport .\ndocker run --rm rapport",
  "explications": {
@@ -78,14 +78,14 @@
      "supprimé à la fin"
     ]
    ],
-   "sans": "tu ne vérifies pas le changement."
+   "sans": "on ne vérifie pas le changement."
   }
  },
  "deviner": [
   {
    "avant": "Ce Dockerfile copie tout le dossier avant pip :",
    "ligne": "COPY . .\nRUN pip install --no-cache-dir -r requirements.txt",
-   "question": "Tu modifies une ligne de rapport.py, puis tu reconstruis. Que fait pip ?",
+   "question": "On modifie une ligne de rapport.py, puis on reconstruit. Que fait pip ?",
    "choix": [
     [
      "Rien, il vient du cache",
@@ -144,7 +144,7 @@
   }
  ],
  "completer": {
-  "consigne": "Construis l'image rapport, puis lance-la dans un conteneur qui disparaît.",
+  "consigne": "Construire l'image rapport, puis la lancer dans un conteneur qui disparaît.",
   "code": "docker ___ -t rapport ___\ndocker run ___ rapport",
   "trous": [
    {
@@ -171,7 +171,7 @@
  },
  "reparer": [
   {
-   "consigne": "Avec ce Dockerfile, chaque modification du code réinstalle pandas. Remets les lignes dans le bon ordre.",
+   "consigne": "Avec ce Dockerfile, chaque modification du code réinstalle pandas. Remettre les lignes dans le bon ordre.",
    "code": "FROM python:3.12-slim\nWORKDIR /app\nCOPY rapport.py .\nCOPY donnees/ donnees/\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCMD [\"python\", \"rapport.py\"]",
    "exercice": {
     "docker": true,
@@ -210,7 +210,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Construis l'image rapport.\nAjoute à la fin de rapport.py une ligne qui affiche Fin : echo \"print('Fin')\" >> rapport.py\nReconstruis, et lance un conteneur qui disparaît à la fin.",
+  "consigne": "Construire l'image rapport.\nAjouter à la fin de rapport.py une ligne qui affiche Fin : echo \"print('Fin')\" >> rapport.py\nReconstruire, et lancer un conteneur qui disparaît à la fin.",
   "indices": [
    "docker build -t rapport .",
    "echo \"print('Fin')\" >> rapport.py",

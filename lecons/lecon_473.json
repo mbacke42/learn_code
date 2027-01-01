@@ -10,7 +10,7 @@
  "numero": 3,
  "titre": "Comment choisir ce qui part dans le commit ?",
  "sujet": "fichiers modifiés, git add, git commit -a",
- "intro": "Une fois un fichier suivi, Git remarque chaque modification : git status le dit « modified ». Mais rien ne part dans un commit sans passer par la zone d'attente. C'est utile : tu as changé deux choses sans rapport ? Tu en mets une dans la zone d'attente, tu fais un commit, puis l'autre. Chaque commit raconte une seule idée.",
+ "intro": "Une fois un fichier suivi, Git remarque chaque modification : git status le dit « modified ». Mais rien ne part dans un commit sans passer par la zone d'attente. C'est utile : on a changé deux choses sans rapport ? On en met une dans la zone d'attente, on fait un commit, puis l'autre. Chaque commit raconte une seule idée.",
  "deja": "git add et git commit. Le dépôt a déjà un commit, « Premier état du projet », avec README.md et analyse.py.",
  "nouveau": "Les fichiers modifiés, choisir ce qu'on ajoute, et git commit -a pour les fichiers déjà suivis.",
  "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"Projet de l'équipe data\" >> README.md\ngit status\ngit add analyse.py\ngit commit -m \"Lit les données\"\ngit status\ngit commit -am \"Présente l'équipe\"",
@@ -47,7 +47,7 @@
      "modifié, mais pas encore ajouté"
     ]
    ],
-   "sans": "tu ne vois pas ce qui a changé."
+   "sans": "on ne voit pas ce qui a changé."
   },
   "4": {
    "fr": "Seul analyse.py passe dans la zone d'attente. README.md reste modifié, en dehors.",
@@ -77,7 +77,7 @@
      "ce qui diffère du dernier commit"
     ]
    ],
-   "sans": "tu oublies peut-être un changement."
+   "sans": "on oublie peut-être un changement."
   },
   "7": {
    "fr": "git commit -a ajoute tout seul les fichiers déjà suivis et modifiés, puis fait le commit : un raccourci pour git add + git commit. -am, c'est -a et -m collés.",
@@ -106,7 +106,7 @@
    "choix": [
     [
      "Les deux lignes",
-     "Non : git add a photographié le fichier au moment où tu l'as tapé."
+     "Non : git add a photographié le fichier au moment où on l'a tapé."
     ],
     [
      "Seulement la ligne a",
@@ -161,7 +161,7 @@
   }
  ],
  "completer": {
-  "consigne": "Ajoute une ligne à analyse.py, mets-le dans la zone d'attente, puis fais le commit avec le message « Lit les données ».",
+  "consigne": "Ajouter une ligne à analyse.py, le mettre dans la zone d'attente, puis faire le commit avec le message « Lit les données ».",
   "code": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\ngit ___ analyse.py\ngit commit ___ \"Lit les données\"",
   "trous": [
    {
@@ -186,7 +186,7 @@
    "exercice": {
     "git": true,
     "solution": "echo \"df = pd.read_csv('retards.csv')\" >> analyse.py\necho \"print(df.head())\" >> analyse.py\ngit add analyse.py\ngit commit -m \"Lit et affiche les données\"",
-    "bravo": "Réparé : git add photographie le fichier au moment où tu le tapes. Ajoute après ta dernière modification.",
+    "bravo": "Réparé : git add photographie le fichier au moment où on le tape. Ajouter après la dernière modification.",
     "photos_libres": false
    }
   },
@@ -210,7 +210,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Ajoute à analyse.py la ligne print(df['retard'].mean()) et à README.md la ligne Le script calcule le retard moyen.\nPuis fais deux commits : d'abord analyse.py « Calcule le retard moyen », ensuite README.md « Explique le calcul ».",
+  "consigne": "Ajouter à analyse.py la ligne print(df['retard'].mean()) et à README.md la ligne Le script calcule le retard moyen.\nPuis faire deux commits : d'abord analyse.py « Calcule le retard moyen », ensuite README.md « Explique le calcul ».",
   "indices": [
    "Deux echo … >> …, puis git add analyse.py et un premier commit.",
    "Le README est déjà suivi : git commit -am suffit pour le deuxième."

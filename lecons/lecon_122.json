@@ -10,7 +10,7 @@
  "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\ncommuns = courses.merge(villes, on=\"ville\")\nensemble = courses.merge(villes, on=\"ville\", how=\"left\")\nmanque = ensemble[\"agence\"].isna().sum()\nprint(len(communs), len(ensemble), manque)",
  "explications": {
   "1": {
-   "fr": "Charge Pandas.",
+   "fr": "Charger Pandas.",
    "morceaux": [
     [
      "as pd",
@@ -72,7 +72,7 @@
    "sans": "ensemble n'existe pas, et la ligne suivante plante."
   },
   "7": {
-   "fr": "Compte les livraisons sans agence.",
+   "fr": "Compter les livraisons sans agence.",
    "morceaux": [
     [
      "isna().sum()",
@@ -82,14 +82,14 @@
    "sans": "manque n'existe pas, et print plante."
   },
   "8": {
-   "fr": "Compare les tailles.",
+   "fr": "Comparer les tailles.",
    "morceaux": [
     [
      "4, 5, 1",
      "4 lignes communes, 5 livraisons gardées, 1 sans agence"
     ]
    ],
-   "sans": "tout est calculé, mais tu ne vois rien."
+   "sans": "tout est calculé, mais on ne voit rien."
   }
  },
  "deviner": [
@@ -120,7 +120,7 @@
    "choix": [
     [
      "Elles sont comptées deux fois",
-     "Oui : chaque livraison est copiée pour chaque correspondance. Tes totaux deviennent faux."
+     "Oui : chaque livraison est copiée pour chaque correspondance. Les totaux deviennent faux."
     ],
     [
      "Pandas garde la première",
@@ -128,7 +128,7 @@
     ],
     [
      "Python plante",
-     "Non, et c'est le danger. Compare toujours len avant et après."
+     "Non, et c'est le danger. Comparer toujours len avant et après."
     ]
    ],
    "bon": 0
@@ -203,7 +203,7 @@
  },
  "reparer": [
   {
-   "consigne": "On veut garder toutes les livraisons et leur ajouter l'agence. Ce code plante : regarde bien le nom de la colonne commune.",
+   "consigne": "On veut garder toutes les livraisons et leur ajouter l'agence. Ce code plante : regarder bien le nom de la colonne commune.",
    "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes.csv\")\nensemble = courses.merge(villes, on=\"Ville\", how=\"left\")\nprint(ensemble)",
    "exercice": {
     "entrees": {},
@@ -305,7 +305,7 @@
    }
   },
   {
-   "consigne": "Il y a 5 livraisons, mais le résultat a 7 lignes. Cherche l'erreur dans le fichier des villes, et corrige-la avant la jointure.",
+   "consigne": "Il y a 5 livraisons, mais le résultat a 7 lignes. Chercher l'erreur dans le fichier des villes, et la corriger avant la jointure.",
    "code": "import pandas as pd\n\ncourses = pd.read_csv(\"donnees/courses.csv\")\nvilles = pd.read_csv(\"donnees/villes_double.csv\")\nensemble = courses.merge(villes, on=\"ville\", how=\"left\")\nnombre = len(ensemble)\nprint(nombre)",
    "exercice": {
     "entrees": {},
@@ -416,7 +416,7 @@
   }
  ],
  "ecrire": {
-  "consigne": "Lis donnees/courses.csv dans courses et donnees/villes.csv dans villes. Réunis-les dans ensemble, en gardant toutes les livraisons. Compte les livraisons sans agence dans sans_agence. Calcule le retard moyen par agence dans par_agence. Affiche par_agence.",
+  "consigne": "Lire donnees/courses.csv dans courses et donnees/villes.csv dans villes. Les réunir dans ensemble, en gardant toutes les livraisons. Compter les livraisons sans agence dans sans_agence. Calculer le retard moyen par agence dans par_agence. Afficher par_agence.",
   "indices": [
    "ensemble = courses.merge(villes, on=\"ville\", how=\"left\")",
    "sans_agence = ensemble[\"agence\"].isna().sum()",
@@ -530,7 +530,7 @@
      "message": "0 : les livraisons sans agence ont disparu. Il manque how=\"left\"."
     }
    ],
-   "bravo": "C'est juste : deux fichiers réunis, et tu sais ce qui manque.",
+   "bravo": "C'est juste : deux fichiers réunis, et on sait ce qui manque.",
    "fichiers": [
     "donnees/courses.csv",
     "donnees/villes.csv"

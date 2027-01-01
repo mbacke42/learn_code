@@ -7,7 +7,7 @@
   "intro": "Une précision de 70 % ne veut rien dire seule. Il faut la comparer à un modèle paresseux, qui répond toujours la classe la plus fréquente ; regarder la matrice de confusion pour voir quelles erreurs le réseau fait ; et, quand une classe compte plus, suivre le F1. Le test sert une seule fois, à la toute fin, avec le réseau déjà choisi.",
   "deja": "Les métriques de classification (220), et le réseau Keras sur le diabète.",
   "nouveau": "Comparer au modèle paresseux, lire la matrice de confusion et le F1 d'un réseau, et choisir son seuil.",
-  "objectif": "Le réseau a environ 72 % de bonnes réponses, mais répondre toujours « pas diabétique » en donne déjà 65 %. Bouge le seuil : le F1 change.",
+  "objectif": "Le réseau a environ 72 % de bonnes réponses, mais répondre toujours « pas diabétique » en donne déjà 65 %. Bouger le seuil : le F1 change.",
   "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > seuil).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == 0)\nmatrice = confusion_matrix(y_test, predictions)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
   "curseurs": [
     {
@@ -39,7 +39,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -49,7 +49,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe NumPy.",
+      "fr": "Importer NumPy.",
       "morceaux": [
         [
           "np",
@@ -59,7 +59,7 @@
       "sans": "np n'existe pas."
     },
     "3": {
-      "fr": "Importe pandas.",
+      "fr": "Importer pandas.",
       "morceaux": [
         [
           "pd",
@@ -69,7 +69,7 @@
       "sans": "pd n'existe pas."
     },
     "4": {
-      "fr": "Importe deux mesures de scikit-learn.",
+      "fr": "Importer deux mesures de scikit-learn.",
       "morceaux": [
         [
           "confusion_matrix",
@@ -83,7 +83,7 @@
       "sans": "les mesures plantent."
     },
     "5": {
-      "fr": "Importe le découpage.",
+      "fr": "Importer le découpage.",
       "morceaux": [
         [
           "train_test_split",
@@ -93,7 +93,7 @@
       "sans": "le découpage plante."
     },
     "6": {
-      "fr": "Importe le normaliseur.",
+      "fr": "Importer le normaliseur.",
       "morceaux": [
         [
           "StandardScaler",
@@ -103,7 +103,7 @@
       "sans": "la normalisation plante."
     },
     "8": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "1",
@@ -143,7 +143,7 @@
       "sans": "y n'existe pas."
     },
     "12": {
-      "fr": "Garde un quart pour le test.",
+      "fr": "Garder un quart pour le test.",
       "morceaux": [
         [
           "X_test",
@@ -173,7 +173,7 @@
       "sans": "données brutes."
     },
     "15": {
-      "fr": "Transforme le test.",
+      "fr": "Transformer le test.",
       "morceaux": [
         [
           "transform",
@@ -233,7 +233,7 @@
       "sans": "pas de réponse."
     },
     "21": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "binary_crossentropy",
@@ -273,7 +273,7 @@
       "sans": "seuil n'existe pas."
     },
     "25": {
-      "fr": "Transforme chaque probabilité en 0 ou 1.",
+      "fr": "Transformer chaque probabilité en 0 ou 1.",
       "morceaux": [
         [
           "probas > seuil",
@@ -339,7 +339,7 @@
       "sans": "f1 n'existe pas."
     },
     "30": {
-      "fr": "Affiche la précision et le score paresseux.",
+      "fr": "Afficher la précision et le score paresseux.",
       "morceaux": [
         [
           "0.72",
@@ -350,27 +350,27 @@
           "le modèle paresseux"
         ]
       ],
-      "sans": "tu ne vois pas la comparaison."
+      "sans": "on ne voit pas la comparaison."
     },
     "31": {
-      "fr": "Affiche la matrice.",
+      "fr": "Afficher la matrice.",
       "morceaux": [
         [
           "2 × 2",
           "4 cases"
         ]
       ],
-      "sans": "tu ne la vois pas."
+      "sans": "on ne la voit pas."
     },
     "32": {
-      "fr": "Affiche le F1.",
+      "fr": "Afficher le F1.",
       "morceaux": [
         [
           "0.56",
           "environ"
         ]
       ],
-      "sans": "tu ne le vois pas."
+      "sans": "on ne le voit pas."
     }
   },
   "deviner": [
@@ -456,7 +456,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète l'évaluation.",
+    "consigne": "Compléter l'évaluation.",
     "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > ___).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == ___)\nmatrice = ___(y_test, predictions)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
     "trous": [
       {
@@ -482,7 +482,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code tourne, mais son modèle paresseux a un score très bas. Trouve pourquoi.",
+      "consigne": "Ce code tourne, mais son modèle paresseux a un score très bas. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > seuil).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == 1)\nmatrice = confusion_matrix(y_test, predictions)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
       "exercice": {
         "entrees": {
@@ -539,11 +539,11 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ]
         ],
         "requis": [
@@ -556,7 +556,7 @@
       }
     },
     {
-      "consigne": "Celui-ci tourne, mais sa matrice est retournée. Trouve pourquoi.",
+      "consigne": "Celui-ci tourne, mais sa matrice est retournée. Trouver pourquoi.",
       "code": "import keras\nimport numpy as np\nimport pandas as pd\nfrom sklearn.metrics import confusion_matrix, f1_score\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nscaler = StandardScaler()\nX_train = scaler.fit_transform(X_train)\nX_test = scaler.transform(X_test)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nmodel.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nprobas = model.predict(X_test).ravel()\nseuil = 0.5\npredictions = (probas > seuil).astype(int)\nprecision = np.mean(predictions == y_test)\nparesseux = np.mean(y_test == 0)\nmatrice = confusion_matrix(predictions, y_test)\nf1 = f1_score(y_test, predictions)\nprint(precision, paresseux)\nprint(matrice)\nprint(f1)",
       "exercice": {
         "entrees": {
@@ -607,11 +607,11 @@
         "interdits": [
           [
             "fit_transform\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ],
           [
             "\\.fit\\(\\s*X_test",
-            "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+            "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
           ]
         ],
         "requis": [
@@ -625,7 +625,7 @@
     }
   ],
   "ecrire": {
-    "consigne": "Pour un dépistage, rater une diabétique coûte plus cher qu'une fausse alerte. Reprends le code avec seuil = 0.3. Importe aussi recall_score, et range dans rappel la part des diabétiques trouvées : recall_score(y_test, predictions). Range le F1 dans f1, puis affiche f1 et rappel.",
+    "consigne": "Pour un dépistage, rater une diabétique coûte plus cher qu'une fausse alerte. Reprendre le code avec seuil = 0.3. Importer aussi recall_score, et ranger dans rappel la part des diabétiques trouvées : recall_score(y_test, predictions). Ranger le F1 dans f1, puis afficher f1 et rappel.",
     "indices": [
       "from sklearn.metrics import confusion_matrix, f1_score, recall_score",
       "seuil = 0.3",
@@ -678,11 +678,11 @@
       "interdits": [
         [
           "fit_transform\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ],
         [
           "\\.fit\\(\\s*X_test",
-          "Le scaler apprend sur le test : c'est une fuite. Utilise scaler.transform(X_test)."
+          "Le scaler apprend sur le test : c'est une fuite. Utiliser scaler.transform(X_test)."
         ]
       ],
       "requis": [],

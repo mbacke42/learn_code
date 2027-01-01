@@ -21,7 +21,7 @@
   ],
   "explications": {
     "1": {
-      "fr": "Charge pandas, la bibliothèque des tableaux.",
+      "fr": "Charger pandas, la bibliothèque des tableaux.",
       "morceaux": [
         [
           "as pd",
@@ -31,7 +31,7 @@
       "sans": "pd n'existe pas, et la lecture du fichier plante."
     },
     "2": {
-      "fr": "Charge l'outil qui sépare les données.",
+      "fr": "Charger l'outil qui sépare les données.",
       "morceaux": [
         [
           "train_test_split",
@@ -79,7 +79,7 @@
       "sans": "y n'existe pas, et la séparation plante."
     },
     "7": {
-      "fr": "Tire au sort 30 % des livraisons et les met de côté.",
+      "fr": "Tirer au sort 30 % des livraisons et les met de côté.",
       "morceaux": [
         [
           "test_size=0.3",
@@ -97,7 +97,7 @@
       "sans": "X_test n'existe pas, et la ligne suivante plante."
     },
     "8": {
-      "fr": "Compte les livraisons de test.",
+      "fr": "Compter les livraisons de test.",
       "morceaux": [
         [
           "len(X_test)",
@@ -107,14 +107,14 @@
       "sans": "nb_test n'existe pas, et print plante."
     },
     "9": {
-      "fr": "Affiche ce nombre à l'écran.",
+      "fr": "Afficher ce nombre à l'écran.",
       "morceaux": [
         [
           "print( )",
           "montre le résultat"
         ]
       ],
-      "sans": "la séparation est faite, mais tu ne vois rien."
+      "sans": "la séparation est faite, mais on ne voit rien."
     }
   },
   "deviner": [
@@ -196,7 +196,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète la séparation, avec 20 % de test.",
+    "consigne": "Compléter la séparation, avec 20 % de test.",
     "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, ___, y_train, y_test = train_test_split(X, ___, test_size=___, random_state=0)\nprint(len(X_test))",
     "trous": [
       {
@@ -224,7 +224,7 @@
   },
   "reparer": [
     {
-      "consigne": "Ce code plante. Lance-le, lis l'erreur, puis répare-le.",
+      "consigne": "Ce code plante. Le lancer, lire l'erreur, puis le réparer.",
       "code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
       "exercice": {
         "solution": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\n\ndf = pd.read_csv(\"donnees/livraisons.csv\")\nX = df[[\"distance\"]]\ny = df[\"duree\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)\nnb_test = len(X_test)\nprint(nb_test)",
@@ -245,15 +245,15 @@
           "nb_test"
         ],
         "split": "test_size=0.3 et random_state=0",
-        "bravo": "Réparé : train vient toujours avant test. Python ne vérifie pas tes noms, c'est à toi d'être attentif.",
+        "bravo": "Réparé : train vient toujours avant test. Python ne vérifie pas les noms, l'attention reste nécessaire.",
         "aides": {
-          "nb_test": "Regarde l'ordre des quatre noms à gauche."
+          "nb_test": "Regarder l'ordre des quatre noms à gauche."
         }
       }
     }
   ],
   "ecrire": {
-    "consigne": "Le fichier donnees/retards.csv contient 200 livraisons. Mets distance et trafic dans X, et retard dans y. Sépare avec test_size=0.25 et random_state=1. Range le nombre de lignes de test dans nb_test, puis affiche-le.",
+    "consigne": "Le fichier donnees/retards.csv contient 200 livraisons. Mettre distance et trafic dans X, et retard dans y. Séparer avec test_size=0.25 et random_state=1. Ranger le nombre de lignes de test dans nb_test, puis l'afficher.",
     "indices": [
       "X a deux colonnes : df[[\"distance\", \"trafic\"]]",
       "L'ordre est toujours : X_train, X_test, y_train, y_test",

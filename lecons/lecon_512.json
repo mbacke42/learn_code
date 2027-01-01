@@ -4,10 +4,10 @@
   "etape": 3,
   "numero": 1,
   "titre": "Comment écrire un réseau en Keras ?",
-  "intro": "Keras fait pour toi tout ce que tu as codé à la main à l'étape 2 : la propagation, la perte, la rétropropagation et la descente de gradient. Tu décris le réseau couche par couche, tu le compiles (perte et optimiseur), puis tu l'entraînes avec fit. C'est le réseau de ton TP3, sur le diabète.",
+  "intro": "Keras fait tout ce qu'on a codé à la main à l'étape 2 : la propagation, la perte, la rétropropagation et la descente de gradient. On décrit le réseau couche par couche, on le compile (perte et optimiseur), puis on l'entraîne avec fit. C'est le réseau du TP3, sur le diabète.",
   "deja": "L'étape 2 : un réseau, sa perte, sa descente et sa rétropropagation, écrits à la main.",
   "nouveau": "Sequential, Input, Dense, compile, fit, evaluate et predict.",
-  "objectif": "Avance pas à pas : le réseau se construit couche par couche sur le dessin. Après fit, la courbe du bas montre la perte qui baisse epoch après epoch.",
+  "objectif": "Avancer pas à pas : le réseau se construit couche par couche sur le dessin. Après fit, la courbe du bas montre la perte qui baisse epoch après epoch.",
   "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
   "curseurs": [
     {
@@ -45,7 +45,7 @@
   },
   "explications": {
     "1": {
-      "fr": "Importe Keras.",
+      "fr": "Importer Keras.",
       "morceaux": [
         [
           "keras",
@@ -55,7 +55,7 @@
       "sans": "keras n'existe pas."
     },
     "2": {
-      "fr": "Importe pandas, pour lire le fichier.",
+      "fr": "Importer pandas, pour lire le fichier.",
       "morceaux": [
         [
           "pd",
@@ -65,7 +65,7 @@
       "sans": "pd n'existe pas."
     },
     "3": {
-      "fr": "Importe la fonction qui sépare entraînement et test.",
+      "fr": "Importer la fonction qui sépare entraînement et test.",
       "morceaux": [
         [
           "train_test_split",
@@ -75,7 +75,7 @@
       "sans": "le découpage plante."
     },
     "5": {
-      "fr": "Fixe le hasard.",
+      "fr": "Fixer le hasard.",
       "morceaux": [
         [
           "set_random_seed(1)",
@@ -115,7 +115,7 @@
       "sans": "y n'existe pas."
     },
     "9": {
-      "fr": "Garde un quart des patientes pour le test.",
+      "fr": "Garder un quart des patientes pour le test.",
       "morceaux": [
         [
           "stratify=y",
@@ -179,7 +179,7 @@
       "sans": "le réseau ne répond rien."
     },
     "15": {
-      "fr": "Prépare l'entraînement.",
+      "fr": "Préparer l'entraînement.",
       "morceaux": [
         [
           "binary_crossentropy",
@@ -197,7 +197,7 @@
       "sans": "fit refuse de s'exécuter."
     },
     "16": {
-      "fr": "Entraîne le réseau.",
+      "fr": "Entraîner le réseau.",
       "morceaux": [
         [
           "epochs=50",
@@ -215,7 +215,7 @@
       "sans": "les poids restent tirés au hasard."
     },
     "17": {
-      "fr": "Mesure le réseau sur le test.",
+      "fr": "Mesurer le réseau sur le test.",
       "morceaux": [
         [
           "perte, precision",
@@ -225,17 +225,17 @@
       "sans": "on ne sait pas s'il marche sur de nouvelles patientes."
     },
     "18": {
-      "fr": "Affiche la précision sur le test.",
+      "fr": "Afficher la précision sur le test.",
       "morceaux": [
         [
           "0.63",
           "environ, selon l'ordinateur"
         ]
       ],
-      "sans": "tu ne vois pas le score."
+      "sans": "on ne voit pas le score."
     },
     "19": {
-      "fr": "Demande au réseau ses réponses pour 5 patientes.",
+      "fr": "Demander au réseau ses réponses pour 5 patientes.",
       "morceaux": [
         [
           "predict",
@@ -249,14 +249,14 @@
       "sans": "probas n'existe pas."
     },
     "20": {
-      "fr": "Affiche les probabilités, arrondies.",
+      "fr": "Afficher les probabilités, arrondies.",
       "morceaux": [
         [
           "0.5",
           "au-dessus, le réseau répond diabétique"
         ]
       ],
-      "sans": "tu ne vois pas les réponses."
+      "sans": "on ne voit pas les réponses."
     }
   },
   "deviner": [
@@ -275,7 +275,7 @@
         ],
         [
           "96",
-          "Non : tu as oublié les 12 biais."
+          "Non : on a oublié les 12 biais."
         ]
       ],
       "bon": 0
@@ -307,14 +307,14 @@
       "choix": [
         [
           "fit s'arrête : Keras ne sait ni quelle perte calculer, ni comment corriger",
-          "Oui : compile choisit la perte, l'optimiseur et les métriques."
+          "Oui : compiler choisit la perte, l'optimiseur et les métriques."
         ],
         [
           "Keras choisit une perte au hasard",
           "Non : il refuse d'entraîner."
         ],
         [
-          "Rien : compile est facultatif",
+          "Rien : compiler est facultatif",
           "Non : c'est l'objet de l'exercice Réparer."
         ]
       ],
@@ -342,7 +342,7 @@
     }
   ],
   "completer": {
-    "consigne": "Complète le réseau Keras.",
+    "consigne": "Compléter le réseau Keras.",
     "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(___,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"___\"))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.___(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
     "trous": [
       {
@@ -364,11 +364,11 @@
         "indice": "Troisième trou : la méthode qui entraîne le réseau."
       }
     ],
-    "bravo": "C'est juste : ton premier réseau Keras s'entraîne."
+    "bravo": "C'est juste : le premier réseau Keras s'entraîne."
   },
   "reparer": [
     {
-      "consigne": "Ce réseau s'entraîne, mais sa sortie n'est pas une probabilité. Répare-le.",
+      "consigne": "Ce réseau s'entraîne, mais sa sortie n'est pas une probabilité. Le réparer.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1))\nmodel.compile(loss=\"binary_crossentropy\", optimizer=\"adam\", metrics=[\"accuracy\"])\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
       "exercice": {
         "entrees": {},
@@ -411,7 +411,7 @@
       }
     },
     {
-      "consigne": "Ce code plante au moment d'entraîner. Répare-le.",
+      "consigne": "Ce code plante au moment d'entraîner. Le réparer.",
       "code": "import keras\nimport pandas as pd\nfrom sklearn.model_selection import train_test_split\n\nkeras.utils.set_random_seed(1)\ndf = pd.read_csv(\"donnees/diabete.csv\")\nX = df.drop(columns=\"diabete\").values\ny = df[\"diabete\"].values\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, stratify=y, random_state=1)\nmodel = keras.Sequential()\nmodel.add(keras.Input(shape=(8,)))\nmodel.add(keras.layers.Dense(12, activation=\"relu\"))\nmodel.add(keras.layers.Dense(8, activation=\"relu\"))\nmodel.add(keras.layers.Dense(1, activation=\"sigmoid\"))\nhistorique = model.fit(X_train, y_train, epochs=50, batch_size=32, validation_split=0.2)\nperte, precision = model.evaluate(X_test, y_test)\nprint(precision)\nprobas = model.predict(X_test[:5])\nprint(probas.round(2))",
       "exercice": {
         "entrees": {},
@@ -450,12 +450,12 @@
           ],
           "perte": "binary_crossentropy"
         },
-        "bravo": "Réparé : compile dit à Keras quelle perte faire baisser, et avec quel optimiseur."
+        "bravo": "Réparé : compiler dit à Keras quelle perte faire baisser, et avec quel optimiseur."
       }
     }
   ],
   "ecrire": {
-    "consigne": "Le sonar de ton TP1, en Keras. Avec donnees/sonar.csv, prédis objet (1 pour M, 0 pour R) à partir des 60 autres colonnes. Après keras.utils.set_random_seed(1), découpe avec train_test_split(test_size=0.25, stratify=y, random_state=1). Le réseau : Dense(30, activation=\"relu\"), puis Dense(1, activation=\"sigmoid\"). Compile avec binary_crossentropy, adam et accuracy, entraîne 50 epochs par paquets de 16, puis range la précision sur le test dans precision et affiche-la.",
+    "consigne": "Le sonar du TP1, en Keras. Avec donnees/sonar.csv, prédire objet (1 pour M, 0 pour R) à partir des 60 autres colonnes. Après keras.utils.set_random_seed(1), découper avec train_test_split(test_size=0.25, stratify=y, random_state=1). Le réseau : Dense(30, activation=\"relu\"), puis Dense(1, activation=\"sigmoid\"). Compiler avec binary_crossentropy, adam et accuracy, entraîne 50 epochs par paquets de 16, puis ranger la précision sur le test dans precision et l'afficher.",
     "indices": [
       "y = (df[\"objet\"] == \"M\").astype(int).values",
       "keras.Input(shape=(60,)) : 60 mesures par écho.",
